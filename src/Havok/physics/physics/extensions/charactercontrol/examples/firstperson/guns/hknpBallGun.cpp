@@ -10,6 +10,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpActivationMode.h"
 
 // @f4 0x141f8b310
 extern "C" void hknpWorld_removeBodies(void*, void*, int, int);
@@ -75,7 +76,7 @@ void hknpBallGun::reset(hknpWorld* world)
             } while (bodyIndex >= 0);
         }
 
-        hknpWorld_removeBodies(world, &bodyId, 1, 1);
+        hknpWorld_removeBodies(world, &bodyId, 1, hknpActivationMode::ACTIVATE);
         queue = m_addedBodyIds;
     } while (queue->m14 != 0);
 }

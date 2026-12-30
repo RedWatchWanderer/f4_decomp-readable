@@ -16,6 +16,7 @@
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "AIProcess.h"
 #include "types/BGSKeyword.h"
+#include "enums/COL_LAYER.h"
 
 // Thread-local engine state: a work marker at .tls + 0x9c0 and the physics
 // world lock flag at .tls + 0x1539.
@@ -605,7 +606,7 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
             pPoseBound = (PoseBound*)AIProcess_GetPoseBound(this->pCurrentProcess);
             pPoseBound->SetCollisionFilterInfo(0x80008);
         }
-        bhkUtilFunctions_SetLayerAndGroup(TESObjectREFR_Get3D(this), 0, 8);
+        bhkUtilFunctions_SetLayerAndGroup(TESObjectREFR_Get3D(this), L_UNIDENTIFIED, 8);
     }
 
     NiAVObject* pThird3D = TESObjectREFR_Get3D(this);

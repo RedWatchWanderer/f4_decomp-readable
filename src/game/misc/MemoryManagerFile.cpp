@@ -18,7 +18,7 @@ char* MemoryManagerFile_ctor(char* self, char* apFileName)
 {
     *reinterpret_cast<char**>(self) = MemoryManagerFile_vftable;
     uint32_t value1 = 2 - 1;
-    BSSystemFile_ctor_char((self + 0x8), apFileName, value1, 2, 0x0, 0x0, 0x0);
+    BSSystemFile_ctor_char((self + 0x8), apFileName, value1, BSSystemFile::OM_CREAT, 0x0, 0x0, 0x0);
     return self;
 }
 
@@ -235,7 +235,7 @@ void BSSystemFile_ctor_char(BSSystemFile* handle, const char* path, uint32_t mod
 
 // The open file behind a memory manager file; set up by the engine's own code.
 struct BSSystemFile {
-    BSSystemFile(const char* path) throw() { BSSystemFile_ctor_char(this, path, 1, 2, false, 0, false); }
+    BSSystemFile(const char* path) throw() { BSSystemFile_ctor_char(this, path, ::BSSystemFile::AM_RDWR, ::BSSystemFile::OM_CREAT, false, 0, false); }
 
     uint64_t storage[2];
 };

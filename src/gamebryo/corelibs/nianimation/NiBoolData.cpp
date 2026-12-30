@@ -297,7 +297,7 @@ void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, floa
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     outputValue1 = value2;
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(5, value3, reinterpret_cast<uintptr_t>(&outputValue1), self + 0x10, fStartTime, fEndTime);
+    NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::BOOLKEY, value3, reinterpret_cast<uintptr_t>(&outputValue1), self + 0x10, fStartTime, fEndTime);
     const uint64_t value6 = outputValue1;
     *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
     return;
@@ -370,7 +370,7 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, Object3* apAr
         int value4 = m20;
         (&pkNewKeys)[0] = 0;
         (&uiNewNumKeys)[0] = 0;
-        NiAnimationKey_CopySequence(5, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(NiAnimationKey::BOOLKEY, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiBoolData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m20);
     }
     if (apArg4->m0 != (void*)value8)

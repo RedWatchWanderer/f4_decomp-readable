@@ -13,6 +13,7 @@
 #include "havok_base.h"
 #include "NiRefObject.h"
 #include "hknpCollisionTypes.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x14063af40
 namespace ns_RagdollFurnitureModifier_manifoldProcessCallback {
@@ -148,13 +149,13 @@ unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apTh
 	if (apThis->u0)
 	{
 	accessBody->m_flags = accessBody->m_flags | 0x20000;
-	return 0;
+	return BSVisit::Continue;
 	}
 	accessBody->m_flags = accessBody->m_flags & 0xfffdffff;
 	}
 	}
 	}
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_RagdollFurnitureListener_lambda_cf1d6310_operator_call
 

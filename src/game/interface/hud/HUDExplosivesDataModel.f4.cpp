@@ -31,6 +31,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/HUDExplosiveIndicatorData.h"
 #include "types/ExplosiveIndicatorResultEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140a30ae0
 namespace ns_HUDExplosivesDataModel_dtor {
@@ -449,7 +450,7 @@ int HUDExplosivesDataModel_lambda_261214bc_operator_call(Closure* apThis, int, c
     if (spref.m_pObject) {
         return HUDExplosivesDataModel_lambda_28899d4a_operator_call(apThis->pOwner, spref.m_pObject);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_261214bc_operator_call
 

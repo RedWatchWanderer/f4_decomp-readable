@@ -61,6 +61,9 @@
 #include "fields/ModelLoader.h"
 #include "types/BGSMaterialSwap.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
+#include "enums/ENUM_LOD_MULT.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 // @f4 0x1400e0d10
 namespace ns_ModelLoader_lambda_3917b636_operator_call {
@@ -604,7 +607,7 @@ void QueuedReference::UseDistant3D()
               {
                   FadeNode* fade = clone->AsFadeNode();
                   if (fade != 0)
-                      BSFadeNode_SetLODMultType(fade, 6);
+                      BSFadeNode_SetLODMultType(fade, LOD_MULT_DISTANTLOD);
               }
               SetCloned3D(clone);
           }
@@ -1664,7 +1667,7 @@ extern "C" BoundObjectInfo* ModelLoader_BoundObjectInfo_ctor(BoundObjectInfo* ou
         (TESObjectREFR_GetVisibleDistant(apQueuedForRef) || TESObjectREFR_IsMarker(apQueuedForRef) ||
          (apQueuedForRef->data_pObjectReference != 0 && apQueuedForRef->data_pObjectReference->cFormType == 0x1b && TestFlag(apQueuedForRef->data_pObjectReference))))
     {
-        out->eLODFadeMult = 6;
+        out->eLODFadeMult = LOD_MULT_DISTANTLOD;
     }
     else
     {
@@ -2329,7 +2332,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* apObject);
 int ModelLoader_lambda_ee8d9c8e_operator_call(void** appObject)
 {
 	BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*appObject);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ModelLoader_lambda_ee8d9c8e_operator_call
 
@@ -2340,7 +2343,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apObject);
 int ModelLoader_lambda_9d6e8a30_operator_call(void** appObject)
 {
 	BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*appObject);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ModelLoader_lambda_9d6e8a30_operator_call
 
@@ -3711,7 +3714,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ModelLoader_lambda_14d9952c_operator_call
 
@@ -3723,7 +3726,7 @@ int ModelLoader_lambda_b28c90d6_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ModelLoader_lambda_b28c90d6_operator_call
 
@@ -6525,7 +6528,7 @@ extern unsigned char AttachDistant3DTask_vftable[];
 
 uint64_t AttachDistant3DTask_ctor(uint64_t self, uint64_t apRef, uint64_t apNode)
 {
-    IOTask_ctor(self, 0, 1);
+    IOTask_ctor(self, IO_TASK_PRIORITY_CRITICAL, 1);
     *reinterpret_cast<uint64_t*>(self + 0x40) = apRef;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(AttachDistant3DTask_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x48) = apNode;

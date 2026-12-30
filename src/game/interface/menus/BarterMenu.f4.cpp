@@ -45,6 +45,7 @@
 #include "types/TESObject.h"
 #include "types/IUIMessageData.h"
 #include "BSReadWriteLock.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140af9a80
 namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry {
@@ -3501,7 +3502,7 @@ int BarterMenu_lambda_e3a3b7fb_operator_call(BarterListClosure* closure, const B
     };
     closure->pArray->Invoke("splice", 0, spliceParams, 3);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_e3a3b7fb_operator_call
 

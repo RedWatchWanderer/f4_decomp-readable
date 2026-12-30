@@ -45,6 +45,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/ExtraDataList.h"
 #include "types/BaseExtraList.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140baad50
 namespace ns_RobotModMenu_FillModSlotList {
@@ -5122,7 +5123,7 @@ int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, SlotItem* item)
         obj.SetMember("text", ptemp);
         ctx->list->PushBack(obj);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_b2d2a9ef_operator_call
 
@@ -5342,10 +5343,10 @@ int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* arMod, uint8_t
             entry->SetMember("filterFlag", GFxValue(RobotModMenu_ShouldShowModSlot_uchar(*menu, owner->kind, *filter) ? 1 : 2));
             list->PushBack(*entry);
             *added = true;
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_3e9a314c_operator_call
 
@@ -5646,7 +5647,7 @@ uint32_t MagicItemVisitor::RobotModMenu_lambda_8dff298f_operator_call(MagicItem*
                 break;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_8dff298f_operator_call
 

@@ -1247,7 +1247,7 @@ void hknpMotionProperties::hknpMotionProperties_FreeListArrayOperations_setEmpty
         float b = real_3f800000;
         float a = real_411cf5c3;
         m_isExclusive = 0;
-        hknpMotionProperties_setPreset(this, 1, a, b);
+        hknpMotionProperties_setPreset(this, hknpMotionPropertiesId::PRESET_DYNAMIC, a, b);
     }
     m_numDeactivationFrequencyPasses = 0xff;
     m_isExclusive = next;

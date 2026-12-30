@@ -6,6 +6,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "types/hclClothInstance.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f8d7d0
 extern void* hclStretchLinkConstraintSetMx_vftable[]; // the class vtable (hcl link constraint set)
@@ -47,7 +48,7 @@ struct ConstraintSet
 
 ConstraintSet* ConstraintSet::hclStretchLinkConstraintSetMx_ctor()
 {
-    hclConstraintSet_ctor_hclConstraintSetType(this, 0xf);
+    hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_STRETCH_LINK_MX);
     vtable = hclStretchLinkConstraintSetMx_vftable;
     links.InitCapacityFirst();
     extra.Init();

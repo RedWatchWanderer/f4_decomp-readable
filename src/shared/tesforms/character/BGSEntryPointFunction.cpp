@@ -22,6 +22,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSPerk.h"
+#include "types/BGSEntryPointFunction.h"
 
 // @f4 0x140561350
 namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call {
@@ -173,7 +174,7 @@ void SendPerkEntryRun(Obj* obj, uint32_t a, void* b);
 
 void BGSEntryPointFunction_AddValueFunction(TESObjectREFR* apPerkOwner, uint32_t aeFunctionType, uint8_t acArgumentCount, float** apFunctionArgument, Obj* apData)
 {
-    if (aeFunctionType != 0)
+    if (aeFunctionType != BGSEntryPointFunction::VALUE_FUNCTION)
         return;
     if (BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount != acArgumentCount)
         return;
@@ -202,7 +203,7 @@ struct Cls {
 
 extern "C" void BGSEntryPointFunction_MultiplyValueFunction(TESObjectREFR* apPerkOwner, uint32_t aeFunctionType, uint8_t acArgumentCount, void** apFunctionArgument, void* apData)
 {
-    if (aeFunctionType != 0) {
+    if (aeFunctionType != BGSEntryPointFunction::VALUE_FUNCTION) {
         return;
     }
     uint32_t r8d = acArgumentCount;
@@ -324,7 +325,7 @@ public:
 // src: PC_PDB_2019 0x140561730
 void BGSEntryPointFunction::AddActorValueMultFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData)
 {
-    if (aeFunctionType != 0)
+    if (aeFunctionType != ::BGSEntryPointFunction::VALUE_FUNCTION)
         return;
     if (BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount != acArgumentCount)
         return;
@@ -586,7 +587,7 @@ public:
 // src: PC_PDB_2019 0x140561a00
 void BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData)
 {
-    if (aeFunctionType != 0)
+    if (aeFunctionType != ::BGSEntryPointFunction::VALUE_FUNCTION)
         return;
     if (BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount != acArgumentCount)
         return;
@@ -621,7 +622,7 @@ extern "C" __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
 
 extern "C" void BGSEntryPointFunction_AbsoluteValueFunction(TESObjectREFR* apPerkOwner, int aeFunctionType, uint8_t acArgumentCount, void** apFunctionArgument, void* apData)
 {
-    if (aeFunctionType != 0) {
+    if (aeFunctionType != BGSEntryPointFunction::VALUE_FUNCTION) {
         return;
     }
     uint32_t n = acArgumentCount;
@@ -661,7 +662,7 @@ extern "C" __m128 xmm_80000000800000008000000080000000;
 
 extern "C" void BGSEntryPointFunction_NegativeAbsoluteValueFunction(int apPerkOwner, int aeFunctionType, uint8_t acArgumentCount, void** apFunctionArgument, void* apData)
 {
-    if (aeFunctionType != 0) {
+    if (aeFunctionType != BGSEntryPointFunction::VALUE_FUNCTION) {
         return;
     }
     uint32_t edx = acArgumentCount;
@@ -751,7 +752,7 @@ void SendPerkEntryRun(BGSEntryPointFunctionDataActivateChoice* apData, TESObject
 // src: PC_PDB_2019 0x140561db0
 void BGSEntryPointFunction::AddActivateChoiceFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData)
 {
-    if (aeFunctionType != 2 || BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount_2 != acArgumentCount)
+    if (aeFunctionType != ::BGSEntryPointFunction::ACTIVATE_FUNCTION || BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount_2 != acArgumentCount)
         return;
     for (uint32_t i = 0; i < acArgumentCount; ++i) {
         if (!apFunctionArgument[i])
@@ -793,7 +794,7 @@ struct Cls {
 
 extern "C" void BGSEntryPointFunction_SelectSpellFunction(TESObjectREFR* apPerkOwner, int aeFunctionType, uint8_t acArgumentCount, void** apFunctionArgument, Cls* apData)
 {
-    if (aeFunctionType != 4) {
+    if (aeFunctionType != BGSEntryPointFunction::SELECT_SPELL_FUNCTION) {
         return;
     }
     uint32_t edx = acArgumentCount;

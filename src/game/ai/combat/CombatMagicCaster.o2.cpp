@@ -47,6 +47,7 @@
 #include "types/EffectItem.h"
 #include "types/TESObjectCELL.h"
 #include "types/CheckForHostileCasterFunctor.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141059010
 namespace ns_CombatMagicCasterReanimate_NotifyStopCast {
@@ -1381,7 +1382,7 @@ uint32_t CombatMagicCaster_lambda_4500b518_operator_call(const FormTypeFilter* f
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatMagicCaster_lambda_4500b518_operator_call
 
@@ -1393,7 +1394,7 @@ int CombatMagicCaster_lambda_4ef867e2_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatMagicCaster_lambda_4ef867e2_operator_call
 

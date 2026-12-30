@@ -33,6 +33,8 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/TESQuestStageItemDoneEvent.h"
 #include "types/BGSStoryTeller.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1407f88e0
 namespace ns_BGSStoryTeller_lambda_3917b636_operator_call {
@@ -188,7 +190,7 @@ void BGSStoryTeller_RemoveWaitingStageForQuest(Object* object, uint32_t id, uint
 int BGSStoryTeller_ProcessEvent(Object* object, const TESQuestStageItemDoneEvent* arEvt)
 {
     BGSStoryTeller_RemoveWaitingStageForQuest(object, arEvt->uiQuestFormID, arEvt->usStageID, arEvt->ucItemID);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BGSStoryTeller_ProcessEvent
 
@@ -553,7 +555,7 @@ void BGSStoryTeller::MakeSureStartUpQuestsRunning()
 {
 	Local8 func;
 	bStartUpQuestsInitted = 0;
-	TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x50, &func);
+	TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler, QUST_ID, &func);
 	bStartUpQuestsInitted = 1;
 }
 }   // namespace ns_BGSStoryTeller_MakeSureStartUpQuestsRunning
@@ -1009,7 +1011,7 @@ int ObjectVisitor::BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor_o
     if (apQuest && apQuest->IsFlagged())
         apQuest->TESQuest_CompleteREFSceneAction(target);
     etMemContextS = saved.value;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor_operator_call
 
@@ -1066,7 +1068,7 @@ extern "C" int BGSStoryTeller_lambda_76fa7e9d_operator_call(void** self, void** 
         uint8_t* p = static_cast<uint8_t*>(self[1]);
         *p = 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryTeller_lambda_76fa7e9d_operator_call
 
@@ -1162,7 +1164,7 @@ uint32_t ActorReleaseVisitor::BGSStoryTeller_lambda_b6de64c6_operator_call(Actor
             BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode_2(reinterpret_cast<ActorQueue*>(reinterpret_cast<uint8_t*>(manager) + 0x88), pstopquest);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryTeller_lambda_b6de64c6_operator_call
 
@@ -1240,7 +1242,7 @@ int32_t BGSStoryTeller_lambda_a8a72435_operator_call(Lambda* lambda, TESQuest** 
             TESObjectREFR_Events_SendQuestStartStop((*pquest)->formID, true, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryTeller_lambda_a8a72435_operator_call
 
@@ -1319,7 +1321,7 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* uiquestID, Item
             --remaining;
         } while (remaining != 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryTeller_lambda_c8d321f0_operator_call
 
@@ -2598,7 +2600,7 @@ uint32_t Functor::RunQuestsFunctor_operator_call(TESQuest* apForm)
             BGSStoryTeller_BeginStartUpQuest(teller, apForm);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RunQuestsFunctor_operator_call
 

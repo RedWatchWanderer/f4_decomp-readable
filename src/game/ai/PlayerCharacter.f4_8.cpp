@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "enums/PLAYER_ACTION.h"
 
 // @f4 0x140eaff80
 extern __declspec(thread) unsigned etMemContextS;
@@ -167,7 +168,7 @@ void PlayerCharacter::DestroyMouseSprings() {
     }
   }
   GrabSpringA.clear();
-  PlayerCharacter_RemovePlayerAction(this, 4, 0);
+  PlayerCharacter_RemovePlayerAction(this, PLAYER_ACTION_Z_KEY_OBJECT, 0);
   grabType = 0;
   fGrabObjectWeight = 0;
   RefPtr spgrab;

@@ -26,6 +26,7 @@
 #include "types/BSLightingShaderMaterialEnvmap.h"
 #include "types/BSLightingShaderMaterialSkinTint.h"
 #include "types/BSLightingShaderMaterial.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142825a00
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -446,7 +447,7 @@ inline uint32_t Quantize(float value) {
 
 inline void HashPath(uint32_t& hash, const BSTextureSet* textures, uint32_t slot) {
     const char* name = textures->methods->getPath(textures, slot);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, name, 2, hash);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, name, BSCRC32::FORCE_CASE_UPPER, hash);
 }
 
 uint32_t BSLightingShaderMaterialBase_ComputeCRC32(const BSLightingShaderMaterial* material, uint32_t auiUnique, bool ignoreGrayscale) {
@@ -5961,7 +5962,7 @@ unsigned int BSLightingShaderMaterialDismemberment_ComputeCRC32(BSLightingShader
     {
         typedef const char* (*GetTextureFilenameFn)(BSTextureSet*, int);
         const char* filename = ((GetTextureFilenameFn)textureSet->vtable->slots[41])(textureSet, 3);
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, filename, 2, crc);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, filename, BSCRC32::FORCE_CASE_UPPER, crc);
         return crc;
     }
     return result;

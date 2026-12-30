@@ -17,6 +17,7 @@
 #include "TESFileContainer.h"
 #include "shared/IFormFactory.h"
 #include "ENUM_FORM_ID.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405639a0
 namespace ns_BGSEquipSlot_ctor {
@@ -1106,7 +1107,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -1152,7 +1153,7 @@ int BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(v
         return result;
     }
     ++**arFunctor;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6
 
@@ -1705,7 +1706,7 @@ int BGSEquipSlot::BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(void*
 {
     if (children.size == 0 || (flags & 1)) {
         ++**arFunctor;
-        return 1;
+        return BSContainer::Continue;
     }
     int result = 1;
     BGSEquipSlot** it = children.begin();
@@ -1963,7 +1964,7 @@ public:
     }
 };
 
-template class ConcreteFormFactory<BGSEquipSlot, static_cast<ENUM_FORM_ID>(124)>;
+template class ConcreteFormFactory<BGSEquipSlot, EQUP_ID>;
 }   // namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_scalar_deleting_dtor
 
 // @f4 0x140565d10

@@ -8,6 +8,7 @@
 #include <new>
 #include <stdlib.h>
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "enums/BSContainer.h"
 
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -311,5 +312,5 @@ int BSScriptLinkerProcessor_lambda_7271a864_operator_call(PropertyVisitor* visit
     {
         visitor->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_vftable>(asName);
     }
-    return 1;
+    return BSContainer::Continue;
 }

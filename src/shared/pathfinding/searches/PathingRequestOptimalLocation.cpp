@@ -9,6 +9,7 @@
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140797970
 namespace ns_PathingRequestOptimalLocation_ctor {
@@ -171,7 +172,7 @@ int PathingRequestOptimalLocation_GetType()
 {
     if (icrc_PathingRequestOptimalLocation == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestOptimalLocation;
 }
@@ -186,7 +187,7 @@ int PathingRequestOptimalLocation_GetClassType()
 {
     if (icrc_PathingRequestOptimalLocation == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestOptimalLocation;
 }
@@ -639,7 +640,7 @@ void init_autoRegisterPathingRequestOptimalLocation()
 {
     if (icrc_PathingRequestOptimalLocation == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation(autoRegisterPathingRequestOptimalLocation, icrc_PathingRequestOptimalLocation);
     atexit_atonexit(atexit_autoRegisterPathingRequestOptimalLocation);

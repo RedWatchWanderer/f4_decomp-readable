@@ -15,6 +15,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "NiPointer.h"
 #include "types/BSTriShape.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428185f0
 namespace ns_BSImagespaceShaderLensFlare_ctor {
@@ -113,8 +114,8 @@ BSImagespaceShaderLensFlare::BSImagespaceShaderLensFlare()
   TextureNamesA.Append("LensFlareSampler");
   TextureNamesA.Append("VisSampler");
   ImageSpaceTexture_SetTextureRenderTarget(&RenderTarget, 1);
-  ImageSpaceTexture_SetFilterMode(&LensFlareSampler, 2);
-  ImageSpaceTexture_SetClampMode(&LensFlareSampler, 0);
+  ImageSpaceTexture_SetFilterMode(&LensFlareSampler, BSGraphics::TEXTURE_FILTER_MODE_TRILERP);
+  ImageSpaceTexture_SetClampMode(&LensFlareSampler, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
   ImageSpaceTexture_SetTextureRenderTarget(&DepthSampler, 65);
   uiVersion = 1;
   BSImagespaceShader_Initialize(this);
@@ -401,7 +402,7 @@ void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteDa
                    TextureRef arSpriteTexture, bool aUseWeatherColor, unsigned int aFrameCount,
                    unsigned aIndex) {
   ImageSpaceTexture_SetTexture(&LensFlareSampler, arSpriteTexture.texture);
-  ImageSpaceEffect_SetTexture(&inputs, 1, &LensFlareSampler, 2);
+  ImageSpaceEffect_SetTexture(&inputs, 1, &LensFlareSampler, BSGraphics::TEXTURE_FILTER_MODE_TRILERP);
   Param_pfVertexConstantGroup->bias = 1.0f - arSpriteData.position * 2.0f;
   float angle = arSpriteData.uiFlags & 1 ? rotation : 0.0f;
   float sine = sinf(angle), cosine = cosf(angle);

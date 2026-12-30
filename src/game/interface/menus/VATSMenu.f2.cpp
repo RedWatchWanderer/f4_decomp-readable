@@ -28,6 +28,7 @@
 #include "types/NiCamera.h"
 #include "types/CursorMoveEvent.h"
 #include "types/BGSBodyPart.h"
+#include "enums/VATSMenuPrivate.h"
 
 // @f4 0x140bd3c90
 namespace ns_VATSMenu_HandleMenuButton {
@@ -208,7 +209,7 @@ void VATSMenu::VATSMenu_HandleEvent_ButtonEvent(InputEvent* apEvent)
         flags |= 0x10404;
         MenuCursor_CenterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         if (owner->PendingState() != 0)
-            owner->VATSMenuPrivate_VatsMenuObj_SetMenuState(3);
+            owner->VATSMenuPrivate_VatsMenuObj_SetMenuState(VATSMenuPrivate::STATE_TARGET_SELECT);
     }
     UI_RefreshCursor(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 }
@@ -543,7 +544,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
     if (result3->m0 == UserEvents_QChangePart_ChangePartStr)
     {
         VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1470, apEvent->fXValue, apEvent->fYValue);
-        apEvent->eHandled = 2;
+        apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
         return;
     }
     if ((UserEvents_QLook_local_static_guard & 1) == 0)
@@ -557,7 +558,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
     {
         VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apEvent->fXValue, apEvent->fYValue);
         apArg1->m151c = (fVATSInputFreeLookDelay_uValue_str <= apArg1->m1488);
-        apEvent->eHandled = 1;
+        apEvent->eHandled = InputEvent::HR_HANDLED_CONTINUE;
     }
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent

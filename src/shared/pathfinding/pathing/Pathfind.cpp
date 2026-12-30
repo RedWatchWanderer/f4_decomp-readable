@@ -72,6 +72,8 @@
 #include "AIProcess.h"
 #include "types/TESObjectCELL.h"
 #include "shared/CreatedObject.h"
+#include "enums/BSContainer.h"
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x140767ed0
 namespace ns_Pathfind_lambda_3917b636_operator_call {
@@ -2921,7 +2923,7 @@ unsigned int BSTArray_Add_BSPathingAvoidNode_NiPoint3(AvoidNodeArray* arr, NiPoi
             pos.x = aP0.x;
             pos.y = aP0.y;
             pos.z = aP0.z;
-            element->eType = 0;
+            element->eType = ::BSPathingAvoidNode::AVOID_NODE_SPHERE;
             element->fRadius = aP1;
             element->fCost = aP2;
         }
@@ -6627,7 +6629,7 @@ int FetchNavmeshInfo_BSScrapArrayAllocator_operator_call(ScrapPtrArray** self, v
         if (item)
             *item = value;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FetchNavmeshInfo_BSScrapArrayAllocator_operator_call
 
@@ -6661,7 +6663,7 @@ uint32_t ResolveCollector::FetchNavmeshInfo_BSTArrayHeapAllocator_operator_call(
             *slot = resolved;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FetchNavmeshInfo_BSTArrayHeapAllocator_operator_call
 
@@ -6717,7 +6719,7 @@ extern "C" int32_t FetchNavmeshPtr_operator_call_BSTObjectArena(void** self, Ref
             _InterlockedIncrement(&reloaded->refCount);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FetchNavmeshPtr_operator_call_BSTObjectArena
 
@@ -6809,7 +6811,7 @@ uint32_t NonDeletedWrapper::NavMeshArray_NonDeletedWrapper_operator_call_BSScrap
         NavmeshInfo* pInfo = BSNavmesh_QNavmeshInfo(spNavmesh.m_pObject);
         pFetch->pArray->Add(pInfo);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSScrapArrayAllocator
 
@@ -6852,7 +6854,7 @@ uint32_t Owner::FetchNavmeshPtrIntoScrapMap_operator_call(Key** key)
     uint32_t index = result;
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind(t, t->entries, index, &hash, key, &slot))
         t->Rehash();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FetchNavmeshPtrIntoScrapMap_operator_call
 

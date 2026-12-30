@@ -8,6 +8,7 @@
 #include "shared/TexMetadata.h"
 #include "types/D3D11_SUBRESOURCE_DATA.h"
 #include "types/DXGI_SAMPLE_DESC.h"
+#include "enums/D3D11_USAGE.h"
 
 // @f4 0x141d47600
 namespace ns_DirectX_IsSupportedTexture {
@@ -495,7 +496,7 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
             desc.MipLevels = static_cast<uint32_t>(metadata.mipLevels);
             desc.ArraySize = static_cast<uint32_t>(metadata.arraySize);
             desc.Format = metadata.format;
-            desc.Usage = 0;
+            desc.Usage = D3D11_USAGE_DEFAULT;
             desc.BindFlags = 8;
             desc.CPUAccessFlags = 0;
             desc.MiscFlags = 0;
@@ -511,7 +512,7 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
             desc.Format = metadata.format;
             desc.SampleDesc.Count = 1;
             desc.SampleDesc.Quality = 0;
-            desc.Usage = 0;
+            desc.Usage = D3D11_USAGE_DEFAULT;
             desc.BindFlags = 8;
             desc.CPUAccessFlags = 0;
             desc.MiscFlags = metadata.miscFlags & 4;
@@ -525,7 +526,7 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
             desc.Depth = static_cast<uint32_t>(metadata.depth);
             desc.MipLevels = static_cast<uint32_t>(metadata.mipLevels);
             desc.Format = metadata.format;
-            desc.Usage = 0;
+            desc.Usage = D3D11_USAGE_DEFAULT;
             desc.BindFlags = 8;
             desc.CPUAccessFlags = 0;
             desc.MiscFlags = 0;

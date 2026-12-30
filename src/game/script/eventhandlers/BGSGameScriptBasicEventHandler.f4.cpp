@@ -28,6 +28,9 @@
 #include "types/MemoryManager.h"
 #include "types/TESLoadGameEvent.h"
 #include "types/BGSLocation.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "types/TESFurnitureEvent.h"
 
 // @f4 0x141458a60
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSLocationLoadedEvent {
@@ -85,7 +88,7 @@ uint32_t BasicEventHandler::ProcessEvent(const BGSLocationLoadedEvent& arEvt, vo
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnLocationLoadedEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSLocationLoadedEvent
 
@@ -145,7 +148,7 @@ uint32_t BasicEventHandler::ProcessEvent(const BGSOnPlayerCompanionDismiss& arEv
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnCompanionDismissEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerCompanionDismiss
 
@@ -231,7 +234,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, arEvt, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerEnterVertibirdEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerEnterVertibirdEvent
 
@@ -317,7 +320,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument_ctor_NiPointer(&arg, arEvt, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerHealTeammateEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerHealTeammateEvent
 
@@ -379,7 +382,7 @@ uint32_t BasicEventHandler::ProcessEvent(const BGSOnPlayerSwimmingEvent& ev, voi
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerSwimmingEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerSwimmingEvent
 
@@ -465,7 +468,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, arEvt, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerUseWorkBenchEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerUseWorkBenchEvent
 
@@ -551,7 +554,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, arEvt, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnSpeechChallengeAvailableC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnSpeechChallengeAvailable
 
@@ -705,7 +708,7 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_RadioManager(co
         ResultPtr result;
         GameVM_SendEventToObjectAndRelated(vm, object, &sOnPipboyRadioDetectionEventC, args, callback, &result);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_RadioManager
 
@@ -795,7 +798,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESActivateEvent& arEvt, void* so
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.hActionRef, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnActivateEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESActivateEvent
 
@@ -1032,7 +1035,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESCellAttachDetachEvent& ev, voi
             GameScript_HandlePolicy_UpdatePersistence(handlePolicy);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCellAttachDetachEvent
 
@@ -1092,7 +1095,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESCommandModeEnterEvent& arEvt, 
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments_address);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnCommandModeEnterEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeEnterEvent
 
@@ -1152,7 +1155,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESCommandModeExitEvent& arEvt, v
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments_address);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnCommandModeExitEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeExitEvent
 
@@ -1242,7 +1245,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESDeferredKillEvent& arEvt, void
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument_ctor_NiPointer(&arg, &arEvt.hActorKiller, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnDeferredKill, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeferredKillEvent
 
@@ -1302,7 +1305,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESEnterBleedoutEvent& arEvt, voi
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnEnterBleedoutEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEnterBleedoutEvent
 
@@ -1362,7 +1365,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESEnterSneakingEvent& arEvt, voi
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnEnterSneakingEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEnterSneakingEvent
 
@@ -1422,7 +1425,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESEscortWaitStartEvent& arEvt, v
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnEscortWaitStartEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEscortWaitStartEvent
 
@@ -1482,7 +1485,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESEscortWaitStopEvent& arEvt, vo
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnEscortWaitStopEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEscortWaitStopEvent
 
@@ -1572,7 +1575,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESExitFurnitureEvent& arEvt, voi
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.spActionRef, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnExitFurnitureEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESExitFurnitureEvent
 
@@ -1664,13 +1667,13 @@ uint32_t BasicEventHandler::ProcessEvent(const TESFurnitureEvent& arEvt, void* s
         SingleObjectRefrHandleArgument arg;
         ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.hTargetFurniture, ivm));
         SmartPtr callback;
-        const uint64_t* evName = (arEvt.eType == 0) ? &sOnSitEventC : &sOnGetUpEventC;
+        const uint64_t* evName = (arEvt.eType == ::TESFurnitureEvent::FURNITURE_EVENT_ENTER) ? &sOnSitEventC : &sOnGetUpEventC;
         GameVM_SendEventToObjectAndRelated(vm, handle, evName, &argFunc, &filterFunc, &callback);
     }
-    if (arEvt.eType == 1) {
+    if (arEvt.eType == ::TESFurnitureEvent::FURNITURE_EVENT_EXIT) {
         GameScript_HandlePolicy_UpdatePersistence(handlePolicy);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESFurnitureEvent
 
@@ -1733,7 +1736,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESGrabReleaseEvent& arEvt, void*
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, evName, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESGrabReleaseEvent
 
@@ -1991,7 +1994,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESLoadGameEvent& ev, void* sourc
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerLoadGameEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLoadGameEvent
 
@@ -2053,7 +2056,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESLocationClearedEvent& ev, void
         SmartPtr callback;
         GameVM_SendEventToObjectAndRelated(vm, handle, &sOnLocationClearedEventC, &argFunc, &filterFunc, &callback);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLocationClearedEvent
 
@@ -2113,7 +2116,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESLockChangedEvent& arEvt, void*
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnLockStateChangedEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLockChangedEvent
 
@@ -2173,7 +2176,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESOnPCDialogueTargetEvent& arEvt
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerDialogueTargetEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOnPCDialogueTargetEvent
 
@@ -2265,7 +2268,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESOpenCloseEvent& arEvt, void* s
     SmartPtr callback;
     const uint64_t* evName = arEvt.bOpened ? &sOnOpenEventC : &sOnCloseEventC;
     GameVM_SendEventToObjectAndRelated(vm, handle, evName, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOpenCloseEvent
 
@@ -2325,7 +2328,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESPickpocketFailedEvent& arEvt, 
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &PickPocketFailedEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESPickpocketFailedEvent
 
@@ -2434,7 +2437,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESResetEvent& ev, void* source) 
         SmartPtr callback;
         GameVM_SendEventToObjectAndRelated(vm, handle, &sOnResetEventC, &argFunc, &filterFunc, &callback);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESResetEvent
 
@@ -2592,7 +2595,7 @@ uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESSellEve
     BSCore_CreateThreadScrapFunction_SingleActorArgument(&function, GameScript_SingleActorArgument_ctor_NiPointer(&object, arEvt, unkA0));
     Unknown_ResultPtr result;
     GameVM_SendEventToObjectAndRelated(unk80, type, &sOnSellEventC, &function, &callback, &result);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESSellEvent
 
@@ -2652,7 +2655,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESSwitchRaceCompleteEvent& arEvt
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnRaceSwitchCompleteEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESSwitchRaceCompleteEvent
 
@@ -2741,7 +2744,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESTriggerEnterEvent& arEvt, void
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.hActionRef, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnTriggerEnterEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerEnterEvent
 
@@ -2830,7 +2833,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESTriggerLeaveEvent& arEvt, void
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.hActionRef, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnTriggerLeaveEventC, &argFunc, &filterFunc, &callback);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerLeaveEvent
 
@@ -3847,7 +3850,7 @@ uint32_t BasicEventHandler::ProcessEvent(const PowerOffEvent& ev, void* source) 
         SmartPtr callback;
         GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPowerOffEventC, &argFunc, &filterFunc, &callback);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOffEvent
 
@@ -3938,7 +3941,7 @@ uint32_t BasicEventHandler::ProcessEvent(const PowerOnEvent& ev, void* source) {
         SmartPtr callback;
         GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPowerOnEventC, &argFunc, &filterFunc, &callback);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOnEvent
 
@@ -4698,7 +4701,7 @@ uint32_t Visitor::Visit(Form* form) {
         SmartPtr callback;
         GameVM_SendEventToObjectAndRelated(owner->vm, handle, &sOnCellLoadEventC, &argFunc, &filterFunc, &callback);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call
 

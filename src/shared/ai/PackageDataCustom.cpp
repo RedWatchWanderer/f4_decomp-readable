@@ -32,6 +32,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/TESPackage.h"
 #include "types/TESCustomPackageData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14071fe20
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2610,7 +2611,7 @@ int PackageDataCustom_lambda_5b7eddbe_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageDataCustom_lambda_5b7eddbe_operator_call
 
@@ -2631,7 +2632,7 @@ int PackageDataCustom_lambda_294508c2_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageDataCustom_lambda_294508c2_operator_call
 

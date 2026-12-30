@@ -16,6 +16,8 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "shared/BGSObjectInstanceT.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140fbf390
 namespace ns_HitData_PredictVATSCommandHealthDamage {
@@ -1114,12 +1116,12 @@ void HitData::AdjustAttackDamage() {
         Actor_IsInCombatWithActor(target, aggressor);
     if (hasTargets || !inCombat ||
         (group && !(group->detectedCount > 0u) &&
-         Actor_RequestDetectionLevel(target, aggressor, 1) <= 0)) {
+         Actor_RequestDetectionLevel(target, aggressor, DETECTION_PRIORITY_VERY_LOW) <= 0)) {
       bool ranged = Weapon.pObject && Weapon.pObject->type >= 7 &&
                     Weapon.pObject->type <= 9;
       if ((hasTargets && inCombat && !ranged) ||
           (spVATSCommand && (spVATSCommand->flags & 0x20)) ||
-          Actor_RequestDetectionLevel(target, aggressor, 3) <= 0) {
+          Actor_RequestDetectionLevel(target, aggressor, DETECTION_PRIORITY_NORMAL) <= 0) {
         fSneakAttackBonus =
             Weapon.pObject ? TESObjectWEAP_GetSneakAttackMultiplier(Weapon.pObject) : 1.0f;
         BGSEntryPoint_HandleEntryPoint(18, aggressor, &Weapon, &targetInstance,
@@ -1532,10 +1534,10 @@ int lambda_86cde3556b99907f66e79f12c3ac3a61::operator()(TESForm *apForm,
       if (apAggressor)
         BGSEntryPoint_HandleEntryPoint(0x5d, apAggressor, pHitData->Weapon, &damageTypeInstance,
                       &targetInstance, &ftypedDamage);
-      BGSEntryPoint_HandleEntryPoint(0x5e, apTarget, &aggressorInstance, pHitData->Weapon,
+      BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_TYPED_INCOMING_DAMAGE, apTarget, &aggressorInstance, pHitData->Weapon,
                     &damageTypeInstance, &ftypedDamage);
       if (pHitData->TestFlag(19))
-        BGSEntryPoint_HandleEntryPoint(0x2d, apTarget, &aggressorInstance, pHitData->Weapon,
+        BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_RICOCHET_DAMAGE, apTarget, &aggressorInstance, pHitData->Weapon,
                       &ftypedDamage);
       if (ftypedDamage > 0.0f) {
         pHitData->fHealthDamage += ftypedDamage;

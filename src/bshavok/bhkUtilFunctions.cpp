@@ -39,6 +39,8 @@
 #include "types/hkGeometry.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/hkRefCountedProperties.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141d8bbc0
 namespace ns_hkProductFeatures_initialize {
@@ -2175,7 +2177,7 @@ extern "C" int32_t bhkUtilFunctions_lambda_93666d3a_operator_call(bhkUtilFunctio
     typedef void (*VFunc)(void*, uint32_t);
     VFunc func = reinterpret_cast<VFunc>(vtable[0x180 / 8]);
     func(apColObj, value);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_93666d3a_operator_call
 
@@ -2259,7 +2261,7 @@ int32_t bhkUtilFunctions_lambda_65a5f2f2_operator_call(const FlagOverride* overr
         flags.group = override->group;
     }
     apColObj->SetFlags(flags);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_65a5f2f2_operator_call
 
@@ -2293,7 +2295,7 @@ extern "C" int bhkUtilFunctions_lambda_a6a52f4f_operator_call(Cls* self, Cls_b* 
     } else {
         apColObj->flags &= 0xff7f;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_a6a52f4f_operator_call
 
@@ -2389,7 +2391,7 @@ int Owner::bhkUtilFunctions_lambda_cbe814fe_operator_call(void* apColObj)
         if (slot)
             *slot = value;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_cbe814fe_operator_call
 
@@ -2461,7 +2463,7 @@ uint32_t bhkUtilFunctions_lambda_55b07c92_operator_call(BSScrapArray<uint32_t>* 
     uint32_t* slot = (uint32_t*)array->allocator.pBuffer + index;
     if (slot != nullptr)
         *slot = value;
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_55b07c92_operator_call
 
@@ -2585,7 +2587,7 @@ int bhkUtilFunctions_lambda_78fd6051_operator_call(Object* apArg1, Object3* apCo
         cur->vf40(owner);
     }
     ++apArg1->m0->m0;
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_78fd6051_operator_call
 
@@ -2618,7 +2620,7 @@ int* bhkNPCollisionObject_GetBodyId(Source* source, void** out);
 int bhkUtilFunctions_lambda_f19d660e_operator_call(Outer* outer, Source* apColObj)
 {
     if (apColObj->key != outer->key)
-        return 0;
+        return BSVisit::Continue;
 
     void* local;
     int* value = bhkNPCollisionObject_GetBodyId(apColObj, &local);
@@ -2632,7 +2634,7 @@ int bhkUtilFunctions_lambda_f19d660e_operator_call(Outer* outer, Source* apColOb
         *slot = *value;
     ++array->size;
 
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_f19d660e_operator_call
 
@@ -2676,7 +2678,7 @@ int bhkUtilFunctions_lambda_4187f77e_operator_call(Holder* holder, Item* apColOb
                 *slot = value;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_4187f77e_operator_call
 
@@ -2724,12 +2726,12 @@ struct BodyIdCollector
 int bhkUtilFunctions_lambda_e0a6c0a9_operator_call(const BodyIdCollector* self, bhkNPCollisionObject* apColObj)
 {
     if (apColObj->m_collidable != *self->m_target)
-        return 0;
+        return BSVisit::Continue;
 
     *self->m_found = apColObj;
     self->m_ids->pushBack(apColObj->GetBodyId());
 
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_e0a6c0a9_operator_call
 
@@ -2790,7 +2792,7 @@ uint32_t SetVelocityFunctor::bhkUtilFunctions_lambda_e1fd6e01_operator_call(Body
             apColObj->bhkNPCollisionObject_SetLinearVelocity(&result);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_e1fd6e01_operator_call
 
@@ -2837,7 +2839,7 @@ int bhkUtilFunctions_lambda_e0993463_operator_call(const SetNPCollisionAngularVe
             velocity.m_quad = _mm_add_ps(velocity.m_quad, bodyAngVel.m_quad);
         bhkNPCollisionObject_SetAngularVelocity(apColObj, &velocity);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_e0993463_operator_call
 
@@ -2935,7 +2937,7 @@ uint32_t HolderVisitor::bhkUtilFunctions_lambda_a13dde30_operator_call(Holder* a
     Attachment* current = apAvObj->attachment;
     if (current && current->owner != apAvObj)
         current->Attach(apAvObj);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_a13dde30_operator_call
 
@@ -3009,7 +3011,7 @@ extern "C" uint32_t bhkUtilFunctions_lambda_a13dde30_helper_func_cdecl(NiAVObjec
     if (q != nullptr && q->m_pkSceneObject != apAvObj) {
         q->SetSceneGraphObject(apAvObj);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_a13dde30_helper_func_cdecl
 
@@ -3669,7 +3671,7 @@ int BSTBTreePolicy_IterateNode_lambda_352b0f28(Node* apNode, void** arFunctor)
             r = BSTBTreePolicy_IterateNode_lambda_352b0f28(*kid, arFunctor);
         return r;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_352b0f28
 

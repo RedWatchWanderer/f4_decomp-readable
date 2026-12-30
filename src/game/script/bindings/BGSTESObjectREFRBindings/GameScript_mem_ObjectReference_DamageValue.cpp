@@ -931,7 +931,7 @@ namespace GameScript
                     }
 
                     float fCurrentValue = apSelf->GetActorValue(*arg1);
-                    apSelf->ModActorValue(static_cast<ACTOR_VALUE_MODIFIER>(2), *arg1, fValue);  // AVM_DAMAGE
+                    apSelf->ModActorValue(AVM_DAMAGE, *arg1, fValue);  // AVM_DAMAGE
 
                     if (arg1->QType() == ActorValue::CONDITION && fCurrentValue > 0.0f && apSelf->GetActorValue(*arg1) <= 0.0f && pActor)
                     {

@@ -11,6 +11,7 @@
 #include "shared/MemoryHeap.h"
 #include "types/UIMessageQueue.h"
 #include "types/UIMessage.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b34030
 namespace ns_GenericMenu_lambda_f831fef2_operator_call {
@@ -262,7 +263,7 @@ PipboyOpeningSequenceMenu* PipboyOpeningSequenceMenu::PipboyOpeningSequenceMenu_
     inputUserVtable = PipboyOpeningSequenceMenu_vftable_BSInputEventUser;
     if (!TES_bLoadingMenuOpen) {
         UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        queue->AddMessage(InterfaceStrings_QPipboyMenu(), 1);
+        queue->AddMessage(InterfaceStrings_QPipboyMenu(), UIMT_SHOW);
     }
     GenericMenu_dtor(this);
     if (flags & 1)

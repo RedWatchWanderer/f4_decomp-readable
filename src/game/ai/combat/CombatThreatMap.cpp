@@ -45,6 +45,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatThreatMap.h"
 #include "types/CombatObjectSaveLoadManager.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410a6260
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -2934,9 +2935,9 @@ uint32_t CombatThreatMap_lambda_1556aa87_operator_call(NodeRef* a_this, Node* ar
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatThreatMap_lambda_1556aa87_operator_call
 
@@ -2964,9 +2965,9 @@ uint32_t CombatThreatMap_lambda_f38caf01_operator_call(NodeRef* a_this, Node* ar
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatThreatMap_lambda_f38caf01_operator_call
 
@@ -3650,7 +3651,7 @@ extern "C" int CombatThreatMap_lambda_382bbbf8_operator_call(void** self, uint32
     void* inner = *self;
     BGSSaveGameBuffer_SaveFormID(*static_cast<void**>(inner), *ithreatID, 0);
     CombatObjectT_Save_CombatObject(*static_cast<void**>(*self), *spthreat);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatThreatMap_lambda_382bbbf8_operator_call
 

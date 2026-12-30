@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/MemoryHeap.h"
+#include "enums/Scaleform_GFx.h"
 
 // @f4 0x1422fe4d0
 namespace ns_Scaleform_Render_TextLayout_Builder_dtor {
@@ -1749,7 +1750,7 @@ void StaticTextDef::Read(LoadProcess* p, TagType tagType)
             }
             if (hasColor)
             {
-                if (tagType == 11)
+                if (tagType == ::Scaleform::GFx::Tag_DefineText)
                 {
                     in->ReadRgb(&color);
                 }

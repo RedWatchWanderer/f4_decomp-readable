@@ -12,6 +12,7 @@
 #include "types/TESObject.h"
 #include "types/ExtraDataList.h"
 #include "types/TESContainer.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140a90060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -189,9 +190,9 @@ public:
 // src: PC_PDB_2019 0x140a90060
 HUDQuickContainerDataModel::~HUDQuickContainerDataModel() {
   if (BSTSingletonSDMBase_pinstanceS_ControlMap && QuickContainerState.QHasValue()) {
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 25);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_QUICKCONTAINERMENU);
     if (QuickContainerState.ButtonName.QLength())
-      ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 28);
+      ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_QUICKCONTAINERMENU_PERK);
   }
   BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuMode.UnregisterSink(this);
   if (BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent)

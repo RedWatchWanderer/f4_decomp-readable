@@ -57,6 +57,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "types/CombatAcquireObject.h"
 #include "types/CombatBehaviorContextAcquireObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410cc580
 namespace ns_CombatAcquireObject_IsValid {
@@ -2967,7 +2968,7 @@ int CombatBehaviorAcquire_lambda_e7075648_operator_call(Closure* apThis, int, co
     if (spref.m_pObject) {
         return CombatBehaviorAcquire_lambda_0a74d5cb_operator_call(apThis->pOwner, spref.m_pObject);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_e7075648_operator_call
 

@@ -12,6 +12,7 @@
 #include "shared/VtableObject.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/BSTDerivedCreator.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x14077b570
 namespace ns_PathingRequest_ctor {
@@ -65,7 +66,7 @@ int PathingRequest_GetType()
 {
     if (icrc_PathingRequest == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequest, "PathingRequest", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequest, "PathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequest;
 }
@@ -80,7 +81,7 @@ int PathingRequest_GetClassType()
 {
     if (icrc_PathingRequest == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequest, "PathingRequest", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequest, "PathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequest;
 }
@@ -476,7 +477,7 @@ int atexit_atonexit(void (*cleanup)());
 void init_autoRegisterPathingRequest()
 {
     if (icrc_PathingRequest == 0)
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequest, "PathingRequest", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequest, "PathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
 
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequest(&autoRegisterPathingRequest, icrc_PathingRequest);
     atexit_atonexit(atexit_autoRegisterPathingRequest);

@@ -27,6 +27,7 @@
 #include "types/CombatInventory.h"
 #include "types/CombatThreatMap.h"
 #include "types/BSNavmesh.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x141108670
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -647,7 +648,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
           continue;
         if (!(member->pCombatController &&
               controller->pCombatState->bTarget360LOS) &&
-            !Actor_Request360LOS(member, sptarget.actor, 1))
+            !Actor_Request360LOS(member, sptarget.actor, DETECTION_PRIORITY_VERY_LOW))
           continue;
         if (!CombatController_CheckMovement_BGSWorldLocation(GetController(), memberWorldLoc, 0))
           continue;

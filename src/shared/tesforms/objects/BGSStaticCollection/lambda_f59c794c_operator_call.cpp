@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "types/BSMeshCombiner.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/ENUM_LOD_MULT.h"
 
 // Scene graph
 
@@ -154,7 +155,7 @@ struct ModelArgs {
   unsigned uiLoadLevel;
   bool bPrepareAfterLoad : 1, bFaceGenModel : 1, bUseErrorMarker : 1,
       bPerformProcess : 1, bCreateFadeNode : 1, bLoadTextures : 1;
-  ModelArgs() : eLODFadeMult(static_cast<ENUM_LOD_MULT>(0)), uiLoadLevel(0) {
+  ModelArgs() : eLODFadeMult(LOD_MULT_NONE), uiLoadLevel(0) {
     bPrepareAfterLoad = 1;
     bFaceGenModel = 0;
     bUseErrorMarker = 1;

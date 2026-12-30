@@ -42,6 +42,8 @@
 #include "types/BGSParticleObjectCloneTask.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "enums/BSContainer.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x140734370
 namespace ns_BSTempEffectParticle_lambda_3917b636_operator_call {
@@ -2183,7 +2185,7 @@ int Node::BSTBTreePolicy_IterateNode_NiAVObject(Visitor** arFunctor)
         result = (*c)->BSTBTreePolicy_IterateNode_NiAVObject(arFunctor);
     return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_NiAVObject
 
@@ -2683,7 +2685,7 @@ public:
 // Returns the constant 4 for this class.
 uint32_t BSTempEffectParticle::GetType()
 {
-    return 4;
+    return TEMP_EFFECT_PARTICLE;
 }
 }   // namespace ns_BSTempEffectParticle_GetType
 

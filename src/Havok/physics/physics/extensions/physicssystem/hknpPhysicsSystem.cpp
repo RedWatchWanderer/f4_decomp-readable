@@ -4452,7 +4452,7 @@ hknpMotionProperties* hkArray_hknpMotionProperties_hkContainerHeapAllocator_expa
         float scale = real_3f800000;
         float gravity = real_411cf5c3;
         entry->unk00 = 0;
-        hknpMotionProperties_setPreset(entry, 1, gravity, scale);
+        hknpMotionProperties_setPreset(entry, hknpMotionPropertiesId::PRESET_DYNAMIC, gravity, scale);
     }
 
     return array->data + array->size++;

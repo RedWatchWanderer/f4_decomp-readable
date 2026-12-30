@@ -28,6 +28,7 @@
 #include "types/hclTransformSet.h"
 #include "types/hclTransformSetUsage.h"
 #include "types/hclAction.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141da5d80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1082,7 +1083,7 @@ int32_t BSClothExtraData_lambda_044ceb00_operator_call(Ctx* ctx, void* pclothDat
         new (dst) Entry(*src);
     }
     arr->m_size++;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSClothExtraData_lambda_044ceb00_operator_call
 
@@ -1182,7 +1183,7 @@ int32_t BSClothExtraData_lambda_aad48b3b_operator_call(Ctx* ctx, void* pskeleton
         new (dst) Entry(*src);
     }
     arr->m_size++;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSClothExtraData_lambda_aad48b3b_operator_call
 

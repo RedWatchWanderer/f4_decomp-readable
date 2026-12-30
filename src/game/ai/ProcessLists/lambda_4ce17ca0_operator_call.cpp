@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "enums/BSContainer.h"
 typedef uint64_t vfunc_t(...);
 
 class ChunkedQueue;
@@ -32,5 +33,5 @@ uint64_t ProcessLists_lambda_4ce17ca0_operator_call(uint64_t *self,int64_t *aspP
             (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }

@@ -21,6 +21,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/ScatterEntry.h"
 #include "types/TeleportPath.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140288920
 namespace ns_QuestPathingRequest_ctor {
@@ -71,7 +72,7 @@ int QuestPathingRequest_GetType()
 {
     if (crc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "QuestPathingRequest", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "QuestPathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return crc;
 }
@@ -86,7 +87,7 @@ int QuestPathingRequest_GetClassType()
 {
     if (crc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "QuestPathingRequest", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "QuestPathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return crc;
 }
@@ -2060,7 +2061,7 @@ void init_autoRegisterQuestPathingRequest()
 {
     if (crc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "QuestPathingRequest", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "QuestPathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_QuestPathingRequest(autoRegisterQuestPathingRequest, crc);
     atexit_atonexit(atexit_autoRegisterQuestPathingRequest);

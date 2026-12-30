@@ -22,6 +22,8 @@
 #include "shared/TableEntry.h"
 #include "BSTEventSource.h"
 #include "TESForm.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x141474910
 namespace ns_GameScript_TrackedStatsEventHandler_ctor {
@@ -579,7 +581,7 @@ uint32_t TrackedStatsEventHandler::ProcessEvent(const TrackedStatsEvent* aEvt, v
     BSAutoLock guard(&lock);
     Context context = { aEvt, this };
     table.GameScript_GetFromMapCallAndClear_lambda_a46d6316(aEvt, &context);
-    return 0;
+    return Continue;
 }
 
 }
@@ -1024,7 +1026,7 @@ extern "C" int BGSGameScriptTrackedStatsEventHandler_lambda_1c5c8b85_operator_ca
     if (result != 0) {
         DispatchTrackedStatsEvent(aObj, self->data, self->size, self->items);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_1c5c8b85_operator_call
 
@@ -1340,7 +1342,7 @@ extern "C" int BGSGameScriptTrackedStatsEventHandler_lambda_81cde729_operator_ca
         BSTArray_ConditionalRemove_lambda_ef217828(p, &local, 1);
         *arRemove = (*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*aspList) + 0x18) == 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_81cde729_operator_call
 
@@ -1416,9 +1418,9 @@ uint32_t BGSGameScriptTrackedStatsEventHandler_lambda_0fa7dd75_operator_call(uin
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(aspList);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
         GameScript_Internal_StatsEventList_DumpEventInformationToLog(value7, (value5 != 0) ? value5 : reinterpret_cast<uintptr_t>(str_empty), callResult1, value8, value6, value4);
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_0fa7dd75_operator_call
 

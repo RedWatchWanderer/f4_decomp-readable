@@ -25,6 +25,7 @@
 #include "shared/BSGFxShaderFXTarget.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "types/BGSSoundOutput.h"
+#include "enums/TESAudio.h"
 
 // @f4 0x140b81e90
 namespace ns_HolotapeDataManager_SetHolotapeData {
@@ -1626,7 +1627,7 @@ Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* apArg1)
         result->me0 = TerminalHolotapeMenu_vftable;
         void* result3 = InterfaceStrings_QTerminalMenu();
         BSFixedString_operator_assign(&result->m48, result3);
-        TESAudio_ActivateCategoryDucking(0);
+        TESAudio_ActivateCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
         TerminalMenuUtils_PlayHolotapeMovie(result->m40);
     }
     return result;

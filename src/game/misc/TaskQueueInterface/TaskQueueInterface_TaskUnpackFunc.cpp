@@ -13,6 +13,10 @@
 #include "types/Hazard.h"
 #include "types/BGSHeadPart.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "types/ActionInput.h"
 // src: PC_PDB_2019 bsmain/bspointerhandle.h: the handle constructors and the handle smart pointer.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21,5> > : public BSUntypedPointerHandle<21,5>
 {
@@ -1336,10 +1340,10 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 				if (!topic || field<U8>(topic,0x1a)!=0x4f)
 					topic = 0;
 			}
-			if (BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller,7,118,pPlayer_2,spactor,0,0,0) &&
+			if (BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller,DT_MISCELLANEOUS,DST_MISC_GREETING,pPlayer_2,spactor,0,0,0) &&
 					(!topic || field<U16>(field<Obj>(topic,0x20),0x32)==0x58)) {
 				Obj process = field<Obj>(pPlayer_2,0x300);
-				if (!AIProcess_ProcessGreet_DIALOGUE_TYPE(process,pPlayer_2,7,118,spactor,0,false,false,false,false))
+				if (!AIProcess_ProcessGreet_DIALOGUE_TYPE(process,pPlayer_2,DT_MISCELLANEOUS,DST_MISC_GREETING,spactor,0,false,false,false,false))
 					Actor_StartGreetingPlayer(spactor,topic,false);
 			} else Actor_StartGreetingPlayer(spactor,0,false);
 		}
@@ -1517,12 +1521,12 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	}
 	case 100: PlayerCharacter_PassTime(pPlayer_2,100,arTask.pTaskDataA[1].bData); break;
 	case 101:
-		if (BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager,0x100) && PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls,arTask.pTaskDataA[1].uiData,2))
+		if (BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager,0x100) && PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls,arTask.pTaskDataA[1].uiData,ActionInput::AP_TRY))
 			PipboyManager_OnPipboyOpenAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 		else PipboyManager_OnPipboyOpenAnimFailed(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 		break;
 	case 102:
-		if (PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls,0x7c,2)) PipboyManager_OnPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager);
+		if (PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls,DO_ACTION_PIPBOY_CLOSE,ActionInput::AP_TRY)) PipboyManager_OnPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 		else PipboyManager_OnPipboyCloseAnimFailed(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 		break;
 	case 103: PlayerCharacter_TogglePipboyLight(pPlayer_2); break;

@@ -12,6 +12,7 @@
 #include <string.h>
 #include "shared/SmallFunctor.h"
 #include "shared/Vector3.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x14093eda0
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2 {
@@ -27393,7 +27394,7 @@ void CombatMathUtilities_InitializeShape_AABB(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_AABB;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_AABB;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;
@@ -27444,7 +27445,7 @@ void CombatMathUtilities_InitializeShape_Box(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Box;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Box;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Box;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Box;
@@ -27495,7 +27496,7 @@ void CombatMathUtilities_InitializeShape_Capsule(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Capsule;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Capsule;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule;
@@ -27546,7 +27547,7 @@ void CombatMathUtilities_InitializeShape_Cone(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Cone;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Cone;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone;
@@ -27597,7 +27598,7 @@ void CombatMathUtilities_InitializeShape_HalfSpace(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_HalfSpace;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace;
@@ -27648,7 +27649,7 @@ void CombatMathUtilities_InitializeShape_Point(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Point;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Point;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Point;
@@ -27699,7 +27700,7 @@ void CombatMathUtilities_InitializeShape_Sphere(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Sphere;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Sphere;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere;
@@ -27808,7 +27809,7 @@ void CombatMathUtilities_InitializeShape_Box_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Box_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Box_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Box_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2;
@@ -27859,7 +27860,7 @@ void CombatMathUtilities_InitializeShape_Capsule_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Capsule;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Capsule_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2;
@@ -27910,7 +27911,7 @@ void CombatMathUtilities_InitializeShape_Cone_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Cone;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Cone_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2;
@@ -27961,7 +27962,7 @@ void CombatMathUtilities_InitializeShape_HalfSpace_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_HalfSpace_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2;
@@ -28012,7 +28013,7 @@ void CombatMathUtilities_InitializeShape_Point_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Point;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Point_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Point_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2;
@@ -28063,7 +28064,7 @@ void CombatMathUtilities_InitializeShape_Sphere_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Sphere;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Sphere_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere_2;
@@ -28114,7 +28115,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB(void* apName)
     CombatMathUtilities_InitDispatchTable_AABB_Box();
     CombatMathUtilities_InitDispatchTable_AABB_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_AABB;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_AABB;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_AABB;
@@ -28165,7 +28166,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Box(void* apName)
     CombatMathUtilities_InitDispatchTable_Box();
     CombatMathUtilities_InitDispatchTable_Box_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Box;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Box;
@@ -28216,7 +28217,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule(void* apNam
     CombatMathUtilities_InitDispatchTable_Capsule_Box();
     CombatMathUtilities_InitDispatchTable_Capsule_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Capsule;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_Capsule;
@@ -28267,7 +28268,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone(void* apName)
     CombatMathUtilities_InitDispatchTable_Cone_Box();
     CombatMathUtilities_InitDispatchTable_Cone_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Cone;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone;
@@ -28321,7 +28322,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace(void* apN
     CombatMathUtilities_InitDispatchTable_HalfSpace();
 
     DispatchTable* table = (DispatchTable*)((char*)CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType * sizeof(DispatchTable));
-    BSCRC32_GenerateCRC_char_ForceCaseMode(table, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(table, apName, BSCRC32::FORCE_CASE_NONE, 0);
 
     table->unk08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace;
     table->unk10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_HalfSpace;
@@ -28373,7 +28374,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Point(void* apName)
     CombatMathUtilities_InitDispatchTable_Point_Box();
     CombatMathUtilities_InitDispatchTable_Point_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Point;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point;
@@ -28424,7 +28425,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere(void* apName
     CombatMathUtilities_InitDispatchTable_Sphere_Box();
     CombatMathUtilities_InitDispatchTable_Sphere_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, BSCRC32::FORCE_CASE_NONE, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Sphere;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere;
@@ -28500,7 +28501,7 @@ void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* a
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2();
 
     TechniqueEntry* swept = &CombatMathUtilities_pShapeDataArray[CombatMathUtilities_ShapeT_uiShapeType_AABB];
-    BSCRC32_GenerateCRC_char_ForceCaseMode(swept, psweptName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(swept, psweptName, BSCRC32::FORCE_CASE_NONE, 0);
     swept->unk08 = CombatMathUtilities_GetShapeLocation_SweptShape_AABB_2;
     swept->unk10 = CombatMathUtilities_SetShapeLocation_AABB_2;
     swept->unk18 = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2;
@@ -28519,7 +28520,7 @@ void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* a
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace();
 
     TechniqueEntry* swept2x = &CombatMathUtilities_pShapeDataArray[CombatMathUtilities_ShapeT_uiShapeType_AABB_2];
-    BSCRC32_GenerateCRC_char_ForceCaseMode(swept2x, psweptName2, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(swept2x, psweptName2, BSCRC32::FORCE_CASE_NONE, 0);
     swept2x->unk08 = CombatMathUtilities_GetShapeLocation_SweptShape_AABB;
     swept2x->unk10 = CombatMathUtilities_SetShapeLocation_AABB;
     swept2x->unk18 = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;

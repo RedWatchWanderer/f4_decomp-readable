@@ -37,6 +37,7 @@
 #include "types/NiNode.h"
 #include "types/NiUpdateData.h"
 #include "types/NiCollisionObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1403ad0e0
 namespace ns_TESObjectCELL_Load {
@@ -1606,17 +1607,17 @@ int CELLJobs_TransUpdateFunctor_operator_call(TransUpdateFunctor* this_, NiAVObj
                 {
                     apObject->UpdateRigidDownwardPass(rUpdateData, 0);
                     apObject->IsParticlesGeom();
-                    return 1;
+                    return BSContainer::Continue;
                 }
                 apObject->UpdateSelectedDownwardPass(rUpdateData, 0);
             }
             apObject->IsParticlesGeom();
-            return 1;
+            return BSContainer::Continue;
         }
         if (update)
             apObject->UpdateTransformAndBounds(this_->rUpdateData);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CELLJobs_TransUpdateFunctor_operator_call
 

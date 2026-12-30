@@ -41,6 +41,8 @@
 #include "types/BGSPerk.h"
 #include "types/BGSPickupPutdownSounds.h"
 #include "types/TESDescription.h"
+#include "enums/BSContainer.h"
+#include "enums/LeveledListAllBelowForce.h"
 
 // @f4 0x1402e74c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -174,7 +176,7 @@ int BGSConstructibleObject_lambda_8070c6ed_operator_call(CheckAll* state, Unused
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructibleObject_lambda_8070c6ed_operator_call
 
@@ -1637,7 +1639,7 @@ uint32_t __cdecl SetFormFlagOne::Invoke(TESForm* apCreatedListItem)
     if (apCreatedListItem) {
         apCreatedListItem->SetInGameFormFlags(1, true);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructibleObject_lambda_a1d85e8c_helper_func_cdecl
 
@@ -1713,7 +1715,7 @@ BSContainer::ForEachResult Lambda::BGSConstructibleObject_lambda_8bb27b98_operat
             level,
             (unsigned short)auiValue,
             &calcedobjA,
-            0,
+            DEFAULT,
             false,
             0,
             0);
@@ -1806,7 +1808,7 @@ struct ComponentCheckClosure {
 uint32_t ComponentCheckClosure::BGSConstructibleObject_lambda_b5ffa131_operator_call(void* apForm, unsigned auiCount) {
     unsigned count = GetWorkshopComponentCount(*flag, auiCount);
     *result = ListHasItem(owner, apForm, count, *extra, 0, *other) && *result;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructibleObject_lambda_b5ffa131_operator_call
 
@@ -3305,7 +3307,7 @@ void KeywordIndexRecord::BGSTypedKeywordValue_9_Load(uint32_t a_formID, TESFile*
         keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(formID));
     }
     if (keyword) {
-        index = BGSKeyword_GetIndexForTypedKeyword(keyword, 9);
+        index = BGSKeyword_GetIndexForTypedKeyword(keyword, BGSKeyword::RecipeFilter);
     }
 }
 }   // namespace ns_BGSTypedKeywordValue_9_Load

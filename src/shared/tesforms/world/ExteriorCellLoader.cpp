@@ -36,6 +36,9 @@
 #include "types/TESObjectCELL.h"
 #include "types/NiNode.h"
 #include "types/TESObjectLAND.h"
+#include "enums/BSContainer.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "types/Sky.h"
 
 // @f4 0x140391250
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -390,7 +393,7 @@ void CellLoaderTask::Run()
         if ((CellData.pCell->flags & 1) == 0)
         {
             Sky* pSky = tes_2->pSky;
-            if (pSky->eMode <= 1u)
+            if (pSky->eMode <= ::Sky::SM_INTERIOR)
             {
                 NiPoint3 loc(static_cast<float>(CellData.iX), static_cast<float>(CellData.iY), 0.0f);
                 pSky->Preload(CellData.pCell, loc);
@@ -979,7 +982,7 @@ extern void ExteriorCellLoader_QueueCellLoad(void *owner, uint32_t mode, void *o
 // src: reasoned forwarding with the default mode, extra value and delivery option.
 void DispatchDefaultObjectRequest(void *owner, void *object, uint16_t kind,
                                   uint16_t subtype, uint8_t options) {
-  ExteriorCellLoader_QueueCellLoad(owner, 0, object, kind, subtype, options, 0, false);
+  ExteriorCellLoader_QueueCellLoad(owner, 0, object, kind, subtype, options, IO_TASK_PRIORITY_CRITICAL, false);
 }
 
 // @f4 0x140392290
@@ -1069,7 +1072,7 @@ struct ExteriorCellLoader
 void ExteriorCellLoader::FinishLoadingAllQueuedCells()
 {
     while ((QueuedCellMap_uiSize - QueuedCellMap_uiFree) != 0)
-        IOManager_LoadQueuedPriority(pIOManager_2, 0);
+        IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_CRITICAL);
 }
 }   // namespace ns_ExteriorCellLoader_FinishLoadingAllQueuedCells
 
@@ -1607,7 +1610,7 @@ extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* self, void
     }
     bool r = IOManager_TryCancelTask(pIOManager_2, *arspTask, 0);
     *arbRemove = r;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_8599f87e_operator_call
 
@@ -1624,7 +1627,7 @@ uint32_t RecordTaskCompletion(void *context, void **arspTask, bool *arbRemove) {
   if (dependency)
     IOManager_TryCancelTask(pIOManager_2, dependency, false);
   *arbRemove = IOManager_TryCancelTask(pIOManager_2, *arspTask, false);
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_8599f87e_helper_func_cdecl
 
@@ -1643,7 +1646,7 @@ void IOManager_CancelTask(unsigned __int64, unsigned __int64, unsigned int);
 unsigned int ExteriorCellLoader_lambda_390961f0_operator_call(void*, void*, Arg2* arspTask)
 {
 	IOManager_CancelTask(pIOManager_2, arspTask->u0, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_390961f0_operator_call
 
@@ -1662,7 +1665,7 @@ void IOManager_CancelTask(unsigned __int64, unsigned __int64, unsigned int);
 unsigned int ExteriorCellLoader_lambda_390961f0_helper_func_cdecl(void*, Arg1* arspTask)
 {
 	IOManager_CancelTask(pIOManager_2, arspTask->u0, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_390961f0_helper_func_cdecl
 
@@ -1927,7 +1930,7 @@ uint32_t LinkedDoors::ExteriorCellLoader_lambda_67051cf4_operator_call(void*, BS
         }
         pRef->DecRefCount();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_67051cf4_operator_call
 

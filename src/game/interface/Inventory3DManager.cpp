@@ -68,6 +68,9 @@
 #include "types/NiRTTI.h"
 #include "types/BSInputDeviceManager.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x141289b70
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -1852,7 +1855,7 @@ bool Inventory3DManager_ShouldHandleEvent(Inventory3DManager* manager, InputEven
     }
     const BSFixedString* control = UserEvents_QRightStick();
     if (*reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == *reinterpret_cast<const void* const*>(control) ||
-        (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && apEvent->eEventType <= 1)) {
+        (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && apEvent->eEventType <= IET_MOUSE_MOVE)) {
         return true;
     }
     return false;
@@ -2890,7 +2893,7 @@ struct Object
 int Inventory3DManager_lambda_97904d57_operator_call(void* context, void* const& arspObj, Object* apParent)
 {
     apParent->unknown1d0(arspObj, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_97904d57_operator_call
 
@@ -2962,7 +2965,7 @@ struct NiNode
 int Inventory3DManager_lambda_97904d57_helper_func_cdecl(const uint64_t& arspObj, NiNode* apParent)
 {
     apParent->AttachChild(arspObj, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_97904d57_helper_func_cdecl
 
@@ -3044,7 +3047,7 @@ __int64 __fastcall Inventory3DManager_lambda_c6c95ac0_operator_call(SceneGraphVi
         }
         if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), str_TritiumDot) == nullptr
             && BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), str_ScreenGlowEffect) == nullptr)
-            return 0;
+            return BSVisit::Continue;
     }
 
 add_entry:
@@ -3062,7 +3065,7 @@ add_entry:
     if (_InterlockedDecrement(&apObject->m_uiRefCount) == 0)
         ((void (__fastcall*)(NiAVObject*))(*(void***)apObject)[0x08 / 8])(apObject);
 
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_c6c95ac0_operator_call
 
@@ -3147,7 +3150,7 @@ struct NiNode
 int Inventory3DManager_lambda_e25afece_helper_func_cdecl(void* const& arspObj, NiNode* apParent)
 {
     apParent->unknown1e8(arspObj);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_e25afece_helper_func_cdecl
 
@@ -3219,7 +3222,7 @@ struct Object
 int Inventory3DManager_lambda_91954997_operator_call(void* context, void* const& arspObj, Object* apParent)
 {
     apParent->unknown1d0(arspObj, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_91954997_operator_call
 
@@ -3291,7 +3294,7 @@ struct NiNode
 int Inventory3DManager_lambda_91954997_helper_func_cdecl(const uint64_t& arspObj, NiNode* apParent)
 {
     apParent->AttachChild(arspObj, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_91954997_helper_func_cdecl
 
@@ -3319,7 +3322,7 @@ extern "C" int Inventory3DManager_lambda_130e467d_operator_call(void* self, Cls*
         }
         *(reinterpret_cast<uint8_t*>(result) + 0x4d) = cl;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_130e467d_operator_call
 
@@ -3347,7 +3350,7 @@ extern "C" int Inventory3DManager_lambda_130e467d_helper_func_cdecl(Inventory3DM
         }
         result[0x4d] = flag;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_130e467d_helper_func_cdecl
 
@@ -3507,7 +3510,7 @@ int QueueFirstPersonModel::Inventory3DManager_lambda_69226b11_operator_call(TESF
         BSFixedString_dtor(&emptyName);
     }
     TESModel_dtor(&firstPersonModModel);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_69226b11_operator_call
 
@@ -7043,7 +7046,7 @@ extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_130e467d_operator_ca
         }
         result[0x4d] = cl;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_130e467d_operator_call
 

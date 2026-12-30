@@ -25,6 +25,9 @@
 #include "types/BGSSceneActionConversationBase.h"
 #include "types/ExtraDataList.h"
 #include "types/MemoryManager.h"
+#include "enums/BSContainer.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/SCENE_ACTION_TYPE.h"
 
 // @f4 0x1402c40d0
 namespace ns_BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call {
@@ -349,7 +352,7 @@ class BGSSceneActionPlayerDialogue;
 
 unsigned int BGSSceneActionPlayerDialogue_GetActionType(const BGSSceneActionPlayerDialogue*)
 {
-    return 0x3u;
+    return SAT_PLAYER_DIALOGUE;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_GetActionType
 
@@ -773,7 +776,7 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
             {
                 LocalBGSKeyword* keyword = self->keywords40[response];
                 int subtype = keyword ? 0 : 2;
-                TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, subtype,
+                TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, subtype,
                     (TESObjectREFR*)pPlayer_2, target, 0, 0, keyword);
                 if (info)
                     result = info->pParentTopic;
@@ -786,7 +789,7 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
             if ((self->flags & BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[response + 4]) != 0)
             {
                 int subtype = self->keywordsB8[response] ? 0 : 2;
-                TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, subtype,
+                TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, subtype,
                     (TESObjectREFR*)pPlayer_2, target, 0, 0, 0);
                 if (info)
                     result = info->pParentTopic;
@@ -863,7 +866,7 @@ int BGSSceneActionPlayerDialogue_ResetSpeechChallengeTopicInfosFunctor_operator_
     {
         TESTopic_ResetChallengeInfos(apTopic, apTopic);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_ResetSpeechChallengeTopicInfosFunctor_operator_call
 
@@ -918,7 +921,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionPlayerDialogue_lambda_28c40d9a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_lambda_28c40d9a_operator_call
 
@@ -931,7 +934,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionPlayerDialogue_lambda_c43562b3_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_lambda_c43562b3_operator_call
 
@@ -1244,7 +1247,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_lambda_4978c533_operator_call
 
@@ -1256,7 +1259,7 @@ int BGSSceneActionPlayerDialogue_lambda_80353a6a_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_lambda_80353a6a_operator_call
 
@@ -1277,7 +1280,7 @@ int BGSSceneActionPlayerDialogue_lambda_77e06a6f_operator_call(TypeMatcher* matc
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_lambda_77e06a6f_operator_call
 
@@ -1308,7 +1311,7 @@ int BGSSceneActionConversationBase::BGSSceneActionConversationBase_ForEachRespon
             ++i;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionConversationBase_ForEachResponseTopic
 

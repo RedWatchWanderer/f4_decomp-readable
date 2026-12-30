@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "types/hkbEventPayload.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ef5fb0
 namespace ns_hkbTimerModifier_ctor {
@@ -32,7 +33,7 @@ extern unsigned char hkbTimerModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int) throw();
 void* hkbTimerModifier_ctor(hkbTimerModifier* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0x59);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_TIMER_MODIFIER);
     apArg1->m50 = 1;
     (&apArg1->m0)[0] = hkbTimerModifier_vftable;
     (&apArg1->m58)[0] = 0;

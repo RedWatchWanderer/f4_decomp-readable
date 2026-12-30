@@ -62,6 +62,7 @@
 #include "types/BGSPrimitive.h"
 #include "types/INSTANCE_FILTER.h"
 #include "types/SummonPlacementEffect.h"
+#include "enums/SOUND_LEVEL.h"
 
 // @f4 0x140c85af0
 namespace ns_SummonCreatureEffect_DoSummon {
@@ -275,7 +276,7 @@ void SummonCreatureEffect::DoSummon() {
             Actor_ChangeProcessLevel_bool(actor, bdeleteCreature, false, false);
             BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, actor, owner);
             if (AIProcess* process = owner->pCurrentProcess)
-                AIProcess_SetActorsDetectionEvent(process, owner, AppearLocation, AiFormulas_GetSoundLevelValue(0, 1.0f), actor);
+                AIProcess_SetActorsDetectionEvent(process, owner, AppearLocation, AiFormulas_GetSoundLevelValue(SOUND_LEVEL_LOUD, 1.0f), actor);
             if (bdeleteCreature) {
                 ObjectRefHandle handle;
                 DeferredDeleter_Add_BSPointerHandle(actor->GetHandle(&handle));

@@ -35,6 +35,7 @@
 #include "types/ConstructFormData.h"
 #include "types/TESObjectCELL.h"
 #include "types/UnloadedRefData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140176400
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_3917b636_operator_call {
@@ -1377,7 +1378,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSConstructFormsInAllFilesMap_lambda_5cd39af8_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructFormsInAllFilesMap_lambda_5cd39af8_operator_call
 
@@ -1390,7 +1391,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSConstructFormsInAllFilesMap_lambda_404f0cfd_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructFormsInAllFilesMap_lambda_404f0cfd_operator_call
 
@@ -1447,10 +1448,10 @@ uint32_t CallInitItem(const ConstructFormData* arFormData)
     const uint64_t value1 = reinterpret_cast<uint64_t>(arFormData->pForm);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
     if ((static_cast<uint8_t>((value2 >> 3)) & 1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESForm_InitItem(value1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CallInitItem
 
@@ -1573,7 +1574,7 @@ int BGSConstructFormsInAllFilesMap_lambda_ae8c45bd_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructFormsInAllFilesMap_lambda_ae8c45bd_operator_call
 
@@ -1594,7 +1595,7 @@ int BGSConstructFormsInAllFilesMap_lambda_05e086ff_operator_call(TypeMatcher* ma
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructFormsInAllFilesMap_lambda_05e086ff_operator_call
 
@@ -1799,7 +1800,7 @@ uint32_t BSTArray_ForEach_InitReconstructedFormFunctor(const ElementArray* array
     }
     for (Element* element = first; element != last; ++element)
         BGSConstructFormsInAllFilesMap_InitConstructedForm(element, *functor);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_InitReconstructedFormFunctor
 
@@ -4577,7 +4578,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructCellBlocksMap(
 	}
 	MemoryManager_Instance_cbuffer.Deallocate(apArg2, false);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructCellBlocksMap
 
@@ -4608,7 +4609,7 @@ __int64 HashMapDeleter_BGSConstructCellSubBlocksMap_operator(void* deleter, cons
             MemoryManager_UpdateInitState(reinterpret_cast<char*>(MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return ::BSContainer::Continue;
 }
 }  // namespace BSContainer
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructCellSubBlocksMap
@@ -4627,14 +4628,14 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 int BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap(void* self, void* a2, unsigned char* apItem)
 {
     if (!apItem)
-        return 1;
+        return BSContainer::Continue;
     unsigned char scratch;
     BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(apItem + 8, &scratch, true);
     BSTScatterTableBase_dtor_BGSConstructFormsMap(apItem + 8);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap
 
@@ -4663,7 +4664,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap(void*
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap
 
@@ -4686,7 +4687,7 @@ int BSContainer_HashMapDeleter_operator_call_TESFile(void* apArg1, void* apArg2,
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_TESFile
 
@@ -4706,7 +4707,7 @@ unsigned int ConstructFormsFunctor_operator_call(Object* apThis, unsigned __int6
 {
 	unsigned __int64 threadSafeFile = TESFile_GetThreadSafeFile(apFile, 0x4000);
 	BGSConstructFormsInFileMap_ConstructForms(apMap, threadSafeFile, apThis->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ConstructFormsFunctor_operator_call
 
@@ -4719,7 +4720,7 @@ void BGSConstructFormsInAllFilesMap_InitConstructedForm(Arg* arg, uint8_t key);
 int InitReconstructedFormFunctor_operator_call(const uint8_t* key, Arg* arFormData)
 {
     BGSConstructFormsInAllFilesMap_InitConstructedForm(arFormData, *key);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InitReconstructedFormFunctor_operator_call
 

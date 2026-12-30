@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string.h>
+#include "enums/Scaleform_Render_StrokerTypes.h"
 
 // @f4 0x1423898a0
 namespace ns_Scaleform_Render_StrokerAA_ctor {
@@ -2513,7 +2514,7 @@ void StrokerAA::calcBevelJoin(const StrokeVertex* v1, const WidthsType* w, const
         float solidX = Interpolate(v1->x, edgeX, w->ratio[1]);
         float solidY = Interpolate(v1->y, edgeY, w->ratio[1]);
         unsigned core;
-        if (lineJoin == 0) {
+        if (lineJoin == Scaleform::Render::StrokerTypes::MiterJoin) {
             float inner = p->solidDistance[0];
             float span = Span(p->solidLength[0], inner);
             float excess = w->aaLimit[0] - inner - w->aaWidth[0] + w->solidWidth[0];
@@ -2576,7 +2577,7 @@ void StrokerAA::calcBevelJoin(const StrokeVertex* v1, const WidthsType* w, const
         }
         if (w->aaWidth[0] - p->solidDistance[1] > tolerance * 0.25f * 0.25f) {
             if (w->separateStyles) {
-                if (lineJoin == 0) {
+                if (lineJoin == Scaleform::Render::StrokerTypes::MiterJoin) {
                     float startX = (v1->x - p->side[0].nextSolid.x);
                     float startY = (v1->y - p->side[0].nextSolid.y);
                     core = Scaleform_Render_StrokerAA_addVertex(this,
@@ -2616,7 +2617,7 @@ void StrokerAA::calcBevelJoin(const StrokeVertex* v1, const WidthsType* w, const
         float solidX = Interpolate(v1->x, edgeX, w->ratio[0]);
         float solidY = Interpolate(v1->y, edgeY, w->ratio[0]);
         unsigned core;
-        if (lineJoin == 0) {
+        if (lineJoin == Scaleform::Render::StrokerTypes::MiterJoin) {
             float inner = p->solidDistance[2];
             float span = Span(p->solidLength[1], inner);
             float excess = w->aaLimit[1] - inner - w->aaWidth[1] + w->solidWidth[1];
@@ -2679,7 +2680,7 @@ void StrokerAA::calcBevelJoin(const StrokeVertex* v1, const WidthsType* w, const
         }
         if (w->aaWidth[1] - p->solidDistance[3] > tolerance * 0.25f * 0.25f) {
             if (w->separateStyles) {
-                if (lineJoin == 0) {
+                if (lineJoin == Scaleform::Render::StrokerTypes::MiterJoin) {
                     float startX = (p->side[1].nextSolid.x + v1->x);
                     float startY = (p->side[1].nextSolid.y + v1->y);
                     core = Scaleform_Render_StrokerAA_addVertex(this,
@@ -3474,7 +3475,7 @@ void StrokerAA::calcMiterJoin(const StrokeVertex& v1, const WidthsType& w,
         ay = p.f8c;
         x1 = (ax - v1.x) * w.f1c + v1.x;
         y1 = (ay - v1.y) * w.f1c + v1.y;
-        if (p.f98 > w.f2c && lineJoin <= 1)
+        if (p.f98 > w.f2c && lineJoin <= ::Scaleform::Render::StrokerTypes::MiterBevelJoin)
         {
             calcBevelJoin(v1, w, p, lineJoin);
             return;
@@ -3490,7 +3491,7 @@ void StrokerAA::calcMiterJoin(const StrokeVertex& v1, const WidthsType& w,
         by = p.f94;
         x2 = (bx - v1.x) * w.f20 + v1.x;
         y2 = (by - v1.y) * w.f20 + v1.y;
-        if (p.f9c > w.f30 && lineJoin <= 1)
+        if (p.f9c > w.f30 && lineJoin <= ::Scaleform::Render::StrokerTypes::MiterBevelJoin)
         {
             calcBevelJoin(v1, w, p, lineJoin);
             return;

@@ -15,6 +15,7 @@
 #include "types/BGSAction.h"
 #include "types/BSInputEnableManager.h"
 #include "types/BSTimer.h"
+#include "enums/ACTOR_SOUND_HANDLE.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 
@@ -669,7 +670,7 @@ void PlayerCharacter::Update(float afDelta) {
         } else {
             ActorFlags(this) &= ~0x1000000u;
             if (fVoiceTimer > 0.0f) {
-                if (!BSSoundHandle_IsValid(&AIProcess_GetSoundHandle(pCurrentProcess, 0)) || !BSSoundHandle_IsPlaying(&AIProcess_GetSoundHandle(pCurrentProcess, 0)))
+                if (!BSSoundHandle_IsValid(&AIProcess_GetSoundHandle(pCurrentProcess, ACTOR_SOUND_HANDLE_VOICE)) || !BSSoundHandle_IsPlaying(&AIProcess_GetSoundHandle(pCurrentProcess, ACTOR_SOUND_HANDLE_VOICE)))
                     fVoiceTimer = 0.0f;
             }
         }

@@ -47,6 +47,9 @@
 #include "NiPoint3.h"
 #include "NiPoint2.h"
 #include "types/BGSLocationRefType.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "types/MapMarker.h"
 
 // @f4 0x140c233f0
 namespace ns_PipboyMapData_lambda_3917b636_operator_call {
@@ -120,10 +123,10 @@ unsigned __int64 PipboyMapData::GetCustomMarker(unsigned int aeScope)
 	unsigned __int64 uResult = 0;
 	switch (aeScope)
 	{
-	case 0:
+	case MapMarker::MS_WORLD:
 		uResult = pWorldCustomMarker;
 		break;
-	case 1:
+	case MapMarker::MS_LOCAL:
 		uResult = pLocalCustomMarker;
 		break;
 	}
@@ -1039,7 +1042,7 @@ uint32_t PipboyMapData_ProcessEvent_PlayerUpdateEvent(char* self)
             PipboyMapData_UpdateCurrLocationNames((self - 0xA0));
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_PlayerUpdateEvent
 
@@ -1053,12 +1056,12 @@ extern "C" void* PipboyMapData_DoorMarkersKeySC;
 
 extern "C" int32_t PipboyMapData_ProcessEvent_BGSActorCellEvent(void* self, const BGSActorCellEvent* evt)
 {
-    if (evt->eType == 0) {
+    if (evt->eType == BGSActorCellEvent::ENTERING_CELL) {
         void* a = PipboyObject_GetMember_PipboyObject(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x40), &PipboyMapData_LocalMarkerKeySC);
         void* b = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(a, &PipboyMapData_DoorMarkersKeySC);
         PipboyMapData_PopulateDoors(reinterpret_cast<uint8_t*>(self) - 0xA8, b);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_BGSActorCellEvent
 
@@ -1074,10 +1077,10 @@ uint32_t PipboyMapData_ProcessEvent_TESQuestEvent(char* self, char* evt)
         if (value1 == 3) {
             PipboyMapData_UpdateQuestAndDoorMarkers((self - 0xB0));
         }
-        return 0;
+        return Continue;
     }
     PipboyMapData_UpdateQuestAndDoorMarkers((self - 0xB0));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_TESQuestEvent
 
@@ -1089,7 +1092,7 @@ void PipboyMapData_UpdateQuestAndDoorMarkers(char*);
 uint32_t PipboyMapData_ProcessEvent_PlayerCharacterQuestEvent(char* self)
 {
     PipboyMapData_UpdateQuestAndDoorMarkers((self - 0xB8));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_PlayerCharacterQuestEvent
 
@@ -1319,7 +1322,7 @@ void TESObjectCELL_BuildLocalMapDoorList(void*, void*);
 int PipboyMapData_AddDoorFunctor_operator_call(void* apArg1, void* arCell)
 {
     TESObjectCELL_BuildLocalMapDoorList(arCell, *(void**)apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapData_AddDoorFunctor_operator_call
 
@@ -1940,7 +1943,7 @@ void PipboyMapData_UpdateMarkerPositionFromRef(void* rMarker, Object* aObjectRef
     Object3* result2 = (Object3*)TESObjectREFR_GetWorldSpace(tmp);
     if (result2 != 0)
     {
-        if (aeScope == 0 || (result2->m88 & 0x40) == 0)
+        if (aeScope == MapMarker::MS_WORLD || (result2->m88 & 0x40) == 0)
         {
             TESWorldSpace_AdjustMapMarkerCoord(result2, &tmp3, false);
         }
@@ -2271,10 +2274,10 @@ int PipboyMapData_lambda_ab494eda_operator_call(MapMarkerPipboyClosure* self, Ma
             }
         }
 
-        return 0;
+        return BSContainer::Stop;
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapData_lambda_ab494eda_operator_call
 
@@ -2327,11 +2330,11 @@ struct MatchFunctor
 int MatchFunctor::PipboyMapData_lambda_f6114e88_operator_call(const FormEvent* arData)
 {
     if (!WorkshopLocRefType_DO_pForm || arData->source != WorkshopLocRefType_DO_pForm)
-        return 1;
+        return BSContainer::Continue;
     TESForm* form = TESForm_GetFormByNumericID(arData->formID);
     if (form && form->formType == 0x40 && form->matcher.Matches(*ref, 0))
         *found = true;
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_PipboyMapData_lambda_f6114e88_operator_call
 
@@ -3217,7 +3220,7 @@ int BSTArray_ForEach_lambda_4d0a7437(Arr* self, Out* functor)
     }
     return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_4d0a7437
 
@@ -3362,7 +3365,7 @@ extern "C" int GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor(Gr
             ++ebp;
         } while (ebp < eax);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor
 
@@ -3669,12 +3672,12 @@ struct BGSLocation {
 
 uint32_t BGSLocation::BGSLocation_ForEachSpecialRef_lambda_f6114e88(VisitContext* aVisitor)
 {
-    uint32_t eres = 1;
+    uint32_t eres = BSContainer::Continue;
     uint32_t count = SpecialRefsA_iSize;
-    for (uint32_t i = 0; i < count && eres == 1; ++i) {
+    for (uint32_t i = 0; i < count && eres == BSContainer::Continue; ++i) {
         eres = VisitEntry(SpecialRefsA_pBuffer[i], aVisitor);
     }
-    if (eres == 1) {
+    if (eres == BSContainer::Continue) {
         Entry tempdata;
         tempdata.key = 0;
         tempdata.formID = 0;

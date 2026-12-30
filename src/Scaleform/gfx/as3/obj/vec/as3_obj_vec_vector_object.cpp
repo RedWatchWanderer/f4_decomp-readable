@@ -7,6 +7,7 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/RefCounted.h"
 #include "shared/CheckResult.h"
+#include "enums/Scaleform_GFx_AS3_Abc.h"
 
 // @f4 0x1422abaa0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_double_ulong {
@@ -9555,7 +9556,7 @@ ClassTraits::fl_vec::Vector_object::Vector_object(VM& vm, const ASString& n, con
 	if (itraits)
 	{
 		InstanceTraits::Traits* parent = vm.TraitsObject->ITraits;
-		it = itraits->Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ctor(vm, n, *vm.MakeInternedNamespace(0, Scaleform_GFx_AS3_NS_Vector), parent, true, true);
+		it = itraits->Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ctor(vm, n, *vm.MakeInternedNamespace(::Scaleform::GFx::AS3::Abc::NS_Public, Scaleform_GFx_AS3_NS_Vector), parent, true, true);
 	}
 	else
 	{

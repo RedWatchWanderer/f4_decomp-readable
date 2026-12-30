@@ -8,6 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c59750
 namespace ns_DamageEffect_lambda_3917b636_operator_call {
@@ -368,7 +369,7 @@ void ValueModifierEffect_CheckTarget();
 
 void init_damageRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(damageRegistrar, 45, DamageEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(damageRegistrar, EffectArchetypes::DAMAGE, DamageEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
 
 // @f4 0x142a951e0

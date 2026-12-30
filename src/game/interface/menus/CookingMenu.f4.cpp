@@ -31,6 +31,7 @@
 #include "types/IMenu.h"
 #include "types/TESConditionItem.h"
 #include "shared/TESCondition.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b10ce0
 namespace ns_CookingMenu_dtor {
@@ -1603,7 +1604,7 @@ int CookingMenu_lambda_df302c8a_operator_call(AddPerkEntry* context, ModChoiceDa
     if (arObj->form == *context->selected)
         context->menu->uiModChoiceIndex = *context->index;
     ++*context->index;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CookingMenu_lambda_df302c8a_operator_call
 

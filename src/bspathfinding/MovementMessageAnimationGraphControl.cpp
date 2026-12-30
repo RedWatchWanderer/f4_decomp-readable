@@ -11,6 +11,7 @@
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
 #include "MemoryManager.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1424f5f30
 namespace ns_MovementMessageFreezeDirection_ctor {
@@ -65,7 +66,7 @@ int MovementMessageFreezeDirection_GetType()
 {
     if (icrc_MovementMessageAnimationGraphControl == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageAnimationGraphControl;
 }
@@ -79,7 +80,7 @@ int MovementMessageFreezeDirection_GetClassType()
 {
     if (icrc_MovementMessageAnimationGraphControl == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageAnimationGraphControl;
 }
@@ -545,7 +546,7 @@ void init_autoRegisterMovementMessageFreezeDirection()
     uint32_t type = icrc_MovementMessageAnimationGraphControl;
     if (!type)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", 0, false);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", BSCRC32::FORCE_CASE_NONE, false);
         type = icrc_MovementMessageAnimationGraphControl;
     }
     AutoRegisterPathing_ctor_MovementMessageFreezeDirection(&autoRegisterMovementMessageFreezeDirection, type);

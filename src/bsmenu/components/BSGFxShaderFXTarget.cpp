@@ -18,6 +18,8 @@
 #include "MemoryManager.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/BackgroundColorTypes.h"
 
 // @f4 0x1420f16d0
 namespace ns_BSGFxShaderFXTarget_dtor {
@@ -398,7 +400,7 @@ int BSGFxShaderFXTarget::ProcessEvent(const ShaderFXEvent&, BSTEventSource*)
         EnableColorMultipliers(BSGFxShaderFXTarget_GetColorMultipliersFromType(), fColorStrength);
     if ((uiFlags & 1) && eBackgroundType != 4)
         ApplyBackgroundColorFromType();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSGFxShaderFXTarget_ProcessEvent
 
@@ -421,7 +423,7 @@ extern "C" void BSGFxShaderFXTarget_GetFlashObjectShadedBackgroundSettings(BSGFx
     if ((self->Type & 0x8f) == 0xa) {
         if (BSGFxObject_HasMember(&self->unk08, "bUseShadedBackground")) {
             if (BSGFxObject_GetMemberBool(&self->unk08, "bUseShadedBackground")) {
-                BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(self, 1, real_3f800000);
+                BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(self, GAMEPLAY_HUD_COLOR, real_3f800000);
             }
         }
     }

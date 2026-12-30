@@ -4247,11 +4247,11 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(
     const PositionPlayerEvent& arEvent, BSTEventSource<PositionPlayerEvent>*)
 {
     MemoryContextScope context(71);
-    if (arEvent.eType == 1)
+    if (arEvent.eType == PositionPlayerEvent::POSITION_PLAYER_PRE_UPDATE_PACKAGES)
     {
         BSPathManager::QInstance()->bUnknown19 = true;
     }
-    else if (arEvent.eType == 2)
+    else if (arEvent.eType == PositionPlayerEvent::POSITION_PLAYER_POST_UPDATE_PACKAGES)
     {
         BSPathManager::QInstance()->CompleteAllBackgroundPaths();
         BSPathManager::QInstance()->bUnknown19 = false;

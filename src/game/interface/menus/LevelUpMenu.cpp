@@ -32,6 +32,10 @@
 #include "types/BSInputEnableManager.h"
 #include "types/PerkAccumulatorFunc.h"
 #include "types/BSInputEnableLayer.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x140b37fc0
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
@@ -167,7 +171,7 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
             }
             else
             {
-                BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 1);
+                BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, BGSSaveLoadManager::QUEUED_AUTO_SAVE);
             }
         }
     }
@@ -494,7 +498,7 @@ uint32_t LevelUpMenu_ProcessEvent(char* self, char* arEvt)
             Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "InvalidateGrid", 0, 0, value7);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_LevelUpMenu_ProcessEvent
 
@@ -712,7 +716,7 @@ uint32_t PerkAccumulatorFunc::Visit(const BGSPerk* form) {
             MarkPerkChainProcessed(plowestPerkInChain);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PerkAccumulatorFunc_operator_call
 
@@ -1137,9 +1141,9 @@ extern "C" void nsLevelUpMenu_ShowMenu(bool abFromPipboy)
     }
     void* rbx2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* vignetteMenu = InterfaceStrings_QVignetteMenu();
-    UIMessageQueue_AddMessage(rbx2, vignetteMenu, 1);
+    UIMessageQueue_AddMessage(rbx2, vignetteMenu, UIMT_SHOW);
     void* levelUpMenu = InterfaceStrings_QLevelUpMenu();
-    BSUIMessageData_SendUIBoolMessage(levelUpMenu, 1, abFromPipboy);
+    BSUIMessageData_SendUIBoolMessage(levelUpMenu, UIMT_SHOW, abFromPipboy);
     if (nsLevelUpMenu_ShouldPlayLevelUpSound != 0) {
         UIUtils_PlayMenuSound_char("MUSSpecialSuccess");
         nsLevelUpMenu_ShouldPlayLevelUpSound = 0;

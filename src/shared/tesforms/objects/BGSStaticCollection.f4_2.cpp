@@ -12,6 +12,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/NiCollisionObject.h"
 #include "types/bhkPhysicsSystem.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402ff190
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -494,5 +495,5 @@ int BGSStaticCollection_lambda_e6d70c67_operator_call(BuildLambda* self, unsigne
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }

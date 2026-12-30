@@ -29,6 +29,7 @@
 #include "types/ButtonEvent.h"
 #include "types/BGSEquipSlot.h"
 #include "types/PlayerControls.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x140f42a90
 
@@ -669,7 +670,7 @@ void PlayerControls::ForceReleaseHeldStateHandlers()
         if (pHandler->bHeldStateActive)
         {
             pHandler->OnButtonEvent(&releaseEvent);
-            releaseEvent.eHandled = 1;
+            releaseEvent.eHandled = ::InputEvent::HR_HANDLED_CONTINUE;
             pHandler->UpdateHeldStateActive(false);
             pHandler->bHeldStateActive = false;
         }
@@ -927,7 +928,7 @@ void PlayerControls::NotifyHandlers(InputEvent const* apEvent)
          apEvent->eHandled != InputEvent::kStop && it != HandlersA.end(); ++it)
     {
         (*it)->HandleInputEvent(apEvent);
-        if ((*it)->ShouldHandleEvent(apEvent) && apEvent->eEventType == 0)
+        if ((*it)->ShouldHandleEvent(apEvent) && apEvent->eEventType == IET_BUTTON)
         {
             nsPlayerControls_HeldStateHandlerArrayLock.LockForRead();
             if (Find(HeldStateHandlersA, *it) != uint32_t(-1))

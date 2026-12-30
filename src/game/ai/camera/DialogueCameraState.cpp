@@ -40,6 +40,7 @@
 #include "types/TESModel.h"
 #include "types/TESImageSpaceModifiableForm.h"
 #include "types/BGSBaseAlias.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140838f30
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
@@ -2055,7 +2056,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t DialogueCameraState_lambda_e5903311_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DialogueCameraState_lambda_e5903311_operator_call
 
@@ -2069,7 +2070,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t DialogueCameraState_lambda_c6182fc8_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DialogueCameraState_lambda_c6182fc8_operator_call
 
@@ -2255,7 +2256,7 @@ int DialogueCameraState_lambda_aa89d414_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DialogueCameraState_lambda_aa89d414_operator_call
 
@@ -2270,7 +2271,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t DialogueCameraState_lambda_ff38ce62_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DialogueCameraState_lambda_ff38ce62_operator_call
 
@@ -2291,7 +2292,7 @@ int DialogueCameraState_lambda_85c25bac_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DialogueCameraState_lambda_85c25bac_operator_call
 

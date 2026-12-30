@@ -43,6 +43,8 @@
 #include "types/TBO_InstanceData.h"
 #include "types/TESRace.h"
 #include "types/ExtraDataList.h"
+#include "enums/BSContainer.h"
+#include "types/BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x1406c38a0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1526,7 +1528,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureActivate_lambda_6517d641_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureActivate_lambda_6517d641_operator_call
 
@@ -1539,7 +1541,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureActivate_lambda_c53aa7e9_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureActivate_lambda_c53aa7e9_operator_call
 
@@ -2032,7 +2034,7 @@ bool NeedToExitPowerArmorToUseTarget(LocalActor* arActor, Handle* ahTarget)
 
             if (race)
             {
-                InteractionUtils_CollectInteractionData(race, Actor_GetAnimationSex(arActor), false, 2, 0x8a, arActor, *smartObject.p, &filter, &entryData);
+                InteractionUtils_CollectInteractionData(race, Actor_GetAnimationSex(arActor), false, BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, 0x8a, arActor, *smartObject.p, &filter, &entryData);
             }
 
             unsigned int count = entryData.base.size;
@@ -2268,7 +2270,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureActivate_lambda_5a653488_operator_call
 
@@ -2280,7 +2282,7 @@ int BGSProcedureActivate_lambda_c221730b_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureActivate_lambda_c221730b_operator_call
 
@@ -2301,7 +2303,7 @@ int BGSProcedureActivate_lambda_0f4d0e17_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureActivate_lambda_0f4d0e17_operator_call
 

@@ -20,6 +20,9 @@
 #include "types/BGSKeyword.h"
 #include "types/ActorPackageData.h"
 #include "types/BGSStoryTeller.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 class CombatController;
 class TESObjectCELL;
@@ -668,7 +671,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
     bool bwait = false;
     if (IsWaitingOnOwnedCell(self, ppackage, apActor)) {
         AIProcess_SetActionHeadTrackTarget(self, apActor, pPlayer_2);
-        if (AsActor(sptarget) && Actor_RequestLOS(apActor, AsActor(sptarget), 3)) {
+        if (AsActor(sptarget) && Actor_RequestLOS(apActor, AsActor(sptarget), DETECTION_PRIORITY_NORMAL)) {
             Actor_IsPathingComplete(apActor);
             return;
         }
@@ -831,7 +834,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
             }
             if (abPursuit) {
                 if (fdistSq > fAIPursueDistanceLineOfSight.uValue.f * fAIPursueDistanceLineOfSight.uValue.f) {
-                    if (!Actor_RequestLOS(apActor, sptarg, 3)) {
+                    if (!Actor_RequestLOS(apActor, sptarg, DETECTION_PRIORITY_NORMAL)) {
                         self->pMiddleHigh->fPursueTimer += appTimer_fDelta;
                         if (self->pMiddleHigh->fPursueTimer >= 30.0f) {
                             AIProcess_AddToProcedureIndexRunning(self, apActor, 3);
@@ -934,14 +937,14 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
         }
     }
 
-    if (!bcrumb && fdistSq < fstopRadius * fstopRadius && (sptarget != pPlayer_2 || Actor_RequestLOS(apActor, pPlayer_2, 3))
+    if (!bcrumb && fdistSq < fstopRadius * fstopRadius && (sptarget != pPlayer_2 || Actor_RequestLOS(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL))
         && !Actor_IsPathingComplete(apActor) && !Actor_GetTurning(apActor)) {
         AIProcess* pprocess = nullptr;
         if (Actor_GetProcessLevel(apActor) == 0) {
             pprocess = apActor->pCurrentProcess;
         }
         if (Actor_IsContinuingPackageforPC(apActor) && pprocess) {
-            TESTopicInfo* pgreeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 86, apActor, pPlayer_2, nullptr, nullptr, nullptr);
+            TESTopicInfo* pgreeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_TIME_TO_GO, apActor, pPlayer_2, nullptr, nullptr, nullptr);
             apActor->hDialogueItemTarget.iBits = pPlayer_2->GetHandle().iBits;
             if (pgreeting || QGreetingFlag(self)) {
                 TESTopic* ptopic = nullptr;

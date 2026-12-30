@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428326d0
 namespace ns_BSBloodSplatterShaderProperty_CopyMembers {
@@ -64,7 +65,7 @@ BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty_ctor(BSBloodSplatte
 	apThis->u70 = 0;
 	apThis->u78 = 0;
 	apThis->u80 = 0;
-	apThis->eTextureClampMode = 0;
+	apThis->eTextureClampMode = BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T;
 	apThis->pfFadeAlpha = 0;
 	return apThis;
 }

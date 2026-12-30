@@ -42,6 +42,7 @@
 #include "BSFixedString.h"
 #include "shared/CombatPathingGoalPolicyFlee.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x14114b540
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee {
@@ -498,7 +499,7 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFlee_CombatPat
     if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
         uint32_t tmp = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingSearchPolicyStandard, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingSearchPolicyStandard, BSCRC32::FORCE_CASE_NONE, 0);
         val = tmp;
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = val;
     } else {
@@ -524,7 +525,7 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFlee_CombatPat
     if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
         uint32_t tmp = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingSearchPolicyStandard, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingSearchPolicyStandard, BSCRC32::FORCE_CASE_NONE, 0);
         val = tmp;
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = val;
     } else {

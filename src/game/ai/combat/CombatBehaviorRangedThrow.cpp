@@ -1771,7 +1771,7 @@ void TraversalVisitor::CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorCon
         return CombatBehaviorThread_Descend_uint(apThread, 0);
 
     if (skipChildren)
-        apThread->eStatus = 1;
+        apThread->eStatus = ::CombatBehaviorThread::FAILED;
     return CombatBehaviorThread_Ascend(apThread);
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextThrow
@@ -1872,7 +1872,7 @@ void CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextThrow(Sourc
     pcontextPtr.payload.half = tailValue;
     ctx->unk130 = pcontextPtr.payload.whole;
 
-    if (ctx->eStatus != 1)
+    if (ctx->eStatus != ::CombatBehaviorThread::FAILED)
         CombatBehaviorThread_Descend_uint(ctx, 0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextThrow

@@ -9,6 +9,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSBodyPartData.h"
+#include "enums/BGSBodyPartDefs.h"
 
 namespace BGSBodyPartDefs {
 enum CAUSE_OF_DEATH : int;
@@ -312,7 +313,7 @@ void DismemberLimbs(Actor *self, const HitData &arData, const BGSObjectInstance 
     bool bdismember;
     if (bexplosionhit && bbloodymess && !bapplied && arData.limb == 0) {
         bool bqueued = queuedBodyParts.Contains(0);
-        BGSBodyPart *ptorso = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, 0);
+        BGSBodyPart *ptorso = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, BGSBodyPartDefs::LIMB_TORSO);
         bool bexplodetorso = abForceExplode;
         bool dismember = false;
         if (!bqueued)

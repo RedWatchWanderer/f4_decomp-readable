@@ -18,6 +18,8 @@
 #include "BSTArray_inst.h"
 #include "types/BSFixedStringCS.h"
 #include "types/ControlMap.h"
+#include "enums/INPUT_DEVICE.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x141b27830
 namespace ns_ControlMap_ctor {
@@ -884,9 +886,9 @@ bool __fastcall ControlMap_IsValidUserEvent(  // src: PDB 1.10.155 (ControlMap::
         ? true
         : (pControlMap->bIgnoreActivateDisabledEvents && (eUserEventGroupFlag & 4) != 0)
             ? false
-            : (pControlMap->bIgnoreKeyboardMouse && aeDevice <= 1)
+            : (pControlMap->bIgnoreKeyboardMouse && aeDevice <= ID_MOUSE)
                 ? (eUserEventGroupFlag == 0xFFFFFFFF)
-                : ((pControlMap->byTextEntryCount <= 0 || aeDevice != 0)
+                : ((pControlMap->byTextEntryCount <= 0 || aeDevice != ID_KEYBOARD)
                    && (eUserEventGroupFlag == 0xFFFFFFFF
                     || BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, eUserEventGroupFlag)));
     return result;
@@ -1790,7 +1792,7 @@ UserEventMapping* ControlMap_UserEventMapping_ctor_2(UserEventMapping* self)
     self->byIndexInContext = 0;
     self->bRemappable = 0;
     self->bLinked = 0;
-    self->eUserEventGroupFlag = 0xffffffff;
+    self->eUserEventGroupFlag = UserEvents::UEF_ALL;
     return self;
 }
 }   // namespace ns_ControlMap_UserEventMapping_ctor_2

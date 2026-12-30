@@ -21,6 +21,7 @@
 #include "shared/QUEST_DATA.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSLocationRefType.h"
+#include "enums/QUEST_OBJECTIVE_STATE.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -615,7 +616,7 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 		for (unsigned int i = 0; i < uicount; ++i)
 		{
 			unsigned int iindex = 0;
-			int estate = 0;
+			int estate = QOS_DORMANT;
 			apLoadGameBuffer->LoadData(iindex);
 			apLoadGameBuffer->LoadData(estate);
 			BGSQuestObjective* pObjective = GetObjective(iindex);

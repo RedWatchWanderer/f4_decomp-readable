@@ -36,6 +36,10 @@
 #include "shared/BSEventFlag.h"
 #include "types/z_stream_s.h"
 #include "types/internal_state.h"
+#include "enums/BSContainer.h"
+#include "enums/BSResource.h"
+#include "enums/BSThreadEvent.h"
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x141b6f3f0
 namespace ns_BSResource_UnregisterArchiveRegisteredEventSink {
@@ -260,7 +264,7 @@ int DataReader::NextString()
     if (resource) {
         return BSResource_Archive2_DataReader_StringLoader_NextString(resource, this);
     }
-    return 8;
+    return BSResource::EC_UNSUPPORTED;
 }
 }   // namespace ns_BSResource_Archive2_DataReader_NextString
 
@@ -738,7 +742,7 @@ uint32_t ReaderStream::DoRead(void* apBuffer, uint64_t aBytes, uint64_t& arRead)
         return result;
     }
     arRead = 0;
-    return 0;
+    return ::BSResource::EC_NONE;
 }
 
 }
@@ -750,7 +754,7 @@ namespace ns_BSResource_Archive2_ReaderStream_DoWrite {
 // src: REASONED clears the output field and returns the constant result.
 uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* arWrite) {
     arWrite[0] = 0;
-    return 0x8;
+    return BSResource::EC_UNSUPPORTED;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoWrite
 
@@ -5396,7 +5400,7 @@ unsigned int BSContainer_ArrayElementDeleter_operator_call_BSResource(void*, Arg
 	}
 	MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSResource
 
@@ -9427,7 +9431,7 @@ void StateStack::BSBTreeFile_BPTree_NewRoot_Archive2(const NiPoint3& arKey, void
         new (&block->position) NiPoint3(arKey);
         block->handle = blockHandle;
         block->context = auiRight;
-        block->active = 1;
+        block->active = NVAPI_ACTIVE;
         ++depth;
     }
 }
@@ -9963,7 +9967,7 @@ struct ThreadCursor {
 // src: PC_PDB_2019 0x141b7a3d0
 void* ThreadCursor::ProcessEvent(const ThreadEvent& arEvent, void* )
 {
-    if (arEvent.eInstance == 1)
+    if (arEvent.eInstance == BSThreadEvent::BSTE_ON_SHUTDOWN)
     {
 
     unsigned long tlsSlot = TlsSlot;

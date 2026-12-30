@@ -12,6 +12,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "fields/hkbScriptGenerator.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ef2ab0
 namespace ns_hkbScriptGenerator_ctor {
@@ -48,7 +49,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbScriptGenerator_ctor(hkbScriptGenerator* obj)
 {
-    hkbNode_ctor_hkbNodeType(obj, 9);
+    hkbNode_ctor_hkbNodeType(obj, HKB_NODE_TYPE_SCRIPT_GENERATOR);
     obj->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&obj->m50);
     obj->m0 = hkbScriptGenerator_vftable;

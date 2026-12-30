@@ -25,6 +25,8 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSBaseAlias.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
+#include "types/TESActorBaseData.h"
 
 // @f4 0x1405746c0
 namespace ns_BGSQuestInstanceText_lambda_3917b636_operator_call {
@@ -457,12 +459,12 @@ unsigned int BGSQuestInstanceText_GetFullNameFormIDForRef(__int64 arRef)
     if ((uint8_t)TESObjectREFR_IsLeveledCreature() != 0)
     {
         p = (uint8_t*)ExtraDataList_GetLevCreaOriginalBase(*(__int64*)(arRef + 0x100));
-        if (p != 0 && TESActorBaseData_GetTemplateUseFlag((__int64)(p + 0x68), 7))
+        if (p != 0 && TESActorBaseData_GetTemplateUseFlag((__int64)(p + 0x68), TESActorBaseData::TU_BASEDATA))
             p = (uint8_t*)ExtraDataList_GetLevCreaTemplate(*(__int64*)(arRef + 0x100), 7);
     }
-    while (p != 0 && TESActorBaseData_GetTemplateUseFlag((__int64)(p + 0x68), 7))
+    while (p != 0 && TESActorBaseData_GetTemplateUseFlag((__int64)(p + 0x68), TESActorBaseData::TU_BASEDATA))
     {
-        p = (uint8_t*)TESActorBaseData_GetTemplateForm((__int64)(p + 0x68), 7);
+        p = (uint8_t*)TESActorBaseData_GetTemplateForm((__int64)(p + 0x68), TESActorBaseData::TU_BASEDATA);
         if (Cond_1(p))
             return 0;
     }
@@ -1274,9 +1276,9 @@ uint32_t QuestInstanceTextFindFunc_operator_call(uint64_t arg1, uint64_t arData)
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arData + 0x4);
         const uint64_t callResult1 = TESForm_GetFormByNumericID(value3);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_QuestInstanceTextFindFunc_operator_call
 

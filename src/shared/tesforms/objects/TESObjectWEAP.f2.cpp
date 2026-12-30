@@ -15,6 +15,7 @@
 #include "types/BGSZoomData.h"
 #include "types/BGSMaterialSwap.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/WEAPON_RUMBLE_PATTERN.h"
 
 // @f4 0x140348370
 namespace ns_TESObjectWEAP_RangedData_operator_eq {
@@ -256,7 +257,7 @@ void TESObjectWEAP::InstanceData::SetupBowData(const RangedData& arRangedData)
                 pNew->fBoltChargeSeconds = 0.0f;
                 pNew->fSightedTransitionSeconds = 0.25f;
                 pNew->fRumblePeriod = 0;
-                pNew->eRumblePattern = 0;
+                pNew->eRumblePattern = RUMBLE_CONSTANT;
                 pNew->cNumProjectiles = 1;
             }
             else
@@ -466,7 +467,7 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
       base = TESForm_GetFormByNumericID(7);
     else {
       FindWeaponActor search = {&base, arWeapon};
-      TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 45, search);
+      TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(BSTSingletonSDMBase_pinstanceS_TESDataHandler, NPC__ID, search);
     }
     if (base) {
       if (MemoryManager_Instance_uiinitFence != 2)

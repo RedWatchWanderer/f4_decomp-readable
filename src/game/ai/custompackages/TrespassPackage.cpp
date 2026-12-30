@@ -16,6 +16,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "fields/TrespassPackage.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140f5bb50
 namespace ns_TrespassPackage_lambda_3917b636_operator_call {
@@ -366,7 +367,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TrespassPackage_lambda_a233c70f_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TrespassPackage_lambda_a233c70f_operator_call
 
@@ -521,7 +522,7 @@ int TrespassPackage_lambda_d5a5ca68_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TrespassPackage_lambda_d5a5ca68_operator_call
 

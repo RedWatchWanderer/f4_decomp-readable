@@ -23,6 +23,7 @@
 #include "shared/Form.h"
 #include "types/CombatInventory.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141105e40
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -601,7 +602,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CombatBehaviorEquip_lambda_ae7b9ce8_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_ae7b9ce8_operator_call
 
@@ -614,7 +615,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CombatBehaviorEquip_lambda_924e7a75_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_924e7a75_operator_call
 
@@ -779,7 +780,7 @@ int CombatBehaviorEquip_lambda_dc8e353c_operator_call(const EntryFilter* self, c
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_dc8e353c_operator_call
 
@@ -871,7 +872,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

@@ -20,6 +20,7 @@
 #include "shared/IFormFactory.h"
 #include "NiAVObject.h"
 #include "shared/FixedString.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1404a2b30
 namespace ns_BGSCameraShot_lambda_3917b636_operator_call {
@@ -1070,7 +1071,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSCameraShot_lambda_26123e6f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCameraShot_lambda_26123e6f_operator_call
 
@@ -1083,7 +1084,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSCameraShot_lambda_fdb409ff_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCameraShot_lambda_fdb409ff_operator_call
 
@@ -1203,7 +1204,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCameraShot_lambda_570142b3_operator_call
 
@@ -1215,7 +1216,7 @@ int BGSCameraShot_lambda_4f41edb0_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCameraShot_lambda_4f41edb0_operator_call
 
@@ -1236,7 +1237,7 @@ int BGSCameraShot_lambda_4fa4cba8_operator_call(TypeMatcher* matcher, Form** arE
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCameraShot_lambda_4fa4cba8_operator_call
 

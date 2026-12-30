@@ -21,6 +21,7 @@
 #include "shared/BSSemaphore.h"
 #include "shared/BSPrecisionTimer.h"
 #include "types/BSByteBuffer.h"
+#include "enums/Json.h"
 
 // @f4 0x141b0ab70
 namespace ns_BSCompanionConnection_ctor {
@@ -975,7 +976,7 @@ void BSCompanionConnection::QueueReceivedMessage(const char* apMessageStart, con
         Reader reader;
     };
     ParseState json;
-    Json_Value_ctor_ValueType(&json.root, 0);
+    Json_Value_ctor_ValueType(&json.root, Json::nullValue);
     const bool parsed = Json_Reader_parse_jsoncpp(Json_Reader_ctor(&json.reader), apMessageStart, apMessageEnd, &json.root, true);
     Json_Reader_dtor(&json.reader);
     if (parsed)

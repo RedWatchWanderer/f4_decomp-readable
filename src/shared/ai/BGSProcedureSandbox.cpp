@@ -44,6 +44,8 @@
 #include "types/IAITarget.h"
 #include "types/AiFormulas.h"
 #include "types/PackageTarget.h"
+#include "enums/BGSSandbox.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406f2fd0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -144,7 +146,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureSandbox_lambda_cb5c12be_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSandbox_lambda_cb5c12be_operator_call
 
@@ -157,7 +159,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureSandbox_lambda_1dc3bda0_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSandbox_lambda_1dc3bda0_operator_call
 
@@ -538,8 +540,8 @@ void BGSProcedureSandboxExecState_RecycleChildren(BGSProcedureSandboxExecState* 
         BSTArrayHeapAllocator_Deallocate(&state->PotentialFurnitures);
         state->PotentialFurnitures.size = 0;
     }
-    if (state->eState == 4) {
-        state->eState = 1;
+    if (state->eState == BGSSandbox::STATE_TESTING_FURNITURE_PATHS) {
+        state->eState = BGSSandbox::STATE_GETTING_UP;
     }
     IProcedureTreeExecState* procedureObject = state->pProcedureExecState;
     if (procedureObject) {
@@ -559,8 +561,8 @@ void BGSProcedureSandboxExecState_RecycleChildren(BGSProcedureSandboxExecState* 
     state->pLocation = NULL;
     SandboxExecReset(state->spPathToFurnitureQueue);
     state->iNumPendingPathRequests = 0;
-    if (state->eState == 4) {
-        state->eState = 1;
+    if (state->eState == BGSSandbox::STATE_TESTING_FURNITURE_PATHS) {
+        state->eState = BGSSandbox::STATE_GETTING_UP;
     }
 }
 }   // namespace ns_BGSProcedureSandboxExecState_RecycleChildren
@@ -1689,9 +1691,9 @@ uint32_t BGSProcedureSandbox_lambda_b3b0934e_operator_call(uint64_t self, uint64
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint8_t*>(value3) = 1;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSandbox_lambda_b3b0934e_operator_call
 
@@ -1886,7 +1888,7 @@ int BGSProcedureSandbox_lambda_2bb1ca08_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSandbox_lambda_2bb1ca08_operator_call
 
@@ -1898,7 +1900,7 @@ int BGSProcedureSandbox_lambda_753ef7e3_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSandbox_lambda_753ef7e3_operator_call
 
@@ -1919,7 +1921,7 @@ int BGSProcedureSandbox_lambda_d053dd28_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSandbox_lambda_d053dd28_operator_call
 

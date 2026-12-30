@@ -20,6 +20,7 @@
 #include "types/NiPSysVolumeEmitter.h"
 #include "types/NiRTTI.h"
 #include "types/NiNode.h"
+#include "types/BSPSysArrayEmitter.h"
 
 // @f4 0x141cc1620
 namespace ns_PArrayPoint_CreateClone {
@@ -305,7 +306,7 @@ NiObject* BSPSysArrayEmitter::CreateObject()
     BSPSysArrayEmitter* result = static_cast<BSPSysArrayEmitter*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false));
     if (result) {
         result->NiPSysVolumeEmitter_ctor();
-        result->eType = 2;
+        result->eType = ::BSPSysArrayEmitter::PAT_NODES;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         result->vtable = BSPSysArrayEmitter_vftable;
         std::atomic_signal_fence(std::memory_order_seq_cst);

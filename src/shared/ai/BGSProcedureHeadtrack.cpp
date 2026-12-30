@@ -31,6 +31,7 @@
 #include "NiPointer.h"
 #include "types/ScrapHeap.h"
 #include "types/EquippedWeaponData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14000f410
 namespace ns_BGSProcedureHeadtrack_lambda_3917b636_operator_call {
@@ -281,7 +282,7 @@ extern "C" void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void*);
 uint32_t BGSProcedureHeadtrack_lambda_f0ccfaf5_operator_call(void** p)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*p);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHeadtrack_lambda_f0ccfaf5_operator_call
 
@@ -291,7 +292,7 @@ extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*);
 uint32_t BGSProcedureHeadtrack_lambda_e688dbfb_operator_call(void** p)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*p);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHeadtrack_lambda_e688dbfb_operator_call
 
@@ -501,7 +502,7 @@ uint32_t FormTypeCollector::BGSProcedureHeadtrack_lambda_dc5ef6a7_operator_call(
 {
     if (arEquippedItem->formType == *wantedType)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*list, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHeadtrack_lambda_dc5ef6a7_operator_call
 
@@ -517,7 +518,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Node* node);
 int BGSProcedureHeadtrack_lambda_813de76c_operator_call(Node* node)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(node->next->next);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHeadtrack_lambda_813de76c_operator_call
 
@@ -540,7 +541,7 @@ uint32_t LocalVisitor::BGSProcedureHeadtrack_lambda_38ec6f9a_operator_call(Form*
     {
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**target, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHeadtrack_lambda_38ec6f9a_operator_call
 

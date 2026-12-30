@@ -61,6 +61,11 @@
 #include "types/BGSOutfit.h"
 #include "types/Crime.h"
 #include "AIProcess.h"
+#include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/LeveledListAllBelowForce.h"
+#include "enums/OBJECT_ACTION.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x14007fc10
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
@@ -154,7 +159,7 @@ uint32_t Callback::ExtraDataList_lambda_8070c6ed_operator_call(void* a_key, Item
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_8070c6ed_operator_call
 
@@ -299,7 +304,7 @@ BSExtraData* BaseExtraList::GetLastExtra(const BaseExtraList* apList, EXTRA_DATA
 	BSExtraData* pretval = 0;
 	if (apList == BaseExtraList_pLastExtraList_global) {
 		CheckDirty();
-		if ((unsigned int)aeType <= 0xd5) {
+		if ((unsigned int)aeType <= EXTRA_VOICE_TYPE) {
 			pretval = BaseExtraList_ppLastExtraData_global[aeType];
 		}
 	}
@@ -863,40 +868,40 @@ bool ExtraDataList::ShouldClearFor(EXTRA_DATA_TYPE aeType, CLEAR_FOR aeFor)
 {
     bool result = false;
     switch (aeType) {
-    case 11:
-    case 12:
-    case 14:
-    case 33:
-    case 34:
-    case 35:
-    case 37:
-    case 39:
-    case 40:
-    case 46:
-    case 53:
-    case 62:
-    case 72:
-    case 136:
-    case 140:
-    case 142:
-    case 150:
-    case 153:
-    case 155:
-    case 159:
-    case 160:
-    case 186:
-    case 201:
+    case EXTRA_PERSISTENT_CELL:
+    case EXTRA_KEYWORDS:
+    case EXTRA_STARTINGPOSITION:
+    case EXTRA_OWNERSHIP:
+    case EXTRA_GLOBAL:
+    case EXTRA_RANK:
+    case EXTRA_HEALTH:
+    case EXTRA_TIMELEFT:
+    case EXTRA_CHARGE:
+    case EXTRA_LEVELITEM:
+    case EXTRA_OBJECTINSTANCE:
+    case EXTRA_POISON:
+    case EXTRA_STARTINGWORLDORCELL:
+    case EXTRA_ALIAS_INSTANCE_ARRAY:
+    case EXTRA_PROMOTED_REF:
+    case EXTRA_OUTFIT_ITEM:
+    case EXTRA_SHOULD_WEAR:
+    case EXTRA_TEXTDISPLAY_DATA:
+    case EXTRA_ENCHANTMENT:
+    case EXTRA_UNIQUE_ID:
+    case EXTRA_FLAGS:
+    case EXTRA_INSTANCE_DATA:
+    case EXTRA_MODRANK:
         break;
-    case 28:
-    case 47:
-    case 61:
-    case 70:
-    case 73:
-    case 149:
-        result = aeFor != 0;
+    case EXTRA_REFERENCE_HANDLE:
+    case EXTRA_SCALE:
+    case EXTRA_CANNOTWEAR:
+    case EXTRA_BOUND_ARMOR:
+    case EXTRA_FAVORITE:
+    case EXTRA_FROMALIAS:
+        result = aeFor != ::ExtraDataList::CF_CONTAINER;
         break;
-    case 145:
-        result = aeFor != 1;
+    case EXTRA_LIGHT_DATA:
+        result = aeFor != ::ExtraDataList::CF_REFERENCE;
         break;
     default:
         result = true;
@@ -7848,7 +7853,7 @@ uint32_t ExtraLevCreaModifier_GetAllBelowForce(void* entry);
 void GetType30EntryValues(void* owner, float* afOutMult, uint32_t* aeOutAllBelowForce)
 {
     *afOutMult = 1.0f;
-    *aeOutAllBelowForce = 0;
+    *aeOutAllBelowForce = DEFAULT;
     void* entry = ExtraDataList_GetExtraData(owner, 0x1e);
     if (entry) {
         *afOutMult = ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects(entry);
@@ -11790,7 +11795,7 @@ void ExtraDataList::ToggleAction(int aeType)
         return;
     }
     void* value15;
-    if (aeType == 1)
+    if (aeType == OBJECT_ACTION_USE_DEFAULT)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {

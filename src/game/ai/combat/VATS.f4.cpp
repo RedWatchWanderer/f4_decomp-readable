@@ -64,6 +64,11 @@
 #include "types/IValidateGoalFunctor.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSCameraPathManager.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/MagicSystem.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "types/ActionPoints.h"
 
 // @f4 0x140fdffa0
 namespace ns_VATS_PredictCommandDamage {
@@ -644,7 +649,7 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
     if (!bVATSCriticalDeathPlayback_uValue_str)
       TESObjectREFR_Events_UnregisterForHit(&hitSink);
     PlayerCamera_StopVATSMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
-    BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), 3, 3);
+    BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_HIDE, 3);
     break;
   }
   ModeChange event = {eMode, aeMode};
@@ -1119,7 +1124,7 @@ public:
     bool DoVATSRangedKillCamera(Actor* apAttacker, Actor* apTarget, TESObjectWEAP* apWeapon) throw();
     TESObjectREFR* PredictRangedAttackCollision(TESObjectREFR& arTarget, MagicItem* apSpell, int aeSource) throw();
 
-    bool PredictHit(TESObjectREFR* target) throw() { return target == PredictRangedAttackCollision(*target, 0, 1); }
+    bool PredictHit(TESObjectREFR* target) throw() { return target == PredictRangedAttackCollision(*target, 0, MagicSystem::RIGHT_HAND); }
     char sinks[0x40];
     int eMode;
     char pad0[0x64];
@@ -1206,7 +1211,7 @@ void VATS::ProcessAttack(bool abForceVATS, TESObjectREFR* apTarget)
         (apTarget ? BSPointerHandle<TESObjectREFR>(apTarget) : BSUntypedPointerHandle_21_5_hNull);
     if (hTarget) {
         BSTSmartPointer<VATSCommand> command(new VATSCommand);
-        VATS_InitializeCommand(*command, hTarget, 12);
+        VATS_InitializeCommand(*command, hTarget, ActionPoints::ACTION_COUNT);
         DoVATSPlayback(*command, false);
     }
 }
@@ -1917,7 +1922,7 @@ void VATS::InitPlayerDeath() {
   deathCommand.ptr->eAction = 9;
   deathCommand.ptr->hTarget = hPlayer_2;
   CommandsA.Append(deathCommand);
-  VATS_SetMode(this, 1);
+  VATS_SetMode(this, ::VATS::VATS_PLAYBACK);
   BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartPlayerDeathCamera();
 }
 }   // namespace ns_VATS_InitPlayerDeath
@@ -3873,7 +3878,7 @@ void VATS::SetNextAttackAsCritical()
                 pCommand->bCriticalFlags = 7;
                 bApplyCritical = false;
                 bFound = true;
-                if (pCommand->eAction == 0) {
+                if (pCommand->eAction == ActionPoints::ACTION_ATTACK_UNARMED) {
                     pCommand->pCriticalSpell = 0;
                     Actor* pAttacker = spVATSAttacker;
                     BGSObjectInstanceT<TESObjectWEAP> weapon = pAttacker->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
@@ -4026,9 +4031,9 @@ void VATS::QueryCommandAction(Actor &arActor, VATSCommand &arCommand,
       if (action >= 394)
         return;
     }
-  } else if (arCommand.eAction == 5)
+  } else if (arCommand.eAction == ActionPoints::ACTION_RELOAD)
     action = 108;
-  else if (arCommand.eAction == 11)
+  else if (arCommand.eAction == ActionPoints::ACTION_SIGHTED_ENTER)
     action = 110;
   else
     return;
@@ -5591,7 +5596,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
                              : 0;
           if (actor) {
             NiPoint3 location;
-            int kind = Actor_RequestLOSLocation(pPlayer_2, actor, 3);
+            int kind = Actor_RequestLOSLocation(pPlayer_2, actor, DETECTION_PRIORITY_NORMAL);
             targetLoc =
                 *(*reinterpret_cast<ActorMethods **>(actor))
                      ->GetLOSLocation(actor, &location, kind);
@@ -5954,7 +5959,7 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
     }
     BGSBodyPartData* pPartData = Actor_GetBodyPartData(aspVATSAttacker.m_pObject);
     if (pPartData) {
-        BGSBodyPart* pPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pPartData, 0);
+        BGSBodyPart* pPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pPartData, BGSBodyPartDefs::LIMB_TORSO);
         if (pPart)
             pRoot = BSUtilities_GetObjectByName(pRoot, pPart->TargetName, true, true);
     }

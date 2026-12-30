@@ -32,6 +32,7 @@
 #include "types/TESPackage.h"
 #include "types/BGSProcedureDialogueExecState.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406c9460
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -886,7 +887,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureDialogueActivate_lambda_4fc2d153_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureDialogueActivate_lambda_4fc2d153_operator_call
 
@@ -899,7 +900,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureDialogueActivate_lambda_6583f6ab_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureDialogueActivate_lambda_6583f6ab_operator_call
 
@@ -1100,7 +1101,7 @@ int BGSProcedureDialogueActivate_lambda_0464432c_operator_call(TypeMatcher* matc
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureDialogueActivate_lambda_0464432c_operator_call
 
@@ -1112,7 +1113,7 @@ int BGSProcedureDialogueActivate_lambda_59cf8b06_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureDialogueActivate_lambda_59cf8b06_operator_call
 
@@ -1133,7 +1134,7 @@ int BGSProcedureDialogueActivate_lambda_f2c7aff5_operator_call(TypeMatcher* matc
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureDialogueActivate_lambda_f2c7aff5_operator_call
 

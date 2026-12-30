@@ -11,6 +11,7 @@
 #include <new>
 #include "shared/CombatRange.h"
 #include "types/CombatGroup.h"
+#include "types/CombatSearchLocation.h"
 
 // @f4 0x1411994d0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -273,7 +274,7 @@ void CombatBehaviorSearchTakeCover::Enter() {
     if (Actor_CanUseCover(attacker) &&
         CombatGroup_FindSearchLocation(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetGroup(), attacker, 3, searchLocation,
                       AITimer_fTimer - fCombatSearchTakeCoverReactionTime_uValue_str, real_7f7fffff) &&
-        searchLocation.eType == 3) {
+        searchLocation.eType == ::CombatSearchLocation::ATTACK_LOCATION) {
         CombatController *targetController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
         ActorRef sptarget(ActorSource(targetController->spCachedTarget, ActorHandle(targetController->hTarget)));
         spCoverSearch = new (AllocateObject<CombatCoverSearch>()) CombatCoverSearch(

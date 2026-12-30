@@ -18,6 +18,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSDialogueBranch.h"
 #include "types/BSInputEventReceiver.h"
+#include "types/InputEvent.h"
 
 // @f4 0x140c60970
 namespace ns_JetpackEffect_HandleEvent {
@@ -355,7 +356,7 @@ void JetpackEffect::HandleEvent(ButtonEvent const* apEvent)
     {
         JetpackEffect_JetpackStop();
     }
-    apEvent->eHandled = 1;
+    apEvent->eHandled = ::InputEvent::HR_HANDLED_CONTINUE;
 }
 }   // namespace ns_JetpackEffect_HandleEvent
 

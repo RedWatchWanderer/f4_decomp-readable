@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <math.h>
 #include "shared/ImageSpaceEffectParam.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428996a0
 namespace ns_ImageSpaceEffectGetHit_dtor {
@@ -240,15 +241,15 @@ void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceMana
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->textures, 4);
 
     SetInput(effect, 0, 0);
-    ImageSpaceEffect_SetEffectInputs(effect, 0, 1, 0);
+    ImageSpaceEffect_SetEffectInputs(effect, 0, 1, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect, 0, apManager->pEffectList_m_pBase->effect240, 0, 2);
 
     SetInput(effect, 1, 0);
-    ImageSpaceEffect_SetEffectInputs_2(effect, 1, 2, 3, 0, 0);
+    ImageSpaceEffect_SetEffectInputs_2(effect, 1, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect, 1, apManager->pEffectList_m_pBase->effectC0, 0, 2);
 
     SetInput(effect, 2, 0);
-    ImageSpaceEffect_SetEffectInputs_2(effect, 2, 2, 3, 0, 0);
+    ImageSpaceEffect_SetEffectInputs_2(effect, 2, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect, 2, apManager->pEffectList_m_pBase->effectC0, 0, 2);
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -270,7 +271,7 @@ void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceMana
     ImageSpaceShaderParam_ResizeConstantGroup(shader, static_cast<int>(first - 1), static_cast<int>(second));
 
     SetInput(effect, 3, shader);
-    ImageSpaceEffect_SetEffectInputs_2(effect, 3, 1, 2, 0, 0);
+    ImageSpaceEffect_SetEffectInputs_2(effect, 3, 1, 2, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
 
     void* target = reinterpret_cast<CameraPrefix*>(base) + 1;
     ImageSpaceEffect_SetEffect(effect, 3, target, shader, 0);

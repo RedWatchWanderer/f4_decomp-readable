@@ -72,6 +72,7 @@
 #include "types/NiCamera.h"
 #include "types/NiCollisionObject.h"
 #include "NiExtraData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14033b140
 namespace ns_TESObjectDOOR_ClearData {
@@ -2945,7 +2946,7 @@ int DoorCloneVisitor::TESObjectDOOR_lambda_3b9fe944_operator_call(NiPointer<NiAV
         BSVisit_TraverseScenegraphGeometries_lambda_701ccec3(spClone, GeometryFunctor());
         pWorld->AddObjects(spClone, true, true, 0, true, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_3b9fe944_operator_call
 
@@ -2989,7 +2990,7 @@ int TESObjectCELL_ForEachReference_lambda_789b5c97(TESObjectCELL* self, Arg* aFu
             MoveRefToLinkedCell(aFunc->p8, *aFunc->p0, *aFunc->p10, item);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_789b5c97
 

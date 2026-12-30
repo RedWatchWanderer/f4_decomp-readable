@@ -11,6 +11,7 @@
 #include "BaseFormComponent.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSEquipSlot.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14013f3b0
 extern void* BGSEquipType_vftable[];
@@ -517,7 +518,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

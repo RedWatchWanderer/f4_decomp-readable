@@ -47,6 +47,11 @@
 #include "fields/AIProcess.h"
 #include "AIProcess.h"
 #include "types/CommandedActorData.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140e6e770
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
@@ -1123,7 +1128,7 @@ unsigned int LocalEquippedWeaponData::GetTypeCRC() const
     {
         EquippedWeaponData_GetClassType_local_static_guard |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "EquippedWeaponData", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "EquippedWeaponData", BSCRC32::FORCE_CASE_NONE, 0);
         EquippedWeaponData_GetClassType_uitype = crc;
     }
     return EquippedWeaponData_GetClassType_uitype;
@@ -8790,7 +8795,7 @@ void AIProcess::AIProcess_ClearCurrentDataforProcess(Actor* apActor)
             if (state->DoGetSitSleepState() == 0) {
                 const int& value = data ? data->unk3A4 : BSUntypedPointerHandle_21_5_hNull;
                 if (value != 0)
-                    AIProcess_ClearFurniture(apActor, 9);
+                    AIProcess_ClearFurniture(apActor, SIT_SLEEP_COUNT);
             }
         }
         AIProcess_ClearProcedureHeadTrackTarget(apActor, true);
@@ -9220,7 +9225,7 @@ void AIProcess::SetFurniture(Actor& arActor, Arg2* ahRef)
 	return;
 	}
 	}
-	AIProcess_ClearFurniture(this, &arActor, 9);
+	AIProcess_ClearFurniture(this, &arActor, SIT_SLEEP_COUNT);
 	}
 }
 }   // namespace ns_AIProcess_SetFurniture
@@ -10074,9 +10079,9 @@ void AIProcess::AIProcess_StoreDismemberedLimbNode(int aeLimb, uint64_t apNode)
     if (data)
     {
         data->slots[aeLimb] = apNode;
-        if (aeLimb == 1)
+        if (aeLimb == BGSBodyPartDefs::LIMB_HEAD_1)
             data->reset1 = 0;
-        else if (aeLimb == 0)
+        else if (aeLimb == BGSBodyPartDefs::LIMB_TORSO)
             data->reset0 = 0;
     }
 }
@@ -15944,7 +15949,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int AIProcess_MiddleHigh_lambda_a9325546_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_a9325546_operator_call
 
@@ -16852,7 +16857,7 @@ extern "C" int AIProcess_MiddleHigh_lambda_9c73b281_operator_call(void* self, AI
         void* rdx_val = *(void**)self;
         MiddleHighUtil_AddItemToTargetKeywords(arEquippedItem, rdx_val, val);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_9c73b281_operator_call
 
@@ -17303,7 +17308,7 @@ extern "C" int AIProcess_MiddleHigh_lambda_13756b5e_operator_call(void** a, void
     void* result = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(*a);
     if (result)
         *(void**)result = *arIdentifier;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_13756b5e_operator_call
 
@@ -17318,9 +17323,9 @@ uint32_t AIProcess_MiddleHigh_lambda_78bb82ff_operator_call(uint64_t self, uint6
     if (!(callResult1 == 0)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arIdentifier);
         *reinterpret_cast<uint64_t*>(callResult1) = value3;
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_78bb82ff_operator_call
 
@@ -17333,7 +17338,7 @@ void EquippedWeaponData_GenerateFireLocationData(void* a, void* b, B* c, uint32_
 int AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call(A* a, B* arEquippedWeapon)
 {
     EquippedWeaponData_GenerateFireLocationData(arEquippedWeapon->f20, a->p0, arEquippedWeapon, arEquippedWeapon->f18);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call
 
@@ -17395,7 +17400,7 @@ int AIProcess_MiddleHigh_lambda_282d8ff6_operator_call(void* apArg1, Object* arE
         value8 = value6;
         value9 = value7;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_operator_call
 
@@ -17461,7 +17466,7 @@ int AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl(EquippedWeapon* arEqu
         value8 = value6;
         value9 = value7;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl
 
@@ -17474,14 +17479,14 @@ uint32_t AIProcess_MiddleHigh_lambda_3eca36aa_operator_call(uint64_t self, uint6
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspRider);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x300);
     if (value2 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
     AIProcess_EnterCombat(value2, value1, value5, value6);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_3eca36aa_operator_call
 
@@ -17683,7 +17688,7 @@ unsigned int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(void*, Arg1* apA
 	kLocal10.u0 = v0;
 	apArg1->V48(v0);
 	bhkNPCollisionObject_SetMotionType(apArg1, 2);
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_operator_call
 
@@ -17702,7 +17707,7 @@ extern "C" int32_t AIProcess_MiddleHigh_lambda_2811bfb7_helper_func_cdecl(void* 
     VFunc func = reinterpret_cast<VFunc>(vtable[0x180 / 8]);
     func(self, flags);
     bhkNPCollisionObject_SetMotionType(self, 2);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_helper_func_cdecl
 
@@ -17753,17 +17758,17 @@ int AIProcess_MiddleHigh_lambda_de09f20b_operator_call(float** accum, ChainRoot*
 {
     SampleNode* node = arEquippedWeapon->link->node;
     if (!node)
-        return 1;
+        return BSContainer::Continue;
 
     SampleSource* src = node->source;
     if (!src)
-        return 1;
+        return BSContainer::Continue;
 
     // Inactive nodes are skipped unless they are still closer than the limit.
     if (!node->active) {
         float limit = -fLightLevelMuzzleFlashTimeThreshold_uValue_str;
         if (limit >= node->limit)
-            return 1;
+            return BSContainer::Continue;
     }
 
     float* dst = *accum;
@@ -17772,7 +17777,7 @@ int AIProcess_MiddleHigh_lambda_de09f20b_operator_call(float** accum, ChainRoot*
     float c = src->f134;
     *dst += CombatAIFormulas_Interpolate_2(src->f138, fLightLevelMuzzleFlashRadiusMin_uValue_str, fLightLevelMuzzleFlashRadiusMax_uValue_str, fLightLevelMuzzleFlashRadiusMultMin_uValue_str, fLightLevelMuzzleFlashRadiusMultMax_uValue_str)
             * ((b + a + c) * real_3ea8f5c3);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_de09f20b_operator_call
 
@@ -17806,7 +17811,7 @@ unsigned int AIProcess_MiddleHigh_lambda_d9fb5679_operator_call(Object* apThis, 
 	unsigned __int64 v0 = r0;
 	unsigned int checkEffectFlares = MagicSystem_CheckEffectFlares(v0);
 	apThis->p0->u0 = apThis->p0->u0 | (unsigned int)checkEffectFlares;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_d9fb5679_operator_call
 
@@ -17972,7 +17977,7 @@ uint32_t AIProcess_MiddleHigh_lambda_72b2000f_operator_call(void* owner, Release
     ReleasedValueHolder* holder = arEquippedWeapon->holder;
     DeferredDeleter_Add_MuzzleFlash(holder->value);
     holder->value = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_operator_call
 
@@ -17986,7 +17991,7 @@ uint32_t AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl(uint64_t arEquip
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x28);
     DeferredDeleter_Add_MuzzleFlash(value2);
     *reinterpret_cast<uint64_t*>(value1 + 0x28) = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl
 
@@ -18001,15 +18006,15 @@ uint32_t AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call(uint64_t self, uint6
 {
     const uint64_t callResult1 = NiObjectNET_GetExtraData(apObj, reinterpret_cast<uintptr_t>(BSClothExtraData_ExtraDataStr));
     if (callResult1 == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t callResult2 = BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_Reserve(value2);
     if (callResult2 == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     *reinterpret_cast<uint64_t*>(callResult2) = callResult1;
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call
 
@@ -18329,7 +18334,7 @@ int AIProcess_MiddleHigh_lambda_75c03154_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_75c03154_operator_call
 
@@ -18341,7 +18346,7 @@ int AIProcess_MiddleHigh_lambda_ff7ce290_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_ff7ce290_operator_call
 
@@ -18430,7 +18435,7 @@ void EquippedWeaponData_GenerateFireLocationData(unsigned __int64, unsigned __in
 unsigned int AIProcess_MiddleHigh_lambda_88b1d2a3_operator_call(Object* apThis, Arg1* arEquippedItem)
 {
 	EquippedWeaponData_GenerateFireLocationData(arEquippedItem->u20, apThis->p0->u0, arEquippedItem, arEquippedItem->u18);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_88b1d2a3_operator_call
 
@@ -18492,7 +18497,7 @@ int AIProcess_MiddleHigh_lambda_92ca0823_operator_call(void* apArg1, Object* arE
         value8 = value6;
         value9 = value7;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_92ca0823_operator_call
 
@@ -18518,7 +18523,7 @@ uint32_t AIProcess_MiddleHigh_lambda_8f8fe562_operator_call(void* owner, Release
     ReleasedValueHolder* holder = arEquippedItem->holder;
     DeferredDeleter_Add_MuzzleFlash(holder->value);
     holder->value = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_8f8fe562_operator_call
 
@@ -18565,7 +18570,7 @@ uint32_t AIProcess_MiddleHigh_lambda_f28200fb_operator_call(uint64_t self, uint6
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
     if (value4 != static_cast<uint8_t>(static_cast<uint32_t>(value3))) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arEquippedItem + 0x18);
@@ -18573,7 +18578,7 @@ uint32_t AIProcess_MiddleHigh_lambda_f28200fb_operator_call(uint64_t self, uint6
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
     EquippedWeaponData_GenerateFireLocationData(value7, value9, arEquippedItem, value6);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_f28200fb_operator_call
 
@@ -18590,7 +18595,7 @@ extern "C" int AIProcess_MiddleHigh_lambda_9f6bf713_operator_call(void** self, v
         DeferredDeleter_Add_MuzzleFlash(*reinterpret_cast<void**>(obj + 0x28));
         *reinterpret_cast<void**>(obj + 0x28) = nullptr;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_9f6bf713_operator_call
 
@@ -19281,7 +19286,7 @@ int BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ForEach_lambda_3eca36aa(PartA
             AIProcess_EnterCombat((*it)->handler, *it, *functor->first, *functor->second);
         ++it;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ForEach_lambda_3eca36aa
 
@@ -19382,7 +19387,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_75c03154(ElementA
         if (element.record->unknown01a == *functor->key)
             BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor->receiver, element);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_75c03154
 
@@ -19733,7 +19738,7 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9f6bf713(Equ
             inst->muzzleFlash = nullptr;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9f6bf713
 
@@ -20360,7 +20365,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f28200fb(EntryArr
         if (entry.subject->GetType() == *functor.type)
             EquippedWeaponData_GenerateFireLocationData(entry.owner, **functor.actor, entry, entry.unk18);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f28200fb
 
@@ -20714,7 +20719,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -20990,7 +20995,7 @@ int AIProcess::AIProcess_ForEachEquippedItem_lambda_18ba0da5(uint8_t aeFormType,
     }
     if (lock)
         lock->Unlock();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_18ba0da5
 
@@ -21047,7 +21052,7 @@ int AIProcess::AIProcess_ForEachEquippedItem_lambda_9c73b281(void* arFunctor)
         if (t)
             return BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9c73b281(t, arFunctor);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_9c73b281
 

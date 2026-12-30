@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSReadWriteLock.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14074b4e0
 namespace ns_NavMeshArray_GetNonDeletedNavMeshCount {
@@ -552,7 +553,7 @@ unsigned int NavMeshArray_lambda_6350d609_operator_call(void*, Arg1* arspNavmesh
 	v1 = v0 + 0x28;
 	}
 	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, v1);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_NavMeshArray_lambda_6350d609_operator_call
 
@@ -578,7 +579,7 @@ unsigned int NavMeshArray_lambda_6350d609_helper_func_cdecl(Object* arspNavmesh)
 	v1 = v0 + 0x28;
 	}
 	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, v1);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_NavMeshArray_lambda_6350d609_helper_func_cdecl
 
@@ -647,7 +648,7 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_6350d609()
         void* object = item ? &item->unknown028 : 0;
         BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, object);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6350d609
 

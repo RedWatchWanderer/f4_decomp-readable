@@ -17,6 +17,7 @@
 #include "shared/RefObject.h"
 #include "shared/Handler.h"
 #include "shared/RefCounted.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140e0ea00
 namespace ns_Actor_Interaction_lambda_3917b636_operator_call {
@@ -549,7 +550,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Actor_Interaction_lambda_734ed0b0_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Interaction_lambda_734ed0b0_operator_call
 
@@ -743,7 +744,7 @@ int Actor_Interaction_lambda_0be0a69a_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Interaction_lambda_0be0a69a_operator_call
 

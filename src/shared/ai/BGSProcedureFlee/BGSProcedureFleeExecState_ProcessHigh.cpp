@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "types/BGSProcedureTravelExecState.h"
 #include "types/TESPackage.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 // src: PC_PDB_2019 0x1406d46e0
 
@@ -676,7 +677,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
     bool bPathingComplete = bCurrentRequest && rActor.IsPathingComplete();   // Q14: kept in a local for the two tests below (a register local, so the PDB does not list it)
 
     TESPackage* pRunningPackage = pProcess->GetPackageThatIsRunning();
-    bool bEssentialDown = pRunningPackage && (pRunningPackage->ePROCEDURE_TYPE == 0x32);
+    bool bEssentialDown = pRunningPackage && (pRunningPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_CUSTOM_FLEE);
 
     if (bFaceFleeTarget)
     {

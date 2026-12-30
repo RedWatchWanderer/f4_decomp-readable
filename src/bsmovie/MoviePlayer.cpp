@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
 #include "BSTArray_inst.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1424835a0
 // Forward declarations of callees
@@ -397,7 +398,7 @@ struct Movie
 int Movie::Movie_ProcessEvent(const float* arEvt)
 {
     BinkSetVolume(bink, track, (int32_t)(BSAudioUtil_AudioVolumeToSlider(*arEvt) * real_47000000));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_Movie_ProcessEvent
 

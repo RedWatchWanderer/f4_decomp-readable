@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <limits.h>
 #include <intrin.h>
+#include "types/hclBufferUsage.h"
 
 // @f4 0x141eb95c0
 extern "C" {
@@ -149,10 +150,10 @@ struct MeshDeformOperator {
 void MeshDeformOperator::hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(UsageCollector* collector)
 {
     hclBufferUsageTracker_flagTrianglesRead(collector, inputBuffer);
-    hclBufferUsageTracker_flagAllVerticesRead(collector, inputBuffer, 0);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, 0);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, 1);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, 2);
+    hclBufferUsageTracker_flagAllVerticesRead(collector, inputBuffer, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, hclBufferUsage::COMPONENT_NORMAL);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, hclBufferUsage::COMPONENT_TANGENT);
 }
 
 // @f4 0x141eb97b0

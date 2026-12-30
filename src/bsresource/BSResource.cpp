@@ -21,6 +21,7 @@
 #include "BSTSingletonSDM.h"
 #include "shared/SmartPtr.h"
 #include "shared/FixedString.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141b7cd40
 namespace ns_BSResource_PrepareName {
@@ -2228,7 +2229,7 @@ int32_t LocationTree::BSResource_LocationTree_Traverse_AsyncStream(void* apPath,
         {
             result = primary->Handle(apPath, a, b, flag, c);
             if (result == 0)
-                return 0;
+                return BSResource::EC_NONE;
         }
         else
             result = 2;
@@ -2241,7 +2242,7 @@ int32_t LocationTree::BSResource_LocationTree_Traverse_AsyncStream(void* apPath,
         void* a = arFunctor.a;
         if (apPath)
             return fallback->Handle(apPath, a, b, flag, c);
-        return 2;
+        return BSResource::EC_INVALID_PATH;
     }
     return result;
 }
@@ -4369,7 +4370,7 @@ int DevNull::DoCreateStream(void* unused, SmartPtr* arpResult, DevNull** arpLoca
     SmartPtr* src = abWriteable ? &stream20 : &stream18;
     BSTSmartPointer_operator_assign_BSResource_TESDataHandler(arpResult, src);
     *arpLocation = this;
-    return 0;
+    return BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_DevNull_DoCreateStream
 
@@ -4650,7 +4651,7 @@ public:
 
 int BSResource::DevNull::DoMount()
 {
-    return 0;
+    return ::BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_DevNull_DoMount
 
@@ -4658,7 +4659,7 @@ int BSResource::DevNull::DoMount()
 namespace ns_BSResource_DevNull_NullStream_DoOpen {
 int BSResource_DevNull_NullStream_DoOpen()
 {
-    return 0;
+    return BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_DevNull_NullStream_DoOpen
 
@@ -4678,7 +4679,7 @@ namespace ns_BSResource_DevNull_NullStream_DoSeek {
 int BSResource_DevNull_NullStream_DoSeek(void* a_unused1, void* a_unused2, void* a_unused3, void** auiPos)
 {
 	*auiPos = 0;
-	return 0;
+	return BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_DevNull_NullStream_DoSeek
 

@@ -12,6 +12,8 @@
 #include "types/TESTopicInfo.h"
 #include "types/TESTopic.h"
 #include "TESForm.h"
+#include "enums/ContainerMenuMode.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x1405b6050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -419,8 +421,8 @@ static inline float ActorGetTimer(Actor* a) {
 
 static inline int SelectGreetingTopic(TESObjectREFR* apItemActivated, void*& toPlayer, void*& fromPlayer) {
     int topic = 0x76;
-    toPlayer = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, topic, pPlayer, apItemActivated, 0, 0, 0);
-    fromPlayer = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, topic, apItemActivated, pPlayer, 0, 0, 0);
+    toPlayer = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, topic, pPlayer, apItemActivated, 0, 0, 0);
+    fromPlayer = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, topic, apItemActivated, pPlayer, 0, 0, 0);
     if (!toPlayer ||
         (fromPlayer &&
          At<uint8_t>(At<void*>(At<void*>(fromPlayer, 0x20), 0x40), 0xf6) >
@@ -491,7 +493,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         if (activator == pPlayer) {
             void* race = At<void*>(this, 0x1b8);
             if (race && At<void*>(race, 0x3c8)) BGSAudio_PlayOneShot_BGSSoundDescriptorForm(At<void*>(race, 0x3c8), 0, &At<uint8_t>(apItemActivated, 0xd0), 0);
-            ContainerMenu_OpenContainerMenu(target, 0, 0);
+            ContainerMenu_OpenContainerMenu(target, LOOT, 0);
             BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuEvents, &At<uint8_t>(this, 0x218));
         } else if (apObjecttoGet && !dynamic_cast<TESNPC*>(apObjecttoGet)) {
             RemoveItemData data(apObjecttoGet, aicount, 4, activator);
@@ -540,7 +542,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             SendHUDMessage_ShowHUDMessage(strTemp, 0, true, true);
             return false;
         }
-        ContainerMenu_OpenContainerMenu(target, 2, 0);
+        ContainerMenu_OpenContainerMenu(target, PICKPOCKET, 0);
         return true;
     }
 
@@ -561,7 +563,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             } else {
                 PlayerCharacter* p = GetPlayerSingleton();
                 AIProcess* proc = At<AIProcess*>(p, 0x300);
-                if (proc->ProcessGreet(p, 7, topic, target, 0, false, false, false, false))
+                if (proc->ProcessGreet(p, DT_MISCELLANEOUS, topic, target, 0, false, false, false, false))
                     bGreeted = true;
             }
         }
@@ -626,7 +628,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             VFn<void (*)(Actor*, int)>(pPlayer, 0x61)(pPlayer, 0);
             PlayerCharacter* p = GetPlayerSingleton();
             AIProcess* proc = At<AIProcess*>(p, 0x300);
-            if (!proc->ProcessGreet(p, 7, topic, apItemActivated, 0, false, false, false, false)) {
+            if (!proc->ProcessGreet(p, DT_MISCELLANEOUS, topic, apItemActivated, 0, false, false, false, false)) {
                 Actor_ForceDetect(target, pPlayer, 0, real_bf800000);
                 Actor_StartGreetingPlayer(target, fromPlayer, true);
             } else {

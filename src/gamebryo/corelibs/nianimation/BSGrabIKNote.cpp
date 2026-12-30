@@ -8,6 +8,7 @@
 #include "shared/VirtualObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
+#include "types/BSGrabIKNote.h"
 
 // @f4 0x141c483f0
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
@@ -288,7 +289,7 @@ BSGrabIKNote* BSGrabIKNote_ctor_GRABIK_ARM(BSGrabIKNote* apThis, float afTime, u
 	apThis->fGain = afGain;
 	apThis->eArm = (unsigned int)aeArm;
 	apThis->eState = (unsigned int)aeState;
-	apThis->eType = 1;
+	apThis->eType = BSAnimNote::BS_ANT_GRABIK;
 	return apThis;
 }
 }   // namespace ns_BSGrabIKNote_ctor_GRABIK_ARM
@@ -313,11 +314,11 @@ void NiObject_ctor();
 BSGrabIKNote* BSGrabIKNote_ctor(BSGrabIKNote* apThis, float afTime)
 {
 	NiObject_ctor();
-	apThis->eType = 1;
+	apThis->eType = BSAnimNote::BS_ANT_GRABIK;
 	apThis->fTime = afTime;
 	apThis->pVtable = BSGrabIKNote_vftable;
 	apThis->u18 = 0;
-	apThis->eState = 0;
+	apThis->eState = ::BSGrabIKNote::BS_GIK_NONE;
 	return apThis;
 }
 }   // namespace ns_BSGrabIKNote_ctor_float
@@ -345,7 +346,7 @@ BSGrabIKNote::BSGrabIKNote()
     (&this->m18)[0] = 0;
     (&this->m0)[0] = BSGrabIKNote_vftable;
     (&this->m10)[0] = 1;
-    this->eState = 0;
+    this->eState = ::BSGrabIKNote::BS_GIK_NONE;
 }
 }   // namespace ns_BSGrabIKNote_ctor
 

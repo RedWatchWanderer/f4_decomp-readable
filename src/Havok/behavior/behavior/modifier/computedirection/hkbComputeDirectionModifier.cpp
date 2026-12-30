@@ -10,6 +10,7 @@
 #include "shared/hkObj.h"
 #include "hkbContext.h"
 #include "havok_base.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ece160
 namespace ns_hkbComputeDirectionModifier_ctor {
@@ -35,7 +36,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbComputeDirectionModifier_ctor(hkbComputeDirectionModifier* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0x44);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_COMPUTE_DIRECTION_MODIFIER);
     apArg1->m50 = 1;
     apArg1->m0 = hkbComputeDirectionModifier_vftable;
     apArg1->m60 = g_vectorfConstants_2_m128_f32_0;

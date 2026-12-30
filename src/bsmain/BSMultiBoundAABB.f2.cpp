@@ -107,13 +107,13 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
     const BSMultiBoundShape *other = aTargetBound.shape;
     NiPoint3 middle(other->center.x, other->center.y, other->center.z);
     if (!containsPoint(middle))
-      return 0;
+      return ::BSMultiBoundShape::BS_INTERSECT_NONE;
     NiPoint3 kobbpoints[8];
     other->BSMultiBoundOBB_GetVertices(kobbpoints);
     for (int i = 0; i < 8; ++i)
       if (!containsPoint(kobbpoints[i]))
-        return 0;
-    return 2;
+        return ::BSMultiBoundShape::BS_INTERSECT_NONE;
+    return ::BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
   }
   if (type == 1) {
     const BSMultiBoundShape *other = aTargetBound.shape;
@@ -124,11 +124,11 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
     float dz =
         fabsf(_mm_cvtss_f32(_mm_shuffle_ps(delta, delta, 0xaa))) - extents.z;
     if (dx > other->extents.x || dy > other->extents.y || dz > other->extents.z)
-      return 0;
+      return ::BSMultiBoundShape::BS_INTERSECT_NONE;
     if (dx > -other->extents.x || dy > -other->extents.y ||
         dz > -other->extents.z)
-      return 1;
-    return 2;
+      return ::BSMultiBoundShape::BS_INTERSECT_PARTIAL;
+    return ::BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
   }
   if (type == 3) {
     const BSMultiBoundShape *other = aTargetBound.shape;
@@ -136,7 +136,7 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
     other->methods->getSphere(other, kbound);
     return methods->classifySphere(this, kbound);
   }
-  return 0;
+  return ::BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 }   // namespace ns_BSMultiBoundAABB_CheckBound_BSMultiBound
 

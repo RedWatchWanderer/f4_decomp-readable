@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "shared/MemberValue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b98930
 // Builds a Scaleform object for one Pipboy perk entry that is shown and has
@@ -286,5 +287,5 @@ int PipboyPerksMenu_lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObjec
         PerkChainObj.SetMember("descriptions", descArray);
         ctx->list->PushBack(PerkChainObj);
     }
-    return 1;
+    return BSContainer::Continue;
 }

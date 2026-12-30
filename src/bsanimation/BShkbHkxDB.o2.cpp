@@ -18,6 +18,7 @@
 #include "shared/IBSTCreator.h"
 #include "types/hkBool.h"
 #include "types/hkbBehaviorGraph.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
@@ -1397,7 +1398,7 @@ int BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(BSResourc
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
 found:
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_BShkbHkxDB(arResult, 0);

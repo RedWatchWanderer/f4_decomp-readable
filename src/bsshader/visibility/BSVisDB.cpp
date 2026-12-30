@@ -22,6 +22,7 @@
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
 #include "BSFixedString.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1427b64f0
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
@@ -3446,7 +3447,7 @@ int BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(BSResourc
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
 found:
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_BSPrecomputedVisibility(arResult, 0);
@@ -4580,7 +4581,7 @@ int BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(Containe
         }
     }
     if (!item)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_BSPrecomputedVisibility(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BSPrecomputedVisibility(container, apNameText, item, arResult, aPriority, arUserArgs);

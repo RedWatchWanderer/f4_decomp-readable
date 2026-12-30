@@ -47,6 +47,15 @@
 #include "BSFixedString.h"
 #include "shared/BGSDefaultObjectManager.h"
 #include "types/MenuModeChangeEvent.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/INPUT_DEVICE.h"
+#include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/PLAYER_ACTION.h"
+#include "enums/UserEvents.h"
+#include "types/ActionInput.h"
+#include "types/PlayerControls.h"
 
 // @f4 0x140f421e0
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
@@ -99,7 +108,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int PlayerControls_lambda_55013b95_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerControls_lambda_55013b95_operator_call
 
@@ -112,7 +121,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int PlayerControls_lambda_7a8198e0_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerControls_lambda_7a8198e0_operator_call
 
@@ -356,7 +365,7 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
     if (arEvent.name == dialogueMenu->data && arEvent.InputEventHandlingEnabled != 0)
     {
         if (Actor_GetWantSprinting(pPlayer_2))
-            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x37, 2);
+            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SPRINT_STOP, ActionInput::AP_TRY);
 
         field78 = 0;
 
@@ -365,9 +374,9 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
 
         uint32_t state = BSFixedString_QEmptyString_local_static_guard;
 
-        releaseEvent.eDevice = -1;
+        releaseEvent.eDevice = ID_NONE;
         releaseEvent._DeviceID = 0;
-        releaseEvent.eEventType = 7;
+        releaseEvent.eEventType = IET_NONE;
         releaseEvent.pNext = 0;
         releaseEvent.uiTimeCode = -1;
         releaseEvent.eHandled = 0;
@@ -385,7 +394,7 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
         releaseEvent.iIDCode = -1;
         releaseEvent.bDisabled = 0;
         releaseEvent.field38 = 0;
-        releaseEvent.eEventType = 0;
+        releaseEvent.eEventType = IET_BUTTON;
 
         void* releaseName = UserEvents_QForceRelease();
         BSFixedString_operator_assign(&releaseEvent.name, releaseName);
@@ -396,7 +405,7 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
     BSFixedString* sitWaitMenu = InterfaceStrings_QSitWaitMenu();
     if (arEvent.name == sitWaitMenu->data)
         pToggleRunHandler->InputEventHandlingEnabled = (arEvent.InputEventHandlingEnabled == 0);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_MenuOpenCloseEvent
 
@@ -409,10 +418,10 @@ uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t self, const Me
     const uint8_t value1 = arEvent->bEnteringMenuMode;
     if (!(value1 == 0)) {
         PlayerControls_SetupHeldStatesForForceRelease((self + 0xffffffffffffffe8ULL));
-        return 0;
+        return Continue;
     }
     *reinterpret_cast<uint8_t*>(self + 0x74) = 1;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_MenuModeChangeEvent
 
@@ -428,11 +437,11 @@ uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t a
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEvent + 0x10);
         if (!(value3 != 0)) {
             *reinterpret_cast<uint8_t*>(self + 0x68) = static_cast<uint8_t>(0);
-            return 0;
+            return Continue;
         }
-        return 0;
+        return Continue;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_TESFurnitureEvent
 
@@ -443,10 +452,10 @@ extern "C" void PlayerControls_DoAction(void* self, int a, int b);
 extern "C" int PlayerControls_ProcessEvent_UserEventEnabledEvent(void* self, uint8_t* arEvent)
 {
     if ((arEvent[4] & 1) != 0 && (arEvent[0] & 1) == 0) {
-        PlayerControls_DoAction(reinterpret_cast<uint8_t*>(self) - 0x28, 0x37, 2);
+        PlayerControls_DoAction(reinterpret_cast<uint8_t*>(self) - 0x28, DO_ACTION_SPRINT_STOP, ActionInput::AP_TRY);
         *(reinterpret_cast<uint8_t*>(self) + 0x60) = 0;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_UserEventEnabledEvent
 
@@ -513,7 +522,7 @@ int ProcessEvent(PlayerControls* controls, const QuickContainerStateEvent& arEve
     for (; it != end; ++it) {
         (*it)->enabled = enable;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_QuickContainerStateEvent
 
@@ -572,7 +581,7 @@ public:
 };
 
 void PlayerControls::ClearLerpGraph(LERP_GRAPH aeGraphID) {
-    if ((uint32_t)aeGraphID > 2) {
+    if ((uint32_t)aeGraphID > ::PlayerControls::LG_LOOKING) {
         aeGraphID = LERP_GRAPH_0;
     }
 
@@ -1341,7 +1350,7 @@ struct PlayerControls {
 
 // src: reasoned from PlayerControls graph layout and control setting names
 void PlayerControls::LoadControlGraph(int aeGraphID) {
-    if (static_cast<unsigned>(aeGraphID) > 2) aeGraphID = 0;
+    if (static_cast<unsigned>(aeGraphID) > 2) aeGraphID = ::PlayerControls::LG_MOVEMENT_THIRD;
     ResetControlGraph(aeGraphID);
     ControlGraph& points = graphPoints[aeGraphID];
     FormatTextBuffer(pcsettingNameA, 512, "iNum%sGraphSettings:Controls", LerpGraphConfigNameA[aeGraphID]);
@@ -1697,11 +1706,11 @@ extern "C" int PlayerControls_lambda_165fdcca_operator_call(void* self, PlayerCo
         uint8_t v = *(reinterpret_cast<uint8_t*>(ptr) + 0x2CF);
         if (static_cast<uint8_t>(v - 0xA) <= 1) {
             if (Actor_IsAttacking(pPlayer_2, arWeapon->unk18)) {
-                return 0;
+                return BSContainer::Stop;
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerControls_lambda_165fdcca_operator_call
 
@@ -1723,11 +1732,11 @@ extern "C" int PlayerControls_lambda_165fdcca_helper_func_cdecl(EquippedWeapon* 
         uint8_t v = *(static_cast<uint8_t*>(p) + 0x2cf);
         if (v == 0xa || v == 0xb) {
             if (Actor_IsAttacking(pPlayer_2, arWeapon->EquipIndex)) {
-                return 0;
+                return BSContainer::Stop;
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerControls_lambda_165fdcca_helper_func_cdecl
 
@@ -1973,7 +1982,7 @@ int PlayerControls_lambda_bc01fd13_operator_call(TypeMatcher* matcher, Form** ar
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerControls_lambda_bc01fd13_operator_call
 
@@ -1992,7 +2001,7 @@ struct EquippedItem {
 __int64 PlayerControls_lambda_47f80438_operator_call(EquippedItem* arEquippedItem, const EquippedWeapon* a2)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*(void**)arEquippedItem->pObject, a2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerControls_lambda_47f80438_operator_call
 
@@ -4452,9 +4461,9 @@ void AttackBlockHandler::CastSpell(ActorMagicCaster* apCaster, bool abDual)
     bCastAttemptMade = true;
     bool selfTargeted = MagicItem_IsSelfTargetedOnly(item);
     if (selfTargeted)
-        PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer_2, 12, nullptr);
+        PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer_2, PLAYER_ACTION_CAST_SELF_SPELL, nullptr);
     else
-        PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer_2, 2, nullptr);
+        PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer_2, PLAYER_ACTION_CAST_PROJECTILE_SPELL, nullptr);
     SpellAttackEvent event;
     event.item = item;
     BSTEventSource_SpellAttack_Event_Notify(SpellAttack_QEventSource(), event);
@@ -4558,7 +4567,7 @@ extern "C" void ActivateHandler_DisableInput(void* self)
         void* obj = *slot;
         if (obj != nullptr) {
             uint32_t id = *reinterpret_cast<uint32_t*>(obj);
-            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, id, 0x100, 0, 2);
+            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, id, 0x100, 0, UserEvents::SENDER_MENU);
         }
     }
 }

@@ -64,6 +64,8 @@
 #include "types/TESObjectCELL.h"
 #include "types/NiNode.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140fcada0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -451,7 +453,7 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
                               ? 1.f
                               : base->gravity,
                           3, false)
-                    : CombatUtilities_GetTargetAttackLocation(spattackTarget, 3),
+                    : CombatUtilities_GetTargetAttackLocation(spattackTarget, ACTOR_LOS_LOCATION_TORSO),
                 arLaunchData.origin);
             arLaunchData.zAngle = NiPoint3_GetUnclampedZAngleFromVector(&targetVector);
             arLaunchData.xAngle =
@@ -1976,7 +1978,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
             CopyRow(data.rotation.m_pEntry[2], rot.m_pEntry[2]);
             data.pSpell = pSpell;
             data.scale = scale;
-            data.pEffect = pSpell ? MagicItem_GetCostliestEffect(pSpell, 5, true) : 0;
+            data.pEffect = pSpell ? MagicItem_GetCostliestEffect(pSpell, MagicSystem::DELIVERY_COUNT, true) : 0;
             data.pSource = this;
             if (!Flag(10)) {
                 if (spActorCause) {

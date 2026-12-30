@@ -161,7 +161,7 @@ void ActionPoints_AdjustActionPoints(int32_t index, float scale, uint32_t a, uin
 void ActionPoints_GetActionPoints(int32_t aeAction, bool abVATS, bool abSpecialAttack)
 {
     float scale = 0.0f;
-    if ((uint32_t)aeAction <= 0xb)
+    if ((uint32_t)aeAction <= ActionPoints::ACTION_SIGHTED_ENTER)
     {
         scale = pActionPointsMap[aeAction]->scale;
     }

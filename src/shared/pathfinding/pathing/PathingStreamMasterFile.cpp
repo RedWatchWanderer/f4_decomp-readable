@@ -7,6 +7,7 @@
 #include <windows.h>
 #include "NiPoint3.h"
 #include "types/MasterFilePathingStreamWriteToBuffer.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x14077bee0
 extern int PathingStreamMasterFileRead_GetClassType_icrc;
@@ -16,7 +17,7 @@ int PathingStreamMasterFileRead_GetType()
 {
     if (PathingStreamMasterFileRead_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&PathingStreamMasterFileRead_GetClassType_icrc, "PathingStreamMasterFileRead", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&PathingStreamMasterFileRead_GetClassType_icrc, "PathingStreamMasterFileRead", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return PathingStreamMasterFileRead_GetClassType_icrc;
 }
@@ -273,7 +274,7 @@ int MasterFilePathingStreamWriteToBuffer_GetType()
 {
     if (MasterFilePathingStreamWriteToBuffer_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MasterFilePathingStreamWriteToBuffer_GetClassType_icrc, "MasterFilePathingStreamWriteToBuffer", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MasterFilePathingStreamWriteToBuffer_GetClassType_icrc, "MasterFilePathingStreamWriteToBuffer", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MasterFilePathingStreamWriteToBuffer_GetClassType_icrc;
 }
@@ -448,7 +449,7 @@ int MasterFilePathingStreamGetSize_GetType()
 {
     if (MasterFilePathingStreamGetSize_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MasterFilePathingStreamGetSize_GetClassType_icrc, "MasterFilePathingStreamGetSize", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MasterFilePathingStreamGetSize_GetClassType_icrc, "MasterFilePathingStreamGetSize", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MasterFilePathingStreamGetSize_GetClassType_icrc;
 }
@@ -472,7 +473,7 @@ int MasterFilePathingStreamGetSize_GetClassType()
 {
     if (MasterFilePathingStreamGetSize_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MasterFilePathingStreamGetSize_GetClassType_icrc, "MasterFilePathingStreamGetSize", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MasterFilePathingStreamGetSize_GetClassType_icrc, "MasterFilePathingStreamGetSize", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MasterFilePathingStreamGetSize_GetClassType_icrc;
 }
@@ -485,7 +486,7 @@ int MasterFilePathingStreamWriteToBuffer_GetClassType()
 {
     if (MasterFilePathingStreamWriteToBuffer_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MasterFilePathingStreamWriteToBuffer_GetClassType_icrc, "MasterFilePathingStreamWriteToBuffer", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MasterFilePathingStreamWriteToBuffer_GetClassType_icrc, "MasterFilePathingStreamWriteToBuffer", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MasterFilePathingStreamWriteToBuffer_GetClassType_icrc;
 }

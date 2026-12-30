@@ -40,6 +40,8 @@
 #include "types/ScrapHeap.h"
 #include "BSReadWriteLock.h"
 #include "types/BSFixedStringCS.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/INPUT_DEVICE.h"
 
 // @f4 0x1412be2b0
 namespace ns_UIUtils_PlayPipboySound {
@@ -353,12 +355,12 @@ bool UIUtils_GetButtonFromUserEvent(void* arEventName, void* arOutButtonName, ui
     bool result = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     if (result)
     {
-        ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, arEventName, 2, aInputContextIdx, arOutButtonName);
+        ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, arEventName, ID_GAMEPAD, aInputContextIdx, arOutButtonName);
     }
     else
     {
-        if (!ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, arEventName, 0, aInputContextIdx, arOutButtonName))
-            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, arEventName, 1, aInputContextIdx, arOutButtonName);
+        if (!ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, arEventName, ID_KEYBOARD, aInputContextIdx, arOutButtonName))
+            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, arEventName, ID_MOUSE, aInputContextIdx, arOutButtonName);
     }
     return BSFixedStringCS_QLength(arOutButtonName) != 0;
 }
@@ -932,9 +934,9 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const BSFixedStringCS& arEventName, Labe
         BSFixedStringCS controlName;
         const BSFixedStringCS* control = BSFixedString_ctor_char(&controlName, BSFixedStringCS_QString(&eventName));
         if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
-            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, control, 2, bindingIndex, &strbuttonName);
-        } else if (!ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, control, 0, bindingIndex, &strbuttonName)) {
-            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, control, 1, bindingIndex, &strbuttonName);
+            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, control, ID_GAMEPAD, bindingIndex, &strbuttonName);
+        } else if (!ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, control, ID_KEYBOARD, bindingIndex, &strbuttonName)) {
+            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, control, ID_MOUSE, bindingIndex, &strbuttonName);
         }
         resolved = BSFixedStringCS_QLength(&strbuttonName) != 0;
         BSFixedString_dtor(&controlName);
@@ -4301,7 +4303,7 @@ int MainStatusHandler_ProcessEvent_UIUtils(void* self, const int* arEvt)
 {
     if (*arEvt == 2)
         InitSpecialActorValuePointers_UIUtils(self);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MainStatusHandler_ProcessEvent_UIUtils
 

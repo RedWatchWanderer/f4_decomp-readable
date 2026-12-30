@@ -10,6 +10,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "enums/BSContainer.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c5bf80
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -465,11 +467,11 @@ int Ctx::DispelAppropriateEffectsVisitor_operator_call(Holder* arspEffect)
             float scale = fMagicDispelMagnitudeMult_uValue_str;
             float dist = MagicItem_GetCost(sub, this->target);
             if (dist > ActiveEffect_GetMagnitude(selfObj) * scale)
-                return 1;
+                return BSContainer::Continue;
             ActiveEffect_Dispel(arspEffect->obj, 0);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DispelAppropriateEffectsVisitor_operator_call
 
@@ -602,7 +604,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_dispelRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(dispelRegistrar, 2, DispelEffect_Instantiate, 0, CheckDispelEffectTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(dispelRegistrar, EffectArchetypes::DISPEL, DispelEffect_Instantiate, 0, CheckDispelEffectTarget);
 }
 }   // namespace ns_init_dispelRegistrar
 

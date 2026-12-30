@@ -20,6 +20,7 @@
 #include "shared/ReferenceEffectController.h"
 #include "types/TESObjectCELL.h"
 #include "types/ReferenceEffect.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x140c7b960
 namespace ns_ReferenceEffect_lambda_3917b636_operator_call {
@@ -1358,7 +1359,7 @@ class ReferenceEffect;
 
 unsigned int ReferenceEffect_GetType(const ReferenceEffect*)
 {
-    return 0x8u;
+    return REFERENCE_EFFECT_DEFAULT;
 }
 }   // namespace ns_ReferenceEffect_GetType
 

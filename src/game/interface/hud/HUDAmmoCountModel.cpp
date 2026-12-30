@@ -22,6 +22,7 @@
 #include "TESObjectREFR.h"
 #include "BSReadWriteLock.h"
 #include "types/HUDExplosiveAmmoCounterData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140a19b50
 namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call {
@@ -89,7 +90,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t HUDAmmoCountModel_lambda_8b77dad9_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_8b77dad9_operator_call
 
@@ -373,7 +374,7 @@ int HUDAmmoCountModel_lambda_9a39de8e_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_9a39de8e_operator_call
 
@@ -388,7 +389,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t HUDAmmoCountModel_lambda_3ea96881_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_3ea96881_operator_call
 
@@ -421,9 +422,9 @@ int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(__int64 self, __int64 arEqui
         __int64 global = (__int64)((__int64)(*(__int64*)pPlayer_2));
         *(__int64*)((char*)((__int64)&frame) + 8) = (__int64)((__int64)(target2));
         TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46((__int64)(global), (__int64)(addr), (__int64)(ammo), (__int64)(inner));
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_b44a3bb1_operator_call
 
@@ -519,7 +520,7 @@ int HUDAmmoCountModel_lambda_e7c9e8fe_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_e7c9e8fe_operator_call
 
@@ -583,7 +584,7 @@ int HUDAmmoCountModel_lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, c
         }
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_2c0bdafe_operator_call
 

@@ -44,6 +44,7 @@
 #include "shared/StringBuffer.h"
 #include "shared/TwoPointers.h"
 #include "shared/TargetStruct.h"
+#include "enums/NV_COOLER_POLICY.h"
 
 // @f4 0x141483090
 struct Reference { void *value; };
@@ -4389,10 +4390,10 @@ const char* Json_duplicateStringValue(const char* source, uint64_t index);
 
 Json::Value::CZString* Json::Value::CZString::Json_Value_CZString_ctor(const Json::Value::CZString& other)
 {
-    cstring = (other.policy != 0 && other.cstring != NULL)
+    cstring = (other.policy != NVAPI_COOLER_POLICY_NONE && other.cstring != NULL)
         ? ns_Json_Value_CZString_ctor::Json_duplicateStringValue(other.cstring, other.index)
         : other.cstring;
-    policy = other.cstring != NULL ? (other.policy != 0) : other.policy;
+    policy = other.cstring != NULL ? (other.policy != NVAPI_COOLER_POLICY_NONE) : other.policy;
     index = other.index;
     return this;
 }

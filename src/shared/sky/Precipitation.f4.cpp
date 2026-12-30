@@ -14,6 +14,7 @@
 #include "types/NiAccumulator.h"
 #include "types/BSCuller.h"
 #include "types/BSCompoundFrustum.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x140649190
 namespace ns_Precipitation_dtor {
@@ -367,8 +368,8 @@ void Precipitation::RenderOcclusionMapImpl(BSParticleShaderCubeEmitter* apEmitte
         apEmitter->kOcclusionWorldViewProj = occlusionWorldViewProj;
     ImageSpaceEffectRainSplash_XmOcclusionS = occlusionWorldViewProj;
     BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics_gRenderTargetManager, 86);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, 86, 0);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 8, 0, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, 86, BSGraphics::SRTM_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 8, BSGraphics::SRTM_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(BSGraphics_gRenderTargetManager);
     BSCullingProcess_SetAccumulator(kOcclusionData.pCullingProcess, kOcclusionData.spAccumulator.m_pObject);
     NiAVObject* scene = BSShaderManager_St->scene->root;

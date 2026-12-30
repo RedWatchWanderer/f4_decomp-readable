@@ -61,6 +61,9 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "types/bhkTrapListener.h"
 #include "types/hkRefCountedProperties.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x141d6c650
 namespace ns_hclBSWorld_RemoveClothInstances {
@@ -2690,7 +2693,7 @@ void bhkWorld::Init(const hknpWorldCinfo &arhknpWInfo) throw() {
                 "bhkWorld::AnonNS::onMotionBufferFullSignal");
   hkSignal2_subscribe_hknpConstraintManager(world->constraintBufferFull, &onConstarintBufferFullSignal,
                 "bhkWorld::AnonNS::onConstarintBufferFullSignal");
-  hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(&hknpWorld_getEventSignal(world, 22), &onBreakableConstraintForceExceeded,
+  hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(&hknpWorld_getEventSignal(world, hknpEventType::CONSTRAINT_FORCE_EXCEEDED), &onBreakableConstraintForceExceeded,
                 "bhkWorld::AnonNS::onBreakableConstraintForceExceeded");
   hknpBSWorld_registerForSignals(world);
 
@@ -3538,7 +3541,7 @@ hknpPhysicsSystem* bhkWorld::bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemD
     scope.Enter(world);
     ThreadData* thread = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* storage = thread->allocator->Allocate(sizeof(hknpPhysicsSystem));
-    hknpPhysicsSystem* system = storage ? hknpPhysicsSystem_ctor(storage, arPhysicsSystem, world, arInitialTransf, 0, false, 5) : 0;
+    hknpPhysicsSystem* system = storage ? hknpPhysicsSystem_ctor(storage, arPhysicsSystem, world, arInitialTransf, 0, false, ::hknpPhysicsSystem::DEFAULT_FLAGS) : 0;
     scope.Leave();
     return system;
 }
@@ -4612,7 +4615,7 @@ extern "C" int32_t bhkWorld_lambda_d08994a9_operator_call(Object* self, Object* 
                 obj2->vtable[0x140 / 8]);
         detach(obj2, apObj);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkWorld_lambda_d08994a9_operator_call
 
@@ -4686,7 +4689,7 @@ extern "C" uint32_t bhkWorld_lambda_d08994a9_helper_func_cdecl(NiAVObject* apObj
     if (q != nullptr && q->m_pkSceneObject != apObj) {
         q->SetSceneGraphObject(apObj);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_bhkWorld_lambda_d08994a9_helper_func_cdecl
 
@@ -4756,7 +4759,7 @@ int ActivateBody::bhkWorld_lambda_6efd7864_operator_call(hknpBodyId aBodyId) con
 {
     if (world->isBodyValid(aBodyId))
         world->activateBody(aBodyId);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_bhkWorld_lambda_6efd7864_operator_call
 
@@ -4843,7 +4846,7 @@ void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 uint32_t bhkWorld_lambda_dfcf8f7c_operator_call(void* visitor, char* apWorld)
 {
     BSReadWriteLock_LockForWrite(reinterpret_cast<BSReadWriteLock*>(apWorld + 0x6d8));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_bhkWorld_lambda_dfcf8f7c_operator_call
 
@@ -4860,7 +4863,7 @@ void BSReadWriteLock_LockForWrite(void* apThis);
 int bhkWorld_lambda_dfcf8f7c_helper_func_cdecl(hknpBSWorld* apWorld)
 {
 	BSReadWriteLock_LockForWrite(&apWorld->WorldLock);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_bhkWorld_lambda_dfcf8f7c_helper_func_cdecl
 
@@ -4930,7 +4933,7 @@ int WorldUnlocker::bhkWorld_lambda_7f50d2d3_operator_call(LockedWorld* apWorld)
 {
     apWorld->GetLock().UnlockWrite();
     apWorld->RemoveReference();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_bhkWorld_lambda_7f50d2d3_operator_call
 
@@ -4984,7 +4987,7 @@ int hknpBSWorld::bhkWorld_lambda_7f50d2d3_helper_func_cdecl() throw()
 {
     lock.UnlockWrite();
     Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_bhkWorld_lambda_7f50d2d3_helper_func_cdecl
 
@@ -10686,7 +10689,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_7f50d2d3_operator_call(voi
     LockedObject* locked = *akKey;
     locked->lock.UnlockWrite();
     locked->removeReference();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_7f50d2d3_operator_call
 
@@ -10704,7 +10707,7 @@ void BSReadWriteLock_LockForWrite(unsigned __int64);
 unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_dfcf8f7c_operator_call(void*, Arg1* akKey)
 {
 	BSReadWriteLock_LockForWrite(akKey->u0 + 0x6d8);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_dfcf8f7c_operator_call
 

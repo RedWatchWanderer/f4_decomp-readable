@@ -18,6 +18,7 @@
 #include "shared/TableEntry.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "types/BSNavmeshInfo.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x142515090
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor {
@@ -1319,7 +1320,7 @@ int DestroyRecordArray(void* unused, RecordArray* apThing)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSNavmeshInfo
 

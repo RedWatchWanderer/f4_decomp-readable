@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140821070
 // src: reasoned name. An object tested through virtual slot 1.
@@ -110,7 +111,7 @@ uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(VisitFunctor* f
         (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call
 
@@ -171,7 +172,7 @@ uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(VisitAnyFunctor* fu
         (*aspGraph)->Visit();
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_InitRagdollFunctor_operator_call
 
@@ -204,7 +205,7 @@ uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(VisitAnyFunct
         (*aspGraph)->Visit();
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_UpdateRagdollConstraints_operator_call
 
@@ -277,7 +278,7 @@ uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(VisitFunctor
         (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_ChangeMotionOnAttachments_operator_call
 
@@ -312,7 +313,7 @@ uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(Visi
         (*aspGraph)->Visit();
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call
 
@@ -348,7 +349,7 @@ uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(Vi
         (*aspGraph)->Visit();
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call
 
@@ -387,7 +388,7 @@ uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(VisitFunctor*
         (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_EaseInRagdollConstraints_operator_call
 
@@ -427,7 +428,7 @@ uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_ca
         (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call
 
@@ -467,7 +468,7 @@ uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(Vi
         (*aspGraph)->Visit();
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call
 
@@ -509,7 +510,7 @@ uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(VisitFunctor
         (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call
 
@@ -650,7 +651,7 @@ uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(VisitFunct
         (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call
 

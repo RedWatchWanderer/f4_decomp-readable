@@ -695,7 +695,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
             unsigned int uiLocationID = iformID;
             if (changes.Buffer.QBuffer()) {
                 ENUM_FORM_ID eformType = changes.Buffer.GetFormType();
-                if (eformType == (ENUM_FORM_ID)0x3f) {
+                if (eformType == CELL_ID) {
                     INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.changeFlags);
                     if (etype) {
                         CELL_INITIAL_DATA cellData;
@@ -742,7 +742,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
             int icellX = 0;
             int icellY = 0;
             TESObjectREFR* pref = 0;
-            ENUM_FORM_ID eformType = (ENUM_FORM_ID)0;
+            ENUM_FORM_ID eformType = NO_FORM;
             if (changes.Buffer.QBuffer()) {
                 eformType = changes.Buffer.GetFormType();
             } else {
@@ -832,7 +832,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                 }
                 if (pref)
                     TESObjectREFR_MoveToEditorLocation(pref, 0, false);
-            } else if (eformType == (ENUM_FORM_ID)0x41 && bmoved) {
+            } else if (eformType == ACHR_ID && bmoved) {
                 INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.changeFlags);
                 if (changes.Buffer.QBuffer() && etype) {
                     unsigned int uiSize = changes.Buffer.GetUncompressedSize();

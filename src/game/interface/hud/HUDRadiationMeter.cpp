@@ -19,6 +19,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140aa7590
 // src: reasoned name. An object shut down in two steps.
@@ -1709,7 +1710,7 @@ void BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived();
 int BSTValueEventSink_CurrentRadsDisplayMagnitude_ProcessEvent()
 {
     BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_ProcessEvent
 
@@ -1729,7 +1730,7 @@ int BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ProcessEvent(void* so
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ProcessEvent
 

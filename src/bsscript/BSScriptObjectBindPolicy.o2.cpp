@@ -47,6 +47,7 @@
 #include "BSTArray_inst.h"
 #include "shared/ScatterEntry.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1426ab6d0
 namespace ns_std_vector_operator_assign_MediaLink {
@@ -9687,7 +9688,7 @@ int32_t BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePro
 uint32_t BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_operator_call(int32_t* total)
 {
     *total += BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(total);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_operator_call
 
@@ -9704,7 +9705,7 @@ uint32_t BSScriptObjectBindPolicy_lambda_478989ba_operator_call(Context* context
 {
     int32_t* total = context->total;
     *total += BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(context->item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptObjectBindPolicy_lambda_478989ba_operator_call
 
@@ -9723,7 +9724,7 @@ extern "C" int BSScript_ObjectBindPolicy_GetBoundInfoSaveSize(void* aValue);
 int BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_operator_call(int* aAccumulator, RefHolder* akObj)
 {
     *aAccumulator += BSScript_ObjectBindPolicy_GetBoundInfoSaveSize(akObj->m_pValue);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_operator_call
 
@@ -9760,7 +9761,7 @@ void BSScript_ObjectBindPolicy_WriteBoundInfo(void* first, void* second, void* v
 uint32_t BSScript_ObjBindPolicyInternal_WriteAttachmentFunctor_operator_call(Pair* pair, void** apObj)
 {
     BSScript_ObjectBindPolicy_WriteBoundInfo(pair->first, pair->second, *apObj);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_WriteAttachmentFunctor_operator_call
 
@@ -10810,7 +10811,7 @@ int BSScript_BoundScript_ForEachProperty(Table* table, uint32_t* arFunc)
     uint32_t count = table->sizeBits >> 3;
     for (uint32_t i = 0; i < count; ++i)
         *arFunc += BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(arFunc, &table->entries[i].data[0], &table->entries[i].data[8]);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_BoundScript_ForEachProperty_CalculatePropertySizeFunctor
 
@@ -12822,7 +12823,7 @@ namespace ns_BSScript_ObjBindPolicyInternal_ClearAttachedScriptsFunctor_operator
 struct V { int type; long* ptr; };
 void BSTSmallSharedArray_Clear(V* v);
 void BSTSmartPointer_scalar_deleting_dtor_BoundScript(long** p, void* x);
-int BSScript_ObjBindPolicyInternal_ClearAttachedScriptsFunctor_operator_call(void* a, void* b, V* arBoundScripts) { V temp; temp.type = arBoundScripts->type; if (temp.type == 1) { temp.ptr = arBoundScripts->ptr; if (temp.ptr) _InterlockedIncrement(temp.ptr); } else temp.ptr = arBoundScripts->ptr; BSTSmallSharedArray_Clear(&temp); if (temp.type == 1) BSTSmartPointer_scalar_deleting_dtor_BoundScript(&temp.ptr, 0); return 1; }
+int BSScript_ObjBindPolicyInternal_ClearAttachedScriptsFunctor_operator_call(void* a, void* b, V* arBoundScripts) { V temp; temp.type = arBoundScripts->type; if (temp.type == 1) { temp.ptr = arBoundScripts->ptr; if (temp.ptr) _InterlockedIncrement(temp.ptr); } else temp.ptr = arBoundScripts->ptr; BSTSmallSharedArray_Clear(&temp); if (temp.type == 1) BSTSmartPointer_scalar_deleting_dtor_BoundScript(&temp.ptr, 0); return BSContainer::Continue; }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_ClearAttachedScriptsFunctor_operator_call
 
 // @f4 0x1426e97e0
@@ -12857,7 +12858,7 @@ int BSScript_ObjBindPolicyInternal_ClearBoundInfoFunctor_operator_call(Object* a
         apArg1->m0->vf5(akHandle);
         etMemContextS = value;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_ClearBoundInfoFunctor_operator_call
 
@@ -12914,7 +12915,7 @@ int Owner::SetValue(void* akHandle)
     MemoryContextScope scope(0x16);
     if (void** slot = BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve(object))
         *slot = akHandle;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CopyHandlesFunctor_operator_call
 

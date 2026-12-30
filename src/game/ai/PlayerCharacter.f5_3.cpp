@@ -21,6 +21,8 @@
 #include "types/ImageSpaceManager.h"
 #include "types/MoviePlayer.h"
 #include "types/ImageSpaceBaseData.h"
+#include "enums/EffectArchetypes.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 // @f4 0x140ebc6c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -410,7 +412,7 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     Actor_StopAttack(pPlayer_2, BGSEquipIndex_INVALID);
     if (!BSPrecomputedVisibility_MultiCellVisibilityData_IsPointInBounds(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, aPos, real_3f000000 * HALF_CELL_WIDTH_FLOAT))
         BSPrecomputedVisibility_MultiCellVisibilityData_ClearCurrentVisibilityData(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData);
-    MagicTarget_Dispel_EffectArchetypes(kMagicTarget, 0x19, 0);
+    MagicTarget_Dispel_EffectArchetypes(kMagicTarget, EffectArchetypes::GUIDE, 0);
     ProcessLists_RemoveDetectionEventsOnActors(BSTSingletonSDMBase_pinstanceS_ProcessLists);
 
     bool bWasInterior = !pParentCell || pParentCell->IsInterior();
@@ -454,7 +456,7 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
         TES_LoadAllGrass(tes_2);
     }
     if (!pSaveLoadGame->QLoading())
-        IOManager_LoadQueuedPriority(pIOManager_2, 5);
+        IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
 
     float fAngleZ = aAngle.z;
     float fAngleX = aAngle.x;

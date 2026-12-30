@@ -19,6 +19,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "types/FutBinaryFileC.h"
+#include "enums/FutErrorCodeE.h"
 
 // @f4 0x140669d20
 // Copies the tracked counter into this cell and returns the cell.
@@ -226,7 +227,7 @@ bool BSResourceFaceGenBinaryFile::readHeader(void* apData, uint32_t auiSize, uin
             s.size = 0;
             s.buf[0] = ok;
             std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&s, fileName, 0, (uint64_t)-1);
-            futSetLastError(1, &s);
+            futSetLastError(FUTERR_FILE_CORRUPT, &s);
             Fail();
         }
         return ok;

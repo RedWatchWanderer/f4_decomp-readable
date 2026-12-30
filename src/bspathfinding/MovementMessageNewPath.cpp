@@ -12,6 +12,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/IBSTCreator.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1425540c0
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -1731,7 +1732,7 @@ int MovementMessagePathCleared_GetType()
 {
     if (MovementMessagePathFailed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementMessagePathFailed_GetClassType_icrc;
 }
@@ -1745,7 +1746,7 @@ int MovementMessagePathComplete_GetType()
 {
     if (MovementMessagePathComplete_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementMessagePathComplete_GetClassType_icrc;
 }
@@ -1759,7 +1760,7 @@ int MovementMessagePathFailed_GetType()
 {
     if (MovementMessagePathFailed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementMessagePathFailed_GetClassType_icrc;
 }
@@ -1800,7 +1801,7 @@ void init_autoRegisterMovementMessageNewPath()
 {
     if (MovementMessageNewPath_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageNewPath(autoRegisterMovementMessageNewPath, MovementMessageNewPath_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementMessageNewPath);
@@ -1819,7 +1820,7 @@ void init_autoRegisterMovementMessagePathComplete()
 {
     if (MovementMessagePathComplete_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessagePathComplete(autoRegisterMovementMessagePathComplete, MovementMessagePathComplete_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementMessagePathComplete);
@@ -1839,7 +1840,7 @@ void init_autoRegisterMovementMessagePathFailed()
 {
     if (MovementMessagePathFailed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessagePathFailed(autoRegisterMovementMessagePathFailed, MovementMessagePathFailed_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementMessagePathFailed);

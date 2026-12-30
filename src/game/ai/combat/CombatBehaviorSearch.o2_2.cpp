@@ -38,6 +38,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatPathingGoalPolicySearch.h"
 #include "types/CombatPathingGoalPolicyInvestigateLocation.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1411b6760
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame {
@@ -4581,7 +4582,7 @@ int InitCombatSearchLockDataCreator() {
         if ((CombatSearchLockData_GetClassType_local_static_guard & 1) == 0) {
             CombatSearchLockData_GetClassType_local_static_guard |= 1;
             uint32_t crc = 0;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(crc, "CombatSearchLockData", 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(crc, "CombatSearchLockData", BSCRC32::FORCE_CASE_NONE, 0);
             CombatSearchLockData_GetClassType_uiclassType = crc;
             key = crc;
         } else {

@@ -71,6 +71,7 @@
 #include "types/BGSStoryEvent.h"
 #include "types/NiTimeController.h"
 #include "types/Script.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1404ef090
 namespace ns_Script_MessageFunction {
@@ -4894,7 +4895,7 @@ int DisplayInventoryFunctor_operator_call(InventoryReport *report, BGSInventoryI
     }
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_DisplayInventoryFunctor_operator_call_BGSInventoryItem
 

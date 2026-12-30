@@ -22,6 +22,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSTriShape.h"
 #include "types/SkinnedDecalCSData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14018a5d0
 namespace ns_BGSDecalNode_CreateClone {
@@ -881,7 +882,7 @@ int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 arEffectPtr, __int
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RemoveTempDecalFunctor_operator_call
 

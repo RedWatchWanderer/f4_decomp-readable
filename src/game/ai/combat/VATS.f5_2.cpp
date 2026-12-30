@@ -55,6 +55,11 @@
 #include "types/VATS.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/ImageSpaceModifierInstanceRB.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "types/ActionInput.h"
+#include "types/ActionPoints.h"
+#include "types/BGSCameraShot.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140fe0090
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -802,7 +807,7 @@ struct ActionInput {
     unsigned data;
 
     ActionInput(Actor* actor, TESObjectREFR* target, ActionInputData data) {
-        ActionInput_ctor(this, 2, actor, 0, target, data);
+        ActionInput_ctor(this, ::ActionInput::AP_TRY, actor, 0, target, data);
     }
 
     ~ActionInput() { ActionInput_dtor(this); }
@@ -955,7 +960,7 @@ void VATS::Update() {
                     SendHUDMessage_ShowPerkVaultBoyOnHUD(BSFixedString_ctor_char(&perkMovie, str_Components_VaultBoys_Perks_PerkClip_4c92), sound);
                     BSFixedString_dtor(&perkMovie);
                     float ffillCriticalCharge = 0.0f;
-                    BGSEntryPoint_HandleEntryPoint(140, pPlayer_2, &ffillCriticalCharge);
+                    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::SET_VATS_CRIT_FILL_ON_STRANGER, pPlayer_2, &ffillCriticalCharge);
                     if (ffillCriticalCharge > 0.0f)
                         IncreaseCriticalCharge_float(0.0f, true);
                 }
@@ -1177,7 +1182,7 @@ void VATS::Update() {
         UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QVATSMenu())) {
             UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            UIMessageQueue_AddMessage(queue, InterfaceStrings_QVATSMenu(), 3);
+            UIMessageQueue_AddMessage(queue, InterfaceStrings_QVATSMenu(), UIMT_HIDE);
         } else {
             BSTimer_SetGlobalTimeMultiplier(&appTimer, normalTime, false);
         }
@@ -1409,13 +1414,13 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
             if (ctx->camera && ((ctx->camera->flags & 8) || ctx->forceFirstPerson)) {
                 PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
                 if (hasScope) {
-                    BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), 1, 2);
+                    BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_SHOW, 2);
                     TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
                 }
             } else {
                 PlayerCamera_ForceVATSMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
                 if (hasScope)
-                    BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), 3, 3);
+                    BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_HIDE, 3);
             }
             if (ctx->camera && !BGSCameraShot_IsInitialized(ctx->camera)) {
                 VATSCameraContext_InitializeCamera(ctx, spCommand->ptr, spAttacker, spTarget, spFirstProjectile, spLastProjectile);
@@ -1450,7 +1455,7 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
                     if (hasScope) {
                         unsigned gs = pPlayer_2->state.gunState;
                         if (gs == 6 || gs == 8) {
-                            BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), 1, 2);
+                            BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_SHOW, 2);
                             TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
                         }
                     }
@@ -2753,7 +2758,7 @@ void VATSCameraContext::GetDynamicCameraTimes(
     float outroTime = 0.0f;
     if (pCamera && spCameraCommand && ActionPoints_IsAttackAction(spCameraCommand->eAction) && aspVATSAttacker.m_pObject &&
         aspCommand.pPtr) {
-        if (pCamera->Data.eCameraAction == 0) {
+        if (pCamera->Data.eCameraAction == ::BGSCameraShot::CA_SHOOT) {
             if (ActionPoints_IsMeleeAttackAction(spCameraCommand->eAction))
                 introTime = fVATSCameraIntroMeleeSec_uValue_str;
             else if (spCameraCommand->bAttackChanceHit)
@@ -2822,7 +2827,7 @@ void VATSCameraContext::GetDynamicCameraTimes(
                 if (!(dynamicTime > fVATSAttackTimeSecMin_uValue_str))
                     dynamicTime = fVATSAttackTimeSecMin_uValue_str;
             }
-        } else if (pCamera->Data.eCameraAction == 1) {
+        } else if (pCamera->Data.eCameraAction == ::BGSCameraShot::CA_FLY) {
             if (aspFirstProjectile.m_pObject && aspVATSTarget.m_pObject && aspCommand->spAimAtObj.m_pObject) {
                 float speed = aspFirstProjectile.m_pObject->GetSpeed();
                 float timeScale = pCamera->Data.fGlobalTimeMult * pCamera->Data.fPlayerTimeMult;
@@ -2838,7 +2843,7 @@ void VATSCameraContext::GetDynamicCameraTimes(
                 if (maxTime > 0.0f && !(introTime < maxTime))
                     introTime = maxTime;
             }
-        } else if (pCamera->Data.eCameraAction == 2) {
+        } else if (pCamera->Data.eCameraAction == ::BGSCameraShot::CA_HIT) {
             introTime = fVATSCameraHitSec_uValue_str;
         }
         float remainingTime = pCamera->Data.fMinTime - introTime - dynamicTime;
@@ -3304,7 +3309,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
   }
 
   if (pCamera && BGSCameraShot_IsInitialized(pCamera) && afCurrentCommandTime > fVATSCommandIntroTime.Float() &&
-      aspCurrentCommand.pPtr->eAction != 0xb && aspCurrentCommand.pPtr->eAction != 5) {
+      aspCurrentCommand.pPtr->eAction != ActionPoints::ACTION_SIGHTED_ENTER && aspCurrentCommand.pPtr->eAction != ActionPoints::ACTION_RELOAD) {
     float fMin = fCameraMinTimer - appTimer_fRealTimeDelta;
     if (fMin < 0.0f)
       fMin = 0.0f;
@@ -3398,13 +3403,13 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
       if (pCamera && (pCamera->IsFirstPerson() || bForce1stPerson)) {
         PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
         if (bScope) {
-          BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), 1, 2);
+          BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_SHOW, 2);
           TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
         }
       } else {
         PlayerCamera_ForceVATSMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
         if (bScope)
-          BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), 3, 3);
+          BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_HIDE, 3);
       }
       if (pCamera && !BGSCameraShot_IsInitialized(pCamera)) {
         VATSCameraContext_InitializeCamera(this, *aspCurrentCommand.pPtr, aspVATSAttacker, aspVATSTarget, aspFirstProjectile,
@@ -3426,7 +3431,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
       NiPointer<NiAVObject> spTarget(BGSCameraShot_GetTargetNode(pCamera));
       if (spTarget) {
         if (!((spTarget->worldTranslate - cameraPos).Length() > fVATSCameraCutAwayDistance.Float()) &&
-            aspCurrentCommand.pPtr->eAction != 9 && pCamera->eCamAction != 1) {
+            aspCurrentCommand.pPtr->eAction != ActionPoints::ACTION_PLAYER_VATS_DEATH && pCamera->eCamAction != 1) {
           BGSCameraShot_SetEnableFOVChange(false);
           PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
           NiPointer<TESObjectREFR> spcommandTarget;
@@ -3440,7 +3445,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
             unsigned int uiGunState = pPlayer_2->nGunState;
             // Only states 6 and 8 display the scope.
             if (((uiGunState - 6u) & ~2u) == 0) {
-              BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), 1, 2);
+              BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_SHOW, 2);
               TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
             }
           }

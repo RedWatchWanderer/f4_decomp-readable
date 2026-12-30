@@ -14,6 +14,7 @@
 #include "types/BSPathingGoal.h"
 #include "types/ActorMover.h"
 #include "types/IMovementParameters.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 class BSPathingAvoidNodeArray;
 class TESBoundObject : public TESForm {};
@@ -303,7 +304,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
 
     bool bWandering = true;
     SIT_SLEEP_STATE iSitSleepState = GetSitSleepState(apActor);
-    if (pPackage->ePROCEDURE_TYPE != 1) {
+    if (pPackage->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_WANDER) {
         bWandering = false;
         switch (pPackage->PackData.cPackType) {
         case 0:

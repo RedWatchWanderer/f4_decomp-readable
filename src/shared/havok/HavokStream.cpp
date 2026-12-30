@@ -31,6 +31,7 @@
 #include "hknpSolverInfo.h"
 #include "types/RagdollFurnitureModifier.h"
 #include "types/HavokFileStreambufReader.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140633160
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -884,7 +885,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HavokStream_lambda_dff7922e_operator_call
 
@@ -896,7 +897,7 @@ int HavokStream_lambda_010a5987_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HavokStream_lambda_010a5987_operator_call
 

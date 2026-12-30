@@ -3,6 +3,7 @@
 #include <float.h>
 #include <math.h>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "enums/SyncPointTypes.h"
 
 // @f4 0x140f28370
 class IAnimationGraphManagerHolder {};
@@ -65,7 +66,7 @@ bool MovementControllerNPC::GetAdjustedSpeedForIdle(
     const float (&arSyncAnimTimesC)[4], float &arfAdjustedSpeed) const {
   bool result = true;
   arfAdjustedSpeed = FLT_MAX;
-  unsigned eearliestType = 4;
+  unsigned eearliestType = SyncPointCount;
   float earliest = -FLT_MAX;
   for (unsigned i = 0; i < 4; ++i) {
     float t = arSyncAnimTimesC[i];

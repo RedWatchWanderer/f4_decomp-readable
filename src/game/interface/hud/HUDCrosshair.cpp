@@ -27,6 +27,7 @@
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a23970
 namespace ns_HUDCrosshair_lambda_3917b636_operator_call {
@@ -1922,7 +1923,7 @@ void BSTValueEventSink_HUDRolloverIsCrime_OnEventReceived();
 int BSTValueEventSink_HUDRolloverIsCrime_ProcessEvent()
 {
     BSTValueEventSink_HUDRolloverIsCrime_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_HUDRolloverIsCrime_ProcessEvent
 
@@ -1957,7 +1958,7 @@ uint32_t GlobalEventSource::BSTGlobalEvent_EventSource_HUDRolloverIsCrime_Proces
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime = 0;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDRolloverIsCrime_ProcessEvent
 

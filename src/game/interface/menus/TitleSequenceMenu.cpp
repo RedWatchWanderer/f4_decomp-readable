@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <cstring>
 #include "BSSpinLock.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b4c50
 class __declspec(novtable) SWFToCodeFunctionHandler {
@@ -72,7 +73,7 @@ void TitleSequenceMenu_StartSequence(char* arSequenceName)
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x42;
     char* result2 = InterfaceStrings_QTitleSequenceMenu();
-    BSUIMessageData_SendUIStringMessage(result2, 0, arSequenceName);
+    BSUIMessageData_SendUIStringMessage(result2, UIMT_UPDATE, arSequenceName);
     etMemContextS = value1;
 }
 
@@ -87,7 +88,7 @@ void TitleSequenceMenuUtils_StartSequence(char* arString)
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x42;
     char* result2 = InterfaceStrings_QTitleSequenceMenu();
-    BSUIMessageData_SendUIStringMessage(result2, 0, arString);
+    BSUIMessageData_SendUIStringMessage(result2, UIMT_UPDATE, arString);
     etMemContextS = value1;
 }
 

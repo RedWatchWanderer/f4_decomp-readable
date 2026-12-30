@@ -56,6 +56,8 @@
 #include "types/TeleportPath.h"
 #include "types/BGSTransform.h"
 #include "types/DestructibleObjectData.h"
+#include "enums/BSContainer.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x14065ef90
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
@@ -2023,7 +2025,7 @@ bool BGSEntryPoint_HandleEntryPoint(int32_t condition, ObjectReference* subject,
 float CombatFormulas_CalcScopeSteadyActionPointDrain(ObjectReference* subject, float magnitude)
 {
     float multiplier = real_3f800000;
-    BGSEntryPoint_HandleEntryPoint(0x8e, subject, &multiplier);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SCOPE_HOLD_BREATH_AP_DRAIN_MULT, subject, &multiplier);
     return -(fScopeSteadyAPDrainPerSec_uValue_str * multiplier * magnitude);
 }
 
@@ -2503,7 +2505,7 @@ uint32_t Callback::CombatFormulas_lambda_8070c6ed_operator_call(void* a_key, Ite
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatFormulas_lambda_8070c6ed_operator_call
 
@@ -2515,7 +2517,7 @@ extern "C" int BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, cons
 // CombatFormulas_lambda_b9c944ed_operator_call  // src: PDB 1.10.155 (<lambda_b9c944ed12adca13f3e08d8c84a6d106>::operator())
 __int64 CombatFormulas_lambda_b9c944ed_operator_call(void** arEquippedItem, const void* item) {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*arEquippedItem, item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatFormulas_lambda_b9c944ed_operator_call
 
@@ -2528,7 +2530,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CombatFormulas_lambda_30d350e1_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatFormulas_lambda_30d350e1_operator_call
 
@@ -2679,7 +2681,7 @@ uint32_t CombatFormulas_lambda_c6672402_operator_call(Accumulator* self, ArgObje
         float* pOut = self->m_pField8;
         *pOut += result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatFormulas_lambda_c6672402_operator_call
 
@@ -2904,7 +2906,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatFormulas_lambda_82c4be2d_operator_call
 
@@ -2916,7 +2918,7 @@ int CombatFormulas_lambda_c6a13caa_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatFormulas_lambda_c6a13caa_operator_call
 
@@ -3002,7 +3004,7 @@ int CombatFormulas_lambda_1f64d414_operator_call(TypeMatcher* matcher, Form** ar
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatFormulas_lambda_1f64d414_operator_call
 

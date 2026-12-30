@@ -53,6 +53,8 @@
 #include "types/ExtraGuardedRefData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
+#include "enums/OBJECT_ACTION.h"
 
 // @f4 0x140080160
 namespace ns_BaseExtraList_RemoveAll {
@@ -6737,7 +6739,7 @@ void ExtraDataList::SetAction(uint32_t aeType)
             extra->flags = (uint8_t)combined;
         }
     }
-    else if (aeType != 1)
+    else if (aeType != OBJECT_ACTION_USE_DEFAULT)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6830,7 +6832,7 @@ void ExtraDataList::ClearAction(OBJECT_ACTION aeType) {
                 delete extra;
         } else
             action->cFlags = static_cast<uint8_t>(flags);
-    } else if (aeType == 1) {
+    } else if (aeType == OBJECT_ACTION_USE_DEFAULT) {
         void* memory = MemoryManager::GetSingleton().Allocate(sizeof(ExtraAction), 0, false);
         AddExtra(memory ? new (memory) ExtraAction(0) : 0);
     }
@@ -9450,7 +9452,7 @@ uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *arLi
         ((ExtraDataList *)(*(uint8_t **)(w_v5.v + 0x100)))->RemovePromotedRefOwner((TESForm *)(*(uint8_t **)*a1));
         DecRefCount((uint8_t *)(w_v5.v + 0x20));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_64c9473d_operator_call
 

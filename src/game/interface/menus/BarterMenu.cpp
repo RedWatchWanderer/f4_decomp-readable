@@ -52,6 +52,8 @@
 #include "types/InventoryUserUIInterface.h"
 #include "types/BGSInventoryItem.h"
 #include "types/BarterMenu.h"
+#include "enums/BSContainer.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140af96f0
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
@@ -434,14 +436,14 @@ void BarterMenu::ClearTradingData()
         pinvDataPlayer = first;
         first->type = firstType;
         __int64 queue = *(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage_InventoryUpdateData(queue, InterfaceStrings_QBarterMenu(), 7, &pinvDataPlayer);
+        UIMessageQueue_AddMessage_InventoryUpdateData(queue, InterfaceStrings_QBarterMenu(), UIMT_INVENTORY_UPDATE, &pinvDataPlayer);
 
         Message* second = NewMessage();
         int secondType = self->hContainerRef;
         pinvDataContainer = second;
         second->type = secondType;
         queue = *(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage_InventoryUpdateData(queue, InterfaceStrings_QBarterMenu(), 7, &pinvDataContainer);
+        UIMessageQueue_AddMessage_InventoryUpdateData(queue, InterfaceStrings_QBarterMenu(), UIMT_INVENTORY_UPDATE, &pinvDataContainer);
         if (pinvDataContainer)
             pinvDataContainer->vtbl->Destroy((__int64)pinvDataContainer, 1);
         toDestroy = pinvDataPlayer;
@@ -1716,7 +1718,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BarterMenu_lambda_b5127cd9_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_b5127cd9_operator_call
 
@@ -1729,7 +1731,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BarterMenu_lambda_31586889_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_31586889_operator_call
 
@@ -1769,7 +1771,7 @@ uint32_t BarterMenu_lambda_43a0c523_operator_call(uint64_t self, uint64_t arEntr
     const uint64_t callResult1 = BGSInventoryInterface_RequestInventoryItem(value1, arEntry, arbRemove, arg4);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (callResult1 != value3) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
@@ -1778,7 +1780,7 @@ uint32_t BarterMenu_lambda_43a0c523_operator_call(uint64_t self, uint64_t arEntr
     *reinterpret_cast<uint8_t*>(arbRemove) = static_cast<uint8_t>(value7 == 0);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     *reinterpret_cast<uint8_t*>(value9) = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_43a0c523_operator_call
 
@@ -2092,7 +2094,7 @@ void BarterMenu_UpdateBarterPropertiesOnList(VisitedItem* item);  // handles one
 uint32_t BarterMenu_lambda_4dffb70b_operator_call(VisitedItem* const& item)
 {
     BarterMenu_UpdateBarterPropertiesOnList(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_4dffb70b_operator_call
 
@@ -2229,7 +2231,7 @@ int Visitor::BarterMenu_lambda_36ca881a_operator_call(void* const* arTestItem)
         Arguments arguments = { value, &uichestStackIndex };
         BGSInventoryItem_ForEachStack_lambda_7bb80f83(arTestItem, &arguments);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_36ca881a_operator_call
 
@@ -2274,7 +2276,7 @@ uint32_t Holder::Run(uint32_t aStackID, int unused)
     {
         *p = orig;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_a1604763_operator_call
 
@@ -2318,7 +2320,7 @@ int Owner2::Add(uint32_t aStackID)
             items = (uint32_t*)c->data;
         new (items + index) uint32_t(aStackID);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_60dcea44_operator_call
 
@@ -2490,9 +2492,9 @@ int BarterMenu_lambda_6c362d60_operator_call(CompareObject* cmp, Subject* arTest
                 continue;
             break;
         }
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_6c362d60_operator_call
 
@@ -2548,7 +2550,7 @@ void BarterMenu_UpdateBarterPropertiesOnList(VisitedItem* item);  // handles one
 uint32_t BarterMenu_lambda_0fc6f497_operator_call(VisitedItem* const& item)
 {
     BarterMenu_UpdateBarterPropertiesOnList(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_0fc6f497_operator_call
 
@@ -2648,7 +2650,7 @@ unsigned int BarterMenu_lambda_90691672_operator_call(Object* apThis, void*, uns
 	hv0 = 0;
 	Get(apThis->p0->p0->k0, (unsigned int)aStackID, hv0);
 	apThis->p8->u0 = apThis->p8->u0 + hv0;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_90691672_operator_call
 
@@ -2748,7 +2750,7 @@ unsigned int BarterMenu_lambda_5ead4c7d_operator_call(Object* apThis, void*, uns
 	hv0 = 0;
 	Get(apThis->p0->p0->k0, (unsigned int)aStackID, hv0);
 	apThis->p8->u0 = apThis->p8->u0 + hv0;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_5ead4c7d_operator_call
 
@@ -2994,7 +2996,7 @@ int BarterMenu_lambda_020d4074_operator_call(TypeMatcher* matcher, Form** arEqui
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_020d4074_operator_call
 
@@ -3006,7 +3008,7 @@ int BarterMenu_lambda_8ba59a47_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_8ba59a47_operator_call
 
@@ -3165,9 +3167,9 @@ uint32_t BarterMenu_lambda_a97532ab_operator_call(Holder_BarterMenu_lambda_a9753
             args.out = &scratch;
             BGSInventoryItem_ForEachStack_lambda_7bb80f83(cur, &args);
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_a97532ab_operator_call
 
@@ -3284,7 +3286,7 @@ int BarterMenu_lambda_7384b7c5_operator_call(TypeMatcher* matcher, Form** arEqui
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_7384b7c5_operator_call
 
@@ -3765,7 +3767,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a(Entr
             BGSInventoryItem_ForEachStack_lambda_7bb80f83(e, &args);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a
 
@@ -4052,7 +4054,7 @@ int TESContainer_ForEachContainerObject_lambda_a97532ab(TESContainer* thisPtr, c
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_a97532ab
 
@@ -6685,7 +6687,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_InventoryInterface(char* self,
         }
         MemoryManager_Instance_cbuffer.Deallocate(apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_InventoryInterface
 
@@ -6756,7 +6758,7 @@ void nsBarterMenu_HideMenuCallback_operator_call(char* arg0, uint8_t acButtonPre
     if (acButtonPressed == 0) {
         char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         char* result2 = InterfaceStrings_QBarterMenu();
-        UIMessageQueue_AddMessage(value1, result2, 3);
+        UIMessageQueue_AddMessage(value1, result2, UIMT_HIDE);
     }
     char* value4 = *reinterpret_cast<char**>((arg0 + 0x10));
     ContainerMenuBase_SetMessageBoxMode(value4, 0);

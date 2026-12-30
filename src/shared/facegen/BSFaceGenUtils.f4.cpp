@@ -84,6 +84,8 @@
 #include "types/BSFaceGenModelMeshData.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
+#include "enums/BGSCharacterTint.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x140687b90
 namespace ns_BSFaceGenUtils_LoadFaceGenGeometry {
@@ -1209,9 +1211,9 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
         if (textures) {
             resetLayer();
             ID id;
-            if (BSTextureSet_GetTextureFileID(textures, 0, &id) && BSTextureDB::ExistsIn(id)) layerTexIDA[1] = id;
-            if (BSTextureSet_GetTextureFileID(textures, 1, &id) && BSTextureDB::ExistsIn(id)) layerTexIDA[2] = id;
-            if (BSTextureSet_GetTextureFileID(textures, 7, &id) && BSTextureDB::ExistsIn(id)) layerTexIDA[3] = id;
+            if (BSTextureSet_GetTextureFileID(textures, BSShaderProperty::TEXTYPE_DIFFUSE, &id) && BSTextureDB::ExistsIn(id)) layerTexIDA[1] = id;
+            if (BSTextureSet_GetTextureFileID(textures, BSShaderProperty::TEXTYPE_NORMAL, &id) && BSTextureDB::ExistsIn(id)) layerTexIDA[2] = id;
+            if (BSTextureSet_GetTextureFileID(textures, BSShaderProperty::TEXTYPE_SMOOTHSPEC, &id) && BSTextureDB::ExistsIn(id)) layerTexIDA[3] = id;
             flags[layerCount] = 14;
             flags[layerCount] |= 0x80;
             if (arNPC.iActorBaseFlags[3] & 1) flags[layerCount] |= 0x40;
@@ -1248,7 +1250,7 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
             if (BSTextureDB::ExistsIn(id)) {
                 flags[layerCount] |= 2;
                 flags[layerCount] |= blendFlags(set->eDiffuseBlendOp);
-                if (set->eSlot == 23) {
+                if (set->eSlot == ::BGSCharacterTint::Slot_Brow) {
                     flags[layerCount] |= 0x20;
                     const BGSColorForm* hair = TESNPC_GetHairColor(&arNPC);
                     float lookup = hair && (hair->uiFlags & 2) ? hair->fRemappingIndex : FLT_MAX;
@@ -1295,7 +1297,7 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
             colors[layerCount] = tint;
             flags[layerCount] |= 0x10;
             fblendMult[layerCount] = entry->Value();
-            unsigned op = palette->eSlot == 12 ? 3 : BGSCharacterTint_Template_Palette_GetBlendOpForColor(palette, packed, entry->Value());
+            unsigned op = palette->eSlot == ::BGSCharacterTint::Slot_SkinTone ? 3 : BGSCharacterTint_Template_Palette_GetBlendOpForColor(palette, packed, entry->Value());
             unsigned blend;
             switch (op) {
             case 1: blend = 0x100; break;
@@ -2422,7 +2424,7 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
     if (apHeadPart && apHeadPart->cModel.QLength() && apHeadPart->GetModel()) {
         TESModel &model = *apHeadPart;
         const char *wrinkle;
-        bool face = apHeadPart->eType == 1;
+        bool face = apHeadPart->eType == ::BGSHeadPart::HeadPartFace;
         if (face) {
             TESRace *race = apNPC->race;
             FaceRelatedData *data = race->pFaceRelatedData[apNPC->GetSex()];
@@ -2469,7 +2471,7 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
             if (prop && prop->GetRTTI() == BSLightingShaderProperty_ms_RTTI) {
                 BGSTextureSet *set = 0;
                 TESTexture *tex = 0;
-                if (apHeadPart->eType == 1 && apNPC) {
+                if (apHeadPart->eType == ::BGSHeadPart::HeadPartFace && apNPC) {
                     set = apNPC->GetFaceDetails();
                     if (set)
                         tex = set->GetTESTexture(BGSTextureSet::Diffuse);
@@ -4653,11 +4655,11 @@ int UpdateFaceCustomizationTexturesFunctor::operator()(BSGeometry *apGeometry) {
         BSGraphics_RenderTargetManager_GenerateMipsForRenderTarget(&BSGraphics_gRenderTargetManager, 0x12);
         if (bForceNewTextures) {
           mat->diffuse = NiTexture::CreateEmpty(BSFixedString("FaceCustomizationDiffuse"), true, false);
-          mat->diffuse.ptr->rendererData = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x10, true, true, 0);
+          mat->diffuse.ptr->rendererData = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x10, true, true, BSGraphics::USAGE_DEFAULT);
           mat->normal = NiTexture::CreateEmpty(BSFixedString("FaceCustomizationNormals"), false, false);
-          mat->normal.ptr->rendererData = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x11, false, true, 0);
+          mat->normal.ptr->rendererData = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x11, false, true, BSGraphics::USAGE_DEFAULT);
           mat->smoothSpec = NiTexture::CreateEmpty(BSFixedString("FaceCustomizationSmoothSpec"), false, false);
-          mat->smoothSpec.ptr->rendererData = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x12, false, true, 0);
+          mat->smoothSpec.ptr->rendererData = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x12, false, true, BSGraphics::USAGE_DEFAULT);
         } else {
           if (mat->diffuse.ptr)
             BSGraphics_RenderTargetManager_CopyRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x10, mat->diffuse.ptr->rendererData, true, true);

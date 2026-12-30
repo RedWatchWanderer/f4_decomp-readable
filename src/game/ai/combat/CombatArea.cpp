@@ -51,6 +51,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatBlackboard.h"
 #include "types/CombatGroup.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140ffb2d0
 namespace ns_CombatArea_lambda_3917b636_operator_call {
@@ -1581,9 +1582,9 @@ uint32_t CombatArea_lambda_13485466_operator_call(NodeRef* a_this, Node* arShape
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatArea_lambda_13485466_operator_call
 
@@ -1611,9 +1612,9 @@ uint32_t CombatArea_lambda_ab7f036d_operator_call(NodeRef* a_this, Node* arShape
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatArea_lambda_ab7f036d_operator_call
 
@@ -4005,7 +4006,7 @@ void BSTScatterTableBase_SetAtImpl_PipboyMapData_4(void* apThis, void* apA, void
 int BSTSetBase_CopyValues_operator_call_TESObjectREFR(char** apThis, void* aValue)
 {
 	BSTScatterTableBase_SetAtImpl_PipboyMapData_4(*apThis + 8, aValue, aValue);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_CopyValues_operator_call_TESObjectREFR
 
@@ -4033,7 +4034,7 @@ int BSTSetBase_SetForEachConstShimFunctor_operator_call_TESObjectREFR(Outer* obj
 {
     Inner* inner = object->unknown000;
     BSTScatterTableBase_SetAtImpl_PipboyMapData_4(&inner->unknown000->unknown008, akKey, akKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_TESObjectREFR
 

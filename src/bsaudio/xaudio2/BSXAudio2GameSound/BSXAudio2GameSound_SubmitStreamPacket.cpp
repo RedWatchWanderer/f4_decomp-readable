@@ -3,6 +3,7 @@
 #include <pshpack4.h>
 #include "types/IXAudio2Voice.h"
 #include "types/BSAudioManager.h"
+#include "enums/BSXAudio2LoopState.h"
 
 struct XAUDIO2_BUFFER
 {
@@ -184,7 +185,7 @@ void BSXAudio2GameSound::SubmitStreamPacket(BSXAudio2DataSrc::StreamPacket& arPa
         if (((uiSoundTypeFlags & 0x800) != 0 || (uiSoundTypeFlags & 0x2000) != 0 || (uiSoundTypeFlags & 0x1000) != 0)
             && SampleIndexForDataOffset < uiloopStart
             && EndSampleIndex > uiloopStart
-            && spStreamState.pPtr->LoopState != 0)
+            && spStreamState.pPtr->LoopState != Prologue)
         {
             submissionBuffer.PlayBegin = uiloopStart - SampleIndexForDataOffset;
         }

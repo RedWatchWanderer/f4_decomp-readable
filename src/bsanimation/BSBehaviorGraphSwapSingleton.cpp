@@ -47,6 +47,8 @@
 #include "types/BSBehaviorGraphSwapSingleton.h"
 #include "types/hkbSymbolIdMap.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "enums/BSContainer.h"
+#include "enums/ProcessResult.h"
 
 // @f4 0x1416f3220
 namespace ns_BSBehaviorGraphSwapSingleton_dtor {
@@ -1566,7 +1568,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned int, unsigned __i
 unsigned int BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call(Object* apThis, unsigned short aStateMachineIndex, unsigned __int64 apStateMachine)
 {
 	hkMapBase_insert_uint64(apThis->u0, hkContainerHeapAllocator_s_alloc, (unsigned short)aStateMachineIndex, apStateMachine);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call
 
@@ -6582,7 +6584,7 @@ struct LocalHkRefPtr {
 int AssignHavokReference(void* context, const LocalHkRefPtr& aItem, LocalHkRefPtr& arProcessedItem)
 {
     arProcessedItem = aItem;
-    return 0;
+    return Success;
 }
 }   // namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_ProcessNow
 

@@ -107,6 +107,8 @@
 #include "fields/CombatBehaviorContextChargingMovement.h"
 #include "types/BSNavmesh.h"
 #include "types/CombatPathingGoalPolicyDistract.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140845f20
 namespace ns_CombatBehaviorChargingMovement_lambda_3917b636_operator_call {
@@ -4664,9 +4666,9 @@ uint32_t CombatBehaviorChargingMovement_lambda_4e1c977e_operator_call(const Shap
         uint8_t type = arShape->type;
         uint8_t result = CombatMathUtilities_pCheckIntersectionFunctionArray[type][other->type](arShape, other);
         if (result == (arShape->flags & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorChargingMovement_lambda_4e1c977e_operator_call
 
@@ -4694,10 +4696,10 @@ int CombatBehaviorChargingMovement_lambda_d7f30910_operator_call(TypeContainer* 
         bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->subtype_id][container_data->subtype_id](arShape, container_data);
         bool flag_check = (arShape->flags & 1) != 0;
         if (result == flag_check) {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorChargingMovement_lambda_d7f30910_operator_call
 
@@ -4714,9 +4716,9 @@ int CombatBehaviorChargingMovement_lambda_d6403082_operator_call(unsigned char**
         unsigned char* other = *owner;
         bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
         if (result != (unsigned char)(arShape[3] & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorChargingMovement_lambda_d6403082_operator_call
 
@@ -5931,7 +5933,7 @@ int CombatBehaviorChargingMovement_lambda_7ce62c09_operator_call(Filter* self, c
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorChargingMovement_lambda_7ce62c09_operator_call
 
@@ -6002,7 +6004,7 @@ int CombatBehaviorChargingMovement_lambda_700a7aa9_operator_call(Filter* self, c
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorChargingMovement_lambda_700a7aa9_operator_call
 
@@ -12050,7 +12052,7 @@ uint32_t CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyCharge
     {
         CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
         uint32_t pathBuilderId;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&pathBuilderId, "CombatPathBuilderStandard", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&pathBuilderId, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderStandard_GetClassType_uiclassType = pathBuilderId;
     }
     return CombatPathBuilderStandard_GetClassType_uiclassType;
@@ -12070,7 +12072,7 @@ uint32_t CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyWithdr
     {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
         uint32_t marker;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&marker, "CombatPathBuilderOpen", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&marker, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = marker;
         return marker;
     }

@@ -132,7 +132,7 @@ BSContainer::ForEachResult lambda_d1ab9ddcb7088005ab87464afe58528c::operator()(T
                     TESForm* pItemForm = static_cast<BGSListForm*>(pobj->pCreatedItem)->GetItemAtIndex(0);
                     bool hasArtObj = false;
                     BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(
-                        static_cast<ENUM_FORM_ID>(0x81),
+                        ARTO_ID,
                         lambda_364e9d120db458f83811d7eccd6fed47(pobj, hasArtObj, arForEachFunc, pThis, uiindex, uicolumn, abVisible));
                     if (!hasArtObj)
                     {

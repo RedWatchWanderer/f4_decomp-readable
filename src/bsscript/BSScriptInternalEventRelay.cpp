@@ -19,6 +19,7 @@
 #include "shared/TableEntry.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/SetEntry.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x142795360
 namespace ns_BSScript_Internal_EventRelay_RemoveAllRelays {
@@ -420,7 +421,7 @@ int BSScript_Internal_EventRelay_RemoveObjectFunctor_operator_call(const void* c
         current->keys.BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(current->keys.entries, crc, key, hint);
         empty = owner->keys.size() == 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_EventRelay_RemoveObjectFunctor_operator_call
 
@@ -456,7 +457,7 @@ void BSScript_Internal_WritableStringTable_AddToStringTable(void* object, void* 
 uint32_t BSScript_Internal_EventRelay_PreSaveRelayFunctor_operator_call(Source** holder, void* asEventName)
 {
     BSScript_Internal_WritableStringTable_AddToStringTable((*holder)->Get(), asEventName);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_EventRelay_PreSaveRelayFunctor_operator_call
 
@@ -1237,14 +1238,14 @@ int BSScriptInternalEventRelay_lambda_42d55911_operator_call(Worker* worker, Par
 {
     void* first = aspEventTarget->unk00;
     if (first == 0)
-        return 1;
+        return BSContainer::Continue;
 
     if (BSScript_Object_GetHandle(first) != worker->unk10)
-        return 1;
+        return BSContainer::Continue;
 
     if (BSFixedString_QLength(worker->unk18) != 0) {
         if (!BSScript_IsTypeOrParentType(worker->unk18, aspEventTarget->unk00))
-            return 1;
+            return BSContainer::Continue;
     }
 
     Frame frame;
@@ -1268,7 +1269,7 @@ int BSScriptInternalEventRelay_lambda_42d55911_operator_call(Worker* worker, Par
     BSFixedString_dtor(&frame.str);
     BSScript_ICachedErrorMessage_dtor(&frame.error);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptInternalEventRelay_lambda_42d55911_operator_call
 

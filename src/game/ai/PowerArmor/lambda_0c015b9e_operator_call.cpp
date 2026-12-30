@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "enums/BSContainer.h"
 
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;       // ActorEquipManager singleton
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable[];  // the array functor's vtable for a 16-byte inline buffer
@@ -174,5 +175,5 @@ int PowerArmor_lambda_0c015b9e_operator_call(const BatteryTransfer &arTransfer, 
             ++*arTransfer.piBatteryCount;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }

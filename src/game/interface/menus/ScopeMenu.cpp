@@ -29,6 +29,7 @@
 #include "types/BGSDefaultObject.h"
 #include "types/UIMessageQueue.h"
 #include "types/UIMessage.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bb6d50
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -1143,7 +1144,7 @@ void FadeCallback::ScopeMenuUtil_FadeCallback_OnFadeComplete()
     case 4:
         state = 5;
         void* d = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::UIMessageQueue_AddMessage(d, ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::InterfaceStrings_QScopeMenu(), 3);
+        ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::UIMessageQueue_AddMessage(d, ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::InterfaceStrings_QScopeMenu(), UIMT_HIDE);
         break;
     }
 }
@@ -1309,7 +1310,7 @@ void FadeCallback::Transition(int32_t aeTargetState)
         {
             Object3_140bb8340* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             const Object4_140bb8340& text = InterfaceStrings_QScopeMenu();
-            return UIMessageQueue_AddMessage(queue, text, 3u);
+            return UIMessageQueue_AddMessage(queue, text, UIMT_HIDE);
         }
     }
 }

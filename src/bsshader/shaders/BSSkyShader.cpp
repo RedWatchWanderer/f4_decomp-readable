@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "shared/NiColorA.h"
 #include "types/BSSkyShader.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x14287abf0
 namespace ns_BSSkyShader_ctor {
@@ -470,11 +471,11 @@ static inline void finishSkyState(int type) {
 void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     SkyLayout *layout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
-    SkyGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 2);
+    SkyGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     mapGroup(vertex);
     layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    SkyGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+    SkyGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     mapGroup(pixel);
     unsigned mode = technique;
     NiTransform worldSource, previousSource;
@@ -594,7 +595,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
             SkyTexture *texture = property->blend ? property->blend : property->base;
             if (texture) {
                 bindSkyTexture(1, texture);
-                BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, 3, 1);
+                BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
             }
         }
         break;
@@ -615,7 +616,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         return;
     }
     if (applyPrimarySampler)
-        BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0, 3, 1);
+        BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     finishSkyState(type);
 }
 }   // namespace ns_BSSkyShader_SetupGeometry

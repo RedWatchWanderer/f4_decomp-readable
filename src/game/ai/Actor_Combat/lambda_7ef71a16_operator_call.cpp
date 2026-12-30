@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "types/BGSAction.h"
+#include "enums/ATTACK_STATE_ENUM.h"
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
@@ -145,7 +146,7 @@ unsigned lambda_7ef71a16ea91ad4a432ce65b65d322a3::operator()(int aeAttackState,
     actionData.DoIt();
   }
   }
-  Actor_SetAttackState(actor, aEquipIndex, 0);
+  Actor_SetAttackState(actor, aEquipIndex, ATTACK_STATE_NONE);
   if ((unsigned)(aeAttackState - 8) <= 3)
     CombatMethods(actor).UpdateAttack(actor, CombatMethods(actor).Get3D(actor, false), aEquipIndex);
   return 1;

@@ -7,6 +7,7 @@
 #include "types/Calendar.h"
 #include "types/BGSKeyword.h"
 #include "types/PLAYER_TARGET_LOC.h"
+#include "enums/INTERACTION_EXIT.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T> class NiPointer {
@@ -369,7 +370,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
     if (Actor_GetMount(this, spmount) && sameWorld && spmount.m_pObject->pParentCell) {
       TESObjectCELL_RemoveReference(spmount.m_pObject->pParentCell, spmount.m_pObject);
     } else if (spmount.m_pObject) {
-      Actor_Dismount(this, 2);
+      Actor_Dismount(this, INTERACTION_EXIT_INSTANT);
       // The draw transition calls slot 34. The shared declaration dispatches one slot later.
       stateOf(*this).SetWeaponState(4);
       (*reinterpret_cast<RefMethods **>(this))->DrawWeaponMagicHands(this, false);

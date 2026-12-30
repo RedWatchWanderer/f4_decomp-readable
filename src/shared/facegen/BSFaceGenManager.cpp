@@ -41,6 +41,8 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BSFaceGenNiNode.h"
 #include "NiPointer.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1406784e0
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
@@ -1446,7 +1448,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BSFaceGenManager_lambda_8a583364_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenManager_lambda_8a583364_operator_call
 
@@ -1459,7 +1461,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BSFaceGenManager_lambda_5c82d53b_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenManager_lambda_5c82d53b_operator_call
 
@@ -1545,7 +1547,7 @@ int32_t RenderVisitor::BSFaceGenManager_lambda_32f222b5_operator_call(RenderObje
                 BSShaderUtil_ClearRenderPasses(apGeom);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenManager_lambda_32f222b5_operator_call
 
@@ -1809,7 +1811,7 @@ int BSFaceGenManager_lambda_b137e7bb_operator_call(void*, void* apObj)
         }
         BSClothExtraData_TeleportToMatchBoneTransform(result, nodeName);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenManager_lambda_b137e7bb_operator_call
 
@@ -1847,7 +1849,7 @@ int BSFaceGenManager_lambda_b137e7bb_helper_func_cdecl(void* apObj)
         }
         BSClothExtraData_TeleportToMatchBoneTransform(found, (BSFixedString*)nodeName);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenManager_lambda_b137e7bb_helper_func_cdecl
 
@@ -2025,7 +2027,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenManager_lambda_a9e2ff44_operator_call
 
@@ -2037,7 +2039,7 @@ int BSFaceGenManager_lambda_b6b08283_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenManager_lambda_b6b08283_operator_call
 
@@ -2058,7 +2060,7 @@ int BSFaceGenManager_lambda_69a7574c_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenManager_lambda_69a7574c_operator_call
 
@@ -2094,7 +2096,7 @@ int BSTArray_ForEach_ApplyCharGenMorphFunctor(Holder* self, ApplyCharGenMorphFun
             BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, functor->pHeadNode, *it, functor->sMorphName, functor->fModifierValue);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ApplyCharGenMorphFunctor
 
@@ -3273,7 +3275,7 @@ extern "C" int ApplyCharGenMorphFunctor_operator_call(ApplyCharGenMorphFunctor_o
         void* rcx = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
         BSFaceGenManager_ApplyCharGenMorphToHeadPart(rcx, rdx, r8, r9, f);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ApplyCharGenMorphFunctor_operator_call
 

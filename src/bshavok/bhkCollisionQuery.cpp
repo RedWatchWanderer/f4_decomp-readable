@@ -28,6 +28,7 @@
 #include "types/hknpCollisionQuery.h"
 #include "types/bhkCollisionQueryResultHandle.h"
 #include "types/bhkCollisionQueryResult.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141dbcb40
 namespace ns_bhkCollisionQuery_InitSDM {
@@ -1101,7 +1102,7 @@ void InitializeCollisionFilter(hknpCollisionQuery& arCollisionQuery,
     if (pDefault)
     {
         pDefault->m_filterInfo = 0xffff0001;
-        pDefault->m_queryType = 4;
+        pDefault->m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
         pDefault->vtable = hknpBSCustomCollisionFilter_vftable;
         pDefault->m_collideLayers = 0;
         pDefault->m_customFilterInfo = 0;
@@ -1114,7 +1115,7 @@ void InitializeCollisionFilter(hknpCollisionQuery& arCollisionQuery,
     const uint64_t layers = arQueryRequest.CustomCollideLayers;
     pFilter->m_customFilterInfo = 0;
     pFilter->m_collideLayers = layers;
-    pFilter->m_queryType = 4;
+    pFilter->m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
     pFilter->m_flag = 0;
     pFilter->m_customFilterInfo = arCollisionQuery.m_filterData.m_extra;
     uint32_t newExtra = hknpBSCustomCollisionFilter_QueryFilterValueSC;

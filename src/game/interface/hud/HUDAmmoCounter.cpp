@@ -38,6 +38,7 @@
 #include "types/PlayerSetWeaponStateEvent.h"
 #include "types/PlayerAmmoCountEvent.h"
 #include "types/HUDExplosiveAmmoCounterData.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a0e4d0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -530,7 +531,7 @@ unsigned int HUDExplosiveAmmoCounter_ProcessEvent(HUDExplosiveAmmoCounter* apThi
 	unsigned int v0 = arEvent->Type;
 	apThis->u10 = 1;
 	apThis->uc = v0;
-	return 0;
+	return Continue;
 }
 }   // namespace ns_HUDExplosiveAmmoCounter_ProcessEvent
 
@@ -9292,7 +9293,7 @@ void BSTValueEventSink_PlayerAmmoCountEvent_OnEventReceived();
 int BSTValueEventSink_PlayerAmmoCountEvent_ProcessEvent()
 {
     BSTValueEventSink_PlayerAmmoCountEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_ProcessEvent
 
@@ -9303,7 +9304,7 @@ void BSTValueEventSink_PlayerCrosshairModeEvent_OnEventReceived();
 int BSTValueEventSink_PlayerCrosshairModeEvent_ProcessEvent()
 {
     BSTValueEventSink_PlayerCrosshairModeEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_ProcessEvent
 
@@ -9314,7 +9315,7 @@ void BSTValueEventSink_PlayerSetWeaponStateEvent_OnEventReceived();
 int BSTValueEventSink_PlayerSetWeaponStateEvent_ProcessEvent()
 {
     BSTValueEventSink_PlayerSetWeaponStateEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_ProcessEvent
 
@@ -9325,7 +9326,7 @@ void BSTValueEventSink_PlayerWeaponReloadEvent_OnEventReceived();
 int BSTValueEventSink_PlayerWeaponReloadEvent_ProcessEvent()
 {
     BSTValueEventSink_PlayerWeaponReloadEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_ProcessEvent
 
@@ -9345,7 +9346,7 @@ int BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ProcessEvent(void* so
         BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ProcessEvent
 

@@ -62,6 +62,9 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "types/ActionPoints.h"
 
 // @f4 0x140fdf760
 namespace ns_VATS_lambda_3917b636_operator_call {
@@ -805,7 +808,7 @@ void VATSCommand::VATS_InitializeCommand(const uint32_t* ahTarget, int aeAction)
         Actor_GetCurrentWeapon(pPlayer_2, &lookup, BGSEquipIndex_DEFAULT);
         form = lookup.form;
     }
-    if (aeAction == 12)
+    if (aeAction == ActionPoints::ACTION_COUNT)
         aeAction = MapCategoryToGroup(form ? form->category : 12);
     eAction = aeAction;
     hTarget = *ahTarget;
@@ -3547,7 +3550,7 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 arActor, __int64 arCommand, 
                                 ptr = *(__int64 *)&((fields::VATS *)obj)->spVATSTarget_m_pObject;
                                 value = *(unsigned char*)(ptr + 0x1a) == 65 ? ptr : 0;
                                 if (value != 0) {
-                                    if ((int)(unsigned int)Actor_RequestDetectionLevel(value, arActor, 3) <= 0) {
+                                    if ((int)(unsigned int)Actor_RequestDetectionLevel(value, arActor, DETECTION_PRIORITY_NORMAL) <= 0) {
                                         *(unsigned char*)(arCommand + 0x122) |= (unsigned char)32;
                                     }
                                 }
@@ -3610,7 +3613,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);
 int VATS_lambda_39b21644_operator_call(ItemVisitor* visitor)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(visitor->item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATS_lambda_39b21644_operator_call
 
@@ -4820,9 +4823,9 @@ int VATS_lambda_373211b8_operator_call(Wrapper* wrapper, FlagsOwner122** aspComm
     {
         uint8_t flags = (*aspCommand)->flags122;
         if ((flags & 2) == 0 && (flags & 4) == 0)
-            return 1;
+            return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_VATS_lambda_373211b8_operator_call
 
@@ -5000,7 +5003,7 @@ int VATS_lambda_4684ee5d_operator_call(TypeMatcher* matcher, Form** arEquippedIt
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATS_lambda_4684ee5d_operator_call
 
@@ -5012,7 +5015,7 @@ int VATS_lambda_01e81396_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATS_lambda_01e81396_operator_call
 
@@ -5060,7 +5063,7 @@ __int64 VATS_lambda_4d7d0ad2_operator_call(const EquippedItem* arEquippedItem, c
         void* array = instance->dtr_TBO_InstanceData->pArray;
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(array, a2);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATS_lambda_4d7d0ad2_operator_call
 
@@ -5741,7 +5744,7 @@ int32_t ItemArray::BSTArray_ForEach_VATSCalculator(VATSCalculator* functor)
         if (*it && (*it)->ownerID == functor->ownerID)
             functor->fEnemyDamage += Actor_DifficultyLevelAdjustHealthModifier(functor->rTarget, HitData_PredictVATSCommandHealthDamage(it));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_VATSCalculator
 
@@ -6489,7 +6492,7 @@ int32_t MatchCounter_Sample(MatchCounter* self, void** aspCommand)
         float value = HitData_PredictVATSCommandHealthDamage(aspCommand);
         self->total += Actor_DifficultyLevelAdjustHealthModifier(self->target, value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSCalculator_operator_call
 

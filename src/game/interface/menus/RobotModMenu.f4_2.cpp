@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "types/BaseExtraList.h"
 #include "types/ScrapHeap.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140baa5b0
 namespace ns_RobotModMenu_dtor {
@@ -216,7 +217,7 @@ public:
 // src: PC_PDB_2019 0x140baa5b0
 RobotModMenu::~RobotModMenu()
 {
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 31);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_ROBOT_MOD_ADDENDUM);
     NiPointer<TESObjectREFR> sprobot = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BuildABot_QBuildRobot());
     if (sprobot) {
         Actor* pbot = AsActor(sprobot);

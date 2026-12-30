@@ -66,6 +66,7 @@
 #include "types/BGSEncounterZone.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSMusicType.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14037d400
 namespace ns_BGSLocation_lambda_3917b636_operator_call {
@@ -1862,7 +1863,7 @@ void BGSLocation::SetRefMetaDataFlag(unsigned int auiRefID, SpecialRefMetaData::
 
     metadata.uiFlags = uiFlags;
 
-    if (!bFound && aeFlag != 1)
+    if (!bFound && aeFlag != ::SpecialRefMetaData::DISABLED)
     {
         if (BGSLocation::IsRefDisabled(auiRefID))
             uiFlags |= 2;
@@ -3419,14 +3420,14 @@ uint64_t BGSLocation_lambda_6abf1cb5_operator_call(int64_t *self,uint32_t auiRef
     BGSSaveLoadGame_LoadCreatedReference((uint64_t)(pSaveLoadGame),(uint64_t)(auiRefID));
     formByNumericID = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(auiRefID));
     if (formByNumericID == (int64_t *)0x0) {
-      return 1;
+      return BSContainer::Continue;
     }
   }
   value2 = (*reinterpret_cast<const StoredCallback1*>((*formByNumericID + 0x198)))((uint64_t)(formByNumericID));
   if (value2 != 0) {
     BGSDynamicPersistenceManager_PromoteReference((uint64_t)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager),(uint64_t)(formByNumericID),(uint64_t)(*(uint64_t *)(*self + 0x78)));
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_6abf1cb5_operator_call
 
@@ -3455,7 +3456,7 @@ int BGSLocation_lambda_765fab1f_operator_call(Self* self, Object* apForm)
     if (apForm != NULL && apForm->m_pD8 == self->m_p0)
         TESQuest_SetWantDormant(apForm, false);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_765fab1f_operator_call
 
@@ -3478,7 +3479,7 @@ extern "C" uint32_t BGSLocation_lambda_9034dfe2_operator_call(void** self, uint3
             BGSDynamicPersistenceManager_DemoteReference(b, obj, a, nullptr);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_9034dfe2_operator_call
 
@@ -3507,7 +3508,7 @@ int BGSLocation_lambda_9923557d_operator_call(Self* self, Object* apForm)
     if (apForm != NULL && apForm->m_pD8 == self->m_p0)
         TESQuest_SetWantDormant(apForm, true);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_9923557d_operator_call
 
@@ -3543,8 +3544,8 @@ int MatchVisitor::BGSLocation_lambda_5dbb4ee0_operator_call(const KeyedEntry& ar
             ++**counter;
     }
     if (*found && !*counter)
-        return 0;
-    return 1;
+        return BSContainer::Stop;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_5dbb4ee0_operator_call
 
@@ -3604,7 +3605,7 @@ uint32_t BGSLocation_lambda_6733fb5b_operator_call(uint64_t self, uint64_t apFor
             *reinterpret_cast<uint32_t*>(value831) = (*reinterpret_cast<const uint32_t*>(value831) + value871);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_6733fb5b_operator_call
 
@@ -3787,7 +3788,7 @@ int BGSLocation_lambda_b6e3d904_operator_call(void* capture, SpecialRefData* arD
     if (pString != 0)
         MemoryManager::Instance().Deallocate(pString, false);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_b6e3d904_operator_call
 
@@ -3830,7 +3831,7 @@ int Target::BGSLocation_lambda_cc98261c_operator_call(void* apCell)
 {
     if (TESObjectCELL_GetLocation(apCell) == current)
         TESObjectCELL_SetDetachTime_uint(apCell, -1, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_cc98261c_operator_call
 
@@ -3855,7 +3856,7 @@ extern "C" int BGSLocation_lambda_91538c64_operator_call(Cls* self, uint8_t* arP
             BSTScatterTableBase_SetAtIfNotPresentImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(static_cast<uint8_t*>(self->field0) + 8, arPair, arPair);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_91538c64_operator_call
 
@@ -3916,13 +3917,13 @@ uint32_t FormCollector::BGSLocation_lambda_af5c56db_operator_call(uint32_t auiFo
             const uint32_t index = BSTArrayBase_AddUninitialized(&array->count, &allocator, available, sizeof(Form*));
             Form** slot = array->entries + index;
             if (!slot)
-                return 1;
+                return BSContainer::Continue;
             *slot = form;
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_af5c56db_operator_call
 
@@ -5278,7 +5279,7 @@ int BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_6abf1cb5(IdArray*
             continue;
         BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, object, (*functor)->item);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_6abf1cb5
 
@@ -5495,7 +5496,7 @@ int32_t BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_9034dfe2(Form
             BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, form, functor->owner, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_9034dfe2
 
@@ -5605,7 +5606,7 @@ int BSTArray_ForEach_lambda_91538c64(const Array* apArray, const Functor& functo
         }
     advance: ;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_91538c64
 
@@ -8781,7 +8782,7 @@ int32_t BSContainer_HashMapDeleter_operator_call_BSTTuple(void* context, void* u
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSTTuple
 

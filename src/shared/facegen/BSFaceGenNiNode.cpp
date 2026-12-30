@@ -37,6 +37,7 @@
 #include "types/BSFaceGenModel.h"
 #include "types/NiRTTI.h"
 #include "types/NiAlphaProperty.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140685150
 namespace ns_BSFaceGenNiNode_lambda_3917b636_operator_call {
@@ -1944,7 +1945,7 @@ int DoClearMorphingData_operator_call(void* apArg1, void* apGeometry)
 {
     NiObjectNET_RemoveExtraData(apGeometry, BSFaceGenBaseMorphExtraData_sTag);
     NiObjectNET_RemoveExtraData(apGeometry, BSFaceGenModelExtraData_sTag);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoClearMorphingData_operator_call
 

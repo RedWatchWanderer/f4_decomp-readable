@@ -6,6 +6,10 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSStoryTeller.h"
+#include "enums/ACTOR_ACTION_TYPE.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/EffectArchetypes.h"
 
 class NiAVObject;
 class TESBoundObject : public TESForm {};
@@ -265,7 +269,7 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
           if (!greeting)
             greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(self);
           started = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, true, greeting, false);
-          Actor_DispelAlteredStates(self, -1);
+          Actor_DispelAlteredStates(self, EffectArchetypes::ARCHETYPE_NONE);
         } else {
           TESTopicInfo *last = AIProcess_GetLastGreeting(self->pCurrentProcess);
           greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(self);
@@ -309,11 +313,11 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
           DialogueMenuUtils_CloseMenu();
           if (!greeting) {
             TESTopicInfo *candidate =
-                BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 118, self, pPlayer_2, 0, 0, 0);
-            greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 88, self, pPlayer_2, 0, 0, 0);
+                BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, self, pPlayer_2, 0, 0, 0);
+            greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_HELLO, self, pPlayer_2, 0, 0, 0);
             if (candidate) {
               TESTopicInfo *response =
-                  BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 118, pPlayer_2, self, 0, 0, 0);
+                  BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, self, 0, 0, 0);
               if (!response || response->pParentTopic->pOwnerQuest->ucPriority <=
                                    candidate->pParentTopic->pOwnerQuest->ucPriority)
                 greeting = candidate;
@@ -325,7 +329,7 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
         if (!Methods(self).IsTalking(self)) {
           BGSScene *scene = Methods(self).GetCurrentScene(self);
           if (scene && (static_cast<unsigned char>(scene->m_uFlags >> 2) & 1))
-            BGSScene_EvaluateOutsideActorAction(scene, self, 2, true);
+            BGSScene_EvaluateOutsideActorAction(scene, self, ACTOR_ACTION_PLAYER_DIALOGUE, true);
         }
       }
       handled = true;

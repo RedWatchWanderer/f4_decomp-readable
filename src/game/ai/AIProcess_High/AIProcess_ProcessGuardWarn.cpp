@@ -10,6 +10,8 @@
 #include "types/BGSSynchronizedAnimationManager.h"
 #include "types/ActorPackageData.h"
 #include "types/BGSDialogueBranch.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 class TESIdleForm;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
@@ -319,7 +321,7 @@ checkGreeting:
     return;
   TESObjectCELL *playerCell = greeting.player->pParentCell;
   Script_pCrimeVictim = TESObjectCELL_GetOwner(playerCell);
-  AIProcess_ProcessGreet_DIALOGUE_TYPE(process, apActor, 3, 0x39, apWarnActor, 0, false, false, true,
+  AIProcess_ProcessGreet_DIALOGUE_TYPE(process, apActor, DT_COMBAT, DST_COMBAT_GUARD_TRESPASS, apWarnActor, 0, false, false, true,
                 false);
   Script_pCrimeVictim = 0;
   if (TESAIForm_GetNoSlowApproachAggroRadius(&Actor_GetNPC(apActor)->ai))

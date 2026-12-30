@@ -20,6 +20,8 @@
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "shared/TESDataHandler.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x140f53b30
 TwoPointers* FleePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -723,7 +725,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int FleePackage_lambda_eaee3ad7_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FleePackage_lambda_eaee3ad7_operator_call
 
@@ -999,7 +1001,7 @@ int StaleActorCheck::FleePackage_lambda_741ba3c7_operator_call(const uint32_t& h
     if (!stale && owner->IsEnabled()) {
         TESObjectREFR* actor = ref->formType == 0x41 ? ref : 0;
         if (actor) {
-            DetectionState* data = Actor_RequestDetectionState(tracker, actor, 3);
+            DetectionState* data = Actor_RequestDetectionState(tracker, actor, DETECTION_PRIORITY_NORMAL);
             if (data) {
                 Timestamp lastSeen = data->GetLastSeen();
                 stale = AITimer_fTimer - lastSeen.seconds > *maxAge;
@@ -1010,7 +1012,7 @@ int StaleActorCheck::FleePackage_lambda_741ba3c7_operator_call(const uint32_t& h
     }
     if (ref)
         ref->handleRef.DecRefHandle();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FleePackage_lambda_741ba3c7_operator_call
 
@@ -1218,7 +1220,7 @@ int FleePackage_lambda_5217a6a1_operator_call(TypeMatcher* matcher, Form** arEqu
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FleePackage_lambda_5217a6a1_operator_call
 
@@ -1230,7 +1232,7 @@ int FleePackage_lambda_9781e8c8_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FleePackage_lambda_9781e8c8_operator_call
 

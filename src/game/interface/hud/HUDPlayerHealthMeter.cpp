@@ -21,6 +21,7 @@
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a816a0
 namespace ns_HUDPlayerHealthMeter_lambda_3917b636_operator_call {
@@ -2005,7 +2006,7 @@ void BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived();
 int BSTValueEventSink_CurrentRadsPercentOfLethal_ProcessEvent()
 {
     BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_ProcessEvent
 
@@ -2025,7 +2026,7 @@ int BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ProcessEvent(void* sou
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ProcessEvent
 

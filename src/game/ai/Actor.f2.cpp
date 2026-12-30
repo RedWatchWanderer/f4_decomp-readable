@@ -96,6 +96,13 @@
 #include "types/TESTopic.h"
 #include "types/Calendar.h"
 #include "types/BSPathingGoal.h"
+#include "enums/ACTOR_STANCE_LOCATION.h"
+#include "enums/BSContainer.h"
+#include "enums/BUMP_TYPE.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/FLY_STATE.h"
+#include "enums/Rumble.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140d6e4c0
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -1715,7 +1722,7 @@ public:
 // src: PC_PDB_2019 0x140d7c740
 void Actor::UpdateMovement(float afTimeDelta) {
     if (currentProcess)
-        AIProcess_SetBumped(currentProcess, -1);
+        AIProcess_SetBumped(currentProcess, BUMP_TYPE_NONE);
     if (afTimeDelta == 0 && GetProcessLevel() == HIGH) {
         if (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1 && this == BSTSingletonSDMBase_pinstanceS_VATS->pTarget) {
             float fDelta = appTimer_fDelta;
@@ -2638,7 +2645,7 @@ struct Actor {
 
 extern "C" float Actor_GetStanceLookingHeight(Actor* self, void* arStance)
 {
-    float result = Actor_GetStanceLocationHeight(self, 2, arStance);
+    float result = Actor_GetStanceLocationHeight(self, STANCE_LOCATION_DIRECT_AT, arStance);
     if (!(result > 0.0f)) {
         void* holder = self->unk300;
         if (holder != nullptr) {
@@ -5521,7 +5528,7 @@ void Actor::DoTriggerPain(bool abVoice, bool abBlur)
                     }
                     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m1e0 <= 0)
                     {
-                        Rumble_AddDiscreteRumble(1, fRumblePainStrength_uValue_str, fRumblePainTime_uValue_str);
+                        Rumble_AddDiscreteRumble(Rumble::SMALL_MOTOR, fRumblePainStrength_uValue_str, fRumblePainTime_uValue_str);
                     }
                 }
                 if (abVoice != 0)
@@ -5684,9 +5691,9 @@ bool Actor::CanHeadTrack(const TESObjectREFR& arRef, bool abCheckLineOfSight) th
             state.methods->GetState(&state) && target->state.methods->GetState(&target->state))
             return false;
         if (abCheckLineOfSight) {
-            bool los = Actor_RequestLOS(this, target, 3);
-            bool los360 = Actor_Request360LOS(this, target, 3);
-            int level = Actor_RequestDetectionLevel(this, target, 3);
+            bool los = Actor_RequestLOS(this, target, DETECTION_PRIORITY_NORMAL);
+            bool los360 = Actor_Request360LOS(this, target, DETECTION_PRIORITY_NORMAL);
+            int level = Actor_RequestDetectionLevel(this, target, DETECTION_PRIORITY_NORMAL);
             if ((this != TESObjectREFR_pPlayerRefr && level <= 0) || (target == pPlayer_2 && tracking && !los360) ||
                 (Actor_GetMoving(this) && !los))
                 return false;
@@ -6266,7 +6273,7 @@ bool Actor::InitializeAnimationGraphVariables(
     BShkbAnimationGraph_SetVariableImpl_int(aspAnimGraph.ptr, FixedStrings_strSyncJumpState, 0);
     BShkbAnimationGraph_SetVariableImpl_float(aspAnimGraph.ptr, FixedStrings_strFemaleOffset,
                   GetAnimationSex() == kFemale ? 1.0f : 0.0f);
-    BGSEntryPoint_HandleEntryPoint(0x36, this, aspAnimGraph.ptr);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::SET_BOOLEAN_GRAPH_VARIABLE, this, aspAnimGraph.ptr);
     return true;
   }
   return false;
@@ -6556,11 +6563,11 @@ BSEventNotifyControl Actor::ProcessEvent(const bhkCharacterMoveFinishEvent& arEv
           float limbDamage = fFallLegDamageMult_uValue_str * damage;
           if (static_cast<unsigned>(BSRandom::Int(0, 100)) < iFallLegDamageChance_uValue_str) {
             ActorValueInfo& leg = *BSTSingletonImplicit_ActorValue_QInstance().pLEFT_MOBILITY_CONDITION;
-            Actor_ModActorValue_Actor_ActorValueOwner_2(this, 2, leg, -limbDamage, this);
+            Actor_ModActorValue_Actor_ActorValueOwner_2(this, AVM_DAMAGE, leg, -limbDamage, this);
           }
           if (static_cast<unsigned>(BSRandom::Int(0, 100)) < iFallLegDamageChance_uValue_str) {
             ActorValueInfo& leg = *BSTSingletonImplicit_ActorValue_QInstance().pRIGHT_MOBILITY_CONDITION;
-            Actor_ModActorValue_Actor_ActorValueOwner_2(this, 2, leg, -limbDamage, this);
+            Actor_ModActorValue_Actor_ActorValueOwner_2(this, AVM_DAMAGE, leg, -limbDamage, this);
           }
           TaskQueueInterface_QueueActorTriggerPain(TaskQueueInterface_pInstance, this, true, true);
         }
@@ -6963,7 +6970,7 @@ void Actor::UpdateSprinting() {
     float foverEncumberedRunAllowed = 0;
     const ActorValueInfo &points = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
     if (values.GetActorValue(points) != 0)
-      BGSEntryPoint_HandleEntryPoint(131, this, &foverEncumberedRunAllowed);
+      BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::SET_RUN_WHILE_OVER_ENCUMBERED, this, &foverEncumberedRunAllowed);
     allowRun = foverEncumberedRunAllowed != 0;
   }
   if (allowRun ||
@@ -6984,7 +6991,7 @@ void Actor::UpdateSprinting() {
           weight, elapsed, values.GetActorValue(endurance));
     } else if (&cost == BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY)
       fdamage = fSprintBatteryDrainRate_uValue_str * appTimer_fDelta;
-    BGSEntryPoint_HandleEntryPoint(96, this, &fdamage);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SPRINT_AP_DRAIN_RATE, this, &fdamage);
     values.ModActorValue(2, cost, -fdamage);
     if (values.GetActorValue(cost) <= 0) {
       if (before > 0) {
@@ -7423,7 +7430,7 @@ void Actor::Actor_ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& arIn
     Actor_ModifyMovementTypeBasedOnAnimationState(this, arInOutMovementTypeData);
 
     float fweightFactor = real_42c80000;
-    BGSEntryPoint_HandleEntryPoint(97, const_cast<Actor*>(this), &fweightFactor);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_DRAWN_WEAPON_WEIGHT_SPEED_EFFECT, const_cast<Actor*>(this), &fweightFactor);
     fweightFactor = fweightFactor * real_3c23d70a;
 
     const float drawnWeaponWeight = ActorUtils_GetDrawnWeaponWeight(this);
@@ -7850,7 +7857,7 @@ extern "C" void Actor_StartFlightActionEntry(Actor* apActor)
         if (sprequest->GetType() == PathingRequestFlyAction_GetClassType())
         {
             PathingRequestFlyAction* pFlyAction = (PathingRequestFlyAction*)sprequest.pPtr;
-            Actor_SetFlyState(apActor, 6);                   // FLY_STATE_ACTION
+            Actor_SetFlyState(apActor, FLY_STATE_ACTION);                   // FLY_STATE_ACTION
 
             const int actionType = pFlyAction->eActionType;
             BGSDefaultObjectManager* defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -8030,7 +8037,7 @@ int Actor_lambda_e91425d5_operator_call(Object* object, void* arInfo)
         float remainder = real_3f800000 - value;
         object->context->calculator.unknown040(arInfo, remainder);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_e91425d5_operator_call
 
@@ -8755,7 +8762,7 @@ int GetClothingValueVisitor_operator_call(GetClothingValueVisitor* self, const B
 
         self->fBaseValue = (float)value * 0.1f * self->fScale + self->fAddition + self->fBaseValue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GetClothingValueVisitor_operator_call
 

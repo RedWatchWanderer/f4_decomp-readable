@@ -12,6 +12,7 @@
 #include "stddef.h"
 #include "types/ScrapHeap.h"
 #include "types/NiCamera.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141297940
 namespace ns_LoadingMenu_HandleEvent_ThumbstickEvent {
@@ -579,7 +580,7 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
     GetMemoryManager().GetThreadScrapHeap()->Deallocate(verts);
     GetMemoryManager().GetThreadScrapHeap()->Deallocate(world);
   }
-  return 0;
+  return BSVisit::Continue;
 }
 }   // namespace ns_LoadingMenu_lambda_b09249c7_operator_call
 

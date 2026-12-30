@@ -30,6 +30,10 @@
 #include "types/PlayerControls.h"
 #include "types/MultiActivateMenu.h"
 #include "types/CompanionListener.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140b7a790
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -159,10 +163,10 @@ uint32_t MultiActivateManager_ProcessEvent(MultiActivateManager* manager, const 
         UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (ui->GetMenuOpen(InterfaceStrings_QMultiActivateMenu())) {
             UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            queue->AddMessage(InterfaceStrings_QMultiActivateMenu(), 3);
+            queue->AddMessage(InterfaceStrings_QMultiActivateMenu(), UIMT_HIDE);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MultiActivateManager_ProcessEvent_MenuOpenCloseEvent
 
@@ -361,7 +365,7 @@ void MultiActivateMenu_dtor(MultiActivateMenu* self)
 
     void* global210 = BSTSingletonSDMBase_pinstanceS_ControlMap;
     if (global210 != 0)
-        ControlMap_PopInputContext(global210, 0xf);
+        ControlMap_PopInputContext(global210, UserEvents::ICI_MULTI_ACTIVATE);
 
     void* created = HUDMode_QDialogueMode();
     SendHUDMessage_PopHudMode(created);
@@ -538,7 +542,7 @@ bool BSInputDeviceManager_QUsingGamepad(Manager* m);
 bool IMenu_ShouldHandleEvent(Owner* o, InputEvent* e);
 
 bool MultiActivateMenu_ShouldHandleEvent(Owner* self, InputEvent* apEvent) {
-    if (apEvent->eEventType != 2 || BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
+    if (apEvent->eEventType != IET_CURSOR_MOVE || BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (!IMenu_ShouldHandleEvent(self, apEvent))
             return false;
     }

@@ -14,6 +14,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/Script.h"
 #include "MagicTarget.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c7eaf0
 namespace ns_ScriptEffect_lambda_3917b636_operator_call {
@@ -1092,7 +1093,7 @@ void ScriptEffect_Instantiate();
 
 void init_scriptRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(scriptRegistrar, 1, ScriptEffect_Instantiate, 0, 0);
+    ActiveEffectFactory_AutoAERegistrar_ctor(scriptRegistrar, EffectArchetypes::SCRIPT, ScriptEffect_Instantiate, 0, 0);
 }
 }   // namespace ns_init_scriptRegistrar
 
@@ -1106,7 +1107,7 @@ void ScriptedRefEffect_Instantiate();
 
 void init_spawnScriptedRegistar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(spawnScriptedRegistar, 43, ScriptedRefEffect_Instantiate, 0, ScriptedRefEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(spawnScriptedRegistar, EffectArchetypes::SPAWN_SCRIPTED_REF, ScriptedRefEffect_Instantiate, 0, ScriptedRefEffect_CheckTarget);
 }
 }   // namespace ns_init_spawnScriptedRegistar
 

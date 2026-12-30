@@ -503,9 +503,9 @@ struct TESBipedModelForm // src: reasoned
 
 const char* TESBipedModelForm::TESBipedModelForm_GetIcon_SEX( int32_t aeSex ) const
 {
-    if ( BSFixedString_QLength( &entries[aeSex] ) == 0 && aeSex == 1 )
+    if ( BSFixedString_QLength( &entries[aeSex] ) == 0 && aeSex == SEX_FEMALE )
     {
-        aeSex = 0;
+        aeSex = SEX_MALE;
     }
     return BSFixedString_QString( &entries[aeSex] );
 }
@@ -574,8 +574,8 @@ int BSFixedString_QLength(const BSFixedString* value);
 const char* TESBipedModelForm::GetModelName(int aeSex)
 {
     if (!BSFixedString_QLength(&models[aeSex].name)) {
-        if (aeSex == 1) {
-            aeSex = 0;
+        if (aeSex == SEX_FEMALE) {
+            aeSex = SEX_MALE;
         }
     }
     return models[aeSex].GetName();

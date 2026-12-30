@@ -27,6 +27,8 @@
 #include "BSTArray_inst.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSSoundCategory.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402cdff0
 namespace ns_BGSCompoundSoundDef_ctor {
@@ -266,7 +268,7 @@ int BGSCompoundSoundDef_GetTypeS()
 {
     if (uiCompoundSoundDefKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiCompoundSoundDefKey, "BGSCompoundSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiCompoundSoundDefKey, "BGSCompoundSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiCompoundSoundDefKey;
 }
@@ -362,7 +364,7 @@ int BGSCompoundSoundDef_DoGetType()
 {
     if (uiCompoundSoundDefKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiCompoundSoundDefKey, "BGSCompoundSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiCompoundSoundDefKey, "BGSCompoundSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiCompoundSoundDefKey;
 }
@@ -840,7 +842,7 @@ uint32_t CollectSoundDescriptor(Ctx* pCtx, uint64_t apDescriptor) {
             pCtx->table.Insert(pForm);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ResolveDescriptorFormsFunctor_operator_call
 
@@ -853,7 +855,7 @@ uint32_t BGSCompoundSoundDef_lambda_39952a63_operator_call(uint64_t self, uint64
     const uint64_t callResult1 = BGSSoundDescriptorForm_GetIsLoop(apDesc);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint8_t*>(value2) = static_cast<uint8_t>(callResult1);
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_BGSCompoundSoundDef_lambda_39952a63_operator_call
 
@@ -1013,7 +1015,7 @@ __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor
             BSTArrayBase_dtor(&knewResolution.monitors.array);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCompoundSoundDef_lambda_517a2518_operator_call
 
@@ -2442,7 +2444,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_39952a63_operator_call(uin
     const uint64_t callResult1 = BGSSoundDescriptorForm_GetIsLoop(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
     *reinterpret_cast<uint8_t*>(value4) = static_cast<uint8_t>(callResult1);
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_39952a63_operator_call
 
@@ -2632,7 +2634,7 @@ extern "C" int MaxAudibleDistanceFunctor_operator_call(float* self, void* apDesc
         }
         *self = current;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MaxAudibleDistanceFunctor_operator_call
 
@@ -3692,7 +3694,7 @@ int atexit_atonexit(void* function);
 // Registers a creator with the factory manager during static initialisation.
 int init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
     if (uiCompoundSoundDefKey == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiCompoundSoundDefKey, "BGSCompoundSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiCompoundSoundDefKey, "BGSCompoundSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     {
         uint8_t result;

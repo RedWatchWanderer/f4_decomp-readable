@@ -15,6 +15,7 @@
 #include "shared/PolymorphicObject.h"
 #include "MemoryManager.h"
 #include "fields/BGSStandardSoundDef.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1404c19a0
 namespace ns_BGSStandardSoundDef_lambda_3917b636_operator_call {
@@ -155,7 +156,7 @@ int BGSStandardSoundDef_GetTypeS()
 {
     if (uiStandardSoundDefKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiStandardSoundDefKey, "BGSStandardSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiStandardSoundDefKey, "BGSStandardSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiStandardSoundDefKey;
 }
@@ -293,7 +294,7 @@ int BGSStandardSoundDef_DoGetType()
 {
     if (uiStandardSoundDefKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiStandardSoundDefKey, "BGSStandardSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiStandardSoundDefKey, "BGSStandardSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiStandardSoundDefKey;
 }
@@ -1167,7 +1168,7 @@ int atexit_atonexit(void* function);
 // Registers a creator with the factory manager during static initialisation.
 int init_registerBGSSoundDescriptorStandard() {
     if (uiStandardSoundDefKey == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiStandardSoundDefKey, "BGSStandardSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiStandardSoundDefKey, "BGSStandardSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     {
         uint8_t result;

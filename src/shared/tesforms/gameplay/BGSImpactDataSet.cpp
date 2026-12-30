@@ -38,6 +38,8 @@
 #include "types/FORM.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESModel.h"
+#include "enums/BSContainer.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404ac700
 // Copies the tracked counter into this cell and returns the cell.
@@ -2168,7 +2170,7 @@ int ImpactDataSetUtilFunctor_operator_call(ImpactVisitor **cache, BGSMaterialTyp
         nextKey = current;
       }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_ImpactDataSetUtilFunctor_operator_call
 
@@ -2743,7 +2745,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<BGSImpactDataSet, 104, 45, 6>::GetObjectType() const
 {
-    return 45;
+    return OBJECT_IMPACTDATASET;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_GetObjectType
 

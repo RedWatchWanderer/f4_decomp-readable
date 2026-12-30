@@ -42,6 +42,8 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "types/BGSSoundTagComponent.h"
+#include "enums/BSContainer.h"
+#include "enums/COMMAND_REFUSAL_TYPE.h"
 
 // @f4 0x1403234d0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1853,10 +1855,10 @@ uint32_t TESBoundObject_CalculateDoFavor(const TESBoundObject* object, Actor* ap
         if (afMoralityMult > real_40000000)
         {
             AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
-            return 3;
+            return COMMAND_REFUSAL_MORAL;
         }
     }
-    return 0;
+    return COMMAND_REFUSAL_NONE;
 }
 }   // namespace ns_TESBoundObject_CalculateDoFavor
 
@@ -1986,7 +1988,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESObject_lambda_dd34fcf3_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObject_lambda_dd34fcf3_operator_call
 
@@ -1999,7 +2001,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESObject_lambda_430ec14a_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObject_lambda_430ec14a_operator_call
 
@@ -2011,7 +2013,7 @@ int TESObject_lambda_1f6c621a_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BGSKeywordFunc_InterpretKeyword(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObject_lambda_1f6c621a_operator_call
 
@@ -2124,7 +2126,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObject_lambda_5f82410d_operator_call
 
@@ -2136,7 +2138,7 @@ int TESObject_lambda_422b75b6_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObject_lambda_422b75b6_operator_call
 

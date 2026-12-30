@@ -37,6 +37,7 @@
 #include "TESObjectREFR.h"
 #include "BSSoundHandle.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14016c090
 namespace ns_BGSAnimAudioStateManager_lambda_3917b636_operator_call {
@@ -292,7 +293,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSAnimAudioStateManager_lambda_4b15148e_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_4b15148e_operator_call
 
@@ -305,7 +306,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSAnimAudioStateManager_lambda_faef6b0b_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_faef6b0b_operator_call
 
@@ -326,7 +327,7 @@ void BSSoundHandle_Release(Part* part, bool value);
 int BGSAnimAudioStateManager_lambda_788da6c5_operator_call(Context* context, Arg* arg, Item** arspEntry)
 {
     BSSoundHandle_Release(&(*arspEntry)->part, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_788da6c5_operator_call
 
@@ -346,7 +347,7 @@ void BSSoundHandle_Release(Part* part, bool value);
 int BGSAnimAudioStateManager_lambda_788da6c5_helper_func_cdecl(Context* context, Item** arspEntry)
 {
     BSSoundHandle_Release(&(*arspEntry)->part, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_788da6c5_helper_func_cdecl
 
@@ -417,7 +418,7 @@ void RefAnimSounds_StopAllSounds(unsigned __int64);
 unsigned int BGSAnimAudioStateManager_lambda_ec90030d_helper_func_cdecl(void*, Arg1* arspSounds)
 {
 	RefAnimSounds_StopAllSounds(arspSounds->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_ec90030d_helper_func_cdecl
 
@@ -647,7 +648,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_886cb0b6_operator_call
 
@@ -659,7 +660,7 @@ int BGSAnimAudioStateManager_lambda_5d31bbd0_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_5d31bbd0_operator_call
 
@@ -714,7 +715,7 @@ int BGSAnimAudioStateManager_lambda_41f87138_operator_call(TypeMatcher* matcher,
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_41f87138_operator_call
 

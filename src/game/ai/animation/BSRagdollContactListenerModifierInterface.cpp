@@ -46,6 +46,8 @@
 #include "types/hkClass.h"
 #include "types/hknpPhysicsSystem.h"
 #include "types/BSRagdollContactListenerModifierInterface.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140f9bc80
 namespace ns_BSRagdollContactListenerModifierInterface_ctor {
@@ -1351,7 +1353,7 @@ unsigned int BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_operator_c
 	Result0* bodyId = bhkNPCollisionObject_GetBodyId(apColObj, &kLocal18);
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(apColObj);
 	UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(bodyId->u0, accessWorld, 1);
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_operator_call
 
@@ -1371,7 +1373,7 @@ int bhkNPCollisionObject::BSRagdollContactListenerModifierInterfac_lambda_b2dc71
     uint64_t param;
     uint32_t* id = bhkNPCollisionObject_GetBodyId(this, &param);
     UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(*id, bhkNPCollisionObject_AccessWorld(this), true);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_helper_func_cdecl
 
@@ -1465,7 +1467,7 @@ int BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(Objec
     Object6* result6 = (Object6*)(bhkNPCollisionObject_GetBodyId(apArg2, &tmp4));
     void* result7 = bhkNPCollisionObject_AccessWorld(apArg2);
     SubscribeToBodyContact_hknpBodyId_hknpBSWorld(result6->m0, result7);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call
 
@@ -1524,7 +1526,7 @@ uint32_t BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call(
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = value1;
     BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(value2, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call
 
@@ -2432,7 +2434,7 @@ int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(Node* apNode, void** arFunctor)
             r = BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*kid, arFunctor);
         return r;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_bhkPhysicsSystem
 

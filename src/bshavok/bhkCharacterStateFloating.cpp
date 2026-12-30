@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <stdint.h>
+#include "types/hknpCharacterState.h"
 
 // @f4 0x141e14ac0
 struct bhkCharacterStateFloating
@@ -25,7 +26,7 @@ class bhkCharacterStateFloating;
 
 unsigned int bhkCharacterStateFloating_getType(const bhkCharacterStateFloating*)
 {
-    return 0x6u;
+    return hknpCharacterState::HK_CHARACTER_USER_STATE_1;
 }
 
 // @f4 0x141e14d40

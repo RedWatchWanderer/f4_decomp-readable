@@ -33,6 +33,8 @@
 #include "types/BGSSoundOutput.h"
 #include "types/BGSKeyword.h"
 #include "types/BSInputEnableLayer.h"
+#include "enums/BSContainer.h"
+#include "enums/SCENE_ACTION_TYPE.h"
 
 // @f4 0x140598410
 namespace ns_BGSSceneActionDialogue_lambda_3917b636_operator_call {
@@ -504,7 +506,7 @@ class BGSSceneActionDialogue;
 
 int BGSSceneActionDialogue_GetActionType(const BGSSceneActionDialogue*)
 {
-    return 0;
+    return SAT_DIALOGUE;
 }
 }   // namespace ns_BGSSceneActionDialogue_GetActionType
 
@@ -739,7 +741,7 @@ int BGSSceneActionDialogue_lambda_48cb9cd1_helper_func_cdecl(BGSBaseAlias* apAli
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionDialogue_lambda_48cb9cd1_helper_func_cdecl
 
@@ -752,7 +754,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionDialogue_lambda_47f8af81_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionDialogue_lambda_47f8af81_operator_call
 
@@ -765,7 +767,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionDialogue_lambda_ee3735f9_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionDialogue_lambda_ee3735f9_operator_call
 
@@ -993,7 +995,7 @@ int BGSSceneActionDialogue_lambda_73eded0c_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionDialogue_lambda_73eded0c_operator_call
 
@@ -1014,7 +1016,7 @@ int BGSSceneActionDialogue_lambda_7955090d_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionDialogue_lambda_7955090d_operator_call
 

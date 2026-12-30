@@ -113,6 +113,9 @@
 #include "types/BaseExtraList.h"
 #include "types/GridCellArray.h"
 #include "types/BGSInstancedQuestObjective.h"
+#include "enums/BSContainer.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x1405d3f40
 namespace ns_TESQuest_lambda_3917b636_operator_call {
@@ -210,7 +213,7 @@ uint32_t Callback::TESQuest_lambda_8070c6ed_operator_call(void* a_key, Item* apS
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_8070c6ed_operator_call
 
@@ -3410,7 +3413,7 @@ extern "C" int32_t TESQuest_ResetAllSpeechChallengesFunctor_operator_call(void* 
             BGSScene_ResetSpeechChallengeInfos(apScene);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_ResetAllSpeechChallengesFunctor_operator_call
 
@@ -3433,7 +3436,7 @@ int TESQuest_OnStartUpShutDownFunctor_operator_call(unsigned char* a1, Target* a
     if (apScene != NULL && (*a1 == 0 || (apScene->m_b8 & 1) != 0))
         BGSScene_SetSceneActive(apScene, *a1);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_OnStartUpShutDownFunctor_operator_call
 
@@ -3469,7 +3472,7 @@ int TESQuest_RunActiveSceneFunctor_operator_call(Owner* self, Form* apScene)
         if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count > 0) || (apScene->IsBit8() && !TESAudio_QRadioCategoryPaused(self, apScene)))
             BGSScene_RunScene(apScene);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_RunActiveSceneFunctor_operator_call
 
@@ -3480,15 +3483,15 @@ uint64_t BGSScene_CompleteActionforRef(uint64_t, uint64_t);
 uint32_t TESQuest_CompleteREFSceneActionFunctor_operator_call(uint64_t arg1, uint64_t apScene)
 {
     if (apScene == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apScene + 0x28);
     if ((value1 & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     BGSScene_CompleteActionforRef(apScene, value2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_CompleteREFSceneActionFunctor_operator_call
 
@@ -3499,15 +3502,15 @@ uint64_t BGSScene_RestartActiveActionForAlias(uint64_t, uint32_t);
 uint32_t TESQuest_RestartSceneActionsOnForcedAliasRefFunctor_operator_call(uint64_t arg1, uint64_t apScene)
 {
     if (apScene == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apScene + 0x28);
     if ((value1 & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
     BGSScene_RestartActiveActionForAlias(apScene, value2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_RestartSceneActionsOnForcedAliasRefFunctor_operator_call
 
@@ -6813,18 +6816,18 @@ public:
 
 bool TESQuest::GetAllMatchingInfos(GetAllMatchingInfosFunctor& arMatcher)
 {
-    if (arMatcher.pBranch && arMatcher.eType < 2) {
+    if (arMatcher.pBranch && arMatcher.eType < DT_SCENEDIALOGUE) {
         TopicArray* pTopics = 0;
         if (BranchedDialogueA[arMatcher.eType].kTable.GetAt(arMatcher.pBranch, pTopics) && pTopics)
             pTopics->ForEach(arMatcher);
     }
-    else if (arMatcher.eType < 2) {
+    else if (arMatcher.eType < DT_SCENEDIALOGUE) {
         ForEachTopicFunctor<GetAllMatchingInfosFunctor> kFunctor = { arMatcher };
         BranchedDialogueA[arMatcher.eType].kTable.ForEachImpl(kFunctor);
     }
     else {
         const unsigned int uiIndex = arMatcher.eType - 2;
-        if (static_cast<bool>((usFlags >> 2) & 1) && arMatcher.eSubtype == 0x58) {
+        if (static_cast<bool>((usFlags >> 2) & 1) && arMatcher.eSubtype == DST_MISC_HELLO) {
             TESTopic* pHello = 0;
             TESTopic* pGreeting = 0;
             for (TopicArray::iterator kIter = TopicsA[uiIndex].begin(), kEnd = TopicsA[uiIndex].end(); kIter != kEnd; ++kIter) {
@@ -8127,7 +8130,7 @@ public:
 BSTArray<TESTopic*, BSTArrayHeapAllocator>* TESQuest::GetTopicArray(DIALOGUE_TYPE aeType, BGSDialogueBranch* apBranch)
 {
     BSTArray<TESTopic*, BSTArrayHeapAllocator>* ptopics = 0;
-    if (aeType < 2) {
+    if (aeType < DT_SCENEDIALOGUE) {
         const BranchTopicsHashMap::Entry* pentry = BranchedDialogueA[aeType].m_table.Find(apBranch);
         if (pentry)
             ptopics = pentry->value;
@@ -9492,7 +9495,7 @@ void TESTopic_ClearSaidOnceInfos(void*, void*);
 int TESQuest_ClearAllSaidOnceInfosFunctor_operator_call(void* apArg1, void* apTopic)
 {
     TESTopic_ClearSaidOnceInfos(apTopic, apTopic);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_ClearAllSaidOnceInfosFunctor_operator_call
 
@@ -9584,7 +9587,7 @@ uint32_t TESQuest_ClearArraysFunctor_operator_call(void* unused, E2D30Holder* ap
             MemoryManager_Instance_cbuffer.Deallocate(apArray, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_ClearArraysFunctor_operator_call
 
@@ -9597,7 +9600,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESQuest_lambda_6cb16139_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_6cb16139_operator_call
 
@@ -9610,7 +9613,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESQuest_lambda_8a185714_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_8a185714_operator_call
 
@@ -9800,7 +9803,7 @@ unsigned int TESQuest_lambda_cb75554c_operator_call(void*, Arg1* apAlias)
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_cb75554c_operator_call
 
@@ -9842,7 +9845,7 @@ unsigned int TESQuest_lambda_cb75554c_helper_func_cdecl(BGSBaseAlias* apAlias)
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_cb75554c_helper_func_cdecl
 
@@ -9877,7 +9880,7 @@ int TESQuest_lambda_70f841fb_operator_call(void* self, void* parameter0, void* a
     void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
     if (!spref)
-        return 1;
+        return BSContainer::Continue;
 
     Obj* obj = (Obj*)spref;
     uint8_t bit = (uint8_t)(obj->flags >> 14) & 1;
@@ -9895,7 +9898,7 @@ int TESQuest_lambda_70f841fb_operator_call(void* self, void* parameter0, void* a
         void** vtbl = header->vtbl;
         ((void (*)(RefHeader*))vtbl[1])(header);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_70f841fb_operator_call
 
@@ -10070,7 +10073,7 @@ extern "C" int TESQuest_lambda_efb4f767_operator_call(Cls* self, void* ahRef)
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_efb4f767_operator_call
 
@@ -10258,7 +10261,7 @@ int CollectHandlesFunctor::TESQuest_lambda_41724be0_operator_call(const uint32_t
     }
     if (add)
         handles->push_back(ahRef);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_41724be0_operator_call
 
@@ -10372,18 +10375,18 @@ uint64_t BGSBaseAlias_LinkToAlias(uint64_t, uint64_t);
 uint32_t TESQuest_lambda_8ecbb0c9_operator_call(uint64_t self, uint64_t apAlias)
 {
     if (apAlias == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apAlias + 0x1c);
     if ((static_cast<uint8_t>((value1 >> 0x14)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1e*>(apAlias)->Invoke();
     if (callResult1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     BGSBaseAlias_LinkToAlias(apAlias, callResult1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_8ecbb0c9_operator_call
 
@@ -10405,18 +10408,18 @@ uint64_t BGSBaseAlias_LinkToAlias(uint64_t, uint64_t);
 uint32_t TESQuest_lambda_8ecbb0c9_helper_func_cdecl(uint64_t apAlias)
 {
     if (apAlias == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apAlias + 0x1c);
     if ((static_cast<uint8_t>((value1 >> 0x14)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(apAlias)->Invoke();
     if (callResult1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     BGSBaseAlias_LinkToAlias(apAlias, callResult1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_8ecbb0c9_helper_func_cdecl
 
@@ -10431,19 +10434,19 @@ uint32_t TESQuest_lambda_2c04837f_operator_call(uint64_t self, uint64_t apForm)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(apForm + 0xf4);
     if ((static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value1)))) >> 15)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     if ((static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(value1)) >> 14)) & 1) != 0) {
         const uint64_t callResult1 = TESQuest_FreeAllChildData(apForm, 0);
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
     const uint64_t callResult1 = BGSStoryTeller_GetIsQuestStarted(value2);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESQuest_FreeAllChildData(apForm, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_2c04837f_operator_call
 
@@ -10466,11 +10469,11 @@ int TESQuest_lambda_2c04837f_helper_func_cdecl(FlaggedObject* apForm)
     if ((uint8_t)(flags >> 15) & 1) {
         if (!((uint8_t)(flags >> 14) & 1)) {
             if (BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, apForm))
-                return 1;
+                return BSContainer::Continue;
         }
         TESQuest_FreeAllChildData(apForm, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_2c04837f_helper_func_cdecl
 
@@ -10518,7 +10521,7 @@ uint32_t FormCollector::TESQuest_lambda_9b9616e6_operator_call(TESForm* apForm)
         if (index != (uint32_t)-1)
             new (&array->items()[index]) TESForm*(apForm);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_9b9616e6_operator_call
 
@@ -10553,7 +10556,7 @@ int TESQuest_lambda_f9d9086a_operator_call(S* self, void* apFile)
         TESQuest_LoadAllChildDataFromFile(e, apFile, self->field8);
         e->data_usFlags |= 0x8000;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_f9d9086a_operator_call
 
@@ -10574,7 +10577,7 @@ unsigned int TESQuest_lambda_7d47fbdd_operator_call(void*, Arg1* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
 	apInfo->u10 = apInfo->u10 & 0xffdfffff;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_7d47fbdd_operator_call
 
@@ -10589,7 +10592,7 @@ unsigned int TESQuest_lambda_7d47fbdd_helper_func_cdecl(TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apInfo);
 	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_7d47fbdd_helper_func_cdecl
 
@@ -10610,7 +10613,7 @@ unsigned int TESQuest_lambda_47d8dd0d_operator_call(void*, Arg1* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
 	apScene->u10 = apScene->u10 & 0xffdfffff;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_47d8dd0d_operator_call
 
@@ -10625,7 +10628,7 @@ unsigned int TESQuest_lambda_47d8dd0d_helper_func_cdecl(BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apScene);
 	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_47d8dd0d_helper_func_cdecl
 
@@ -10646,7 +10649,7 @@ unsigned int TESQuest_lambda_58211eaf_operator_call(void*, Arg1* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
 	apInfo->u10 = apInfo->u10 & 0xffdfffff;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_58211eaf_operator_call
 
@@ -10661,7 +10664,7 @@ unsigned int TESQuest_lambda_58211eaf_helper_func_cdecl(TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apInfo);
 	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_58211eaf_helper_func_cdecl
 
@@ -10682,7 +10685,7 @@ unsigned int TESQuest_lambda_64fa20a5_operator_call(void*, Arg1* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
 	apScene->u10 = apScene->u10 & 0xffdfffff;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_64fa20a5_operator_call
 
@@ -10697,7 +10700,7 @@ unsigned int TESQuest_lambda_64fa20a5_helper_func_cdecl(BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apScene);
 	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl
 
@@ -10719,7 +10722,7 @@ void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 int TESQuest_lambda_b1cbd501_helper_func_cdecl(void* apInfo)
 {
     BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apInfo, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_b1cbd501_helper_func_cdecl
 
@@ -10731,7 +10734,7 @@ void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 int TESQuest_lambda_4b461259_operator_call(void* apArg1, void* apScene)
 {
     BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apScene, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_4b461259_operator_call
 
@@ -10744,7 +10747,7 @@ void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 uint32_t TESQuest_lambda_4b461259_helper_func_cdecl(void* apScene)
 {
     BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apScene, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_4b461259_helper_func_cdecl
 
@@ -10774,7 +10777,7 @@ extern "C" int TESQuest_lambda_d90fba81_operator_call(void* self, Cls* apScene, 
         reinterpret_cast<void(*)(void*, int)>(vtbl[0])(apScene, 1);
         *abRemove = 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_d90fba81_operator_call
 
@@ -10816,7 +10819,7 @@ unsigned int TESQuest_lambda_b4b4c465_operator_call(void*, Arg1* apAlias)
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_b4b4c465_operator_call
 
@@ -10858,7 +10861,7 @@ unsigned int TESQuest_lambda_b4b4c465_helper_func_cdecl(BGSBaseAlias* apAlias)
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_b4b4c465_helper_func_cdecl
 
@@ -10871,24 +10874,24 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 uint32_t TESQuest_lambda_f52152e5_operator_call(uint64_t self, uint64_t apScene)
 {
     if (apScene == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apScene + 0x28);
     if ((value1 & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x1e0);
     if (value3 <= 0) {
         const uint64_t callResult1 = BGSScene_StartOrEndScene(apScene);
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(apScene + 0xb8);
     if ((static_cast<uint8_t>((value4 >> 8)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = BGSScene_StartOrEndScene(apScene);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_f52152e5_operator_call
 
@@ -10901,24 +10904,24 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 uint32_t TESQuest_lambda_f52152e5_helper_func_cdecl(uint64_t apScene)
 {
     if (apScene == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apScene + 0x28);
     if ((value1 & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x1e0);
     if (value3 <= 0) {
         const uint64_t callResult1 = BGSScene_StartOrEndScene();
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(apScene + 0xb8);
     if ((static_cast<uint8_t>((value4 >> 8)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = BGSScene_StartOrEndScene();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_f52152e5_helper_func_cdecl
 
@@ -10954,7 +10957,7 @@ uint32_t TESQuest_lambda_fc6c46d6_operator_call(void* self, Object* apTopic)
         apTopic->m_pVTable->Delete(apTopic, 1);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_fc6c46d6_operator_call
 
@@ -10978,7 +10981,7 @@ uint64_t TESQuest_lambda_fc6c46d6_helper_func_cdecl(TESForm *apTopic)
     apTopic->unk40 = 0;
     delete apTopic;
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_fc6c46d6_helper_func_cdecl
 
@@ -11096,7 +11099,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_d04e885f_operator_call
 
@@ -11108,7 +11111,7 @@ int TESQuest_lambda_43fb9fa4_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_43fb9fa4_operator_call
 
@@ -11496,7 +11499,7 @@ int TESQuest_lambda_47dff08e_operator_call(TypeMatcher* matcher, Form** arEquipp
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_47dff08e_operator_call
 
@@ -13335,7 +13338,7 @@ uint32_t BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter(ItemArray* it
             GetMemoryManager().Deallocate(item, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter
 
@@ -13383,7 +13386,7 @@ int BSTArray_ForEach_BGSQuestObjective(List* list)
         if (e)
             delete e;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BGSQuestObjective
 
@@ -13429,7 +13432,7 @@ uint32_t BSTArray_ForEach_TESQuestStage(ItemArray* items)
             GetMemoryManager().Deallocate(item, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_TESQuestStage
 
@@ -13841,7 +13844,7 @@ int FlaggedList5e7940::BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_47
 		BGSSaveLoadGame_LoadForm(pSaveLoadGame, item);
 		item->m_flags &= ~0x200000u;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_47d8dd0d
 
@@ -13947,7 +13950,7 @@ uint32_t BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_4b461259(ItemArr
     void** end = array->count == 0 ? 0 : array->items + array->count;
     for (; current != end; ++current)
         BGSSaveLoadGame_UnloadForm(pSaveLoadGame, *current, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_4b461259
 
@@ -14000,7 +14003,7 @@ int FlaggedList5e7ad0::BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_64
 		BGSSaveLoadGame_LoadForm(pSaveLoadGame, item);
 		item->m_flags &= ~0x200000u;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_64fa20a5
 
@@ -14211,7 +14214,7 @@ int BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_8ecbb0c9(ItemList
         if (target != NULL)
             BGSBaseAlias_LinkToAlias(item, target);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_8ecbb0c9
 
@@ -14403,7 +14406,7 @@ uint32_t ElementArray::BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambd
         if (item)
             item->unknown030();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_b4f449ec
 
@@ -14686,7 +14689,7 @@ int BSTArray_ForEach_lambda_efb4f767(Object* apArg1, Object4* functor)
         } while (((void*)(cur)) != value4);
         value15 = cur;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_efb4f767
 
@@ -14734,7 +14737,7 @@ int BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_f52152e5(Group* self)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_f52152e5
 
@@ -15024,7 +15027,7 @@ uint32_t ItemArray::BSTArray_ForEach_ClearAllSaidOnceInfosFunctor()
     void** end = count == 0 ? 0 : items + count;
     for (void** element = begin; element != end; ++element)
         TESTopic_ClearSaidOnceInfos(*element);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ClearAllSaidOnceInfosFunctor
 
@@ -15071,7 +15074,7 @@ int ItemArray::BSTArray_ForEach_CompleteREFSceneActionFunctor(const CompleteREFS
         if (item && (item->flags & 1))
             item->BGSScene_CompleteActionforRef(functor.pRef);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_CompleteREFSceneActionFunctor
 
@@ -15300,7 +15303,7 @@ int BSTArray_ForEach_OnStartUpShutDownFunctor(List* list, const uint8_t* functor
                 BGSScene_SetSceneActive(item, f);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_OnStartUpShutDownFunctor
 
@@ -15344,7 +15347,7 @@ int NodeArray::BSTArray_ForEach_ResetAllSpeechChallengesFunctor() {
         if (node && node->IsFlagSet())
             node->BGSScene_ResetSpeechChallengeInfos();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ResetAllSpeechChallengesFunctor
 
@@ -18386,7 +18389,7 @@ int ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(CheckRefAgainst
         func.pFunc = &arFunc;
         func.pStartWorld = apStartWorld;
         func.bStarted = false;
-        dh->ForEachFormOfType(0x4a, func);
+        dh->ForEachFormOfType(WRLD_ID, func);
         result = func.eResult;
     }
     return result;
@@ -18637,7 +18640,7 @@ int BGSLocation::ForEachSpecialRef(FindUnloadedSpecialRefsForRefTypeVisitor* aVi
     int eres;
     StackObj30 tempdata;
     StackObj48 tmp3;
-    eres = 1;
+    eres = BSContainer::Continue;
     int value;
     value = SpecialRefsA_iSize;
     if (value != 0)
@@ -18657,7 +18660,7 @@ int BGSLocation::ForEachSpecialRef(FindUnloadedSpecialRefsForRefTypeVisitor* aVi
                     BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(t1, sub);
                 }
             }
-            eres = 1;
+            eres = BSContainer::Continue;
             cur2 = 0x18 + cur2;
             cur = cur - 1;
         } while ((cur) != 0);
@@ -21254,7 +21257,7 @@ int32_t TESTopic::TESTopic_VisitTopicInfos_lambda_7d47fbdd()
         form->flags &= ~pendingLoad;
         ++index;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESTopic_VisitTopicInfos_lambda_7d47fbdd
 

@@ -14,6 +14,7 @@
 #include "types/BSRenderPass.h"
 #include "types/ScrapHeap.h"
 #include "types/BSShaderMaterial.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1427ca350
 namespace ns_BSEffectShaderProperty_CreateClone {
@@ -1270,7 +1271,7 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoSetColor_operator_call
 
@@ -1321,7 +1322,7 @@ uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoSetColorAlpha_operator_call
 

@@ -40,6 +40,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ShadowSceneNode.h"
 #include "types/BSFadeNode.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401dc720
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -849,7 +850,7 @@ uint32_t LocalMap_lambda_74ce9d00_operator_call(LocalMapCell* apCell, uint64_t a
             *slot = value;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LocalMap_lambda_74ce9d00_operator_call
 

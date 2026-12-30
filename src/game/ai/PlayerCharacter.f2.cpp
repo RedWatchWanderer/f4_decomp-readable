@@ -40,6 +40,7 @@
 #include "types/MapMarkerData.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESObjectCELL.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140e9ea70
 namespace ns_PlayerCharacter_UpdateISM {
@@ -1049,7 +1050,7 @@ void PlayerCharacter_LockOutOfTerminal(Entity* entity, uint32_t* input)
     float raw = (float)iTerminalLockoutTime_uValue_str;
     float limit = raw < 0.0f ? 0.0f : raw;
 
-    BGSEntryPoint_HandleEntryPoint(0x7f, entity, &limit);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_TERMINAL_LOCKOUT_TIME, entity, &limit);
 
     void* global = BSTSingletonSDMBase_pinstanceS_Calendar;
     uint32_t value = *input;

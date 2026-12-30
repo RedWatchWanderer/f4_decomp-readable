@@ -49,6 +49,7 @@
 #include "types/IPackageDataTypeCheck.h"
 #include "types/BGSProcedureFollowExecState.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406da3c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2159,7 +2160,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureFollow_lambda_097edaa3_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFollow_lambda_097edaa3_operator_call
 
@@ -2172,7 +2173,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureFollow_lambda_6c11690d_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFollow_lambda_6c11690d_operator_call
 
@@ -2373,7 +2374,7 @@ int BGSProcedureFollow_lambda_158cdf1c_operator_call(TypeMatcher* matcher, Form*
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFollow_lambda_158cdf1c_operator_call
 
@@ -2385,7 +2386,7 @@ int BGSProcedureFollow_lambda_59cf5207_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFollow_lambda_59cf5207_operator_call
 
@@ -2406,7 +2407,7 @@ int BGSProcedureFollow_lambda_c556db2e_operator_call(TypeMatcher* matcher, Form*
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFollow_lambda_c556db2e_operator_call
 

@@ -515,7 +515,7 @@ struct TESLevSpell {
 
 bool TESLevSpell::IsSpecialCategory(unsigned int aucType)
 {
-    return aucType == 0x19 || aucType == 0x55;
+    return aucType == SPEL_ID || aucType == LVSP_ID;
 }
 }   // namespace ns_TESLevSpell_GetCanContainFormsOfType
 

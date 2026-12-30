@@ -60,6 +60,10 @@
 #include "NiAVObject.h"
 #include "types/bhkICharOrientationController.h"
 #include "types/hknpCharacterStateManager.h"
+#include "enums/BSContainer.h"
+#include "enums/COL_LAYER.h"
+#include "enums/SHAPE_TYPES.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x141d959d0
 namespace ns_hkMath_quadSin_bhkCharacterController {
@@ -2202,7 +2206,7 @@ void bhkCharacterController::bhkCharacterController_SetTrueState(uint32_t aeType
 {
     uint32_t old = state;
     state = aeType;
-    if (aeType != 0xb) {
+    if (aeType != hknpCharacterState::HK_CHARACTER_MAX_STATE_ID) {
         Pair p;
         uint32_t r = sub.hknpCharacterContext_getState();
         uint32_t s = state;
@@ -2389,7 +2393,7 @@ __int64 bhkCharacterController_GetShape(__int64);
 // bhkCharacterController::SetShapeType  // src: PDB 1.10.155
 void bhkCharacterController::SetShapeType(SHAPE_TYPES aeType)
 {
-    if (eShapeType != aeType && aeType < 2 && spShapes[aeType].m_pntr != nullptr) {
+    if (eShapeType != aeType && aeType < ST_INVALID && spShapes[aeType].m_pntr != nullptr) {
         eShapeType = aeType;
 
         hkVector4f hkpos;
@@ -2777,7 +2781,7 @@ struct bhkCharacterController {
 
 extern "C" void bhkCharacterController_UpdateState(bhkCharacterController* self)
 {
-    if (self->eWantState == 0xb) {
+    if (self->eWantState == hknpCharacterState::HK_CHARACTER_MAX_STATE_ID) {
         return;
     }
     uint32_t v = hknpCharacterContext_getState(&self->field0e0[0x1c0]);
@@ -2790,7 +2794,7 @@ extern "C" void bhkCharacterController_UpdateState(bhkCharacterController* self)
     arg.a = v;
     arg.b = edx;
     BSTEventSource_bhkCharacterStateChangeEvent_Notify(&self->unk00[0xe0], &arg);
-    self->eWantState = 0xb;
+    self->eWantState = hknpCharacterState::HK_CHARACTER_MAX_STATE_ID;
 }
 }   // namespace ns_bhkCharacterController_UpdateState
 
@@ -3297,53 +3301,53 @@ bool bhkCharacterController_CheckLayerForGoodPos(int aeLayer, const CheckGoodTyp
 {
     bool enabled = true;
     switch (aeLayer) {
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 10:
-    case 11:
-    case 15:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 25:
-    case 29:
-    case 34:
-    case 35:
-    case 36:
-    case 37:
-    case 38:
-    case 39:
+    case L_CLUTTER:
+    case L_WEAPON:
+    case L_PROJECTILE:
+    case L_SPELL:
+    case L_PROPS:
+    case L_WATER:
+    case L_NONCOLLIDABLE:
+    case L_PORTAL:
+    case L_DEBRIS_SMALL:
+    case L_DEBRIS_LARGE:
+    case L_ACOUSTIC_SPACE:
+    case L_SHELLCASING:
+    case L_CLUTTER_LARGE:
+    case L_AVOIDBOX:
+    case L_COLLISIONBOX:
+    case L_CAMERASPHERE:
+    case L_DOORDETECTION:
+    case L_CONEPROJECTILE:
+    case L_CAMERA:
         enabled = false;
         break;
-    case 12:
-    case 14:
-    case 16:
-    case 22:
-    case 23:
-    case 24:
+    case L_TRIGGER:
+    case L_TRAP:
+    case L_CLOUDTRAP:
+    case L_ACTORZONE:
+    case L_PROJECTILEZONE:
+    case L_GASTRAP:
         enabled = arCheckType->bCheckDangerous;
         break;
-    case 8:
-    case 30:
-    case 32:
-    case 33:
+    case L_BIPED:
+    case L_CHARCONTROLLER:
+    case L_DEADBIP:
+    case L_BIPED_NO_CC:
         enabled = arCheckType->bCheckActors;
         break;
-    case 17:
+    case L_GROUND:
         enabled = arCheckType->bCheckGround;
         break;
-    case 1:
-    case 2:
-    case 3:
-    case 9:
-    case 13:
-    case 26:
-    case 27:
-    case 28:
-    case 31:
+    case L_STATIC:
+    case L_ANIMSTATIC:
+    case L_TRANSPARENT:
+    case L_TREES:
+    case L_TERRAIN:
+    case L_TRANSPARENT_SMALL:
+    case L_INVISIBLE_WALL:
+    case L_TRANSPARENT_SMALL_ANIM:
+    case L_STAIRHELPER:
         enabled = arCheckType->bCheckEnvironment;
         break;
     }
@@ -7412,7 +7416,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject(void*
 	}
 	MemoryManager_Instance_cbuffer.Deallocate(apItem, true);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject
 

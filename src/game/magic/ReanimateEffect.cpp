@@ -21,6 +21,8 @@
 #include "Actor.h"
 #include "types/EffectItem.h"
 #include "types/ActiveEffect.h"
+#include "enums/BSContainer.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c7ab00
 namespace ns_ReanimateEffect_lambda_3917b636_operator_call {
@@ -115,7 +117,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ReanimateEffect_lambda_cad31c96_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReanimateEffect_lambda_cad31c96_operator_call
 
@@ -128,7 +130,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ReanimateEffect_lambda_85aee578_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReanimateEffect_lambda_85aee578_operator_call
 
@@ -307,7 +309,7 @@ int ReanimateEffect_lambda_a1af1317_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReanimateEffect_lambda_a1af1317_operator_call
 
@@ -319,7 +321,7 @@ int ReanimateEffect_lambda_6f7da447_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReanimateEffect_lambda_6f7da447_operator_call
 
@@ -944,7 +946,7 @@ void ReanimateEffect_InstantiatePermanent();
 
 void init_permanentReanimateRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(permanentReanimateRegistrar, 47, ReanimateEffect_InstantiatePermanent, 0, ReanimateEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(permanentReanimateRegistrar, EffectArchetypes::PERMANENT_REANIMATE, ReanimateEffect_InstantiatePermanent, 0, ReanimateEffect_CheckTarget);
 }
 }   // namespace ns_init_permanentReanimateRegistrar
 
@@ -958,7 +960,7 @@ void ReanimateEffect_Instantiate();
 
 void init_reanimateRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(reanimateRegistrar, 22, ReanimateEffect_Instantiate, 0, ReanimateEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(reanimateRegistrar, EffectArchetypes::REANIMATE, ReanimateEffect_Instantiate, 0, ReanimateEffect_CheckTarget);
 }
 }   // namespace ns_init_reanimateRegistrar
 

@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <string.h>
 #include "types/BGSSaveLoadFile.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x140d0a4a0
 namespace ns_SaveStorageWrapper_dtor {
@@ -128,7 +129,7 @@ class SaveStorageWrapper;
 
 unsigned int SaveStorageWrapper_Seek(const SaveStorageWrapper*)
 {
-    return 0x2u;
+    return BSStorageDefs::NOTSUPPORTED;
 }
 }   // namespace ns_SaveStorageWrapper_Seek
 
@@ -270,7 +271,7 @@ class LoadStorageWrapper;
 
 unsigned int LoadStorageWrapper_Seek(const LoadStorageWrapper*)
 {
-    return 0x2u;
+    return BSStorageDefs::NOTSUPPORTED;
 }
 }   // namespace ns_LoadStorageWrapper_Seek
 
@@ -292,7 +293,7 @@ class LoadStorageWrapper;
 
 unsigned int LoadStorageWrapper_Write(const LoadStorageWrapper*)
 {
-    return 0x2u;
+    return BSStorageDefs::NOTSUPPORTED;
 }
 }   // namespace ns_LoadStorageWrapper_Write
 

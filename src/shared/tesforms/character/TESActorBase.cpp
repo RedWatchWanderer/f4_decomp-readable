@@ -50,6 +50,7 @@
 #include "types/bhkCharacterMoveFinishEvent.h"
 #include "types/bhkCharacterStateChangeEvent.h"
 #include "types/MovementMessageUpdateRequestImmediate.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405a24c0
 namespace ns_TESActorBase_lambda_3917b636_operator_call {
@@ -776,7 +777,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESActorBase_lambda_5e745c74_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESActorBase_lambda_5e745c74_operator_call
 
@@ -913,7 +914,7 @@ int TESActorBase_lambda_0ca6ef30_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESActorBase_lambda_0ca6ef30_operator_call
 

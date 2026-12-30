@@ -26,6 +26,9 @@
 #include "IMovementState.h"
 #include "types/BSActorPathingMessageQueue.h"
 #include "types/MovementPathManagerAgent.h"
+#include "enums/BSCRC32.h"
+#include "enums/PATHING_MESSAGE_TYPE.h"
+#include "types/MovementPathManagerAgentReturnData.h"
 
 // @f4 0x1424fee20
 namespace ns_IMovementPathManagerAgent_AddRestrictionsForRepath {
@@ -1202,7 +1205,7 @@ int MovementPathManagerArbiter_GetRequestState(MovementPathManagerArbiter* objec
     if (*reinterpret_cast<void**>(bytes + 0x30) == *aspRequest) {
         return *reinterpret_cast<int*>(bytes + 0x28);
     }
-    return -1;
+    return IMovementQueryPathingState::REQUEST_STATE_INTERRUPTED;
 }
 }   // namespace ns_MovementPathManagerArbiter_GetRequestState
 
@@ -1605,7 +1608,7 @@ extern "C" void MovementPathManagerArbiter_UpdateBuildingPath(MovementPathManage
     BSActorPathingMessage_ctor_BSPathManager(&message);
     if (BSActorPathingMessageQueue_TryPop(self->spMessageQueue, &message))
     {
-        if (message.msgType == 0)
+        if (message.msgType == PMT_OK)
         {
             MovementPathManagerArbiter_SetCurrentPath(self, &message.spSolution);
         }
@@ -1943,23 +1946,23 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
     *abOutAddFailureLocations = false;
     switch (aeResult)
     {
-    case 0:
+    case MovementPathManagerAgentReturnData::CONTINUE_PATHING:
         return;
-    case 1:
+    case MovementPathManagerAgentReturnData::SHOULD_STOP:
     {
         Movie* movie = registry->Find(&IMovementSetPathFollowing_TypeString);
         if (movie)
             movie->Advance(1);
         break;
     }
-    case 2:
+    case MovementPathManagerAgentReturnData::SHOULD_WAIT:
     {
         Movie* movie = registry->Find(&IMovementPlannerSetArbitration_TypeString);
         if (movie)
             movie->Release();
         break;
     }
-    case 3:
+    case MovementPathManagerAgentReturnData::SHOULD_REPATH:
     {
         int progress = 0;
         Movie* movie = registry->Find(&IMovementSetPathFollowing_TypeString);
@@ -1968,7 +1971,7 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
         if (target->IsBlocked() || progress == 1 || status == 1)
         {
             if (target->IsBlocked() && progress == 0)
-                MovementPathManagerArbiter_ProcessAgentResult(4, abOutAddFailureLocations);
+                MovementPathManagerArbiter_ProcessAgentResult(MovementPathManagerAgentReturnData::SHOULD_FAIL, abOutAddFailureLocations);
         }
         else
         {
@@ -1982,7 +1985,7 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
         }
         break;
     }
-    case 4:
+    case MovementPathManagerAgentReturnData::SHOULD_FAIL:
     {
         Movie* movie = registry->Find(&IMovementSetPathFollowing_TypeString);
         if (movie && movie->Advance(0) == 2)
@@ -3454,7 +3457,7 @@ int MovementMessageNewPath_GetType()
 {
     if (MovementMessageNewPath_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementMessageNewPath_GetClassType_icrc;
 }
@@ -3469,7 +3472,7 @@ int MovementMessageUpdateRequestImmediate_GetType()
 {
     if (MovementMessageUpdateRequestImmediate_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, "MovementMessageNewPathImmediate", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, "MovementMessageNewPathImmediate", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementMessageUpdateRequestImmediate_GetClassType_icrc;
 }

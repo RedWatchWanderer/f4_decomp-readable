@@ -32,6 +32,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSGeometry.h"
 #include "NiObject.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140263af0
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
@@ -355,7 +356,7 @@ uint32_t DebrisInstanceManager_lambda_8bc22d20_operator_call(ArrayCollector* col
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DebrisInstanceManager_lambda_8bc22d20_operator_call
 

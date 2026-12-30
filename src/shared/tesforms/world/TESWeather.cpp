@@ -27,6 +27,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSDirectionalAmbientLightingColors.h"
 #include "types/TESModel.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14048bd70
 uint32_t WeatherUtils_AverageColors(uint32_t first, uint32_t second)
@@ -1511,11 +1512,11 @@ int SkyStaticFunctors_InitSkyStaticFunctor_operator_call(FormHolder* holder, For
         apSkyStatic->object = __RTDynamicCast(rec, 0, TESForm_RTTI_Type_Descriptor, TESObjectSTAT_RTTI_Type_Descriptor, 0);
         if (apSkyStatic->object == 0) {
             holder->form->vtbl->slot1c8(holder->form);
-            return 1;
+            return BSContainer::Continue;
         }
     }
     TESObjectSTAT_SetIsSkyObject(apSkyStatic->object, 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SkyStaticFunctors_InitSkyStaticFunctor_operator_call
 

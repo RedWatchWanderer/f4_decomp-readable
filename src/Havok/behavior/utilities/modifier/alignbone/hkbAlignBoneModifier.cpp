@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "hkbContext.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141f42bb0
 namespace ns_hkbAlignBoneModifier_ctor {
@@ -42,7 +43,7 @@ struct hkbAlignBoneModifier
 
 hkbAlignBoneModifier* hkbAlignBoneModifier_ctor(hkbAlignBoneModifier* object)
 {
-    hkbNode_ctor_hkbNodeType(object, 0x67);
+    hkbNode_ctor_hkbNodeType(object, HKB_NODE_TYPE_OTHER_MODIFIER);
     object->flag50 = 1;
     void** vtbl = hkbAlignBoneModifier_vftable;
     __m128 vec = xmm_000000003f8000000000000000000000;

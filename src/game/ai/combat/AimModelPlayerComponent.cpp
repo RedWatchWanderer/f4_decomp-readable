@@ -27,6 +27,7 @@
 #include "types/PlayerCamera.h"
 #include "types/bhkCollisionQueryResultHandle.h"
 #include "NiPoint2.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140843ce0
 namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
@@ -231,7 +232,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t AimModelPlayerComponent_lambda_b984267f_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_b984267f_operator_call
 
@@ -245,7 +246,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t AimModelPlayerComponent_lambda_a700f3b2_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_a700f3b2_operator_call
 
@@ -428,7 +429,7 @@ int AimModelPlayerComponent_lambda_2791e64a_operator_call(TypeMatcher* matcher, 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_2791e64a_operator_call
 
@@ -443,7 +444,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t AimModelPlayerComponent_lambda_d550d0e2_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_d550d0e2_operator_call
 
@@ -485,7 +486,7 @@ int AimModelPlayerComponent_lambda_b2197b2a_operator_call(const WeaponFilterCapt
     if (arEquippedItem->pObject->cFormType == apCapture->pFormType->cFormType) {
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apCapture->pInstance->pHolder->pWeapons, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_b2197b2a_operator_call
 

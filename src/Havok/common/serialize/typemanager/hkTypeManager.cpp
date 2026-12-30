@@ -16,6 +16,7 @@
 #include "hkMultiMap.h"
 #include "shared/ListNode.h"
 #include "types/hkFreeList.h"
+#include "types/hkLegacyType.h"
 
 // @f4 0x141935b30
 namespace ns_hkTypeManager_Type_findTerminal {
@@ -1417,37 +1418,37 @@ int hkTypeManager_getTerminalLegacyType(Type* type, const char** classNameOut)
     switch (type->m_subType) {
     case 1:
     case 8:
-        return 0;
+        return hkLegacyType::TYPE_VOID;
     case 2:
-        return 1;
+        return hkLegacyType::TYPE_BYTE;
     case 4:
-        return 2;
+        return hkLegacyType::TYPE_INT;
     case 3:
-        return 3;
+        return hkLegacyType::TYPE_REAL;
     case 5:
-        return 10;
+        return hkLegacyType::TYPE_CSTRING;
     case 6:
         *classNameOut = hkTypeManager_Type_getTypeName(type);
-        return 9;
+        return hkLegacyType::TYPE_STRUCT;
     case 7:
         if (type->m_parent->m_subType != 6) {
             break;
         }
         *classNameOut = hkTypeManager_Type_getTypeName(type->m_parent);
-        return 8;
+        return hkLegacyType::TYPE_OBJECT;
     case 9:
         if (type->m_parent->m_subType != 3) {
             break;
         }
         switch (hkTypeManager_Type_getTupleSize(type)) {
-        case 4: return 4;
-        case 8: return 5;
-        case 12: return 6;
-        case 16: return 7;
+        case 4: return hkLegacyType::TYPE_VEC_4;
+        case 8: return hkLegacyType::TYPE_VEC_8;
+        case 12: return hkLegacyType::TYPE_VEC_12;
+        case 16: return hkLegacyType::TYPE_VEC_16;
         }
         break;
     }
-    return 0;
+    return hkLegacyType::TYPE_VOID;
 }
 }   // namespace ns_hkTypeManager_getTerminalLegacyType
 

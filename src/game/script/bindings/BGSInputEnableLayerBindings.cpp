@@ -16,6 +16,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "MemoryManager.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x1413cfd80
 namespace ns_BGSInputEnableLayerBindings_lambda_3917b636_operator_call {
@@ -158,7 +159,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableOtherEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableActivate(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 2, arg1, 3);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 2, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableActivate
 
@@ -171,7 +172,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableOtherEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableVATS(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 16, arg1, 3);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 16, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableVATS
 
@@ -184,7 +185,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableOtherEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableCamSwitch(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 8, arg1, 3);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 8, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableCamSwitch
 
@@ -197,7 +198,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableOtherEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableFastTravel(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 4, arg1, 3);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 4, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableFastTravel
 
@@ -210,7 +211,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableOtherEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableFavorites(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 32, arg1, 3);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 32, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableFavorites
 
@@ -223,7 +224,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableUserEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableFighting(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 64, arg1, 3);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 64, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableFighting
 
@@ -236,7 +237,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableOtherEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableJournal(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 1, arg1, 3);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 1, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableJournal
 
@@ -249,7 +250,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableUserEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableJumping(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 1024, arg1, 3);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 1024, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableJumping
 
@@ -262,7 +263,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableUserEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableLooking(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 2, arg1, 3);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 2, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableLooking
 
@@ -275,7 +276,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableUserEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableMenu(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 256, arg1, 3);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 256, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableMenu
 
@@ -288,7 +289,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableUserEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableMovement(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 1025, arg1, 3);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 1025, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableMovement
 
@@ -309,7 +310,7 @@ void Actor_ForceUpdateCachedMovementType(unsigned __int64);
 void GameScript_mem_InputEnableLayer_EnableRunning(void*, void*, Arg2* apSelf, unsigned __int64 arg1)
 {
 	unsigned int v0 = apSelf->u0;
-	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, v0, 0x100, arg1, 3);
+	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, v0, 0x100, arg1, UserEvents::SENDER_SCRIPT);
 	Actor_ForceUpdateCachedMovementType(pPlayer_2);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableRunning
@@ -331,7 +332,7 @@ void Actor_ForceUpdateCachedMovementType(unsigned __int64);
 void GameScript_mem_InputEnableLayer_EnableSprinting(void*, void*, Arg2* apSelf, unsigned __int64 arg1)
 {
 	unsigned int v0 = apSelf->u0;
-	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, v0, 0x400, arg1, 3);
+	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, v0, 0x400, arg1, UserEvents::SENDER_SCRIPT);
 	Actor_ForceUpdateCachedMovementType(pPlayer_2);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableSprinting
@@ -345,7 +346,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableOtherEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableZKey(void* apVM, void* auiStackID, const uint32_t* apSelf, void* arg1)
 {
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 128, arg1, 3);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, 128, arg1, UserEvents::SENDER_SCRIPT);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableZKey
 
@@ -378,10 +379,10 @@ void GameScript_mem_InputEnableLayer_EnablePlayerControls(void* apVM, void* auiS
     if (arg10) clearFlags |= 0x20;
     if (arg11) clearFlags |= 0x100;
     if (setFlags)
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, setFlags, true, 3);
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, setFlags, true, UserEvents::SENDER_SCRIPT);
     if (clearFlags)
     {
-        BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, clearFlags, true, 3);
+        BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *apSelf, clearFlags, true, UserEvents::SENDER_SCRIPT);
         Actor_ForceUpdateCachedMovementType(pPlayer_2);
     }
 }
@@ -395,7 +396,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // to BSInputEnableManager_EnableUserEvent on the global BSTSingletonSDMBase_pinstanceS_BSInputEnableManager).
 void GameScript_mem_InputEnableLayer_EnableSneaking(void* unused1, void* unused2, const uint32_t* id, void* extra)
 {
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *id, 128, extra, 3);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *id, 128, extra, UserEvents::SENDER_SCRIPT);
 }
 
 // @f4 0x1413d0470

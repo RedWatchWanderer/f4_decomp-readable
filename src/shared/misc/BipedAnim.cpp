@@ -62,6 +62,9 @@
 #include "shared/BGSObjectInstance.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
 #include "types/ModelReferenceEffect.h"
+#include "enums/BIPED_OBJECT.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1401bd4e0
 namespace ns_BipedAnim_lambda_3763db3e_ctor {
@@ -223,7 +226,7 @@ uint32_t Callback::BipedAnim_lambda_8070c6ed_operator_call(void* a_key, Item* ap
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_8070c6ed_operator_call
 
@@ -2168,7 +2171,7 @@ int32_t BipedAnim_GetBipedObject(TESObjectREFR* apActor, const TESNPC* apItem, B
     if (aEquipIndex.uiIndex != 0) {
         return TESObjectREFR_GetShieldObject(apActor, apItem, aEquipIndex);
     }
-    return 0x20;
+    return BO_WEAPON_HAND;
 }
 }   // namespace ns_BipedAnim_GetBipedObject
 
@@ -2428,7 +2431,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BipedAnim_lambda_2b709dc2_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_2b709dc2_operator_call
 
@@ -2441,7 +2444,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BipedAnim_lambda_b43830f0_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_b43830f0_operator_call
 
@@ -2577,7 +2580,7 @@ int BipedAnim_lambda_48165cac_operator_call(Object* apArg1, void* arMod, unsigne
     tmp.m18 = apArg1->m10;
     void* target = apArg1->m0->m0;
     NiNode_ForEachChild_lambda_ef41a04c(target, arg, acIndex);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_48165cac_operator_call
 
@@ -2629,7 +2632,7 @@ int Visitor::BipedAnim_lambda_ef41a04c_operator_call(Object* apChild)
         uint32_t value = (*context)->value;
         TaskQueueInterface_QueueBiped3DDetach(TaskQueueInterface_pInstance, &value, apChild, *flag);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_ef41a04c_operator_call
 
@@ -2705,7 +2708,7 @@ uint32_t BipedAnim_lambda_bb9b499b_operator_call(uint64_t self, uint64_t apObj)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_bb9b499b_operator_call
 
@@ -2784,7 +2787,7 @@ unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, Arg1* apObj
 	apThis->p0->u0 = r1;
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_8a2b0c07_operator_call
 
@@ -2859,7 +2862,7 @@ void BipedAnim_AddMissingBones(unsigned __int64, unsigned __int64, unsigned __in
 unsigned int BipedAnim_lambda_61e0ec46_operator_call(Object* apThis, unsigned __int64 apChild)
 {
 	BipedAnim_AddMissingBones(apThis->p0->u0, apChild, apThis->p8->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_61e0ec46_operator_call
 
@@ -2976,7 +2979,7 @@ uint32_t BipedAnim_lambda_1de7ca08_operator_call(Record* record, bhkNPCollisionO
     apColObj->WritePointer(record->pointer);
     apColObj->WriteUInt(record->value);
     bhkNPCollisionObject_SetMotionType(apColObj, 2);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_1de7ca08_operator_call
 
@@ -3228,7 +3231,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_660359dd_operator_call
 
@@ -3300,7 +3303,7 @@ int BipedAnim_lambda_e8e6ca59_operator_call(Outer* self, Item* arMod, Stack* arD
             o->root->Visit(arMod, arData->b4, &o->list, o->extra);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_e8e6ca59_operator_call
 
@@ -3321,7 +3324,7 @@ int BipedAnim_lambda_2aef960e_operator_call(TypeMatcher* matcher, Form** arEquip
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_2aef960e_operator_call
 
@@ -3335,7 +3338,7 @@ int BipedAnim_lambda_a72887d3_operator_call(void** object, uint32_t* arData)
     void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
     if (found != NULL)
         return BipedAnim_lambda_e8e6ca59_operator_call(*object, found, arData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_a72887d3_operator_call
 
@@ -3838,7 +3841,7 @@ int NiNode_ForEachChild_lambda_8a2b0c07(NiNode* owner, Closure* aFunctor)
             ++i;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_8a2b0c07
 
@@ -5384,7 +5387,7 @@ void BGSDecalManager_RemoveAllDecalsFrom3D(void*);
 int RemoveDecalsFunctor_operator_call()
 {
     BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_BGSDecalManager);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_RemoveDecalsFunctor_operator_call
 

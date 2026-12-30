@@ -14,6 +14,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSKeywordForm.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140140ee0
 namespace ns_IKeywordFormBase_dtor {
@@ -518,7 +519,7 @@ int BGSKeywordForm_lambda_2134234a_operator_call(void*** handle, void* apKey)
 {
     if (apKey != 0)
         BGSKeywordForm_AddKeyword(**handle, apKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSKeywordForm_lambda_2134234a_operator_call
 

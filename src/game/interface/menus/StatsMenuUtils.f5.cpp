@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "ActorValue.h"
 #include <intrin.h>
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140bc4c60
 class TESForm {};
@@ -104,7 +105,7 @@ void GetEffectDisplayInfo(MagicItem *apEffectSource, EffectItem *apEffectInfo,
     }
     arMagnitude *= factor;
     arDuration *= factor;
-    if (apEffectInfo->pEffectSetting->eArchetype == 31)
+    if (apEffectInfo->pEffectSetting->eArchetype == EffectArchetypes::STIMPAK)
       arMagnitude = noDuration ? arMagnitude : arMagnitude * arDuration;
     if (apEffectInfo->pEffectSetting->Flag(2))
       arMagnitude = -arMagnitude;

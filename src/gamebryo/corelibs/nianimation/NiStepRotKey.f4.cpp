@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c51d30
 namespace ns_NiStepRotKey_CreateArray {
@@ -105,7 +106,7 @@ bool NiStepRotKey::Insert(float fTime, NiAnimationKey *&pkKeys,
                tailSize);
     }
     NiQuaternion kQ =
-        NiRotKey_GenInterpDefault(fTime, keys, 5, uiNumKeys, sizeof(NiStepRotKey));
+        NiRotKey_GenInterpDefault(fTime, keys, ::NiAnimationKey::STEPKEY, uiNumKeys, sizeof(NiStepRotKey));
     auto &key = newKeys[uiInsertAt];
     key.m_fTime = fTime;
     key.m_kQuat = kQ;

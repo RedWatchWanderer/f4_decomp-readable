@@ -15,6 +15,7 @@
 #include "shared/RefCounted.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140790d60
 namespace ns_PathingRequestCover_ctor {
@@ -127,7 +128,7 @@ int PathingRequestCover_GetType()
 {
     if (icrc_PathingRequestCover == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestCover, "PathingRequestCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestCover, "PathingRequestCover", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestCover;
 }
@@ -142,7 +143,7 @@ int PathingRequestCover_GetClassType()
 {
     if (icrc_PathingRequestCover == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestCover, "PathingRequestCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestCover, "PathingRequestCover", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestCover;
 }
@@ -1166,7 +1167,7 @@ void init_autoRegisterPathingRequestCover()
 {
     if (icrc_PathingRequestCover == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestCover, "PathingRequestCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestCover, "PathingRequestCover", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover(autoRegisterPathingRequestCover, icrc_PathingRequestCover);
     atexit_atonexit(atexit_autoRegisterPathingRequestCover);

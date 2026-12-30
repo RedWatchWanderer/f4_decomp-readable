@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "shared/ConstructedObject.h"
 #include "shared/ManagedObject.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c58970
 namespace ns_CommandSummonedEffect_lambda_3917b636_operator_call {
@@ -370,7 +371,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_commandSummonedRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(commandSummonedRegistrar, 10, CommandSummonedEffect_Instantiate, 0, CheckCommandSummonedTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(commandSummonedRegistrar, EffectArchetypes::COMMAND_SUMMONED, CommandSummonedEffect_Instantiate, 0, CheckCommandSummonedTarget);
 }
 
 // @f4 0x142a94db0

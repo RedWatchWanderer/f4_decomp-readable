@@ -90,7 +90,7 @@ TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(
     TESTopicInfo* result = nullptr;
     arbDispositionFailureOut = false;
 
-    if (self->eMode == 0)
+    if (self->eMode == BGSTopicSubtypeUnion::TOPIC_MODE_SPECIFIC)
     {
         TESTopic* topic = (TESTopic*)TESForm_GetFormByNumericID(self->uiSpecificTopicID);
         if (topic)
@@ -116,7 +116,7 @@ extern "C" void* TESForm_GetFormByNumericID(uint32_t val);
 
 extern "C" void* BGSTopicSubtypeUnion_QTopicSpecific(const BGSTopicSubtypeUnion* self)
 {
-    if (self->eMode == 0)
+    if (self->eMode == BGSTopicSubtypeUnion::TOPIC_MODE_SPECIFIC)
     {
         return TESForm_GetFormByNumericID(self->eGeneralTopicSubtype);
     }

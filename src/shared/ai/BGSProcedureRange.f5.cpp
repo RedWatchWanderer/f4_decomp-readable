@@ -26,6 +26,7 @@
 #include "types/BSNavmesh.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "types/BSNavmeshInfo.h"
+#include "types/BGSProcedureRangeExecState.h"
 
 // @f4 0x140015280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -290,7 +291,7 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
   }
   if (!guided && state.eState == state.Guided) {
     state.eState = state.Unset;
-    state.eDestination = 0;
+    state.eDestination = ::BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD;
     state.RequiresDirectPathFromLeader = false;
     state.IsVisible = (arContext.rParams.rProcessingActor.nVisFlags & 1) != 0;
     state.fLastWaypointEvalTime = -FLT_MAX;

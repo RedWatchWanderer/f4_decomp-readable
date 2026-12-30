@@ -174,7 +174,7 @@ inline void linkList(BGSListForm *&list, TESForm *owner, unsigned &id) {
   }
 }
 inline void validateList(BGSListForm *&list) {
-  if (list && !BGSListForm_ContainsOnlyType(list, 82))
+  if (list && !BGSListForm_ContainsOnlyType(list, PACK_ID))
     list = 0;
 }
 struct BGSOverridePackCollection {

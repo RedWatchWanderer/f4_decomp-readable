@@ -26,6 +26,8 @@
 #include "types/ActorPackageData.h"
 #include "types/BGSLoadFormData.h"
 #include "types/BGSKeyword.h"
+#include "enums/PTYPE.h"
+#include "types/PatrolActorPackageData.h"
 
 // @f4 0x140f57380
 TwoPointers* PatrolPackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -153,7 +155,7 @@ struct PatrolActorPackageData
 PatrolActorPackageData::PatrolActorPackageData()
     : vtable(PatrolActorPackageData_vftable)
 {
-    this->eState = 0;
+    this->eState = ::PatrolActorPackageData::PATROL_STATE_INIT;
     this->handle.value = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_PatrolActorPackageData_ctor
@@ -588,7 +590,7 @@ void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, void** apCust
     void* reader = *apCustomLoadGameBuffer;
 
     BGSLoadGameBuffer_LoadDataEndian(reader, &self->eState, 4, 4);
-    self->eState = (self->eState <= 3) ? self->eState : 0;
+    self->eState = (self->eState <= ::PatrolActorPackageData::PATROL_STATE_AT_REF) ? self->eState : 0;
 
     BGSLoadGameBuffer_LoadDataEndian(reader, &self->fCurrentTimeAtReference, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(reader, &self->iCurrentReference, 4, 4);
@@ -1254,7 +1256,7 @@ class PatrolActorPackageData;
 
 unsigned int PatrolActorPackageData_GetPackageType(const PatrolActorPackageData*)
 {
-    return 0xdu;
+    return PTYPE_PATROL;
 }
 }   // namespace ns_PatrolActorPackageData_GetPackageType
 

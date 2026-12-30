@@ -22,6 +22,7 @@
 #include "types/BGSMaterialType.h"
 #include "types/ModelReferenceEffect.h"
 #include "types/BGSBodyPart.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x14055b7d0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -767,7 +768,7 @@ int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* self, int64_t* apGeo
         uint32_t index = 0;
         subCount = BSGeometrySegmentData_GetNumSegments(geometry);
         if (subCount == 0)
-            return 0;
+            return BSVisit::Continue;
         do
         {
             if (*(uint8_t*)*self == index)
@@ -777,7 +778,7 @@ int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* self, int64_t* apGeo
             ++index;
             subCount = BSGeometrySegmentData_GetNumSegments(geometry);
         } while (index < subCount);
-        return 0;
+        return BSVisit::Continue;
     }
     return geometry;
 }
@@ -1009,14 +1010,14 @@ int BGSBodyPart_lambda_472c18a3_operator_call(unsigned char** holder, WideVtable
     void* list = apGeometry->getList();
     if (list) {
         unsigned int i = 0;
-        if (BSGeometrySegmentData_GetNumSegments(list) == 0) return 2;
+        if (BSGeometrySegmentData_GetNumSegments(list) == 0) return BSVisit::SkipChildren;
         do {
             if (**holder != i) BSGeometrySegmentData_DisableSegment(list, i, 0xFF, true);
             ++i;
         } while (i < BSGeometrySegmentData_GetNumSegments(list));
-        return 2;
+        return BSVisit::SkipChildren;
     }
-    return 2;
+    return BSVisit::SkipChildren;
 }
 }   // namespace ns_BGSBodyPart_lambda_472c18a3_operator_call
 

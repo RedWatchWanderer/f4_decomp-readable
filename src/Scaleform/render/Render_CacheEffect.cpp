@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "shared/Matrix3x4.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x14244ae40
 namespace f4m_14244ae40 {
@@ -1867,7 +1868,7 @@ uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *
     *(uint8_t **)(self + 8) = next;
     *(uint8_t ***)self = &Scaleform_Render_ProjectionMatrix3DEffect_vftable;
     *(uint32_t *)(self + 0x10) = 0;
-    matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,0xc,*(uint8_t **)(state + 8));
+    matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,Scaleform::Render::SortKey_ProjectionMatrix3DStart,*(uint8_t **)(state + 8));
     *(uint64_t *)(self + 0x18) = 0;
     *(uint64_t *)(self + 0x20) = 0;
     *(uint32_t *)(self + 0x28) = 0;
@@ -1880,7 +1881,7 @@ uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *
     *(uint8_t **)(self + 0x50) = node;
     self[0x48] = (uint8_t)0x0;
     (*(void (**)(int64_t *, uint64_t))(*m_s18.f0 + 0x10))(m_s18.f0,m_s18.f1);
-    matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,0xd,(uint8_t *)0x0);
+    matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,Scaleform::Render::SortKey_ProjectionMatrix3DEnd,(uint8_t *)0x0);
     *(uint64_t *)(self + 0x58) = 0;
     *(uint64_t *)(self + 0x60) = 0;
     *(uint32_t *)(self + 0x68) = 0;

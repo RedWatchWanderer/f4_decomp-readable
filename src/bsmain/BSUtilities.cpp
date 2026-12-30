@@ -17,6 +17,7 @@
 #include "types/NiControllerSequence.h"
 #include "types/BSUtilities.h"
 #include "types/NiRTTI.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141c938f0
 namespace ns_BSUtilities_SetAlwaysDraw {
@@ -794,18 +795,18 @@ uint32_t BSUtilities_lambda_0df06984_operator_call(uint64_t self, uint64_t apObj
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     if (value2 != 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     if (apObj == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(apObj)->Invoke();
     if (callResult1 != reinterpret_cast<uintptr_t>(BSFlattenedBoneTree_ms_RTTI)) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint64_t*>(value5) = apObj;
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSUtilities_lambda_0df06984_operator_call
 

@@ -15,6 +15,7 @@
 #include "types/HUDModeType.h"
 #include "types/BGSKeyword.h"
 #include "types/UIMessageQueue.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412afd00
 namespace ns_SitWaitMenu_ctor {
@@ -322,10 +323,10 @@ void SitWaitMenu::OnEnterFurniture(ObjectRefHandle ahFurniture) {
     if (bShow) {
         SitWaitMenu_hFurnitureRef = ahFurniture.value;
         UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(pQueue, InterfaceStrings_QSitWaitMenu(), 1);
+        UIMessageQueue_AddMessage(pQueue, InterfaceStrings_QSitWaitMenu(), UIMT_SHOW);
     } else if (SitWaitMenu_hFurnitureRef != BSUntypedPointerHandle_21_5_hNull) {
         UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(pQueue, InterfaceStrings_QSitWaitMenu(), 3);
+        UIMessageQueue_AddMessage(pQueue, InterfaceStrings_QSitWaitMenu(), UIMT_HIDE);
     }
 }
 }   // namespace ns_SitWaitMenu_OnEnterFurniture

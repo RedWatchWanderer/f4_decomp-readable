@@ -12,6 +12,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/NiColor.h"
 #include "types/ImageSpaceEffectSunbeams.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142870e60
 namespace ns_ImageSpaceEffectSunbeams_ctor {
@@ -140,7 +141,7 @@ extern NiColor ImageSpaceEffectSunbeams_GlareColor;
 // src: PC_PDB_2019 0x142871280
 bool ImageSpaceEffectSunbeams::UpdateParams(ImageSpaceEffectParam*)
 {
-    ImageSpaceTexture_SetFilterMode(pTextures.m_pBase[1], 1);
+    ImageSpaceTexture_SetFilterMode(pTextures.m_pBase[1], BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     float fNear = BSShaderManager_spCamera->fNear;
     float fFar = BSShaderManager_spCamera->fFar;
     ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[1]);
@@ -152,7 +153,7 @@ bool ImageSpaceEffectSunbeams::UpdateParams(ImageSpaceEffectParam*)
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, kInvSize.x, kInvSize.y, fWidth, fHeight);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, ImageSpaceEffectSunbeams_SunPos.x, ImageSpaceEffectSunbeams_SunPos.y, ImageSpaceEffectSunbeams_fIntensity, 0.0f);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, ImageSpaceEffectSunbeams_GlareColor.r, ImageSpaceEffectSunbeams_GlareColor.g, ImageSpaceEffectSunbeams_GlareColor.b, 0.0f);
-    ImageSpaceTexture_SetFilterMode(pTextures.m_pBase[3], 1);
+    ImageSpaceTexture_SetFilterMode(pTextures.m_pBase[3], BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_UpdateParams

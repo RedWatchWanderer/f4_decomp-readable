@@ -25,6 +25,7 @@
 #include "NiPointer.h"
 #include "shared/CombatBlackboardMemberBase.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x14108c560
 namespace ns_CombatUnreachableTarget_SaveGame {
@@ -1145,7 +1146,7 @@ void CombatState::TargetChanged() {
   ActorRef sptarget(ActorSource(pCombatController->spCachedTarget, ActorHandle(pCombatController->hTarget)));
   if (sptarget.actor) {
     ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, ActorHandle(pCombatController->hAttacker)));
-    DetectionState *pDetectionState = Actor_RequestDetectionState(spattacker.actor, sptarget.actor, 3);
+    DetectionState *pDetectionState = Actor_RequestDetectionState(spattacker.actor, sptarget.actor, DETECTION_PRIORITY_NORMAL);
     if (pDetectionState)
       UpdateDetection(sptarget.actor, pDetectionState);
   }

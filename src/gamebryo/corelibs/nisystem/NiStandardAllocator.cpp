@@ -7,6 +7,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "types/NiAllocator.h"
+#include "enums/NiMemEventType.h"
 
 // @f4 0x141b40950
 namespace ns_NiStandardAllocator_Allocate {
@@ -252,7 +253,7 @@ void* memset_2(void*, int, void*);
 void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* stSizeInBytes, Object2* stAlignment, int eEventType)
 {
     void* value11;
-    if (eEventType != 0xd)
+    if (eEventType != NI_EXTERNAL_ALIGNEDMALLOC)
     {
         void* value3 = stSizeInBytes->m0;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -307,7 +308,7 @@ class NiStandardAllocator;
 void NiStandardAllocator_DeallocateExternal(NiStandardAllocator* allocator, void* pvMemory, uint32_t eEventType)
 {
     if (pvMemory) {
-        if (eEventType != 0x10) {
+        if (eEventType != NI_EXTERNAL_ALIGNEDFREE) {
             GetNiAllocatorHeap().Deallocate(pvMemory, false);
         } else {
             GetNiAllocatorHeap().Deallocate(pvMemory, true);
@@ -341,7 +342,7 @@ extern "C" void* __cdecl memset(void*, int, size_t);
 unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 pvMemory, Arg2* stSizeInBytes, Arg3* stAlignment, unsigned int eEventType)
 {
 	unsigned __int64 v1;
-	if ((unsigned int)eEventType != 0xe)
+	if ((unsigned int)eEventType != NI_EXTERNAL_ALGINEDREALLOC)
 	{
 	unsigned __int64 v0 = stSizeInBytes->u0;
 	if (MemoryManager_Instance_uiinitFence != 2)

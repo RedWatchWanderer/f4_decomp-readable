@@ -14,6 +14,8 @@
 #include "types/BGSListForm.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/TESContainer.h"
+#include "enums/MiscStatManager.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 template <> class NiPointer<TESObjectREFR> {
 public:
@@ -159,7 +161,7 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
           break;
         case BGSNote::Program: {
           if (FutureRetroHolotapes_DO_pForm && BGSListForm_GetItemIndex(FutureRetroHolotapes_DO_pForm, note) >= 0) {
-            MiscStatManager_SetStat(7, TESTrackedEvents_strPlayedFutureRetroHolotape, TESTrackedEvents_strPlayedFutureRetroHolotape.QString(), 1, true);
+            MiscStatManager_SetStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strPlayedFutureRetroHolotape, TESTrackedEvents_strPlayedFutureRetroHolotape.QString(), 1, true);
             MiscStatManager_SendStatUpdateEvent(TESTrackedEvents_strPlayedFutureRetroHolotape);
           }
           const BSFixedString &program = BGSNote_GetNoteProgram(note);
@@ -200,7 +202,7 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
       BSFixedString_ctor_char(&thButtonState, "ToggleHolotapeButtonState");
       atexit(atexit_TerminalMenu_AdvanceMovie_thButtonState);
     }
-    BSUIMessageData_SendUIStringMessage(tmButtons, 6, thButtonState);
+    BSUIMessageData_SendUIStringMessage(tmButtons, UIMT_USER_EVENT, thButtonState);
   }
   IMenu_AdvanceMovie(this, afTimeDelta, auiTime);
 }

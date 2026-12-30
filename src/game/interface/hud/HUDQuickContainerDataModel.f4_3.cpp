@@ -8,6 +8,7 @@
 #include <new>
 #include <type_traits>
 #include "TESObjectREFR.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140a903a0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -685,7 +686,7 @@ void HUDQuickContainerDataModel::UpdateHUDModel() {
   }
   if (refreshQuickContainer() && nextShowQuickContainer()) {
     SendHUDMessage_PushHudMode(HUDMode_QActivateTypeMode());
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x19);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_QUICKCONTAINERMENU);
     UI_OnEnterExitItemMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, true);
   }
   ShowPerkButtonChangedFunc showPerkButtonChangedFunc = {currentShowPerkButton, nextShowPerkButton};
@@ -694,7 +695,7 @@ void HUDQuickContainerDataModel::UpdateHUDModel() {
                                                          showPerkButtonChanged};
   UpdatePerkButtonInput updatePerkButtonInput(updatePerkButtonInputFunc);
   if (updatePerkButtonInput())
-    ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x1c, nextShowPerkButton());
+    ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_QUICKCONTAINERMENU_PERK, nextShowPerkButton());
   bool changed;
   if (nextShowQuickContainer()) {
     QuickContainerStateData nextQuickContainerData;

@@ -24,6 +24,9 @@
 #include "shared/HandleManager.h"
 #include "shared/IAIWorldLocation.h"
 #include "types/ActorPackageData.h"
+#include "enums/BSContainer.h"
+#include "enums/PTYPE.h"
+#include "types/GuardActorPackageData.h"
 
 // @f4 0x140f56700
 namespace ns_GuardPackage_lambda_3917b636_operator_call {
@@ -158,7 +161,7 @@ struct GuardActorPackageData {
 extern "C" GuardActorPackageData* GuardActorPackageData_ctor(GuardActorPackageData* self)
 {
     self->vtable = &GuardActorPackageData_vftable;
-    self->eState = 0;
+    self->eState = ::GuardActorPackageData::GUARD_STATE_INIT;
     self->hGuardWarnedActor_iBits = BSUntypedPointerHandle_21_5_hNull;
     self->iWarningCount = 0;
     GuardActorPackageData* result = self;
@@ -528,7 +531,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int GuardPackage_lambda_4b021c5f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GuardPackage_lambda_4b021c5f_operator_call
 
@@ -541,7 +544,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int GuardPackage_lambda_d0d9c3a4_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GuardPackage_lambda_d0d9c3a4_operator_call
 
@@ -660,7 +663,7 @@ int GuardPackage_lambda_8d59dfbe_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GuardPackage_lambda_8d59dfbe_operator_call
 
@@ -672,7 +675,7 @@ int GuardPackage_lambda_38cb66cb_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GuardPackage_lambda_38cb66cb_operator_call
 
@@ -768,7 +771,7 @@ class GuardActorPackageData;
 
 unsigned int GuardActorPackageData_GetPackageType(const GuardActorPackageData*)
 {
-    return 0xeu;
+    return PTYPE_GUARD;
 }
 }   // namespace ns_GuardActorPackageData_GetPackageType
 

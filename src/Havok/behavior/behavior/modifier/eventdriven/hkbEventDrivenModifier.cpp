@@ -12,6 +12,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 #include "types/hkbModifierUtils.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ed36e0
 namespace ns_hkbEventDrivenModifier_ctor {
@@ -33,7 +34,7 @@ void hkbModifierWrapper_ctor_hkbNodeType(void*, int);
 
 void* hkbEventDrivenModifier_ctor(hkbEventDrivenModifier* apArg1)
 {
-    hkbModifierWrapper_ctor_hkbNodeType(apArg1, 0x4b);
+    hkbModifierWrapper_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_EVENT_DRIVEN_MODIFIER);
     apArg1->m60 = -1;
     apArg1->m0 = hkbEventDrivenModifier_vftable;
     (&apArg1->m_activeByDefault)[0] = 0x0;

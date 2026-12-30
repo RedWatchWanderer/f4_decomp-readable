@@ -551,15 +551,15 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
             params.pGoboTexture = spgobotex;
 
             if (bHemiShadow) {
-                params.kShape = 3;
+                params.kShape = BSLight::BSL_SHAPE_HEMISPHERE;
             } else if (bSpotShadow || bSpotlight) {
-                params.kShape = 6;
+                params.kShape = BSLight::BSL_SHAPE_CONE;
             } else if (apRequester) {
                 TESObjectREFR* pLinked = apRequester->spExtraList->GetLinkedRef(LightBoxLink_DO_pForm, true);
                 if (pLinked) {
                     BGSPrimitive* pPrimitive = pLinked->spExtraList->GetPrimitive();
                     if (pPrimitive) {
-                        params.kShape = 5;
+                        params.kShape = BSLight::BSL_SHAPE_BOX;
                         params.kPrimitiveHalfExtents = pPrimitive->GetRadii();
                         params.kPrimitiveCenter = pLinked->Location;
                         params.kPrimitiveRot.FromEulerAnglesZXY(pLinked->Angle.z, pLinked->Angle.x, pLinked->Angle.y);

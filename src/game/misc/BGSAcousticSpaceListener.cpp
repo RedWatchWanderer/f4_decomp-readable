@@ -16,6 +16,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140d11f70
 namespace ns_BGSAcousticSpaceListener_lambda_3917b636_operator_call {
@@ -628,7 +629,7 @@ int BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call(void* self, Entry* en
                 o->DeleteThis();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call
 

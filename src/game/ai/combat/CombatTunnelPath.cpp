@@ -40,6 +40,8 @@
 #include "BSPointerHandle.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "shared/CombatEvent.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1409b94a0
 namespace ns_CombatTunnelPath_lambda_3917b636_operator_call {
@@ -105,9 +107,9 @@ uint32_t CombatTunnelPath_lambda_0c1d3056_operator_call(NodeRef* a_this, Node* a
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatTunnelPath_lambda_0c1d3056_operator_call
 
@@ -135,9 +137,9 @@ uint32_t CombatTunnelPath_lambda_ef5766b2_operator_call(NodeRef* a_this, Node* a
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatTunnelPath_lambda_ef5766b2_operator_call
 
@@ -166,9 +168,9 @@ uint32_t CombatTunnelPath_lambda_56963371_operator_call(const ConditionContext* 
         const bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->kind][operand->kind](arShape, operand);
         const bool expected = (arShape->flags & 1) != 0;
         if (result != expected)
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatTunnelPath_lambda_56963371_operator_call
 
@@ -2015,7 +2017,7 @@ inline uint32_t GetCombatPathTeleportEventCRC()
     if (!(CombatPathTeleportEvent_GetClassType_local_static_guard & 1)) {
         CombatPathTeleportEvent_GetClassType_local_static_guard |= 1;
         uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathTeleportEvent", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathTeleportEvent", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathTeleportEvent_GetClassType_uiType = hash;
     }
     return CombatPathTeleportEvent_GetClassType_uiType;

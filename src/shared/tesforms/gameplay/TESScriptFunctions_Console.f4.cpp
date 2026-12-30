@@ -47,6 +47,11 @@
 #include "types/BGSBaseAlias.h"
 #include "types/MiddleLowProcessData.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "enums/BSContainer.h"
+#include "enums/BSGraphics.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x1405186b0
 namespace ns_Script_TriggerPipboyEffect {
@@ -198,7 +203,7 @@ bool Script::TriggerPipboyEffect(const SCRIPT_PARAMETER* apParameters, const cha
     } else if (!strcmp(input, "disableall")) {
         Interface3D::Renderer::DisableAll(true);
     } else if (!strcmp(input, "dumphud")) {
-        BSGraphics_RenderTargetManager_SaveRenderTargetToFile(&BSGraphics_gRenderTargetManager, 62, "hud_target.tga", 2, true);
+        BSGraphics_RenderTargetManager_SaveRenderTargetToFile(&BSGraphics_gRenderTargetManager, 62, "hud_target.tga", BSGraphics::TEXTURE_FILE_FORMAT_TGA, true);
     } else if (!strcmp(input, "disable")) {
         Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(strparam0);
         if (renderer)
@@ -1586,7 +1591,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
     }
   }
   BSSystemFile outfile;
-  BSSystemFile_ctor_char(&outfile, input.data, 2, 2, false, 0, false);
+  BSSystemFile_ctor_char(&outfile, input.data, ::BSSystemFile::AM_WRONLY, ::BSSystemFile::OM_CREAT, false, 0, false);
   input.release();
   if (!(outfile.state & 0x3fffffff)) {
     NiPointer<NiTexture> pLargestTex[3000];
@@ -2220,7 +2225,7 @@ bool Script::ShowInventoryVarsFunction(const SCRIPT_PARAMETER *apParameters, con
 namespace ns_Script_ShowMenu {
 // src: F03 script command ABI; target BSFixedString constructor/destructor symbols.
 struct BSFixedString{const char* value;BSFixedString(const char*);~BSFixedString();};struct Manager{void UIMessageQueue_AddMessage(const BSFixedString&,unsigned);};extern Manager* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;extern bool Script_ParseParameters(void*,void*,unsigned*,void*,void*,void*,void*,...);
-bool Script_ShowMenu(void* apParameters,void* apCompiledParams,void* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){char movieName[0x104];if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,movieName))return false;Manager* manager=BSTSingletonSDMBase_pinstanceS_UIMessageQueue;manager->UIMessageQueue_AddMessage(BSFixedString(movieName),1);return true;}
+bool Script_ShowMenu(void* apParameters,void* apCompiledParams,void* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){char movieName[0x104];if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,movieName))return false;Manager* manager=BSTSingletonSDMBase_pinstanceS_UIMessageQueue;manager->UIMessageQueue_AddMessage(BSFixedString(movieName),UIMT_SHOW);return true;}
 }   // namespace ns_Script_ShowMenu
 
 // @f4 0x14052a300
@@ -2707,7 +2712,7 @@ int TESScriptFunctions_Console_lambda_700a3085_operator_call(Lambda* lambda, ArS
 
     TESObjectREFR* originalRef = sporiginalRef.m_pObject;
     if (!originalRef)
-        return 1;
+        return BSContainer::Continue;
 
     if (TESObjectREFR_HasAlias(originalRef))
     {
@@ -2715,7 +2720,7 @@ int TESScriptFunctions_Console_lambda_700a3085_operator_call(Lambda* lambda, ArS
         TESObjectREFR_ForEachAlias(originalRef, &aliasFunctor);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_700a3085_operator_call
 
@@ -2784,7 +2789,7 @@ int Lambda::TESScriptFunctions_Console_lambda_209a4227_operator_call(BSPointerHa
 	{
 		pArray->Add(spactor->GetDistanceSqFromReference(pPlayer_2, false, false, true), ahActor);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_209a4227_operator_call
 
@@ -4499,11 +4504,11 @@ int TESObjectCELL::ForEachReference() {
             item->Call588(0);
             TESObjectREFR* checked = (item->cFormType == 0x41) ? item : 0;
             if (checked && TES_IsCellLoaded(tes_2, item->pParentCell, 0)) {
-                ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, item, 2, 0);
+                ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, item, IO_TASK_PRIORITY_HIGH, 0);
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_573b1479
 
@@ -4748,7 +4753,7 @@ int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_a5f6bec2(const uint8_t*
                 e->GetSub()->SetFlag(*aFunc == 0);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_a5f6bec2
 

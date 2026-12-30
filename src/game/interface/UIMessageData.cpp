@@ -16,6 +16,7 @@
 #include "shared/FixedString.h"
 #include "types/IFadeDoneCallback.h"
 #include "types/IUIMessageData.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b92a0
 namespace ns_UIMessageData_lambda_3917b636_operator_call {
@@ -219,7 +220,7 @@ void SendUIMessage_SetImmediateWhiteFullFade()
     FaderMessage* pdata = data;
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const FixedString* menu = InterfaceStrings_QFaderMenu();
-    UIMessageQueue_AddMessage_FaderData(queue, menu, 1, &pdata);
+    UIMessageQueue_AddMessage_FaderData(queue, menu, UIMT_SHOW, &pdata);
     if (pdata)
         pdata->dispatch->destroy(pdata, 1);
     context.Leave();

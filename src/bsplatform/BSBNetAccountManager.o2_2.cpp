@@ -12,6 +12,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x1425b2790
 // src: REASONED initializes selected object fields from the argument and defaults.
@@ -2045,8 +2046,8 @@ uint64_t BSBNetAccountManager::VerifyLinkAsync(int32_t aePlatform, Fn_t aCallbac
     uint64_t uiReqId = (uint64_t)-1;
     if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, false)) {
         int32_t authScheme = 2;
-        if (aePlatform == 1) authScheme = 1;
-        else if (aePlatform == 2) authScheme = 0;
+        if (aePlatform == ::BSPlatform::BNET_PS4) authScheme = 1;
+        else if (aePlatform == ::BSPlatform::BNET_XB1) authScheme = 0;
         AsyncOp asyncProxy = bnet_Account_VerifyLink(pSession, authScheme, CallbackBind_t(this, (void(*)())BSPlatform_BSBNetAccountManager_OnVerifyLink));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {

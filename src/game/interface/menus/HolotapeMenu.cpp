@@ -29,6 +29,9 @@
 #include "BSFixedString.h"
 #include "types/HolotapeMenu.h"
 #include "types/ButtonEvent.h"
+#include "enums/BSContainer.h"
+#include "enums/TESAudio.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b81d00
 namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
@@ -672,7 +675,7 @@ void HolotapeMenu_ShowHolotapeInPipboy(void* astrHolotapePath)
 {
     BSFixedString_operator_assign(HolotapeMenu_strHolotapePath, astrHolotapePath);
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QPipboyHolotapeMenu(), 1);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QPipboyHolotapeMenu(), UIMT_SHOW);
 }
 }   // namespace ns_HolotapeMenu_ShowHolotapeInPipboy
 
@@ -689,7 +692,7 @@ void HolotapeMenu_ShowHolotapeInTerminal(void* astrHolotapePath)
 {
     BSFixedString_operator_assign(HolotapeMenu_strHolotapePath, astrHolotapePath);
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QTerminalHolotapeMenu(), 1);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QTerminalHolotapeMenu(), UIMT_SHOW);
 }
 }   // namespace ns_HolotapeMenu_ShowHolotapeInTerminal
 
@@ -840,7 +843,7 @@ uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(Object* apAlias)
 {
     if (apAlias)
         apAlias->Update();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HolotapeMenu_lambda_1992e45b_operator_call
 
@@ -1652,7 +1655,7 @@ PipboyHolotapeMenu::PipboyHolotapeMenu(const void* arMessage)
         bWasPipboyActive = true;
 
     SendHUDMessage_PushHudMode(HUDMode_QHolotape());
-    TESAudio_ActivateCategoryDucking(0);
+    TESAudio_ActivateCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
     PipboyManager_AddMenuToPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, this, nsHolotapeMenu_RenderArea, nsHolotapeMenu_RenderAreaPowerArmor);
 }
 }   // namespace ns_PipboyHolotapeMenu_ctor
@@ -1695,7 +1698,7 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_ctor(TerminalHolotapeMenu* apThis)
 	unsigned __int64 terminalMenu = InterfaceStrings_QTerminalMenu();
 	unsigned __int64 v0 = terminalMenu;
 	BSFixedString_operator_assign(&apThis->CustomRendererName, v0);
-	TESAudio_ActivateCategoryDucking(0);
+	TESAudio_ActivateCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
 	TerminalMenuUtils_PlayHolotapeMovie(apThis->pUIMovie);
 	return apThis;
 }
@@ -1776,7 +1779,7 @@ void PipboyHolotapeMenu_dtor(PipboyHolotapeMenu* apThis)
 	apThis->pVtable = PipboyHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = PipboyHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = PipboyHolotapeMenu_vftable;
-	unsigned __int64 disableCategoryDucking = TESAudio_DisableCategoryDucking(0);
+	unsigned __int64 disableCategoryDucking = TESAudio_DisableCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
 	unsigned __int64 v0 = disableCategoryDucking;
 	unsigned __int64 holotape = HUDMode_QHolotape();
 	SendHUDMessage_PopHudMode(holotape);
@@ -1798,7 +1801,7 @@ void TerminalHolotapeMenu_dtor(char* self)
     *reinterpret_cast<char**>(self) = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = TerminalHolotapeMenu_vftable_BSInputEventUser;
     *reinterpret_cast<char**>((self + 0xE0)) = TerminalHolotapeMenu_vftable;
-    TESAudio_DisableCategoryDucking(0);
+    TESAudio_DisableCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
     HolotapeMenu_dtor(self);
 }
 }   // namespace ns_TerminalHolotapeMenu_dtor
@@ -2011,7 +2014,7 @@ PipboyHolotapeMenu* PipboyHolotapeMenu_scalar_deleting_dtor(PipboyHolotapeMenu* 
 	apThis->pVtable = PipboyHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = PipboyHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = PipboyHolotapeMenu_vftable;
-	unsigned __int64 disableCategoryDucking = TESAudio_DisableCategoryDucking(0);
+	unsigned __int64 disableCategoryDucking = TESAudio_DisableCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
 	unsigned __int64 v0 = disableCategoryDucking;
 	unsigned __int64 holotape = HUDMode_QHolotape();
 	SendHUDMessage_PopHudMode(holotape);
@@ -2069,7 +2072,7 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_scalar_deleting_dtor(TerminalHolotape
 	apThis->pVtable = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = TerminalHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = TerminalHolotapeMenu_vftable;
-	TESAudio_DisableCategoryDucking(0);
+	TESAudio_DisableCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
 	HolotapeMenu_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
@@ -2253,11 +2256,11 @@ extern "C" void PipboyHolotapeMenu_ProcessCancel(PipboyHolotapeMenu* self)
 {
     if (self->bWasPipboyActive == 0) {
         void* obj = InterfaceStrings_QPipboyMenu();
-        BSUIMessageData_SendUIBoolMessage(obj, 1, 1);
+        BSUIMessageData_SendUIBoolMessage(obj, UIMT_SHOW, 1);
     }
     void* global = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* result = InterfaceStrings_QPipboyHolotapeMenu();
-    UIMessageQueue_AddMessage(global, result, 3);
+    UIMessageQueue_AddMessage(global, result, UIMT_HIDE);
 }
 }   // namespace ns_PipboyHolotapeMenu_ProcessCancel
 
@@ -2274,7 +2277,7 @@ void TerminalHolotapeMenu_ProcessCancel(char* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     char* result2 = InterfaceStrings_QTerminalHolotapeMenu();
-    UIMessageQueue_AddMessage(value1, result2, 3);
+    UIMessageQueue_AddMessage(value1, result2, UIMT_HIDE);
     UIUtils_PlayMenuSound_char("UITerminalHolotapeProgramQuit");
     char* value5 = *reinterpret_cast<char**>((self + 0x40));
     TerminalMenuUtils_StopHolotapeMovie(value5);

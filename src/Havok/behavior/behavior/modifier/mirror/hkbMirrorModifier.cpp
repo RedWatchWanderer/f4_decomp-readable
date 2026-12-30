@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141eef380
 namespace ns_hkbMirrorModifier_ctor {
@@ -27,7 +28,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbMirrorModifier_ctor(hkbMirrorModifier* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0x51);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_MIRROR_MODIFIER);
     apArg1->m_enable = 1;
     apArg1->m0 = hkbMirrorModifier_vftable;
     apArg1->m_isAdditive = 0;

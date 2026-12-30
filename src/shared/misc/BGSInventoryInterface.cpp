@@ -15,6 +15,8 @@
 #include "shared/ReferenceHandle.h"
 #include "shared/SourceStruct.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
+#include "enums/EXTRA_FLAGS_ENUM.h"
 
 // @f4 0x1401a3380
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -487,7 +489,7 @@ unsigned int BGSInventoryInterface_FindStackPlayerHasNotTaken(BGSInventoryInterf
         int state;
         do {
             if (!node) break;
-            if (!ExtraDataList_GetExtraFlag(*(void**)((char*)node + 0x18), 0x20)) {
+            if (!ExtraDataList_GetExtraFlag(*(void**)((char*)node + 0x18), EXTRA_FLAG_PLAYER_HAS_TAKEN)) {
                 *arStackCount = *(unsigned int*)((char*)node + 0x20);
                 found = count;
                 state = 0;
@@ -1123,11 +1125,11 @@ int32_t BGSInventoryInterface_lambda_e2efda42_operator_call(Self* self, Param* a
     }
 
     *self->out = *self->counter;
-    return 0;
+    return BSContainer::Stop;
 
 fail:
     ++*self->counter;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryInterface_lambda_e2efda42_operator_call
 
@@ -1138,16 +1140,16 @@ bool ExtraDataList_GetExtraFlag(void *object, uint32_t mode);
 int32_t BGSInventoryInterface_lambda_4d59f1ce_operator_call(void *object, void *arStack) {
   char *bytes = static_cast<char *>(object);
   char *source = static_cast<char *>(arStack);
-  bool result = ExtraDataList_GetExtraFlag(*reinterpret_cast<void **>(source + 0x18), 0x20);
+  bool result = ExtraDataList_GetExtraFlag(*reinterpret_cast<void **>(source + 0x18), EXTRA_FLAG_PLAYER_HAS_TAKEN);
   if (!result) {
     **reinterpret_cast<int32_t **>(bytes) =
         **reinterpret_cast<int32_t **>(bytes + 8);
     **reinterpret_cast<int32_t **>(bytes + 0x10) =
         *reinterpret_cast<int32_t *>(source + 0x20);
-    return 0;
+    return BSContainer::Stop;
   }
   ++**reinterpret_cast<int32_t **>(bytes + 8);
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryInterface_lambda_4d59f1ce_operator_call
 
@@ -1966,7 +1968,7 @@ public:
 
 void SetPlayerHasTakenStackFunctor::SetPlayerHasTakenStackFunctor_WriteDataImpl(TESBoundObject&, InventoryStack& arStack)
 {
-    ExtraDataList_SetExtraFlag(arStack.extra, 0x20, true);
+    ExtraDataList_SetExtraFlag(arStack.extra, EXTRA_FLAG_PLAYER_HAS_TAKEN, true);
 }
 }   // namespace ns_SetPlayerHasTakenStackFunctor_WriteDataImpl
 

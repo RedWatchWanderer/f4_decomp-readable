@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "types/hclTransformSetUsage.h"
 
 // @f4 0x141f89690
 namespace ns_hclObjectSpaceSkinOperator_ctor_hclOperatorType {
@@ -133,7 +134,7 @@ void hclObjectSpaceSkinOperator::RegisterUsage(hclOperatorDependencies* tracker)
     int count = m_indices.m_size;
     if (count > 0) {
         for (int i = 0; i < count; i++)
-            hclTransformSetUsageTracker_flagTransformRead(tracker, m_bufferIndex, m_indices.m_data[i], 0);
+            hclTransformSetUsageTracker_flagTransformRead(tracker, m_bufferIndex, m_indices.m_data[i], hclTransformSetUsage::COMPONENT_TRANSFORM);
     } else {
         hclObjectSpaceDeformer_flagTransformsRead((void*)m_usage, tracker, m_bufferIndex);
     }

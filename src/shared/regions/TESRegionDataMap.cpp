@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "shared/Member10_Object.h"
 #include "shared/BGSLocalizedString.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x14028e650
 namespace ns_TESRegionDataMap_ctor {
@@ -177,7 +178,7 @@ class TESRegionDataMap;
 
 unsigned int TESRegionDataMap_GetID(const TESRegionDataMap*)
 {
-    return 0x4u;
+    return REGION_DATA_MAP_ID;
 }
 }   // namespace ns_TESRegionDataMap_GetID
 

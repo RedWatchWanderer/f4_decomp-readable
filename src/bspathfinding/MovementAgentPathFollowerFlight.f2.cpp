@@ -35,6 +35,7 @@
 #include "types/BSVirtualPathingNode.h"
 #include "types/BSPathingSolution.h"
 #include "types/BSPathingFaceTarget.h"
+#include "types/MovementAgentPathFollowerFlight.h"
 
 // @f4 0x142540250
 namespace ns_MovementAgentPathFollowerFlight_SetNewPath {
@@ -369,7 +370,7 @@ void MovementAgentPathFollowerFlight::UpdateSmallDelta(
     MovementHandlerAgentUpdateDataSmallDelta &arUpdateData) {
   if (spRequest) {
     bool stopAtGoal = ShouldStopAtGoal();
-    if ((State.ePathFollowerState == 2 || State.ePathFollowerState == 3) &&
+    if ((State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE || State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE) &&
         stopAtGoal) {
       NiPoint3 currentLocation, loc;
       pMovementState->DoGetLocation(currentLocation);
@@ -690,7 +691,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
   NiPoint3 movementDirection;
   IMovementState_GetDirectionVector(pMovementState, movementDirection, false);
   const bool lastCurve =
-      (State.ePathFollowerState == 2 || State.ePathFollowerState == 3) ||
+      (State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE || State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE) ||
       (spRequest && Curve.EndsAt(spRequest->Goal.Location.Location));
   NiPoint3 targetAngles;
   Queries(pMovementState)->GetAngles(pMovementState, targetAngles);
@@ -711,16 +712,16 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
     if (spPath->CurrentPathingNodes.size == 2 &&
         spRequest->Start.Location.Location ==
             spRequest->Goal.Location.Location) {
-      State.ePathFollowerState = 3;
+      State.ePathFollowerState = ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE;
       return;
     }
-    if ((State.ePathFollowerState == 2 || State.ePathFollowerState == 3) &&
+    if ((State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE || State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE) &&
         spRequest && spRequest->Goal.fNormalizedSpeedAtGoal == 0.0f) {
       movementDirection = spRequest->Goal.Location.Location - currentLocation;
       movementDirection.Unitize();
-      if (State.ePathFollowerState == 2 &&
+      if (State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE &&
           IsAtGoalAngle(targetAngles.z, goalAngle))
-        State.ePathFollowerState = 3;
+        State.ePathFollowerState = ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE;
     } else if (speed != 0.0f) {
       float delta = speed * arUpdateData.fTimeDelta;
       float distance = State.fCurveDistanceTraveled + delta;
@@ -728,9 +729,9 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
       if (distance >= Curve.QApproximateLength() || !uiCurPathNodeIndex) {
         if (lastCurve && uiCurPathNodeIndex > 0) {
           if (faceGoal && !IsAtGoalAngle(targetAngles.z, goalAngle))
-            State.ePathFollowerState = 2;
+            State.ePathFollowerState = ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE;
           else
-            State.ePathFollowerState = 3;
+            State.ePathFollowerState = ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE;
         }
         State.fCurveDistanceTraveled = distance - delta;
         NextCurve(currentLocation, movementDirection);

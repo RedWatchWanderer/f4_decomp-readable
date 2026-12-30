@@ -55,6 +55,7 @@
 #include "types/ExtraDataList.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410aebd0
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -3035,7 +3036,7 @@ uint64_t LambdaClosure::CombatUtilities_lambda_dc037346_operator_call(uint64_t a
         }
         *(float*)self.field10 = value;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_dc037346_operator_call
 
@@ -3070,6 +3071,6 @@ uint64_t LambdaClosure::CombatUtilities_lambda_a33a0595_operator_call(uint64_t a
         }
         *(float*)this->field10 = value;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_a33a0595_operator_call

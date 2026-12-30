@@ -80,6 +80,9 @@
 #include "types/IUIMessageData.h"
 #include "types/BGSMessage.h"
 #include "types/UIMessageQueue.h"
+#include "enums/AQUIRE_TYPE.h"
+#include "enums/ContainerMenuMode.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x141263750
 namespace ns_ContainerMenu_ctor {
@@ -487,7 +490,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
     ContextSave context(0x42);
 
     switch (message.eType) {
-    case 0:
+    case UIMT_UPDATE:
         if (menu->ContainerIsAnimatingOpen) {
             ReferencePtr container(Lookup(&menu->containerHandle.id));
             if (!container.ref || BGSOpenCloseForm_GetOpenState(container.ref) != 2) {
@@ -510,7 +513,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         result = 2;
         break;
 
-    case 1: {
+    case UIMT_SHOW: {
         OpenMessageData* data = (OpenMessageData*)message.GetData();
         uint32_t handle = data->handle;
         ContainerMenuBase_SetContainerRef(menu, &handle);
@@ -561,7 +564,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         break;
     }
 
-    case 3: {
+    case UIMT_HIDE: {
         ReferencePtr container(Lookup(&menu->containerHandle.id));
         if (container.ref && container.ref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
             BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PowerArmorTransferExited")));
@@ -582,7 +585,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         break;
     }
 
-    case 6:
+    case UIMT_USER_EVENT:
         if (message.GetData()) {
             ItemMessageData* data = (ItemMessageData*)message.GetData();
             if (data->item == strTakeAllTheThings)
@@ -590,7 +593,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         }
         break;
 
-    case 7:
+    case UIMT_INVENTORY_UPDATE:
         if (message.GetData()) {
             ItemMessageData* data = (ItemMessageData*)message.GetData();
             value = data->handle.id;
@@ -1129,14 +1132,14 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
                   Actor_InitiateClearPowerArmorExit(pactor);
                 }
               }
-              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, 3);
+              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, AQUIRE_TYPE_PICKPOCKET);
               ItemPickpocketed_NotifyOfItemPickpocketed(pPlayer_2, AsActor(spcontainer), !bContainerAccessed);
             } else if (pactor && pactor->IsDead(false)) {
-              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, 6);
+              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, AQUIRE_TYPE_DEADBODY);
             } else if (eMode == 1 || eMode == 8) {
-              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, 1);
+              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, AQUIRE_TYPE_STEAL);
             } else {
-              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, 5);
+              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, AQUIRE_TYPE_CONTAINER);
               if (!bContainerAccessed)
                 ChestLooted_NotifyOfChestLooted(spcontainer->GetHandle());
             }
@@ -1185,7 +1188,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
               if (spcontainer->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0) && PowerArmor_IsPowerArmorBattery(pobj)) {
                 ContainerMenu_RemovePowerArmorBatteries(this);
                 UIMessageQueue *pqueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                UIMessageQueue_AddMessage(pqueue, InterfaceStrings_QContainerMenu(), 3);
+                UIMessageQueue_AddMessage(pqueue, InterfaceStrings_QContainerMenu(), UIMT_HIDE);
               }
               data.eReason = eMode == 3 ? 5 : ((eMode == 1 || eMode == 2 || eMode == 8) ? 1 : 4);
               if (eMode == 8) {
@@ -4344,7 +4347,7 @@ void ContainerMenu::ToggleItemEquipped(int aItemIndex, bool aInContainer)
                 TESBoundObject* pObject = pItem->pObject;
                 if (pObject != nullptr && pObject->cFormType != 44)
                 {
-                    if (this->eMode == 3)
+                    if (this->eMode == TEAMMATE)
                         pPlayer->uiMoreFlags |= 0x1000;
 
                     unsigned char* pBuffer;
@@ -4370,7 +4373,7 @@ void ContainerMenu::ToggleItemEquipped(int aItemIndex, bool aInContainer)
                         pinvData->hInventoryRef.iBits = hPlayer_2;
 
                     UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                    UIMessageQueue_AddMessage_InventoryUpdateData(pQueue, InterfaceStrings_QContainerMenu(), 7, pinvData);
+                    UIMessageQueue_AddMessage_InventoryUpdateData(pQueue, InterfaceStrings_QContainerMenu(), UIMT_INVENTORY_UPDATE, pinvData);
                 }
             }
         }

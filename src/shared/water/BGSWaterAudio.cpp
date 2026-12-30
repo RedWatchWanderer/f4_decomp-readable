@@ -27,6 +27,7 @@
 #include "BSSoundHandle.h"
 #include "types/BGSWaterAudio.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1407d3150
 namespace ns_BGSWaterAudio_ctor {
@@ -1207,13 +1208,13 @@ unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* a
 	if (apThis->u0)
 	{
 	BSSoundCategoryHandle_Mute(&kLocal10, 1, 0x64);
-	return 1;
+	return BSContainer::Continue;
 	}
 	BSSoundCategoryHandle_Unmute(&kLocal10, 1, 0x64);
 	}
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_UnderwaterCategoryManipulator_operator_call
 

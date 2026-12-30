@@ -9,6 +9,7 @@
 #include "types/code.h"
 #include "types/inflate_state.h"
 #include "types/BSStorage.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141b58420
 #pragma push_macro("Assert")
@@ -10766,11 +10767,11 @@ int BSMemStorage_Write(BSMemStorage* apArg1, unsigned __int64 auiNumBytes, const
     uintptr_t pos = (uintptr_t)apArg1->uiCurrentPos;
     if (pos + auiNumBytes > (uintptr_t)apArg1->uiBufferSize)
     {
-        return 1;
+        return BSStorageDefs::FAILED;
     }
     memcpy_s((uint8_t*)apArg1->m30 + pos, auiNumBytes, aucBytes, auiNumBytes);
     (*(uintptr_t*)&apArg1->uiCurrentPos) += auiNumBytes;
-    return 0;
+    return BSStorageDefs::NONE;
 }
 }   // namespace ns_BSMemStorage_Write
 
@@ -10899,6 +10900,6 @@ int BSCounterStorage::Add(uint64_t auiNumBytes)
     m_total += auiNumBytes;
     if (m_total >= m_max)
         m_max = m_total + 1;
-    return 0;
+    return BSStorageDefs::NONE;
 }
 }   // namespace ns_BSCounterStorage_Write

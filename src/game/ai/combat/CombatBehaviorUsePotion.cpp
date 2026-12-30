@@ -20,6 +20,8 @@
 #include "fields/CombatBehaviorThread.h"
 #include "types/CombatBehaviorContextUsePotion.h"
 #include "shared/ObjectPtr.h"
+#include "enums/BSContainer.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x1411d7140
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -398,7 +400,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CombatBehaviorUsePotion_lambda_47e16576_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_47e16576_operator_call
 
@@ -750,7 +752,7 @@ int CombatBehaviorUsePotion_lambda_b2865dc8_operator_call(const EntryFilter* sel
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_b2865dc8_operator_call
 
@@ -762,7 +764,7 @@ int CombatBehaviorUsePotion_lambda_a349c38f_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_a349c38f_operator_call
 
@@ -1491,7 +1493,7 @@ void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePo
     ObjectPtr* saved = (ObjectPtr*)apThread->Stack.Allocate(sizeof(ObjectPtr));
     *saved = apThread->ContextPtr;
     apThread->ContextPtr = ObjectPtr(apThread, apThread->StackFrameArray_iSize - 1);
-    if (apThread->eStatus != 1)
+    if (apThread->eStatus != ::CombatBehaviorThread::FAILED)
         CombatBehaviorThread_Descend_uint(apThread, 0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePotion

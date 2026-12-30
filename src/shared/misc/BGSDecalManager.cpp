@@ -45,6 +45,8 @@
 #include "fields/BSTriShape.h"
 #include "fields/BGSImpactData.h"
 #include "fields/BGSDecalNode.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140180530
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
@@ -133,7 +135,7 @@ int BGSDecalManager_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unuse
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_8070c6ed_operator_call
 
@@ -2382,7 +2384,7 @@ int BGSDecalManager_lambda_71b4343a_operator_call(UpdateVisitor* visitor, Update
             *abRemove = true;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_71b4343a_operator_call
 
@@ -2411,7 +2413,7 @@ extern "C" int BGSDecalManager_lambda_71b4343a_helper_func_cdecl(Cls* pemitter, 
             *abRemove = 1;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_71b4343a_helper_func_cdecl
 
@@ -2469,10 +2471,10 @@ int Closure::BGSDecalManager_lambda_021bdc3a_operator_call(LocalB* apDecal)
             float r2 = Max_(self->rA, self->rB);
             float lim = (r2 + radiusB2) * (r2 + radiusB2) / self->divisor;
             float dist = deltaSquared.m128_f32[0] + deltaSquared.m128_f32[1] + deltaSquared.m128_f32[2];
-            if (!(dist > lim)) { *result = 0; return 0; }
+            if (!(dist > lim)) { *result = 0; return BSContainer::Stop; }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_021bdc3a_operator_call
 
@@ -2517,9 +2519,9 @@ int BGSDecalManager_lambda_25264f67_operator_call(void* self, Leaf* apGeometry)
     {
         *captures->count = property->count;
         *captures->last = (*captures->count >> 1) - 1;
-        return 1;
+        return BSVisit::Stop;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_25264f67_operator_call
 
@@ -2575,7 +2577,7 @@ int SetPassIndexVisitor::BGSDecalManager_lambda_09e6c714_operator_call(VisitedOb
         target->uiStencilRef = *passIndex;
         BSLightingShaderProperty_UpdateStencilRef(target, *passIndex);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_09e6c714_operator_call
 
@@ -2608,7 +2610,7 @@ extern "C" int32_t BGSDecalManager_lambda_c8617226_operator_call(BGSDecalManager
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_c8617226_operator_call
 
@@ -2641,7 +2643,7 @@ extern "C" int32_t BGSDecalManager_lambda_1a4c5243_operator_call(BGSDecalManager
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_1a4c5243_operator_call
 
@@ -2672,7 +2674,7 @@ extern "C" int BGSDecalManager_lambda_5b5d2d1a_operator_call(void** self, Cls* p
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_5b5d2d1a_operator_call
 
@@ -4642,7 +4644,7 @@ int Owner::BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call(Entry* 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call
 
@@ -4738,13 +4740,13 @@ extern "C" unsigned int DoAddDecal_operator_call(DecalVisitor* self, NiAVObject*
                std::strncmp(apAVObject->name.QString(), "Stump_", 6) != 0) {
         ++self->geomCount;
         if (self->matchIndex && self->geomCount != self->data->targetIndex) {
-            return 0;
+            return BSVisit::Continue;
         }
         ShaderProp* shader = apAVObject->shaderProp;
         AlphaProp* alpha = apAVObject->alphaProp;
         if (!shader || !(((shader->flags & 0xFFFFFFFFULL) & 0x4000000ULL) > 0)) {
             if (alpha && (alpha->GetAlphaTesting() || alpha->GetAlphaBlending()) && !BGSDecalManager_bAllowDecalsOnAlpha_uValue_str) {
-                return 0;
+                return BSVisit::Continue;
             }
             self->data->target = apAVObject;
             if (apAVObject->skinInstance) {
@@ -4808,11 +4810,11 @@ int RemoveTempDecalNodeFunctor_operator_call(void* aThis, const NiPointerDecalNo
 {
     BGSDecalNode* m_pObject = arNodePtr.m_pObject;
     if (m_pObject == nullptr)
-        return 1;
+        return BSContainer::Continue;
     if (m_pObject->m_pkParent != nullptr) {
         BGSDecalNode_RemoveTempDecals(m_pObject, nullptr);
         if (arNodePtr.m_pObject->m_iDecalSize != 0)
-            return 1;
+            return BSContainer::Continue;
         BSFadeNode* parentFadeNode = (BSFadeNode*)BSFadeNode_FindParentFadeNode(arNodePtr.m_pObject);
         if (parentFadeNode != nullptr)
             _InterlockedIncrement(&parentFadeNode->m_uiRefCount);
@@ -4826,12 +4828,12 @@ int RemoveTempDecalNodeFunctor_operator_call(void* aThis, const NiPointerDecalNo
         unsigned int newRefCount = 0;
         if (parentFadeNode != nullptr && (newRefCount = _InterlockedDecrement(&parentFadeNode->m_uiRefCount)) == 0) {
             parentFadeNode->vtable->DeleteThis(parentFadeNode);
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     arbShouldDelete = true;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RemoveTempDecalNodeFunctor_operator_call
 

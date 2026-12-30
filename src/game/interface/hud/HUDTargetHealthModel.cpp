@@ -27,6 +27,7 @@
 #include "types/VATSForcedEnemyHealthPercentEvent.h"
 #include "types/BGSScene.h"
 #include "types/HUDEnemyHealthDisplayEvent.h"
+#include "enums/EnemyHealthTargetType.h"
 
 // @f4 0x140ad99d0
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
@@ -1439,11 +1440,11 @@ uint32_t HUDTargetHealthModel_lambda_80ecd673_operator_call(UnkConditionSet* set
 {
     uint32_t result = 3;
     if (set->first->Get())
-        return 0;
+        return VATS;
     if (set->second->Get())
     {
         if (!set->third->Get() || BSTCachedCalculation_lambda_773cb59d_operator_call(set->handleSourceA)->ptr != BSTCachedCalculation_lambda_ba986178_operator_call(set->handleSourceB)->ptr)
-            return 1;
+            return AUTO_AIM;
     }
     if (set->third->Get())
         result = 2;

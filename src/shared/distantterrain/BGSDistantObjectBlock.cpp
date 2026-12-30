@@ -40,6 +40,8 @@
 #include "types/BGSTerrainNode.h"
 #include "types/BSCullingProcess.h"
 #include "types/BGSDistantObjectBlock.h"
+#include "enums/BSContainer.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407a6dc0
 namespace ns_BGSBtoDB_DBTraits_ArgsType_ctor {
@@ -1565,7 +1567,7 @@ void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObje
 uint32_t BGSDistantObjectBlock_lambda_bd2eb0f3_operator_call(void* self, void* aKey, void* apEntry)
 {
     BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(*(void**)((uint8_t*)self + 8), apEntry);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDistantObjectBlock_lambda_bd2eb0f3_operator_call
 
@@ -4524,7 +4526,7 @@ int BGSBtoDB_DisableBlockVisibilityFunctor_operator_call(void* a, void* b, Owner
         if (v)
             v->Resolve()->flag = 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSBtoDB_DisableBlockVisibilityFunctor_operator_call
 
@@ -4722,7 +4724,7 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
             cur2 = aHandle->m0->m20;
         } while (cur < cur2->m8->m134);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSBtoDB_EnableBlockVisibilityFunctor_operator_call
 
@@ -4770,7 +4772,7 @@ int BGSBtoDB_OutputModelInfoFunctor_operator_call(Reporter* self, void* unused, 
     }
     uint32_t n = _InterlockedDecrement((long*)&node->refCount);
     if (n == 0) node->DeleteThis();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSBtoDB_OutputModelInfoFunctor_operator_call
 
@@ -4846,7 +4848,7 @@ uint32_t ModelVisitor::BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call(
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call
 
@@ -5742,7 +5744,7 @@ int BSResource_EntryDBBase_Demand_BGSBtoDB_ID_BGSDistantObjectBlock(BSResource_E
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
 found:
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arResult, 0);
@@ -7117,7 +7119,7 @@ int BSResource_EntryDBBase_Request_BGSBtoDB_ID_BGSDistantObjectBlock(Container* 
         }
     }
     if (!item)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BGSBtoDB(container, apNameText, item, arResult, aPriority, arUserArgs);

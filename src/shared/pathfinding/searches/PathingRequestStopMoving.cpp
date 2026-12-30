@@ -10,6 +10,7 @@
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140798bc0
 namespace ns_PathingRequestStopMoving_ctor {
@@ -41,7 +42,7 @@ int PathingRequestStopMoving_GetType()
 {
     if (icrc_PathingRequestStopMoving == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestStopMoving;
 }
@@ -56,7 +57,7 @@ int PathingRequestStopMoving_GetClassType()
 {
     if (icrc_PathingRequestStopMoving == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestStopMoving;
 }
@@ -413,7 +414,7 @@ void init_autoRegisterPathingRequestStopMoving()
 {
     if (icrc_PathingRequestStopMoving == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving(autoRegisterPathingRequestStopMoving, icrc_PathingRequestStopMoving);
     atexit_atonexit(atexit_autoRegisterPathingRequestStopMoving);

@@ -499,7 +499,7 @@ void CheckBed(TESObjectREFR &arPossibleBed) {
     ActorValueInfo *base = ActorValue::QInstance().pRESOURCE_BED;
     if (arPossibleBed.GetActorValue(*current) == arPossibleBed.GetBaseActorValue(*base)) {
       ActorValueInfo *bed = ActorValue::QInstance().pRESOURCE_BED;
-      arPossibleBed.ModActorValue(static_cast<ACTOR_VALUE_MODIFIER>(2), *bed, -1.0f);
+      arPossibleBed.ModActorValue(AVM_DAMAGE, *bed, -1.0f);
     }
   }
 }

@@ -22,6 +22,7 @@
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1409ff850
 namespace ns_CompanionListener_lambda_3917b636_operator_call {
@@ -214,7 +215,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t CompanionListener_lambda_331fc8b9_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CompanionListener_lambda_331fc8b9_operator_call
 
@@ -228,7 +229,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t CompanionListener_lambda_edcbb15f_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CompanionListener_lambda_edcbb15f_operator_call
 
@@ -516,7 +517,7 @@ int CompanionListener_lambda_8aeb0580_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CompanionListener_lambda_8aeb0580_operator_call
 
@@ -531,7 +532,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t CompanionListener_lambda_85167c06_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CompanionListener_lambda_85167c06_operator_call
 
@@ -552,7 +553,7 @@ int CompanionListener_lambda_92deb7ab_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CompanionListener_lambda_92deb7ab_operator_call
 

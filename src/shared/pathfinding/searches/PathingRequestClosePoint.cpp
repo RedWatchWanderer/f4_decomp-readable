@@ -11,6 +11,7 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/BSTDerivedCreator.h"
 #include "types/IValidateGoalFunctor.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x14078e5e0
 namespace ns_PathingRequestClosePoint_ctor {
@@ -238,7 +239,7 @@ int PathingRequestClosePoint_GetType()
 {
     if (icrc_PathingRequestClosePoint == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestClosePoint;
 }
@@ -253,7 +254,7 @@ int PathingRequestClosePoint_GetClassType()
 {
     if (icrc_PathingRequestClosePoint == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestClosePoint;
 }
@@ -900,7 +901,7 @@ void init_autoRegisterPathingRequestClosePoint()
 {
     if (icrc_PathingRequestClosePoint == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(autoRegisterPathingRequestClosePoint, icrc_PathingRequestClosePoint);
     atexit_atonexit(atexit_autoRegisterPathingRequestClosePoint);

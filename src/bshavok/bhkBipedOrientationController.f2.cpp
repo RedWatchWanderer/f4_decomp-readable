@@ -1,6 +1,7 @@
 // Functions of bshavok/bhkBipedOrientationController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "enums/SHAPE_TYPES.h"
 
 // @f4 0x141dd5da0
 // SetSizeImpl: bhkBipedOrientationController, virtual slot 1 (src: RTTI).
@@ -149,7 +150,7 @@ void bhkBipedOrientationController::SetSizeImpl(OrientationState* arCharCon, flo
     if (afSize != arCharCon->cachedValue) {
         if (arCharCon->unk358 == 2) {
             arCharCon->unk358 = arCharCon->unk354;
-            bhkCharacterController_SetShapeType(arCharCon, 0);
+            bhkCharacterController_SetShapeType(arCharCon, ST_CAPSULE);
         }
         arCharCon->cachedValue = afSize;
         arCharCon->unk380 = 2;

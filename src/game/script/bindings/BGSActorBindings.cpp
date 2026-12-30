@@ -79,6 +79,11 @@
 #include "types/Projectile.h"
 #include "types/TESContainer.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/RESET_3D_FLAGS.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x141386200
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -122,7 +127,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSActorBindings_lambda_33c166c4_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSActorBindings_lambda_33c166c4_operator_call
 
@@ -135,7 +140,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSActorBindings_lambda_99d6cf67_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSActorBindings_lambda_99d6cf67_operator_call
 
@@ -821,7 +826,7 @@ void GameScript_LogFormError_TESForm(BGSKeyword* keyword, const char* message, V
 bool GameScript_mem_Actor_ChangeAnimArchetype(VirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, BGSKeyword* arg1)
 {
     if (arg1 != 0) {
-        if (BGSKeyword_GetIndexForTypedKeyword(arg1, 7) == 0xffff) {
+        if (BGSKeyword_GetIndexForTypedKeyword(arg1, ::BGSKeyword::AnimArchetype) == 0xffff) {
             GameScript_LogFormError_TESForm(arg1, "Is not a valid anim archetype", apVM, auiStackID, 2);
             return false;
         }
@@ -844,7 +849,7 @@ bool GameScript_mem_Actor_ChangeAnimFlavor(Object* apVM, uint32_t auiStackID, Ta
 {
     if (arg1 != 0)
     {
-        if (BGSKeyword_GetIndexForTypedKeyword(arg1, 0xd) == 0xffff)
+        if (BGSKeyword_GetIndexForTypedKeyword(arg1, BGSKeyword::AnimFlavor) == 0xffff)
         {
             GameScript_LogFormError_TESForm(arg1, "Is not a valid anim flavor", apVM, auiStackID, 2);
             return false;
@@ -957,7 +962,7 @@ void GameScript_mem_Actor_ChangeHeadPart(Object* apVM, int auiStackID, Actor* ap
 
         AIProcess* process = apSelf->pCurrentProcess;
         if (process != 0)
-            AIProcess_Set3DUpdateFlag(process, 4);
+            AIProcess_Set3DUpdateFlag(process, RESET_HEAD);
 
         Actor_Reset3D(apSelf, 0, 0, 1, 0);
     }
@@ -1342,7 +1347,7 @@ uint32_t ScriptValueCollector::BGSActorBindings_lambda_55c84e4c_operator_call(Sc
     {
         new (&values->entries[index]) ScriptValue*(apActor);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSActorBindings_lambda_55c84e4c_operator_call
 
@@ -2252,7 +2257,7 @@ bool GameScript_mem_Actor_IsDetectedBy(BSScript::Logger* apVM, uint32_t auiStack
     if (arg1)
     {
         if (apSelf->pCurrentProcess && arg1->pCurrentProcess)
-            return Actor_RequestDetectionLevel(arg1, apSelf, 3) > 0;
+            return Actor_RequestDetectionLevel(arg1, apSelf, DETECTION_PRIORITY_NORMAL) > 0;
     }
     else
     {
@@ -2492,9 +2497,9 @@ uint32_t BGSActorBindings_lambda_56027774_operator_call(const SearchVisitor* vis
         TESObjectREFR_WearingObject(visitor->source->collection, apForm, 0))
     {
         *visitor->found = true;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSActorBindings_lambda_56027774_operator_call
 
@@ -3396,7 +3401,7 @@ namespace PapyrusActor
     // src: STRING "ChangeAnimFaceArchetype" (registered as an Actor native)
     void ChangeAnimFaceArchetype(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, BGSKeyword* arg1)
     {
-        if (arg1 && BGSKeyword_GetIndexForTypedKeyword(arg1, 0xF) == 0xFFFF)
+        if (arg1 && BGSKeyword_GetIndexForTypedKeyword(arg1, ::BGSKeyword::AnimFaceArchetype) == 0xFFFF)
             GameScript_LogFormError_TESForm(arg1, "Is not a valid anim face archetype", apVM, auiStackID, 2);
         else
             Actor_ChangeFaceArchetypeExpression(apSelf, arg1);
@@ -3929,7 +3934,7 @@ uint64_t GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
     AIProcess_Set3DUpdateFlag(value7, 0x17);
     const uint64_t value9 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-    return ModelLoader_QueueReference(value9, apSelf, 0, 0);
+    return ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
 }
 }   // namespace ns_GameScript_mem_Actor_SetRace
 
@@ -8191,7 +8196,7 @@ uint32_t BGSActorBindings_lambda_e5b65477_operator_call(const FormTypeFilter* fi
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSActorBindings_lambda_e5b65477_operator_call
 
@@ -8203,7 +8208,7 @@ int BGSActorBindings_lambda_a4db0073_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSActorBindings_lambda_a4db0073_operator_call
 
@@ -9326,7 +9331,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c7ca7e0a_lambda_fe502d4c(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

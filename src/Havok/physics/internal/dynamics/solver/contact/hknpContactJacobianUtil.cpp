@@ -171,7 +171,7 @@ struct Object
 
 int hknpContactJacobianUtil_getNumContactPoints(int solverType, Object* jac)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
     {
         return jac->m1c;
     }
@@ -194,7 +194,7 @@ struct Object
 
 int hknpContactJacobianUtil_getManifoldType(int solverType, Object* jac)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
     {
         return jac->m1a;
     }
@@ -462,7 +462,7 @@ struct Object
 
 void hknpContactJacobianUtil_setManifoldCollisionCache(int solverType, Object* jac, hknpManifoldCollisionCache* cache)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
     {
         jac->m28 = cache;
         return;
@@ -525,7 +525,7 @@ void hknpStreamContactJacobianUtil_setSurfaceVelocity(const hknpSolverInfo& solv
 // Sets the surface velocity on a contact jacobian of either layout.
 void hknpContactJacobianUtil_setSurfaceVelocity(int solverType, void* jac, const hknpSolverInfo& solverInfo, const hkVector4f& linVel, const hkVector4f& angVel)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
     {
         MxJacobianHeader* header = (MxJacobianHeader*)jac;
         hknpMxContactJacobianUtil::setSurfaceVelocity(solverInfo, header->m_collisionCache, (hknpMxContactJacobianBase<1>*)jac, 0, linVel, angVel);

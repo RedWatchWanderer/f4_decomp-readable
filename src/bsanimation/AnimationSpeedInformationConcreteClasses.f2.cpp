@@ -13,6 +13,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/AnimationSpeedContour.h"
 #include "types/BSSpeedSampleStateData.h"
+#include "enums/AnimationSpeedInformationTypes.h"
 
 // @f4 0x1416ef000
 namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
@@ -339,15 +340,15 @@ int SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection
       SpeedValue result;
       arGraphSpeedInput = *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(&result, previous.value * weight +
                                         next.value * (1.0f - weight));
-      return 1;
+      return AnimationSpeedInformationTypes::GSIR_CAN_BE_REACHED;
     }
     if (pointIndex == points.size) {
       SpeedValue result;
       arGraphSpeedInput = *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(&result, points.at(points.size - 1).value);
-      return 2;
+      return AnimationSpeedInformationTypes::GSIR_NEAREST_RETURNED;
     }
   }
-  return 0;
+  return AnimationSpeedInformationTypes::GSIR_NO_SPEED_INFO_AVAILABLE;
 }
 }   // namespace ns_SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl
 

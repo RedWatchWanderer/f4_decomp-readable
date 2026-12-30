@@ -32,6 +32,10 @@
 #include "types/BSInputEnableLayer.h"
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/GameMenuBase.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "enums/INPUT_DEVICE.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x140b3bab0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1062,7 +1066,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int LooksMenu_lambda_195b744c_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LooksMenu_lambda_195b744c_operator_call
 
@@ -1075,7 +1079,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int LooksMenu_lambda_b27f3e1f_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LooksMenu_lambda_b27f3e1f_operator_call
 
@@ -1112,7 +1116,7 @@ extern "C" int LooksMenu_lambda_f0b5b0e1_operator_call(void* self, void* obj)
     typedef void (__fastcall *Fn)(void*, uint32_t);
     Fn fn = reinterpret_cast<Fn>(vtable[0x30]);
     fn(obj, flags);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_LooksMenu_lambda_f0b5b0e1_operator_call
 
@@ -1131,7 +1135,7 @@ extern "C" int LooksMenu_lambda_f0b5b0e1_helper_func_cdecl(void* self)
     typedef void (__fastcall *Fn)(void*, uint32_t);
     Fn fn = reinterpret_cast<Fn>(vtable[0x30]);
     fn(self, flags);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_LooksMenu_lambda_f0b5b0e1_helper_func_cdecl
 
@@ -1144,7 +1148,7 @@ void LooksMenu_ChangeHeadPart(Target* target);
 int LooksMenu_lambda_a1c8c968_operator_call(Target** slot)
 {
     LooksMenu_ChangeHeadPart(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LooksMenu_lambda_a1c8c968_operator_call
 
@@ -1362,7 +1366,7 @@ int LooksMenu_lambda_8f9db9e7_operator_call(TypeMatcher* matcher, Form** arEquip
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LooksMenu_lambda_8f9db9e7_operator_call
 
@@ -1374,7 +1378,7 @@ int LooksMenu_lambda_4df45cb5_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LooksMenu_lambda_4df45cb5_operator_call
 
@@ -1395,7 +1399,7 @@ int LooksMenu_lambda_54cd5d97_operator_call(TypeMatcher* matcher, Form** arEquip
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LooksMenu_lambda_54cd5d97_operator_call
 
@@ -2207,8 +2211,8 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 IDEvent* IDEvent_ctor(IDEvent* apArg1)
 {
-    apArg1->eDevice = 0xffffffff;
-    apArg1->eEventType = 7;
+    apArg1->eDevice = ID_NONE;
+    apArg1->eEventType = IET_NONE;
     apArg1->_DeviceID = 0;
     apArg1->pNext = 0;
     apArg1->eHandled = 0;
@@ -2355,7 +2359,7 @@ int BSTHashMapBase_CopyKV_operator_call_BGSHeadPart(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BGSHeadPart
 

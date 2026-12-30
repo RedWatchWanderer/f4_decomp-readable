@@ -11,6 +11,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/TESMagicTargetForm.h"
 #include "types/NiNode.h"
+#include "enums/BGSBodyPartDefs.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_ConeProjectile[16 * 4]; }
 
 // @f4 0x140fa80f0
@@ -401,7 +402,7 @@ bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const N
             Actor *pActor = pActorRef->AsActor();
             if (uiImpact != 0xffffffff && pActor && ConeProjectile_CheckLOS(this, pActorRef, pWorld, hitPos)) {
                 Impacts[uiImpact].bSpellCast = true;
-                BGSMaterialType *pMaterial = Projectile_GetMaterialAtImpact_hknpCollisionResult(this, pActor, hitPos, arCollector.getHits()[i], 0, -1);
+                BGSMaterialType *pMaterial = Projectile_GetMaterialAtImpact_hknpCollisionResult(this, pActor, hitPos, arCollector.getHits()[i], 0, BGSBodyPartDefs::LIMB_NONE);
                 Projectile_HandleSpellCollision(this, pActor, hitPos, normal, eLayer, pMaterial ? pMaterial->materialID : 0);
             }
         }

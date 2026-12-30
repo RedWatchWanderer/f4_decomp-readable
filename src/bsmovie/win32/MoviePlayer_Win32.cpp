@@ -17,6 +17,7 @@
 #include "types/BINKTEXTURESET.h"
 #include "types/MoviePlayer.h"
 #include "types/BSTriShape.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142485000
 namespace ns_Movie_OpenBink {
@@ -366,8 +367,8 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
                 NiColorA viewPort(BSShaderManager_kFramebufferViewport, BSShaderManager_kFramebufferViewport_m_right, BSShaderManager_kFramebufferViewport_m_top, BSShaderManager_kFramebufferViewport_m_bottom);
                 BSGraphics_State_SetCameraViewPort(&BSGraphics_gState, &viewPort, 0.0f, 1.0f);
             }
-            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0, 0);
-            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 0, 0, false);
+            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0, BSGraphics::SRTM_CLEAR);
+            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_CLEAR, 0, false);
             BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(&BSGraphics_gRenderTargetManager);
             BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
             bool bindTarget = pMoviePlayer->IsRenderTargetBound() == false;

@@ -12,6 +12,7 @@
 #include "types/TESContainer.h"
 #include "types/BGSEquipSlot.h"
 #include "types/TESPackage.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 // @f4 0x1406cbc20
 namespace ns_BGSProcedureEat_Process {
@@ -531,7 +532,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
   if (pTargetFoodObject) {
     TESBoundObject *previous = process->pItemBeingUsed;
     AIProcess_SetItemBeingUsed(process, pTargetFoodObject);
-    if (AIProcess_FindSpecialIdletoPlay(process, *actor, 0x35, pTargetFoodObject, 0))
+    if (AIProcess_FindSpecialIdletoPlay(process, *actor, DO_ACTION_IDLE, pTargetFoodObject, 0))
       AIProcess_SetEating(process, true);
     AIProcess_SetItemBeingUsed(process, previous);
   }

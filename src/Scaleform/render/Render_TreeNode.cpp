@@ -8,6 +8,7 @@
 #include <math.h>
 #include "shared/ObjectSlot.h"
 #include "shared/TreeNode.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x1421cc1a0
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg {
@@ -2008,7 +2009,7 @@ void Scaleform_Render_TreeNode_DisableBatching(void* source, bool flag)
     void* slot = page->table->entries[index];
     void* key = (uint8_t*)slot + 0x40;
 
-    Result_t* result = (Result_t*)Scaleform_Render_StateBag_GetState(key, 7);
+    Result_t* result = (Result_t*)Scaleform_Render_StateBag_GetState(key, Scaleform::Render::State_UserData);
     Obj_t* object;
     if (result != 0) {
         object = result->value;
@@ -2071,7 +2072,7 @@ uint32_t Scaleform_Render_TreeNode_GetBlendMode(void* block)
     HandleResult* result = Scaleform_Render_StateBag_GetState(&owner->handle, 1);
     if (result != 0)
         return result->value;
-    return 0;
+    return Scaleform::Render::Blend_None;
 }
 }   // namespace ns_Scaleform_Render_TreeNode_GetBlendMode
 
@@ -4896,19 +4897,19 @@ void TreeNode::NodeData::expandByFilterBounds(Filter const* filter, Rect<float>*
 
     switch (filter->Type)
     {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
+    case ::Scaleform::Render::Filter_Blur:
+    case ::Scaleform::Render::Filter_Shadow:
+    case ::Scaleform::Render::Filter_Glow:
+    case ::Scaleform::Render::Filter_Bevel:
         {
             const BlurFilter* blurFilter = (const BlurFilter*)filter;
             const BlurFilter& params = *blurFilter;
 
-            float count = (filter->Type == 3) ? 2.0f : 1.0f;
+            float count = (filter->Type == ::Scaleform::Render::Filter_Bevel) ? 2.0f : 1.0f;
             bounds->Expand(count * (PixelsToTwips(TwipsToPixels(params.BlurX) + 1) * params.Passes),
                            count * (PixelsToTwips(TwipsToPixels(params.BlurY) + 1) * params.Passes));
 
-            if (filter->Type == 1 || filter->Type == 3)
+            if (filter->Type == ::Scaleform::Render::Filter_Shadow || filter->Type == ::Scaleform::Render::Filter_Bevel)
             {
                 float offsetX = params.Offset.x;
                 float offsetY = params.Offset.y;
@@ -4978,7 +4979,7 @@ bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(NodeData* thisData)
 
         ((Table*)entry->table)->countSlot = 0;
         flags[5] &= 0xffdf;
-        Scaleform_Render_StateBag_RemoveState((uint64_t*)((char*)flags + 0x40), 9);
+        Scaleform_Render_StateBag_RemoveState((uint64_t*)((char*)flags + 0x40), Scaleform::Render::State_Internal_MaskOwner);
         result = true;
     }
 

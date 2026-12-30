@@ -28,6 +28,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpActivationMode.h"
 
 // @f4 0x141d8bcd0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1124,7 +1125,7 @@ void DetachCollisionObjects(
       for (; it.id.value() != 0x7fffffff; it.next()) {
         if (bodiesToDetach.indexOf(it.getConstraint().m_bodyIdA) != -1 &&
             bodiesToDetach.indexOf(it.getConstraint().m_bodyIdB) != -1)
-          hknpWorld_enableConstraint(world, it.id.value(), 1);
+          hknpWorld_enableConstraint(world, it.id.value(), hknpActivationMode::ACTIVATE);
       }
       hknpBSWorld_detachBodies(world, bodiesToDetach.begin(), bodiesToDetach.getSize(), 0);
       if (aeDetachCollisionObjectsMassMode ==

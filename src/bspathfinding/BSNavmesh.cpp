@@ -54,6 +54,8 @@
 #include "shared/Part.h"
 #include "types/Sphere.h"
 #include "types/BSNavmeshObstacleUndoData.h"
+#include "enums/BSContainer.h"
+#include "enums/EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x1424ac700
 namespace ns_BSNavmeshWaypoint_Write {
@@ -1731,7 +1733,7 @@ int32_t BSNavmesh_GetEdgeType(const BSFastNavmeshEdgeHandle& arEdge)
         uint16_t value = entry->indices[index];
         return arEdge.pNavMesh->ExtraEdgeInfo_pBuffer[value * 3];
     }
-    return -1;
+    return EIT_INVALID;
 }
 }   // namespace ns_BSNavmesh_GetEdgeType
 
@@ -2169,7 +2171,7 @@ bool BSNavmesh::HasPortalTriangles(BSNavmeshInfo const& arTargetNavmeshInfo)
         for (int edge = 0; edge < 3 && !found; ++edge)
         {
             handle.iEdgeIndex = edge;
-            if (GetEdgeType(handle) != static_cast<EDGE_EXTRA_INFO_TYPE>(-1))
+            if (GetEdgeType(handle) != EIT_INVALID)
             {
                 const BSNavmeshTriangle* triangles = static_cast<const BSNavmeshTriangle*>(Triangles.data);
                 const BSNavmeshTriangle& triangle = triangles[triangleIndex];
@@ -5452,7 +5454,7 @@ public:
 int BSNavmesh_lambda_7b14c660_operator_call(void* a, void* b, PointerArray* apTrisA)
 {
     delete apTrisA;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSNavmesh_lambda_7b14c660_operator_call
 
@@ -5498,7 +5500,7 @@ struct HeapArray
 int BSNavmesh_lambda_7b14c660_helper_func_cdecl(void* context, HeapArray* apTrisA)
 {
     delete apTrisA;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSNavmesh_lambda_7b14c660_helper_func_cdecl
 
@@ -5619,7 +5621,7 @@ uint32_t BSNavmesh_lambda_979a66ba_operator_call(uint64_t self, uint64_t arPtr)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     BSNavmeshObstacleCutter_CutNavmesh(value2, value1, arPtr, 1, 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSNavmesh_lambda_979a66ba_operator_call
 
@@ -5667,7 +5669,7 @@ int Lambda::BSNavmesh_lambda_aaba3fac_operator_call(unsigned short ausEdgeKey, u
 {
     unsigned short usKey = (unsigned short)(((ausEdgeKey & 0xFFFE) * 2) | (ausEdgeKey & 1));
     pThis->kMap.Insert(usKey, ausCoverIndex);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSNavmesh_lambda_aaba3fac_operator_call
 
@@ -5761,7 +5763,7 @@ int BSNavmesh_lambda_7d0a68da_operator_call(Lambda* closure, uint32_t aPrecutID,
             found = index;
     }
     if (found == UINT32_MAX)
-        return 1;
+        return BSContainer::Continue;
 
     if (count == 1)
     {
@@ -5777,12 +5779,12 @@ int BSNavmesh_lambda_7d0a68da_operator_call(Lambda* closure, uint32_t aPrecutID,
             (&allocator->heap.capacity)[0],
             sizeof(uint32_t));
         if (newIndex == UINT32_MAX)
-            return 1;
+            return BSContainer::Continue;
         uint32_t* slot = static_cast<uint32_t*>(allocator->heap.data) + newIndex;
         if (slot == nullptr)
-            return 1;
+            return BSContainer::Continue;
         *slot = id;
-        return 1;
+        return BSContainer::Continue;
     }
     else
     {
@@ -5791,7 +5793,7 @@ int BSNavmesh_lambda_7d0a68da_operator_call(Lambda* closure, uint32_t aPrecutID,
         apTrisA->items.MoveItems(apTrisA->heap.data, found, count - moveCount, moveCount, sizeof(uint16_t));
         --apTrisA->items.size;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSNavmesh_lambda_7d0a68da_operator_call
 
@@ -6580,7 +6582,7 @@ extern "C" int BSTObjectArena_ForEach_BSNavmeshObstacleData(Cls* self, void* aFu
             }
         } while (esi != 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_BSNavmeshObstacleData
 
@@ -10055,7 +10057,7 @@ int32_t BSTSetBase_SetForEachConstShimFunctor_lambda_91034c73_operator_call(Forw
     void* owner = self->owner;
     uint32_t v = *akKey;
     BSNavmesh_UpdatePrecutState(*(void**)owner, v, 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_91034c73_operator_call
 

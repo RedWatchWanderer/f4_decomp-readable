@@ -15,6 +15,7 @@
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbEvent.h"
 #include "fields/hkbRadialSelectorGenerator.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141f53110
 namespace ns_hkbRadialSelectorGenerator_ctor {
@@ -44,7 +45,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbRadialSelectorGenerator_ctor(hkbRadialSelectorGenerator* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0xe);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_OTHER_GENERATOR);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     (&apArg1->m_syncInfo)[0] = 0;

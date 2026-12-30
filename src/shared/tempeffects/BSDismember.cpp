@@ -91,6 +91,8 @@
 #include "types/DISMEMBERMENT_CREATION_DATA.h"
 #include "types/BSTriShape.h"
 #include "types/NiAlphaProperty.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1402acc00
 namespace ns_BSDismember_lambda_3917b636_operator_call {
@@ -1737,7 +1739,7 @@ void BGSDismembermentManager::MergePreviousSeveredLimbs(
   CollectBones current = {boneMap};
   BSVisit_TraverseScenegraphGeometries_lambda_ecf340cc(aspLimb.m_pObject, current);
   NiCloningProcess cproc(1.0f);
-  cproc.m_eCopyType = 1;
+  cproc.m_eCopyType = NiObjectNET::COPY_EXACT;
   BSDismember::FindRootFunctor fr = {boneMap, 0, 0};
   if (arInput.spModelRoot)
     fr.Find(arInput.spModelRoot);
@@ -2095,7 +2097,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BSDismember_lambda_d1aa72aa_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_d1aa72aa_operator_call
 
@@ -2108,7 +2110,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BSDismember_lambda_8c41bdda_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_8c41bdda_operator_call
 
@@ -2396,7 +2398,7 @@ uint32_t CollectGeometryVisitor::BSDismember_lambda_95892aa1_operator_call(Geome
     }
     ++*index;
     foundBone.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_95892aa1_operator_call
 
@@ -2742,7 +2744,7 @@ int BSDismember_lambda_d67a0c70_operator_call(Object* apArg1, Object2* apGeometr
         }
         value6 = value3;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_d67a0c70_operator_call
 
@@ -2833,7 +2835,7 @@ extern "C" int BSDismember_lambda_ba8e1b11_operator_call(Holder* self, Obj* apCh
             ++*self->counter;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_ba8e1b11_operator_call
 
@@ -3053,7 +3055,7 @@ uint32_t BSDismember_lambda_96b1420a_operator_call(uint64_t self, uint64_t apObj
             (*reinterpret_cast<const MemberCallback_39*>(value431 + 0x180))(apObject, (value391 | (1u << 14)));
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_96b1420a_operator_call
 
@@ -3074,13 +3076,13 @@ extern "C" bool bhkNPCollisionObject_HasInstance(bhkNPCollisionObject* obj);
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* obj, uint32_t* out);
 
 int BSDismember_lambda_96b1420a_helper_func_cdecl(bhkNPCollisionObject* obj) {
-    if (!obj) return 0;
-    if (!bhkNPCollisionObject_HasInstance(obj)) return 0;
+    if (!obj) return BSVisit::Continue;
+    if (!bhkNPCollisionObject_HasInstance(obj)) return BSVisit::Continue;
     uint32_t flags;
     bhkNPCollisionObject_GetCollisionFilterInfo(obj, &flags);
     flags |= (1u << 14);
     obj->vtable->applyFlags(obj, flags);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_96b1420a_helper_func_cdecl
 
@@ -3498,7 +3500,7 @@ int BSDismember_lambda_a2c6cc6d_operator_call(void* unused, void* apGeometry)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_a2c6cc6d_operator_call
 
@@ -3618,10 +3620,10 @@ extern "C" int BSDismember_lambda_ec2ceb63_operator_call(Cls* self, void* apChil
                     }
                 }
             }
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_ec2ceb63_operator_call
 
@@ -3668,7 +3670,7 @@ extern "C" int BSDismember_lambda_1d4dc538_operator_call(void* self, Cls* apDism
     }
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apDismemberComputeData, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_1d4dc538_operator_call
 
@@ -3710,7 +3712,7 @@ int BSDismember_lambda_c4d368fb_operator_call(Outer* self, Geometry* apGeoemtry)
                 break;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_c4d368fb_operator_call
 
@@ -3752,7 +3754,7 @@ int BSDismember_lambda_ecf340cc_operator_call(Outer* self, Geometry* apGeoemtry)
                 break;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_ecf340cc_operator_call
 
@@ -3799,7 +3801,7 @@ uint32_t ObjectAttachmentVisitor::BSDismember_lambda_d62e5c9d_operator_call(Scen
     }
 
     BSDismember_AttachSkinPart(apGeoemtry, *update);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_d62e5c9d_operator_call
 
@@ -3835,7 +3837,7 @@ int BSDismember_lambda_4d6011ae_operator_call(DismemberGeometryPair* pair, void*
     if (extraData != nullptr && extraData->kHitDataSize > 0)
         BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(extraData, 0, *(void**)pair->geometry);
     BSDismember_AttachSkinPart(apGeoemtry, *(void**)pair->skinPart);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_4d6011ae_operator_call
 
@@ -3986,7 +3988,7 @@ int Object2::BSDismember_lambda_b5afb8ab_operator_call(Object* apArg2)
         (&value2->m8)[0] += ((t1));
         BSFixedString_dtor(&tmp2);
     }
-    return 1u;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_b5afb8ab_operator_call
 
@@ -4137,7 +4139,7 @@ int Object2::BSDismember_lambda_da660c44_operator_call(Object* apArg2)
         (&value2->m8)[0] += ((t1));
         BSFixedString_dtor(&tmp2);
     }
-    return 1u;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_da660c44_operator_call
 
@@ -4372,7 +4374,7 @@ int BSDismember_lambda_e74b430e_operator_call(Context* context, Owner* apGeometr
 {
     if (apGeometry->part)
         BSSkin_Instance_MakeBonesReal(apGeometry->part);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_e74b430e_operator_call
 
@@ -4394,7 +4396,7 @@ int BSGeometry::BSDismember_lambda_e74b430e_helper_func_cdecl()
 {
     if (spSkinInstance)
         BSSkin_Instance_MakeBonesReal(spSkinInstance);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_e74b430e_helper_func_cdecl
 
@@ -4503,11 +4505,11 @@ unsigned BSDismember_lambda_566f5ad3_operator_call(const TransformQuery &query,
         InvertTransform(invpivotoffset, TransposePairs::Load(pivotoffset));
         *query.result = *query.result * invpivotoffset;
         *query.adjusted = true;
-        return 0;
+        return BSContainer::Stop;
       }
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_566f5ad3_operator_call
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -4705,9 +4707,9 @@ int BSDismember_lambda_9eb2dc37_operator_call(Object* apArg1, Object4* apArg2)
         BSDismember_GetReferencePoseForBone_Actor((spactorhandle->cFormType == 0x41 ? spactorhandle.m_pObject : 0), &apArg1->m10->m50->m10, apArg1->m10);
         BSHandleRefObject* sub = spactorhandle.m_pObject;
         sub->DecRefCount();
-        return 1;
+        return BSVisit::Stop;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_9eb2dc37_operator_call
 
@@ -4747,7 +4749,7 @@ int BSDismember_lambda_18a1f8d4_operator_call(uint64_t* __restrict self, intptr_
     } else if (*(uint32_t*)(apDismemberComputeData + 0x98) > 0) {
         BSGeometrySegmentData_DisableSegment(geom, *(uint32_t*)(*(1 + self) + 0x94), 0xff, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_18a1f8d4_operator_call
 
@@ -4877,7 +4879,7 @@ int BSDismember_lambda_ee2718ad_operator_call(Context *context, Entry *spdata) {
   spdata->geometry->methods->setState(spdata->geometry, 0);
   BSGeometrySegmentData_EnableAllSegments(spdata->geometry->methods->getData(spdata->geometry));
   BSDismember_AttachSkinPart(spdata->geometry, *context->destination);
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_ee2718ad_operator_call
 
@@ -4986,16 +4988,16 @@ void BSGeometrySegmentData_UpdateDrawData(void* target);
 int BSDismember_lambda_5a24c1c7_operator_call(Context* context, Ref* aspTempEffect)
 {
     if (aspTempEffect->object->getKind() != 3)
-        return 1;
+        return BSContainer::Continue;
 
     if (aspTempEffect->object->match != *context->form)
-        return 1;
+        return BSContainer::Continue;
 
     Form* node = aspTempEffect->object->link;
     if (node->flag & 1)
     {
         (*context->form)->setFlag(true);
-        return 1;
+        return BSContainer::Continue;
     }
 
     if (Form* child = node->getLinked())
@@ -5020,7 +5022,7 @@ int BSDismember_lambda_5a24c1c7_operator_call(Context* context, Ref* aspTempEffe
 
         BSGeometrySegmentData_UpdateDrawData(second);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_5a24c1c7_operator_call
 
@@ -5121,7 +5123,7 @@ extern "C" void BSGeometrySegmentData_DisableAllSegments(void* self);
 extern "C" int BSDismember_lambda_ff083842_operator_call(void* self, void* apObject)
 {
     if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apObject) + 0x10) == FixedStrings_strLimbNodeName) {
-        return 2;
+        return BSVisit::SkipChildren;
     }
     void** vtable = *reinterpret_cast<void***>(apObject);
     void* r = reinterpret_cast<void*(*)(void*)>(vtable[0x40 / 8])(apObject);
@@ -5132,7 +5134,7 @@ extern "C" int BSDismember_lambda_ff083842_operator_call(void* self, void* apObj
             BSGeometrySegmentData_DisableAllSegments(r2);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_ff083842_operator_call
 
@@ -5234,7 +5236,7 @@ public:
 unsigned int NiAVObject::BSDismember_lambda_ff083842_helper_func_cdecl()
 {
     if (m_kName == FixedStrings_strLimbNodeName) {
-        return 2;
+        return BSVisit::SkipChildren;
     }
     Loaded3D* loaded = Get3D();
     if (loaded) {
@@ -5243,7 +5245,7 @@ unsigned int NiAVObject::BSDismember_lambda_ff083842_helper_func_cdecl()
             BSGeometrySegmentData_DisableAllSegments(geometry);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_ff083842_helper_func_cdecl
 
@@ -5262,14 +5264,14 @@ uint32_t BSDismember_lambda_39606f33_operator_call(uint64_t self, uint64_t apCol
                 const uint16_t value4 = *reinterpret_cast<const uint16_t*>(callResult1 + 0x46);
                 *reinterpret_cast<uint32_t*>(value3) = static_cast<uint32_t>(value4);
                 *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x40) | 0x10000000);
-                return 0;
+                return BSVisit::Continue;
             }
             *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x40) | 0x10000000);
-            return 0;
+            return BSVisit::Continue;
         }
-        return 0;
+        return BSVisit::Continue;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_39606f33_operator_call
 
@@ -5293,7 +5295,7 @@ extern "C" int32_t BSDismember_lambda_8108fa60_operator_call(BSDismember_lambda_
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_8108fa60_operator_call
 
@@ -5335,7 +5337,7 @@ int32_t BSDismember_lambda_10018551_operator_call(Filter* self, void* object)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_10018551_operator_call
 
@@ -5446,7 +5448,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_8aad6262_operator_call
 
@@ -5458,7 +5460,7 @@ int BSDismember_lambda_d97c9039_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_d97c9039_operator_call
 
@@ -5595,7 +5597,7 @@ int BSDismember_lambda_3859da8f_operator_call(TypeMatcher* matcher, Form** arEqu
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_3859da8f_operator_call
 
@@ -6136,7 +6138,7 @@ uint32_t BSTObjectArena_ForEach_lambda_086fc42d(Object* object, Bound* aFunctor[
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_086fc42d
 
@@ -6366,7 +6368,7 @@ uint32_t BSTObjectArena_ForEach_lambda_ba99fd58(Container* container)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_ba99fd58
 
@@ -6506,7 +6508,7 @@ int BSTObjectArena_ForEach_lambda_e8687ea8(List* list, uint32_t** aFunctor)
         }
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_e8687ea8
 
@@ -7121,7 +7123,7 @@ int NiNode::ForEachChild(CountRootsFunctor& aFunctor)
             ++i;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_ba8e1b11
 

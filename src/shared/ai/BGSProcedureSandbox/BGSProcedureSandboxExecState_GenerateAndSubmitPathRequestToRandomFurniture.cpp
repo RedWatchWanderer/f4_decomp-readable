@@ -21,6 +21,7 @@ inline void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(
 #include "shared/IProcedureTreeExecState.h"
 #include "types/BSActorPathingMessageQueue.h"
 #include "types/PackageTarget.h"
+#include "enums/BGSSandbox.h"
 
 
 template<class T, template<class> class Traits> class BSTSmartPointer;
@@ -774,7 +775,7 @@ bool BGSProcedureSandboxExecState::GenerateAndSubmitPathRequestToRandomFurniture
         for (unsigned int uiIndex = 0; uiIndex < PotentialTargets.QSize(); ++uiIndex)
         {
             const SandBoxTarget& rkTarget = PotentialTargets[uiIndex];
-            if ((rkTarget.eProcedure < 2 || rkTarget.eProcedure > 5 || rkTarget.eProcedure == 3) &&
+            if ((rkTarget.eProcedure < BGSSandbox::PROCEDURE_EAT || rkTarget.eProcedure > BGSSandbox::PROCEDURE_USE_IDLE_MARKER || rkTarget.eProcedure == BGSSandbox::PROCEDURE_EAT_SITTING) &&
                 rkTarget.hTarget.iBits != hCurrentTargetObject.iBits &&
                 !PotentialFurnitures[rkTarget.iFurnitureIndex].spPathToRequest.pPtr &&
                 PotentialFurnitures[rkTarget.iFurnitureIndex].uiCurrentPathToEntryIndex != 0xffffffffu)

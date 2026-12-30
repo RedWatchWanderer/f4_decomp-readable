@@ -45,6 +45,8 @@
 #include "types/bhkWorld.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSLoadFormData.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x140c747f0
 namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
@@ -973,7 +975,7 @@ extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self,
     if (*reinterpret_cast<void**>(arEventC + 8) == FixedStrings_strEndAnim) {
         self->flags |= 8;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ModelReferenceEffect_ProcessEvent
 
@@ -2325,7 +2327,7 @@ class ModelReferenceEffect;
 
 unsigned int ModelReferenceEffect_GetType(const ModelReferenceEffect*)
 {
-    return 0x9u;
+    return REFERENCE_EFFECT_MODEL;
 }
 }   // namespace ns_ModelReferenceEffect_GetType
 

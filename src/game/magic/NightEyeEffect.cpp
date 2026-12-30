@@ -13,6 +13,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c76d90
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -359,7 +360,7 @@ extern char nighteyeRegistrar[];
 // Registers entry 14 of the table at 0x145a6ab08 with its two handlers; runs once at startup.
 void init_nighteyeRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(nighteyeRegistrar, 14, NightEyeEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(nighteyeRegistrar, EffectArchetypes::NIGHT_EYE, NightEyeEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 
 // @f4 0x142bd58d0

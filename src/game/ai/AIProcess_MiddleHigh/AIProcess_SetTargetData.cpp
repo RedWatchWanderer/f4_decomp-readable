@@ -13,6 +13,7 @@
 #include "types/BGSKeyword.h"
 #include "types/PackageLocation.h"
 #include "types/BGSListForm.h"
+#include "enums/ITEM_REMOVE_REASON.h"
 
 class TESNPC : public TESForm {};
 class PackageTarget;
@@ -352,7 +353,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
           BSSimpleList_ObjectstoAcquire_Remove(&self->ObjectList, self->pAcquireObject, 0, 0);
           NiPointer<TESObjectREFR> spacquireReference;
           BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pAcquireObject->hObject, spacquireReference);
-          if (spacquireReference && self->pAcquireObject->eReason == 3) {
+          if (spacquireReference && self->pAcquireObject->eReason == IRR_DROPPING) {
             Actor *pactor = AsActor(spacquireReference);
             if (!pactor) {
               TESForm *powner = TESObjectREFR_GetOwner(spacquireReference);

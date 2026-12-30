@@ -280,7 +280,7 @@ class IMovementQueryPathFollowing;
 
 int IMovementQueryPathFollowing_IsPathFollowerTurningInPlace(const IMovementQueryPathFollowing*)
 {
-    return 0;
+    return ::IMovementQueryPathFollowing::TIPR_NOT_TURNING;
 }
 }   // namespace ns_IMovementQueryPathFollowing_IsPathFollowerTurningInPlace
 
@@ -1424,7 +1424,7 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(
     char* lock = self->lock;
     BSReadWriteLock_LockForRead(lock);
 
-    arReturnData.eResult = 0;
+    arReturnData.eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
 
     if (self->state == 4 || self->state == 13)
     {
@@ -1463,7 +1463,7 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(
         }
 
         if (distanceSquared > limitSquared)
-            arReturnData.eResult = 3;
+            arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
     }
 
     if (lock)

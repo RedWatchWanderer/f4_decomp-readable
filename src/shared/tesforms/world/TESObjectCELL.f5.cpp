@@ -53,6 +53,7 @@
 #include "types/NiTriStrips.h"
 #include "types/NiTriBasedGeom.h"
 #include "types/NiTriShape.h"
+#include "types/NiControllerSequence.h"
 
 // @f4 0x1403ac5d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -360,11 +361,11 @@ void CELLJobs::PostRenderUpdateJob(void* apData) {
                             if (!pManager->GetActive()) {
                                 pManager->SetActive(true);
                             }
-                            if (pWindMin->m_eState == 0) {
+                            if (pWindMin->m_eState == ::NiControllerSequence::INACTIVE) {
                                 pWindMin->SetPhase(fPhase, false);
                                 pWindMin->Activate(0, false, 1.0f - fWindSpeed, 0.0f, 0, false);
                             }
-                            if (pWindMax->m_eState == 0) {
+                            if (pWindMax->m_eState == ::NiControllerSequence::INACTIVE) {
                                 pWindMax->SetPhase(fPhase, false);
                                 pWindMax->Activate(0, false, fWindSpeed, 0.0f, 0, false);
                             }

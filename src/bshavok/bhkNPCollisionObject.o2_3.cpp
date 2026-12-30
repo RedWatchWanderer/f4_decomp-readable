@@ -19,6 +19,7 @@
 #include "types/hknpPhysicsSystemData.h"
 #include "types/hknpPhysicsSystem.h"
 #include "types/bhkPhysicsSystem.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141d810a0
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
@@ -733,6 +734,6 @@ uint32_t bhkNPCollisionObject_lambda_d0384080_operator_call(BodyVisitor* visitor
 {
     if (arColObj->spSystem && arColObj->spSystem->spSystemInstance && bhkNPCollisionObject_GetBody(arColObj))
         bhkNPCollisionObject_AccessBody(arColObj)->m_userData = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_bhkNPCollisionObject_lambda_d0384080_operator_call

@@ -9,6 +9,7 @@
 #include "IMovementState.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "enums/GUN_STATE.h"
 
 // @f4 0x140e22df0
 namespace ns_ActorState_SetWeaponMagicDrawn {
@@ -120,7 +121,7 @@ void ActorState::ActorState_SetGunState(int aeState, uint8_t abVal)
 {
     if (abVal)
     {
-        if (aeState == 7)
+        if (aeState == GUN_STATE_FIRING)
         {
             unsigned int old = this->mc;
             int diff = (int)((old >> 0xe) & 0xf) - 6;
@@ -131,7 +132,7 @@ void ActorState::ActorState_SetGunState(int aeState, uint8_t abVal)
             this->mc = (old ^ (v << 0xe)) & 0x3c000 ^ old;
             return;
         }
-        if (aeState == 6)
+        if (aeState == GUN_STATE_SIGHTED)
         {
             unsigned int old = this->mc;
             unsigned int gun = (old >> 0xe) & 0xf;
@@ -142,7 +143,7 @@ void ActorState::ActorState_SetGunState(int aeState, uint8_t abVal)
         this->mc |= (aeState & 0xf) * 0x4000;
         return;
     }
-    if (aeState == 7)
+    if (aeState == GUN_STATE_FIRING)
     {
         if ((this->mc & 0x3c000) != 0x20000)
         {
@@ -151,7 +152,7 @@ void ActorState::ActorState_SetGunState(int aeState, uint8_t abVal)
         (&this->mc)[0] = (this->mc & 0xfffdbfff) | 0x18000;
         return;
     }
-    if (aeState == 6)
+    if (aeState == GUN_STATE_SIGHTED)
     {
         if ((this->mc & 0x3c000) == 0x20000)
         {

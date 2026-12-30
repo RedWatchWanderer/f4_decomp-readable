@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "types/QuestMenuUtils.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c4b790
 struct Owner6 {
@@ -18,7 +19,7 @@ struct Owner6 {
 int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, Owner6* apAlias)
 {
     if (apAlias) apAlias->Notify();
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140c4b7c0
@@ -29,7 +30,7 @@ uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* apAlias)
         char* value1 = *reinterpret_cast<char**>(apAlias);
         (*reinterpret_cast<void (***)(char*)>(apAlias))[6](apAlias);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140c4b7f0

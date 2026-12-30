@@ -35,6 +35,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/NiNode.h"
 #include "types/ActiveEffect.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c62cf0
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
@@ -3808,7 +3809,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int MagicCaster_lambda_366084ac_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicCaster_lambda_366084ac_operator_call
 
@@ -3821,7 +3822,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int MagicCaster_lambda_63b842c0_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicCaster_lambda_63b842c0_operator_call
 
@@ -3986,7 +3987,7 @@ int MagicCaster_lambda_e2ba4da9_operator_call(TypeMatcher* matcher, Form** arEqu
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicCaster_lambda_e2ba4da9_operator_call
 
@@ -4017,7 +4018,7 @@ int MagicCaster_lambda_5de3dc32_operator_call(TypeMatcher* matcher, Form** arEqu
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicCaster_lambda_5de3dc32_operator_call
 

@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140b9fef0
 namespace ns_PipboySubMenu_lambda_3917b636_operator_call {
@@ -112,7 +113,7 @@ uint32_t PipboySubMenu_ProcessEvent(PipboySubMenu* object)
         object->OnActivate();
         PipboySubMenu_InvalidateData(object);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboySubMenu_ProcessEvent
 

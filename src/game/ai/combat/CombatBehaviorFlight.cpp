@@ -65,6 +65,8 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/ScrapHeap.h"
 #include "types/CombatBehaviorPerchAttack.h"
+#include "enums/BSContainer.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x14114e930
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1606,9 +1608,9 @@ uint32_t CombatBehaviorFlight_lambda_ffee55dc_operator_call(NodeRef* a_this, Nod
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorFlight_lambda_ffee55dc_operator_call
 
@@ -1636,9 +1638,9 @@ uint32_t CombatBehaviorFlight_lambda_35338c23_operator_call(NodeRef* a_this, Nod
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorFlight_lambda_35338c23_operator_call
 
@@ -1675,7 +1677,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CombatBehaviorFlight_lambda_d2a81b93_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorFlight_lambda_d2a81b93_operator_call
 
@@ -1688,7 +1690,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CombatBehaviorFlight_lambda_661123d3_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorFlight_lambda_661123d3_operator_call
 
@@ -2136,7 +2138,7 @@ int CombatBehaviorFlight_lambda_aff1d933_operator_call(const EntryFilter* self, 
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorFlight_lambda_aff1d933_operator_call
 
@@ -2148,7 +2150,7 @@ int CombatBehaviorFlight_lambda_878ac925_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorFlight_lambda_878ac925_operator_call
 
@@ -6412,7 +6414,7 @@ int FindPerchFunctor_operator_call(FindPerchFunctor* thisPtr, uint32_t index, Re
             ((void (__fastcall *)(RefObj*))vt[1])(sub);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindPerchFunctor_operator_call
 
@@ -8730,7 +8732,7 @@ extern "C" void CombatBehaviorTreeConditionalNode_Enter_FLY_STATE(Cls_141159900*
         return;
     }
     if (self->unk38 != 0) {
-        apThread->eStatus = 1;
+        apThread->eStatus = ::CombatBehaviorThread::FAILED;
     }
     CombatBehaviorThread_Ascend(apThread);
 }

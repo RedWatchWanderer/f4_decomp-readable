@@ -24,6 +24,7 @@
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "types/ScrapHeap.h"
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141092190
 namespace ns_CombatTargetLocation_CheckPoint {
@@ -1209,7 +1210,7 @@ void CombatPathingGoalPolicyFindTargetLocation::Setup(
   CombatTargetLocationSearch *search = spTargetLocationSearch;
   search->GoalTriangleKeyArray.clear();
   search->GoalLocationArray.clear();
-  search->eState = 0;
+  search->eState = ::CombatTargetLocationSearch::NONE;
   if (start.Location.distanceSquared(goal.Location) <
           fCombatTargetLocationMaxDistance_uValue_str * fCombatTargetLocationMaxDistance_uValue_str &&
       BSTSingletonSDMBase_pinstanceS_Pathing->CheckLocationsConnected(prequest->start(),
@@ -1348,7 +1349,7 @@ int NoiseVisitor::CombatTargetMap_lambda_cbda6858_operator_call(SourceEvent& arA
         request.type = 3;
         target->CombatPathingRequest_AddAvoidNode(&request);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatTargetMap_lambda_cbda6858_operator_call
 

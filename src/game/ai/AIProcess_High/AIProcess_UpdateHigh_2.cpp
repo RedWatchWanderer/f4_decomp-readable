@@ -9,6 +9,7 @@
 #include "types/PackageLocation.h"
 #include "types/PACKAGE_DATA.h"
 #include "types/PACK_SCHED_DATA.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 class BSPathingAvoidNodeArray;
 class PlayerCharacter;
@@ -278,7 +279,7 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
         if (pPackage) {
             if (bNewPackage)
                 self->iNumberItemsActivate = TESPackage_GetInitialTargetCount(pPackage);
-            if (pPackage->ePROCEDURE_TYPE != -1 && AIProcess_CanProcessPackage(self, apActor, pPackage)) {
+            if (pPackage->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_NONE && AIProcess_CanProcessPackage(self, apActor, pPackage)) {
                 NiPointer<TESObjectREFR> spgeneric;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hGenericLocation, spgeneric);
                 while (bContinue) {
@@ -481,12 +482,12 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
             if (Procedure_Action[eDoneType][AIProcess_GetProcedureIndexRunning(self)] == 0x37) {
                 if (!AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self))
                     self->pHigh->fScriptPackageEndTime = 0.0f;
-                if (pDone->ePROCEDURE_TYPE == 0) {
+                if (pDone->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_TRAVEL) {
                     if (!pDone->IsActorAtLocation(apActor, false, -1.0f, false)) {
                         AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                         return;
                     }
-                } else if (pDone->ePROCEDURE_TYPE == 3 || pDone->PackData.cPackType == 3 ||
+                } else if (pDone->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE || pDone->PackData.cPackType == 3 ||
                            pDone->PackData.cPackType == 4) {
                     AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                     return;

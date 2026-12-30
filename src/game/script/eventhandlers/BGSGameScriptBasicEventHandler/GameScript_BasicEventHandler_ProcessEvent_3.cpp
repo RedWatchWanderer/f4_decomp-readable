@@ -6,6 +6,7 @@
 #include <new>
 #include "shared/ObjectPtr.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSEventNotifyControl.h"
 
 
 template <class T>
@@ -279,5 +280,5 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerFall
 	BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 	BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
 	pGameVM->SendEventToObjectAndRelated(uiHandle, sOnPlayerFallLongDistanceEventC, kFunc, kFilter, spCallback);
-	return 0;
+	return Continue;
 }

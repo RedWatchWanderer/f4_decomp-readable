@@ -15,6 +15,7 @@
 #include "shared/RefCounted.h"
 #include "shared/MemoryHeap.h"
 #include "shared/Resource.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x142397c10
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle {
@@ -878,7 +879,7 @@ struct SortKey
 
 SortKey* Scaleform_Render_SortKey_ctor_Matrix3x4Ref(SortKey* object, int vm3DKeyType, uint64_t viewMat)
 {
-    if (vm3DKeyType == 10)
+    if (vm3DKeyType == Scaleform::Render::SortKey_ViewMatrix3DStart)
     {
         object->target = &Scaleform_Render_SKI_ViewMatrix3D_Start_Instance;
         object->value = viewMat;
@@ -921,7 +922,7 @@ struct SortKey
 // Constructor: code 12 keeps the value under its own category, anything else becomes an empty default.
 SortKey* SortKey::Scaleform_Render_SortKey_ctor_Matrix4x4Ref(int32_t pm3DKeyType, void* projMat)
 {
-    if (pm3DKeyType == 12)
+    if (pm3DKeyType == Scaleform::Render::SortKey_ProjectionMatrix3DStart)
     {
         category = &SpecialCategory();
         this->value = projMat;
@@ -954,7 +955,7 @@ extern Target Scaleform_Render_SKI_Filter_End_Instance;
 
 Object* Scaleform_Render_SortKey_ctor_FilterSet(Object* object, int filterKeyType, void* filters)
 {
-    if (filterKeyType == 8)
+    if (filterKeyType == Scaleform::Render::SortKey_FilterStart)
     {
         object->target = &Scaleform_Render_SKI_Filter_Start_Instance;
         object->value = filters;
@@ -1012,7 +1013,7 @@ public:
 // src: PC_PDB_2019 0x142398880
 SortKey::SortKey(SortKeyType blendKeyType, BlendMode mode)
 {
-    if ((int)blendKeyType == 6)
+    if ((int)blendKeyType == ::Scaleform::Render::SortKey_BlendModeStart)
     {
         bool alloc = IsInValueSet2_7_13_14(mode);
         Data = (void*)(long long)mode;
@@ -6114,7 +6115,7 @@ bool SKI_BlendMode::UpdateBundleEntry(void* d, BundleEntry* p, void* tr, void* r
         void* bundle;
         if (mem)
         {
-            bundle = Scaleform_Render_BlendModeBundle_ctor(mem, mode, Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(mode) ? Scaleform_Render_isMaskPresentInsideRange(ibundles, 6, 7) : false);
+            bundle = Scaleform_Render_BlendModeBundle_ctor(mem, mode, Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(mode) ? Scaleform_Render_isMaskPresentInsideRange(ibundles, Scaleform::Render::SortKey_BlendModeStart, Scaleform::Render::SortKey_BlendModeEnd) : false);
         }
         else
         {

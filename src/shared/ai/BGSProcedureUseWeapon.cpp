@@ -62,6 +62,8 @@
 #include "types/CustomActorPackageData.h"
 #include "types/ContainerObject.h"
 #include "types/TESContainer.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x14070ecc0
 uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t first,
@@ -998,7 +1000,7 @@ int BGSProcedureUseWeaponExecState::ProcessEvent(WeaponFiredEvent* arEvt)
             ++counter;
         refr->handleRefObject.DecRefHandle();
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_ProcessEvent
 
@@ -2096,7 +2098,7 @@ uint32_t BGSProcedureUseWeapon_lambda_e8f67e45_operator_call(const FormTypeFilte
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_e8f67e45_operator_call
 
@@ -2108,7 +2110,7 @@ int BGSProcedureUseWeapon_lambda_6ced74c9_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_6ced74c9_operator_call
 

@@ -28,6 +28,7 @@
 #include "shared/TESCondition.h"
 #include "shared/BGSLocalizedStringDL.h"
 #include "types/TESQuestStageItemDoneEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141349720
 namespace ns_GameScript_QuestCallbackMgr_ctor {
@@ -4066,6 +4067,6 @@ uint32_t Visitor::Visit(const void* apAlias) {
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &OnAliasShutdownEventC, &argFunc, &filterFunc, &callback);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptQuestCallbackMgr_lambda_718d91b1_operator_call

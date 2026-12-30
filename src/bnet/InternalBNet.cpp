@@ -15,6 +15,7 @@
 #include <algorithm>
 #include <cstring>
 #include <bitset>
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x1425afa20
 extern "C" {
@@ -475,7 +476,7 @@ void bnet_Job_Abort(State*);
 
 void bnet_InternalBNet_Terminate(Owner* self)
 {
-    self->state.active = 1;
+    self->state.active = NVAPI_ACTIVE;
     bnet_Job_Abort(&self->state);
 }
 }   // namespace ns_bnet_InternalBNet_Terminate

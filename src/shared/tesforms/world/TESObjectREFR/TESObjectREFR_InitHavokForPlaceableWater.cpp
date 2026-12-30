@@ -11,6 +11,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TESObjectLAND.h"
 #include "types/TESWaterForm.h"
+#include "hknpCollisionTypes.h"
 
 class hknpBSWorld;
 class bhkWorld {
@@ -263,7 +264,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
       KeywordForm *keywords =
           reinterpret_cast<KeywordForm *>(static_cast<IKeywordFormBase *>(self));
       if (keywords->methods->HasKeyword(keywords, keyword, 0))
-        bhkNPCollisionObject_SetMotionType(pcolObj, 2);
+        bhkNPCollisionObject_SetMotionType(pcolObj, hknpMotionPropertiesId::PRESET_KEYFRAMED);
       CFilter bodyFilter = pcolObj->GetCollisionFilterInfo();
       bodyFilter.filter = (bodyFilter.filter & 0xffffu) | 0x20000u;
       pcolObj->methods->SetCollisionFilterInfo(pcolObj, bodyFilter);

@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "enums/CALENDAR_MONTH.h"
+#include "enums/HOLIDAY.h"
 
 // @f4 0x1401ce2e0
 namespace ns_Date_ctor {
@@ -437,7 +439,7 @@ extern const uint16_t Date_DaysInMonth[13];
 // The table value for 1..12; any other index gets entry 0.
 uint16_t Date_GetDaysInMonth(int aIndex)
 {
-    if (aIndex < 1 || aIndex > 12)
+    if (aIndex < MONTH_JANUARY || aIndex > MONTH_DECEMBER)
         return Date_DaysInMonth[0];
     return Date_DaysInMonth[aIndex];
 }
@@ -467,7 +469,7 @@ SmallStatePacket GetIndexedSmallState(int32_t aIndex) {
   SmallStatePacket retVal;
   retVal.value = 0;
   retVal.flags = 0;
-  if (aIndex < 15) {
+  if (aIndex < HOLIDAY_COUNT) {
     retVal.value = Date_Holidays[aIndex].value;
     retVal.flags = Date_Holidays[aIndex].flags;
   }

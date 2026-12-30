@@ -8,6 +8,8 @@
 #include <math.h>
 #include "shared/DetectionFormulaData.h"
 #include "types/CombatController.h"
+#include "enums/DETECTION_FORMULA_TYPE.h"
+#include "enums/DETECTION_TYPE.h"
 
 // @f4 0x140dabb50
 namespace ns_Actor_CalculateDetectionFormula {
@@ -293,7 +295,7 @@ static int CeilInt(float f)
 void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectionData)
 {
     if (pCurrentProcess && arTarget.pCurrentProcess) {
-        if (GatherDetectionFormulaData(this, &arTarget, &arDetectionData, 0)) {
+        if (GatherDetectionFormulaData(this, &arTarget, &arDetectionData, DETECTION_FORMULA)) {
             AiFormulas::CalculateDetectionFormula(*this, arTarget, arDetectionData);
             int vis = CeilInt(arDetectionData.fVisualDetectionLevel);
             int snd = CeilInt(arDetectionData.fSoundDetectionLevel);
@@ -384,7 +386,7 @@ void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectio
                             if (v > 0.0f || s > 0.0f) {
                                 // Q14: both levels go through one setter so the type store follows them
                                 arDetectionData.DetectionLevel.Set((v > 0.0f) ? 0 : -1000, (s > 0.0f) ? 0 : -1000);
-                                arDetectionData.eDetectionType = 2;
+                                arDetectionData.eDetectionType = DETECTION_TYPE_EVENT;
                                 arDetectionData.DetectedLocation = rEventLocation;
                             }
                         }

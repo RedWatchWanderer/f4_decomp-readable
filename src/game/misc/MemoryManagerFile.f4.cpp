@@ -1,5 +1,6 @@
 // Functions of game/misc/MemoryManagerFile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x140d555c0
 class MemoryManager;
@@ -38,7 +39,7 @@ uint8_t MemoryManagerFileFactory_Create(uint64_t self,char *apFileName,uint64_t 
     v2 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false))));
     if (v2 != (uint64_t *)0x0) {
         *v2 = (uint64_t)(&MemoryManagerFile_vftable);
-        BSSystemFile_ctor_char((uint8_t *)(v2 + 1),apFileName,1,2,false,0,false);
+        BSSystemFile_ctor_char((uint8_t *)(v2 + 1),apFileName,BSSystemFile::AM_RDWR,BSSystemFile::OM_CREAT,false,0,false);
     }
     else {
         v2 = (uint64_t *)0x0;

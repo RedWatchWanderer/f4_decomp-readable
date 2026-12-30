@@ -18,6 +18,9 @@
 #include "shared/BSInputEventUser.h"
 #include "BSSoundHandle.h"
 #include "types/BSSystemUtility.h"
+#include "enums/BSPlatform_BizInt.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x1412a07e0
 namespace ns_MainMenu_ProcessMessage {
@@ -703,7 +706,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
         menu->b277 = true;
         menu->menuObject.Invoke("SetToCredits", 0, 0, 0);
         void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(queue, InterfaceStrings_QCreditsMenu(), 1);
+        UIMessageQueue_AddMessage(queue, InterfaceStrings_QCreditsMenu(), UIMT_SHOW);
         break;
     }
     case 10:
@@ -759,7 +762,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
                 changed = !known ? true : changed;
         }        if (changed) {
             MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$ChangedDLC_ConfirmReset",
-                          new nsMainMenu::DLCChanged_ConfirmResetCallback(menu), 0x14, false, false);
+                          new nsMainMenu::DLCChanged_ConfirmResetCallback(menu), WARN_MENUS, false, false);
         }
         break;
     }    case 59:
@@ -776,7 +779,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
         nsMainMenu_MusicCategoryApplied = false;
         BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&nsMainMenu_strMainMenuMusicFilename, sMainMenuMusic_uValue_str, 0);
         nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_uValue_str;
-        BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSTSingletonSDMBase_pinstanceS_BSPlatform, 0);
+        BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSTSingletonSDMBase_pinstanceS_BSPlatform, BSPlatform::BizInt::OpenMainMenu);
         break;
     case 62:
         LoginFunctions_InitLoginObject(&params->pArgs[0], &params->pArgs[1]);

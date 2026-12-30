@@ -29,6 +29,7 @@
 #include "types/QueuedPromoteLargeReferencesTask.h"
 #include "types/BGSLargeRefData.h"
 #include "NiPoint3.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140374430
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2444,7 +2445,7 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_BGSLargeRefData(Alloc* s
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSLargeRefData
 
@@ -2476,7 +2477,7 @@ int OverlapRefDataRemoverFunc_operator_call(const uint32_t* key, KeyedArray* apS
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_OverlapRefDataRemoverFunc_operator_call
 

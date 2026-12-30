@@ -706,7 +706,7 @@ public:
 };
 
 hkTrackerTypeLayout* hkTrackerLayoutCalculator::createClassLayout(const hkTrackerTypeTreeNode* type) {
-    if (type->m_type != 0x10 && type->m_type != 0x12) {
+    if (type->m_type != ::hkTrackerTypeTreeNode::TYPE_NAMED && type->m_type != ::hkTrackerTypeTreeNode::TYPE_CLASS) {
         return 0;
     }
 

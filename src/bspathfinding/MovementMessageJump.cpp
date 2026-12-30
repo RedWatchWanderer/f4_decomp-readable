@@ -12,6 +12,7 @@
 #include "shared/MovementMessage.h"
 #include "shared/IBSTCreator.h"
 #include "Setting.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1425389f0
 namespace ns_MovementMessageJump_ctor {
@@ -163,7 +164,7 @@ uint32_t MovementMessageJump_GetType()
     if ((initializationFlags & 1) == 0)
     {
         S4_MovementMessageJump = initializationFlags | 1;
-        icrc_MovementMessageJump = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageJump, "MovementMessageJump", 0, 0);
+        icrc_MovementMessageJump = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageJump, "MovementMessageJump", BSCRC32::FORCE_CASE_NONE, 0);
         return icrc_MovementMessageJump;
     }
     return icrc_MovementMessageJump;
@@ -181,7 +182,7 @@ uint32_t MovementMessageJump_GetClassType()
 {
     if ((S4_MovementMessageJump & 1) == 0) {
         S4_MovementMessageJump |= 1;
-        icrc_MovementMessageJump = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageJump, "MovementMessageJump", 0, 0);
+        icrc_MovementMessageJump = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageJump, "MovementMessageJump", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageJump;
 }
@@ -694,7 +695,7 @@ void init_autoRegisterMovementMessageJump()
 {
     if ((S4_MovementMessageJump & 1) == 0) {
         S4_MovementMessageJump |= 1;
-        icrc_MovementMessageJump = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageJump, "MovementMessageJump", 0, 0);
+        icrc_MovementMessageJump = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageJump, "MovementMessageJump", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageJump(autoRegisterMovementMessageJump, icrc_MovementMessageJump);
     atexit_atonexit(atexit_autoRegisterMovementMessageJump);

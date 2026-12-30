@@ -6,6 +6,7 @@
 #include <ws2tcpip.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141b67c00
 uint32_t BSTranslateFileError_ulong(unsigned long adwError)
@@ -13,17 +14,17 @@ uint32_t BSTranslateFileError_ulong(unsigned long adwError)
     switch (adwError)
     {
     case 0:
-        return 0;
+        return BSSystemFile::EC_NONE;
     case 2:
-        return 2;
+        return BSSystemFile::EC_NOT_EXIST;
     case 3:
-        return 4;
+        return BSSystemFile::EC_INVALID_PATH;
     case 0x13:
-        return 5;
+        return BSSystemFile::EC_NO_PERMISSION;
     case 0xb7:
-        return 3;
+        return BSSystemFile::EC_ALREADY_EXISTS;
     default:
-        return 6;
+        return BSSystemFile::EC_FAILED;
     }
 }
 

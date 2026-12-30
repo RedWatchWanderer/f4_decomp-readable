@@ -33,6 +33,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/NiTextKeyExtraData.h"
 #include "types/NiFrustumPlanes.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1401ce9f0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1211,7 +1212,7 @@ int Functor::GlobalFunc_lambda_96f0f7dd_operator_call(Actor* apGeometry)
             SharedDataUser_SetBlock(user, *block);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_GlobalFunc_lambda_96f0f7dd_operator_call
 
@@ -1255,18 +1256,18 @@ extern "C" int32_t GlobalFunc_lambda_986b3433_operator_call(Container* self, Con
 {
     Obj* obj = apGeometry->unk138;
     if (obj == nullptr) {
-        return 0;
+        return BSVisit::Continue;
     }
     uint8_t al = (reinterpret_cast<uint8_t (*)(void*)>(obj->vtable[0x1d8 / 8]))(obj);
     if (al == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     Sub* sub = obj->unk50;
     if (sub == nullptr) {
-        return 0;
+        return BSVisit::Continue;
     }
     if (sub->typeInfo != BSGraphics_gState_pDefaultTextureWhite_m_pObject) {
-        return 0;
+        return BSVisit::Continue;
     }
     obj->unk2c = 0x7fffffff;
     if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(sub)->refCount) == 0) {
@@ -1277,7 +1278,7 @@ extern "C" int32_t GlobalFunc_lambda_986b3433_operator_call(Container* self, Con
     }
     obj->unk50 = nullptr;
     BSShaderProperty_ClearRenderPasses(obj);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_GlobalFunc_lambda_986b3433_operator_call
 
@@ -1392,7 +1393,7 @@ int BSGeometry::GlobalFunc_lambda_986b3433_helper_func_cdecl()
             c->BSShaderProperty_ClearRenderPasses();
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_GlobalFunc_lambda_986b3433_helper_func_cdecl
 
@@ -3246,7 +3247,7 @@ uint32_t CullChildMarkersFunctor_operator_call_GlobalFunc(MarkerCullVisitor* vis
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_CullChildMarkersFunctor_operator_call_GlobalFunc
 
@@ -3403,18 +3404,18 @@ unsigned int EditorMarkerRemover_operator_call(void*, Arg1* apObject)
 	if (bLoadMarkers_uValue_str)
 	{
 	apObject->V45(!bShowMarkersGame_uValue_str);
-	return 2;
+	return BSVisit::SkipChildren;
 	}
 	Type1_28* p282 = apObject->p28;
 	if (p282)
 	{
 	p282->V61(apObject);
 	}
-	return 2;
+	return BSVisit::SkipChildren;
 	}
 	v1 = bGSModelMaterialSwap;
 	}
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_EditorMarkerRemover_operator_call
 

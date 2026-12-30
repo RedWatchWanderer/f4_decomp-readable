@@ -16,6 +16,9 @@
 #include "types/ID3D11DeviceContext.h"
 #include "types/ScrapHeap.h"
 #include "types/MemoryManager.h"
+#include "enums/D3D_FEATURE_LEVEL.h"
+#include "enums/DXGI_FORMAT.h"
+#include "enums/DXGI_SWAP_EFFECT.h"
 
 // @f4 0x141d11160
 namespace ns_BSGraphics_Renderer_SetPerFrameConstants {
@@ -536,7 +539,7 @@ void CreateD3DAndSwapChain() {
   DXGI_SWAP_CHAIN_DESC swapChainDesc;
   memset(&swapChainDesc, 0, sizeof(swapChainDesc));
   swapChainDesc.BufferCount = 2;
-  swapChainDesc.BufferDesc.Format = 0x1c;
+  swapChainDesc.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
   swapChainDesc.BufferDesc.Width = BSGraphics_gState_uiScreenWidth;
   swapChainDesc.BufferDesc.Height = BSGraphics_gState_uiScreenHeight;
   swapChainDesc.BufferDesc.RefreshRate = BSGraphics_pData->RefreshRate;
@@ -547,9 +550,9 @@ void CreateD3DAndSwapChain() {
   swapChainDesc.SampleDesc.Count = 1;
   swapChainDesc.SampleDesc.Quality = 0;
   swapChainDesc.Windowed = 1;
-  swapChainDesc.SwapEffect = 0;
+  swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
   swapChainDesc.Flags = 2;
-  int kfeaturelevel = 0x9100;
+  int kfeaturelevel = D3D_FEATURE_LEVEL_9_1;
   D3D11CreateDeviceAndSwapChain(padapter, 0, 0, 0, 0, 0, 7, &swapChainDesc, &BSGraphics_pData->pSwapChain,
                                 &BSGraphics_pData->pDevice, &kfeaturelevel, &BSGraphics_pData->pContext);
 

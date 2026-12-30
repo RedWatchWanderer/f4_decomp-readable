@@ -12,6 +12,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "types/BSReloadShaderI.h"
 #include "types/BSImagespaceShader.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428c8290
 namespace ns_BSImagespaceShader_dtor {
@@ -382,11 +383,11 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
 
     ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup* vertexSlot = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, vertexLayout, 2);
+    ConstantGroup* vertexSlot = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, vertexLayout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     MapBuffer(vertexSlot);
     ShaderBufferLayout* pixelLayout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup* pixelSlot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, pixelLayout, 2);
+    ConstantGroup* pixelSlot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, pixelLayout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     MapBuffer(pixelSlot);
 
     uint8_t index = BSShader_pCurrentVertexShader->GetVertexParameterIndex(0);
@@ -709,10 +710,10 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, 
 	}
 	if (clear)
 	{
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, target, 0);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, target, BSGraphics::SRTM_CLEAR);
 		BSGraphics_Renderer_ClearColor(&BSGraphics_gRenderer);
 	}
-	BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3);
+	BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
 
 	RenderOwner* owner = (RenderOwner*)((char*)self - 0x118);
 	owner->vtbl->Begin(owner);

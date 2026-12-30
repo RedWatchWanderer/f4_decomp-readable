@@ -9,6 +9,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "MagicTarget.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c62790
 namespace ns_LockEffect_ctor {
@@ -91,7 +93,7 @@ bool CheckLockEffectTarget(CheckTargetArgs& arArgs)
 {
     if (arArgs.pTarget->GetTargetStatsObject() != NULL && !arArgs.pTarget->MagicTargetIsActor())
     {
-        if (TESObjectREFR_IsReferenceFormType(0x20) || TESObjectREFR_IsReferenceFormType(0x1f))
+        if (TESObjectREFR_IsReferenceFormType(DOOR_ID) || TESObjectREFR_IsReferenceFormType(CONT_ID))
             return true;
     }
     return false;
@@ -302,7 +304,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_lockRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(lockRegistrar, 15, LockEffect_Instantiate, 0, CheckLockEffectTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(lockRegistrar, EffectArchetypes::LOCK, LockEffect_Instantiate, 0, CheckLockEffectTarget);
 }
 }   // namespace ns_init_lockRegistrar
 

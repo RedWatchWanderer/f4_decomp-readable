@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "types/ActiveEffect.h"
 #include "types/EffectSetting.h"
+#include "enums/BSContainer.h"
 
 uint32_t LightEffect_AttachBestLightVisitor_operator_call(uint8_t *self, uint8_t *a1);
 
@@ -28,7 +29,7 @@ uint32_t LightEffect_AttachBestLightVisitor_operator_call(uint8_t *self, uint8_t
                 v3 = ((::ActiveEffect *)(this_00))->GetMagnitude();
                 if (v3 <= v2) {
                     LightEffect_DetachLight(this_00);
-                    return 1;
+                    return BSContainer::Continue;
                 }
             }
             if (*(uint8_t **)(self + 8) != (uint8_t *)0x0) {
@@ -37,5 +38,5 @@ uint32_t LightEffect_AttachBestLightVisitor_operator_call(uint8_t *self, uint8_t
             *(uint8_t **)(self + 8) = this_00;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }

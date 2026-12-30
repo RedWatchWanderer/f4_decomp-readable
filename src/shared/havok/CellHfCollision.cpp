@@ -30,6 +30,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkpConstraintData.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14005b720
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -383,7 +384,7 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CellHfCollision_lambda_99ec5571_operator_call
 
@@ -461,7 +462,7 @@ uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CellHfCollision_lambda_99ec5571_helper_func_cdecl
 
@@ -579,7 +580,7 @@ struct bhkNPCollisionObject {
 int CellHfCollision_lambda_c751aa84_helper_func_cdecl(bhkNPCollisionObject* pcolObj)
 {
     pcolObj->RemoveFromWorld();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CellHfCollision_lambda_c751aa84_helper_func_cdecl
 
@@ -683,7 +684,7 @@ uint32_t CellHfCollision_lambda_d499f39c_operator_call(uint64_t self, uint64_t p
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(self);
     (*reinterpret_cast<const MemberCallback_30*>(value391 + 0x170))(pcolObj, value421);
     reinterpret_cast<DispatchInterface_3f*>(pcolObj)->Invoke(value181);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CellHfCollision_lambda_d499f39c_operator_call
 
@@ -738,7 +739,7 @@ int BoundAccumulator::CellHfCollision_lambda_03967178_operator_call(void* pcolOb
             t->max = _mm_max_ps(hi, aabb.max);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CellHfCollision_lambda_03967178_operator_call
 
@@ -914,7 +915,7 @@ int BSTArray_ForEach_lambda_03967178(ObjList* list, Bounds** functor)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_03967178
 

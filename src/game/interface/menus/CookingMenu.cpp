@@ -29,6 +29,7 @@
 #include "types/TESFullName.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESConditionItem.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140b10bd0
 namespace ns_CookingMenu_lambda_3917b636_operator_call {
@@ -571,7 +572,7 @@ int CookingMenu_lambda_d922b752_operator_call(__int64 unused, __int64 apGeom)
             MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, ptr3, 0);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_CookingMenu_lambda_d922b752_operator_call
 

@@ -47,6 +47,8 @@
 #include "types/EffectItem.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140d57f00
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -5932,7 +5934,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TaskQueueInterface_lambda_d32bb2b5_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TaskQueueInterface_lambda_d32bb2b5_operator_call
 
@@ -5945,7 +5947,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TaskQueueInterface_lambda_d77ed87e_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TaskQueueInterface_lambda_d77ed87e_operator_call
 
@@ -6254,7 +6256,7 @@ void CELLJobs_QueuePostRenderUpdate(Item* item, Owner* owner);
 int TaskQueueInterface_lambda_68e8c227_operator_call(Owner** capture, Item** aspNode)
 {
     CELLJobs_QueuePostRenderUpdate(*aspNode, *capture);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TaskQueueInterface_lambda_68e8c227_operator_call
 
@@ -6287,7 +6289,7 @@ uint32_t TaskQueueInterface_lambda_20997ad3_operator_call(uint64_t self, uint64_
             reinterpret_cast<DispatchInterface_2f*>(value281)->Invoke();
         }
     }
-    return 2;
+    return BSVisit::SkipChildren;
 }
 }   // namespace ns_TaskQueueInterface_lambda_20997ad3_operator_call
 
@@ -6320,7 +6322,7 @@ uint32_t TaskQueueInterface_lambda_20997ad3_helper_func_cdecl(uint64_t pobj)
             reinterpret_cast<DispatchInterface_2f*>(value281)->Invoke();
         }
     }
-    return 2;
+    return BSVisit::SkipChildren;
 }
 }   // namespace ns_TaskQueueInterface_lambda_20997ad3_helper_func_cdecl
 
@@ -6381,7 +6383,7 @@ int TaskQueueInterface_lambda_49578dbc_operator_call(void* unused, Object* apObj
 {
     if (apObj->GetTarget())
         apObj->Apply(true);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TaskQueueInterface_lambda_49578dbc_operator_call
 
@@ -6408,7 +6410,7 @@ int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(NiAVObject* apObj)
     if (apObj->vtable->acquire(apObj) != NULL)
         apObj->vtable->setActive(apObj, true);
 
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TaskQueueInterface_lambda_49578dbc_helper_func_cdecl
 
@@ -6452,7 +6454,7 @@ uint32_t TaskQueueInterface_lambda_046e47ec_operator_call(char* self, char* apOb
         char* value2 = *reinterpret_cast<char**>(self);
         BSClothExtraData_ScaleSkinBones(result1, value2);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TaskQueueInterface_lambda_046e47ec_operator_call
 
@@ -6700,7 +6702,7 @@ int TaskQueueInterface_lambda_6efa06ed_operator_call(TypeMatcher* matcher, Form*
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TaskQueueInterface_lambda_6efa06ed_operator_call
 
@@ -6712,7 +6714,7 @@ int TaskQueueInterface_lambda_3bdb9d06_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TaskQueueInterface_lambda_3bdb9d06_operator_call
 
@@ -7391,7 +7393,7 @@ uint32_t BSVisit_TraverseScenegraphAVObjects_lambda_20997ad3(uint8_t* apAVObject
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_20997ad3
 
@@ -7954,7 +7956,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call(cha
     char* value2 = *reinterpret_cast<char**>(value1);
     char* value3 = *reinterpret_cast<char**>(akKey);
     CELLJobs_QueuePostRenderUpdate(value3, value2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call
 

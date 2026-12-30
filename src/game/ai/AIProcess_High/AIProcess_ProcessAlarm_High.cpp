@@ -9,6 +9,7 @@
 #include "types/TESPackage.h"
 #include "types/TESActorBaseData.h"
 #include "types/TrespassPackage.h"
+#include "enums/PackageNS.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -248,7 +249,7 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
           }
         }
         if (!bAttack) {
-          if (crime->ecrime > 2) {
+          if (crime->ecrime > PackageNS::CRIME_TYPE_TRESPASS) {
             if (spcrimeRef.m_pObject == apActor)
               bAttack = true;
           } else if (Actor_GetShouldAttackActor(apActor, speaker, -1)) {

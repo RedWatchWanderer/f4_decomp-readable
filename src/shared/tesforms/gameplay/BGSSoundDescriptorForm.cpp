@@ -14,6 +14,8 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BSISoundDescriptor.h"
 #include "types/BSAudioManager.h"
+#include "enums/BSContainer.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404bea90
 // A form that describes a sound; only the fields this constructor writes.
@@ -762,7 +764,7 @@ uint32_t BGSSoundDescriptorForm_lambda_68d59e00_operator_call(CommandContext*, u
         PlayableForm* playable = static_cast<PlaybackForm*>(form)->Playable();
         BSAudioManager_PrecacheDescriptor(BSAudioManager_QInstance(), playable, 0.0f, 0x200, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_operator_call
 
@@ -789,7 +791,7 @@ uint32_t BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl()
     {
         BSAudioManager_PrecacheDescriptor((BSAudioManager_QInstance()), &result->m20, 0.0f, 0x200, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl
 
@@ -966,7 +968,7 @@ int32_t BSTSetBase_SetForEachConstShimFunctor_lambda_68d59e00_operator_call(void
     if (object != NULL && object->type == 0x84)
         BSAudioManager_PrecacheDescriptor(BSAudioManager_QInstance(), &object->field20, 0.0f, 0x200, 0);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68d59e00_operator_call
 
@@ -1477,7 +1479,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<BGSSoundDescriptorForm, 132, 94, 8>::GetObjectType() const
 {
-    return 94;
+    return OBJECT_SOUNDDESCRIPTOR;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectType
 

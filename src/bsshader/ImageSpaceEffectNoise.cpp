@@ -12,6 +12,7 @@
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceManager.h"
 #include "types/ImageSpaceTexture.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428d50c0
 namespace ns_ImageSpaceEffectNoise_ctor {
@@ -283,10 +284,10 @@ void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 3, ImageSpaceEffectNoise_fNoiseScale, 0, 0, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 4, ImageSpaceEffectNoise_fTexScale.x, ImageSpaceEffectNoise_fTexScale.y, ImageSpaceEffectNoise_fTexScale.z, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 5, ImageSpaceEffectNoise_fAmplitude.x, ImageSpaceEffectNoise_fAmplitude.y, ImageSpaceEffectNoise_fAmplitude.z, 0);
-    ImageSpaceEffect_SetTexture(pass, 0, &intermediate, 0);
-    ImageSpaceEffect_SetTexture(pass, 1, textures.data[1], 1);
-    ImageSpaceTexture_SetClampMode(textures.data[0], 3);
-    ImageSpaceTexture_SetClampMode(textures.data[1], 3);
+    ImageSpaceEffect_SetTexture(pass, 0, &intermediate, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(pass, 1, textures.data[1], BSGraphics::TEXTURE_FILTER_MODE_BILERP);
+    ImageSpaceTexture_SetClampMode(textures.data[0], BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
+    ImageSpaceTexture_SetClampMode(textures.data[1], BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
     pass->Render(apGeometry, constants);
 
     pass = effectList.data[1];
@@ -295,10 +296,10 @@ void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 1, ImageSpaceEffectNoise_fTexScroll1.x, ImageSpaceEffectNoise_fTexScroll1.y, 0, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 2, ImageSpaceEffectNoise_fTexScroll2.x, ImageSpaceEffectNoise_fTexScroll2.y, 0, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 3, ImageSpaceEffectNoise_fNoiseScale, 0, 0, 0);
-    ImageSpaceEffect_SetTexture(pass, 0, textures.data[0], 0);
-    ImageSpaceEffect_SetTexture(pass, 1, &intermediate, 0);
-    ImageSpaceTexture_SetClampMode(textures.data[0], 3);
-    ImageSpaceTexture_SetClampMode(textures.data[1], 3);
+    ImageSpaceEffect_SetTexture(pass, 0, textures.data[0], BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(pass, 1, &intermediate, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceTexture_SetClampMode(textures.data[0], BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
+    ImageSpaceTexture_SetClampMode(textures.data[1], BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
     pass->Render(apGeometry, constants);
 }
 }   // namespace ns_ImageSpaceEffectNoise_Render

@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/BSEventFlag.h"
 #include "shared/BSTAtomicValue.h"
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x141d35ac0
 namespace ns_BSGraphics_Renderer_SetTextureLoadLevel {
@@ -1539,7 +1540,7 @@ Texture* BSGraphics_CreateTexture(const TextureHeader* arHeader, bool abForceSRG
     void* memory = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(BSGraphics_pData->owner->pool);
     Texture* node = memory ? new (memory) Texture() : 0;
     node->state = 1;
-    node->active = 0;
+    node->active = NVAPI_INACTIVE;
     node->type = arHeader->type;
     node->key = *arHeader;
     node->key.pending = 0;

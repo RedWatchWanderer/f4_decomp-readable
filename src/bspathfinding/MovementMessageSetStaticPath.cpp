@@ -8,6 +8,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142538500
 namespace ns_MovementMessageSetStaticPath_ctor {
@@ -63,7 +64,7 @@ int MovementMessageSetStaticPath_GetType()
 {
     if (icrc_MovementMessageSetStaticPath == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageSetStaticPath, "MovementMessageSetStaticPath", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageSetStaticPath, "MovementMessageSetStaticPath", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageSetStaticPath;
 }
@@ -77,7 +78,7 @@ int MovementMessageSetStaticPath_GetClassType()
 {
     if (icrc_MovementMessageSetStaticPath == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageSetStaticPath, "MovementMessageSetStaticPath", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageSetStaticPath, "MovementMessageSetStaticPath", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageSetStaticPath;
 }
@@ -532,7 +533,7 @@ void init_autoRegisterMovementMessageSetStaticPath()
 {
     if (icrc_MovementMessageSetStaticPath == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageSetStaticPath, "MovementMessageSetStaticPath", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageSetStaticPath, "MovementMessageSetStaticPath", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageSetStaticPath(autoRegisterMovementMessageSetStaticPath, icrc_MovementMessageSetStaticPath);
     atexit_atonexit(atexit_autoRegisterMovementMessageSetStaticPath);

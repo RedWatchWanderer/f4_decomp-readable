@@ -13,6 +13,8 @@
 #include <wchar.h>
 #include <stddef.h>
 #include <windows.h>
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
+#include "enums/PC_GAMEPAD_TYPE.h"
 
 // @f4 0x141b33130
 namespace ns_scePadReadState {
@@ -506,7 +508,7 @@ extern "C" void BSPCOrbisGamepadDevice_Initialize(void* self)
     uint8_t buf[0x40];
     NiMemStream_ctor_uint64(buf, &OrbisGamepadString, 0x10F);
     BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(self, buf);
-    ControlMap_SwitchGamepadBindings(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
+    ControlMap_SwitchGamepadBindings(BSTSingletonSDMBase_pinstanceS_ControlMap, PCPAD_ORBIS);
     NiMemStream_dtor(buf);
 }
 
@@ -2586,7 +2588,7 @@ int libpadGetReport(uint32_t id, Entry** out, uint8_t requireActive)
 
     while (true)
     {
-        if (!(requireActive && entry->active == 0))
+        if (!(requireActive && entry->active == NVAPI_INACTIVE))
         {
             if (entry->id == id)
                 break;

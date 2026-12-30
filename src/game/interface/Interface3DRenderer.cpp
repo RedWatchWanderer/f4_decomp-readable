@@ -43,6 +43,9 @@
 #include "types/NiTimeController.h"
 #include "types/NiRTTI.h"
 #include "types/NiSwitchNode.h"
+#include "enums/BSGraphics.h"
+#include "enums/BSVisit.h"
+#include "types/NiPick.h"
 
 // @f4 0x140ae5890
 namespace ns_Interface3D_Renderer_KillSDM {
@@ -1681,7 +1684,7 @@ bool Renderer::Interface3D_Renderer_GetUVFromScreenPoint(NiPoint2* arOutUV, cons
     NiPick arPick;
     NiPick_ctor(&arPick, 0, 8);
     arPick.mode = 1;
-    arPick.m_eIntersectType = 1;
+    arPick.m_eIntersectType = ::NiPick::TRIANGLE_INTERSECT;
     arPick.flags[0] = true;
     arPick.flags[1] = true;
     arPick.options[0] = true;
@@ -2812,7 +2815,7 @@ void Interface3D::Renderer::DrawModelForward(NiAVObject* apRoot, ShadowSceneNode
 
 
         if (omsize == 0)
-            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 3, 3, 0, false);
+            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 3, BSGraphics::SRTM_NO_CLEAR, 0, false);
         BSShaderUtil_ClearRenderPasses(apRoot);
         BSGraphics_Renderer_ResetState(&BSGraphics_gRenderer);
     }
@@ -3383,7 +3386,7 @@ void Interface3D_Renderer_SetUpDisplayAndMask(HandledKeyA720* key);  // handles 
 uint32_t Interface3DRenderer_lambda_6c82a404_operator_call(HandledKeyA720* const* holder)
 {
     Interface3D_Renderer_SetUpDisplayAndMask(*holder);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_Interface3DRenderer_lambda_6c82a404_operator_call
 
@@ -3646,7 +3649,7 @@ int Interface3DRenderer_lambda_e1396b87_operator_call(void* apArg1, Object* apNo
             result->mbc = 0x3f800000;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_Interface3DRenderer_lambda_e1396b87_operator_call
 
@@ -3692,7 +3695,7 @@ int NiNode::Interface3DRenderer_lambda_e1396b87_helper_func_cdecl()
             t->scaleA = 1.0f;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_Interface3DRenderer_lambda_e1396b87_helper_func_cdecl
 

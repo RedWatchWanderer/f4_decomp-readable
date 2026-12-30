@@ -62,6 +62,7 @@
 #include "types/TESTexture.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSPrimitive.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140099e90
 namespace ns_ExtraDataList_GetWater {
@@ -2455,7 +2456,7 @@ int ExtraDataList_lambda_cff319de_operator_call(void* self, Closable21e* apAlias
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_cff319de_operator_call
 
@@ -2478,7 +2479,7 @@ int ExtraDataList_lambda_cff319de_helper_func_cdecl(BGSBaseAlias* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_cff319de_helper_func_cdecl
 
@@ -2491,7 +2492,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ExtraDataList_lambda_e99f5746_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_e99f5746_operator_call
 
@@ -2504,7 +2505,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ExtraDataList_lambda_b6d4cfea_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_b6d4cfea_operator_call
 
@@ -2513,7 +2514,7 @@ namespace ns_ExtraDataList_lambda_92fe5861_operator_call {
 extern "C" void ExtraDataList_SetLinkedRefData(void* a, void* b, void* c, int d);
 int ExtraDataList_lambda_92fe5861_operator_call(void** a, void* apKey, void* apRef) {
     ExtraDataList_SetLinkedRefData(*a, apRef, apKey, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_92fe5861_operator_call
 
@@ -2742,7 +2743,7 @@ uint32_t InventoryVisitor::ExtraDataList_lambda_003bac73_operator_call(Inventory
         ReferenceHandle copy = *handle;
         ExtraDataList_RemoveLinkedRefChild(target->extras, &copy, apKeyword);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_003bac73_operator_call
 
@@ -2810,7 +2811,7 @@ int ApplyFunctor::ExtraDataList_lambda_89605ef7_operator_call(void* apKey, Visit
 		void* scratch;
 		ExtraDataList_AddLinkedRefChild(target, TESObjectREFR_GetHandle(m_source, &scratch), apKey);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_89605ef7_operator_call
 
@@ -2855,7 +2856,7 @@ void ExtraDataList_RemovePromotedRefOwner(void* self, void* handle);
 int ExtraDataList_lambda_b8a9239f_operator_call(SourceHandle* source, void* apKeyword, DispatchTarget* target)
 {
     if (target == 0)
-        return 1;
+        return BSContainer::Continue;
 
     if (!ExtraLinkedRef_IsTransientLinkedRefKeyword(apKeyword)) {
         char scratch[8];
@@ -2864,7 +2865,7 @@ int ExtraDataList_lambda_b8a9239f_operator_call(SourceHandle* source, void* apKe
         ExtraDataList_RemoveLinkedRefChild(handler, result, 0);
     }
     ExtraDataList_RemovePromotedRefOwner(target->handler, source->handle);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_b8a9239f_operator_call
 
@@ -2882,7 +2883,7 @@ int DispatchResolvedValueToObjectOwner(void** context, void* apKey, void* object
         void* resolved = TESObjectREFR_GetHandle(*context, &value);
         ExtraDataList_AddLinkedRefChild(owner, resolved, apKey);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_100f66eb_operator_call
 
@@ -2936,7 +2937,7 @@ uint32_t ReferenceVisitor::ExtraDataList_lambda_aa2ddf94_operator_call(OwnedRefe
         }
     }
     reference.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_aa2ddf94_operator_call
 
@@ -3107,7 +3108,7 @@ uint32_t CollectMatchingForms(FormFilterContext* context, TESForm* const* arEqui
 {
     if ((*arEquippedItem)->cFormType == *context->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*context->output, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_16843369_operator_call
 
@@ -3118,7 +3119,7 @@ struct W { void* p; };
 int ExtraDataList_lambda_2d75e761_operator_call(W* self)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*(void**)self->p);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_2d75e761_operator_call
 
@@ -3150,7 +3151,7 @@ uint32_t LinkedReferenceVisitor::ExtraDataList_lambda_017f9f11_operator_call(Lin
 {
     ObjectReference* target = ExtraLinkedRef_GetReferenceFromData(resolver, arData, *resolve);
     ExtraDataList_SetLinkedRefData(*extras, target, arData->keyword, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_017f9f11_operator_call
 
@@ -3213,7 +3214,7 @@ int AddEntryToResolvedCollection(void*** context, void** arData)
         ExtraDataList_RemoveLinkedRefChild(static_cast<void**>(resolved)[32], &key, value);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_1b8f1074_operator_call
 
@@ -3275,7 +3276,7 @@ unsigned int ExtraDataList_lambda_ca04d696_operator_call(Object* apThis, Arg1* a
 	unsigned __int64 handle = TESObjectREFR_GetHandle(v1->u0, &kLocal8);
 	ExtraDataList_AddLinkedRefChild(u1002, handle, v0);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_ca04d696_operator_call
 
@@ -3316,7 +3317,7 @@ uint32_t ExtraDataList_lambda_6accfa94_operator_call(ReferenceVisitor* visitor, 
         ReferenceHandle handle;
         ExtraDataList_RemoveLinkedRefChild(extras, TESObjectREFR_GetHandle(*selectedReference, &handle), 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_6accfa94_operator_call
 
@@ -3403,7 +3404,7 @@ int ForwardValueToIndexedDestination(void*** state, void** arData)
         ExtraDataList_AddLinkedRefChild(destination, TESObjectREFR_GetHandle(*source, &result), savedValue);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_f18c530f_operator_call
 
@@ -3424,7 +3425,7 @@ int ExtraDataList_lambda_34d1833a_operator_call(TypeMatcher* matcher, Form** arE
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_34d1833a_operator_call
 
@@ -4999,7 +5000,7 @@ int BSTArray_ForEach_lambda_017f9f11(Array* array, Holder* functor)
         ExtraDataList_SetLinkedRefData(target, result, ref, false);
         ++begin;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_017f9f11
 
@@ -5075,7 +5076,7 @@ int FUN_0x(Arr* arr, Ctx* functor)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_1b8f1074
 
@@ -5323,7 +5324,7 @@ int BSTArray_ForEach_lambda_6accfa94(SmallArray* self, Context* functor)
             ExtraDataList_RemoveLinkedRefChild(owner, TESObjectREFR_GetHandle(*targetSlot, &handle), 0);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6accfa94
 
@@ -5406,7 +5407,7 @@ int BSTArray_ForEach_lambda_ca04d696(SmallArray* self, Context* functor)
             ExtraDataList_AddLinkedRefChild(owner, TESObjectREFR_GetHandle(*targetSlot, &handle), value);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_ca04d696
 
@@ -5471,7 +5472,7 @@ int BSTArray_ForEach_lambda_f18c530f(EntryList* list, Context* functor)
             ExtraDataList_AddLinkedRefChild(target, v, key);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_f18c530f
 

@@ -60,6 +60,7 @@
 #include "types/BSNavmeshGrid.h"
 #include "types/ScrapHeap.h"
 #include "types/BSPathingCell.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1424d6c20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1811,7 +1812,7 @@ unsigned int BSDynamicNavmesh_lambda_0ac9e295_operator_call(const Closure *self,
       spNewNavmesh->AddTriangle(newTri);
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicNavmesh_lambda_0ac9e295_operator_call
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")

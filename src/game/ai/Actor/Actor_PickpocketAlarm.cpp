@@ -1223,7 +1223,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
     if (this == TESObjectREFR_pPlayerRefr && !pPlayer_2->bCrimeReporting)
         return;
 
-    Actor* pRefActor = apRef->cFormType == static_cast<ENUM_FORM_ID>(0x41) ? static_cast<Actor*>(apRef) : 0; // ACHR_ID (src: PDB 1.10.155, enumeration ENUM_FORM_ID)
+    Actor* pRefActor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0; // ACHR_ID (src: PDB 1.10.155, enumeration ENUM_FORM_ID)
     if (pRefActor)
     {
         if (pRefActor->pCurrentProcess)

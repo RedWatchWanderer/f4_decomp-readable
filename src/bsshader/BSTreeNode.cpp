@@ -20,6 +20,7 @@
 #include "types/NiStream.h"
 #include "NiAVObject.h"
 #include "types/BSFadeNode.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1427d3cc0
 namespace ns_BSTreeNode_CreateClone {
@@ -1059,7 +1060,7 @@ int Owner::DoFindBones_operator_call(NiAVObject* apAVObject)
         else if (branch && bone)
             BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList(second, &apAVObject);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoFindBones_operator_call
 

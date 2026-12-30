@@ -20,6 +20,7 @@
 #include "types/NiCullingProcess.h"
 #include "types/NiExtraDataContainer.h"
 #include "NiTransform.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1401e3110
 namespace ns_RagDollData_ctor {
@@ -862,7 +863,7 @@ void bhkNPCollisionObject_ForceNoSync(void*, void*);
 int RagDollData_lambda_10e70517_operator_call(void* apArg1, void* apColObj)
 {
     bhkNPCollisionObject_ForceNoSync(apColObj, apColObj);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_RagDollData_lambda_10e70517_operator_call
 
@@ -873,7 +874,7 @@ void bhkNPCollisionObject_ForceNoSync();
 int RagDollData_lambda_10e70517_helper_func_cdecl()
 {
     bhkNPCollisionObject_ForceNoSync();
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_RagDollData_lambda_10e70517_helper_func_cdecl
 

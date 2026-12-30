@@ -18,6 +18,7 @@
 #include "shared/Sink.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "enums/QUEST_OBJECTIVE_STATE.h"
 
 // @f4 0x141448cb0
 namespace ns_BGSTESQuestBindings_lambda_3917b636_operator_call {
@@ -478,10 +479,10 @@ void GameScript_mem_Quest_SetObjectiveDisplayed(IVirtualMachine* apVM, uint32_t 
             uint8_t type = objective->eType;
             uint32_t adj = type - 1;
             if ((adj & 0xf9) != 0 || type == 7 || arg3)
-                BGSQuestObjective_SetState(objective, 1);
+                BGSQuestObjective_SetState(objective, QOS_DISPLAYED);
 
         } else {
-            BGSQuestObjective_SetState(objective, 0);
+            BGSQuestObjective_SetState(objective, QOS_DORMANT);
         }
         uint32_t expected = apSelf->formID14;
         if (GameScript_GetQuestFormIDToTrack(apVM) != expected)
@@ -537,7 +538,7 @@ void GameScript_mem_Quest_SetObjectiveFailed(IVirtualMachine* apVM, uint32_t aui
 
             }
         } else {
-            BGSQuestObjective_SetState(objective, 0);
+            BGSQuestObjective_SetState(objective, QOS_DORMANT);
         }
         uint32_t expected = apSelf->formID14;
         if (GameScript_GetQuestFormIDToTrack(apVM) != expected)

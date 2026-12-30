@@ -16,6 +16,7 @@
 #include "NiAVObject.h"
 #include "types/BSTreeNode.h"
 #include "types/BSCullingProcess.h"
+#include "enums/etWindType.h"
 
 // @f4 0x140695b50
 namespace ns_BSTreeManager_Update {
@@ -70,7 +71,7 @@ void BSTreeManager::Update(BSCullingProcess* apCullingProcess, bool abMenuMode)
     }
     BSTreeNodeUtils_kTreeAnimationTimer = BSPrecisionTimer_GetTimer();
     BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * budget);
-    BSLeafAnimNode_fWindNoise = GetWindNoise(BSShaderManager_St_fTimerValues_5 * fWindStrength, 3);
+    BSLeafAnimNode_fWindNoise = GetWindNoise(BSShaderManager_St_fTimerValues_5 * fWindStrength, WIND_TYPE_TURBULENT2);
     if (apCullingProcess) {
         BSTreeManager_UpdateTreeVisibility(this, apCullingProcess);
     }

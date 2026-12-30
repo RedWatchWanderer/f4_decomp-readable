@@ -13,6 +13,7 @@
 #include "OBJ_REFR.h"
 #include "shared/HandleManager.h"
 #include "types/BGSIdleCollection.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140f53f10
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -488,6 +489,6 @@ extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, 
         if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
             ((DeleteThisFn)ref->vtable[1])(ref);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FleePackage_lambda_41e3272f_operator_call

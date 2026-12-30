@@ -17,6 +17,8 @@
 #include "shared/Form.h"
 #include "MemoryManager.h"
 #include "types/SleepWaitMenu.h"
+#include "enums/BSContainer.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b0aa0
 namespace ns_SleepWaitMenu_lambda_3917b636_operator_call {
@@ -119,7 +121,7 @@ bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
             if (value18 == value17) {
                 char* value19 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 char* result20 = InterfaceStrings_QSleepWaitMenu(value17);
-                UIMessageQueue_AddMessage(value19, result20, 3);
+                UIMessageQueue_AddMessage(value19, result20, UIMT_HIDE);
                 return true;
             }
             return false;
@@ -180,7 +182,7 @@ void SleepWaitMenu::Call(const Params& params)
         break;
     case 1: {
         UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        queue->UIMessageQueue_AddMessage(InterfaceStrings_QSleepWaitMenu(), 3);
+        queue->UIMessageQueue_AddMessage(InterfaceStrings_QSleepWaitMenu(), UIMT_HIDE);
         break;
     }
     }
@@ -268,7 +270,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int SleepWaitMenu_lambda_ce429ba9_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SleepWaitMenu_lambda_ce429ba9_operator_call
 
@@ -452,7 +454,7 @@ int SleepWaitMenu_lambda_5e040b70_operator_call(const EntryFilter* self, const v
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SleepWaitMenu_lambda_5e040b70_operator_call
 
@@ -483,7 +485,7 @@ struct EquippedWeaponCollectorLambda
 __int64 SleepWaitMenu_lambda_5dc8ed87_operator_call(const EquippedWeaponCollectorLambda* self, const EquippedWeapon* arEquippedItem)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(self->arFunctor->arEquippedWeaponArray, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SleepWaitMenu_lambda_5dc8ed87_operator_call
 

@@ -36,6 +36,7 @@
 #include "types/TESContainer.h"
 #include "types/TESFullName.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140314140
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -1470,7 +1471,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESFurniture_lambda_fab083d4_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFurniture_lambda_fab083d4_operator_call
 
@@ -1483,7 +1484,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESFurniture_lambda_9d7be34e_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFurniture_lambda_9d7be34e_operator_call
 
@@ -1860,7 +1861,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFurniture_lambda_27be115b_operator_call
 
@@ -1872,7 +1873,7 @@ int TESFurniture_lambda_6c7d75ec_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFurniture_lambda_6c7d75ec_operator_call
 
@@ -1953,7 +1954,7 @@ int32_t ConditionVisitor::TESFurniture_lambda_467e152c_operator_call(ConditionIt
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFurniture_lambda_467e152c_operator_call
 
@@ -1987,7 +1988,7 @@ uint32_t CategorizedEntryVisitor::Visit(CategorizedEntry* arMod, void* unused, b
         *currentEntry = 0;
         *currentFlag = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFurniture_lambda_9317639b_operator_call
 
@@ -2008,7 +2009,7 @@ int TESFurniture_lambda_7f507289_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFurniture_lambda_7f507289_operator_call
 
@@ -2061,26 +2062,26 @@ extern void BGSMod_Container_ForEachPropertyMod_lambda_467e152c(WorkSection* sec
 int TESFurniture_lambda_6df4dd12_operator_call(WorkerContext* context, WorkItem* arMod, WorkRequest* arData)
 {
     if (arData->skip)
-        return 1;
+        return BSContainer::Continue;
 
     if (*context->active)
     {
         const bool selected = ((arMod->flags >> 7) & 1) != 0;
         if (selected)
-            return 1;
+            return BSContainer::Continue;
     }
 
     uint8_t priority = arData->priority;
     WorkState* state = context->state;
     if (*state->inUse && arMod->ownerId != *state->ownerId)
-        return 1;
+        return BSContainer::Continue;
 
     *state->current = arMod;
     *state->state = priority;
     BGSMod_Container_ForEachPropertyMod_lambda_467e152c(&arMod->section, state->context);
     *state->current = 0;
     *state->state = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFurniture_lambda_6df4dd12_operator_call
 

@@ -18,6 +18,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
 #include "fields/PathingRequestFlyLand.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140794f40
 namespace ns_PathingRequestFlyLand_ctor {
@@ -148,7 +149,7 @@ int PathingRequestFlyLand_GetType()
 {
     if (icrc_PathingRequestFlyLand == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyLand, "PathingRequestFlyLand", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyLand, "PathingRequestFlyLand", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyLand;
 }
@@ -163,7 +164,7 @@ int PathingRequestFlyLand_GetClassType()
 {
     if (icrc_PathingRequestFlyLand == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyLand, "PathingRequestFlyLand", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyLand, "PathingRequestFlyLand", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyLand;
 }
@@ -767,7 +768,7 @@ void init_autoRegisterPathingRequestFlyLand()
 {
     if (icrc_PathingRequestFlyLand == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyLand, "PathingRequestFlyLand", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyLand, "PathingRequestFlyLand", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyLand(autoRegisterPathingRequestFlyLand, icrc_PathingRequestFlyLand);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlyLand);

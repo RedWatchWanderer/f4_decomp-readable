@@ -721,7 +721,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(BGSProcessContext &arContext,
     }
     actor->SetPathfindingGoal(state->spPathRequest);
   }
-  state->pPatrolData->eState = 2;
+  state->pPatrolData->eState = ::PatrolActorPackageData::PATROL_STATE_TRAVELING_TO_NEXT_REF;
 }
 }   // namespace ns_BGSProcedurePatrol_StartTravelToRefLow
 

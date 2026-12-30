@@ -53,6 +53,16 @@
 #include "types/ActionOutput.h"
 #include "types/BGSSynchronizedAnimationManager.h"
 #include "types/TESObjectANIO.h"
+#include "enums/ATTACK_STATE_ENUM.h"
+#include "enums/BSContainer.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/FLY_STATE.h"
+#include "enums/GUN_STATE.h"
+#include "enums/SIT_SLEEP_STATE.h"
+#include "enums/WEAPON_CULL_TYPE.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140f673a0
 namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
@@ -155,7 +165,7 @@ uint32_t Callback::AnimationEventHandlers_lambda_8070c6ed_operator_call(void* a_
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_8070c6ed_operator_call
 
@@ -3134,7 +3144,7 @@ bool ChairFurnitureExitHandler_executeHandler(void* handler, Actor* arActor)
 		bool result = true;
 		Owner* owner = arActor->owner;
 		if (owner && Actor_GetProcessLevel(arActor) <= 1)
-			AIProcess_SetSitSleepState(owner, arActor, 0);
+			AIProcess_SetSitSleepState(owner, arActor, SIT_SLEEP_NORMAL);
 		else
 			result = arActor->source.Unk23(0);
 		return result;
@@ -3543,7 +3553,7 @@ bool PlayerFurnitureExitHandler::executeHandler(Actor& actor, const BSFixedStrin
     AIProcess* source = actor.pCurrentProcess;
     bool result = true;
     if (source != 0 && Actor_GetProcessLevel(&actor) <= 1)
-        AIProcess_SetSitSleepState(source, &actor, 0);
+        AIProcess_SetSitSleepState(source, &actor, SIT_SLEEP_NORMAL);
     else
         result = actor.unk128.unk118(false);
 
@@ -3685,7 +3695,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 uint8_t FlightTakeOffHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
     const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 1);
+    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, FLY_STATE_TAKEOFF);
     return 1;
 }
 
@@ -3761,7 +3771,7 @@ void TaskQueueInterface_QueueActorSetFlyState(HandlerTargetManager* manager, Act
 // the actor to TaskQueueInterface_pInstance through TaskQueueInterface_QueueActorSetFlyState and reports the event handled.
 bool ExecuteHandler(FlightLandHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, &arActor, 0);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, &arActor, FLY_STATE_NONE);
     return true;
 }
 }   // namespace ns_FlightLandHandler_executeHandler
@@ -4030,7 +4040,7 @@ char BowReleaseHandler_executeHandler(BowReleaseHandler* aThis, Actor& arActor, 
             }
         }
     }
-    Actor_SetAttackState(&arActor, equipState, 0xBu);
+    Actor_SetAttackState(&arActor, equipState, ATTACK_STATE_BOW_RELEASING);
     return 1;
 }
 }   // namespace ns_BowReleaseHandler_executeHandler
@@ -4808,7 +4818,7 @@ bool DoNotInterruptAnimationHandler::executeHandler(const Actor& arActor)
     if (arActor.pCurrentProcess) {
         AIProcess_ToggleDonotInterruptAnimation(arActor.pCurrentProcess);
         if (!AIProcess_GetDonotInterruptAnimation(arActor.pCurrentProcess) && AIProcess_IsQueueDialogueInterrupt(arActor.pCurrentProcess)) {
-            MenuTopicManager_TryToInterruptDialogueLine(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, 0x71);
+            MenuTopicManager_TryToInterruptDialogueLine(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, DST_MISC_IMPATIENT_POSITIVE);
         }
     }
     return true;
@@ -5107,7 +5117,7 @@ bool ExecuteHandler(StopMountCameraHandler* handler, Actor& arActor, const BSFix
     if (view->state.v36() == 4) {
         void* mount = view->unk300;
         if (mount && Actor_GetProcessLevel(&arActor) <= 1) {
-            AIProcess_SetSitSleepState(mount, &arActor, 0);
+            AIProcess_SetSitSleepState(mount, &arActor, SIT_SLEEP_NORMAL);
         } else {
             view->state.v35(0);
         }
@@ -6021,7 +6031,7 @@ bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& acto
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &sptarget.reference);
         const ReferenceLookup target = sptarget;
         if (package)
-            AIProcess_SetupSpecialIdle(process, &actor, 0x35, package, true, target.reference);
+            AIProcess_SetupSpecialIdle(process, &actor, DO_ACTION_IDLE, package, true, target.reference);
         target.Release();
     }
     return true;
@@ -7083,11 +7093,11 @@ bool RelaxedStateChangeHandler_executeHandler(void* object, void* target, void**
 {
     void* first = *BSAnimationGraphEventUtils_QStateEnterPayload(object);
     if (*handle == first) {
-        Actor_SetGunState(target, 1, true);
+        Actor_SetGunState(target, GUN_STATE_RELAXED, true);
     } else {
         void* second = *BSAnimationGraphEventUtils_QStateExitPayload(first);
         if (*handle == second) {
-            Actor_SetGunState(target, 1, false);
+            Actor_SetGunState(target, GUN_STATE_RELAXED, false);
         }
     }
     return true;
@@ -7113,9 +7123,9 @@ public:
 bool AlertStateChangeHandler::executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
     if (arPayload.pData == *BSAnimationGraphEventUtils_QStateEnterPayload())
-        Actor_SetGunState(&arActor, 3, true);
+        Actor_SetGunState(&arActor, GUN_STATE_ALERT, true);
     else if (arPayload.pData == *BSAnimationGraphEventUtils_QStateExitPayload())
-        Actor_SetGunState(&arActor, 3, false);
+        Actor_SetGunState(&arActor, GUN_STATE_ALERT, false);
     return true;
 }
 }   // namespace ns_AlertStateChangeHandler_executeHandler
@@ -7129,9 +7139,9 @@ extern void Actor_SetGunState(void* object, unsigned int flag, bool enabled);
 bool HandlePairedObjectFlagEvent(void* handler, void* arActor, void* const* arPayload)
 {
     if (*arPayload == *BSAnimationGraphEventUtils_QStateEnterPayload())
-        Actor_SetGunState(arActor, 5, true);
+        Actor_SetGunState(arActor, GUN_STATE_READY, true);
     else if (*arPayload == *BSAnimationGraphEventUtils_QStateExitPayload())
-        Actor_SetGunState(arActor, 5, false);
+        Actor_SetGunState(arActor, GUN_STATE_READY, false);
     return true;
 }
 }   // namespace ns_ReadyStateChangeHandler_executeHandler
@@ -7679,7 +7689,7 @@ extern "C" bool AIProcess_SetWeaponBonesCulled(void* a1, void* a2, bool a3, int 
 bool CullWeaponsHandler_executeHandler(void* self, Actor* arActor)
 {
     void* p = arActor->pCurrentProcess;
-    if (p && AIProcess_SetWeaponBonesCulled(p, arActor, true, 1))
+    if (p && AIProcess_SetWeaponBonesCulled(p, arActor, true, WEAPON_CULL_ANIMATION))
         return true;
     return false;
 }
@@ -7702,7 +7712,7 @@ unsigned char UncullWeaponsHandler_executeHandler(void*, Arg1* arActor)
 	unsigned __int64 u3002 = arActor->u300;
 	if (u3002)
 	{
-	unsigned char setWeaponBonesCulled = AIProcess_SetWeaponBonesCulled(u3002, arActor, 0, 1);
+	unsigned char setWeaponBonesCulled = AIProcess_SetWeaponBonesCulled(u3002, arActor, 0, WEAPON_CULL_ANIMATION);
 	unsigned __int64 v1 = setWeaponBonesCulled;
 	if ((unsigned char)v1)
 	{
@@ -7778,7 +7788,7 @@ bool IdleFlavorHandler_executeHandler(IdleFlavorHandler* aThis, Actor& arActor, 
     BGSAction* action = (BGSAction*)AnimationSystemUtils_GetDefaultObjectForActionIdleFlavor();
 
     TESActionData actionData;
-    ActionInput_ctor(&actionData, 2, &arActor, action, nullptr, actionInputData);
+    ActionInput_ctor(&actionData, ::ActionInput::AP_TRY, &arActor, action, nullptr, actionInputData);
     BSFixedString_ctor(&actionData.AnimEvent);
     BSFixedString_ctor(&actionData.TargetAnimEvent);
     actionData.pSequence = nullptr;
@@ -8194,7 +8204,7 @@ bool PairedAttackDialogueHandler_executeHandler(PairedAttackDialogueHandler* sel
         }
     }
 
-    AIProcess_ProcessGreet_DIALOGUE_TYPE(actor.aiProcess, &actor, 3, 45, greeter, 0, false, false, false, false);
+    AIProcess_ProcessGreet_DIALOGUE_TYPE(actor.aiProcess, &actor, DT_COMBAT, DST_COMBAT_PAIRED_ATTACK, greeter, 0, false, false, false, false);
 
     if (sceneCharacterArray.data) {
         BSScrapArrayAllocator_Deallocate(&sceneCharacterArray);
@@ -8640,7 +8650,7 @@ char KnockdownHandler_executeHandler(KnockdownHandler* aThis, Actor& arActor, co
         actionInputData.fData = 0.0f;
         BGSAction* action = (BGSAction*)AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState();
         TESActionData actionData;
-        ActionInput_ctor(&actionData, 2, &arActor, action, nullptr, actionInputData);
+        ActionInput_ctor(&actionData, ::ActionInput::AP_TRY, &arActor, action, nullptr, actionInputData);
         BSFixedString_ctor(&actionData.AnimEvent);
         BSFixedString_ctor(&actionData.TargetAnimEvent);
         actionData.pSequence = nullptr;
@@ -9858,7 +9868,7 @@ int32_t AnimationEventHandlers_lambda_88f31714_operator_call(Holder* self, Pair*
             BGSAudio_PlayOneShot_BGSSoundDescriptorForm(GetHandle(arEquippedWeapon), 0, sub, owner->GetContext());
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_88f31714_operator_call
 
@@ -9913,7 +9923,7 @@ extern "C" int AnimationEventHandlers_lambda_4ba64de5_operator_call(Cls_outer* s
             BGSAudio_PlayOneShot_BGSSoundDescriptorForm(rbx, 0, rdi, rax2);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_4ba64de5_operator_call
 
@@ -10049,7 +10059,7 @@ bool GetUpEndImpl(uint64_t arActor)
         } else {
             Actor_PostReanimate((uint8_t*)arActor);
             TaskQueueInterface_QueueHavokCollisionLayerChange(TaskQueueInterface_pInstance, root3D, 8);
-            TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, root3D, 2, 0);
+            TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, root3D, hknpMotionPropertiesId::PRESET_KEYFRAMED, 0);
             return true;
         }
     } else {
@@ -10615,7 +10625,7 @@ int AnimationEventHandlers_lambda_3428d281_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_3428d281_operator_call
 
@@ -10627,7 +10637,7 @@ int AnimationEventHandlers_lambda_e14575f6_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_e14575f6_operator_call
 
@@ -10754,7 +10764,7 @@ int EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05
         void* res = worker->vtable->unk460(worker);
         BGSAudio_PlayOneShot_BGSSoundDescriptorForm(target, 0, state, res);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823
 
@@ -11243,7 +11253,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

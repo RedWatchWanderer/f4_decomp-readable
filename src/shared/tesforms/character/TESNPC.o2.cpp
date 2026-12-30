@@ -30,6 +30,8 @@
 #include "types/NiRTTI.h"
 #include "BSFixedString.h"
 #include "types/NiNode.h"
+#include "SEX.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1405cdfb0
 namespace ns_TESNPC_HeadRelatedData_scalar_deleting_dtor {
@@ -364,7 +366,7 @@ void BGSTypedKeywordValueArray_2_AddKeyword(E410List* list, E410Form* apKeyword)
         indices[i] = list->indices[i];
     }
     E410Index* added = &indices[list->count];
-    added->value = BGSKeyword_GetIndexForTypedKeyword(apKeyword, 2);
+    added->value = BGSKeyword_GetIndexForTypedKeyword(apKeyword, BGSKeyword::AttachPoint);
     delete[] list->indices;
     ++list->count;
     list->indices = indices;
@@ -2388,7 +2390,7 @@ public:
 
 float TESRace::TESRace_GetHeight(int aeSex) const
 {
-    if ((uint32_t)aeSex <= 1)
+    if ((uint32_t)aeSex <= SEX_FEMALE)
         return values[aeSex];
     return 0.0f;
 }
@@ -5738,7 +5740,7 @@ unsigned short BGSKeyword_GetIndexForTypedKeyword(unsigned __int64, unsigned int
 
 void BGSTypedKeywordValue_2_SetKeyword(Object* apThis, unsigned __int64 apKeyword)
 {
-	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(apKeyword, 2);
+	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(apKeyword, BGSKeyword::AttachPoint);
 	unsigned __int64 v0 = indexForTypedKeyword;
 	apThis->u0 = (unsigned short)v0;
 }

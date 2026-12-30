@@ -17,6 +17,7 @@
 #include "types/BGSTerrainChunk.h"
 #include "types/BGSTerrainManager.h"
 #include "types/BGSTerrainNode.h"
+#include "enums/BGSTerrainUpdateType.h"
 
 // @f4 0x1407c8530
 namespace ns_BGSQueuedTerrainUpgrade_ctor {
@@ -418,7 +419,7 @@ void BGSQueuedTerrainDowngrade_Perform(BGSQueuedTerrainDowngrade* self)
     for (uint32_t i = 0; i < 4; ++i)
     {
         BGSTerrainNode* cells = self->inner->cells;
-        BGSTerrainNode_UnloadDataRecurse(cells ? &cells[i] : 0, 1);
+        BGSTerrainNode_UnloadDataRecurse(cells ? &cells[i] : 0, ::BGSTerrainNode::LAND);
     }
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_Perform
@@ -978,10 +979,10 @@ void BGSQueuedObjectDowngrade::Perform()
     Target* t = target;
     t->flags &= 0xfffffe9f;
     t->flags |= 0x80;
-    BGSTerrainNode_StartFade(target, 0x8000);
+    BGSTerrainNode_StartFade(target, ::BGSTerrainNode::FADE_IN);
     for (uint32_t i = 0; i < 4; ++i) {
         BGSTerrainNode* e = target->elems;
-        BGSTerrainNode_StartFadeRecurse(e ? &e[i] : 0, 0x10000);
+        BGSTerrainNode_StartFadeRecurse(e ? &e[i] : 0, ::BGSTerrainNode::FADE_OUT_UNLOAD);
     }
 }
 }   // namespace ns_BGSQueuedObjectDowngrade_Perform
@@ -1047,7 +1048,7 @@ void BGSQueuedObjectInitialLoad_Perform(uint64_t self)
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value481 + 0x20);
     BGSDistantObjectBlock_Attach(value521);
     const uint64_t value611 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    BGSTerrainNode_StartFade(value611, 0x8000);
+    BGSTerrainNode_StartFade(value611, BGSTerrainNode::FADE_IN);
     const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value751 + 0x38);
     if (value791 == 0) {
@@ -2808,7 +2809,7 @@ public:
 // Returns the constant 3 for this class.
 uint32_t BGSQueuedObjectUpgrade::QUpdateType()
 {
-    return 3;
+    return BGSTerrainUpdateType::OBJECT_UPGRADE;
 }
 }   // namespace ns_BGSQueuedObjectUpgrade_QUpdateType
 
@@ -2846,7 +2847,7 @@ class BGSQueuedTerrainUpgrade;
 
 int BGSQueuedTerrainUpgrade_QUpdateType(const BGSQueuedTerrainUpgrade*)
 {
-    return 0;
+    return BGSTerrainUpdateType::LAND_UPGRADE;
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_QUpdateType
 

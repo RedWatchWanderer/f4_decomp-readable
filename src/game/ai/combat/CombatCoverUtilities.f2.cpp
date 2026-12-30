@@ -24,6 +24,7 @@
 #include "types/CombatCoverSearchData.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatCoverUtilities.h"
+#include "enums/ACTOR_STANCE_LOCATION.h"
 
 // @f4 0x141008880
 namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities {
@@ -433,7 +434,7 @@ float CombatCoverSearchData::GetAttackOffset(void* arActor, int kind, int* arEqu
         if (shifted & 1)
         {
             key.Reset((uint8_t)kind);
-            if (Actor_GetStanceLocationOffset(arActor, 0, &key, &headLocation))
+            if (Actor_GetStanceLocationOffset(arActor, STANCE_LOCATION_HEAD, &key, &headLocation))
                 value = (kind >= 4) ? headLocation.x : headLocation.z;
         }
     }

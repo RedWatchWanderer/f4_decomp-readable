@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "shared/Matrix3x4.h"
 #include "stddef.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x142457370
 namespace ns_Scaleform_Render_TreeCacheText_ctor {
@@ -36,7 +37,7 @@ TreeCacheText* Scaleform_Render_TreeCacheText_ctor(TreeCacheText* object, void* 
 {
     SortKey temp;
     uint8_t flag = (uint8_t)((flags >> 9) & 1);
-    void* result = Scaleform_Render_SortKey_ctor_SortKeyTextType(&temp, 0, flag);
+    void* result = Scaleform_Render_SortKey_ctor_SortKeyTextType(&temp, Scaleform::Render::SortKeyText, flag);
 
     Scaleform_Render_TreeCacheMeshBase_ctor(object, node, result, prenderer2D, flags);
 

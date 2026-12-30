@@ -495,152 +495,152 @@ bool TESObjectARMA::Load(TESFile* apFile)
         OBJ_ARMA_OLD oldData;
         NiPoint3 scales;
         switch (eChunk) {
-        case (CHUNK_ID)0x304d414e:
+        case NAM0_ID:
             apFile->GetChunkData(&id, sizeof(id));
             pSkinTexturesA[0] = reinterpret_cast<BGSTextureSet*>(static_cast<uintptr_t>(id));
             break;
-        case (CHUNK_ID)0x314d414e:
+        case NAM1_ID:
             apFile->GetChunkData(&id, sizeof(id));
             pSkinTexturesA[1] = reinterpret_cast<BGSTextureSet*>(static_cast<uintptr_t>(id));
             break;
-        case (CHUNK_ID)0x324d414e:
+        case NAM2_ID:
             apFile->GetChunkData(&id, sizeof(id));
             pSkinTextureSwapListsA[0] = reinterpret_cast<BGSListForm*>(static_cast<uintptr_t>(id));
             break;
-        case (CHUNK_ID)0x334d414e:
+        case NAM3_ID:
             apFile->GetChunkData(&id, sizeof(id));
             pSkinTextureSwapListsA[1] = reinterpret_cast<BGSListForm*>(static_cast<uintptr_t>(id));
             break;
-        case (CHUNK_ID)0x32444f42:
+        case BOD2_ID:
             apFile->GetChunkData(&bipedModelData.iBipedObjectSlots, sizeof(bipedModelData.iBipedObjectSlots));
             break;
-        case (CHUNK_ID)0x32444f4d:
+        case MOD2_ID:
             apFile->GetChunkData(stringBuf, sizeof(stringBuf));
             bipedModel[0].SetModel(stringBuf);
             break;
-        case (CHUNK_ID)0x33444f4d:
+        case MOD3_ID:
             apFile->GetChunkData(stringBuf, sizeof(stringBuf));
             bipedModel[1].SetModel(stringBuf);
             break;
-        case (CHUNK_ID)0x34444f4d:
+        case MOD4_ID:
             apFile->GetChunkData(stringBuf, sizeof(stringBuf));
             bipedModel1stPerson[0].SetModel(stringBuf);
             break;
-        case (CHUNK_ID)0x35444f4d:
+        case MOD5_ID:
             apFile->GetChunkData(stringBuf, sizeof(stringBuf));
             bipedModel1stPerson[1].SetModel(stringBuf);
             break;
-        case (CHUNK_ID)0x46324f4d:
+        case MO2F_ID:
             TESModel::LoadFlags(&bipedModel[0], apFile);
             break;
-        case (CHUNK_ID)0x46334f4d:
+        case MO3F_ID:
             TESModel::LoadFlags(&bipedModel[1], apFile);
             break;
-        case (CHUNK_ID)0x46344f4d:
+        case MO4F_ID:
             TESModel::LoadFlags(&bipedModel1stPerson[0], apFile);
             break;
-        case (CHUNK_ID)0x46354f4d:
+        case MO5F_ID:
             TESModel::LoadFlags(&bipedModel1stPerson[1], apFile);
             break;
-        case (CHUNK_ID)0x43324f4d:
+        case MO2C_ID:
             BGSModelMaterialSwap::LoadColorRemappingIndexChunk(&bipedModel[0], apFile);
             break;
-        case (CHUNK_ID)0x43334f4d:
+        case MO3C_ID:
             BGSModelMaterialSwap::LoadColorRemappingIndexChunk(&bipedModel[1], apFile);
             break;
-        case (CHUNK_ID)0x43344f4d:
+        case MO4C_ID:
             BGSModelMaterialSwap::LoadColorRemappingIndexChunk(&bipedModel1stPerson[0], apFile);
             break;
-        case (CHUNK_ID)0x43354f4d:
+        case MO5C_ID:
             BGSModelMaterialSwap::LoadColorRemappingIndexChunk(&bipedModel1stPerson[1], apFile);
             break;
-        case (CHUNK_ID)0x53324f4d:
+        case MO2S_ID:
             BGSModelMaterialSwap::LoadModelMaterialSwapChunk(&bipedModel[0], apFile);
             break;
-        case (CHUNK_ID)0x53334f4d:
+        case MO3S_ID:
             BGSModelMaterialSwap::LoadModelMaterialSwapChunk(&bipedModel[1], apFile);
             break;
-        case (CHUNK_ID)0x53344f4d:
+        case MO4S_ID:
             BGSModelMaterialSwap::LoadModelMaterialSwapChunk(&bipedModel1stPerson[0], apFile);
             break;
-        case (CHUNK_ID)0x53354f4d:
+        case MO5S_ID:
             BGSModelMaterialSwap::LoadModelMaterialSwapChunk(&bipedModel1stPerson[1], apFile);
             break;
-        case (CHUNK_ID)0x54324f4d:
+        case MO2T_ID:
             TESModel::LoadModelChildDataChunk(&bipedModel[0], apFile);
             break;
-        case (CHUNK_ID)0x54334f4d:
+        case MO3T_ID:
             TESModel::LoadModelChildDataChunk(&bipedModel[1], apFile);
             break;
-        case (CHUNK_ID)0x54344f4d:
+        case MO4T_ID:
             TESModel::LoadModelChildDataChunk(&bipedModel1stPerson[0], apFile);
             break;
-        case (CHUNK_ID)0x54354f4d:
+        case MO5T_ID:
             TESModel::LoadModelChildDataChunk(&bipedModel1stPerson[1], apFile);
             break;
-        case (CHUNK_ID)0x41544144:
+        case DATA_ID:
             LoadData(apFile, &oldData, sizeof(oldData));
             // Q14: the first eight bytes of the old record are copied in before the conversion (the game keeps this store)
             *reinterpret_cast<uint64_t*>(&data) = *reinterpret_cast<uint64_t*>(&oldData);
             data = OBJ_ARMA(oldData);
             break;
-        case (CHUNK_ID)0x4d414e44:
+        case DNAM_ID:
             apFile->GetChunkData(&data, sizeof(data));
             break;
-        case (CHUNK_ID)0x424d5342:
+        case BSMB_ID:
             apFile->GetChunkData(stringBuf, sizeof(stringBuf));
             currentBoneScaleBone = stringBuf;
             break;
-        case (CHUNK_ID)0x534d5342:
+        case BSMS_ID:
             apFile->GetChunkData(&scales, sizeof(scales));
             if (!pScaleModifiers[currentBoneScaleSex])
                 pScaleModifiers[currentBoneScaleSex] = new ScaleModifierMap;
             pScaleModifiers[currentBoneScaleSex]->SetAt(currentBoneScaleBone, scales);
             break;
-        case (CHUNK_ID)0x504d5342:
+        case BSMP_ID:
             apFile->GetChunkData(&currentBoneScaleSex, sizeof(currentBoneScaleSex));
             break;
-        case (CHUNK_ID)0x4c444f4d:
+        case MODL_ID:
             apFile->GetChunkData(&id, sizeof(id));
             AdditionalRaces.Add(reinterpret_cast<TESRace*>(static_cast<uintptr_t>(id)));
             break;
-        case (CHUNK_ID)0x44494445: {
+        case EDID_ID: {
             AutoMemContext kContext(0x62);
             MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
             char* pBuffer = static_cast<char*>(buffer.pPtr);
             apFile->GetChunkData(pBuffer, apFile->m_actualChunkSize);
             SetFormEditorID(pBuffer);
         } break;
-        case (CHUNK_ID)0x444e424f:
+        case OBND_ID:
             LoadObjectBound(apFile);
             break;
-        case (CHUNK_ID)0x4554424f:
-        case (CHUNK_ID)0x4c4d424f:
-        case (CHUNK_ID)0x544c424f: {
+        case OBTE_ID:
+        case OBML_ID:
+        case OBLT_ID: {
             BGSMod::Template::Items* pItems = GetObjectTemplate();
             if (pItems)
                 pItems->Load(apFile);
         } break;
-        case (CHUNK_ID)0x44414d56:
+        case VMAD_ID:
             LoadVMData(apFile);
             break;
-        case (CHUNK_ID)0x44444e53:
+        case SNDD_ID:
             apFile->GetChunkData(&id, sizeof(id));
             pFootstepSet = reinterpret_cast<BGSFootstepSet*>(static_cast<uintptr_t>(id));
             break;
-        case (CHUNK_ID)0x4d414e4f:
+        case ONAM_ID:
             apFile->GetChunkData(&id, sizeof(id));
             pArtObject = reinterpret_cast<BGSArtObject*>(static_cast<uintptr_t>(id));
             break;
-        case (CHUNK_ID)0x4d414e52: {
+        case RNAM_ID: {
             unsigned int tempint = 0;
             apFile->GetChunkData(&tempint, sizeof(tempint));
             pFormRace = reinterpret_cast<TESRace*>(static_cast<uintptr_t>(tempint));
         } break;
-        case (CHUNK_ID)0x4e525450:
+        case PTRN_ID:
             LoadPreviewTransform(apFile);
             break;
-        case (CHUNK_ID)0x50435453:
+        case STCP_ID:
             LoadSoundTagComponent(apFile);
             break;
         default:

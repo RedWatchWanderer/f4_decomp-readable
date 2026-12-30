@@ -22,6 +22,8 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "shared/CodeGenerator.h"
+#include "enums/hkbInternal.h"
+#include "enums/hkbInternal_hks.h"
 
 // @f4 0x141a23ec0
 namespace ns_hkbInternal_hks_CodeGenerator_onBreak {
@@ -2610,7 +2612,7 @@ void hkbInternal_hks_CodeGenerator_resolveTypeDecoration(CodeGenerator* cg, Inte
 void hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(CodeGenerator* cg, InternString* name, unsigned int reg, int type, const StructProto* proto);
 void hkbInternal_hks_CodeGenerator_onForListIteratorTyped(CodeGenerator* self, InternString* name, InternString* typestr)
 {
-  int paramType = -1;
+  int paramType = hkbInternal::TNONE;
   const StructProto* proto = 0;
   hkbInternal_hks_CodeGenerator_resolveTypeDecoration(self, typestr, &paramType, &proto);
   unsigned int reg = hkbInternal_hks_CodeGenerator_getTopFun(self).m_method->m_numLocals++;
@@ -2838,8 +2840,8 @@ namespace hkbInternal
 			if (m_currentProto.hasMeta())
 				signalError("Duplicate 'meta' slot definition.");
 			HksObjectType type = StructUtil::resolveType(typeName);
-			if (type != (HksObjectType)-1) {
-				if (type == (HksObjectType)-2)
+			if (type != ::hkbInternal::TNONE) {
+				if (type == ::hkbInternal::TANY)
 					type = TANY;
 				else if (type != TTABLE)
 					signalError(str_Invalid_type_name_s_for_meta_slot_Must_b, typeName);
@@ -4325,7 +4327,7 @@ void hkbInternal_hks_CodeGenerator_appendCodeABC(void* arg0, int arg1, int arg2,
 
 void hkbInternal_hks_CodeGenerator_appendReturn(void* self, int firstRegister, int numReturns)
 {
-    hkbInternal_hks_CodeGenerator_appendCodeABC(self, 9, firstRegister, numReturns + 1, 0);
+    hkbInternal_hks_CodeGenerator_appendCodeABC(self, ::hkbInternal::hks::HKS_OPCODE_RETURN, firstRegister, numReturns + 1, 0);
 }
 
 // @f4 0x141a27220
@@ -6391,7 +6393,7 @@ void hkbInternal_hks_CodeGenerator_initConstantString(CodeGenerator* self, ExpDe
   exp->m_falseExitsJumpList = -1;
   exp->m_chain.init();
   exp->m_inferredProto = 0;
-  exp->m_inferredType = 4;
+  exp->m_inferredType = hkbInternal::TSTRING;
   exp->m_data = idx;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_initConstantString
@@ -7143,12 +7145,12 @@ void CodeGenerator::closeFunction() {
   hkbInternal_hks_CodeGenerator_removeBlockVars(this, 0);
   hkbInternal_hks_CodeGenerator_appendReturn(this, 0, 0);
   FunctionGenerationState &state = *static_cast<FunctionGenerationState *>(hkbInternal_hks_CodeGenerator_getTopFun(this));
-  Method *method = state.m_method = static_cast<Method *>(getMemory(m_state, sizeof(Method), 5));
+  Method *method = state.m_method = static_cast<Method *>(getMemory(m_state, sizeof(Method), ::hkbInternal::hks::Alloc_IFunction_Hdr));
   memset(&method->num_upvals, 0, sizeof(Method) - offsetof(Method, num_upvals));
   size_t debugSize = sizeof(Method::DebugInfo) + sizeof(unsigned) * size_t(state.m_debugLineNumbers.m_size) +
                      sizeof(Method::LocalInfo) * size_t(state.m_localVarsDebugInfo.m_size) +
                      sizeof(InternString *) * size_t(state.m_upvalues.m_size);
-  method->m_debug = static_cast<Method::DebugInfo *>(getMemoryNoHeader(m_state, debugSize, 37));
+  method->m_debug = static_cast<Method::DebugInfo *>(getMemoryNoHeader(m_state, debugSize, ::hkbInternal::hks::Alloc_IFunction_DebugInfo));
   memset(method->m_debug, 0, sizeof(Method::DebugInfo));
   method->instructions.size = state.m_instructions.m_size;
   method->instructions.data = static_cast<hksInstruction *>(
@@ -7167,7 +7169,7 @@ void CodeGenerator::closeFunction() {
   }
   unsigned children = state.m_childMethods.m_size;
   if (children) {
-    method->children.data = static_cast<Method **>(getMemoryNoHeader(m_state, children * sizeof(Method *), 11));
+    method->children.data = static_cast<Method **>(getMemoryNoHeader(m_state, children * sizeof(Method *), ::hkbInternal::hks::Alloc_IFunction_Children));
     state.m_childMethods.copyOut(method->children.data);
   }
   method->children.size = children;
@@ -7551,13 +7553,13 @@ void hkbInternal_hks_CodeGenerator_transformToRegister_uint(CodeGenerator* self,
     break;
   case 2:
   case 3:
-    hkbInternal_hks_CodeGenerator_appendCodeABC(self, 0xd, reg, exp.m_kind == 2, 0);
+    hkbInternal_hks_CodeGenerator_appendCodeABC(self, ::hkbInternal::hks::HKS_OPCODE_LOADBOOL, reg, exp.m_kind == 2, 0);
     break;
   case 4:
-    hkbInternal_hks_CodeGenerator_appendCodeABx(self, 0x19, reg, exp.m_data);
+    hkbInternal_hks_CodeGenerator_appendCodeABx(self, ::hkbInternal::hks::HKS_OPCODE_LOADK, reg, exp.m_data);
     break;
   case 5:
-    hkbInternal_hks_CodeGenerator_appendCodeABx(self, 0x19, reg, hkbInternal_hks_CodeGenerator_resolveConstant_float(self, exp.m_number));
+    hkbInternal_hks_CodeGenerator_appendCodeABx(self, ::hkbInternal::hks::HKS_OPCODE_LOADK, reg, hkbInternal_hks_CodeGenerator_resolveConstant_float(self, exp.m_number));
     break;
   case 12:
     *(unsigned char*)&hkbInternal_hks_CodeGenerator_getTopFunInst(self, exp.m_data) = (unsigned char)reg;
@@ -7565,7 +7567,7 @@ void hkbInternal_hks_CodeGenerator_transformToRegister_uint(CodeGenerator* self,
   case 13:
   case 16:
     if (reg != exp.m_data)
-      hkbInternal_hks_CodeGenerator_appendCodeABC(self, 7, reg, exp.m_data, 0);
+      hkbInternal_hks_CodeGenerator_appendCodeABC(self, ::hkbInternal::hks::HKS_OPCODE_MOVE, reg, exp.m_data, 0);
     break;
   default:
     return;
@@ -8368,7 +8370,7 @@ uint32_t hkbInternal_hks_CodeGenerator_appendCodeJump(void* object)
 {
     uint32_t previous = reinterpret_cast<State*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(object)))->unkc40;
     reinterpret_cast<State*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(object)))->unkc40 = 0xffffffffu;
-    uint32_t j = hkbInternal_hks_CodeGenerator_appendCodeAsBx(object, 28, 0, -1);
+    uint32_t j = hkbInternal_hks_CodeGenerator_appendCodeAsBx(object, hkbInternal::hks::HKS_OPCODE_JMP, 0, -1);
     hkbInternal_hks_CodeGenerator_concatJumpLists(object, &j, previous);
     return j;
 }
@@ -8554,7 +8556,7 @@ void CodeGenerator::applySelf(ExpDescription &exp, ExpDescription &key) {
   unsigned base = getTopFun().m_firstFreeReg;
   growStack(2);
   unsigned index = transformExpressionToRK(key);
-  if (exp.m_inferredType == 12 && index >= 256 &&
+  if (exp.m_inferredType == ::hkbInternal::TSTRUCT && index >= 256 &&
       (getTopFun().m_constants[index & ~256u].t & 15) == 4) {
     HksObject name = getTopFun().m_constants[index & ~256u];
     StructResolutionChain chain;
@@ -8691,7 +8693,7 @@ void CodeGenerator::indexExpression(ExpDescription& tableExp, ExpDescription& ke
     if (!m_settings.m_flag)
         return;
 
-    if (tableExp.m_inferredType == 12 && keyExp.m_kind == 4) {
+    if (tableExp.m_inferredType == ::hkbInternal::TSTRUCT && keyExp.m_kind == 4) {
         HksObject o = getTopFun().m_constants[keyExp.m_data.m_a];
         tableExp.m_kind = 9;
         tableExp.m_data.m_object = o;
@@ -8704,7 +8706,7 @@ void CodeGenerator::indexExpression(ExpDescription& tableExp, ExpDescription& ke
                 return;
             }
         }
-    } else if (tableExp.m_inferredType == 12 && ((unsigned int)(keyExp.m_kind - 2) & ~3u) == 0 && keyExp.m_kind != 4) {
+    } else if (tableExp.m_inferredType == ::hkbInternal::TSTRUCT && ((unsigned int)(keyExp.m_kind - 2) & ~3u) == 0 && keyExp.m_kind != 4) {
         tableExp.m_kind = 9;
         HksObject o;
         if (keyExp.m_kind == 2) {
@@ -8720,7 +8722,7 @@ void CodeGenerator::indexExpression(ExpDescription& tableExp, ExpDescription& ke
         tableExp.m_data.m_object = o;
         tableExp.m_data.m_proto = tableExp.m_inferredProto;
     }
-    tableExp.m_inferredType = -1;
+    tableExp.m_inferredType = ::hkbInternal::TNONE;
 }
 
 }
@@ -16366,7 +16368,7 @@ HksObject hkbInternal_hks_gettable_event_outofline_struct(lua_State* s, HksObjec
         return hkbInternal_hks_NilValue;
     }
 
-    HksObject tm = hkbInternal_hks_HKS_METATABLE_GET_hkbScriptInternal(s, mt, 1);
+    HksObject tm = hkbInternal_hks_HKS_METATABLE_GET_hkbScriptInternal(s, mt, hkbInternal::hks::M_INDEX);
     if (is_nil(tm))
     {
         return hkbInternal_hks_NilValue;
@@ -16749,7 +16751,7 @@ HksObject hkbInternal_hks_gettable_event_string_outofline_table(lua_State* s, Hk
         return hkbInternal_hks_NilValue;
     }
 
-    HksObject tm = hkbInternal_hks_HKS_METATABLE_GET_hkbScriptInternal(s, mt, 1);
+    HksObject tm = hkbInternal_hks_HKS_METATABLE_GET_hkbScriptInternal(s, mt, hkbInternal::hks::M_INDEX);
     if (is_nil(tm))
     {
         return hkbInternal_hks_NilValue;
@@ -17144,7 +17146,7 @@ HksObject hkbInternal_hks_gettable_event_number_outofline_table(lua_State* s, Hk
         return hkbInternal_hks_NilValue;
     }
 
-    HksObject tm = hkbInternal_hks_HKS_METATABLE_GET_hkbScriptInternal(s, mt, 1);
+    HksObject tm = hkbInternal_hks_HKS_METATABLE_GET_hkbScriptInternal(s, mt, hkbInternal::hks::M_INDEX);
     if (is_nil(tm))
     {
         return hkbInternal_hks_NilValue;
@@ -19164,7 +19166,7 @@ void hkbInternal::hks::Serializer::unpersistMethod()
     else
     {
         HksCompilerSettings compilerSettings = m_state->m_global->m_compilerSettings;
-        if (m_state->m_global->m_bytecodeSharingMode != 0)
+        if (m_state->m_global->m_bytecodeSharingMode != ::hkbInternal::HKS_BYTECODE_SHARING_OFF)
             compilerSettings.m_bytecodeSharingFormat = 2;
 
         if (hksi_hks_load(m_state, compilerSettings, hkbInternal_hks_Serializer_readCharacter, this, "HksReload") != 0)
@@ -23734,7 +23736,7 @@ void Visitor::visit_children(StructInst* obj)
     for (unsigned __int64 i = 0; i < proto->m_slotsSize; ++i)
     {
         const StructSlot& slot = proto->m_slots[(unsigned char)i];
-        if (slot.m_specialSlot == 0)
+        if (slot.m_specialSlot == ::hkbInternal::hks::HKS_SLOT_NORMAL)
         {
             HksObject val = getSlotValue(obj, slot);
             if ((val.t & 0xf) != 0)
@@ -26192,25 +26194,25 @@ namespace hkbInternal { namespace hks {
         void throwTypeError(lua_State* s, int expectedType, StructProto* expectedProto, int actualType, StructProto* actualProto, const char* fmt, char* argp);
         void throwTypeError(lua_State* s, int expectedType, StructProto* __restrict expectedProto, int actualType, StructProto* actualProto, const char* fmt, char* argp)
         {
-            if (expectedType != 0)
+            if (expectedType != ::hkbInternal::TNIL)
             {
-                if (actualType != 0)
+                if (actualType != ::hkbInternal::TNIL)
                 {
                     unsigned __int64 n;
                     char extra[512];
                     if (expectedType == actualType)
                     {
-                        if (expectedType != 12 || expectedProto == actualProto)
+                        if (expectedType != ::hkbInternal::TSTRUCT || expectedProto == actualProto)
                             return;
                         n = hkss_stringPrint(extra, 512, " (expected instance of '%s'", (char*)expectedProto->m_name + 0x14);
                     }
-                    else if (expectedType == 12)
+                    else if (expectedType == ::hkbInternal::TSTRUCT)
                         n = hkss_stringPrint(extra, 512, " (expected instance of '%s'", (char*)expectedProto->m_name + 0x14);
                     else
                         n = hkss_stringPrint(extra, 512, " (expected '%s'", hkbInternal_hks_s_compilerTypeName.m_names[(unsigned __int64)(__int64)expectedType]);
                     char* end = extra + 512;
                     char* p = extra + (unsigned __int64)n;
-                    if (actualType == 12)
+                    if (actualType == ::hkbInternal::TSTRUCT)
                         hkss_stringPrint(p, end - p, ", but got instance of '%s')", (char*)actualProto->m_name + 0x14);
                     else
                         hkss_stringPrint(p, end - p, ", but got '%s')", hkbInternal_hks_s_compilerTypeName.m_names[actualType]);

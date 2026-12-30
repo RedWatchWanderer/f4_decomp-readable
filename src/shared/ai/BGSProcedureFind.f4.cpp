@@ -18,6 +18,7 @@
 #include "types/TESFaction.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
+#include "types/BGSCameraShot.h"
 
 // @f4 0x1406d1c60
 namespace ns_BGSProcedureFind_Process {
@@ -938,18 +939,18 @@ bool ValidateAndAddToObjectListFunctor::ValidateAndAddToObjectList(TESBoundObjec
         tempItem.hRef = MakeRefHandle(pCandidateRef);
         tempItem.fDistance = rActor.GetDistanceFromReference(pCandidateRef, false, false);
         if (TESObjectREFR_HasContainer(pCandidateRef)) {
-            tempItem.eLocation = 2;
+            tempItem.eLocation = BGSCameraShot::CO_TARGET;
             tempItem.iCount = pCandidateRef->GetInventoryObjectCount(tempItem.pObj);
         } else {
-            tempItem.eLocation = 1;
+            tempItem.eLocation = BGSCameraShot::CO_PROJECTILE;
             tempItem.iCount = 1;
         }
         if (pCandidateRef == &rActor) {
-            tempItem.eLocation = 0;
+            tempItem.eLocation = BGSCameraShot::CO_ATTACKER;
             tempItem.fDistance = 0.0f;
         } else if (pCandidateRef->AsActor()) {
             if (pCandidateRef->QueryActorState(false)) {
-                tempItem.eLocation = 2;
+                tempItem.eLocation = BGSCameraShot::CO_TARGET;
             } else {
                 tempItem.eLocation = abWorn ? 5 : 4;
             }

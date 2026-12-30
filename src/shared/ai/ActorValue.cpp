@@ -25,6 +25,7 @@
 #include "types/TESFullName.h"
 #include "types/TESTexture.h"
 #include "ActorValue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14069af40
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2074,7 +2075,7 @@ extern "C" int ActorValue_lambda_c07e0742_helper_func_cdecl(ActorValueInfo* apIn
             reinterpret_cast<void(*)(void*, bool)>(vtbl[4])(obj.bound, dl != 0);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorValue_lambda_c07e0742_helper_func_cdecl
 
@@ -2086,7 +2087,7 @@ void TESDataHandler_AddFormToDataHandler(void*);
 int ActorValue_lambda_a71f1a11_operator_call()
 {
     TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorValue_lambda_a71f1a11_operator_call
 
@@ -2098,7 +2099,7 @@ void TESDataHandler_AddFormToDataHandler(void*, void*);
 int ActorValue_lambda_a71f1a11_helper_func_cdecl(void* apInfo)
 {
     TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apInfo);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorValue_lambda_a71f1a11_helper_func_cdecl
 
@@ -2462,7 +2463,7 @@ uint32_t ItemList::BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach_lambda_
     {
         TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, *begin);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach_lambda_a71f1a11
 

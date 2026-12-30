@@ -7,6 +7,7 @@
 #include "types/ScrapHeap.h"
 #include "types/MovementMessage.h"
 #include "types/BSPathingCell.h"
+#include "types/MovementAgentPathFollowerFlight.h"
 
 // @f4 0x142541180
 namespace ns_MovementAgentPathFollowerFlight_NextCurve {
@@ -299,7 +300,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const Movement
                 ++uiCurPathNodeIndex;
                 distance-=length;
                 if(uiCurPathNodeIndex==spPath->size-1) {
-                    State.ePathFollowerState=3;
+                    State.ePathFollowerState=::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE;
                     break;
                 }
             } else {

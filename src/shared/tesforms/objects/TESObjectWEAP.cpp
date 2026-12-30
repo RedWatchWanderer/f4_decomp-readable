@@ -86,6 +86,13 @@
 #include "types/TESRace.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/LEVELED_OBJECT.h"
+#include "enums/BGSMod_Filter.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "enums/MELEE_ATTACK_SPEED.h"
+#include "enums/WEAPON_ATTACK_TYPE.h"
+#include "enums/WEAPON_TYPE.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140347f60
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -137,7 +144,7 @@ extern uint64_t WeaponUtils_InitializeArrays_data_12;
 uint64_t* WeaponUtils_GetWeaponBoneName(int aeType)
 {
     WeaponUtils_InitializeArrays();
-    if ((unsigned)aeType <= 0xc)
+    if ((unsigned)aeType <= WEAPON_TYPE_COUNT)
         return &WeaponUtils_weaponToWeaponBoneName[aeType];
     return &WeaponUtils_InitializeArrays_data_12;
 }
@@ -3475,7 +3482,7 @@ int TESObjectWEAP_GetWeaponAttackType(const TESObjectWEAP* self, InstanceData* a
             b = (self->flags >> 15) & 1;
         return b != 0;
     }
-    return 2;
+    return THROWN;
 }
 }   // namespace ns_TESObjectWEAP_GetWeaponAttackType
 
@@ -4172,7 +4179,7 @@ public:
 // src: PC_PDB_2019 0x14034d310
 void TESObjectWEAP::SetMeleeAttackSpeed(MELEE_ATTACK_SPEED aSpeed)
 {
-    if (aSpeed == 2)
+    if (aSpeed == MAS_MEDIUM)
         MeleeAttackSpeedMap_at_8.Remove(GetFormID());
     else
         MeleeAttackSpeedMap_at_8.SetAt(GetFormID(), aSpeed);
@@ -5160,7 +5167,7 @@ int TESObjectWEAP_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused,
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_8070c6ed_operator_call
 
@@ -5173,7 +5180,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESObjectWEAP_lambda_06749956_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_06749956_operator_call
 
@@ -5186,7 +5193,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESObjectWEAP_lambda_2b784756_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_2b784756_operator_call
 
@@ -8767,7 +8774,7 @@ struct Value {
 
 bool WeaponProperties_GetAlternateRumble(InstanceData* arData, Value* arDest) {
     uint32_t state = arData->uiFlags;
-    arDest->eOP = 1;
+    arDest->eOP = BGSMod::Filter::OP_INT;
     arDest->uValue_f = (int)((state >> 10) & 1u);
     return true;
 }
@@ -9920,7 +9927,7 @@ bool WeaponProperties_GetAMfAimModelRecoilDiminishSpringForce(InstanceData* arDa
     BGSAimModel_Data_ctor(&amdata);
     if (arData->pAimModel)
         BGSAimModel_Data_operator_assign(&amdata, &arData->pAimModel->AimModelData);
-    arDest->eOP = 0;
+    arDest->eOP = BGSMod::Filter::OP_FLOAT;
     arDest->uValue_f = amdata.fAimModelRecoilDiminishSpringForce;
     return true;
 }
@@ -10603,7 +10610,7 @@ bool WeaponProperties_GetAMfAimModelConeIronSightsMultiplier(const InstanceData*
     if (arData->pAimModel)
         BGSAimModel_Data_operator_assign(&amdata, &arData->pAimModel->data);
 
-    arDest->eOP = 0;
+    arDest->eOP = BGSMod::Filter::OP_FLOAT;
     arDest->uValue_f = amdata.coneIronSightsMultiplier;
     return true;
 }
@@ -13228,8 +13235,8 @@ uint32_t ExcludeFilter::TESObjectWEAP_lambda_9cf8ae9f_operator_call(FormEntry* a
     Form* pForm = apObject->pForm;
     uint32_t uiExcluded = *puiExcludedID;
     if (pForm->uiFormID != uiExcluded && (pForm->ucFormType != 0x38 || !pForm->LeveledList.HasObject(uiExcluded)))
-        return 1;
-    return 0;
+        return BSContainer::Continue;
+    return BSContainer::Stop;
 }
 }   // namespace ns_TESObjectWEAP_lambda_9cf8ae9f_operator_call
 
@@ -13467,7 +13474,7 @@ int FormVisitor::TESObjectWEAP_lambda_be64ae6f_operator_call(TESForm* apRaceForm
         BGSAnimationSubGraphDataSingleton_ForEachDataOfRace(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, apRaceForm->formID, value);
         list->Clear();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_be64ae6f_operator_call
 
@@ -13542,7 +13549,7 @@ int TESObjectWEAP_lambda_ea9bc667_operator_call(const SubgraphInsertionCapture& 
 {
     *captures.insertedAny =
         captures.identifiers->SetAtIfNotPresentImpl(arIdentifier, arIdentifier) || *captures.insertedAny;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_ea9bc667_operator_call
 
@@ -13625,17 +13632,17 @@ int FindFadeNodeFunctor::TESObjectWEAP_lambda_addf6805_operator_call(NiNode* apN
             if (child->IsFadeNode())
             {
                 hasFadeNodeChild = true;
-                return 0;
+                return BSVisit::Continue;
             }
-            return 1;
+            return BSVisit::Stop;
         });
         if (hasFadeNodeChild)
         {
-            return 0;
+            return BSVisit::Continue;
         }
     }
     outNode->Assign(apNode);
-    return 1;
+    return BSVisit::Stop;
 }
 }   // namespace ns_TESObjectWEAP_lambda_addf6805_operator_call
 
@@ -14069,11 +14076,11 @@ void BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSKeyword(void* slot, void* 
 int TESObjectWEAP_lambda_dcb01f63_operator_call(Obj* a, void* apKeyword)
 {
     if (apKeyword) {
-        uint16_t r = BGSKeyword_GetIndexForTypedKeyword(apKeyword, 6);
+        uint16_t r = BGSKeyword_GetIndexForTypedKeyword(apKeyword, BGSKeyword::Sound);
         if (r != 0xffff)
             BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSKeyword(a->f0, apKeyword);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_dcb01f63_operator_call
 
@@ -14157,21 +14164,21 @@ int TESObjectWEAP_lambda_e1763dd9_operator_call(Dispatch* object, Source* apMod,
         if (flag != 0)
         {
             if (flag != 0x2b)
-                return 1;
+                return BSContainer::Continue;
         }
     }
 
     uint32_t kind = arProp->unknown008 & 0x7ff;
     if (kind >= 0x5f)
-        return 1;
+        return BSContainer::Continue;
 
     uint64_t index = kind;
     Handler handler = BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA[index * 6];
     if (handler == NULL)
-        return 1;
+        return BSContainer::Continue;
 
     handler(*object->unknown000, arProp, *object->unknown008, acRank);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_e1763dd9_operator_call
 
@@ -14308,7 +14315,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_ad2dd58e_operator_call
 
@@ -14320,7 +14327,7 @@ int TESObjectWEAP_lambda_0ab7c751_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_0ab7c751_operator_call
 
@@ -14416,7 +14423,7 @@ extern "C" int32_t TESObjectWEAP_lambda_62943b9f_operator_call(Dispatcher* self,
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_62943b9f_operator_call
 
@@ -14440,7 +14447,7 @@ extern "C" int32_t TESObjectWEAP_lambda_097ce7c2_operator_call(TESObjectARMO_lam
         uint8_t val = *self->unk08;
         if (arMod[0xc5] != val)
         {
-            return 1;
+            return BSContainer::Continue;
         }
     }
 
@@ -14449,7 +14456,7 @@ extern "C" int32_t TESObjectWEAP_lambda_097ce7c2_operator_call(TESObjectARMO_lam
     BGSMod_Container_ForEachPropertyMod_lambda_62943b9f(arMod + 0x88, self->unk20);
     *self->unk10 = nullptr;
     *self->unk18 = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_097ce7c2_operator_call
 
@@ -14470,7 +14477,7 @@ int TESObjectWEAP_lambda_249f2ae0_operator_call(TypeMatcher* matcher, Form** arE
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_249f2ae0_operator_call
 
@@ -14523,26 +14530,26 @@ extern void BGSMod_Container_ForEachPropertyMod_lambda_62943b9f(WorkSection* sec
 int TESObjectWEAP_lambda_78aefcec_operator_call(WorkerContext* context, WorkItem* arMod, WorkRequest* arData)
 {
     if (arData->skip)
-        return 1;
+        return BSContainer::Continue;
 
     if (*context->active)
     {
         const bool selected = ((arMod->flags >> 7) & 1) != 0;
         if (selected)
-            return 1;
+            return BSContainer::Continue;
     }
 
     uint8_t priority = arData->priority;
     WorkState* state = context->state;
     if (*state->inUse && arMod->ownerId != *state->ownerId)
-        return 1;
+        return BSContainer::Continue;
 
     *state->current = arMod;
     *state->state = priority;
     BGSMod_Container_ForEachPropertyMod_lambda_62943b9f(&arMod->section, state->context);
     *state->current = 0;
     *state->state = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_78aefcec_operator_call
 
@@ -14614,7 +14621,7 @@ int TESObjectWEAP_lambda_30344ac8_operator_call(void** object, uint32_t* arData)
     void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
     if (found != NULL)
         return TESObjectWEAP_lambda_78aefcec_operator_call(*object, found, arData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_30344ac8_operator_call
 
@@ -14968,7 +14975,7 @@ int BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(Sma
     int result = 1;
     while (it != end) {
         void* item = *it;
-        **functor = item && BGSKeyword_IsType(item, 0x11);
+        **functor = item && BGSKeyword_IsType(item, BGSKeyword::AnimInjured);
         result = (**functor == false);
         if (result != 1)
             break;
@@ -15133,7 +15140,7 @@ int BSTArray_ForEach_lambda_ea9bc667(Object* apArg1, Object2* functor)
         } while (((void*)(cur)) != value2);
         value7 = cur;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_ea9bc667
 
@@ -15344,7 +15351,7 @@ int BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10( 
             }
             return status;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return ( pConditionActorValue != **arFunctor ) ? 1 : 0;
 }

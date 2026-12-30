@@ -30,6 +30,7 @@
 #include "types/TESConditionItem.h"
 #include "types/EffectItem.h"
 #include "types/EffectSetting.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140d139b0
 namespace ns_BGSCreatedObjectManager_ctor {
@@ -1899,7 +1900,7 @@ int BSTArray_ForEach_BGSCreatedObjectManager(ItemArray* arr)
         }
         it.obj = nullptr;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BGSCreatedObjectManager
 
@@ -2941,7 +2942,7 @@ extern "C" int32_t BSTSetBase_SetForEachShimFunctor_FreeFunc_operator_call(void*
         ReleaseFunc release = reinterpret_cast<ReleaseFunc>(vtable[0]);
         release(obj, 1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachShimFunctor_FreeFunc_operator_call
 
@@ -2965,7 +2966,7 @@ extern "C" int FreeFunc_operator_call_BGSCreatedObjectManager_CreatedMagicItemDa
         reinterpret_cast<Fn>(vtable[0])(obj, 1);
     }
     *saved = nullptr;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FreeFunc_operator_call_BGSCreatedObjectManager_CreatedMagicItemData
 
@@ -2987,7 +2988,7 @@ extern "C" int FreeFunc_operator_call_uint(void* a, void* b, Cls** arData)
         typedef void (*Fn)(void*, int);
         reinterpret_cast<Fn>(vtbl[0])(obj, 1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FreeFunc_operator_call_uint
 
@@ -3011,7 +3012,7 @@ extern "C" int FreeFunc_operator_call_TESForm(void* a, Obj* apItem)
         Vtbl* vt = apItem->vtable;
         vt->fn00(apItem, 1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FreeFunc_operator_call_TESForm
 

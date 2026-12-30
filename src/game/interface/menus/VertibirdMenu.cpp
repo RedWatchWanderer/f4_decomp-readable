@@ -6,6 +6,8 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/Form.h"
+#include "enums/BSContainer.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140be9460
 namespace ns_VertibirdMenu_lambda_3917b636_operator_call {
@@ -72,7 +74,7 @@ void VertibirdMenu_OnBeginFastTravel()
     void* value = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (UI_GetMenuOpen_BSFixedString(value, InterfaceStrings_QVertibirdMenu()) == 0) {
         void* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(value2, InterfaceStrings_QVertibirdMenu(), 1);
+        UIMessageQueue_AddMessage(value2, InterfaceStrings_QVertibirdMenu(), UIMT_SHOW);
     }
 }
 }   // namespace ns_VertibirdMenu_OnBeginFastTravel
@@ -87,7 +89,7 @@ void UIMessageQueue_AddMessage(void*, void*, int);
 void VertibirdMenu_OnEndFastTravel()
 {
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QVertibirdMenu(), 3);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QVertibirdMenu(), UIMT_HIDE);
 }
 }   // namespace ns_VertibirdMenu_OnEndFastTravel
 
@@ -100,7 +102,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int VertibirdMenu_lambda_5766844a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VertibirdMenu_lambda_5766844a_operator_call
 
@@ -113,7 +115,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int VertibirdMenu_lambda_7f167b6a_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VertibirdMenu_lambda_7f167b6a_operator_call
 
@@ -233,7 +235,7 @@ uint32_t VertibirdMenu_lambda_5513b457_operator_call(const FormTypeFilter* filte
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VertibirdMenu_lambda_5513b457_operator_call
 
@@ -245,7 +247,7 @@ int VertibirdMenu_lambda_642c3c25_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VertibirdMenu_lambda_642c3c25_operator_call
 

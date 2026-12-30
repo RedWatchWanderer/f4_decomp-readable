@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "types/BoneData.h"
 #include "types/OBJ_TREE.h"
+#include "enums/ENUM_LOD_MULT.h"
 
 // @f4 0x140695000
 extern const __m128 DirectX_g_XMIdentityR3;
@@ -157,7 +158,7 @@ void BSTreeManager::AddSkinnedTree(BSTreeNode *apTreeNode) {
       apTreeNode->uiUserData
           ? reinterpret_cast<TESObjectTREE *>(apTreeNode->uiUserData->data.pObjectReference)
           : 0;
-  BSFadeNode_SetLODMultType(apTreeNode, 4);
+  BSFadeNode_SetLODMultType(apTreeNode, LOD_MULT_TREES);
   BSTArray<NiAVObject *, BSTArrayHeapAllocator> &branches = apTreeNode->kBranchBones;
   if (branches.size > 1) {
     unsigned high = branches.size - 1;

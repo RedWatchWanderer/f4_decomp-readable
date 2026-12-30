@@ -731,20 +731,20 @@ namespace ns_TESContainer_ContainerCanHoldType {
 bool TESContainer_ContainerCanHoldType(int32_t aType)
 {
     switch (aType) {
-    case 26:
-    case 29:
-    case 30:
-    case 33:
-    case 34:
-    case 35:
-    case 43:
-    case 44:
-    case 47:
-    case 48:
-    case 50:
-    case 54:
-    case 56:
-    case 143:
+    case SCRL_ID:
+    case ARMO_ID:
+    case BOOK_ID:
+    case INGR_ID:
+    case LIGH_ID:
+    case MISC_ID:
+    case WEAP_ID:
+    case AMMO_ID:
+    case KEYM_ID:
+    case ALCH_ID:
+    case NOTE_ID:
+    case SLGM_ID:
+    case LVLI_ID:
+    case COBJ_ID:
         return true;
     default:
         return false;

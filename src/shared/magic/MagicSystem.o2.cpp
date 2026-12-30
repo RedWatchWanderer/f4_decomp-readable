@@ -11,6 +11,8 @@
 #include "shared/PointerList.h"
 #include "shared/MagicItemTraversalFunctor.h"
 #include "fields/BGSEquipSlot.h"
+#include "enums/BSContainer.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x14007b8a0
 namespace ns_MagicSystem_SetShowMagicStats {
@@ -91,9 +93,9 @@ extern BSFixedString FixedStrings_strRightMagicNode;
 const BSFixedString& GetMagicCastingNodeName(unsigned int aeSource)
 {
     switch (aeSource) {
-    case 0:
+    case MagicSystem::LEFT_HAND:
         return FixedStrings_strLeftMagicNode;
-    case 1:
+    case MagicSystem::RIGHT_HAND:
         return FixedStrings_strRightMagicNode;
     default:
         return FixedStrings_strHeadMagicNode;
@@ -153,15 +155,15 @@ extern "C" Fn* EffectNoCastReasonsA;
 void* MagicSystem_GetCannotCastString(int aeReason)
 {
     switch (aeReason) {
-    case 1: return sMagicCastInsufficientMagicka_uValue_str;
-    case 2: return sMagicCastPowerUsed_uValue_str;
-    case 3: return sMagicCastRangedUnderwater_uValue_str;
-    case 4: return sMagicCastMultiCast_uValue_str;
-    case 5: return sMagicCastInsufficientItemCharge_uValue_str;
-    case 7: return sMagicCastShoutWhileCasting_uValue_str;
-    case 6: return sMagicCastCastWhileShouting_uValue_str;
+    case MagicSystem::NOCAST_MAGICKA: return sMagicCastInsufficientMagicka_uValue_str;
+    case MagicSystem::NOCAST_POWERUSED: return sMagicCastPowerUsed_uValue_str;
+    case MagicSystem::NOCAST_RANGEDUNDERWATER: return sMagicCastRangedUnderwater_uValue_str;
+    case MagicSystem::NOCAST_MULTIPLECAST: return sMagicCastMultiCast_uValue_str;
+    case MagicSystem::NOCAST_ITEM_CHARGE: return sMagicCastInsufficientItemCharge_uValue_str;
+    case MagicSystem::NOCAST_SHOUTWHILECASTING: return sMagicCastShoutWhileCasting_uValue_str;
+    case MagicSystem::NOCAST_CASTWHILESHOUTING: return sMagicCastCastWhileShouting_uValue_str;
     }
-    if (aeReason >= 100) {
+    if (aeReason >= MagicSystem::NOCAST_CUSTOMREASON_START) {
         uint32_t k = (uint32_t)(aeReason - 100);
         if (k < EffectNoCastReasonsA_iSize) {
             Fn f = EffectNoCastReasonsA[k];
@@ -563,7 +565,7 @@ uint32_t BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return pConditionActorValue != *arFunctor;
 }

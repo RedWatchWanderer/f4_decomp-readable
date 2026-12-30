@@ -86,6 +86,8 @@
 #include "types/DismemberedLimb.h"
 #include "types/TESFaction.h"
 #include "shared/FACTION_RANK.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1400b9d40
 namespace ns_ExtraLocationRefType_ctor {
@@ -1164,7 +1166,7 @@ int ExtraDataObjects_lambda_62d0652d_operator_call(void* self, Closable21e* apAl
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_62d0652d_operator_call
 
@@ -1242,7 +1244,7 @@ int ExtraDataObjects_lambda_ffaf301c_operator_call(Closure* self, Handle& iter, 
         long prev = hdr->refCount.fetch_sub(1) - 1;
         if ((prev & 0x3ff) == 0) { void** vt=hdr->vtable; ((void(*)(RefHeader*))vt[1])(hdr); }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_ffaf301c_operator_call
 
@@ -1605,7 +1607,7 @@ void* ExtraDataObjects_lambda_fc3a8d3d_ctor(void** self, void* _This) { *self = 
 // @f4 0x1400c9d00
 namespace ns_ExtraDataObjects_lambda_fc3a8d3d_operator_call {
 extern "C" void ExtraObjectBreakable_BreakOffBody(void* p);
-int ExtraDataObjects_lambda_fc3a8d3d_operator_call(void** a) { ExtraObjectBreakable_BreakOffBody(*a); return 1; }
+int ExtraDataObjects_lambda_fc3a8d3d_operator_call(void** a) { ExtraObjectBreakable_BreakOffBody(*a); return BSVisit::Stop; }
 }   // namespace ns_ExtraDataObjects_lambda_fc3a8d3d_operator_call
 
 // @f4 0x1400c9d40
@@ -1678,7 +1680,7 @@ int32_t ExtraDataObjects_lambda_c0aa17bd_operator_call(ScrapPointerArray** self,
                 *slot = apColObj;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_c0aa17bd_operator_call
 
@@ -1706,7 +1708,7 @@ struct FormCollector {
 // Collects the form and continues.
 uint32_t FormCollector::ExtraDataObjects_lambda_164968e4_operator_call(TESForm* apColObj) {
     forms->push_back(apColObj);
-    return 2;
+    return BSVisit::SkipChildren;
 }
 }   // namespace ns_ExtraDataObjects_lambda_164968e4_operator_call
 
@@ -1739,7 +1741,7 @@ int ExtraDataObjects_lambda_4aba0cd2_operator_call(Holder* self, void* apColObj)
             *slot = *value;
         array->size++;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_4aba0cd2_operator_call
 
@@ -1749,7 +1751,7 @@ int ExtraDataObjects_lambda_d2bf2f59_operator_call(void* a, void* ap3d) {
     void** vt = *(void***)ap3d;
     void* self = ap3d;
     ((void(*)(void*, int))vt[52])(self, 0);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_d2bf2f59_operator_call
 
@@ -1787,7 +1789,7 @@ uint32_t ExtraDataObjects_lambda_3072b2c4_operator_call(CallbackContext* context
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, attachment, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_3072b2c4_operator_call
 
@@ -1816,7 +1818,7 @@ int ReleaseManagedObject(void** activeFX)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_3072b2c4_helper_func_cdecl
 
@@ -1845,7 +1847,7 @@ uint32_t ArrayCleanupVisitor::ExtraDataObjects_lambda_843c60b0_operator_call(con
         BSTArray_ForEach_BSMagicShaderParticles(apMaterialTypeFXA, &context);
         BSTSmallArray_BSMagicShaderParticles_5_scalar_deleting_dtor(apMaterialTypeFXA, 1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_843c60b0_operator_call
 
@@ -1866,7 +1868,7 @@ int ExtraDataObjects_lambda_843c60b0_helper_func_cdecl(void* apMaterialType, voi
             BSTSmallArray_BSMagicShaderParticles_5_scalar_deleting_dtor(apMaterialTypeFXA, 1);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_843c60b0_helper_func_cdecl
 
@@ -1893,7 +1895,7 @@ int ExtraDataObjects_lambda_8c4f383c_operator_call(ObjectVisitor* visitor, Manag
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apParticles, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_8c4f383c_operator_call
 
@@ -1929,7 +1931,7 @@ uint32_t ExtraDataObjects_lambda_8c4f383c_helper_func_cdecl(ListedItem* apPartic
         BSMagicShaderParticles_dtor(apParticles);
         GameHeapFree(apParticles);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_8c4f383c_helper_func_cdecl
 
@@ -2014,7 +2016,7 @@ int ExtraDataObjects_lambda_c0e18d65_operator_call(void* unused, TickedObject* s
                 BSMagicShaderParticles_Stop(self->m_job);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_c0e18d65_operator_call
 
@@ -2215,7 +2217,7 @@ int32_t ExtraDataObjects_lambda_eee3c07a_operator_call(KeyCollector* collector, 
     {
         collector->matches->Append(hkContainerHeapAllocator_s_alloc, key);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_eee3c07a_operator_call
 
@@ -2307,7 +2309,7 @@ uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *self,int64_t *
       InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_a9e2bb6b_operator_call
 
@@ -2333,7 +2335,7 @@ void AnimationClipDataSingleton_QueueSubgraphAndOffsetData(unsigned __int64, uns
 unsigned int ExtraDataObjects_lambda_04931961_operator_call(Object* apThis, unsigned __int64 arIdentifier)
 {
 	AnimationClipDataSingleton_QueueSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, arIdentifier, apThis->p0->u18);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_04931961_operator_call
 
@@ -2502,7 +2504,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_cd131225_operator_call
 
@@ -2525,7 +2527,7 @@ struct CallbackContext
 uint32_t CallbackContext::ExtraDataObjects_lambda_f4677c04_operator_call()
 {
 	(*target)->BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add();
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_f4677c04_operator_call
 
@@ -4426,7 +4428,7 @@ uint32_t BSTArray_ForEach_lambda_04931961(ItemList* list, Value* const& functor)
     {
         AnimationClipDataSingleton_QueueSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, item, functor->unknown018);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_04931961
 
@@ -4487,7 +4489,7 @@ int BSTArray_ForEach_BreakableFXManager(ElementArray* self)
         }
         ++it;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BreakableFXManager
 
@@ -4729,7 +4731,7 @@ int Array::BSTArray_ForEach_BSMagicShaderParticles(const Functor& functor)
             current += 8;
         } while (current != end);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BSMagicShaderParticles
 

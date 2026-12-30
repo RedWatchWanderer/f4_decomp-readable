@@ -16,6 +16,9 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "types/BGSBaseAlias.h"
+#include "enums/BSGraphics.h"
+#include "enums/Json.h"
+#include "types/BSCompanionConnection.h"
 
 // @f4 0x1409fd020
 namespace ns_PipboyCompanionService_lambda_3917b636_operator_call {
@@ -284,7 +287,7 @@ extern "C" void* PipboyCompanionService_ProcessEvent(PipboyCompanionService* sel
         reinterpret_cast<void(*)(void*, void*)>(vtbl[0x108 / 8])(obj, p);
     }
     void* q = self->ptr28;
-    void* result = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x14, 0, 0, 3);
+    void* result = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x14, 0, 0, BSGraphics::USAGE_STAGING);
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(q) + 0x38) = result;
     return nullptr;
 }
@@ -377,7 +380,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     uint64_t t11;
     uint64_t t12;
     uint64_t t13;
-    Json_Value_ctor_ValueType(((uint8_t*)settingsObject), 0);
+    Json_Value_ctor_ValueType(((uint8_t*)settingsObject), Json::nullValue);
     string = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
     versionNumber = BGSVersion_GetVersionNumber();
     jsoncpp = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), versionNumber);
@@ -491,7 +494,7 @@ void PipboyCompanionService::SendCachedMapData()
         UpdateGuard guard;
         guard.Enter(&ConnectionLock);
         if (pConnection && !updatesDisabled)
-            BSCompanionConnection_QueueMessageNoCopy(pConnection, pCachedMapData, pCachedMapMemorySize, 4);
+            BSCompanionConnection_QueueMessageNoCopy(pConnection, pCachedMapData, pCachedMapMemorySize, ::BSCompanionConnection::LOCAL_MAP_UPDATE);
         guard.Leave();
     }
 }

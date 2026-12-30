@@ -11,6 +11,8 @@
 #include <new>
 #include "shared/CompilerToken.h"
 #include "shared/CodeGenerator.h"
+#include "enums/hkbInternal.h"
+#include "enums/hkbInternal_hks.h"
 
 // @f4 0x141a12310
 namespace ns_hkbInternal_hks_Debugger_Init {
@@ -3842,12 +3844,12 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(__int64 obj, __int64 obj2)
     if ((unsigned __int64)value2 > (unsigned __int64)value5) {
         value6 = *(__int64*)(obj + 0x40);
         if (value6 != 0) {
-            hkbInternal_hks_MemoryManager_release(*(__int64*)((char*)*(__int64*)(obj + 8) + 0x10), value6, value5, 12);
+            hkbInternal_hks_MemoryManager_release(*(__int64*)((char*)*(__int64*)(obj + 8) + 0x10), value6, value5, hkbInternal::hks::Alloc_ByteCodeReader_Data);
         }
         value7 = *(__int64*)(obj + 8);
         value8 = value2 + 16;
         *(__int64*)(obj + 0x48) = value8;
-        *(__int64*)(obj + 0x40) = hkbInternal_hks_getMemoryNoHeader(value7, value8, 12);
+        *(__int64*)(obj + 0x40) = hkbInternal_hks_getMemoryNoHeader(value7, value8, hkbInternal::hks::Alloc_ByteCodeReader_Data);
     }
     if (value4 != 0) {
         if ((unsigned int)hkbInternal_hks_BytecodeReader_Reader_readBytes_1(obj, *(__int64*)(obj + 0x40), value2) != 0) {
@@ -4222,16 +4224,16 @@ void hkbInternal_hks_getTableMemory(__int64 obj, __int64 value, __int64 value2, 
     again:
     index = (unsigned int)value8;
     again2:
-    allocate = hkbInternal_hks_MemoryManager_allocate(value4, value, 0);
+    allocate = hkbInternal_hks_MemoryManager_allocate(value4, value, ::hkbInternal::hks::Alloc_Table_Hdr);
     *(__int64*)obj2 = allocate;
     value10 = (unsigned int)(unsigned char)(allocate != 0) & 1;
     if (value2 != 0) {
-        allocateNoHeader = hkbInternal_hks_MemoryManager_allocateNoHeader(value4, value2, 1);
+        allocateNoHeader = hkbInternal_hks_MemoryManager_allocateNoHeader(value4, value2, ::hkbInternal::hks::Alloc_Table_Hash);
         *(__int64*)(obj2 + 8) = allocateNoHeader;
         value10 &= (unsigned char)(allocateNoHeader != 0);
     }
     if (value3 != 0) {
-        allocateNoHeader2 = hkbInternal_hks_MemoryManager_allocateNoHeader(value4, value3, 2);
+        allocateNoHeader2 = hkbInternal_hks_MemoryManager_allocateNoHeader(value4, value3, ::hkbInternal::hks::Alloc_Table_Array);
         *(__int64*)(obj2 + 0x10) = allocateNoHeader2;
         value10 &= (unsigned char)(allocateNoHeader2 != 0);
     }
@@ -4247,15 +4249,15 @@ void hkbInternal_hks_getTableMemory(__int64 obj, __int64 value, __int64 value2, 
         }
         value14 = *(__int64*)(obj2 + 8);
         if (value14 != 0) {
-            hkbInternal_hks_MemoryManager_release(*(__int64*)(obj + 0x10), value14, value2, 1);
+            hkbInternal_hks_MemoryManager_release(*(__int64*)(obj + 0x10), value14, value2, ::hkbInternal::hks::Alloc_Table_Hash);
             *(__int64*)(obj2 + 8) = value8;
         }
         value15 = *(__int64*)(obj2 + 0x10);
         if (value15 != 0) {
-            hkbInternal_hks_MemoryManager_release(*(__int64*)(obj + 0x10), value15, value3, 2);
+            hkbInternal_hks_MemoryManager_release(*(__int64*)(obj + 0x10), value15, value3, ::hkbInternal::hks::Alloc_Table_Array);
             *(__int64*)(obj2 + 0x10) = value8;
         }
-        hkbInternal_hks_GarbageCollector_stepNonIncremental(*(__int64*)(obj + 0x10) + 88, obj, 2);
+        hkbInternal_hks_GarbageCollector_stepNonIncremental(*(__int64*)(obj + 0x10) + 88, obj, ::hkbInternal::hks::GC_CALL_EMERGENCY);
         ++index;
         if ((int)index < 3) goto again2;
         hkbInternal_hks_OutOfMemoryError(obj, value7);
@@ -11910,7 +11912,7 @@ void hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(void* owner,
 
 void hkbInternal_hks_CodeGenerator_onForNumericIterator(void* owner, void* name)
 {
-    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(owner, name, 3, -1, 0);
+    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(owner, name, 3, hkbInternal::TNONE, 0);
 }
 
 // @f4 0x141a22dd0
@@ -12237,7 +12239,7 @@ void hkbInternal_hks_CodeGenerator_onForListIterator(void* self, void* name)
     CounterHolder* holder = manager->holder;
     uint16_t count = holder->counter;
     holder->counter = (uint16_t)(count + 1);
-    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(self, name, count, -1, 0);
+    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(self, name, count, hkbInternal::TNONE, 0);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForListIterator
 
@@ -12843,7 +12845,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionParam(Context* context, void* name)
 {
     State* state = reinterpret_cast<State*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(context)));
     uint32_t counter = state->counter;
-    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(context, name, counter, -1, 0);
+    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(context, name, counter, hkbInternal::TNONE, 0);
     state = reinterpret_cast<State*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(context)));
     ++state->counter;
 }
@@ -12871,7 +12873,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionParamVararg(CodeGenerator* owner)
     StateBlock* state = reinterpret_cast<StateBlock*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(owner)));
     uint32_t count = state->unkF60;
 
-    hkbInternal_hks_CodeGenerator_createLocalVariable_char(owner, &str_arg, count, -1, 0);
+    hkbInternal_hks_CodeGenerator_createLocalVariable_char(owner, &str_arg, count, hkbInternal::TNONE, 0);
 
     state = reinterpret_cast<StateBlock*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(owner)));
     ++state->unkF60;
@@ -13107,7 +13109,7 @@ void CodeGenerator::onLocalFunctionName(void* name)
         result->m0 = name;
         result->m8 = 0;
     }
-    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(this, name, 0, 9, 0);
+    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(this, name, 0, hkbInternal::TIFUNCTION, 0);
     void* result3 = hkbInternal_hks_CodeGenerator_getExpStack(this);
     Object3* result4 = hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
     if (result4 != 0)

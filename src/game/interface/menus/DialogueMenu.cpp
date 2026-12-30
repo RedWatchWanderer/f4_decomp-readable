@@ -22,6 +22,8 @@
 #include "types/PlayerControls.h"
 #include "types/BSInputEnableLayer.h"
 #include "types/BSInputEnableManager.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/TESAudio.h"
 
 // @f4 0x14126b180
 namespace ns_DialogueMenu_ctor {
@@ -161,7 +163,7 @@ DialogueMenu::DialogueMenu(const UIMessage &)
   SetIsLookingAtPlayer(true);
   if (bUseDialogueCursor_uValue_str)
     MenuCursor_ForceCenterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
-  TESAudio_ActivateCategoryDucking(2);
+  TESAudio_ActivateCategoryDucking(TESAudio::DIALOGUE_MENU);
 }
 }   // namespace ns_DialogueMenu_ctor
 
@@ -313,7 +315,7 @@ DialogueMenu::~DialogueMenu() {
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, CurrentContext);
   SendHUDMessage_PopHudMode(HUDMode_QDialogueMode());
   spInputLayer = 0;
-  TESAudio_DisableCategoryDucking(2);
+  TESAudio_DisableCategoryDucking(TESAudio::DIALOGUE_MENU);
   if (BSTSingletonSDMBase_pinstanceS_PlayerControls)
     PlayerControls_SetCameraAutoRotation(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0.0f, 0.0f);
 }
@@ -1114,7 +1116,7 @@ int BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent(ValueSou
     } else {
         target->ProcessEvent(ValueEvent(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent
 

@@ -50,6 +50,7 @@
 #include "types/IMovementQueryAnimDeltas.h"
 #include "types/MovementAgent.h"
 #include "types/BSPathingStreamWrite.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140f27460
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -2764,12 +2765,12 @@ Object2* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void* MovementControllerNPC_GetActionForPathingIdleType(const MovementControllerNPC* apArg1, int aeType)
 {
     int value7 = 394;
-    if (aeType != -0x1)
+    if (aeType != IMovementSelectIdle::MOVEMENT_IDLE_INVALID)
     {
         if (0 != aeType)
         {
-            if (aeType != 1) {
-                if (aeType != 2)
+            if (aeType != IMovementSelectIdle::MOVEMENT_IDLE_PATH_END) {
+                if (aeType != IMovementSelectIdle::MOVEMENT_IDLE_LARGE_DELTA)
                 {
                     goto L_2f;
                 }
@@ -2806,10 +2807,10 @@ bool MovementControllerNPC_GetChannelNameForEnum(const MovementControllerNPC* se
 {
     switch (aeChannel)
     {
-    case 0:
+    case IMovementSelectIdle::SYNC_IDLE_LOCOMOTION:
         BSFixedString_operator_assign(arOutChannelName, &FixedStrings_strSyncLocomotionState);
         return true;
-    case 1:
+    case IMovementSelectIdle::SYNC_DIRECTION:
         BSFixedString_operator_assign(arOutChannelName, &FixedStrings_strSyncForwardState);
         return true;
     }
@@ -3751,7 +3752,7 @@ unsigned int MovementControllerNPC_ProcessMessageAndCheckProcessLevel(Object* ap
 	}
 	}
 	}
-	return 0;
+	return BSContainer::Stop;
 }
 }   // namespace ns_MovementControllerNPC_ProcessMessageAndCheckProcessLevel
 
@@ -3764,7 +3765,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int MovementControllerNPC_lambda_d9c3d96a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerNPC_lambda_d9c3d96a_operator_call
 
@@ -3777,7 +3778,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int MovementControllerNPC_lambda_8c60bcbc_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerNPC_lambda_8c60bcbc_operator_call
 
@@ -3808,7 +3809,7 @@ int32_t MovementControllerNPC_lambda_72653824_operator_call(void* context, Visit
     {
         apAgent->Apply();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerNPC_lambda_72653824_operator_call
 
@@ -3945,7 +3946,7 @@ int MovementControllerNPC_lambda_9f083322_operator_call(TypeMatcher* matcher, Fo
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerNPC_lambda_9f083322_operator_call
 
@@ -3957,7 +3958,7 @@ int MovementControllerNPC_lambda_ee0ea13f_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerNPC_lambda_ee0ea13f_operator_call
 
@@ -4547,7 +4548,7 @@ int BSTArray_ForEach_SaveAgent(const ActiveAgentArray* agents, const SaveAgent& 
         functor.stream->WriteByte(type);
         agent->Save(functor.stream);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_SaveAgent
 
@@ -4638,7 +4639,7 @@ int BSTArray_ForEach_ActiveArbiterSmartPtr(SmallArray* self, SaveArbiter* functo
         functor->rWriteBuffer->setFlag(flag);
         item->process(functor->rWriteBuffer);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ActiveArbiterSmartPtr
 
@@ -6166,7 +6167,7 @@ uint32_t ItemVisitor::SaveAgent_operator_call(VisitedItem* apAgent)
 	uint8_t type = apAgent->GetType();
 	receiver->SetType(type);
 	apAgent->ApplyTo(receiver);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_SaveAgent_operator_call
 
@@ -6203,7 +6204,7 @@ extern "C" uint32_t SaveArbiter_operator_call(Holder* self, Obj* apArbiter)
     Obj* obj = self->obj;
     obj->vtable->func40(obj, result);
     apArbiter->vtable->func68(apArbiter, self->obj);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SaveArbiter_operator_call
 

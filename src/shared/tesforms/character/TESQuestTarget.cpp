@@ -26,6 +26,7 @@
 #include "types/TESConditionItem.h"
 #include "TESForm.h"
 #include "types/TESQuestTarget.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405fabe0
 namespace ns_TESQuestTarget_lambda_3917b636_operator_call {
@@ -819,7 +820,7 @@ extern "C" int TESQuestTarget_lambda_23e71211_operator_call(const lambda_closure
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuestTarget_lambda_23e71211_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -850,9 +851,9 @@ int TESQuestTarget_lambda_4145e4e0_operator_call(Self* self, Other* apData)
     if (apData->m_u50 == *self->m_p0)
     {
         DeferredBuildPathToTarget(apData, (unsigned)(*self->m_p8 & 1) > 0, (unsigned)(*self->m_p8 & 4) > 0);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuestTarget_lambda_4145e4e0_operator_call
 
@@ -1418,7 +1419,7 @@ unsigned int BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_ca
 	}
 	MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_call
 

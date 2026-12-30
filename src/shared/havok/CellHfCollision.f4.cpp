@@ -437,7 +437,7 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
             hknpHeightFieldShapeCinfo hfCinfo;
             hfCinfo.m_zRes = arData.iBlockSize;
             hfCinfo.m_xRes = arData.iBlockSize;
-            hfCinfo.m_dispatchType = 2;
+            hfCinfo.m_dispatchType = hknpCollisionDispatchType::COMPOSITE;
             hfCinfo.m_scale.set(arData.Scale.x * fBS2HkScaleSC_CellHfCollision, arData.Scale.y * fBS2HkScaleSC_CellHfCollision,
                                 arData.Scale.z * fBS2HkScaleSC_CellHfCollision, 0.0f);
             hfCinfo.m_minMaxTreeCoarseness = 1;

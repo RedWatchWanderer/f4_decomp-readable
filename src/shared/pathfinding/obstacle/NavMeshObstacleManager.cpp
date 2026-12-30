@@ -68,6 +68,9 @@
 #include "types/bhkPhysicsSystem.h"
 #include "types/BSTaskJobber.h"
 #include "types/BSNavmeshInfo.h"
+#include "enums/BSContainer.h"
+#include "enums/DEBUGTEXT_LOCATION.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x140756860
 namespace ns_NavMeshObstacleManager_ctor {
@@ -2648,7 +2651,7 @@ void NavMeshObstacleManager_RemoveActivationListener(void*, void*);
 int NavMeshObstacleManager_RemoveColObjHelper(void* apKey)
 {
     NavMeshObstacleManager_RemoveActivationListener(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, apKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMeshObstacleManager_RemoveColObjHelper
 
@@ -2736,7 +2739,7 @@ void NavMeshObstacleManager::RemoveActivationListener(bhkNPCollisionObject* apCo
     {
         unsigned int uiBodyId;
         unsigned int* pBodyId = bhkNPCollisionObject_GetBodyId(apCollisionObject, &uiBodyId);
-        void* pSignal = hknpWorld_getEventSignal_hknpBodyId(pPhysicsWorld, 11u, *pBodyId);
+        void* pSignal = hknpWorld_getEventSignal_hknpBodyId(pPhysicsWorld, hknpEventType::BODY_ACTIVATION, *pBodyId);
 
         unsigned int uiRemoved;
         EventHandler method;
@@ -4270,7 +4273,7 @@ int Lambda::NavMeshObstacleManager_lambda_8fa1de8f_operator_call(void* apColObj)
         }
         spObstacle->DecRefCount();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMeshObstacleManager_lambda_8fa1de8f_operator_call
 
@@ -4299,14 +4302,14 @@ __int64 __fastcall CheckObstacles3DFunctor(
         NavMeshObstacleManager_RemoveObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, pRef);
         NavMeshObstacleManager_AddObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, pRef);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CheckObstacles3DFunctor
 
 // @f4 0x14075e4e0
 namespace ns_ValidateTask {
 // Same code as 0x142302720 (matched). Original name unknown.
-int ValidateTask(void* self) { return 1; }
+int ValidateTask(void* self) { return BSContainer::Continue; }
 }   // namespace ns_ValidateTask
 
 // @f4 0x14075e500
@@ -5604,7 +5607,7 @@ struct MapIterator {
 
 // Hands each value on with the same context.
 struct DebugTextPrinterFunctor {
-    void operator()(void* value) const { ObstacleTaskData_PrintDebugText(value, 0, context); }
+    void operator()(void* value) const { ObstacleTaskData_PrintDebugText(value, DTL_LEFT, context); }
 
     Context* context;
 };
@@ -8717,7 +8720,7 @@ uint32_t ClearObstaclesFtor_operator_call(void* unused1, void* unused2, GroupLis
                 BSNavmesh_ClearAllObstacles(node.object, true);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ClearObstaclesFtor_operator_call
 
@@ -8735,7 +8738,7 @@ void ObstacleTaskData_PrintDebugText(unsigned __int64, unsigned int, unsigned __
 unsigned int DebugTextPrinterFunctor_operator_call_ObstacleTaskData(Object* apThis, void*, unsigned __int64 apTaskData)
 {
 	ObstacleTaskData_PrintDebugText(apTaskData, 0, apThis->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_DebugTextPrinterFunctor_operator_call_ObstacleTaskData
 

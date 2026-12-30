@@ -15,6 +15,7 @@
 #include "types/BSLeafAnimNode.h"
 #include "types/BSFadeNode.h"
 #include "types/NiTimeController.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428bab50
 namespace ns_BSUtilityShader_SetupGeometry {
@@ -690,10 +691,10 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* apCurrentPass)
         if ((uiTechnique & 0x200) && (uiTechnique & 0x1000))
         {
             BSGraphics::RendererShadowState& State = BSGraphics::gRenderer.GetShadowState();
-            if (State.eDepthStencilStencilMode != 1 || State.uiStencilRef != 0xFF)
+            if (State.eDepthStencilStencilMode != ::BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE || State.uiStencilRef != 0xFF)
             {
                 State.uiDirty |= BSGraphics::DIRTY_DEPTH_STENCIL;
-                State.eDepthStencilStencilMode = 1;
+                State.eDepthStencilStencilMode = ::BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE;
                 State.uiStencilRef = 0xFF;
             }
             BSGraphics::gRenderer.SetAlphaBlendWriteMode(0);
@@ -729,18 +730,18 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* apCurrentPass)
                 if ((pProperty->ulFlags & 0x8000000000000000ull) > 0)
                 {
                     BSGraphics::RendererShadowState& State = BSGraphics::gRenderer.GetShadowState();
-                    if (State.eDepthStencilDepthMode != 3)
+                    if (State.eDepthStencilDepthMode != ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST_WRITE)
                     {
-                        State.eDepthStencilDepthMode = 3;
+                        State.eDepthStencilDepthMode = ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST_WRITE;
                         State.uiDirty |= BSGraphics::DIRTY_DEPTH_STENCIL;
                     }
                 }
                 else
                 {
                     BSGraphics::RendererShadowState& State = BSGraphics::gRenderer.GetShadowState();
-                    if (State.eDepthStencilDepthMode != 1)
+                    if (State.eDepthStencilDepthMode != ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST)
                     {
-                        State.eDepthStencilDepthMode = 1;
+                        State.eDepthStencilDepthMode = ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST;
                         State.uiDirty |= BSGraphics::DIRTY_DEPTH_STENCIL;
                     }
                 }

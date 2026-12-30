@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include "fields/MemoryLevelManager.h"
 #include "types/MemoryLevelManager.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140d54060
 namespace ns_MemoryLevelManager_lambda_3917b636_operator_call {
@@ -377,7 +378,7 @@ void TESWaterForm_TryReleaseWaterMaterial(void*, void*);
 int MemoryLevelManager_lambda_4f90e8c4_operator_call(void* apArg1, void* apForm)
 {
     TESWaterForm_TryReleaseWaterMaterial(apForm, apForm);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MemoryLevelManager_lambda_4f90e8c4_operator_call
 
@@ -388,7 +389,7 @@ void TESWaterForm_TryReleaseWaterMaterial();
 int MemoryLevelManager_lambda_4f90e8c4_helper_func_cdecl()
 {
     TESWaterForm_TryReleaseWaterMaterial();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MemoryLevelManager_lambda_4f90e8c4_helper_func_cdecl
 

@@ -18,6 +18,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/TESObjectWEAP.h"
 #include "shared/Counted.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140fc6da0
 namespace ns_MuzzleFlash_lambda_3917b636_operator_call {
@@ -629,7 +630,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int MuzzleFlash_lambda_e0fdcdc5_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MuzzleFlash_lambda_e0fdcdc5_operator_call
 
@@ -642,7 +643,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int MuzzleFlash_lambda_f54da212_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MuzzleFlash_lambda_f54da212_operator_call
 
@@ -759,7 +760,7 @@ int MuzzleFlash_lambda_db231d64_operator_call(TypeMatcher* matcher, Form** arEqu
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MuzzleFlash_lambda_db231d64_operator_call
 
@@ -771,7 +772,7 @@ int MuzzleFlash_lambda_9433961b_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MuzzleFlash_lambda_9433961b_operator_call
 

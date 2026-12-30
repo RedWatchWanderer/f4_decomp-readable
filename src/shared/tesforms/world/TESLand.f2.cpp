@@ -655,7 +655,7 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
 
     if (TESForm_IsCreated(this) && !IsFlag10()) {
         if (TES_IsCellLoaded(tes_2, parentCell, true)) {
-            void* obj = TESObjectCELL_GetChildNode(parentCell, 2);
+            void* obj = TESObjectCELL_GetChildNode(parentCell, ::TESObjectCELL::CN_LAND);
             BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, obj);
             LandCallback cb;
             cb.callback = &UpdateGrassVisibility;

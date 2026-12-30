@@ -15,6 +15,7 @@
 #include "Actor.h"
 #include "MemoryManager.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140169a30
 extern void* TESValueForm_vftable[];
@@ -318,7 +319,7 @@ extern "C" uint32_t TESValueForm_lambda_829165e5_operator_call(uint32_t** self, 
     uint32_t* counter = *self;
     uint32_t value = TESValueForm_GetFormValue(apForm, 0);
     counter[0] += value * auiCount;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESValueForm_lambda_829165e5_operator_call
 

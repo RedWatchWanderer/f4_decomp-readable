@@ -19,6 +19,7 @@
 #include "shared/SlotInfo.h"
 #include "shared/CheckResult.h"
 #include "shared/MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3.h"
 
 // @f4 0x1420cdae0
 namespace ns_Scaleform_Hash_Set_ASString_ASStringHashFunctor {
@@ -18677,7 +18678,7 @@ uint32_t CompareAndPopValues(ValueStack* stack, uint32_t v)
     Value*& top = *reinterpret_cast<Value**>(reinterpret_cast<char*>(stack) + 0x40);
     bool comparisonResult;
     uint32_t comparison;
-    uint32_t result = 0;
+    uint32_t result = Scaleform::GFx::AS3::undefined3;
     if (*Scaleform_GFx_AS3_AbstractLessThan(&comparisonResult, &comparison, top - 1, top)) {
         if (comparison != 2)
             result = v;
@@ -18874,7 +18875,7 @@ uint32_t VM::Scaleform_GFx_AS3_VM_exec_ifnle(long param)
 {
     int kind;
     uint8_t tmp;
-    uint32_t result = 0;
+    uint32_t result = Scaleform::GFx::AS3::undefined3;
     Value* last = top;
     if (*Scaleform_GFx_AS3_AbstractLessThan(&tmp, &kind, last, last - 1) != 0)
     {

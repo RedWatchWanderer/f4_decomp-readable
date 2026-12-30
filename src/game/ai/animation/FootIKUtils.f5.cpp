@@ -167,7 +167,7 @@ bool ApplyFootIKErrorFeedback(Actor &arActor) {
         NiPointer<TESObjectREFR> hactor;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h, hactor);
         VATS *vats = BSTSingletonSDMBase_pinstanceS_VATS;
-        if (vats->eMode == 1 && hactor == vats->spVATSTarget)
+        if (vats->eMode == VATS::VATS_PLAYBACK && hactor == vats->spVATSTarget)
           fRate *= vats->GetUpdateMult(hactor);
         float fScale;
         if (bUseFootIK) {

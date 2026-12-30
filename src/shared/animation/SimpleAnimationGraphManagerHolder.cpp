@@ -11,6 +11,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "fields/SimpleAnimationGraphManagerHolder.h"
+#include "enums/BS_TASK_STATE.h"
 
 // @f4 0x1408216e0
 namespace ns_SimpleAnimationGraphManagerHolder_ctor {
@@ -662,7 +663,7 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_s
 {
     apArg1->m0 = SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
     apArg1->m60 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
-    if (apArg1->eState < 4)
+    if (apArg1->eState < BS_TASK_STATE_FINISHED)
     {
         IAnimationGraphManagerLoadingTask_CancelLoadingTask(apArg1, apArg2);
     }

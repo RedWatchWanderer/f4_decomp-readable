@@ -9,6 +9,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "enums/Rumble.h"
 
 // @f4 0x140832260
 namespace ns_BGSAudioMonitors_InitSDM {
@@ -41,8 +42,8 @@ extern "C" void BGSAudioMonitors_InitSDM()
         void** vtbl2 = *reinterpret_cast<void***>(obj);
         int v2 = reinterpret_cast<int(*)(void*, float)>(vtbl2[9])(obj, fBigRumbleDecayHalflife_uValue_str);
         uiBigRumbleMonitorID = v2;
-        uiBigRumbleID = Rumble_AddContinuousRumble(0, 0.0f);
-        uiSmallRumbleID = Rumble_AddContinuousRumble(1, 0.0f);
+        uiBigRumbleID = Rumble_AddContinuousRumble(Rumble::BIG_MOTOR, 0.0f);
+        uiSmallRumbleID = Rumble_AddContinuousRumble(Rumble::SMALL_MOTOR, 0.0f);
         void** vtbl3 = *reinterpret_cast<void***>(obj);
         reinterpret_cast<void(*)(void*, char*, int)>(vtbl3[11])(obj, &smallAmp, uiSmallRumbleMonitorID);
         void** vtbl4 = *reinterpret_cast<void***>(obj);

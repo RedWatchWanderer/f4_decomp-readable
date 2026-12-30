@@ -28,6 +28,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSNavmesh.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14255b100
 namespace ns_BSNavmeshObstacleCutter_ctor {
@@ -1537,7 +1538,7 @@ int BSNavmeshObstacleCutter_lambda_20d549fb_operator_call(Object* apArg1, unsign
             BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData(value);
         } while ((BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor(value, value->m20, value2, &ausTriangleIndex, arPtr, &tmp2)) == 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSNavmeshObstacleCutter_lambda_20d549fb_operator_call
 

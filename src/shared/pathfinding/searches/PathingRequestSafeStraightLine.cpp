@@ -8,6 +8,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
 #include "TESObjectREFR.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1407985f0
 namespace ns_PathingRequestSafeStraightLine_ctor {
@@ -101,7 +102,7 @@ int PathingRequestSafeStraightLine_GetType()
 {
     if (icrc_PathingRequestSafeStraightLine == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestSafeStraightLine;
 }
@@ -116,7 +117,7 @@ int PathingRequestSafeStraightLine_GetClassType()
 {
     if (icrc_PathingRequestSafeStraightLine == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestSafeStraightLine;
 }
@@ -544,7 +545,7 @@ void init_autoRegisterPathingRequestSafeStraightLine()
 {
     if (icrc_PathingRequestSafeStraightLine == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightLine(autoRegisterPathingRequestSafeStraightLine, icrc_PathingRequestSafeStraightLine);
     atexit_atonexit(atexit_autoRegisterPathingRequestSafeStraightLine);

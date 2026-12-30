@@ -11,6 +11,7 @@
 #include "NiAVObject.h"
 #include "types/BGSKeyword.h"
 #include "types/TESObjectCELL.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140d78420
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -192,7 +193,7 @@ void Actor::KillDying() {
     bhkWorld *world = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
     if (world) {
       WorldLock lock(world);
-      bhkWorld_SetMotion(model, 1, true, true, true);
+      bhkWorld_SetMotion(model, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
       NiPoint3 direction = NiPoint3_ZERO;
       NiMatrix3 rotation;
       XMStoreFloat3x4A(

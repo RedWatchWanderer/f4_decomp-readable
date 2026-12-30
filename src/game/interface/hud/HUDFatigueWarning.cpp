@@ -17,6 +17,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/RegisteredObject.h"
 #include "BSTEventSource.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a34b80
 namespace ns_HUDFatigueWarning_UpdateDisplayObject {
@@ -1586,7 +1587,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_DisplayFatigueWarningEvent(void* sou
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DisplayFatigueWarningEvent
 
@@ -1612,7 +1613,7 @@ uint32_t BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ProcessEvent(Glob
         BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent->~GlobalEvents();
         BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = 0;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ProcessEvent
 

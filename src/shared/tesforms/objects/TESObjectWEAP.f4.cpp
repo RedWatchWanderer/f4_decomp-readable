@@ -2215,7 +2215,7 @@ BSContainer::ForEachResult lambda_8cecbd2a3fd2a78540b1ac5b6725bfef::operator()(T
                 TESObjectREFR* pPlayerRef = reinterpret_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(0x14));
                 pKeywordSource = pPlayerRef ? &pPlayerRef->KeywordBase : 0;
             } else {
-                BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(static_cast<ENUM_FORM_ID>(0x2d), WeaponOwnerMatch(pnpc, apWeaponForm));
+                BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(NPC__ID, WeaponOwnerMatch(pnpc, apWeaponForm));
                 pKeywordSource = pnpc ? &pnpc->KeywordBase : 0;
             }
 

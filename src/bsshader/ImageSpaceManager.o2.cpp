@@ -44,6 +44,7 @@
 #include "shared/NiColorA.h"
 #include "types/BSImagespaceShaderVatsTarget.h"
 #include "types/ImageSpaceLUTData.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142803280
 namespace ns_BSImagespaceShaderHUDGlassCopy_GetImagespaceFXMacros {
@@ -1960,12 +1961,12 @@ void CopyShadowMapEffect::CopyShadowMapToArray(RenderGeometry* apGeometry,
 {
     BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 5);
     ActiveState().SetSampler(0, 0, 0);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
     unsigned slice = 0;
     if (apParam)
         slice = apParam->slice;
     const unsigned target = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, target, 5, slice, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, target, BSGraphics::SRTM_INIT, slice, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
     ActiveState().SetDepthMode(2);
     ActiveState().SetStencilMode(0, 255);
@@ -2086,7 +2087,7 @@ void BSImagespaceShaderCopyStencil::BSImagespaceShaderCopyStencil_Render(RenderG
     BSGraphics_RenderTargetManager_SetTextureStencil(&BSGraphics_gRenderTargetManager, 1, 1);
     ActiveState().SetSampler(0, 0, 1);
     ActiveState().SetSampler(1, 0, 0);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, 3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
     ActiveState().SetDepthMode(0);
     ActiveState().SetStencilMode(0, 255);
@@ -2097,7 +2098,7 @@ void BSImagespaceShaderCopyStencil::BSImagespaceShaderCopyStencil_Render(RenderG
     BSRenderPass_ctor_BSShader(&pass, reinterpret_cast<BSImagespaceShader*>(owner), 0, apGeometry, 0, false, 0);
     BSBatchRenderer_RenderPassImmediately(&pass, 0, 0);
     ActiveState().ClearTexture();
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
     BSRenderPass_dtor(&pass);
 }
 }   // namespace ns_BSImagespaceShaderCopyStencil_Render
@@ -2189,8 +2190,8 @@ void BSImagespaceShaderCopyWaterMask::Render(BSTriShape* apGeometry, ImageSpaceE
         }
     }
     BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0, 0, 0, 0);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 30, 3);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, 3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 30, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
     {
         RenderPassState& state = CurrentPassState();
@@ -2219,8 +2220,8 @@ void BSImagespaceShaderCopyWaterMask::Render(BSTriShape* apGeometry, ImageSpaceE
             state.useTexture = false;
         }
     }
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_Renderer_RestorePreviousClearColor(&BSGraphics_gRenderer);
     pass.BSRenderPass_dtor();
 }
@@ -2277,7 +2278,7 @@ void BSImagespaceShaderDownsampleDepth::Render(BSTriShape* apGeometry, ImageSpac
     if (state->field360) { state->flags |= 1; state->field360 = 0; }
     if (state->field3a0 != 1) { state->flags |= 1; state->field3a0 = 1; }
 
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 2, 0, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 2, BSGraphics::SRTM_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
 
     p = *(unsigned char**)BSGraphics_pCurContext;
@@ -2405,7 +2406,7 @@ public:
 
 void BSImagespaceShaderSSLRBlurH::Render(ShaderArgument* apGeometry)
 {
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 6, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 6, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
 
     ShaderObject* shader = reinterpret_cast<ShaderObject*>(reinterpret_cast<char*>(this) - 0x118);
@@ -2428,7 +2429,7 @@ extern "C" uint8_t BSGraphics_gRenderTargetManager;
 
 extern "C" void BSImagespaceShaderSSLRBlurV_Render(uint8_t* self, void* apGeometry)
 {
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 7, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 7, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
     uint8_t pass[0x60];
     BSRenderPass_ctor_BSShader(pass, self - 0x118, 0, apGeometry, 0, 0, nullptr);
@@ -2484,8 +2485,8 @@ struct SSLRShaderView {
 };
 
 void BSImagespaceShaderSSLRRaytracing::BSImagespaceShaderSSLRRaytracing_Render(RenderGeometry* apGeometry) {
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 5, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 5, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
 
     SSLRShaderView* owner = reinterpret_cast<SSLRShaderView*>(
@@ -2585,7 +2586,7 @@ struct BSImagespaceShaderVLSSliceCoord : PassPrimary, PassBase {
 void BSImagespaceShaderVLSSliceCoord::BSImagespaceShaderVLSSliceCoord_Render(void* apGeometry)
 {
     BSGraphics_gRenderer.BSGraphics_Renderer_SetClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    BSGraphics_gRenderTargetManager.BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(0, 3, 0, false);
+    BSGraphics_gRenderTargetManager.BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(0, BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSGraphics_gRenderTargetManager.BSGraphics_RenderTargetManager_SetCurrentViewportDefault();
     BSGraphics_gRenderTargetManager.BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(1, 1);
     DrawScope pass;
@@ -2807,7 +2808,7 @@ static inline void ClearShadowState3F0()
 void BSImagespaceShaderVLSSliceScatterRay_Render(uint8_t* owner, void* apGeometry)
 {
     BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 9, 3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 9, BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
 
     SetShadowStateA8(0);
@@ -3858,7 +3859,7 @@ void BSImagespaceShaderGammaCorrectLUT::SetupGeometry(uint32_t)
 
     ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->buffer) {
         MappedResource mapped;
         BSGraphics_pContext->Map(slot->buffer, mapped);
@@ -4012,7 +4013,7 @@ void BSImagespaceShaderGammaCorrectResize::SetupGeometry(uint32_t)
 
     ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->buffer) {
         MappedResource mapped;
         BSGraphics_pContext->Map(slot->buffer, mapped);
@@ -4141,11 +4142,11 @@ struct BSImagespaceShaderHUDGlassMarkers {
 void BSImagespaceShaderHUDGlassMarkers::SetupGeometry(BSRenderPass *pass) {
   MarkerLayout *layout = BSShader_pCurrentVertexShader;
   BSGraphics_CheckCurrentThread();
-  ConstantGroup &vertex = *BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 2);
+  ConstantGroup &vertex = *BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   mapConstants(vertex);
   layout = BSShader_pCurrentPixelShader;
   BSGraphics_CheckCurrentThread();
-  ConstantGroup &pixel = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+  ConstantGroup &pixel = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   mapConstants(pixel);
   unsigned char slot = BSShader_pCurrentVertexShader->offsets[16];
   NiColorA &uv = slot != 255 ? vertex.at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
@@ -4593,7 +4594,7 @@ void BSImagespaceShaderVLSSliceScatterInterp::SetupGeometry(uint32_t)
 {
     ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->buffer) {
         MappedResource mapped;
         BSGraphics_pContext->Map(slot->buffer, mapped);
@@ -4989,7 +4990,7 @@ void BSImagespaceShaderVLSSliceStencil::SetupGeometry(uint32_t)
 {
     ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->buffer) {
         MappedResource mapped;
         BSGraphics_pContext->Map(slot->buffer, mapped);
@@ -5187,7 +5188,7 @@ bool BSImagespaceShaderSSLRBlurH::SetupTechnique(unsigned int)
         }
         BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 5, false);
         if (BSShader_pCurrentVertexShader->constantIndex != 0xff) {
-            ConstantGroup* group = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 0);
+            ConstantGroup* group = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
             unsigned char index = BSShader_pCurrentVertexShader->constantIndex;
             float* constants = index != 0xff ? group->data + index : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
             constants[0] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager);
@@ -5482,7 +5483,7 @@ bool BSImagespaceShaderSSLRPrepass_SetupTechnique(void* pass)
     if (ready)
         State().SetRasterMode(BSImagespaceShader_kAlphaBlendWriteMode);
     if (BSShader_pCurrentPixelShader) {
-        ConstantGroup* group = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
+        ConstantGroup* group = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         if (BSShader_pCurrentPixelShader->sizeSlot != 0xff) {
             float* c = &group->data[BSShader_pCurrentPixelShader->sizeSlot];
             c[0] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager);
@@ -5694,7 +5695,7 @@ bool BSImagespaceShaderSSLRRaytracing_SetupTechnique(void* pass)
     if (BSShader_pCurrentPixelShader == NULL)
         return ready;
 
-    ShaderProgram* program = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
+    ShaderProgram* program = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
     const uint8_t viewportSlot = BSShader_pCurrentPixelShader->viewportSlot;
     if (viewportSlot != 0xff)
     {

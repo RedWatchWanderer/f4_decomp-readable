@@ -28,6 +28,9 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 #include "types/InventoryUserUIInterfaceEntry.h"
+#include "enums/BSContainer.h"
+#include "enums/ContainerMenuMode.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412635a0
 namespace ns_ContainerMenu_lambda_3917b636_operator_call {
@@ -109,7 +112,7 @@ OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventDa
     TESObjectREFR_GetHandle(&arContainer, &handle);
     eMode = aeMode;
     ContainerAnimatingOpen = aContainerAnimatingOpen;
-    if (aeMode == 0 && !arContainer.AsActor()
+    if (aeMode == LOOT && !arContainer.AsActor()
         && !TESObjectREFR_IsAnOwner(&arContainer, pPlayer_2, true, false)
         && !ExtraDataList_GetOwnedNoCrime(arContainer.GetExtraData()))
     {
@@ -675,7 +678,7 @@ unsigned int ContainerMenu_lambda_6085cf3e_operator_call(Object* apThis, Arg1* a
 	}
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenu_lambda_6085cf3e_operator_call
 
@@ -1506,7 +1509,7 @@ uint32_t ContainerMenu_lambda_bb6dd900_operator_call(const FormTypeFilter* filte
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenu_lambda_bb6dd900_operator_call
 
@@ -1518,7 +1521,7 @@ int ContainerMenu_lambda_47e3945e_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenu_lambda_47e3945e_operator_call
 
@@ -1760,7 +1763,7 @@ int BSTArray_ForEach_lambda_3954a104(const Utf16String* source, Handler* const& 
 {
     for (uint16_t character : *source)
         InventoryUserUIInterfaceEntry_AddStackID(functor, character);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_3954a104
 
@@ -1800,7 +1803,7 @@ int BSTArray_ForEach_lambda_688e2d4c(const Utf16String* source, Handler* const& 
 {
     for (uint16_t character : *source)
         InventoryUserUIInterfaceEntry_AddStackID(functor, character);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_688e2d4c
 
@@ -2314,7 +2317,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryColle
             n = n->spNextStack;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector
 
@@ -2705,7 +2708,7 @@ int nsContainerMenu_BatteryCollector_operator_call(__int64 a0, __int64 arItem)
         *(int*)(v1005 + 32) += 1;
         v1004 = *(__int64*)(v1004 + 16);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_nsContainerMenu_BatteryCollector_operator_call
 
@@ -2728,7 +2731,7 @@ uint32_t nsContainerMenu_BatteryCollector_operator_call_Stack(char* arg0, char* 
         BSTArray_Add_nsContainerMenu(arg0, value6, value7, value5);
     }
     *reinterpret_cast<uint32_t*>((arg0 + 0x20)) += 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_nsContainerMenu_BatteryCollector_operator_call_Stack
 
@@ -2768,7 +2771,7 @@ void nsContainerMenu_ConfirmTakeAllTheThingsCallback_operator_call(char* arg0, u
 {
     if (arg1 == 0) {
         char* result1 = InterfaceStrings_QContainerMenu();
-        BSUIMessageData_SendUIStringMessage(result1, 6, strTakeAllTheThings);
+        BSUIMessageData_SendUIStringMessage(result1, UIMT_USER_EVENT, strTakeAllTheThings);
     }
     char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
     ContainerMenuBase_SetMessageBoxMode(value3, 0);

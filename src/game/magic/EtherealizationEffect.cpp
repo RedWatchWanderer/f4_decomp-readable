@@ -11,6 +11,7 @@
 #include "shared/NiRefObj.h"
 #include "Actor.h"
 #include "MagicTarget.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c5d430
 namespace ns_EtherealizationEffect_lambda_3917b636_operator_call {
@@ -396,7 +397,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_ehterealizeRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(ehterealizeRegistrar, 41, EtherealizationEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(ehterealizeRegistrar, EffectArchetypes::ETHEREALIZE, EtherealizationEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 
 // @f4 0x142a95e90

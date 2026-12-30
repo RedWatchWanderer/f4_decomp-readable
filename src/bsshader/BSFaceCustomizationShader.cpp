@@ -8,6 +8,7 @@
 #include "types/BSShaderMaterial.h"
 #include "types/BSFaceCustomizationShader.h"
 #include "types/BSRenderPass.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142883b20
 namespace ns_BSFaceCustomizationShader_dtor {
@@ -364,11 +365,11 @@ struct BSFaceCustomizationShader {
 void BSFaceCustomizationShader::SetupGeometry() {
   FaceLayout *layout = BSShader_pCurrentVertexShader;
   BSGraphics_CheckCurrentThread();
-  ConstantGroup &vertex = *BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 2);
+  ConstantGroup &vertex = *BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   mapConstants(vertex);
   layout = BSShader_pCurrentPixelShader;
   BSGraphics_CheckCurrentThread();
-  ConstantGroup &pixel = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+  ConstantGroup &pixel = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   mapConstants(pixel);
   unsigned char slot = BSShader_pCurrentVertexShader->offsets[17];
   FaceColor &uv = slot != 255 ? vertex.at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;

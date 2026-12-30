@@ -25,6 +25,7 @@
 #include "TESObjectREFR.h"
 #include "shared/FixedString.h"
 #include "types/BSStorage.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14132fd00
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
@@ -1566,16 +1567,16 @@ uint32_t BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call(uint64_t sel
                     BSFixedString_operator_assign(value17 + 0x38, value19);
                     const uint64_t value22 = *reinterpret_cast<const uint64_t*>(self + 0x30);
                     *reinterpret_cast<uint8_t*>(value22) = 1;
-                    return 0;
+                    return BSContainer::Stop;
                 }
                 *reinterpret_cast<uint8_t*>(arbRemove) = 1;
-                return 0;
+                return BSContainer::Stop;
             }
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call
 

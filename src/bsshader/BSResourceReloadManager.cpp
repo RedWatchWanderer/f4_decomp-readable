@@ -17,6 +17,7 @@
 #include "fields/BSResourceReloadManager.h"
 #include "types/NiCollisionObject.h"
 #include "types/BSShaderData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14289a860
 namespace ns_BSResourceReloadManager_ctor {
@@ -123,7 +124,7 @@ void BSTList_NiAVObject_BSTListHeapAllocator_AddFront(void* object, void* destin
 int BSResourceReloadManager_lambda_6de13da0_operator_call(void** source, void* apChild)
 {
     BSTList_NiAVObject_BSTListHeapAllocator_AddFront(*source, &apChild);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSResourceReloadManager_lambda_6de13da0_operator_call
 

@@ -19,6 +19,7 @@
 #include "BSPointerHandle.h"
 #include "types/FORM.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401b8850
 namespace ns_BGSObjectVisibilityManager_ctor {
@@ -570,7 +571,7 @@ int32_t BGSObjectVisibilityManager_lambda_731d8674_operator_call(void* context, 
     FormObject* form = TESForm_GetFormByNumericID(auiObjectID);
     if (form && form->Unk170())
         TESForm_SetInGameFormFlags(form, 2, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_731d8674_operator_call
 
@@ -636,7 +637,7 @@ int32_t BGSObjectVisibilityManager_lambda_731d8674_helper_func_cdecl(uint32_t au
     FormObject* form = TESForm_GetFormByNumericID(auiObjectID);
     if (form && form->Unk170())
         TESForm_SetInGameFormFlags(form, 2, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_731d8674_helper_func_cdecl
 

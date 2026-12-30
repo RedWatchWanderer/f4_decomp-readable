@@ -30,6 +30,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/HUDModeInitParams.h"
 #include "types/HUDMessageDisplayDataEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a486e0
 namespace ns_HUDMessagesModel_lambda_3917b636_operator_call {
@@ -421,7 +422,7 @@ unsigned HUDMessagesModel_ProcessEvent_ClearHUDMessagesEvent(HUDMessagesModel *m
     guard.release();
   }
   BSTValueEventSource_HUDMessageDisplayDataEvent_ClearValueIfHasValue(&model->state);
-  return 0;
+  return Continue;
 }
 }   // namespace ns_HUDMessagesModel_ProcessEvent_ClearHUDMessagesEvent
 
@@ -3372,7 +3373,7 @@ void BSTValueEventSink_CanDisplayNextHUDMessage_OnEventReceived();
 int BSTValueEventSink_CanDisplayNextHUDMessage_ProcessEvent()
 {
     BSTValueEventSink_CanDisplayNextHUDMessage_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_CanDisplayNextHUDMessage_ProcessEvent
 
@@ -3388,7 +3389,7 @@ void BSTValueEventSink_HasHUDMessagesEvent_OnEventReceived(BSTValueEventSinkHasH
 int HasHUDMessagesEventSink_ReceiveEvent(BSTValueEventSinkHasHUDMessages* sink,
                                          const HasHUDMessagesEvent* arEvt) {
     BSTValueEventSink_HasHUDMessagesEvent_OnEventReceived(sink, arEvt);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_HasHUDMessagesEvent_ProcessEvent
 

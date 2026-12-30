@@ -27,6 +27,7 @@
 #include "shared/InternedString.h"
 #include "shared/Resource.h"
 #include "BSTSingletonImplicit.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140f646f0
 extern "C" void LoadResponseDefinition_ActorAnimationResponseDictionaryLookup(__int64, __int64);
@@ -1099,7 +1100,7 @@ int BSTHashMapBase_CopyKV_operator_call_IHandlerFunctor(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_ActorEventSystem_2(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTHashMapBase_CopyKV_operator_call_IHandlerFunctor
 

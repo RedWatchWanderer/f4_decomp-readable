@@ -153948,7 +153948,7 @@
 },
 {
 "address":"0x1411d8d30",
-"symbol":"?CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Validate@@YA_NPEAV?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorUsePotion@@@@PEAUCombatBehaviorThread@@@Z",
+"symbol":"?CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Validate@@YA_NPEAV?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorUsePotion@@@@PEAVCombatBehaviorThread@@@Z",
 "size":8
 },
 {
@@ -154344,6 +154344,7 @@
 "?CheckUsePotion@CombatBehaviorContextUsePotion@@QEBA_NXZ":"0x1411d7400",
 "?CheckUsePotion@CombatBehaviorContextUsePotion@ns_CombatBehaviorUsePotion_Enter@@QEBA_NXZ":"0x1411d7400",
 "?CombatBehaviorAction_Validate@@YA_NPEAUCombatBehaviorThread@@@Z":"0x1410bf220",
+"?CombatBehaviorAction_Validate@@YA_NPEAVCombatBehaviorThread@@@Z":"0x1410bf220",
 "?CombatBehaviorAction_Validate@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Validate@@YA_NPEAUCombatBehaviorThread@1@@Z":"0x1410bf220",
 "?CombatBehaviorAction_Validate@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Validate@@YA_NPEAUCombatBehaviorThread@1@@Z":"0x1410bf220",
 "?CombatBehaviorAction_Validate@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Validate@@YA_NPEAUCombatBehaviorThread@1@@Z":"0x1410bf220",

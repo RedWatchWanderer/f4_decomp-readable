@@ -28,6 +28,7 @@
 #include "shared/IPathBuilder.h"
 #include "types/BSActorPathingMessageQueue.h"
 #include "types/PathingTaskData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1424a4370
 namespace ns_BSPathManagerUtils_QIsTaskletThread {
@@ -1473,11 +1474,11 @@ uint32_t BSPathManager_lambda_86052b62_operator_call(uint64_t self, uint64_t arg
         const uint64_t callResult1 = BSJobs_JobList_AddJob(value8, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value7, 0);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint32_t*>(value10) = (*reinterpret_cast<const uint32_t*>(value10) + 1);
-        return 1;
+        return BSContainer::Continue;
     }
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1 + 0x69);
     if (value3 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
@@ -1488,7 +1489,7 @@ uint32_t BSPathManager_lambda_86052b62_operator_call(uint64_t self, uint64_t arg
     const uint64_t callResult1 = BSJobs_JobList_AddJob(value9, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value8, 0);
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint32_t*>(value11) = (*reinterpret_cast<const uint32_t*>(value11) + 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPathManager_lambda_86052b62_operator_call
 

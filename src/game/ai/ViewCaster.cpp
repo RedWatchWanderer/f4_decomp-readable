@@ -50,6 +50,8 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "BSReadWriteLock.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1409ddae0
 namespace ns_ViewCaster_lambda_3917b636_operator_call {
@@ -1872,7 +1874,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t ViewCaster_lambda_799fa35f_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ViewCaster_lambda_799fa35f_operator_call
 
@@ -1886,7 +1888,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t ViewCaster_lambda_f4ea12b0_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ViewCaster_lambda_f4ea12b0_operator_call
 
@@ -2084,7 +2086,7 @@ int ViewCaster_lambda_fa875928_operator_call(TypeMatcher* matcher, Form** arEqui
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ViewCaster_lambda_fa875928_operator_call
 
@@ -2099,7 +2101,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t ViewCaster_lambda_4cb1c43f_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ViewCaster_lambda_4cb1c43f_operator_call
 
@@ -2120,7 +2122,7 @@ int ViewCaster_lambda_6ef69c79_operator_call(TypeMatcher* matcher, Form** arEqui
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ViewCaster_lambda_6ef69c79_operator_call
 
@@ -3811,7 +3813,7 @@ uint32_t RequestState::BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(Re
         sink->dispatch->receive(sink, &snapshot, 0);
     }
     guard.Leave();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent
 

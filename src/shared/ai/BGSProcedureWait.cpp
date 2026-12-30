@@ -24,6 +24,7 @@
 #include "BSFixedString.h"
 #include "AIProcess.h"
 #include "types/IVisitProcedures.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140713f50
 namespace ns_BGSProcedureWait_lambda_3917b636_operator_call {
@@ -607,7 +608,7 @@ uint32_t BGSProcedureWait_lambda_bee8ed7b_operator_call(const FormTypeFilter* fi
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureWait_lambda_bee8ed7b_operator_call
 
@@ -619,7 +620,7 @@ int BGSProcedureWait_lambda_d9b91817_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureWait_lambda_d9b91817_operator_call
 

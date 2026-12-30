@@ -34,6 +34,7 @@
 #include "types/BGSStoryManagerEventNode.h"
 #include "types/BGSStoryManagerQuestNode.h"
 #include "types/BGSStoryManagerQuestFinder.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1407ee510
 namespace ns_BGSStoryManager_lambda_3917b636_operator_call {
@@ -964,7 +965,7 @@ uint32_t BGSStoryManager_lambda_91f50bad_helper_func_cdecl(BGSBaseAlias* apAlias
 {
     if (apAlias)
         apAlias->Run();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryManager_lambda_91f50bad_helper_func_cdecl
 

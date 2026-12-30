@@ -22,6 +22,7 @@
 #include "types/BGSEquipSlot.h"
 #include "AIProcess.h"
 #include "NiPoint2.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140842090
 namespace ns_AimModel_lambda_3917b636_operator_call {
@@ -445,7 +446,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t AimModel_lambda_6bae4bf4_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModel_lambda_6bae4bf4_operator_call
 
@@ -459,7 +460,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t AimModel_lambda_4a983c78_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModel_lambda_4a983c78_operator_call
 
@@ -525,9 +526,9 @@ uint32_t AimModel_lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, Link
 {
     if (arWeapon->link->owner == functor->actor) {
         BGSEntryPoint_HandleEntryPoint(0x86, functor->actor->target, arWeapon, functor->extra);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModel_lambda_28bbe9e8_operator_call
 
@@ -654,7 +655,7 @@ int AimModel_lambda_cd81819d_operator_call(TypeMatcher* matcher, Form** arEquipp
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModel_lambda_cd81819d_operator_call
 
@@ -669,7 +670,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t AimModel_lambda_b6543f91_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModel_lambda_b6543f91_operator_call
 
@@ -713,9 +714,9 @@ uint32_t AimModel_lambda_2024637e_operator_call(TargetEventFunctor* functor, Ref
     TargetAndExtra* context = functor->context;
     if (arEquippedItem->ref->owner == context->target) {
         BGSEntryPoint_HandleEntryPoint(0x86, context->target->handler, arEquippedItem, context->extra);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModel_lambda_2024637e_operator_call
 
@@ -736,7 +737,7 @@ int AimModel_lambda_87045905_operator_call(TypeMatcher* matcher, Form** arEquipp
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModel_lambda_87045905_operator_call
 
@@ -762,7 +763,7 @@ int AimModel_lambda_40d6f3c0_operator_call(Ctx* ctx, Event* arEquippedItem)
         }
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AimModel_lambda_40d6f3c0_operator_call
 

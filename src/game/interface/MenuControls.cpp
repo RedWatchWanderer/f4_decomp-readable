@@ -36,6 +36,10 @@
 #include "types/ScreenshotHandler.h"
 #include "types/MenuControls.h"
 #include "types/InputEvent.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/DIRECTION_VAL.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x1412a7a50
 namespace ns_MenuControls_lambda_3917b636_operator_call {
@@ -645,7 +649,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int MenuControls_lambda_ab67ec2a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MenuControls_lambda_ab67ec2a_operator_call
 
@@ -658,7 +662,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int MenuControls_lambda_76a223c7_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MenuControls_lambda_76a223c7_operator_call
 
@@ -942,7 +946,7 @@ int MenuControls_lambda_dd506b95_operator_call(const EntryFilter* self, const vo
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MenuControls_lambda_dd506b95_operator_call
 
@@ -954,7 +958,7 @@ int MenuControls_lambda_c4883228_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MenuControls_lambda_c4883228_operator_call
 
@@ -2548,8 +2552,8 @@ void GFxConvertHandler::HandleEvent(ThumbstickEvent const* apEvent)
 
     if (apEvent->GetName()->data == UserEvents_QLeftStick_LeftStickStr.data)
     {
-        HandleDirectionalEvent((apEvent->ePrevDir == 0 || apEvent->eCurrDir != 0) ? kDirection_None : apEvent->ePrevDir, false);
-        HandleDirectionalEvent((apEvent->ePrevDir != 0 || apEvent->eCurrDir == 0) ? kDirection_None : apEvent->eCurrDir, true);
+        HandleDirectionalEvent((apEvent->ePrevDir == DV_NONE || apEvent->eCurrDir != DV_NONE) ? kDirection_None : apEvent->ePrevDir, false);
+        HandleDirectionalEvent((apEvent->ePrevDir != DV_NONE || apEvent->eCurrDir == DV_NONE) ? kDirection_None : apEvent->eCurrDir, true);
     }
 
     apEvent->handled = 1;
@@ -3086,7 +3090,7 @@ void BSTValueEventSink_BlockPipboyOpeningEvent_OnEventReceived();
 int BSTValueEventSink_BlockPipboyOpeningEvent_ProcessEvent()
 {
     BSTValueEventSink_BlockPipboyOpeningEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_BlockPipboyOpeningEvent_ProcessEvent
 
@@ -3106,7 +3110,7 @@ int BSTGlobalEvent_EventSource_BGSAppPausedEvent_ProcessEvent(void* source, void
         BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BGSAppPausedEvent_ProcessEvent
 
@@ -3508,7 +3512,7 @@ struct DisconnectHandler
 // Whether the other object is in state 5.
 bool DisconnectHandler::DisconnectHandler_ShouldHandleEvent(const InputEvent* apEvent) const
 {
-    return apEvent->eEventType == 5;
+    return apEvent->eEventType == IET_DEVICE_CONNECT;
 }
 }   // namespace ns_DisconnectHandler_ShouldHandleEvent
 

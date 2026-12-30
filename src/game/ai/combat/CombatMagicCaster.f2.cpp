@@ -16,6 +16,7 @@
 #include "types/BGSAttackData.h"
 #include "types/CombatInventory.h"
 #include "types/EffectItem.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141055760
 namespace ns_CombatMagicCasterWard_CheckStopCast {
@@ -858,7 +859,7 @@ uint32_t NearbyCollector::CombatMagicCaster_lambda_3e443665_operator_call(Actor*
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatMagicCaster_lambda_3e443665_operator_call
 

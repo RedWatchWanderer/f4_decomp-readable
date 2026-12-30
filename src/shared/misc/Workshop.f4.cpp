@@ -74,6 +74,9 @@
 #include "types/GridCell.h"
 #include "types/BGSListForm.h"
 #include "types/INSTANCE_FILTER.h"
+#include "enums/BSContainer.h"
+#include "enums/ITEM_REMOVE_REASON.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1401ee170
 namespace ns_Workshop_ScrapAll {
@@ -4335,7 +4338,7 @@ uint32_t Context::Workshop_lambda_37f697e8_operator_call(ObjectRefHandle ahChild
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_37f697e8_operator_call
 
@@ -5021,7 +5024,7 @@ void ScrapReference(const ContextData &arContext, RefrPtr &arspScrapRef,
         }
         ExtraDataList_RemoveDroppedItemList(item->spExtraList);
       }
-      TESObjectREFR_RemoveAllItems(item, spworkshopContainer.p, 0);
+      TESObjectREFR_RemoveAllItems(item, spworkshopContainer.p, IRR_NONE);
       if (Workshop_sWorkshopContainerContentsTransferred_uValue_str && *Workshop_sWorkshopContainerContentsTransferred_uValue_str)
         SendHUDMessage_ShowHUDMessage(Workshop_sWorkshopContainerContentsTransferred_uValue_str, 0, true, true);
     }
@@ -6323,7 +6326,7 @@ int Lambda::Workshop_lambda_9dd53f43_operator_call(Object2* apGrid) const
             BSTBTreePolicy_IterateNode_lambda_7d192be0(node, &func);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_9dd53f43_operator_call
 
@@ -7641,7 +7644,7 @@ void Workshop::RequestScrapRef(TESObjectREFR& arRef, const ContextData& arContex
     void* pDataMemory = MemoryManager::GetSingleton().Allocate(0x40, 0, false);
     ExamineConfirmMenu::InitDataScrap* pData =
         pDataMemory ? ExamineConfirmMenu::ExamineConfirmMenu_InitDataScrap_ctor(pDataMemory, message, "$SCRAP", pName, *pItems) : 0;
-    BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QExamineConfirmMenu(), 1, pData);
+    BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QExamineConfirmMenu(), UIMT_SHOW, pData);
 }
 }   // namespace ns_Workshop_RequestScrapRef
 
@@ -8019,7 +8022,7 @@ int Workshop_lambda_e6d372fb_operator_call(WorkshopLambda* self, TESObjectREFR* 
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_e6d372fb_operator_call
 
@@ -8169,7 +8172,7 @@ int Workshop_lambda_0d86108d_operator_call(Unk_Functor* self, TESForm* apRef)
             ++*self->secondCount;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_0d86108d_operator_call
 

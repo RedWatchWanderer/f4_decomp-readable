@@ -24,6 +24,7 @@
 #include "shared/HashEntry.h"
 #include "shared/RefCountedObject.h"
 #include "BSTEventSource.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140d0cbb0
 // Does nothing (an empty override or callback).
@@ -2483,7 +2484,7 @@ public:
 
 int Manager::ProcessEvent() const
 {
-    return 0;
+    return Continue;
 }
 }
 }

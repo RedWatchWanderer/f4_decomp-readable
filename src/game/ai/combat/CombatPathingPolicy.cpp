@@ -19,6 +19,7 @@
 #include "shared/BSPathingLockData.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1411ec530
 namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call {
@@ -75,9 +76,9 @@ uint32_t CombatPathingPolicy_lambda_50e2a419_operator_call(NodeRef* a_this, Node
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatPathingPolicy_lambda_50e2a419_operator_call
 
@@ -105,9 +106,9 @@ uint32_t CombatPathingPolicy_lambda_c5a75d2a_operator_call(NodeRef* a_this, Node
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatPathingPolicy_lambda_c5a75d2a_operator_call
 
@@ -124,9 +125,9 @@ int CombatPathingPolicy_lambda_9decd87b_operator_call(unsigned char** owner, uns
         unsigned char* other = *owner;
         bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
         if (result != (unsigned char)(arShape[3] & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPathingPolicy_lambda_9decd87b_operator_call
 

@@ -1331,7 +1331,7 @@ class AlchemyItem;
 
 unsigned int AlchemyItem_GetChunkID(const AlchemyItem*)
 {
-    return 0x54494e45u;
+    return ENIT_ID;
 }
 }   // namespace ns_AlchemyItem_GetChunkID
 

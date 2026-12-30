@@ -29,6 +29,7 @@
 #include "shared/Form.h"
 #include "fields/ThirdPersonState.h"
 #include "types/NiNode.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1412509a0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1706,7 +1707,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ThirdPersonState_lambda_7aaf4935_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ThirdPersonState_lambda_7aaf4935_operator_call
 
@@ -1719,7 +1720,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ThirdPersonState_lambda_2d1a2323_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ThirdPersonState_lambda_2d1a2323_operator_call
 
@@ -1824,7 +1825,7 @@ int ThirdPersonState_lambda_993b9039_operator_call(const EntryFilter* self, cons
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ThirdPersonState_lambda_993b9039_operator_call
 
@@ -1836,7 +1837,7 @@ int ThirdPersonState_lambda_b0d80f7f_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ThirdPersonState_lambda_b0d80f7f_operator_call
 

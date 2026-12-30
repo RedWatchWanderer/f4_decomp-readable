@@ -75,6 +75,13 @@
 #include "OBJ_REFR.h"
 #include "types/TESTopicInfo.h"
 #include "types/TESWaterForm.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/FALLOUT_BEHAVIORS.h"
+#include "enums/MagicSystem.h"
+#include "enums/TIMESPAN.h"
+#include "types/BGSRelationship.h"
+#include "types/SpecialRefMetaData.h"
 
 // @f4 0x1404c6d20
 namespace ns_TESConditionFunctions_lambda_3917b636_operator_call {
@@ -2024,7 +2031,7 @@ bool Cmd_GetDisease_Eval(ConditionCheckParams& arData, void* apParam1, void* apP
     afReturnValue = 0;
     if (arData.m_actionRef) {
         MagicTarget* target = arData.m_actionRef->GetMagicTarget();
-        if (target && target->IsSpellTypeTarget(1))
+        if (target && target->IsSpellTypeTarget(MagicSystem::DISEASE))
             afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput)
@@ -2461,7 +2468,7 @@ bool Cmd_GetDetected_Eval(ConditionCheckParams& params, void* apParam1, void* ap
     Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
     Actor* target = AsActor((TESObjectREFR*)apParam1);
     if (actor && target && actor->m_currentProcess && target->m_currentProcess) {
-        const DetectionLevels levels = actor->RequestDetectionLevels(target, 3);
+        const DetectionLevels levels = actor->RequestDetectionLevels(target, DETECTION_PRIORITY_NORMAL);
         visual = levels.m_visual;
         sound = levels.m_sound;
         if (visual > 0 || sound > 0)
@@ -2822,7 +2829,7 @@ bool Script_GetKeywordItemCountConditionFunction(void** arData, void* apParam1, 
         return true;
     }
 
-    uint32_t count = TESObjectREFR_GetKeywordItemCount(*arData, apParam1, 0, 0, 0);
+    uint32_t count = TESObjectREFR_GetKeywordItemCount(*arData, apParam1, NO_FORM, 0, 0);
     float value = (float)count;
     *afReturnValue = value;
     if (Script_m_bSystemOutput != 0)
@@ -2856,7 +2863,7 @@ bool WornApparelHasKeywordCount(TESObjectREFR** arData, BGSKeyword* apParam1, vo
                 return true;
             }
         } else {
-            uint32_t count = TESObjectREFR_GetKeywordItemCount(*arData, apParam1, 0x1d, true, 0);
+            uint32_t count = TESObjectREFR_GetKeywordItemCount(*arData, apParam1, ARMO_ID, true, 0);
             *afReturnValue = static_cast<float>(count);
             if (Script_m_bSystemOutput)
                 ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "WornApparelHasKeywordCount >> %0.2f", *afReturnValue);
@@ -10196,7 +10203,7 @@ extern "C" void ConsoleLog_PrintLine(void* logger, const char* format, ...);
 extern "C" bool Script_IsTimeSpanMidnightConditionFunction(int32_t arData, int32_t apParam1, int32_t apParam2, float* afReturnValue)
 {
     float value = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-    float result = Calendar_CheckTimeSpan(6, value) ? 1.0f : 0.0f;
+    float result = Calendar_CheckTimeSpan(TIMESPAN_MIDNIGHT, value) ? 1.0f : 0.0f;
     *afReturnValue = result;
     if (Script_m_bSystemOutput != 0)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "IsTimeSpanMidnight: %0.f", result);
@@ -10248,7 +10255,7 @@ void ConsoleLog_PrintLine(ScriptLogger* logger, const char* format, ...);
 bool Script_IsTimeSpanNightAnyConditionFunction(void*, void*, void*, float* afReturnValue)
 {
     const float time = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-    const float isNight = Calendar_CheckTimeSpan(9, time) ? 1.0f : 0.0f;
+    const float isNight = Calendar_CheckTimeSpan(TIMESPAN_NIGHT_ANY, time) ? 1.0f : 0.0f;
     *afReturnValue = isNight;
     if (Script_m_bSystemOutput)
     {
@@ -15431,7 +15438,7 @@ bool Cmd_GetRefTypeDeadCount_Eval(ConditionCheckParams& arData, void* apParam1, 
 {
     afReturnValue = 0;
     if (apParam1 && apParam2) {
-        afReturnValue = (float)((BGSLocation*)apParam1)->GetRefTypeFlagValueCount((BGSLocationRefType*)apParam2, 0, true, 0, true);
+        afReturnValue = (float)((BGSLocation*)apParam1)->GetRefTypeFlagValueCount((BGSLocationRefType*)apParam2, SpecialRefMetaData::DEAD, true, 0, true);
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Loc Dead Count >> %.0f", afReturnValue);
     }
@@ -15454,7 +15461,7 @@ bool Cmd_GetRefTypeAliveCount_Eval(ConditionCheckParams& arData, void* apParam1,
 {
     afReturnValue = 0;
     if (apParam1 && apParam2) {
-        afReturnValue = (float)((BGSLocation*)apParam1)->GetRefTypeFlagValueCount((BGSLocationRefType*)apParam2, 0, false, 0, true);
+        afReturnValue = (float)((BGSLocation*)apParam1)->GetRefTypeFlagValueCount((BGSLocationRefType*)apParam2, SpecialRefMetaData::DEAD, false, 0, true);
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Loc Alive Count >> %.0f", afReturnValue);
     }
@@ -15681,7 +15688,7 @@ bool Cmd_GetLocationAliasRefTypeDeadCount_Eval(ConditionCheckParams& arData, voi
         BGSLocation* location = quest->GetAliasedLoc((uint32_t)(uintptr_t)apParam1);
         BGSLocationRefType* refType = (BGSLocationRefType*)apParam2;
         if (location && refType) {
-            afReturnValue = (float)location->GetRefTypeFlagValueCount(refType, 0, true, 0, true);
+            afReturnValue = (float)location->GetRefTypeFlagValueCount(refType, SpecialRefMetaData::DEAD, true, 0, true);
             if (Script_m_bSystemOutput)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Loc Dead Count >> %.0f", afReturnValue);
         }
@@ -15716,7 +15723,7 @@ bool Cmd_GetLocationAliasRefTypeAliveCount_Eval(ConditionCheckParams& arData, vo
         BGSLocation* location = quest->GetAliasedLoc((uint32_t)(uintptr_t)apParam1);
         BGSLocationRefType* refType = (BGSLocationRefType*)apParam2;
         if (location && refType) {
-            afReturnValue = (float)location->GetRefTypeFlagValueCount(refType, 0, false, 0, true);
+            afReturnValue = (float)location->GetRefTypeFlagValueCount(refType, SpecialRefMetaData::DEAD, false, 0, true);
             if (Script_m_bSystemOutput)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Loc Alive Count >> %.0f", afReturnValue);
         }
@@ -18865,7 +18872,7 @@ bool Cmd_EPMagic_SpellHasSkill_Eval(ConditionCheckParams& arData, void* apParam1
     if (arData.m_actionRef && arData.m_actionRef->m_baseForm->IsMagicItem() && apParam1)
     {
         MagicItem* item = (MagicItem*)arData.m_actionRef->m_baseForm;
-        afReturnValue = item->GetCostliestEffect(5, false)->m_effectSetting->m_skill == apParam1 ? 1.0f : 0.0f;
+        afReturnValue = item->GetCostliestEffect(MagicSystem::DELIVERY_COUNT, false)->m_effectSetting->m_skill == apParam1 ? 1.0f : 0.0f;
     }
     return true;
 }
@@ -19446,7 +19453,7 @@ bool Cmd_GetAllowWorldInteractions_Eval(ConditionCheckParams& arData, void* apPa
     if (arData.m_actionRef) {
         Actor* actor = arData.m_actionRef->AsActor();
         if (actor)
-            afReturnValue = actor->ShouldSkipFallOutBehavior(9) ? 0.0f : 1.0f;
+            afReturnValue = actor->ShouldSkipFallOutBehavior(FALLOUT_BEHAVIORS_WORLD_INTERACTIONS) ? 0.0f : 1.0f;
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("AllowWorldInteractions: >> %0.2f", afReturnValue);
@@ -19794,7 +19801,7 @@ bool Cmd_IsInFriendStatewithPlayer_Eval(ConditionCheckParams& arData, void* apPa
     if (arData.m_actionRef) {
         Actor* actor = arData.m_actionRef->AsActor();
         if (actor && (actor->Actor_GetBribedbyPlayer() || actor->Actor_GetIntimidatedbyPlayer()
-                || pPlayer_2->GetRelationshipValue(actor) >= BGSRelationship_GetRelationshipValue(3)))
+                || pPlayer_2->GetRelationshipValue(actor) >= BGSRelationship_GetRelationshipValue(BGSRelationship::FRIEND)))
             afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput)
@@ -23069,6 +23076,6 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESConditionFunctions_lambda_82386431_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESConditionFunctions_lambda_82386431_operator_call

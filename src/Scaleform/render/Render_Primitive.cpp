@@ -17,6 +17,7 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/RefCounted.h"
 #include "shared/TableEntry.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x142329510
 namespace ns_Scaleform_HashSet_Add_Render {
@@ -1126,7 +1127,7 @@ FillData* Scaleform_Render_FillData_ctor_Image(FillData* apThis, unsigned __int6
 {
 	apThis->Type = 4;
 	apThis->pGradient = p;
-	apThis->PrimFill = 6;
+	apThis->PrimFill = Scaleform::Render::PrimFill_Texture_EAlpha;
 	apThis->FillMode = (unsigned char)fm->u0;
 	apThis->pVFormat = Scaleform_Render_VertexXY16iCF32_Format;
 	return apThis;
@@ -1153,11 +1154,11 @@ FillData* Scaleform_Render_FillData_ctor_FillType(FillData* self, uint32_t type)
 {
     self->Type = type;
     self->Color = 0;
-    self->PrimFill = 4;
+    self->PrimFill = Scaleform::Render::PrimFill_VColor_EAlpha;
     self->FillMode = 0;
     self->pVFormat = &Scaleform_Render_VertexXY16iCF32_Format;
 
-    if (type == 1) {
+    if (type == Scaleform::Render::Fill_Mask) {
         self->PrimFill = type;
         self->pVFormat = &Scaleform_Render_VertexXY16i_Format;
     }

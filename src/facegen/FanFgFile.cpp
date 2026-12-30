@@ -18,6 +18,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "types/FanFgResidualS.h"
+#include "enums/FutErrorCodeE.h"
 
 // @f4 0x14292f2a0
 namespace ns_fanReadFgFile_uint_FR2MatrixVTC {
@@ -119,7 +120,7 @@ bool readBuffer(char* out, uint32_t unitSize, uint32_t numUnits, uint64_t* itr, 
         message.size = 0;
         message.buffer[0] = 0;
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&message, "string buffer", 0xd);
-        futSetLastError(1, &message);
+        futSetLastError(FUTERR_FILE_CORRUPT, &message);
         return false;
     }
 

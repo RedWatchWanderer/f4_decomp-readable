@@ -52,6 +52,8 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiTimeController.h"
 #include "shared/NiTNewInterface.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141d66700
 void* BSConnectPoint_Children_CreateClone(void* value)
@@ -1291,7 +1293,7 @@ unsigned int BSConnectPoint_lambda_aef4d95e_operator_call(Object* apThis, Arg1* 
 	unsigned __int64 v1 = newName;
 	NiObjectNET_SetName(apObject, apThis->u8);
 	}
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_BSConnectPoint_lambda_aef4d95e_operator_call
 
@@ -1344,7 +1346,7 @@ extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, void* obj
             reinterpret_cast<void(*)(void*, void*)>(vtbl3[0x3d])(p28, obj);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSConnectPoint_lambda_d0ce573f_operator_call
 
@@ -1574,7 +1576,7 @@ int BSConnectPoint_lambda_8e277268_operator_call(SelfObj* self, Arg2* apObject)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSConnectPoint_lambda_8e277268_operator_call
 
@@ -2019,14 +2021,14 @@ extern unsigned char BSConnectPoint_ChildOrigin_TagS[];
 uint32_t BSConnectPoint_lambda_9c565d60_operator_call(uint64_t self, uint64_t pobj)
 {
     if (pobj == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(pobj)->Invoke();
     if (callResult1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     NiObjectNET_RemoveExtraData(pobj, reinterpret_cast<uintptr_t>(BSConnectPoint_ChildOrigin_TagS));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSConnectPoint_lambda_9c565d60_operator_call
 
@@ -2052,7 +2054,7 @@ extern "C" int BSConnectPoint_lambda_9c565d60_helper_func_cdecl(NiAVObject* pobj
             NiObjectNET_RemoveExtraData(pobj, &BSConnectPoint_ChildOrigin_TagS);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSConnectPoint_lambda_9c565d60_helper_func_cdecl
 
@@ -2529,7 +2531,7 @@ uint32_t Unknown::BSConnectPoint_lambda_439febf3_operator_call(const Unknown_Eve
         Unknown_Entry& data = entries->Data()[index];
         data.values.Push(apColObj->value);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSConnectPoint_lambda_439febf3_operator_call
 
@@ -2782,7 +2784,7 @@ int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, Object3* apColO
         }
         ++apArg1->m8->m0;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSConnectPoint_lambda_778fbeb9_operator_call
 

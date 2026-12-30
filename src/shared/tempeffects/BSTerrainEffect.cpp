@@ -22,6 +22,8 @@
 #include "shared/NiQuaternion.h"
 #include "types/NiNode.h"
 #include "types/NiRTTI.h"
+#include "enums/BSContainer.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x14073a900
 namespace ns_BSTerrainEffect_lambda_3917b636_operator_call {
@@ -1064,7 +1066,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(const
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90
 
@@ -1864,7 +1866,7 @@ class BSTerrainEffect;
 
 int BSTerrainEffect_GetType(const BSTerrainEffect*)
 {
-    return 0;
+    return TEMP_EFFECT_TERRAIN;
 }
 }   // namespace ns_BSTerrainEffect_GetType
 

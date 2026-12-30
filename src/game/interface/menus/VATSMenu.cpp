@@ -72,6 +72,13 @@
 #include "types/VatsEffectTarget.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/HUDDataClass.h"
+#include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
+#include "enums/VATSMenuPrivate.h"
 
 // @f4 0x140bd38f0
 namespace ns_VATSMenu_lambda_3917b636_operator_call {
@@ -178,7 +185,7 @@ uint32_t Callback::VATSMenu_lambda_8070c6ed_operator_call(void* a_key, Item* apS
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_8070c6ed_operator_call
 
@@ -205,7 +212,7 @@ void VATSMenu_dtor(char* self)
     char* result1 = HUDMode_QVATS();
     SendHUDMessage_PopHudMode(result1);
     char* value3 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-    ControlMap_PopInputContext(value3, 0xE);
+    ControlMap_PopInputContext(value3, UserEvents::ICI_VATS_PLAYBACK);
     char* value5 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (value5 != 0) {
         BSTEventSource_MenuOpenCloseEvent_UnregisterSink((value5 + 0x18), (self + 0xE0));
@@ -395,7 +402,7 @@ void ControlMap_PushInputContext(void* object, uint32_t index);
 int VATSMenu_ProcessEvent(VATSMenu* context, Target* arEvent)
 {
     if (arEvent->unk00 != InterfaceStrings_QPauseMenu()->unk00)
-        return 0;
+        return Continue;
 
     if (arEvent->unk08)
     {
@@ -422,7 +429,7 @@ int VATSMenu_ProcessEvent(VATSMenu* context, Target* arEvent)
         BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(&panel->unk280, intensity);
         ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 13 + (active != 0));
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_VATSMenu_ProcessEvent
 
@@ -567,7 +574,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int VATSMenu_lambda_de953133_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_de953133_operator_call
 
@@ -580,7 +587,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int VATSMenu_lambda_258e8d82_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_258e8d82_operator_call
 
@@ -656,7 +663,7 @@ void* VATSMenuPrivate_StaticUpdate()
                 }
                 value7 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 result6 = InterfaceStrings_QVATSMenu();
-                result7 = UIMessageQueue_AddMessage(value7, result6, 1);
+                result7 = UIMessageQueue_AddMessage(value7, result6, UIMT_SHOW);
                 value13 = value7;
             }
             else
@@ -816,7 +823,7 @@ extern "C" int VATSMenu_lambda_08706dcb_operator_call(Cls* self, void* ahActor)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_08706dcb_operator_call
 
@@ -1077,7 +1084,7 @@ unsigned int VATSMenu_lambda_e70009a0_operator_call(Object* apThis, Arg1* apArg1
 	}
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_e70009a0_operator_call
 
@@ -1611,7 +1618,7 @@ int VATSMenu_lambda_6e54f413_operator_call(void* unused, State* arOcclusionResul
 
     *((arOcclusionResults->flags & 0x80000000) ? arOcclusionResults->data.values : arOcclusionResults->data.pointer) = -1;
     ((arOcclusionResults->flags & 0x80000000) ? arOcclusionResults->data.values : arOcclusionResults->data.pointer)[1] = -1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_6e54f413_operator_call
 
@@ -1876,7 +1883,7 @@ extern "C" void VATSMenuPrivate_ASFunctionHandler_Call(ASFunctionHandler* self, 
         int r = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(p, 0);
         if (r != -1) {
             VATSMenuPrivate_VatsMenuObj_SelectPart(p, static_cast<uint32_t>(r));
-            VATSMenuPrivate_VatsMenuObj_SetMenuState(p, 3);
+            VATSMenuPrivate_VatsMenuObj_SetMenuState(p, VATSMenuPrivate::STATE_TARGET_SELECT);
             VatsEffectControl_ScreenEffects_fBurstState = fVatsEffectBurstIntensity_uValue_str;
             VatsEffectControl_ScreenEffects_fBurstFadeRate = fVatsEffectBurstFadeRate_uValue_str;
         }
@@ -2030,7 +2037,7 @@ void VatsMenuObj::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage& arMessage
                 int index = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(forward);
                 if (index != -1) {
                     VATSMenuPrivate_VatsMenuObj_SelectPart(index);
-                    VATSMenuPrivate_VatsMenuObj_SetMenuState(3);
+                    VATSMenuPrivate_VatsMenuObj_SetMenuState(VATSMenuPrivate::STATE_TARGET_SELECT);
                     VatsEffectControl_ScreenEffects_fBurstState = fVatsEffectBurstIntensity_uValue_str;
                     VatsEffectControl_ScreenEffects_fBurstFadeRate = fVatsEffectBurstFadeRate_uValue_str;
                 }
@@ -2070,7 +2077,7 @@ void VatsMenuObj::StartPlayback()
 
         if (VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(this, &sptarget) && field_1228 != 0)
         {
-            VATSMenuPrivate_VatsMenuObj_SetMenuState(this, 5);
+            VATSMenuPrivate_VatsMenuObj_SetMenuState(this, VATSMenuPrivate::STATE_PLAYBACK);
         }
         target = (RefCounted*)sptarget;
     }
@@ -2106,7 +2113,7 @@ extern "C" void VATSMenuPrivate_VatsMenuObj_CycleBodyPart(void* self, bool aDire
         return;
     }
     VATSMenuPrivate_VatsMenuObj_SelectPart(self, index);
-    VATSMenuPrivate_VatsMenuObj_SetMenuState(self, 3);
+    VATSMenuPrivate_VatsMenuObj_SetMenuState(self, VATSMenuPrivate::STATE_TARGET_SELECT);
     VatsEffectControl_ScreenEffects_fBurstState = fVatsEffectBurstIntensity_uValue_str;
     VatsEffectControl_ScreenEffects_fBurstFadeRate = fVatsEffectBurstFadeRate_uValue_str;
 }
@@ -2146,7 +2153,7 @@ void VATSMenuPrivate::VatsMenuObj::CycleTarget(bool abDirection)
         else if (index >= count)
             index = index % count;
     }
-    VATSMenuPrivate_VatsMenuObj_SetMenuState(this, 3);
+    VATSMenuPrivate_VatsMenuObj_SetMenuState(this, ::VATSMenuPrivate::STATE_TARGET_SELECT);
     VATSMenuPrivate_VatsMenuObj_SelectTarget(this, (unsigned int)index);
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_CycleTarget
@@ -2201,7 +2208,7 @@ extern "C" void BSGFxObject_Invoke(void* pObject, const char* pName, void* pArg)
 
 // VATSMenuPrivate::VatsMenuObj::ExecuteCritical  // src: PDB 1.10.155
 extern "C" void VATSMenuPrivate_VatsMenuObj_ExecuteCritical(VatsMenuObj* thisPtr) {
-    if (thisPtr->eStateIndex == 5 &&
+    if (thisPtr->eStateIndex == VATSMenuPrivate::STATE_PLAYBACK &&
         (!(fVATSCriticalChargeLimit_uValue_str > pPlayer_2->fVATSCriticalCharge) ||
          pPlayer_2->uiVATSCriticalCount > 0) &&
         VATS_CanActivateCriticals(BSTSingletonSDMBase_pinstanceS_VATS) &&
@@ -2327,7 +2334,7 @@ void VatsMenuObj::CancelTargetSelect()
     }
     void* value14 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* result4 = InterfaceStrings_QVATSMenu();
-    UIMessageQueue_AddMessage(value14, result4, 3);
+    UIMessageQueue_AddMessage(value14, result4, UIMT_HIDE);
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_CancelTargetSelect
 
@@ -2720,7 +2727,7 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apE
         {
             Object3* result7 = UserEvents_QCursor(UserEvents_QChangePart_ChangePartStr);
             Object2* result8 = apEvent->QUserEvent();
-            if (result8->m0 != result7->m0 && apEvent->eEventType != 0)
+            if (result8->m0 != result7->m0 && apEvent->eEventType != IET_BUTTON)
             {
                 return false;
             }
@@ -3466,7 +3473,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, Object* apArg2)
     {
         if (sptarget == 0)
         {
-            return 1;
+            return BSContainer::Continue;
         }
         value2 = apArg1->m0->m0;
         tmp2 = 0;
@@ -3508,7 +3515,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, Object* apArg2)
             result6 = sub->vf1();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_60c89b6a_operator_call
 
@@ -3823,7 +3830,7 @@ uint32_t Handler::VATSMenu_lambda_d8db24ab_operator_call(Request* arpart)
         TaskQueueInterface_pInstance->TaskQueueInterface_QueueVATSOcclusionQuery(&arpart->target);
     }
     arpart->VATSMenuPrivate_PartInfo_IssueRaycast();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_d8db24ab_operator_call
 
@@ -3848,7 +3855,7 @@ uint32_t VATSMenu_lambda_d8db24ab_helper_func_cdecl(char* arpart)
         }
     }
     VATSMenuPrivate_PartInfo_IssueRaycast(arpart);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_d8db24ab_helper_func_cdecl
 
@@ -4011,7 +4018,7 @@ int VATSMenu_lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* arAction)
 
     VATS_QueueAction(BSTSingletonSDMBase_pinstanceS_VATS, command);
     BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(command);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_3b9b62ad_operator_call
 
@@ -4023,7 +4030,7 @@ void VATS_RemoveLastCommand(void*);
 int VATSMenu_lambda_2136b742_operator_call()
 {
     VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_VATS);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_2136b742_operator_call
 
@@ -4035,7 +4042,7 @@ void VATS_RemoveLastCommand(void*);
 int VATSMenu_lambda_2136b742_helper_func_cdecl()
 {
     VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_VATS);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_2136b742_helper_func_cdecl
 
@@ -4656,7 +4663,7 @@ int VATSMenu_lambda_d83ce2a1_operator_call(TypeMatcher* matcher, Form** arEquipp
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_d83ce2a1_operator_call
 
@@ -4668,7 +4675,7 @@ int VATSMenu_lambda_aa0a6ebd_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_aa0a6ebd_operator_call
 
@@ -4957,7 +4964,7 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, Arg1* aspPro
 	}
 	return !v0->p0->u0;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_95bba1a9_operator_call
 
@@ -4978,7 +4985,7 @@ int VATSMenu_lambda_05d49c43_operator_call(TypeMatcher* matcher, Form** arEquipp
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_05d49c43_operator_call
 
@@ -6470,7 +6477,7 @@ int BSTArray_ForEach_lambda_2022b34b(ObjArray* arr, Request** functor)
             continue;
         VATSMenu_lambda_4aff7326_operator_call(req->target, *it);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_2022b34b
 
@@ -7318,7 +7325,7 @@ int BSTArray_ForEach_PartInfo(Container* self)
         }
         VATSMenuPrivate_PartInfo_IssueRaycast(elem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_PartInfo
 
@@ -8573,7 +8580,7 @@ void* HUDActionPointData_ctor(HUDActionPointData* apArg1)
     UIMessage_ctor(apArg1);
     apArg1->m0 = HUDDataBase_vftable;
     BSFixedString_ctor_char(&apArg1->m18, 0);
-    apArg1->eClassType = 2;
+    apArg1->eClassType = ACTION_POINT;
     (&apArg1->m0)[0] = HUDActionPointData_vftable;
     apArg1->m28 = 0x80000000;
     BSTArrayBase_ctor(&apArg1->m70);

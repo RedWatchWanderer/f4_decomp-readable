@@ -21,6 +21,7 @@
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/HUDExplosiveIndicatorData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140a30900
 namespace ns_HUDExplosivesDataModel_lambda_3917b636_operator_call {
@@ -278,7 +279,7 @@ int Holder::HUDExplosivesDataModel_lambda_598f664a_operator_call(Item* aspProjec
 {
     if (Projectile_Manager_IsProjectileCellAttached(aspProjectile))
         return HUDExplosivesDataModel_lambda_e0dea8c4_operator_call(target, aspProjectile);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_598f664a_operator_call
 

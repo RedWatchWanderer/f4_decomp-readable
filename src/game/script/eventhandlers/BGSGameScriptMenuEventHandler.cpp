@@ -45,6 +45,8 @@
 #include "types/TutorialEvent.h"
 #include "types/BGSMessage.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x141336580
 namespace ns_BGSGameScriptMenuEventHandler_lambda_3917b636_operator_call {
@@ -655,7 +657,7 @@ uint32_t GameScript_MenuEventHandler_ProcessEvent_TutorialEvent(uint8_t* self, c
     dispatchFunctor.passocMessage = &passocMessage;
     AutoLock lock((BSSpinLock*)(self + 0x70));
     GameScript_GetFromMapCallAndClear_lambda_b84938bd(self + 0x78, arEvent, dispatchFunctor);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_MenuEventHandler_ProcessEvent_TutorialEvent
 
@@ -1728,7 +1730,7 @@ int Object2::BGSGameScriptMenuEventHandler_lambda_f9f22f9d_operator_call(Object*
             BSScript_ICachedErrorMessage_dtor(&tmp);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_f9f22f9d_operator_call
 
@@ -2327,7 +2329,7 @@ int BGSGameScriptMenuEventHandler_lambda_f544f7e4_operator_call(Owner* self, voi
         const char* n = self->source->name;
         GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(*aspList, n ? n : "", "menu open/close events for", c, self->f0, self->f8, self->f10);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_f544f7e4_operator_call
 
@@ -2395,7 +2397,7 @@ int BGSGameScriptMenuEventHandler_lambda_ff8660c1_operator_call(RefHolder* apArg
             BSScript_ICachedErrorMessage_dtor(&frame.error);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_ff8660c1_operator_call
 
@@ -2420,7 +2422,7 @@ uint32_t BGSGameScriptMenuEventHandler_lambda_3a36554d_operator_call(char* self,
         char* value9 = value5 != 0 ? value5 : str_empty;
         GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(value8, value9, "tutorial event", result2, value7, value6, value3);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_3a36554d_operator_call
 
@@ -2934,7 +2936,7 @@ uint32_t BGSGameScriptMenuEventHandler_lambda_d8beac9d_operator_call(void* a_thi
 
         arbRemove = apList->table.empty();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_d8beac9d_operator_call
 
@@ -3349,7 +3351,7 @@ extern "C" int BSTArray_ForEach_lambda_fa07bce2(ObjectArray* array, void* functo
         } while (pBuffer != end);
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_fa07bce2
 

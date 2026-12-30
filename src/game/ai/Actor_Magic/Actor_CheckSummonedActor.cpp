@@ -301,7 +301,7 @@ struct CheckSummonedActorEffect
 
 BSContainer::ForEachResult CheckSummonedActorEffect_operator_call(CheckSummonedActorEffect* apVisitor, const ActiveEffectPtr& arEffect)
 {
-    if (arEffect.pPtr && EffectArchetypes::GetAssociatedFormType(static_cast<EffectArchetypes::ArchetypeID>(arEffect.pPtr->QEffectSetting()->eArchetype)) == static_cast<ENUM_FORM_ID>(0x2d)) {
+    if (arEffect.pPtr && EffectArchetypes::GetAssociatedFormType(static_cast<EffectArchetypes::ArchetypeID>(arEffect.pPtr->QEffectSetting()->eArchetype)) == NPC__ID) {
         ActorHandle_t hSummoned = arEffect.pPtr ? ActorHandle_t(static_cast<SummonCreatureEffect*>(arEffect.pPtr)->hCommandedActor) : ActorHandle_t(BSUntypedPointerHandle_21_5_hNull);
         NiPointer<Actor> spSummoned;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hSummoned, spSummoned);

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "types/BSInputDeviceManager.h"
 #include "types/ControlMap.h"
+#include "enums/INPUT_DEVICE.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x140bc0bf0
 namespace Scaleform {
@@ -153,10 +155,10 @@ public:
 void RemapHandler::PerformInputProcessing(const InputEvent *apQueueHead) {
   const InputEvent *pEvent = apQueueHead;
   while (spMoviePtr && pEvent) {
-    if (pEvent->eEventType == 0) {
+    if (pEvent->eEventType == IET_BUTTON) {
       const ButtonEvent *pButton = static_cast<const ButtonEvent *>(pEvent);
-      if (((BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && pButton->eDeviceType == 2) ||
-           (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && (unsigned int)pButton->eDeviceType <= 1)) &&
+      if (((BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && pButton->eDeviceType == ID_GAMEPAD) ||
+           (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && (unsigned int)pButton->eDeviceType <= ID_MOUSE)) &&
           pButton->fValue == 0.0f && pButton->fHeldDownSecs >= 0.0f) {
         BSFixedString remapEventName(strRemapEventName);
         bool bRemapped = false;

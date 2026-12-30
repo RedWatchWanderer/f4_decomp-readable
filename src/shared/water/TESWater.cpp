@@ -67,6 +67,7 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/BSWaterShaderMaterial.h"
 #include "types/BSShaderMaterial.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1407db450
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4296,7 +4297,7 @@ uint32_t DoMoveWater(SceneObject* apGeometry)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoMoveWater
 
@@ -5456,7 +5457,7 @@ extern "C" int DoAddWater_operator_call(Cls* self, Obj* apAVObject)
                 uint8_t b18 = self->unk18;
                 void* rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
                 TESWaterSystem_AddWater(rcx, rdi, r8, xmm3, rax, b18, b19);
-                return 0;
+                return BSVisit::Continue;
             }
         }
     } else {
@@ -5473,7 +5474,7 @@ extern "C" int DoAddWater_operator_call(Cls* self, Obj* apAVObject)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoAddWater_operator_call
 
@@ -5514,7 +5515,7 @@ uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t apAVObject)
     if (!(callResult1 == 0)) {
         const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
         const uint64_t callResult2 = TESWaterSystem_RemoveWater(value3, callResult1);
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apAVObject);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(apAVObject)->Invoke();
@@ -5523,9 +5524,9 @@ uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t apAVObject)
     if (!(static_cast<uint8_t>(callResult3) == 0)) {
         const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
         BGSWaterAudio_UnRegisterWaterAudioEmitter(value7, callResult2);
-        return 0;
+        return BSVisit::Continue;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoRemoveWater_operator_call
 

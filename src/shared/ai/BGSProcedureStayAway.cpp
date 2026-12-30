@@ -30,6 +30,7 @@
 #include "shared/BGSProcedureParamInfo.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/CustomActorPackageData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1400275f0
 namespace ns_BGSProcedureStayAway_lambda_3917b636_operator_call {
@@ -930,7 +931,7 @@ extern "C" void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void*);
 int BGSProcedureStayAway_lambda_0593fafb_operator_call(void** self)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_0593fafb_operator_call
 
@@ -940,7 +941,7 @@ extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*);
 int BGSProcedureStayAway_lambda_91a42b29_operator_call(void** self)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*self);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_91a42b29_operator_call
 
@@ -1133,7 +1134,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_29b9aa74_operator_call
 
@@ -1144,7 +1145,7 @@ extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*);
 int BGSProcedureStayAway_lambda_1158f7be_operator_call(void** a)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*(void**)*a);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_1158f7be_operator_call
 

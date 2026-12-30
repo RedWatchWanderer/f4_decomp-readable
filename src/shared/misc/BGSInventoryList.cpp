@@ -39,6 +39,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/ScrapHeap.h"
 #include "shared/Form.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401aafd0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -286,7 +287,7 @@ int Matcher::BGSInventoryList_CanUnequipObjectFunctor_operator_call(Group* arEqu
             }
             node = node->next;
         } while (keepGoing == 1);
-        return 0;
+        return BSContainer::Stop;
     }
     return keepGoing;
 }
@@ -1469,9 +1470,9 @@ extern "C" int BGSInventoryList_lambda_c1fb6ff5_operator_call(BGSInventoryList_l
     if (*arItem == value) {
         uint8_t* flag = self->unk08;
         BGSInventoryItem_SetEquipStateLocked(arItem, *flag);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryList_lambda_c1fb6ff5_operator_call
 
@@ -1496,7 +1497,7 @@ void BGSInventoryList_AddItem_Stack(unsigned __int64, unsigned __int64, unsigned
 unsigned int BGSInventoryList_lambda_b62d4203_operator_call(Object* apThis, unsigned __int64 arStack)
 {
 	BGSInventoryList_AddItem_Stack(apThis->u0, apThis->p8->u0, arStack, 0, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryList_lambda_b62d4203_operator_call
 
@@ -1512,7 +1513,7 @@ void BGSInventoryItem_InitLoadGame(void* object, void* target);
 int BGSInventoryList_lambda_3c52449b_operator_call(Node* object, void* arItem)
 {
     BGSInventoryItem_InitLoadGame(arItem, object->unknown000->unknown000);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryList_lambda_3c52449b_operator_call
 
@@ -1528,7 +1529,7 @@ void BGSInventoryItem_FinishLoadGame(void* target, void* value);
 int BGSInventoryList_lambda_e7988c4d_operator_call(void*** self, void* arItem)
 {
     BGSInventoryItem_FinishLoadGame(arItem, **self);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryList_lambda_e7988c4d_operator_call
 
@@ -1652,10 +1653,10 @@ int BGSInventoryList_lambda_338a4e1f_operator_call(Object3* apArg1, Object* apAr
             writeControl.m8 = 0x1; writeControl.m8_hi = 0x0;
             tmp3 = BSUntypedPointerHandle_21_5_hNull;
             BGSInventoryItem_FindAndWriteStackData(apArg2, &useTopStack, &writeControl, 0, &tmp3);
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1u;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryList_lambda_338a4e1f_operator_call
 
@@ -1726,7 +1727,7 @@ void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem* apItem, InventoryF
 __int64 BGSInventoryList_lambda_7e8b8629_operator_call(ModTorchTimerClosure* aClosure, BGSInventoryItem* apItem)
 {
     if (apItem->pObject == nullptr || apItem->pObject->cFormType != 34 || !BGSInventoryItem_IsEquipped_uint(apItem, false))
-        return 1;
+        return BSContainer::Continue;
 
     InventoryFunctors::HasExtraDataFunctor comparitor;
     comparitor.cExtraType = 39;
@@ -1745,7 +1746,7 @@ __int64 BGSInventoryList_lambda_7e8b8629_operator_call(ModTorchTimerClosure* aCl
     BGSInventoryItem_FindAndWriteStackData(apItem, &comparitor, &writeControl, false, &hMatchedOwner);
 
     *aClosure->fnewTime = writeControl.fTime;
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_BGSInventoryList_lambda_7e8b8629_operator_call
 
@@ -1875,9 +1876,9 @@ uint32_t UpdateMatchingPointer(const ConditionalPointerUpdate *capture,
                                void **arItem) {
   if (*arItem == *capture->expected) {
     BGSInventoryItem_Poison(arItem, *capture->value, *capture->flags);
-    return 0;
+    return BSContainer::Stop;
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryList_lambda_6bdac0a9_operator_call
 
@@ -1892,9 +1893,9 @@ extern "C" int BGSInventoryList_lambda_6314cda7_operator_call(void** self, void*
     if (*arItem == expected) {
         void* arg = *reinterpret_cast<void**>(self[1]);
         BGSInventoryItem_Enchant(arItem, arg);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryList_lambda_6314cda7_operator_call
 
@@ -1987,9 +1988,9 @@ uint32_t BGSInventoryList_lambda_90944fee_operator_call(uint64_t self, uint64_t 
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         outputValue1 = value4;
         BGSInventoryItem_FindAndWriteStackData(arItem, value6, value5, 0, reinterpret_cast<uintptr_t>(&outputValue1));
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryList_lambda_90944fee_operator_call
 
@@ -2031,7 +2032,7 @@ uint64_t BGSInventoryList_lambda_e03788c3_operator_call(uint64_t *self,int64_t *
 
   }
 
-  return 1;
+  return BSContainer::Continue;
 
 }
 }   // namespace ns_BGSInventoryList_lambda_e03788c3_operator_call
@@ -2754,7 +2755,7 @@ uint32_t ElementArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_l
     {
         BGSInventoryItem_InitLoadGame(element, functor->callback->function);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3c52449b
 
@@ -3906,7 +3907,7 @@ uint32_t ElementArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_l
     {
         BGSInventoryItem_FinishLoadGame(element, functor->callback->function);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e7988c4d
 
@@ -4088,7 +4089,7 @@ int Holder::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_SaveGameFunc
     Elem* last = end();
     for (; it != last; ++it)
         it->BGSInventoryItem_SaveGame(*functor);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_SaveGameFunctor
 
@@ -4252,7 +4253,7 @@ uint32_t BGSInventoryItem::ForEachStack(const Functor& arFunctor) const
         BGSInventoryList_AddItem_Stack(arFunctor.m0, *arFunctor.m8, stack, 0, pCount);
         stack = stack->m10;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_b62d4203
 

@@ -61,6 +61,10 @@
 #include "types/HUDModeInitParams.h"
 #include "AIProcess.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bd3a50
 namespace ns_VATSMenu_ctor {
@@ -1500,7 +1504,7 @@ void VatsMenuObj::CollectTargetableParts() {
         lambda_eef387d645cbda73c6cac67e00eaf5b4 collector = {this, brestricted, ptargetActor,
                                                              sptarget3D};
         if (bMeleeAttacking) {
-          if (BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, 1))
+          if (BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, BGSBodyPartDefs::LIMB_HEAD_1))
             collector(*part);
         }
         parts->ForEachPart(collector);
@@ -1697,7 +1701,7 @@ void VatsMenuObj::RefreshActionPointMeter() {
     BSTSingletonSDMBase_pinstanceS_FavoritesManager->canAttack = ap > fVATSAPCostStimpak_uValue_str;
   }
   UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-  UIMessageQueue_AddMessage_HUDActionPointData(queue, InterfaceStrings_QHUDMenu(), 0, &phudData);
+  UIMessageQueue_AddMessage_HUDActionPointData(queue, InterfaceStrings_QHUDMenu(), UIMT_UPDATE, &phudData);
   delete phudData;
 }
 } // namespace VATSMenuPrivate
@@ -2032,7 +2036,7 @@ int ElementArray::BSTArray_ForEach_lambda_2136b742()
     Iterator last = end();
     for (; it != last; ++it.ptr)
         VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_VATS);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_2136b742
 
@@ -3300,7 +3304,7 @@ int BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent(ValueSource* self, Valu
     } else {
         target->ProcessEvent(ValueEvent(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent
 

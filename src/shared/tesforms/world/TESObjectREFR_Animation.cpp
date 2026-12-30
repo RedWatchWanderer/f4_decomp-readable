@@ -52,6 +52,7 @@
 #include "types/BIPOBJECT.h"
 #include "types/ExtraAnimGraphManager.h"
 #include "BSReadWriteLock.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140430510
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -1768,7 +1769,7 @@ extern "C" int TESObjectREFR_Animation_lambda_89ccc007_operator_call(Cls* self, 
         void** vtbl = *reinterpret_cast<void***>(rcx3);
         reinterpret_cast<void(*)(void*)>(vtbl[0x14])(rcx3);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_Animation_lambda_89ccc007_operator_call
 

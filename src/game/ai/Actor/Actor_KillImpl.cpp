@@ -11,6 +11,11 @@
 #include <DirectXMath.h>
 #include "NiAVObject.h"
 #include "types/BGSAction.h"
+#include "enums/COL_LAYER.h"
+#include "enums/GamePlayFormulas.h"
+#include "enums/MagicSystem.h"
+#include "hknpCollisionTypes.h"
+#include "types/SpecialRefMetaData.h"
 
 class Actor;
 class TESObjectREFR;
@@ -743,7 +748,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 }
                 if (proxy || (damage > 0 && GamePlayFormulas_ShouldRewardExperienceForKill(damage, AVOwner()->GetPermanentValue(Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8))))) {
                     short level = TESNPC_GetXPValue(Member<void*>(this, 0xe0), ExtraDataList_GetInstanceData(Member<void*>(this, 0x100)));
-                    float freward = GamePlayFormulas_GetExperienceReward(0, PlayerCharacter_GetDifficultyLevel(pPlayer_2), static_cast<float>(level));
+                    float freward = GamePlayFormulas_GetExperienceReward(GamePlayFormulas::EA_KILL_NPC, PlayerCharacter_GetDifficultyLevel(pPlayer_2), static_cast<float>(level));
                     if (originalAttacker == TESObjectREFR_pPlayerRefr) {
                         Item victim;
                         BGSObjectInstance_ctor_TESForm(&victim, this, 0);
@@ -872,10 +877,10 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         state->SetMode(0);
         void* left = Member<void*>(this, 0x3e8);
         void* equipMgr1 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-        ActorEquipManager_UnequipSpell_BGSEquipSlot(equipMgr1, this, left, Actor_GetMagicEquipSlot(this, 0));
+        ActorEquipManager_UnequipSpell_BGSEquipSlot(equipMgr1, this, left, Actor_GetMagicEquipSlot(this, MagicSystem::LEFT_HAND));
         void* right = Member<void*>(this, 0x3f0);
         void* equipMgr2 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-        ActorEquipManager_UnequipSpell_BGSEquipSlot(equipMgr2, this, right, Actor_GetMagicEquipSlot(this, 1));
+        ActorEquipManager_UnequipSpell_BGSEquipSlot(equipMgr2, this, right, Actor_GetMagicEquipSlot(this, MagicSystem::RIGHT_HAND));
         if (HasBit(uiFlags, 0x800u)) Actor_ClearCachedFactionFightReaction_bool(pPlayer_2, true);
         uiFlags &= ~0x800u;
         if (CurrentProcess()) {
@@ -887,7 +892,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         void* base = ExtraDataList_GetLevCreaOriginalBase(Member<void*>(this, 0x100));
         TES_AddDeadCount(tes_2, base ? base : Member<void*>(this, 0xe0), 1);
         if (TESObjectREFR_HasLocationRefType(this, false)) {
-            BGSLocation_SetRefMetaDataFlag(Member<unsigned>(this, 0x14), 0, true);
+            BGSLocation_SetRefMetaDataFlag(Member<unsigned>(this, 0x14), SpecialRefMetaData::DEAD, true);
             if (Member<void*>(this, 0x2f8) && !Member<bool>(Member<void*>(this, 0x2f8), 0x134) && BGSLocation_IsBoss(this))
                 BGSLocation_CheckLocationCleared(Member<void*>(this, 0x2f8), false, true);
         }
@@ -925,7 +930,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 void* cell = Member<void*>(this, 0xb8);
                 void* setWorldFunc = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
                 WorldLock worldLock(setWorldFunc);
-                bhkUtilFunctions_SetLayer(character, 32);
+                bhkUtilFunctions_SetLayer(character, L_DEADBIP);
                 unsigned movement = (State() >> 21) & 15;
                 bool inTransition = movement - 5 <= 1;
                 if (!played && (movement == 0 || movement == 7 || inTransition)) {
@@ -973,7 +978,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                         TESHavokUtilities_NotifyReferenceOfDynamicMovement(this, true);
                         RagdollSetup update;
                         NiAVObject_Update(character, &update);
-                        bhkWorld_SetMotion(character, 1, true, true, true);
+                        bhkWorld_SetMotion(character, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
                     }
                     bool applyImpulse = CurrentProcess() ? AIProcess_GetAllowDeathForce(CurrentProcess()) : true;
                     if (GetProcessLevel() == 0 && applyImpulse) {

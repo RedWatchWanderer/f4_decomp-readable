@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "types/hknpCharacterState.h"
 
 // @f4 0x141e15580
 struct bhkCharacterStateJumping
@@ -24,7 +25,7 @@ class bhkCharacterStateJumping;
 
 unsigned int bhkCharacterStateJumping_getType(const bhkCharacterStateJumping*)
 {
-    return 0x1u;
+    return hknpCharacterState::HK_CHARACTER_JUMPING;
 }
 
 // @f4 0x141e157b0

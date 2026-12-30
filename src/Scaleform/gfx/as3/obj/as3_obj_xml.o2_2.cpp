@@ -12,6 +12,7 @@
 #include "shared/Local.h"
 #include "shared/RefObj.h"
 #include "shared/Container.h"
+#include "enums/Scaleform_GFx_AS3.h"
 
 // @f4 0x142183030
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_Compare {
@@ -4184,12 +4185,12 @@ struct XML
 int Scaleform_GFx_AS3_Instances_fl_XML_EqualsInternal(XML* a, XML* other)
 {
     if (a == other)
-        return 1;
+        return Scaleform::GFx::AS3::true3;
 
     int bKind = other->unkd0();
     int aKind = a->unkd0();
     if (aKind != bKind)
-        return 2;
+        return Scaleform::GFx::AS3::false3;
 
     return a->field40 != other->field40 ? 2 : 0;
 }

@@ -15,6 +15,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/NiTimeController.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402fdd10
 namespace ns_BGSStaticCollection_CreateClone {
@@ -797,6 +798,6 @@ int CombineLambda::BGSStaticCollection_lambda_2e21cd35_operator_call(bhkNPCollis
         spNode->m_kLocal.m_fScale = fabsf(kWorld.m_fScale);
         new (pNodes->BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Reserve()) NiPointer<NiNode>(spNode);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStaticCollection_lambda_2e21cd35_operator_call

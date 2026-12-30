@@ -63,6 +63,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/PathingCell.h"
 #include "types/MovementMessageBlocked.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140768510
 namespace ns_Pathing_GetSelectedDebugRef {
@@ -3567,7 +3568,7 @@ int NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena(NavmeshCollector
     if (!aspNavmesh->IsDeleted()) {
         collector.arena->Add(BSTSmartPointer<BSNavmesh>(aspNavmesh));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena
 

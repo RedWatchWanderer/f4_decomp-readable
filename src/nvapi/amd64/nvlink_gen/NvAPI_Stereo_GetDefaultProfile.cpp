@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "enums/_NvAPI_Status.h"
 
 extern int32_t g_module_numApiInUse[];
 
@@ -40,7 +41,7 @@ int NvAPI_Stereo_GetDefaultProfile(unsigned long cbSizeIn, void* szProfileName, 
     if (nvapi_vtbl_511 == 0)
     {
         --g_module_numApiInUse[frame.nvapiModuleId];
-        return -3;
+        return NVAPI_NO_IMPLEMENTATION;
     }
 
     frame.cast = nvapi_vtbl_511;

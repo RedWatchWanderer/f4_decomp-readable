@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "shared/FixedString.h"
 #include "NiAVObject.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x140b67cc0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -301,7 +302,7 @@ void BSUserContent::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
 
         SomeObj manifestFile;
         BSSystemFileStorage_ctor(&manifestFile,
-                     static_cast<const char*>(BSFixedString_QString(&strmanifestName)), 0, 0);
+                     static_cast<const char*>(BSFixedString_QString(&strmanifestName)), BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
         if (BSSystemFileStorage_IsGood(&manifestFile)) {
             SetTrue(newObject, "downloaded");
             ScrapArray pluginFiles;

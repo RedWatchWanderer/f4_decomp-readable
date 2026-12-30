@@ -7,6 +7,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/hknpShapeSignals.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141870000
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -402,7 +403,7 @@ bool hknpConvexShapeUtil::getClosestPoints(
   {
     hknpCollisionResult result;
     result.m_fraction = distance.getReal();
-    result.m_queryType = 4;
+    result.m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
     result.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld,
                                          position);
     result.m_normal._setRotatedDir(
@@ -552,7 +553,7 @@ bool hknpConvexShapeUtil::getClosestPointsUsingConvexHull(
   result.m_position.setZero();
   result.m_normal.setZero();
   result.m_fraction = distance.getReal();
-  result.m_queryType = 4;
+  result.m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
   result.m_hitResult = 0;
   result.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld,
                                        position);

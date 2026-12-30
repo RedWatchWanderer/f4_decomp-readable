@@ -19,6 +19,7 @@
 #include "types/TESRegionPointList.h"
 #include "types/TESWeather.h"
 #include "types/TESRegion.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x14028ad10
 namespace ns_TESRegion_ctor {
@@ -1140,7 +1141,7 @@ extern "C" void* TESRegion_GetWeatherOfType(const TESRegion* self, unsigned int 
 {
     void* p = self->pDataList;
     if (p != nullptr) {
-        void* obj = TESRegionDataList_Find(p, 3);
+        void* obj = TESRegionDataList_Find(p, REGION_DATA_WEATHER_ID);
         void* result = RTDynamicCast(obj, nullptr, &TESRegionData_RTTI_Type_Descriptor, &TESRegionDataWeather_RTTI_Type_Descriptor, 0);
         if (result != nullptr) {
             return TESWeatherList_GetWeatherOfType(reinterpret_cast<uint8_t*>(result) + 0x10, auiFlagNum);
@@ -1175,7 +1176,7 @@ struct TESRegion {
 // Selects the candidate when the type-3 entry accepts it, else that entry's default.
 void TESRegion::TESRegion_SetCurrentWeather(TESWeather* apWeather) {
     if (pDataList) {
-        ListEntry* entry = TESRegionDataList_Find(pDataList, 3);
+        ListEntry* entry = TESRegionDataList_Find(pDataList, REGION_DATA_WEATHER_ID);
         if (entry && TESWeatherList_UsesWeather(entry->data, apWeather)) {
             pCurrentWeather = apWeather;
             return;
@@ -1183,7 +1184,7 @@ void TESRegion::TESRegion_SetCurrentWeather(TESWeather* apWeather) {
     }
     void* result = 0;
     if (pDataList) {
-        ListEntry* entry = TESRegionDataList_Find(pDataList, 3);
+        ListEntry* entry = TESRegionDataList_Find(pDataList, REGION_DATA_WEATHER_ID);
         if (entry) {
             result = TESWeatherList_GetRandomWeather(entry->data);
         }
@@ -1216,7 +1217,7 @@ void* TESRegion::TESRegion_SelectWeather()
 {
     if (pDataList)
     {
-        Inner* inner = TESRegionDataList_Find(pDataList, 3);
+        Inner* inner = TESRegionDataList_Find(pDataList, REGION_DATA_WEATHER_ID);
         if (inner)
             return TESWeatherList_GetRandomWeather(inner->sub);
     }
@@ -1234,7 +1235,7 @@ extern "C" bool TESRegion_UsesWeather(const TESRegion* self, void* apWeather)
 {
     void* obj = self->pDataList;
     if (obj != nullptr) {
-        void* result = TESRegionDataList_Find(obj, 3);
+        void* result = TESRegionDataList_Find(obj, REGION_DATA_WEATHER_ID);
         if (result != nullptr) {
             return TESWeatherList_UsesWeather(reinterpret_cast<uint8_t*>(result) + 0x10, apWeather);
         }

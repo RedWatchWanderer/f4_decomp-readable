@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include <new>
+#include "enums/BSContainer.h"
 
 // @f4 0x1412e8980
 namespace ns_GameScript_Internal_BroadcastEventManager_DropAllRunningData {
@@ -554,6 +555,6 @@ int List::BSTArray_ForEach_lambda_0f4e478a(Context* functor)
         ScopedMemoryContext scope(0x12);
         functor->handler->Process(it, functor->a, functor->b, functor->c);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_0f4e478a

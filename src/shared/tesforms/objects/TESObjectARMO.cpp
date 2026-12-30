@@ -39,6 +39,8 @@
 #include "types/TESObjectARMA.h"
 #include "types/BGSMaterialSwap.h"
 #include "shared/BGSLocalizedString.h"
+#include "enums/BGSMod_Filter.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140330b60
 namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
@@ -132,7 +134,7 @@ uint32_t Callback::TESObjectARMO_lambda_8070c6ed_operator_call(void* a_key, Item
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectARMO_lambda_8070c6ed_operator_call
 
@@ -2983,7 +2985,7 @@ struct GetuiValue_Object
 bool GetuiValue_Object::GetuiValue(Value* arDest) const
 {
     uint32_t v = value;
-    arDest->eOP = 1;
+    arDest->eOP = BGSMod::Filter::OP_INT;
     arDest->uValue_f = v;
     return true;
 }
@@ -3192,7 +3194,7 @@ extern "C" uint8_t GetusRating(InstanceData* arData, Value* arDest)
 {
     uint16_t val = arData->unk54;
 
-    arDest->eOP = 1;
+    arDest->eOP = BGSMod::Filter::OP_INT;
     arDest->uValue_f = val;
 
     return 1;
@@ -3389,7 +3391,7 @@ struct GetfColorRemappingIndex_TESObjectARMO_Object
 bool GetfColorRemappingIndex_TESObjectARMO_Object::GetfColorRemappingIndex_TESObjectARMO(Value* arDest) const
 {
     float v = value;
-    arDest->eOP = 0;
+    arDest->eOP = BGSMod::Filter::OP_FLOAT;
     arDest->uValue_f = v;
     return true;
 }
@@ -3500,7 +3502,7 @@ int TESObjectARMO_lambda_cf880af0_operator_call(Object* object, Source* apMod, I
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectARMO_lambda_cf880af0_operator_call
 
@@ -3667,7 +3669,7 @@ uint32_t TESObjectARMO_lambda_f58185c5_operator_call(ConditionVisitor* visitor, 
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectARMO_lambda_f58185c5_operator_call
 
@@ -3738,7 +3740,7 @@ extern "C" int32_t TESObjectARMO_lambda_f59740d4_operator_call(TESObjectARMO_lam
         uint8_t val = *self->unk08;
         if (arMod[0xc5] != val)
         {
-            return 1;
+            return BSContainer::Continue;
         }
     }
 
@@ -3747,7 +3749,7 @@ extern "C" int32_t TESObjectARMO_lambda_f59740d4_operator_call(TESObjectARMO_lam
     BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(arMod + 0x88, self->unk20);
     *self->unk10 = nullptr;
     *self->unk18 = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectARMO_lambda_f59740d4_operator_call
 
@@ -3800,26 +3802,26 @@ extern void BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(WorkSection* sec
 int TESObjectARMO_lambda_42a667ec_operator_call(WorkerContext* context, WorkItem* arMod, WorkRequest* arData)
 {
     if (arData->skip)
-        return 1;
+        return BSContainer::Continue;
 
     if (*context->active)
     {
         const bool selected = ((arMod->flags >> 7) & 1) != 0;
         if (selected)
-            return 1;
+            return BSContainer::Continue;
     }
 
     uint8_t priority = arData->priority;
     WorkState* state = context->state;
     if (*state->inUse && arMod->ownerId != *state->ownerId)
-        return 1;
+        return BSContainer::Continue;
 
     *state->current = arMod;
     *state->state = priority;
     BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(&arMod->section, state->context);
     *state->current = 0;
     *state->state = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectARMO_lambda_42a667ec_operator_call
 
@@ -3894,7 +3896,7 @@ int TESObjectARMO_lambda_714ba34b_operator_call(void** object, uint32_t* arData)
     void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
     if (found != NULL)
         return TESObjectARMO_lambda_42a667ec_operator_call(*object, found, arData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectARMO_lambda_714ba34b_operator_call
 

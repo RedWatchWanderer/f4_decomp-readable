@@ -34,6 +34,8 @@
 #include "Actor.h"
 #include "fields/CombatBehaviorThread.h"
 #include "types/CombatBehaviorContextMagic.h"
+#include "enums/BSContainer.h"
+#include "types/MagicCaster.h"
 
 // @f4 0x14115e6c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1462,7 +1464,7 @@ void CombatBehaviorCastConcentrationSpell::Update()
         CombatBehaviorContextMagic* pContext = reinterpret_cast<CombatBehaviorContextMagic*>(
             pContextThread->Stack.pBuffer + pFrames[pThread->ContextPtr.uiStackIndex].uiOffset);
 
-        if ( pContext->pMagicCaster->eState == 0
+        if ( pContext->pMagicCaster->eState == MagicCaster::NO_SPELL
              || pContext->spCaster.m_pObject->CheckStopCast(pThread->pController->GetCombatController())
              || (pContext->spAimController.m_pObject != NULL
                  && !CombatProjectileAimController_CheckRange(pContext->spAimController.m_pObject))
@@ -3034,7 +3036,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

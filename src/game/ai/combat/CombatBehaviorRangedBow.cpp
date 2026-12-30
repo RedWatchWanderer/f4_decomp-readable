@@ -34,6 +34,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "AITimeStamp.h"
 #include "AITimer.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x141188350
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1996,7 +1997,7 @@ void CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextBow(Source*
     pcontextPtr.pair.first = count - 1;
     apThread->index = pcontextPtr.pair;
 
-    if (apThread->eStatus != 1)
+    if (apThread->eStatus != ::CombatBehaviorThread::FAILED)
         CombatBehaviorThread_Descend_uint(apThread, 0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextBow
@@ -2048,7 +2049,7 @@ extern "C" void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorC
     newContext.uiStackIndex = frameIndex;
     apThread->contextPtr = newContext;
 
-    if (apThread->eStatus != 1)
+    if (apThread->eStatus != ::CombatBehaviorThread::FAILED)
         CombatBehaviorThread_Descend_uint(apThread, 0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextBow

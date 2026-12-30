@@ -2552,7 +2552,7 @@ void* NiControllerSequence_ctor(NiControllerSequence* apArg1)
     apArg1->m_pkInterpArray = (void*)zero;
     apArg1->m_pkIDTagArray = (void*)zero;
     (&apArg1->m_spTextKeys)[0] = (void*)zero;
-    apArg1->m_eCycleType = 0;
+    apArg1->m_eCycleType = NiTimeController::LOOP;
     apArg1->m_fFrequency = 0x3f800000;
     apArg1->m_fBeginKeyTime = 0x7f7fffff;
     apArg1->m_fEndKeyTime = 0xff7fffff;

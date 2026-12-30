@@ -15,6 +15,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSGeometrySegmentData.h"
 #include "types/NiNode.h"
+#include "types/BGSTerrainNode.h"
 
 // @f4 0x1407c4e50
 namespace ns_BGSTerrainNode_ctor {
@@ -827,14 +828,14 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
     if (!abNodeVisibleLoose) {
       if (TreeHandle) {
         if (!(initialState & 1))
-          BGSTerrainNode_UnloadData(this, 4);
+          BGSTerrainNode_UnloadData(this, ::BGSTerrainNode::TREES);
         uiNodeState &= ~0xc00;
         uiNodeState |= 0x200;
         for (int i = 0; i < 4; ++i) {
           BGSTerrainNode *child =
               pChildren ? &pChildren[static_cast<unsigned>(i)] : 0;
           if (child)
-            BGSTerrainNode_UnloadDataRecurse(child, 4);
+            BGSTerrainNode_UnloadDataRecurse(child, ::BGSTerrainNode::TREES);
         }
       }
       return false;
@@ -881,14 +882,14 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
     else if (flag(initialState, 10)) {
       {
         if (!state(0))
-          BGSTerrainNode_UnloadData(this, 4);
+          BGSTerrainNode_UnloadData(this, ::BGSTerrainNode::TREES);
         uiNodeState &= ~0xc00;
         uiNodeState |= 0x200;
         for (int i = 0; i < 4; ++i) {
           BGSTerrainNode *child =
               pChildren ? &pChildren[static_cast<unsigned>(i)] : 0;
           if (child)
-            BGSTerrainNode_UnloadDataRecurse(child, 4);
+            BGSTerrainNode_UnloadDataRecurse(child, ::BGSTerrainNode::TREES);
         }
       }
       {

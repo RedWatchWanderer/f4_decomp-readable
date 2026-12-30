@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "shared/CombatBlackboardKey.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
 
 // @f4 0x141164e50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -533,8 +534,8 @@ bool CombatBehaviorContextMelee::CheckAttack(Actor &arAttacker, Actor &arTarget,
                            arAttackData.pAttackData, hasAngle ? fCombatAttackDirectionalStrikeAngleMult_uValue_str : fCombatAttackMovingStrikeAngleMult_uValue_str, 0, false)) {
           result = 12;
         } else {
-          NiPoint3 attackerLOSLocation(anticipatedAttackerLocation + CombatUtilities_GetTargetAttackOffset(&arAttacker, 3));
-          NiPoint3 targetLOSLocation(anticipatedTargetLocation + CombatUtilities_GetTargetAttackOffset(&arTarget, 3));
+          NiPoint3 attackerLOSLocation(anticipatedAttackerLocation + CombatUtilities_GetTargetAttackOffset(&arAttacker, ACTOR_LOS_LOCATION_TORSO));
+          NiPoint3 targetLOSLocation(anticipatedTargetLocation + CombatUtilities_GetTargetAttackOffset(&arTarget, ACTOR_LOS_LOCATION_TORSO));
           if (!CombatUtilities_CalculateMovementLOS_2(arAttacker, arTarget, attackerLOSLocation, targetLOSLocation, 0, 0, 0))
             result = 13;
         }

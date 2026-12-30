@@ -15,6 +15,7 @@
 #include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1427993c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1839,7 +1840,7 @@ int BSScript::ConvertPropertyGroup::BSScriptLinkerProcessor_lambda_d986a7f5_oper
             logger->PostWarning(message.base);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_d986a7f5_operator_call
 

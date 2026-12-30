@@ -18,6 +18,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpCollisionQuery.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401f9000
 uint64_t Workshop_GetSelectedWorkshopMenuNode(uint32_t, uint64_t);
@@ -89,7 +90,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Workshop_lambda_a75b792d_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1401f9380
@@ -100,7 +101,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int Workshop_lambda_8038b3df_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1401f93a0

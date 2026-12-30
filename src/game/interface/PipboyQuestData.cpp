@@ -33,6 +33,7 @@
 #include "types/PipboyThrottleManager.h"
 #include "types/BGSInstancedQuestObjective.h"
 #include "types/BGSQuestObjective.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c35000
 namespace ns_PipboyQuestData_lambda_3917b636_operator_call {
@@ -1142,7 +1143,7 @@ extern "C" int PipboyQuestData_lambda_4a972eba_operator_call(Alloc* self, void* 
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apObjectiveArray, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyQuestData_lambda_4a972eba_operator_call
 
@@ -1179,7 +1180,7 @@ uint32_t PipboyQuestData_lambda_4a972eba_helper_func_cdecl(char* parameter0, cha
         }
         MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(apObjectiveArray, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyQuestData_lambda_4a972eba_helper_func_cdecl
 

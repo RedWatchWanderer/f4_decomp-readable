@@ -29,6 +29,7 @@
 #include "NiAVObject.h"
 #include "types/BSInstanceTriShape.h"
 #include "types/ExtraDataList.h"
+#include "enums/ENUM_LOD_MULT.h"
 
 // @f4 0x14018f8e0
 namespace ns_BGSQueuedGrassModelHandles_AddRequest {
@@ -1689,7 +1690,7 @@ static __forceinline ErrorCode DemandModel(EntryDBBase *db, const ID &id, EntryH
 ErrorCode BGSGrassManagerDemandGrassModel(const ID &arID, EntryHandle &arHandle) {
   if (!(S22_BGSGrassManager & 1)) {
     S22_BGSGrassManager |= 1;
-    cellGrassArgs.eLODFadeMult = 0;
+    cellGrassArgs.eLODFadeMult = LOD_MULT_NONE;
     cellGrassArgs.uiLoadLevel = 3;
     cellGrassArgs.flags = (cellGrassArgs.flags & 0xe0) | 0x20;
     atexit(atexit_anonymous_namespace_BGSGrassManagerDemandGrassModel_cellGrassArgs);

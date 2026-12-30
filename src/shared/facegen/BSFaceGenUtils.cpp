@@ -57,6 +57,8 @@
 #include "types/BGSHeadPart.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1406877b0
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
@@ -2944,7 +2946,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BSFaceGenUtils_lambda_c30c0002_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_c30c0002_operator_call
 
@@ -2995,7 +2997,7 @@ extern "C" int BSFaceGenUtils_lambda_08d64a4b_operator_call(BSFaceGenUtils_lambd
     void* inner = *self->unk00;
     BSFaceGenModelExtraData_SetBoneName(inner, *counter, reinterpret_cast<uint8_t*>(ptr) + 0x10);
     ++*self->unk08;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_08d64a4b_operator_call
 
@@ -3064,7 +3066,7 @@ struct Pair {
 int BSFaceGenUtils_lambda_a03f22cc_operator_call(const Pair* pair, Item* apHeadPart)
 {
     BSFaceGenUtils_PreparePreprocessedHeadPart(pair->first, pair->second, apHeadPart);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_a03f22cc_operator_call
 
@@ -3086,7 +3088,7 @@ struct Capture {
 int BSFaceGenUtils_lambda_b3677f8c_operator_call(const Capture* capture, Item* apHeadPart)
 {
     BSFaceGenUtils_PrepareHeadPart(capture->first, apHeadPart, capture->second, capture->flag);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_b3677f8c_operator_call
 
@@ -3119,7 +3121,7 @@ extern "C" int BSFaceGenUtils_lambda_6ec21535_operator_call(Cls* self, Cls_arg* 
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_6ec21535_operator_call
 
@@ -3142,7 +3144,7 @@ struct ItemVisitor
 int ItemVisitor::BSFaceGenUtils_lambda_ac249182_operator_call(Item* apHeadPart)
 {
     BSFaceGenUtils_PrepareHeadPartForShaders(owner, apHeadPart, first, second);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_ac249182_operator_call
 
@@ -3835,12 +3837,12 @@ uint32_t SkinNameVisitor::BSFaceGenUtils_lambda_801245ce_operator_call(SceneObje
 		matched = NamesEqual(apNode->name.BSFixedString_QString(), buffer);
 	}
 	if (!matched)
-		return 0;
+		return BSVisit::Continue;
 	ApplyParams params;
 	params.first = first;
 	params.second = second;
 	apNode->BSVisit_TraverseScenegraphNodes_lambda_0b47755c(params);
-	return 1;
+	return BSVisit::Stop;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_801245ce_operator_call
 
@@ -3856,7 +3858,7 @@ uint32_t BSFaceGenUtils_lambda_0b47755c_operator_call(uint64_t self, uint64_t ap
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     *reinterpret_cast<uint32_t*>(value1) = static_cast<uint32_t>(static_cast<uint64_t>(value3) + 0x1);
     BSFixedString_operator_assign(value4 + (static_cast<uint64_t>(value3) * 8), (apN + 16), value3, value1);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_0b47755c_operator_call
 
@@ -3883,7 +3885,7 @@ extern "C" int32_t BSFaceGenUtils_lambda_3c0bff4e_operator_call(void* arg, Owner
         NiObjectNET_RemoveExtraData(apGeometry, &bted);
         target->unk2c = 0x7FFFFFFF;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_3c0bff4e_operator_call
 
@@ -3897,15 +3899,15 @@ uint32_t BSFaceGenUtils_lambda_3c0bff4e_helper_func_cdecl(uint64_t apGeometry)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
     if (value1 == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x30);
     if ((value2 & 2) <= 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     NiObjectNET_RemoveExtraData(apGeometry, reinterpret_cast<uintptr_t>(bted));
     *reinterpret_cast<uint32_t*>(value1 + 0x2c) = 0x7fffffff;
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_3c0bff4e_helper_func_cdecl
 
@@ -3936,7 +3938,7 @@ int BSFaceGenUtils_lambda_1ff4ca40_operator_call(const Captures* a_captures, con
     void* root = *a_captures->root;
     void* first = a_captures->first;
     BSVisit_TraverseScenegraphNodes_lambda_801245ce(root, Visitor(arName, &first, a_captures->second));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_1ff4ca40_operator_call
 
@@ -4323,7 +4325,7 @@ uint32_t __fastcall Traverse(Ctx* ctx, Table* apRegion) {
         apRegion->ForEach(StackCtx(f0, f1, f2, f3, &apRegion));
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_d80d1d38_operator_call
 
@@ -4370,7 +4372,7 @@ uint32_t BSFaceGenUtils_lambda_47265ef1_operator_call(SkinWeightCapture* capture
         *capture->best = total;
         *capture->bestID = *reinterpret_cast<uint32_t*>(*capture->form + 0x88);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_47265ef1_operator_call
 
@@ -4786,7 +4788,7 @@ void TESNPC_RemoveHeadPart(unsigned __int64, unsigned __int64, unsigned int);
 unsigned int BSFaceGenUtils_lambda_a18f3f1b_operator_call(Object* apThis, unsigned __int64 apExtraPart)
 {
 	TESNPC_RemoveHeadPart(apThis->u0, apExtraPart, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_a18f3f1b_operator_call
 
@@ -4804,7 +4806,7 @@ void TESNPC_AddHeadPart(unsigned __int64, unsigned __int64, unsigned int, unsign
 unsigned int BSFaceGenUtils_lambda_0d841901_operator_call(Object* apThis, unsigned __int64 apExtraPart)
 {
 	TESNPC_AddHeadPart(apThis->u0, apExtraPart, 0, 0, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_0d841901_operator_call
 
@@ -5133,7 +5135,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_996bc586_operator_call
 
@@ -5145,7 +5147,7 @@ int BSFaceGenUtils_lambda_083d9e91_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_083d9e91_operator_call
 
@@ -5166,7 +5168,7 @@ int BSFaceGenUtils_lambda_6c626738_operator_call(TypeMatcher* matcher, Form** ar
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_6c626738_operator_call
 
@@ -5646,7 +5648,7 @@ uint32_t NodeArray::BSTArray_ForEach_AddHeadPartOnActorFunctor(NodeArray* functo
     Node** end = count == 0 ? 0 : items + count;
     for (; current != end; ++current)
         BSFaceGenUtils_AddHeadPartOnActor(*(void**)functor, *current);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_AddHeadPartOnActorFunctor
 
@@ -5835,7 +5837,7 @@ int Owner::BSTArray_ForEach_RemoveHeadPartOnActorFunctor(Object** functor)
             sink->BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(&args);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_RemoveHeadPartOnActorFunctor
 
@@ -5863,7 +5865,7 @@ int BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_0d841901(PtrArray*
     void** last = arr->end();
     for (; it != last; ++it)
         TESNPC_AddHeadPart(functor->obj, *it, 0, 0, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_0d841901
 
@@ -5920,7 +5922,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_08d64a4b(const
         BSFaceGenModelExtraData_SetBoneName(*functor.output, *functor.index, &(*entry)->instance);
         ++*functor.index;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_08d64a4b
 
@@ -6049,7 +6051,7 @@ int ItemList::BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_a18f3f1b
     void** last = end();
     for (; it != last; ++it)
         TESNPC_RemoveHeadPart(*functor, *it, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_a18f3f1b
 
@@ -6084,7 +6086,7 @@ uint32_t BSTArray_BGSHeadPart_BSScrapArrayAllocator_ForEach_lambda_ac249182(Entr
     {
         BSFaceGenUtils_PrepareHeadPartForShaders(functor->first, *element, functor->second, functor->third);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ForEach_lambda_ac249182
 
@@ -6117,7 +6119,7 @@ uint32_t Collection::BSTArray_BGSHeadPart_BSScrapArrayAllocator_ForEach_lambda_b
     void** end = count == 0 ? 0 : items + count;
     for (void** element = begin; element != end; ++element)
         BSFaceGenUtils_PrepareHeadPart(functor.unknown000, *element, functor.data, functor.flag);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ForEach_lambda_b3677f8c
 
@@ -6229,7 +6231,7 @@ int NiNode::NiNode_ForEachChild_lambda_6ec21535(void*** aFunctor)
             ++i;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_6ec21535
 
@@ -7963,7 +7965,7 @@ void BSFaceGenUtils_AddHeadPartOnActor(Target* target);
 int BSFaceGenUtils_AddHeadPartOnActorFunctor_operator_call(Target** slot)
 {
     BSFaceGenUtils_AddHeadPartOnActor(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_AddHeadPartOnActorFunctor_operator_call
 
@@ -8107,7 +8109,7 @@ extern "C" int BSFaceGenUtils_CopyToBackBufferFunctor_operator_call(uint8_t* sel
         void* result = reinterpret_cast<void*(*)(void*)>(vtable[0x50 / 8])(apGeometry);
         BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(saved, result);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_CopyToBackBufferFunctor_operator_call
 
@@ -8136,19 +8138,19 @@ uint32_t BSFaceGenUtils_DoUpdateBodyTint_operator_call(uint64_t arg1, uint64_t a
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
     if (value1 == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value1)->Invoke();
     if (callResult1 != reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
     if (value4 == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_45*>(value4)->Invoke();
     if (static_cast<uint32_t>(callResult2) != 5) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(value7);
@@ -8160,7 +8162,7 @@ uint32_t BSFaceGenUtils_DoUpdateBodyTint_operator_call(uint64_t arg1, uint64_t a
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(value7 + 0xc);
     *reinterpret_cast<uint32_t*>(value4 + 0xcc) = value14;
     BSShaderUtil_ClearRenderPasses(apGeometry);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_DoUpdateBodyTint_operator_call
 
@@ -8289,9 +8291,9 @@ int Handler::BSFaceGenUtils_RemoveHeadPartFromNodeFunctor_operator_call(Message*
     {
         context->Handle(node);
         TESNPC_RemoveHeadPart(target, owner, 0);
-        return 1;
+        return BSVisit::Stop;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_RemoveHeadPartFromNodeFunctor_operator_call
 
@@ -8323,7 +8325,7 @@ extern "C" int BSFaceGenUtils_RemoveHeadPartOnActorFunctor_operator_call(Cls* se
         args.unk10 = apPart;
         BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(rax, &args);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_RemoveHeadPartOnActorFunctor_operator_call
 
@@ -8377,7 +8379,7 @@ int BSFaceGenUtils_UpdateHairColorFunctor_operator_call(Vec3** self, Holder* apG
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_UpdateHairColorFunctor_operator_call
 

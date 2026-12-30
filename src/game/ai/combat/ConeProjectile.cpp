@@ -590,7 +590,7 @@ void ConeProjectile_Revert(ConeProjectile* this_, BGSLoadFormBuffer* apLoadGameB
 {
     Projectile_Revert(this_, apLoadGameBuffer);
 
-    this_->eImpactResult = 0;
+    this_->eImpactResult = ::ConeProjectile::IR_NONE;
     this_->fEnvironmentTimer = 0.0f;
     this_->fConeAngleTangent = 0.0f;
     this_->fInitialCollisionSphereRadius = 0.0f;

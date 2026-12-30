@@ -15,6 +15,7 @@
 #include "TESObjectREFR.h"
 #include "NiAVObject.h"
 #include "BSTEventSink.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140c1fd20
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -558,7 +559,7 @@ int BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent(ValueSource* self, Valu
     } else {
         target->ProcessEvent(ValueEvent(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent
 

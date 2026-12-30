@@ -6,6 +6,7 @@
 #include "ActorValue.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "enums/MagicSystem.h"
 
 class BSFixedStringCS {
 public:
@@ -336,7 +337,7 @@ void PipboyStatsData::AddEffect(const ActiveEffectPointer &arspEffect) {
         }
         {
             bool persistent =
-                arspEffect.pPtr->IsActive() && (arspEffect.pPtr->eCastingSource != 3 || duration > 0.0f ||
+                arspEffect.pPtr->IsActive() && (arspEffect.pPtr->eCastingSource != MagicSystem::INSTANT || duration > 0.0f ||
                                                 arspEffect.pPtr->QEffectSetting()->IsPersistent());
             void *mem = AllocateValue(sizeof(PipboyPrimitiveValue<bool>));
             PipboyValue *member = mem ? new (mem) PipboyPrimitiveValue<bool>(&reffectEntry, persistent) : 0;

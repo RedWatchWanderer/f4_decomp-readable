@@ -27,6 +27,7 @@
 #include "Actor.h"
 #include "types/CustomActorPackageData.h"
 #include "types/BGSVisitProceduresInitActorLocation.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406e8250
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1154,7 +1155,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureLockUnlock_lambda_b5a7b34a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureLockUnlock_lambda_b5a7b34a_operator_call
 
@@ -1167,7 +1168,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureLockUnlock_lambda_9fb07f3e_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureLockUnlock_lambda_9fb07f3e_operator_call
 
@@ -1362,7 +1363,7 @@ int BGSProcedureLockUnlock_lambda_7bd1ead6_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureLockUnlock_lambda_7bd1ead6_operator_call
 
@@ -1374,7 +1375,7 @@ int BGSProcedureLockUnlock_lambda_af82ce8b_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureLockUnlock_lambda_af82ce8b_operator_call
 
@@ -1395,7 +1396,7 @@ int BGSProcedureLockUnlock_lambda_a3e61ed0_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureLockUnlock_lambda_a3e61ed0_operator_call
 

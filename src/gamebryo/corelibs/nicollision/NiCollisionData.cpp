@@ -637,7 +637,7 @@ int NiCollisionData::NiCollisionData_FindCollisionProcessing(Intersect* kIntr, u
     int res2 = 0;
     bool run = true;
 
-    if (!m_bAuxCallbacks && (ePropagationMode1 <= 1 || ePropagationMode2 <= 1)) {
+    if (!m_bAuxCallbacks && (ePropagationMode1 <= ::NiCollisionData::PROPAGATE_ON_FAILURE || ePropagationMode2 <= ::NiCollisionData::PROPAGATE_ON_FAILURE)) {
         run = false;
     } else {
         if (kIntr->pkObj0) {
@@ -727,7 +727,7 @@ struct NiCollisionData {
 // src: reasoned; 1 when forced or when both counts exceed 1. Name unknown.
 int NiCollisionData::TestCollisionProcessing(unsigned int ePropagationMode1, unsigned int ePropagationMode2) const
 {
-    return m_bAuxCallbacks || (ePropagationMode1 > 1 && ePropagationMode2 > 1);
+    return m_bAuxCallbacks || (ePropagationMode1 > ::NiCollisionData::PROPAGATE_ON_FAILURE && ePropagationMode2 > ::NiCollisionData::PROPAGATE_ON_FAILURE);
 }
 }   // namespace ns_NiCollisionData_TestCollisionProcessing
 
@@ -1022,8 +1022,8 @@ NiCollisionData* NiCollisionData_ctor(NiCollisionData* pThis)
     pThis->m_pfnCollideCallback = nullptr;
     pThis->m_pvCollideCallbackData = nullptr;
     pThis->m_bAuxCallbacks = false;
-    pThis->m_ePropagationMode = 2;
-    pThis->m_eCollisionMode = 3;
+    pThis->m_ePropagationMode = ::NiCollisionData::PROPAGATE_ALWAYS;
+    pThis->m_eCollisionMode = ::NiCollisionData::NOTEST;
     return pThis;
 }
 }   // namespace ns_NiCollisionData_ctor

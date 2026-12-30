@@ -12,6 +12,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RefCounted.h"
 #include "types/BINKTEXTURESET.h"
+#include "enums/ProcessResult.h"
 
 // @f4 0x140d307b0
 namespace ns_BSTArray_MoveItems_DeferredDeleter {
@@ -1158,7 +1159,7 @@ void BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(void*, void*, void*
 int DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow(void* apArg1, void* aItem, void* arProcessedItem)
 {
     BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(arProcessedItem, aItem, arProcessedItem);
-    return 0;
+    return Success;
 }
 }   // namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow
 

@@ -1,5 +1,6 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "types/BSIMusicTrack.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 inline bool BSSpinLock::TryLock() {
@@ -71,15 +72,15 @@ void Update() {
     if (MusicQueue.count.size)
       next = MusicQueue.Items()[0];
     if (next != pCurrent_2) {
-      bool bduckCurrent = pCurrent_2->eTypeStatus == 2;
+      bool bduckCurrent = pCurrent_2->eTypeStatus == BSIMusicTrack::MS_PAUSED;
       bool duck = next->IsFlagSet(5);
       if (duck)
         pCurrent_2->Duck(next->usDucksOtherMusicBy);
       else {
-        if (pCurrent_2->eTypeStatus != 3 && pCurrent_2->eTypeStatus != 4)
+        if (pCurrent_2->eTypeStatus != BSIMusicTrack::MS_FINISHING && pCurrent_2->eTypeStatus != BSIMusicTrack::MS_FINISHED)
           pCurrent_2->DoFinish(next->IsFlagSet(1));
       }
-      if (!duck && pCurrent_2->eTypeStatus != 4)
+      if (!duck && pCurrent_2->eTypeStatus != BSIMusicTrack::MS_FINISHED)
         goto update;
       if (pCurrent_2->IsFlagSet(4)) {
         pCurrent_2->uiFlags &= ~16u;
@@ -91,14 +92,14 @@ void Update() {
         }
       }
       pCurrent_2 = next;
-      if (pCurrent_2->eTypeStatus != 1) {
+      if (pCurrent_2->eTypeStatus != BSIMusicTrack::MS_PLAYING) {
         pCurrent_2->DoPrepare();
         pCurrent_2->DoPlay();
       }
       pCurrent_2->ClearDucking();
       if (bduckCurrent)
         pCurrent_2->DoPause();
-    } else if (pCurrent_2->eTypeStatus == 4 && pCurrent_2->IsFlagSet(4)) {
+    } else if (pCurrent_2->eTypeStatus == BSIMusicTrack::MS_FINISHED && pCurrent_2->IsFlagSet(4)) {
       pCurrent_2->uiFlags &= ~16u;
       for (unsigned i = 0; i < MusicQueue.count.size; ++i) {
         if (MusicQueue.Items()[i] == pCurrent_2) {
@@ -107,7 +108,7 @@ void Update() {
         }
       }
       pCurrent_2 = &NoMusicType;
-    } else if (pCurrent_2->eTypeStatus == 0)
+    } else if (pCurrent_2->eTypeStatus == BSIMusicTrack::MS_INACTIVE)
       pCurrent_2->DoPlay();
   update:
     pCurrent_2->DoUpdate();

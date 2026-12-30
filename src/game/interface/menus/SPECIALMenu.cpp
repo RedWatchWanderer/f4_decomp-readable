@@ -18,6 +18,7 @@
 #include "types/ControlMap.h"
 #include "types/TESFullName.h"
 #include "BSFixedString.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bb85b0
 namespace ns_SPECIALMenu_lambda_3917b636_operator_call {
@@ -1014,7 +1015,7 @@ void UIMessageQueue_AddMessage(void*, void*, int);
 void nsSPECIALMenu_ShowMenu()
 {
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QSPECIALMenu(), 1);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QSPECIALMenu(), UIMT_SHOW);
 }
 
 // @f4 0x140bba890

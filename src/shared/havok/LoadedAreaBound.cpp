@@ -39,6 +39,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hkCommand.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406364b0
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
@@ -970,7 +971,7 @@ int ItemVisitor::LoadedAreaBound_lambda_218a6d93_operator_call(Item* const& entr
             state->maxValue = (scaled > state->maxValue) ? scaled : state->maxValue;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LoadedAreaBound_lambda_218a6d93_operator_call
 
@@ -1171,7 +1172,7 @@ int32_t BSTArray_ForEach_GridCellArray(ElementArray* self, StateHolder* functor)
         end = self->m_pData + self->m_uCount;
 
     if (begin == end)
-        return 1;
+        return BSContainer::Continue;
 
     for (Element* position = begin; position != end; ++position)
     {
@@ -1194,7 +1195,7 @@ int32_t BSTArray_ForEach_GridCellArray(ElementArray* self, StateHolder* functor)
         }
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_GridCellArray
 

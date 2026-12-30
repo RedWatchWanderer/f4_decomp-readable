@@ -55,6 +55,10 @@
 #include "types/BSAudioManager.h"
 #include "types/BSPathingGoal.h"
 #include "types/BGSProcessContext.h"
+#include "enums/ACQUIRE_TYPE.h"
+#include "enums/BSContainer.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 // @f4 0x140e27ec0
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -4993,7 +4997,7 @@ checkInventory:
             if (!CurrentPackage.pPackage->IsActorAtLocation(apActor, false, -1.0f, false)
                 && CurrentPackage.pPackage->PackData.cPackType == 3)
                 SetProcedureIndexRunning(0);
-            else if (CurrentPackage.pPackage->ePROCEDURE_TYPE == 24 && !CurrentPackage.pPackage->packSched.PSData.iDuration)
+            else if (CurrentPackage.pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC && !CurrentPackage.pPackage->packSched.PSData.iDuration)
                 AddToProcedureIndexRunning(apActor, 2);
             else
                 AddToProcedureIndexRunning(apActor, 1);
@@ -5002,7 +5006,7 @@ checkInventory:
         } else if (apActor->GetCurrentProcessType() >= 2)
             ProcessActivate_Low(apActor, true);
     } else {
-        if (CurrentPackage.pPackage->ePROCEDURE_TYPE == 24)
+        if (CurrentPackage.pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
             AddToProcedureIndexRunning(apActor, 2);
         else
             AddToProcedureIndexRunning(apActor, 1);
@@ -5198,7 +5202,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int AIProcess_lambda_1afc758d_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_lambda_1afc758d_operator_call
 
@@ -5211,7 +5215,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int AIProcess_lambda_dfdc824d_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_lambda_dfdc824d_operator_call
 
@@ -5654,7 +5658,7 @@ extern "C" int AIProcess_lambda_0eda5ac6_operator_call(void* self, Cls* arEquipp
         local.b = v;
         AIProcess_NotifyInventoryEvent(rdi, &local);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_lambda_0eda5ac6_operator_call
 
@@ -5775,7 +5779,7 @@ int AIProcess_lambda_406ffd19_operator_call(TypeMatcher* matcher, Form** arEquip
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_lambda_406ffd19_operator_call
 
@@ -5787,7 +5791,7 @@ int AIProcess_lambda_bbf1542e_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_lambda_bbf1542e_operator_call
 
@@ -6283,7 +6287,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0eda5ac6(EntryArr
             AIProcess_NotifyInventoryEvent(ctx, &req);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0eda5ac6
 
@@ -6659,7 +6663,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -7077,7 +7081,7 @@ EvaluateForAcquire_Results* EvaluateForAcquire_Results_ctor(EvaluateForAcquire_R
 {
 	apThis->pActor = 0;
 	apThis->pProcess = 0;
-	apThis->eFormType = 0;
+	apThis->eFormType = POTYPE_NONE;
 	apThis->pObjecttoAcquire = 0;
 	apThis->pFactionToAcquire = 0;
 	apThis->resultsA_pScrapHeap = 0;
@@ -7111,7 +7115,7 @@ void BSTArrayBase_ctor(void*);
 EvaluateGenericLocation_Results* EvaluateGenericLocation_Results_ctor(EvaluateGenericLocation_Results* apThis)
 {
 	apThis->pActor = 0;
-	apThis->ePackageObjectType = 0;
+	apThis->ePackageObjectType = POTYPE_NONE;
 	apThis->resultsA_pScrapHeap = 0;
 	apThis->resultsA_pBuffer = 0;
 	apThis->resultsA_uiAllocSize = 0;
@@ -7364,7 +7368,7 @@ uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper* self, BGSInventoryItem*
     if (!(r->objectType && TESPackage_FormMatchesPackageObjectType(arItem->pObject, r->objectType)) &&
         !(self->pResults->pForm && self->pResults->pForm == arItem->pObject) &&
         (self->pResults->objectType || self->pResults->pForm))
-        return 1;
+        return BSContainer::Continue;
 
     ObjectstoAcquire objectToAcquire;
     objectToAcquire.spExtra = 0;
@@ -7372,7 +7376,7 @@ uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper* self, BGSInventoryItem*
     objectToAcquire.bSteal = 0;
     objectToAcquire.bKill = 0;
     objectToAcquire.iWantValue = 0x7fffffff;
-    objectToAcquire.eType = 2;
+    objectToAcquire.eType = ACQUIRE_TYPE_NOOWNED_CONTAINER;
     objectToAcquire.hRef = self->hRef;
     objectToAcquire.iamount = BGSInventoryItem_SumStackCounts(arItem);
     if (ExtraDataList* p = arItem->spStackData->pRecord)
@@ -7392,7 +7396,7 @@ uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper* self, BGSInventoryItem*
             ((LocalMemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(q2, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcessPriv_AddIfHelper_operator_call
 #pragma pop_macro("LocalMemoryManager")

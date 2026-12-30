@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "enums/CALENDAR_MONTH.h"
 
 void png_warning(void *png_ptr, const char *message);
 void png_write_chunk_header(void *png_ptr, unsigned int name, unsigned int length);
@@ -34,7 +35,7 @@ void png_write_tIME(png_structp png_ptr, const struct png_time *mod_time)
     unsigned char crc_buf[4];
     unsigned int crc;
 
-    if (mod_time->month > 12 || mod_time->month < 1 ||
+    if (mod_time->month > MONTH_DECEMBER || mod_time->month < MONTH_JANUARY ||
         mod_time->day > 31 || mod_time->day < 1 ||
         mod_time->hour > 23 || mod_time->second > 60)
     {

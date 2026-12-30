@@ -136,6 +136,9 @@
 #include "types/bhkCharacterStateChangeEvent.h"
 #include "types/PackageTarget.h"
 #include "types/PACKAGE_DATA.h"
+#include "enums/BSContainer.h"
+#include "enums/PTYPE.h"
+#include "enums/PackageNS.h"
 
 // @f4 0x140f03a20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -2710,7 +2713,7 @@ bool ProcessLists::IsActorTargetingREFinPackage(const TESObjectREFR* apActor, PT
                     if (!spactor)
                         continue;
                     TESPackage* pPackage = Actor_GetCurrentPackage(spactor);
-                    bResult = pPackage && (QActorFlag30(spactor) || apType != 0x15) &&
+                    bResult = pPackage && (QActorFlag30(spactor) || apType != PTYPE_ALARM) &&
                               QPackageTargetRef(spactor->pCurrentProcess) == apActor && pPackage->cPackType == apType;
                     if (bResult)
                         break;
@@ -6726,7 +6729,7 @@ public:
 // src: PC_PDB_2019 0x140f0afb0
 int ProcessLists::GetNumberofCrimes(PackageNS::CRIME_TYPE aeType, Actor* apActor)
 {
-    if ((unsigned int)aeType <= 7)
+    if ((unsigned int)aeType <= ::PackageNS::CRIME_TYPE_COUNT)
     {
         int iCount = 0;
         BSSimpleList<Crime*>* pNode = GlobalCrimeListArray[aeType];
@@ -7042,7 +7045,7 @@ void ProcessLists::UpdateTheCrimeList() {
                 Actor_SetAngryAtPlayer(actor, false);
             }
             lastFaction = crime->pCrimeFaction;
-            if (crime->pActorsknowofCrime.size > 0 || crime->ecrime == 3)
+            if (crime->pActorsknowofCrime.size > 0 || crime->ecrime == PackageNS::CRIME_TYPE_ATTACK)
               goldRemoved += crime->iCrimeGoldAdded;
             TESFaction_SetPCAnEnemy(lastFaction, false, false);
           }
@@ -13672,7 +13675,7 @@ int ProcessLists_lambda_f4f4805a_operator_call(Closure* apThis, int, const uint3
     if (spref.m_pObject) {
         return ProcessLists_lambda_8375d86d_operator_call(apThis->pOwner, spref.m_pObject);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_f4f4805a_operator_call
 
@@ -13721,7 +13724,7 @@ int ProcessLists_lambda_d8eb4181_operator_call(Closure* apThis, int, const uint3
     if (spref.m_pObject) {
         return ProcessLists_lambda_918b3694_operator_call(apThis->pOwner, spref.m_pObject);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_d8eb4181_operator_call
 

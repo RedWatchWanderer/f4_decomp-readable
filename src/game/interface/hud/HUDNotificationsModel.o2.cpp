@@ -18,6 +18,7 @@
 #include "shared/ShowingExperienceEvent.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a71ef0
 namespace ns_BSTEventSource_HUDQuestVaultBoySwfName_Notify {
@@ -499,7 +500,7 @@ void BSTValueEventSink_CanDisplayNextHUDObjective_OnEventReceived();
 int BSTValueEventSink_CanDisplayNextHUDObjective_ProcessEvent()
 {
     BSTValueEventSink_CanDisplayNextHUDObjective_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_ProcessEvent
 
@@ -571,7 +572,7 @@ uint32_t BSTValueEventSource_ShowingExperienceEvent_ProcessEvent(BSTValueEventSo
     } else {
         ValueEventReceiver<ShowingExperienceEvent>::Send(requester, BSTValueEvent<ShowingExperienceEvent>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ShowingExperienceEvent_ProcessEvent
 
@@ -1263,7 +1264,7 @@ int BSTGlobalEvent_EventSource_ShowingExperienceEvent_ProcessEvent(void *listene
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent->Release(0);
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent = 0;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingExperienceEvent_ProcessEvent
 

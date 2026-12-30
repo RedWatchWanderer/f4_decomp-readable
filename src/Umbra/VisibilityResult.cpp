@@ -4,6 +4,7 @@
 #include <string.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x1428fe6d0
 namespace ns_Umbra_VisibilityResult_ctor {
@@ -252,7 +253,7 @@ Umbra::VisibilityResult::VisibilityResult(Umbra::QueryContext& queryContext,
             (reinterpret_cast<uintptr_t>(alignedVisibility->storedTransformer) + 15) & ~uintptr_t(15));
         this->transformer = aligned;
         void* linkedTarget = includeTransform ? aligned->storage : nullptr;
-        aligned->active = 1;
+        aligned->active = NVAPI_ACTIVE;
         (*aligned) = transformer;
         aligned->linkedState = linkedTarget;
         aligned->linkedCount = 0;

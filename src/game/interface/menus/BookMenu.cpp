@@ -29,6 +29,8 @@
 #include "types/GameMenuBase.h"
 #include "shared/NiQuaternion.h"
 #include "types/BookMenu.h"
+#include "enums/INTERFACE_LIGHT_SCHEME.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x141257680
 namespace ns_BookMenu_lambda_3917b636_operator_call {
@@ -337,14 +339,14 @@ BookMenu::~BookMenu() {
     }
     BookMenu_pTextExtra = nullptr;
     BookMenu_pBookExtraDataList = nullptr;
-    UI3DSceneManager_DetachChild(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager, bookScene.object, 3);
+    UI3DSceneManager_DetachChild(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager, bookScene.object, ILS_BOOK_MENU);
     bookScene.Reset();
     TESObjectREFR* book = BookMenu_spBookREFR;
     if (book) {
         BookMenu_spBookREFR = nullptr;
         book->DecRefCount();
     }
-    UI3DSceneManager_PopLightScheme(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager, 3);
+    UI3DSceneManager_PopLightScheme(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager, ILS_BOOK_MENU);
     void* renderer = Interface3D_Renderer_GetByName(&customRendererName);
     if (renderer) {
         Interface3D_Renderer_Release(renderer);
@@ -355,7 +357,7 @@ BookMenu::~BookMenu() {
     }
     --ImageSpaceManager_pInstance->openBookCount;
     MenuEventSource* eventSource = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(eventSource, InterfaceStrings_QVignetteMenu(), 3);
+    UIMessageQueue_AddMessage(eventSource, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
 
     pageScene.Release();
     bookScene.Release();

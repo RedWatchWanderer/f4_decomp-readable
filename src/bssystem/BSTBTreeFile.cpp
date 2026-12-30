@@ -39,7 +39,7 @@ void BSBTreeFile_PageFile_dtor(PageFile* thisPtr)
         params.uiPageSize = thisPtr->uiPageSize;
         params.uiPageShift = thisPtr->uiPageShift;
         long long transferred;
-        ErrorCode status = BSSystemFile_DoSeek(thisPtr, 0, 0, &transferred);
+        ErrorCode status = BSSystemFile_DoSeek(thisPtr, 0, BSSystemFile::SM_SET, &transferred);
         thisPtr->File.uiFlags = (thisPtr->File.uiFlags & 0x80000000) | status;
         if (status == EC_NONE) {
             ErrorCode writeStatus = BSSystemFile_DoWrite(thisPtr, &params, 16, &transferred);

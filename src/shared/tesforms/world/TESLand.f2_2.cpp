@@ -5,6 +5,7 @@
 #include <math.h>
 #include "MemoryManager.h"
 #include "types/BGSMaterialType.h"
+#include "types/BGSTerrainChunk.h"
 
 // @f4 0x1403a63a0
 namespace ns_TESObjectLAND_InitDistantTextureBlending {
@@ -115,7 +116,7 @@ void TESObjectLAND::InitDistantTextureBlending() {
           ? TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), false)
           : 0;
   TerrainTile *tile = manager ? BGSTerrainManager_GetChunkForPoint(manager, kcellcenter, 0) : 0;
-  NiTexture *diffuse = tile ? BGSTerrainChunk_GetTexture(tile, 0) : 0;
+  NiTexture *diffuse = tile ? BGSTerrainChunk_GetTexture(tile, BGSTerrainChunk::CHUNK_TEXTURE_DIFFUSE) : 0;
   NiTexture *normal = BGSTerrainChunk_QNoiseTexture();
   NiTexture *noise = BGSTerrainChunk_QDetailNormalTexture();
   NiPoint2 kcellOffset = NiPoint2_ZERO;

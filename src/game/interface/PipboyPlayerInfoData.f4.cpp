@@ -359,7 +359,7 @@ void PipboyPlayerInfoData::Populate(bool) {
         const ActorValueOwner *pOwner = OwnerOf(pPlayer_2);
         const ActorValueInfo &rDamage = *BSTSingletonImplicit_ActorValue_QInstance().pHEALTH;
         const ActorValueInfo &rValue = *BSTSingletonImplicit_ActorValue_QInstance().pHEALTH;
-        rPlayerInfoObject.CreateThrottledMember(PipboyPlayerInfoData_MaxHealthKeySC, rThrottleManager, pOwner->GetActorValue(rValue) - pOwner->GetModifier(static_cast<ACTOR_VALUE_MODIFIER>(2), rDamage), healthThrottleSettings);
+        rPlayerInfoObject.CreateThrottledMember(PipboyPlayerInfoData_MaxHealthKeySC, rThrottleManager, pOwner->GetActorValue(rValue) - pOwner->GetModifier(AVM_DAMAGE, rDamage), healthThrottleSettings);
     }
 
     float fcurrenc;
@@ -381,7 +381,7 @@ void PipboyPlayerInfoData::Populate(bool) {
         const ActorValueOwner *pOwner = OwnerOf(pPlayer_2);
         const ActorValueInfo &rDamage = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
         const ActorValueInfo &rValue = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
-        rPlayerInfoObject.CreateThrottledMember(PipboyPlayerInfoData_MaxActionPointKeySC, rThrottleManager, pOwner->GetActorValue(rValue) - pOwner->GetModifier(static_cast<ACTOR_VALUE_MODIFIER>(2), rDamage), actionPointsThrottleSettings);
+        rPlayerInfoObject.CreateThrottledMember(PipboyPlayerInfoData_MaxActionPointKeySC, rThrottleManager, pOwner->GetActorValue(rValue) - pOwner->GetModifier(AVM_DAMAGE, rDamage), actionPointsThrottleSettings);
     }
 
     rPlayerInfoObject.CreateMember(PipboyPlayerInfoData_LevelKeySC, static_cast<int>(Actor_GetLevel(pPlayer_2)));

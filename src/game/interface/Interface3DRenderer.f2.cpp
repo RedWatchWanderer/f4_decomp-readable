@@ -191,7 +191,7 @@ void Interface3D::Renderer::UpdateLights(BSTArray<LightParams, BSTArrayHeapAlloc
         apSSN->AttachChild(light, true);
         ShadowSceneNode::LIGHT_CREATE_PARAMS create;
         if (params.Type == 2 && arNeedsSetup) {
-            create.kShape = 2;
+            create.kShape = BSLight::BSL_SHAPE_SPHERE;
             create.fRadius = light->m_kSpec.r;
         } else {
             float radius = params.spLookAtObject ? params.spLookAtObject->m_kWorldBound.m_fRadius : 1.f;
@@ -211,7 +211,7 @@ void Interface3D::Renderer::UpdateLights(BSTArray<LightParams, BSTArrayHeapAlloc
             if (arNeedsSetup) {
                 create.fFOV = params.fSpotFOV * DEG_TO_RAD_Interface3DRenderer;
                 const float distance = (target - position).Length();
-                create.kShape = 6;
+                create.kShape = BSLight::BSL_SHAPE_CONE;
                 create.fRadius = (distance + radius) * 4.f;
                 create.bShadowLight = params.Type == 1;
                 create.fNearPlane = (distance - radius) * .5f;

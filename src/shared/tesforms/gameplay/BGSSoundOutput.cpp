@@ -20,6 +20,7 @@
 #include "shared/IFormFactory.h"
 #include "fields/BGSSoundOutput.h"
 #include "types/BGSAudioEffectChain.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404bfb90
 namespace ns_BGSSoundOutput_ctor {
@@ -1836,7 +1837,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::GetObjectType() const
 {
-    return 98;
+    return OBJECT_SOUND_MODEL;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectType
 

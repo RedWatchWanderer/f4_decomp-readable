@@ -15,6 +15,7 @@
 #include "types/BSParticleShaderProperty.h"
 #include "NiPoint3.h"
 #include "types/BSEffectShaderProperty.h"
+#include "types/BSParticleShaderEmitter.h"
 
 // @f4 0x14038e7e0
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -736,7 +737,7 @@ void BSParticleShaderCubeEmitter_ctor(BSParticleShaderRainEmitter*, unsigned int
 
 BSParticleShaderRainEmitter* BSParticleShaderRainEmitter_ctor(BSParticleShaderRainEmitter* apThis)
 {
-	BSParticleShaderCubeEmitter_ctor(apThis, 4);
+	BSParticleShaderCubeEmitter_ctor(apThis, BSParticleShaderEmitter::EMIT_ENVCUBERAIN);
 	apThis->pVtable = BSParticleShaderRainEmitter_vftable;
 	return apThis;
 }
@@ -756,7 +757,7 @@ void BSParticleShaderCubeEmitter_ctor(BSParticleShaderSnowEmitter*, unsigned int
 
 BSParticleShaderSnowEmitter* BSParticleShaderSnowEmitter_ctor(BSParticleShaderSnowEmitter* apThis)
 {
-	BSParticleShaderCubeEmitter_ctor(apThis, 3);
+	BSParticleShaderCubeEmitter_ctor(apThis, BSParticleShaderEmitter::EMIT_ENVCUBESNOW);
 	apThis->pVtable = BSParticleShaderSnowEmitter_vftable;
 	return apThis;
 }

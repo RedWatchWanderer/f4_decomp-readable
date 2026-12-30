@@ -83,6 +83,7 @@
 #include "types/NiGeometry.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/BipedAnim.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405ae800
 namespace ns_TESNPC_ctor {
@@ -2914,7 +2915,7 @@ int Functor::TESNPC_lambda_33965105_operator_call(uint32_t auiID, float afValue)
         if (BSFixedString_QLength(&cmorphName))
             BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *first, *second, &cmorphName, afValue < 0.0f ? -afValue : afValue);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_33965105_operator_call
 

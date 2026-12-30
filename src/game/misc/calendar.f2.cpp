@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <emmintrin.h>
 #include "types/Calendar.h"
+#include "enums/TIMESPAN.h"
 
 // @f4 0x140d1d850
 class BSTEventSource;
@@ -155,21 +156,21 @@ extern LocalSetting* pGSTimeSpan_2_pEnd;
 
 bool Calendar_CheckTimeSpan(int aeSpan, float afHour)
 {
-    if (aeSpan >= 0)
+    if (aeSpan >= TIMESPAN_SUNRISE)
     {
         float start = 0.0f;
         float end = 0.0f;
-        if (aeSpan < 7)
+        if (aeSpan < TIMESPAN_COUNT)
         {
             start = pGSTimeSpan[aeSpan].start->value;
             end = pGSTimeSpan[aeSpan].end->value;
         }
-        else if (aeSpan == 8)
+        else if (aeSpan == TIMESPAN_DAY_ANY)
         {
             start = pGSTimeSpan_0_pStart->value;
             end = pGSTimeSpan_2_pEnd->value;
         }
-        else if (aeSpan == 9)
+        else if (aeSpan == TIMESPAN_NIGHT_ANY)
         {
             start = pGSTimeSpan_2_pEnd->value;
             end = pGSTimeSpan_0_pStart->value;

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "fields/ImageSpaceEffectRefraction.h"
 #include "types/ImageSpaceTexture.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428d0320
 namespace ns_ImageSpaceEffectRefraction_ctor {
@@ -131,11 +132,11 @@ void ImageSpaceEffectRefraction_Render(uint8_t* self, uint8_t* apGeometry, uint8
     t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
     ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pTextures_m_pBase), 0);
     ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 1, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pTextures_m_pBase + 0x8), 1);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 2), (self + 0xb0), 0);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 2), (self + 0xb0), BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ((void (*)(uint64_t, uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)(v0 + (uint64_t)0x118)) + 0x8))((v0 + (uint64_t)0x118), apGeometry, t3);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0, 0, 0);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 1), 0, 0);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 2), 0, 0);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0, 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 1), 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 2), 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffectRefraction_bClearedNormalsTexture = (uint8_t)0x0;
     ImageSpaceEffectRefraction_bActive = (uint8_t)0x0;
 }

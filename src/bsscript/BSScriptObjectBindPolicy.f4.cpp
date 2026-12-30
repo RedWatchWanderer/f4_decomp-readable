@@ -26,6 +26,7 @@
 #include "shared/BSTScatterTableScrapAllocator.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1426e2200
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoDiff {
@@ -4668,6 +4669,6 @@ int BSScript_ConvertScriptMapToList_operator_call(Context* self, void* arg2, BSS
     if (akScript->GetDiffType() != BSScript::BoundScript::DiffType::Three || self->flag) {
         ((BSTArray<BSScript::MergedBoundScript, BSScrapArrayAllocator>*)self->array)->Add(*akScript);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_ConvertScriptMapToList_operator_call

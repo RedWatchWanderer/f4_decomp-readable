@@ -18,6 +18,7 @@
 #include "types/ActorLockData.h"
 #include "types/DoorLock.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14030a220
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1136,7 +1137,7 @@ uint32_t GatherKeysFunctor_operator_call(Obj* self, Form** arItem)
                 *slot = item;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GatherKeysFunctor_operator_call
 

@@ -28,6 +28,7 @@
 #include "shared/TableEntry.h"
 #include "BSTArray_inst.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1426f3140
 namespace ns_BSScript_ObjectTypeInfo_dtor {
@@ -2074,7 +2075,7 @@ void BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(Target* tar
 int BSScriptObjectTypeInfo_lambda_97faa5de_operator_call(Target** slot)
 {
     BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptObjectTypeInfo_lambda_97faa5de_operator_call
 
@@ -4152,7 +4153,7 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSi
 int BSScript_MemberArrayBuilderFunctor_operator_call()
 {
     BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_MemberArrayBuilderFunctor_operator_call
 
@@ -4210,7 +4211,7 @@ unsigned int IdAssigner::BSScript_MemberHashBuilderFunctor_operator_call(void** 
     while (!table->BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(table->entries, hashValue, asName, &pending.id, &slot)) {
         table->BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_MemberHashBuilderFunctor_operator_call
 

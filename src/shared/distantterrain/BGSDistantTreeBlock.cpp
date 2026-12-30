@@ -39,6 +39,7 @@
 #include "types/BGSDistantTreeBlock.h"
 #include "types/ScrapHeap.h"
 #include "types/NiStream.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407af6e0
 namespace ns_BGSBttDB_DBTraits_Destroy {
@@ -6742,7 +6743,7 @@ int BSResource_EntryDBBase_Request_BGSBttDB_ID_BGSDistantTreeBlock(Container* co
         }
     }
     if (!item)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BGSBttDB(container, apNameText, item, arResult, aPriority, arUserArgs);

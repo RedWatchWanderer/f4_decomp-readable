@@ -25,6 +25,7 @@
 #include "types/BSLog.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTimer.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1413422f0
 namespace ns_GameScript_Profiler_dtor {
@@ -759,7 +760,7 @@ uint32_t BGSGameScriptProfiler_lambda_9744c104_operator_call(char* self, char* a
         char* value1 = *reinterpret_cast<char**>(self);
         BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(value1, apLog);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptProfiler_lambda_9744c104_operator_call
 
@@ -780,7 +781,7 @@ int32_t BGSGameScriptProfiler_lambda_626e4db4_operator_call(TargetContainer* sel
         BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(self->unk_field_0, apLog);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptProfiler_lambda_626e4db4_operator_call
 
@@ -801,7 +802,7 @@ int32_t BGSGameScriptProfiler_lambda_047ca443_operator_call(TargetContainer* sel
         BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(self->unk_field_0, apLog);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptProfiler_lambda_047ca443_operator_call
 
@@ -2606,7 +2607,7 @@ int BSContainer_HashMapDeleter_unsigned_int_BSLog_operator_call(void* apArg1, vo
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_unsigned_int_BSLog_operator_call
 
@@ -2629,7 +2630,7 @@ int BSContainer_HashMapDeleter_BSFixedString_BSLog_operator_call(void* apArg1, v
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_BSFixedString_BSLog_operator_call
 
@@ -2652,7 +2653,7 @@ int BSContainer_HashMapDeleter_unsigned_int64_BSLog_operator_call(void* apArg1, 
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_unsigned_int64_BSLog_operator_call
 

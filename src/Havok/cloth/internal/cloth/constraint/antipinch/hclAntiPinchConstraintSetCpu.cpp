@@ -11,6 +11,7 @@
 #include "shared/hclConstraintSet.h"
 #include "types/hclSimdVectorAccessor.h"
 #include "shared/hclCollidable.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f78360
 extern "C" {
@@ -1334,7 +1335,7 @@ struct hclAntiPinchConstraintSet
 // Initialises the constraint set and its defaults.  src: RTTI
 hclAntiPinchConstraintSet* hclAntiPinchConstraintSet_ctor(hclAntiPinchConstraintSet* self)
 {
-    hclConstraintSet_ctor_hclConstraintSetType(self, 0x13);
+    hclConstraintSet_ctor_hclConstraintSetType(self, HCL_CONSTRAINTSET_ANTI_PINCH);
     self->m_pVTable = hclAntiPinchConstraintSet_vftable;
     self->m_uField2c = 0x80000000;
     self->m_perParticleData_m_data = 0;

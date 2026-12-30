@@ -15,6 +15,9 @@
 #include "types/IMenu.h"
 #include "types/GameMenuBase.h"
 #include "types/SitWaitMenu.h"
+#include "enums/UI_MESSAGE_RESULTS.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x1412afc60
 namespace ns_SitWaitMenu_lambda_3917b636_operator_call {
@@ -137,7 +140,7 @@ void SitWaitMenu_OnMenuStackChanged(char* self)
     uint8_t value4 = *((self + 0x61));
     if (value2 != value4) {
         char* value5 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-        ControlMap_SetInputContext(value5, 0x12, value4);
+        ControlMap_SetInputContext(value5, UserEvents::ICI_SITWAIT, value4);
         uint8_t value7 = *((self + 0x61));
         uint32_t value8 = value7 != 0 ? 0x12 : 0x22;
         *reinterpret_cast<uint32_t*>((self + 0x68)) = value8;
@@ -189,11 +192,11 @@ uint32_t SitWaitMenu::ProcessMessage(UIMessage& arMessage)
         SitWaitMenu_UpdateSitWaitVisibility(this);
         if (wasSitting != sitting)
         {
-            ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x12, sitting);
+            ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_SITWAIT, sitting);
             menuFlags = sitting ? 0x12 : 0x22;
         }
     }
-    return 2;
+    return UIMR_PASS_ON;
 }
 }   // namespace ns_SitWaitMenu_ProcessMessage
 
@@ -254,7 +257,7 @@ void SitWaitMenu::Call(const Params& event)
     SitWaitMenu_UpdateSitWaitVisibility(this);
     if (menuReady) {
         MenuResourceManager* manager = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(manager, InterfaceStrings_QSitWaitMenu(), 3);
+        UIMessageQueue_AddMessage(manager, InterfaceStrings_QSitWaitMenu(), UIMT_HIDE);
         uint32_t handle = SitWaitMenu_hFurnitureRef;
         SleepWaitMenu_ToggleOpenSleepWaitMenu(&handle, false);
     }
@@ -273,7 +276,7 @@ uint32_t SitWaitMenu_OnExitFurniture()
 {
     if (SitWaitMenu_hFurnitureRef != BSUntypedPointerHandle_21_5_hNull) {
         void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(value, InterfaceStrings_QSitWaitMenu(), 3);
+        UIMessageQueue_AddMessage(value, InterfaceStrings_QSitWaitMenu(), UIMT_HIDE);
         SitWaitMenu_hFurnitureRef = BSUntypedPointerHandle_21_5_hNull;
     }
     return BSUntypedPointerHandle_21_5_hNull;
@@ -346,7 +349,7 @@ void SitWaitMenu::UpdateSitWaitVisibilityAndInputContext() {
     SitWaitMenu_UpdateSitWaitVisibility(this);
     uint8_t curFlag = bMenuCanBeVisible;
     if (oldFlag != curFlag) {
-        ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x12, curFlag);
+        ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_SITWAIT, curFlag);
         eInputContext = bMenuCanBeVisible ? 0x12 : 0x22;
     }
 }

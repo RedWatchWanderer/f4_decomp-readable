@@ -41,6 +41,7 @@
 #include "types/CombatAutoSwapSpinlocks.h"
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/BSPathingCell.h"
+#include "enums/COVER_TYPE.h"
 
 // @f4 0x1411bb7a0
 namespace ns_CombatBehaviorContextCover_ShouldMoveInCover {
@@ -3720,7 +3721,7 @@ void CombatBehaviorChangeCoverPosition::Enter()
     CombatHandlePtr<Actor> spattacker(GetCombatController()->GetAttacker());
 
     CombatBehaviorContextCover& rContext = QContext();
-    if (rContext.spCoverLocation->CoverEdgeSegment.eCoverType >= 3
+    if (rContext.spCoverLocation->CoverEdgeSegment.eCoverType >= COVER_VERY_LOW
         && Actor_GetWalkSpeed(spattacker.pPointer) > 0.0f
         && rContext.spCoverLocation->CheckValid())
     {
@@ -3785,7 +3786,7 @@ void CombatBehaviorChangeCoverPosition::Enter()
                     if (rEdge.uiCoverKey == rContext.spCoverLocation->CoverEdge.uiCoverKey
                         && fabsf(rConnected.fCoverOffset - rContext.spCoverLocation->fCoverOffset)
                             < spCoverSearch->SearchData.fActorRadius * 2.0f
-                        && (rSegment.eCoverType < 5
+                        && (rSegment.eCoverType < COVER_MID
                             || uiCoverDirection == CombatCoverUtilities::GetCoverOffsetDirection(
                                    rConnected.fCoverOffset)))
                         continue;

@@ -7,6 +7,7 @@
 #include "types/ImageSpaceEffectPipboyScreen.h"
 #include "types/ImageSpaceShaderParam.h"
 #include "types/ImageSpaceEffectParam.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142895e70
 namespace ns_ImageSpaceEffectPipboyScreen_ctor {
@@ -208,7 +209,7 @@ public:
 // src: PC_PDB_2019 0x142896320
 bool ImageSpaceEffectPipboyScreen::UpdateParams(ImageSpaceEffectParam* apParam)
 {
-    ImageSpaceTexture_SetFilterMode(pTextures[1], 1);
+    ImageSpaceTexture_SetFilterMode(pTextures[1], BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     ImageSpaceShaderParam* param = pShaderParams[0];
     param->SetPixelConstant(1, ImageSpaceEffectPipboyScreen_fBurstAmount, ImageSpaceEffectPipboyScreen_fVScanState, ImageSpaceEffectPipboyScreen_fVHoldAmount, ImageSpaceEffectPipboyScreen_fBrightness);
     param->SetPixelConstant(2, ImageSpaceEffectPipboyScreen_fFlickerAmount, ImageSpaceEffectPipboyScreen_fScanlineFrequency, 0.0f, 0.0f);

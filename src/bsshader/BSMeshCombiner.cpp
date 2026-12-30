@@ -31,6 +31,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "shared/Handler.h"
 #include "types/MeshOffsetsEntry.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x14283b5a0
 namespace ns_BSMeshCombiner_AddLODTriShape {
@@ -338,7 +339,7 @@ int BSMeshCombiner_lambda_3b1d1956_operator_call(Captures* c, Source* apGeometry
             BSMeshCombiner_AddTriShape(*c->handler, target, *c->mode, 0, target->TriangleCount, 0, *c->arg, 0);
         ++*c->counter;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSMeshCombiner_lambda_3b1d1956_operator_call
 

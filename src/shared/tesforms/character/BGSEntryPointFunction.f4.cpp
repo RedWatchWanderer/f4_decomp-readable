@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSPerk.h"
+#include "types/BGSEntryPointFunction.h"
 
 // @f4 0x140561be0
 namespace ns_BGSEntryPointFunction_AddLeveledListToTargetFunction {
@@ -486,7 +487,7 @@ void BGSEntryPointFunction::SetBooleanGraphVariableFunction(TESObjectREFR* apPer
     ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument,
     void* apData)
 {
-    if (aeFunctionType == 5 && CheckArguments(acArgumentCount, apFunctionArgument))
+    if (aeFunctionType == ::BGSEntryPointFunction::SET_BOOLEAN_GRAPH_VARIABLE_FUNCTION && CheckArguments(acArgumentCount, apFunctionArgument))
     {
         BGSEntryPointFunctionDataText* pData = (BGSEntryPointFunctionDataText*)apData;
         if (!pData || pData->GetType() == 6)

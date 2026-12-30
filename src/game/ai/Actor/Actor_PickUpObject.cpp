@@ -9,6 +9,7 @@
 #include "shared/ProcessLists.h"
 #include "types/BGSEquipSlot.h"
 #include "types/CombatController.h"
+#include "enums/OBJECT_ACTION.h"
 
 class TESBoundObject : public TESForm {};
 
@@ -188,7 +189,7 @@ void Actor_PickUpObject(Actor* self, TESObjectREFR* apObjREFR, int aiCount, bool
 
     bool remove = false;
     if (!(apObjREFR->iFormFlags & 1) && !TESForm_GetFile(apObjREFR, -1) && !TESObjectREFR_GetRefPersists(apObjREFR)) {
-        if (!TESObjectREFR_GetAction(apObjREFR, 2) && !Calls(apObjREFR)->IsProjectile(apObjREFR)) {
+        if (!TESObjectREFR_GetAction(apObjREFR, OBJECT_ACTION_ACTIVATE) && !Calls(apObjREFR)->IsProjectile(apObjREFR)) {
             TESObjectREFR_AddReferenceItem(self, apObjREFR, aiCount);
             remove = true;
         } else {

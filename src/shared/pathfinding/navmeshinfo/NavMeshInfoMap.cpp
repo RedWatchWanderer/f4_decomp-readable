@@ -33,6 +33,7 @@
 #include "types/ScrapHeap.h"
 #include "types/PathingCell.h"
 #include "types/BSPathingCell.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14074da80
 namespace ns_NavMeshInfoMap_dtor {
@@ -1274,7 +1275,7 @@ uint32_t BSTArray_ForEach_NavMeshInfoMap(ItemArray* items)
             GetMemoryManager().Deallocate(item, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_NavMeshInfoMap
 
@@ -2220,7 +2221,7 @@ int BSContainer_ArrayElementDeleter_BSNavmeshInfo_operator_call(void* apArg1, vo
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BSNavmeshInfo_operator_call
 

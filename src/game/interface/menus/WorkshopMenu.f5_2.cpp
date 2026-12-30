@@ -11,6 +11,9 @@
 #include "NiAVObject.h"
 #include "types/NiNode.h"
 #include "types/NiCamera.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/Interface3D.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
 
 // @f4 0x140bf3410
 namespace ns_WorkshopMenu_LoadDisplay3D {
@@ -562,12 +565,12 @@ WorkshopMenuGeometry::WorkshopMenuGeometry() {
   MemoryContext context(66);
   spDisplay3DRoot.Set(new NiNode(0));
   Interface3D::Renderer *renderer =
-      Interface3D_Renderer_Create(strWorkshopMenu3D, 1, fWorkshopMenuItem3DCameraFOV_uValue_str, false);
+      Interface3D_Renderer_Create(strWorkshopMenu3D, UIDP_3D_UNDER_HUD, fWorkshopMenuItem3DCameraFOV_uValue_str, false);
   if (renderer) {
-    Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, 0);
-    Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, 1);
+    Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, ::Interface3D::BG_LIVE);
+    Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, ::Interface3D::OM_FULL_FRAME);
     Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, 2, 0, "Materials\\Interface\\HUDGlass.BGEM");
-    Interface3D_Renderer_Offscreen_SetPostEffect(renderer, 0);
+    Interface3D_Renderer_Offscreen_SetPostEffect(renderer, ::Interface3D::PE_NONE);
     renderer->UseLongRangeCamera = true;
     renderer->bPostAA = true;
     renderer->bUseFullPremultAlpha = true;
@@ -591,7 +594,7 @@ WorkshopMenuGeometry::WorkshopMenuGeometry() {
     NiUpdateData updateData;
     NiAVObject_Update(spdbGlass.p, updateData);
     if (spdbGlass.p)
-      SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(this, *spdbGlass.p, 3);
+      SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(this, *spdbGlass.p, IO_TASK_PRIORITY_MID);
   }
 }
 }   // namespace ns_WorkshopMenuGeometry_ctor

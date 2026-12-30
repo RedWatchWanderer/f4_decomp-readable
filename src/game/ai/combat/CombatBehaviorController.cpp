@@ -35,6 +35,7 @@
 #include "types/BGSSaveLoadFormHeader.h"
 #include "TESForm.h"
 #include "types/CombatBehaviorTreeNode.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410bf510
 namespace ns_CombatBehaviorController_lambda_3917b636_operator_call {
@@ -1653,7 +1654,7 @@ int PublishValue(Holder* self, void* resourceID, Holder* presource)
     void* converted = BSFixedString_QString(resourceID);
     BGSSaveGameBuffer_SaveString(*self->slot, converted, 0);
     CombatBehaviorResource_SaveGame(presource->slot, *self->slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorController_lambda_48cbd7fd_operator_call
 

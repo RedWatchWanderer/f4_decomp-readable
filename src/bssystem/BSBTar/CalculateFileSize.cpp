@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "shared/BSSystemFile.h"
 
 int64_t CalculateFileSize(uint8_t *a1);
 
@@ -20,7 +21,7 @@ int64_t CalculateFileSize(uint8_t *aFile)
     v4 = (uint64_t)v1 + 10;
     fileSize = 0;
     v2 = ((char *)(((::BSFixedString *)(aFile))->QString()));
-    BSSystemFile_ctor_char((uint8_t *)s18,v2,0,0,false,0,false);
+    BSSystemFile_ctor_char((uint8_t *)s18,v2,BSSystemFile::AM_RDONLY,BSSystemFile::OM_NONE,false,0,false);
     EVar3 = s18[0] & 0x3fffffff;
     if (EVar3 == 0) {
         EVar3 = BSSystemFile_DoGetSize((uint8_t *)s18,&fileSize);

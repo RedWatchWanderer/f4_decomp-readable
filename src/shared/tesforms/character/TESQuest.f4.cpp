@@ -64,6 +64,7 @@
 #include "types/BGSStoryManagerTreeForm.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESQuestStageItem.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405d4b60
 namespace ns_TESQuest_Load {
@@ -6142,7 +6143,7 @@ uint32_t PrintCollectionFunctor::TESQuest_lambda_7f5663dd_operator_call(const Ob
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "REF COLL '%s' %u -> NONE", (*collection)->name.c_str(), *index);
     }
     ++*index;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_7f5663dd_operator_call
 

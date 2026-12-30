@@ -27,6 +27,8 @@
 #include "types/NiNode.h"
 #include "types/BSValueNode.h"
 #include "types/BSParticleSystemManager.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141cd5910
 struct PointerPair {
@@ -1865,7 +1867,7 @@ uint32_t BSTArray_ForEach_BSParticleSystemManager(ItemArray* items)
             GetMemoryManager().Deallocate(item, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BSParticleSystemManager
 
@@ -2135,7 +2137,7 @@ uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemMa
              BSstristr_BGSModelMaterialSwap(name, "AnimInteractionMarker") || BSstristr_BGSModelMaterialSwap(name, "FurnitureMarker")))
             apObject->SetMarkerState(state);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_CullChildMarkersFunctor_operator_call_BSParticleSystemManager
 

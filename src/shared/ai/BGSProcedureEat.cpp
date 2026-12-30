@@ -22,6 +22,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/ReadWriteLock.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406cbb70
 namespace ns_BGSProcedureEat_lambda_3917b636_operator_call {
@@ -380,7 +381,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureEat_lambda_a9777aed_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureEat_lambda_a9777aed_operator_call
 
@@ -393,7 +394,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureEat_lambda_1472332c_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureEat_lambda_1472332c_operator_call
 
@@ -725,7 +726,7 @@ int BGSProcedureEat_lambda_cedc862b_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureEat_lambda_cedc862b_operator_call
 
@@ -737,7 +738,7 @@ int BGSProcedureEat_lambda_e5bbe01a_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureEat_lambda_e5bbe01a_operator_call
 
@@ -829,7 +830,7 @@ int BGSProcedureEat_lambda_75fb3ff4_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureEat_lambda_75fb3ff4_operator_call
 

@@ -20,6 +20,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSLocation.h"
 #include "types/TESConditionItem.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14056a660
 namespace ns_BGSLocAlias_lambda_95457f20_operator_call {
@@ -40,7 +41,7 @@ int BGSLocAlias_lambda_95457f20_operator_call(void* self, Closable21e* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocAlias_lambda_95457f20_operator_call
 

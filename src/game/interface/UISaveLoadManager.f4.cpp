@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "types/BGSSaveLoadFileEntry.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1412bc300
 namespace ns_UISaveLoadManager_StartSaveLoadListLoading {
@@ -781,7 +782,7 @@ int SaveLoadLambda::UISaveLoadManager_lambda_1f2d4251_operator_call(CharacterID 
         pArray->PushBack(*pObject);
 
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UISaveLoadManager_lambda_1f2d4251_operator_call
 

@@ -19,6 +19,7 @@
 #include "shared/AlwaysMatchFunctor.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSTArray_inst.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1413496c0
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -1389,7 +1390,7 @@ uint32_t BSTArray_ForEach_UnregisterAliasForEventsFunctor(EntryArray* array, Sou
         if (*it)
             GameVM_UnregisterForAllEvents_uint64(BSTSingletonSDMBase_pinstanceS_GameVM, (*functor)->Create(0xa0, *it));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_UnregisterAliasForEventsFunctor
 
@@ -1415,7 +1416,7 @@ int EvaluateConditionArray(ConditionArray* conditions, ConditionEvaluation* func
     } while (entry != end);
     return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ScriptWithStage
 
@@ -4015,7 +4016,7 @@ uint32_t GameScript_UnregisterAliasForEventsFunctor_operator_call(char* arg0, ch
         char* value4 = BSTSingletonSDMBase_pinstanceS_GameVM;
         GameVM_UnregisterForAllEvents_uint64(value4, result3);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_UnregisterAliasForEventsFunctor_operator_call
 

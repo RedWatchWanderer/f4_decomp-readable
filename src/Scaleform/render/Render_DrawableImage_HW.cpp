@@ -1,6 +1,7 @@
 // Functions of Scaleform/render/Render_DrawableImage_HW in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x1423f67d0
 namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHW_DICommand_ApplyFilter {
@@ -4045,7 +4046,7 @@ extern "C" void Scaleform_Render_HAL_applyBlendMode_BlendMode(void* hal, int mod
 // src: PC_PDB_2019 0x1423fa250
 void Scaleform_Render_DICommand_Clear_ExecuteHW(char* thisPtr, void* context)
 {
-    Scaleform_Render_HAL_applyBlendMode_BlendMode(((void**)context)[1], 16, true, true);
+    Scaleform_Render_HAL_applyBlendMode_BlendMode(((void**)context)[1], Scaleform::Render::Blend_OverwriteAll, true, true);
 
     void* obj = *(void**)(thisPtr + 8);
     void** vt = *(void***)obj;
@@ -4059,7 +4060,7 @@ void Scaleform_Render_DICommand_Clear_ExecuteHW(char* thisPtr, void* context)
 
     void** hvt = *(void***)((void**)context)[1];
     ((void (*)(void*, int32_t*, Color*, int))hvt[18])(((void**)context)[1], rect, &args.color, 0);
-    Scaleform_Render_HAL_applyBlendMode_BlendMode(((void**)context)[1], 0, false, false);
+    Scaleform_Render_HAL_applyBlendMode_BlendMode(((void**)context)[1], Scaleform::Render::Blend_None, false, false);
 }
 }   // namespace ns_Scaleform_Render_DICommand_Clear_ExecuteHW
 

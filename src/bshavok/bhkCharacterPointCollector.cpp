@@ -20,6 +20,7 @@
 #include "NiRefObject.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141e1ac00
 namespace ns_hkMath_quadCos_bhkCharacterPointCollector {
@@ -565,7 +566,7 @@ int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int6
             *(__int64*)ptr2 = ptr3;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_bhkCharacterPointCollector_lambda_3bb9f513_operator_call
 

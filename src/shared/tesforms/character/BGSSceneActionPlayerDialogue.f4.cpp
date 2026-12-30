@@ -25,6 +25,8 @@
 #include "types/BGSKeyword.h"
 #include "types/BSInputEnableLayer.h"
 #include "types/TESTopic.h"
+#include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
+#include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 
 // @f4 0x1402c4550
 namespace ns_BGSSceneActionPlayerDialogue_SendHasSpeechChallenge {
@@ -720,23 +722,23 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                         AIProcess_SetSoundOutPutModel(pPlayer_2->pCurrentProcess, pOutputModel);
                     TESTopicInfo *pinfo;
                     if (pactor && pactor == TESObjectREFR_pPlayerRefr)
-                        pinfo = BGSSceneActionPlayerDialogue_GetCurrentTopicInfo(this, apParentScene, spspeaker, 4);
+                        pinfo = BGSSceneActionPlayerDialogue_GetCurrentTopicInfo(this, apParentScene, spspeaker, SAPR_NONE);
                     else
-                        pinfo = BGSSceneActionPlayerDialogue_GetCurrentTopicInfo(this, apParentScene, spref, 4);
+                        pinfo = BGSSceneActionPlayerDialogue_GetCurrentTopicInfo(this, apParentScene, spref, SAPR_NONE);
                     if (pinfo) {
                         if (TESTopicInfo_GetChallengeLevel(pinfo)) {
                             if (TESTopicInfo_GetSuccessLevel(pinfo) == -1) {
                                 if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSpeechChallengeAlwaysSucceed)
-                                    TESTopicInfo_SetSuccessLevel(pinfo, 1);
+                                    TESTopicInfo_SetSuccessLevel(pinfo, CC_SUCCESS_SUCCEED);
                                 else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSpeechChallengeAlwaysFail)
-                                    TESTopicInfo_SetSuccessLevel(pinfo, 0);
+                                    TESTopicInfo_SetSuccessLevel(pinfo, CC_SUCCESS_FAIL);
                                 else {
                                     float fchance = AiFormulas_GetSpeechChallengeChance(GetPlayer()->GetActorValue(Charisma()),
                                                                   TESTopicInfo_GetChallengeLevel(pinfo), spspeaker);
                                     if (BSRandom_UnsignedInt_uint(0xffffffff) % 100 < (unsigned int)fchance)
-                                        TESTopicInfo_SetSuccessLevel(pinfo, 1);
+                                        TESTopicInfo_SetSuccessLevel(pinfo, CC_SUCCESS_SUCCEED);
                                     else
-                                        TESTopicInfo_SetSuccessLevel(pinfo, 0);
+                                        TESTopicInfo_SetSuccessLevel(pinfo, CC_SUCCESS_FAIL);
                                 }
                                 PlayerCharacter_SetChallengeTestInfo(pPlayer_2, pinfo);
                             } else {
@@ -788,7 +790,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                 if (TestBit(pPlayer_2->uiMoreFlags, 1) || !V(pPlayer_2)->IsTalking()) {
                     if (PlayerCharacter_GetChallengeTestInfo(pPlayer_2) && !TESTopicInfo_GetSuccessLevel(PlayerCharacter_GetChallengeTestInfo(pPlayer_2)))
                         SendHUDMessage_ShowHUDMessage(sSpeechChallengeFailed_uValue_str, 0, true, true);
-                    TESTopicInfo *pinfo = BGSSceneActionPlayerDialogue_GetCurrentTopicInfo(this, apParentScene, pPlayer_2, 4);
+                    TESTopicInfo *pinfo = BGSSceneActionPlayerDialogue_GetCurrentTopicInfo(this, apParentScene, pPlayer_2, SAPR_NONE);
                     if (pinfo) {
                         pCurrentTopic = pTopic = pinfo->pParentTopic;
                         if (pactor) {
@@ -874,7 +876,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
             NiPointer<TESObjectREFR> spcurrentpickref = GetSmartPointer(currentVCData.hActivatePickRef);
             if (V(spref)->Get3D() && spcurrentpickref == spref) {
                 MenuTopicManager_SetSpeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, spref);
-                PlayerCharacter_SetLastDialogueInput(pPlayer_2, 4);
+                PlayerCharacter_SetLastDialogueInput(pPlayer_2, SAPR_NONE);
                 if (V(spref)->GetCurrentScene() &&
                     V(pPlayer_2)->GetCurrentScene() != V(spref)->GetCurrentScene()) {
                     V(pPlayer_2)->SetCurrentScene(V(spref)->GetCurrentScene());

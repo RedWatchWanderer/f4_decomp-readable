@@ -10,6 +10,7 @@
 #include <type_traits>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x1425c4010
 namespace ns_BSPlatform_BSCreationClubManager_IsLoggedIn {
@@ -1261,7 +1262,7 @@ struct Callback {
 
 int BSPlatform_BSCreationClubManager_RefreshPS4Entitlements(BSCreationClubManager* self)
 {
-    int eresult = 4;
+    int eresult = BSPlatform::BNET_UNKNOWN_ERROR;
     try {
         if (self->pParent && self->pParent->flag && self->pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(self->pAccountManager, true)) {
             Callback cb;
@@ -1269,12 +1270,12 @@ int BSPlatform_BSCreationClubManager_RefreshPS4Entitlements(BSCreationClubManage
             cb.context = &eresult;
             cb.self = &cb.vftable;
             BSPlatform_BSCreationClubManager_RefreshPS4Entitlements_data(&cb, 0);
-            return 2;
+            return BSPlatform::BNET_INVALID_REQUEST_ID;
         }
     } catch (...) {
         throw;
     }
-    return 7;
+    return BSPlatform::BNET_NOT_LOGGED_IN;
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshPS4Entitlements
 
@@ -1339,7 +1340,7 @@ struct Callback {
 
 int BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements(BSCreationClubManager* self)
 {
-    int eresult = 4;
+    int eresult = BSPlatform::BNET_UNKNOWN_ERROR;
     try {
         if (self->pParent && self->pParent->flag && self->pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(self->pAccountManager, true)) {
             Callback cb;
@@ -1347,12 +1348,12 @@ int BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements(BSCreationClubMa
             cb.context = &eresult;
             cb.self = &cb.vftable;
             BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements_data(&cb, 0);
-            return 2;
+            return BSPlatform::BNET_INVALID_REQUEST_ID;
         }
     } catch (...) {
         throw;
     }
-    return 7;
+    return BSPlatform::BNET_NOT_LOGGED_IN;
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements
 

@@ -371,7 +371,7 @@ void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     outputValue1 = value2;
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, value3, reinterpret_cast<uintptr_t>(&outputValue1), self + 0x10, fStartTime, fEndTime);
+    NiAnimationKey_GuaranteeKeyAtStartAndEnd(::NiAnimationKey::POSKEY, value3, reinterpret_cast<uintptr_t>(&outputValue1), self + 0x10, fStartTime, fEndTime);
     const uint64_t value6 = outputValue1;
     *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
     return;
@@ -445,7 +445,7 @@ void NiPosData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg
         int value4 = m_eType;
         (&pkNewKeys)[0] = 0;
         (&uiNewNumKeys)[0] = 0;
-        NiAnimationKey_CopySequence(1, value4, value3, value2, fStartTime, fEndTime, pkNewKeys, uiNewNumKeys);
+        NiAnimationKey_CopySequence(NiAnimationKey::POSKEY, value4, value3, value2, fStartTime, fEndTime, pkNewKeys, uiNewNumKeys);
         NiPosData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m0 != (void*)value8)

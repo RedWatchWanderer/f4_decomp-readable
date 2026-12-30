@@ -30,6 +30,7 @@
 #include "types/PositionPlayerEvent.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/GridCell.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140ed0030
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2dc2248e {
@@ -872,7 +873,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const N
     {
         do
         {
-            if (result != static_cast<BSContainer::ForEachResult>(1))
+            if (result != ::BSContainer::Continue)
                 break;
 
             unsigned int column = 0;
@@ -880,7 +881,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const N
             {
                 do
                 {
-                    if (result != static_cast<BSContainer::ForEachResult>(1))
+                    if (result != ::BSContainer::Continue)
                         break;
 
                     TESObjectCELL* cell = cells->Get(static_cast<unsigned int>(row), column)->pCell;

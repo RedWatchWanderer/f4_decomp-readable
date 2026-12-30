@@ -8,6 +8,7 @@
 #include "shared/TESRegionData.h"
 #include "types/TESRegion.h"
 #include "types/TESRegionDataManager.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x14028e030
 namespace ns_TESRegionDataManager_ctor {
@@ -126,31 +127,31 @@ TESRegionData* TESRegionDataManager::CreateData(uint32_t aType)
     FormTypeScope scope(0x62);
     TESRegionData* data = 0;
     switch (aType) {
-    case 3: {
+    case REGION_DATA_WEATHER_ID: {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
         if (memory)
             data = static_cast<TESRegionDataWeather*>(memory)->TESRegionDataWeather_ctor();
         break;
     }
-    case 4: {
+    case REGION_DATA_MAP_ID: {
         void* memory = GetMemoryManager().Allocate(0x18, 0, false);
         if (memory)
             data = static_cast<TESRegionDataMap*>(memory)->TESRegionDataMap_ctor();
         break;
     }
-    case 5: {
+    case REGION_DATA_LANDSCAPE_ID: {
         void* memory = GetMemoryManager().Allocate(0x18, 0, false);
         if (memory)
             data = static_cast<TESRegionDataLandscape*>(memory)->TESRegionDataLandscape_ctor();
         break;
     }
-    case 6: {
+    case REGION_DATA_GRASS_ID: {
         void* memory = GetMemoryManager().Allocate(0x18, 0, false);
         if (memory)
             data = static_cast<TESRegionDataGrass*>(memory)->TESRegionDataGrass_ctor();
         break;
     }
-    case 7: {
+    case REGION_DATA_SOUND_ID: {
         void* memory = GetMemoryManager().Allocate(0x30, 0, false);
         if (memory)
             data = static_cast<TESRegionDataSound*>(memory)->TESRegionDataSound_ctor();

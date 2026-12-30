@@ -39,6 +39,7 @@
 #include "types/BSIFootIkRaycastInterfaceDB.h"
 #include "types/CachedRaycastData.h"
 #include "types/BGSFootIkRaycastInterfaceDB.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140807640
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -2888,12 +2889,12 @@ int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
 
     FootIKNode* buckets = manager->buckets;
     if (buckets == 0)
-        return 1;
+        return BSContainer::Continue;
 
     uint32_t index = (manager->bucketCount - 1) & crc;
     FootIKNode* node = &buckets[index];
     if (node->next == 0)
-        return 1;
+        return BSContainer::Continue;
 
     FootIKNode* previous = 0;
     do
@@ -2903,7 +2904,7 @@ int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
         previous = node;
         node = node->next;
     } while (node != manager->sentinel);
-    return 1;
+    return BSContainer::Continue;
 
 found:
     {
@@ -2927,7 +2928,7 @@ found:
         ++manager->elementCount;
 
         if (refrAndCastInterfIdx == 0xFFFFFFFF)
-            return 1;
+            return BSContainer::Continue;
 
         CastInterfElement* element = &self->array->elements[refrAndCastInterfIdx];
         element->field1c = 1;
@@ -2938,7 +2939,7 @@ found:
         element->field18 = 0;
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReleaseFootIKDataFunctor_operator_call
 

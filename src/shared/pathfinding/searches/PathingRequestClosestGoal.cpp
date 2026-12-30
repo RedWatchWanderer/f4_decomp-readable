@@ -14,6 +14,7 @@
 #include "shared/BSPathingRequest.h"
 #include "types/BSPathingStreamWrite.h"
 #include "types/BSPathingSolution.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x14078ef20
 namespace ns_PathingRequestClosestGoal_ctor {
@@ -100,7 +101,7 @@ int PathingRequestClosestGoal_GetType()
 {
     if (icrc_PathingRequestClosestGoal == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestClosestGoal;
 }
@@ -115,7 +116,7 @@ int PathingRequestClosestGoal_GetClassType()
 {
     if (icrc_PathingRequestClosestGoal == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestClosestGoal;
 }
@@ -1551,7 +1552,7 @@ void init_autoRegisterPathBuilderClosestGoal()
 {
     if (icrc_PathingRequestClosestGoal == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathBuilderFactory_ctor_PathingRequestClosestGoal(autoRegisterPathBuilderClosestGoal, icrc_PathingRequestClosestGoal);
     atexit_atonexit(atexit_autoRegisterPathBuilderClosestGoal);
@@ -1571,7 +1572,7 @@ void init_autoRegisterPathingRequestClosestGoal()
 {
     if (icrc_PathingRequestClosestGoal == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(autoRegisterPathingRequestClosestGoal, icrc_PathingRequestClosestGoal);
     atexit_atonexit(atexit_autoRegisterPathingRequestClosestGoal);

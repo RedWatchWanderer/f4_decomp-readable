@@ -26,6 +26,7 @@
 #include "fields/ShaderReferenceEffect.h"
 #include "types/BSEffectShaderData.h"
 #include "types/TESEffectShader.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x140c7ff10
 namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
@@ -2679,7 +2680,7 @@ class ShaderReferenceEffect;
 
 unsigned int ShaderReferenceEffect_GetType(const ShaderReferenceEffect*)
 {
-    return 0xau;
+    return REFERENCE_EFFECT_SHADER;
 }
 }   // namespace ns_ShaderReferenceEffect_GetType
 

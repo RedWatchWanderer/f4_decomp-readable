@@ -4,6 +4,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer_NiTexture.h"
 #include <intrin.h>
+#include "enums/ENUM_LOD_MULT.h"
+#include "enums/RESET_3D_FLAGS.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -144,7 +146,7 @@ struct DBTraits {
         bPerformProcess : 1, bCreateFadeNode : 1, bLoadTextures : 1;
 
     void Init(bool firstPerson) {
-      eLODFadeMult = static_cast<ENUM_LOD_MULT>(0);
+      eLODFadeMult = LOD_MULT_NONE;
       uiLoadLevel = firstPerson ? 7 : 3;
       bPrepareAfterLoad = true;
       bFaceGenModel = false;
@@ -273,7 +275,7 @@ void TESNPC::ReplaceRefModel(TESObjectREFR *apRef) {
     }
     bool force = false;
     if (actor && actor->pCurrentProcess)
-      force = AIProcess_Get3DUpdateFlag(actor->pCurrentProcess, static_cast<RESET_3D_FLAGS>(64));
+      force = AIProcess_Get3DUpdateFlag(actor->pCurrentProcess, RESET_INIT_DEFAULT);
     InitParts(apRef, pbiped, force);
     pbiped.pPtr->LoadBipedParts();
     if (root) {

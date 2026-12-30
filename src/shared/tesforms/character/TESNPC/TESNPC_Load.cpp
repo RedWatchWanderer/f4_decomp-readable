@@ -532,7 +532,7 @@ extern "C" void TESDataHandler_ForEachFormOfType_lambda_42c641d7(FormLists* hand
 inline void ForEachActorValue(unsigned type, const SkillSetter& visitor)
 {
     const ActorValueVisitor<SkillSetter> forms = { &type, &visitor };
-    TESDataHandler_ForEachFormOfType_lambda_42c641d7(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, forms);
+    TESDataHandler_ForEachFormOfType_lambda_42c641d7(BSTSingletonSDMBase_pinstanceS_TESDataHandler, AVIF_ID, forms);
 }
 
 // A chunk read into scrap memory and then field by field.
@@ -782,7 +782,7 @@ bool TESNPC::Load(TESFile* apFile)
         }
         case 'KDSM':
             ResetMap(pMorphSliderValues);
-            TESFile_GetChunkDataMap_unsigned_int_float(apFile, 0x5644534d, pMorphSliderValues);
+            TESFile_GetChunkDataMap_unsigned_int_float(apFile, MSDV_ID, pMorphSliderValues);
             break;
         case 'LLUF':
             TESFullName_LoadFullNameChunk(fullName, apFile);

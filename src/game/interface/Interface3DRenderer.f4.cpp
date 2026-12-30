@@ -38,6 +38,8 @@
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiVisibleArray.h"
+#include "enums/BSGraphics.h"
+#include "types/ImageSpaceManager.h"
 
 // @f4 0x140ae57c0
 namespace ns_Interface3D_Renderer_InitSDM {
@@ -1413,7 +1415,7 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
     if ((highlightfx == 1 && bHighlightOffscreen) || postfx == 4) {
         VatsEffectControl_bAlwaysRenderMask = true;
         BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 62, 0);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 62, BSGraphics::SRTM_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
         BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
         VatsEffectControl_RenderMask(GetCamera(target));
@@ -1442,27 +1444,27 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
             MenuEffect *pEffect = ImageSpaceManager_pInstance->pEffects->pMenuEffect;
             BSAutoReadLock lock(CachedQuadsLock);
             pEffect->pRenderer = this;
-            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, 3, 0, false);
+            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, BSGraphics::SRTM_NO_CLEAR, 0, false);
             int renderTarget = bOffscreen ? menuTarget : target;
-            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, renderTarget, 3);
+            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, renderTarget, BSGraphics::SRTM_NO_CLEAR);
             pEffect->bDrawingMenus = true;
-            ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_2(ImageSpaceManager_pInstance, 67, renderTarget, 0);
+            ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_2(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_HUD_GLASS, renderTarget, 0);
             pEffect->bDrawingMenus = false;
         } else {
             SetClear(ClearColor);
             BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, bOffscreen ? menuTarget : target, bClearRenderTarget ? 0 : 3);
-            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, 3, 0, false);
+            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, BSGraphics::SRTM_NO_CLEAR, 0, false);
         }
         break;
     default:
         SetClear(ClearColor);
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, bOffscreen ? menuTarget : target, bClearRenderTarget ? 0 : 3);
         if (omsize == 2) {
-            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, 3, 0, false);
+            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, BSGraphics::SRTM_NO_CLEAR, 0, false);
         } else {
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, bClearDepthStencilOffscreen ? 0 : 3, 0, false);
             if (bClearDepthStencilOffscreen)
-                BSGraphics_Renderer_ClearDepthStencil(&BSGraphics_gRenderer, 3);
+                BSGraphics_Renderer_ClearDepthStencil(&BSGraphics_gRenderer, BSGraphics::CLEAR_DEPTH_STENCIL_TARGET_ALL);
         }
         break;
     }
@@ -1491,7 +1493,7 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
     if ((bOffscreen || bRendered) && postfx != 0)
         DrawPostFX();
     if (highlightfx == 1)
-        ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 12, target, dest, 0);
+        ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_VATS_TARGET, target, dest, 0);
     BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, target);
     if (target != dest)
         BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, dest);
@@ -1708,10 +1710,10 @@ void Renderer::DrawPostFX() {
     MenuEffect *effect = ImageSpaceManager_pInstance->effects->menuEffect;
     ReadGuard guard(CachedQuadsLock);
     effect->renderer = this;
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, 3, 0, false);
-    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 67, 63, postfx == 3 ? menuTarget : 62, 0);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, BSGraphics::SRTM_NO_CLEAR, 0, false);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_HUD_GLASS, 63, postfx == 3 ? menuTarget : 62, 0);
     if (postfx == 3)
-      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 68, 37,
+      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_MOD_MENU, 37,
                     iCustomRenderTarget == -1 ? 63 : iCustomRenderTarget, 0);
   } else if (postfx >= 4 && postfx <= 6) {
     ImageSpaceEffectModMenu_fTime += appTimer_fRealTimeDelta;
@@ -1719,7 +1721,7 @@ void Renderer::DrawPostFX() {
     ImageSpaceEffectModMenu_bHighlightAll = mode == 5 || mode == 6;
     if (VatsEffectControl_Targets_iSize <= 0u) {
       BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0, 0, 0, 0);
-      BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 15, 0);
+      BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 15, BSGraphics::SRTM_CLEAR);
       BSGraphics_Renderer_ClearColor(&BSGraphics_gRenderer);
       BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
     }
@@ -1753,7 +1755,7 @@ void Renderer::DrawPostFX() {
       } break;
       }
     }
-    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 68, 26, target, 0);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_MOD_MENU, 26, target, 0);
   }
 }
 } // namespace Interface3D
@@ -2080,7 +2082,7 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
     BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, aCameraJitter, 0.0f, 1.0f);
 
     BSCullingProcess culler(0);
-    culler.eCullMode = 0;
+    culler.eCullMode = BSGraphics::RASTER_STATE_CULL_MODE_NONE;
     BSCullingProcess_SetAccumulator(&culler, reinterpret_cast<NiAccumulator *>(spAccum.pObject));
     culler.pCamera = apCamera;
     spAccum->pActiveShadowSceneNode = apSSN;
@@ -2141,13 +2143,13 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
 
     if (!abUseForwardRenderer) {
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, bClearDepthStencil ? 1 : 3, 0, false);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0x1a, 0);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 0x1b, 0);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, 0x1d, 0);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, 0x1e, 0);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0x1a, BSGraphics::SRTM_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 0x1b, BSGraphics::SRTM_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, 0x1d, BSGraphics::SRTM_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, 0x1e, BSGraphics::SRTM_CLEAR);
         if (BSShaderManager_St_bDeferredRGBEmit)
-            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, 0x1f, 0);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, 0x20, 3);
+            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, 0x1f, BSGraphics::SRTM_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, 0x20, BSGraphics::SRTM_NO_CLEAR);
         if (apRoot == pElementRequiringFullVieport)
             BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(&BSGraphics_gRenderTargetManager);
         else
@@ -2162,13 +2164,13 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
         if (bDistantEnabled)
             BSDistantObjectInstanceRenderer_QInstance().bEnabled = true;
 
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, auiTarget, 3);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, -1, 3);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, -1, 3);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, auiTarget, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, -1, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, -1, BSGraphics::SRTM_NO_CLEAR);
         if (BSShaderManager_St_bDeferredRGBEmit)
-            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, -1, 3);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, 0);
+            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, -1, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, BSGraphics::SRTM_CLEAR);
     } else {
         unsigned uiWidth = static_cast<unsigned>(static_cast<float>(BSGraphics_gRenderTargetManager.RenderTargetDataA[static_cast<int>(auiTarget)].uiWidth) * BSGraphics_gRenderTargetManager.fWidthRatio);
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, uiWidth == uPipboyTargetWidth_uValue_str ? 3 : 1, bClearDepthStencil ? 5 : 3, 0, false);
@@ -2179,7 +2181,7 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
         BSShaderUtil_RenderScene(apCamera, spAccum, aCameraJitter);
     }
     if (omsize == 0)
-        BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 3, 3, 0, false);
+        BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 3, BSGraphics::SRTM_NO_CLEAR, 0, false);
 
     apSSN->DetachChild(apCamera);
     apSSN->DetachChild(apRoot);

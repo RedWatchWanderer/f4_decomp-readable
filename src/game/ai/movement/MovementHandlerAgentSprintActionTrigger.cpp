@@ -15,6 +15,7 @@
 #include "shared/TwoPointers.h"
 #include "shared/MovementAgent.h"
 #include "shared/BSTDerivedCreator.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140f39500
 TwoPointers* MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -656,7 +657,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
             Data input = {0.0f};
             ActionData actionData;
 
-            ActionInput_ctor(&actionData, 2, result, selected, 0, input);
+            ActionInput_ctor(&actionData, ActionInput::AP_TRY, result, selected, 0, input);
             BSFixedString_ctor(&actionData.name1);
             BSFixedString_ctor(&actionData.name2);
 

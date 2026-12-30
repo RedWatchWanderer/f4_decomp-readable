@@ -8,6 +8,7 @@
 #include "BSSimpleList.h"
 #include <string.h>
 #include <intrin.h>
+#include "enums/BSContainer.h"
 
 // @f4 0x14030bb20
 // addr: 0x14030bb20
@@ -580,7 +581,7 @@ int FileArray::BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(co
     FileIterator kEnd = end();
     for (; kIter != kEnd; ++kIter)
         functor(*kIter);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432
 
@@ -669,7 +670,7 @@ int FileArray::BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(co
     FileIterator kEnd = end();
     for (; kIter != kEnd; ++kIter)
         functor(*kIter);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9
 

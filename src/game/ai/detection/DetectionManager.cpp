@@ -33,6 +33,7 @@
 #include "types/ActorKnowledgeCompare.h"
 #include "types/DetectionListener.h"
 #include "AITimeStamp.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140f5f9b0
 namespace ns_DetectionManager_lambda_3917b636_operator_call {
@@ -678,7 +679,7 @@ uint32_t DetectionManager_lambda_0ab4827b_operator_call(const FormTypeFilter* fi
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DetectionManager_lambda_0ab4827b_operator_call
 
@@ -690,7 +691,7 @@ int DetectionManager_lambda_5a83f995_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DetectionManager_lambda_5a83f995_operator_call
 

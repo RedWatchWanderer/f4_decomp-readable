@@ -35,6 +35,8 @@
 #include "types/NiRTTI.h"
 #include "types/BSLightingShaderProperty.h"
 #include "types/BSShaderManager.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1427d4dd0
 namespace ns_BSShaderManager_GetShader {
@@ -429,7 +431,7 @@ State* BSShaderManager_State_ctor(State* pState)
 
     st->bLODFadeInProgress = 0;
     st->cSceneGraph = 0;
-    st->usDebugMode = 0;
+    st->usDebugMode = BSShaderManager::BSSM_RENDER_NORMAL;
     st->uiDebugColorWrite = 5;
 
     st->DirectionalAmbientTransform.m_fScale = 1.0f;
@@ -1537,7 +1539,7 @@ uint32_t Unknown_Visitor::BSShaderManager_lambda_76939555_operator_call(void* pa
         apGArray->Destroy();
         Unknown_Deallocate(MemoryManager_Instance_cbuffer, apGArray);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSShaderManager_lambda_76939555_operator_call
 
@@ -2589,7 +2591,7 @@ struct Batcher {
 int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
 {
     if (object->flags & 1)
-        return 2;
+        return BSVisit::SkipChildren;
 
     Shape* shape = object->AsShape();
     if (shape && !shape->skin) {
@@ -2674,7 +2676,7 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoAddToInstanceMap_operator_call
 
@@ -2732,7 +2734,7 @@ int32_t SetEmittanceFunctor_operator_call(Source* pSource, Arg* apGeometry)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_SetEmittanceFunctor_operator_call
 

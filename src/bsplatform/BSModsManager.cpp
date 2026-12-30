@@ -28,6 +28,7 @@
 #include "shared/BSStringT.h"
 #include "BSTArray_inst.h"
 #include "shared/FixedVectorBase.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x14257cbc0
 namespace ns_BSPlatform_BSModsManager_ctor {
@@ -2351,7 +2352,7 @@ void* BSPlatform_BSModsManager_CreateUGCSyncCallback(void* apArg1, int aeResult,
     {
         apResultOut->m0 = aeResult;
     }
-    if (aeResult == 0 && apContentIdOut != 0)
+    if (aeResult == BSPlatform::BNET_SUCCESS && apContentIdOut != 0)
     {
         return BSStringT_char_1_DynamicMemoryManagementPol_Set(apContentIdOut, apContentId, 0, apContentId);
     }
@@ -2403,7 +2404,7 @@ void* BSPlatform_BSModsManager_GetUGCSyncCallback(void* apArg1, int aeResult, vo
     {
         apResultOut->m0 = aeResult;
     }
-    if (apContentOut != 0 && aeResult == 0)
+    if (apContentOut != 0 && aeResult == BSPlatform::BNET_SUCCESS)
     {
         return BSPlatform_BSUserContent_operator_assign(apContentOut, arContent, auiRequestId, arContent);
     }

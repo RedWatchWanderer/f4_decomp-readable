@@ -40,6 +40,7 @@
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSSoundTagComponent.h"
 #include "types/BGSKeywordForm.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c0b4a0
 namespace ns_PipboyInventoryUtils_GetEquipState {
@@ -493,8 +494,8 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
         PipboyInventoryData_AddItemToData(data, &tempUnarmed, 0, 0);
         BGSInventoryItem_dtor(&tempUnarmed);
     }
-    PipboyInventoryData_PopulateComparisonInfoForSection(data, 0x2b);
-    PipboyInventoryData_PopulateComparisonInfoForSection(data, 0x1d);
+    PipboyInventoryData_PopulateComparisonInfoForSection(data, WEAP_ID);
+    PipboyInventoryData_PopulateComparisonInfoForSection(data, ARMO_ID);
     FavoritesManager_PreloadFavoritesGeometry(BSTSingletonSDMBase_pinstanceS_FavoritesManager);
 }
 }   // namespace ns_PipboyInventoryData_Populate
@@ -3209,7 +3210,7 @@ int PipboyInventoryData_lambda_fd9100b3_operator_call(AccumulateCaptures* captur
     if (index != 0xFFFFFFFF) {
         static_cast<KeyedValue*>(table->items.data)[index].value += value;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_fd9100b3_operator_call
 

@@ -16,6 +16,7 @@
 #include "types/hkLocalFrame.h"
 #include "hkbContext.h"
 #include "types/hkbHandle.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ed2ad0
 namespace ns_hkbEvaluateHandleModifier_ctor {
@@ -51,7 +52,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbEvaluateHandleModifier_ctor(hkbEvaluateHandleModifier* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0x5d);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_EVALUATE_HANDLE_MODIFIER);
     apArg1->m_enable = 1;
     apArg1->m0 = hkbEvaluateHandleModifier_vftable;
     (&apArg1->m_handle)[0] = 0;

@@ -101,6 +101,9 @@
 #include "types/BGSEquipSlot.h"
 #include "types/NiNode.h"
 #include "types/REF_ACTIVATE_DATA.h"
+#include "enums/BSContainer.h"
+#include "enums/COL_LAYER.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x1403eb950
 namespace ns_TESObjectREFR_Predestroy {
@@ -7210,9 +7213,9 @@ void TESObjectREFR::DropAddOn3DReplacement(NiAVObject *ap3d) {
   fade->pUserData = this;
   TESObjectCELL_AttachReference3D(pParentCell, this, false, false);
   bhkUtilFunctions_MoveFirstCollisionObjectToRoot(*ap3d, 0);
-  bhkWorld_SetMotion(ap3d, 1, true, true, true);
+  bhkWorld_SetMotion(ap3d, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
   (*reinterpret_cast<ReferenceMethods **>(this))->InitHavok(this);
-  bhkUtilFunctions_SetLayer(ap3d, 5);
+  bhkUtilFunctions_SetLayer(ap3d, L_WEAPON);
 }
 }   // namespace ns_TESObjectREFR_DropAddOn3DReplacement
 
@@ -9066,7 +9069,7 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
                     Actor_ClearPath(actor);
                     AIProcess_InitActorAnimPose(actor->combatGroup, actor);
                     if (!Actor_HasRequestedFlight(actor))
-                        Actor_StartFlight(actor, 2);
+                        Actor_StartFlight(actor, FLY_STATE_CRUISING);
                 }
             }
             HandleObject* handle = &actor->handle;
@@ -12557,7 +12560,7 @@ uint32_t ApplyVisitor::TESObjectREFR_lambda_e407fc68_operator_call() {
     ResultTarget** destination = target;
     LookupResult result = BGSObjectInstance_ctor_TESForm(key, 0);
     (*destination)->Apply(result, value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_e407fc68_operator_call
 

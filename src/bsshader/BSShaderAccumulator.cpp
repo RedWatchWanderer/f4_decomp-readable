@@ -27,6 +27,8 @@
 #include "types/SunOcclusionTest.h"
 #include "types/BSRenderPass.h"
 #include "types/ImageSpaceEffectRefraction.h"
+#include "enums/BSGraphics.h"
+#include "types/BSShaderManager.h"
 
 // @f4 0x14282cdd0
 namespace ns_BSShaderAccumulator_dtor {
@@ -1449,7 +1451,7 @@ void NiAccumulator_FinishAccumulating(BSShaderAccumulator* object);
 // Runs BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth in mode 0, else BSBatchRenderer_ResetGroupingAlphaGroups on +0xc8; then NiAccumulator_FinishAccumulating.
 void BSShaderAccumulator_FinishAccumulatingPostResolveDepth(BSShaderAccumulator* object)
 {
-    if (object->eRenderMode == 0) {
+    if (object->eRenderMode == BSShaderManager::BSSM_RENDER_NORMAL) {
         BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(object);
     } else {
         BSBatchRenderer_ResetGroupingAlphaGroups(object->member);
@@ -1529,10 +1531,10 @@ void BSShaderAccumulator::FinishAccumulating_Standard_PreResolveDepth(BSShaderAc
         shadow = (RendererShadowState*)(BSGraphics_pCurContext + 0x1b70);
     else
         shadow = (RendererShadowState*)(BSGraphics_pDefaultContext + 0x1b70);
-    if (shadow->eAlphaBlendMode != 0)
+    if (shadow->eAlphaBlendMode != BSGraphics::ALPHA_BLEND_MODE_DISABLED)
     {
         shadow->uiDirty |= 0x10u;
-        shadow->eAlphaBlendMode = 0;
+        shadow->eAlphaBlendMode = BSGraphics::ALPHA_BLEND_MODE_DISABLED;
     }
 
     BSBatchRenderer_SortAlphaPasses(renderer, apAccumulator->m_pkCamera, apAccumulator->m_bSortByClosestPoint);
@@ -1543,10 +1545,10 @@ void BSShaderAccumulator::FinishAccumulating_Standard_PreResolveDepth(BSShaderAc
         shadow = (RendererShadowState*)(BSGraphics_pCurContext + 0x1b70);
     else
         shadow = (RendererShadowState*)(BSGraphics_pDefaultContext + 0x1b70);
-    if (shadow->eAlphaBlendMode != 0)
+    if (shadow->eAlphaBlendMode != BSGraphics::ALPHA_BLEND_MODE_DISABLED)
     {
         shadow->uiDirty |= 0x10u;
-        shadow->eAlphaBlendMode = 0;
+        shadow->eAlphaBlendMode = BSGraphics::ALPHA_BLEND_MODE_DISABLED;
     }
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth
@@ -2252,7 +2254,7 @@ bool BSShaderAccumulator::RenderNormals(NiCamera* ap1stPersonCamera, float af1st
         }
     }
     if (ImageSpaceEffectRefraction_bClearedNormalsTexture && pBatchRenderer->count > 0) {
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 14, 3);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 14, BSGraphics::SRTM_NO_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
         BSGraphics_State_SetCameraData(&BSGraphics_gState, ap1stPersonCamera, false, af1stPersonNear, af1stPersonFar);
         BSShaderAccumulator_RenderGeometryGroup(this, 6, false);

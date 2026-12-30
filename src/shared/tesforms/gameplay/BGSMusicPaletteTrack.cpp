@@ -16,6 +16,8 @@
 #include "shared/IBSTCreator.h"
 #include "shared/TESCondition.h"
 #include "shared/ScatterEntry.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1404b68f0
 namespace ns_BGSMusicPaletteTrack_GetTrackTypeS {
@@ -26,7 +28,7 @@ int BGSMusicPaletteTrack_GetTrackTypeS()
 {
     if (uiPaletteClassKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiPaletteClassKey, "BGSMusicPaletteTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiPaletteClassKey, "BGSMusicPaletteTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiPaletteClassKey;
 }
@@ -1106,7 +1108,7 @@ public:
 unsigned int PauseFunctor_operator_call(void*, Arg1* apTrack)
 {
 	apTrack->p0->V3();
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_PauseFunctor_operator_call
 
@@ -1132,7 +1134,7 @@ public:
 unsigned int PlayFunctor_operator_call(void*, Arg1* apTrack)
 {
 	apTrack->p0->V2();
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_PlayFunctor_operator_call
 
@@ -1598,7 +1600,7 @@ int BGSMusicPaletteTrack_GetType()
 {
     if (uiPaletteClassKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiPaletteClassKey, "BGSMusicPaletteTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiPaletteClassKey, "BGSMusicPaletteTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiPaletteClassKey;
 }
@@ -2135,7 +2137,7 @@ int atexit_atonexit(void* function);
 // Registers a creator with the factory manager during static initialisation.
 int init_registerBGSMusicPaletteTrack() {
     if (uiPaletteClassKey == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiPaletteClassKey, "BGSMusicPaletteTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiPaletteClassKey, "BGSMusicPaletteTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     {
         uint8_t result;

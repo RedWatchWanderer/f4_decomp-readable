@@ -26,6 +26,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
 #include "types/NiNode.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x1407305a0
 namespace ns_BSTempEffectGeometryDecal_lambda_3917b636_operator_call {
@@ -1463,7 +1464,7 @@ public:
 // Returns the constant 3 for this class.
 uint32_t BSTempEffectGeometryDecal::GetType()
 {
-    return 3;
+    return TEMP_EFFECT_GEOMETRY_DECAL;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_GetType
 

@@ -398,7 +398,7 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg
         int value4 = m_eType;
         (&pkNewKeys)[0] = 0;
         (&uiNewNumKeys)[0] = 0;
-        NiAnimationKey_CopySequence(2, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiRotData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m0 != (void*)value8)

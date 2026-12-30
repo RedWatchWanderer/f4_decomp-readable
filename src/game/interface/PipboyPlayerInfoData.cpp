@@ -24,6 +24,8 @@
 #include "types/PipboyThrottleManager.h"
 #include "shared/PipboyValue.h"
 #include "types/TESObject.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140c3ada0
 namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call {
@@ -1362,7 +1364,7 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_PerkValueEvents(uint64_t self, uint64
         PipboyPlayerInfoData_FillWeaponData(self - 0xc0);
         PipboyDataGroup_UnlockDataGroup(self - 0xc0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PerkValueEvents
 
@@ -1488,7 +1490,7 @@ int PipboyPlayerInfoData::PipboyPlayerInfoData_ProcessEvent_SPECIALMenuEvent(con
     LocalBSFixedStringCS& kName = *kStorage.BSFixedStringCS_ctor_char(pPlayer->TESObjectREFR_GetBaseFullName());
     pValue->SetString(kName);
     kName.BSFixedStringCS_dtor();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_SPECIALMenuEvent
 
@@ -1504,7 +1506,7 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent(char* self)
     PipboyDataGroup_LockDataGroup((self - 0xD8));
     PipboyPlayerInfoData_UpdateHPGain((self - 0xD8));
     PipboyDataGroup_UnlockDataGroup((self - 0xD8));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent
 
@@ -1554,7 +1556,7 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent(void* sink, con
         }
         PipboyPlayerInfoData_UpdateCarryWeightData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent
 
@@ -1569,7 +1571,7 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerCharacterQuestEvent(uint64_t se
     PipboyDataGroup_LockDataGroup(self - 0xf0);
     PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xf0);
     PipboyDataGroup_UnlockDataGroup(self - 0xf0);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerCharacterQuestEvent
 
@@ -1584,7 +1586,7 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerDifficultySettingChanged(uint64
     PipboyDataGroup_LockDataGroup(self - 0xf8);
     PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xf8);
     PipboyDataGroup_UnlockDataGroup(self - 0xf8);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerDifficultySettingChanged
 
@@ -1775,7 +1777,7 @@ int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void** a, void* arItem)
     {
         PipboyInventoryUtils_FillDamageTypeInfo(arItem, y, *a);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_5cbc311f_operator_call
 
@@ -1887,7 +1889,7 @@ int PipboyPlayerInfoData_lambda_091428da_operator_call(void** self, void* arItem
     if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
         return PipboyPlayerInfoData_lambda_f660576b_operator_call(*self, arItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_091428da_operator_call
 
@@ -1899,7 +1901,7 @@ int PipboyPlayerInfoData_lambda_b416b61a_operator_call(void** self, void* arItem
     if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
         return PipboyPlayerInfoData_lambda_5cbc311f_operator_call(*self, arItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_b416b61a_operator_call
 

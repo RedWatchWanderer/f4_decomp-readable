@@ -10,6 +10,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "types/ActiveEffect.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c4c780
 namespace ns_AbsorbEffect_lambda_3763db3e_ctor {
@@ -514,7 +515,7 @@ extern void* ActiveEffectFactory_AutoAERegistrar_ctor(void* registrar, int effec
 // Dynamic initializer for the ABSORB effect registrar. // src: PDB 1.10.155
 void* init_absorbRegistrar()
 {
-    return ActiveEffectFactory_AutoAERegistrar_ctor(&absorbRegistrar, 4, AbsorbEffect_Instantiate, nullptr,
+    return ActiveEffectFactory_AutoAERegistrar_ctor(&absorbRegistrar, EffectArchetypes::ABSORB, AbsorbEffect_Instantiate, nullptr,
                          ValueModifierEffect_CheckTarget);
 }
 

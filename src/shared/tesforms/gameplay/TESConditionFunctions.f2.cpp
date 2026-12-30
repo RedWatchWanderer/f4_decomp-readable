@@ -19,6 +19,8 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSScene.h"
 #include "types/BGSEquipSlot.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x1404c6dc0
 namespace ns_Script_IsInCritStageConditionFunction {
@@ -265,7 +267,7 @@ bool Cmd_GetLineOfSight_Eval(ConditionCheckParams& params, void* apParam1, void*
     } else {
         Actor* targetActor = target->AsActor();
         if (targetActor)
-            afReturnValue = actor->RequestLOS(targetActor, 3) ? 1.0f : 0.0f;
+            afReturnValue = actor->RequestLOS(targetActor, DETECTION_PRIORITY_NORMAL) ? 1.0f : 0.0f;
     }
     if (Script_m_bSystemOutput) {
         if (afReturnValue) {
@@ -3820,9 +3822,9 @@ uint64_t TESConditionFunctions_lambda_b0a38f99_operator_call(uint64_t *self,int6
     }
   }
   if (real_3f800000 == *(float *)self[1]) {
-    return 0;
+    return BSContainer::Stop;
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_TESConditionFunctions_lambda_b0a38f99_operator_call
 
@@ -3851,8 +3853,8 @@ int Functor::TESConditionFunctions_lambda_9c3f4dc8_operator_call(Item* apForm)
     if (apForm->type == 4 && TESObjectREFR_WornHasKeyword(*owner))
         *value = 1.0f;
     if (*value == real_3f800000)
-        return 0;
-    return 1;
+        return BSContainer::Stop;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESConditionFunctions_lambda_9c3f4dc8_operator_call
 
@@ -3897,7 +3899,7 @@ struct Cond
 int Cond::TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* arItem)
 {
     if (!BGSInventoryItem_IsEquipped_uint(arItem, 0))
-        return 1;
+        return BSContainer::Continue;
     Values* v = values;
     Actor* actor = arItem->actor;
     if (actor->type == 0x1d)
@@ -3906,8 +3908,8 @@ int Cond::TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* arItem)
             *v->value = 1.0f;
     }
     if (real_3f800000 == *v->value)
-        return 0;
-    return 1;
+        return BSContainer::Stop;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESConditionFunctions_lambda_d6a1dcb5_operator_call
 
@@ -3942,7 +3944,7 @@ uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(uint8_t* self, uint
         *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2)) = v0;
         return (uint32_t)(v0 <= 0.0f);
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_TESConditionFunctions_lambda_b85d3c7a_operator_call

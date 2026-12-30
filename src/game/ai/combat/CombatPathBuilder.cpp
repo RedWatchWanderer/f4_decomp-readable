@@ -54,6 +54,8 @@
 #include "shared/CombatPathBuilder.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "types/BSRayCastPath.h"
+#include "enums/BSContainer.h"
+#include "enums/RAYCAST_REQUEST_TYPE.h"
 
 // @f4 0x1411e2870
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -210,9 +212,9 @@ uint32_t CombatPathBuilder_lambda_132c96cd_operator_call(NodeRef* a_this, Node* 
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatPathBuilder_lambda_132c96cd_operator_call
 
@@ -229,9 +231,9 @@ int CombatPathBuilder_lambda_1d2006d3_operator_call(unsigned char** owner, unsig
         unsigned char* other = *owner;
         bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
         if (result != (unsigned char)(arShape[3] & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPathBuilder_lambda_1d2006d3_operator_call
 
@@ -374,7 +376,7 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
         BSPathingLocation_operator_assign(&rayCastRequest.EndLocation, (void*)&arEnd);
         void* req = this->spRequest;
         void* old = rayCastRequest.spRequest;
-        rayCastRequest.eType = 2;
+        rayCastRequest.eType = RCRT_NOMESH;
         if (req != 0)
         {
             _InterlockedIncrement((long*)((uint8_t*)req + 8));
@@ -2528,7 +2530,7 @@ void CombatPathBuilderStandard::BuildStraightPath()
     CombatPathingRequest* pRequest = this->spRequest.pPtr;
     pRequest->vftable->FinishedPath(pRequest, &this->spSolution);
 
-    this->eState = 4;
+    this->eState = ::CombatPathBuilder::SUCCESS;
 }
 }   // namespace ns_CombatPathBuilderStandard_BuildStraightPath
 
@@ -3634,7 +3636,7 @@ uint32_t CombatPathBuilder_lambda_d0701c5c_operator_call(uint64_t self, uint64_t
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult1 = SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(value1);
     *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(static_cast<uint32_t>(callResult1) == 0xffffffffu);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPathBuilder_lambda_d0701c5c_operator_call
 

@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "shared/hclConstraintSet.h"
 #include "types/hclClothInstance.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f81780
 extern void* hclCompressibleLinkConstraintSetMx_vftable[]; // the class vtable (hcl link constraint set)
@@ -48,7 +49,7 @@ struct ConstraintSet
 
 ConstraintSet* ConstraintSet::hclCompressibleLinkConstraintSetMx_ctor()
 {
-    hclConstraintSet_ctor_hclConstraintSetType(this, 0x15);
+    hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_COMPRESSIBLE_LINK_MX);
     vtable = hclCompressibleLinkConstraintSetMx_vftable;
     links.InitCapacityFirst();
     extra.Init();

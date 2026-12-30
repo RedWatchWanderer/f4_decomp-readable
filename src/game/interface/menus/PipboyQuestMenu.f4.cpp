@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdarg.h>
 #include "shared/PipboyValue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b99a10
 namespace ns_PipboyQuestMenu_lambda_28924bb7_operator_call {
@@ -243,7 +244,7 @@ uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, Value
     }
 
     self->list->PushBack(sfQuest);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyQuestMenu_lambda_28924bb7_operator_call
 

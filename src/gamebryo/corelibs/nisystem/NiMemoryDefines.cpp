@@ -11,6 +11,7 @@
 #include "BSSimpleList.h"
 #include <emmintrin.h>
 #include "types/NiAllocator.h"
+#include "enums/NiMemEventType.h"
 
 // @f4 0x141b38b90
 extern "C" void std_Tree_Erase_wchar_t(void* self, void* node);
@@ -2446,12 +2447,12 @@ void* NiAlignedRealloc(void* pvMem, uint64_t stSizeInBytes, uint64_t stAlignment
     {
         sizeValue = stSizeInBytes == 0 ? 1 : stSizeInBytes;
         alignmentValue = stAlignment;
-        return (*NiMemManager_ms_pkMemManager)->Allocate(sizeValue, alignmentValue, 7, false, 0, -1, 0);
+        return (*NiMemManager_ms_pkMemManager)->Allocate(sizeValue, alignmentValue, NI_ALIGNEDMALLOC, false, 0, -1, 0);
     }
 
     sizeValue = stSizeInBytes;
     alignmentValue = stAlignment;
-    return (*NiMemManager_ms_pkMemManager)->Reallocate(pvMem, sizeValue, alignmentValue, 8, false, (uint64_t)-1, 0, -1, 0);
+    return (*NiMemManager_ms_pkMemManager)->Reallocate(pvMem, sizeValue, alignmentValue, NI_ALIGNEDREALLOC, false, (uint64_t)-1, 0, -1, 0);
 }
 }   // namespace ns_NiAlignedRealloc
 

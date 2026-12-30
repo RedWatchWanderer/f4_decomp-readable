@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "enums/hclActionSpuDispatchId.h"
 
 // @f4 0x141f89d90
 struct hclAction
@@ -28,7 +29,7 @@ class hclAction;
 
 int hclAction_getSpuDispatchId(const hclAction*)
 {
-    return 0;
+    return HCL_SPU_ACTION_NOT_IMPLEMENTED;
 }
 
 // @f4 0x141f89dc0

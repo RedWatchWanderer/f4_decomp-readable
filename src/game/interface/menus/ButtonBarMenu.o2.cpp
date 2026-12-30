@@ -11,6 +11,7 @@
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
 #include "BSFixedString.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140b07020
 namespace ns_BSTFunction_ButtonHintDataWithClone_ctor {
@@ -1411,7 +1412,7 @@ int BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ProcessEvent(void* sourc
         BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ProcessEvent
 

@@ -24,6 +24,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1414e3ae0
 namespace ns_hknpHeightFieldShapeCinfo_ctor {
@@ -5019,7 +5020,7 @@ bool hknpConvexShapeUtil::getClosestPointsToTriangleWithScale(
   hkSimdFloat32 distanceSq = dir.lengthSquared<3>();
   if (distanceSq.isLess(collector->m_earlyOutThreshold * collector->m_earlyOutThreshold)) {
     hknpCollisionResult hit;
-    hit.m_queryType = 4;
+    hit.m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
     dir.mul(distanceSq.sqrtInverse());
     distanceSq.sqrt().store<1>(&hit.m_fraction);
     hit.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, closest);

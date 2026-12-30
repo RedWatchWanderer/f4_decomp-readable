@@ -54,6 +54,8 @@
 #include "types/BGSMovementType.h"
 #include "types/TESFullName.h"
 #include "types/TESDescription.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405fd050
 namespace ns_TESRace_lambda_3917b636_operator_call {
@@ -153,7 +155,7 @@ uint32_t Callback::TESRace_lambda_8070c6ed_operator_call(void* a_key, Item* apSe
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESRace_lambda_8070c6ed_operator_call
 
@@ -886,7 +888,7 @@ NiPoint3* TESNPC_QDefaultMorphWeight(TESRace* object, int index);
 // One of the two built-in slots, or the general lookup for other indexes.
 NiPoint3* TESRace::TESRace_GetWeight(int aeSex)
 {
-    if ((uint32_t)aeSex <= 1)
+    if ((uint32_t)aeSex <= SEX_FEMALE)
         return &slots[aeSex];
     return TESNPC_QDefaultMorphWeight(this, aeSex);
 }
@@ -2149,7 +2151,7 @@ struct TESRace {
 extern "C" void* TESRace_GetBloodImpactMaterial(const TESRace* self, int32_t aeLimb)
 {
     void* result = self->unk3a8;
-    if (aeLimb != -1) {
+    if (aeLimb != BGSBodyPartDefs::LIMB_NONE) {
         void* candidate = self->unk378;
         void* base = BGSBodyPartData_pDefaultBodyPartData;
         if (candidate != nullptr) {
@@ -2184,7 +2186,7 @@ struct TESRace {
 extern "C" void* TESRace_GetDismemberBloodArt(const TESRace* self, uint32_t aeLimb)
 {
     void* result = self->p3b0;
-    if (aeLimb != 0xFFFFFFFFU) {
+    if (aeLimb != BGSBodyPartDefs::LIMB_NONE) {
         void* p = self->p378;
         void* base = BGSBodyPartData_pDefaultBodyPartData;
         if (p != nullptr) {
@@ -2228,7 +2230,7 @@ Entry* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* source, int index);
 void* TESRace::TESRace_GetMeatCapTextureSet(int aeLimb)
 {
     void* result = fallback;
-    if (aeLimb != -1)
+    if (aeLimb != BGSBodyPartDefs::LIMB_NONE)
     {
         void* src = source ? source : BGSBodyPartData_pDefaultBodyPartData;
         if (src)
@@ -2257,7 +2259,7 @@ struct TESRace {
 extern "C" void* TESRace_GetMeatCollarTextureSet(const TESRace* self, int aeLimb)
 {
     void* rbx = self->unk3c0;
-    if (aeLimb != -1) {
+    if (aeLimb != BGSBodyPartDefs::LIMB_NONE) {
         void* rax = self->unk378;
         void* rcx = BGSBodyPartData_pDefaultBodyPartData;
         if (rax != nullptr) {
@@ -5364,7 +5366,7 @@ int TESRace_lambda_3c743d7c_operator_call(void* self, Closable21e* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESRace_lambda_3c743d7c_operator_call
 
@@ -5403,7 +5405,7 @@ void BGSPropertySheet_SetPropertyValue(unsigned __int64, unsigned __int64, float
 unsigned int TESRace_lambda_883289dd_operator_call(Object* apThis, unsigned __int64 arInfo)
 {
 	BGSPropertySheet_SetPropertyValue(apThis->u0 + 0xa8, arInfo, 0.0f);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESRace_lambda_883289dd_operator_call
 
@@ -5505,7 +5507,7 @@ int32_t TESRace_lambda_dd857c46_operator_call(void* self, void* apEntry)
     VFn_vtable_offset10* vtable = (VFn_vtable_offset10*)vtable_ptr;
     vtable[0x10 / 8](apEntry, param_rcx_deref_2);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESRace_lambda_dd857c46_operator_call
 
@@ -5992,7 +5994,7 @@ int TESRace_lambda_2bb257a6_operator_call(Context* context, Target* apForm)
                 BGSPropertySheet_SetPropertyValue(context->holder->owner->member, apForm, 0.0f);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESRace_lambda_2bb257a6_operator_call
 
@@ -7182,7 +7184,7 @@ uint32_t BSTArray_ForEach_lambda_d338042d(CharacterTintGroupArray* groups, Chara
         } while (it != end);
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_d338042d
 
@@ -7229,7 +7231,7 @@ int BSTArray_ForEach_lambda_dd857c46(EntryArray* array, Lambda const& functor)
     for (EntryArray::Iterator it = array->begin(), end = array->end(); it != end; ++it) {
         (*it)->method(functor.target->value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_dd857c46
 
@@ -7521,7 +7523,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_51077e0a_lambda_c06472bf(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -7566,7 +7568,7 @@ uint32_t Group::BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46(Sou
         TESForm** target = arFunctor->unknown000;
         element->InitializeDataComponent(*target);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46
 
@@ -7702,7 +7704,7 @@ uint64_t TESRace_ForEachTintGroupEntry_lambda_19096be8(int64_t self, uint64_t t,
 
     int64_t* group = *(int64_t**)(self + 0x698 + (int64_t)aeSex * 8);
     if (!group || !*group)
-        return 1;
+        return BSContainer::Continue;
 
     return BSTArray_ForEach_lambda_d338042d((uint64_t)*group, &context);
 }
@@ -10541,7 +10543,7 @@ int BSContainer_HashMapDeleter_operator_call_BoneBaseScales(void* apArg1, void* 
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apItem);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BoneBaseScales
 

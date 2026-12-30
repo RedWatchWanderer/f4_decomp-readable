@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpShapeInstanceIdDiscriminant.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141d8eca0
 namespace ns_bhkUtilFunctions_ScaleShape {
@@ -195,11 +196,11 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
             newShape = hknpSphereShape_createSphereShape(*vertices, radius);
         } else {
             void* mem = HeapAlloc(0x70);
-            newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, arOldShape.asConvexShape(), aScale, 0) : 0;
+            newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, arOldShape.asConvexShape(), aScale, ::hknpShape::SCALE_SURFACE) : 0;
         }
     } else if (arOldShape.m_flags & 2) {
         void* mem = HeapAlloc(0x70);
-        newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, arOldShape.asConvexPolytopeShape(), aScale, 0) : 0;
+        newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, arOldShape.asConvexPolytopeShape(), aScale, ::hknpShape::SCALE_SURFACE) : 0;
     } else if (type == 12) {
         const hknpMaskedShape& masked = static_cast<const hknpMaskedShape&>(arOldShape);
         newShape = ScaleShape(*masked.m_childShape, aScale);
@@ -209,7 +210,7 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
         hknpShapeInstance instance;
         hknpShapeInstance_setShape(&instance, &arOldShape);
         hknpShapeInstance_setTransform(&instance, g_vectorfConstants_29_m128_f32_0);
-        hknpShapeInstance_setScale(&instance, aScale, 0);
+        hknpShapeInstance_setScale(&instance, aScale, ::hknpShape::SCALE_SURFACE);
         hknpCompoundShapeCinfo csCinfo;
         hknpCompoundShapeCinfo_ctor_hknpShapeInstance(&csCinfo, &instance, 1, 0);
         void* mem = HeapAlloc(0xd0);
@@ -230,7 +231,7 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
             translation.setMul(newScale, origin);
             scaledTransf.setTranslation(translation.getVector<0>());
             hknpShapeInstance_setTransform(&scaledInst, scaledTransf);
-            hknpShapeInstance_setScale(&scaledInst, newScale.getVector<0>(), 0);
+            hknpShapeInstance_setScale(&scaledInst, newScale.getVector<0>(), ::hknpShape::SCALE_SURFACE);
             scaledInstanceA.appendInstance(scaledInst);
         }
         hknpCompoundShapeCinfo csCinfo;
@@ -610,7 +611,7 @@ void CombinedData::AddShape(const hknpShape *apShape, const hkTransformf &arTran
             scale(2) = z.normalizeWithLength<3>().getReal();
             rigid.getRotation().setCols(x, y, z);
             scale.setBroadcast<0>(scale);
-            hknpShapeInstance_setScale(&instance, scale, 0);
+            hknpShapeInstance_setScale(&instance, scale, ::hknpShape::SCALE_SURFACE);
             hknpShapeInstance_setTransform(&instance, rigid);
         } else {
             hknpShapeInstance_setTransform(&instance, arTransform);
@@ -621,7 +622,7 @@ void CombinedData::AddShape(const hknpShape *apShape, const hkTransformf &arTran
                 static_cast<const hknpScaledConvexShapeBase *>(apShape);
             hkVector4f newScale;
             newScale.setMul(scaled->m_scale, scale);
-            hknpShapeInstance_setScale(&instance, newScale, 1);
+            hknpShapeInstance_setScale(&instance, newScale, ::hknpShape::SCALE_VERTICES);
             hknpShapeInstance_setShape(&instance, scaled->m_childShape);
         } else {
             hknpShapeInstance_setShape(&instance, apShape);

@@ -11,6 +11,7 @@
 #include "BSExtraData.h"
 #include "types/BaseExtraList.h"
 #include "types/PositionPlayerEvent.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.
@@ -201,10 +202,10 @@ namespace
                 && GetCommandingActor(pActor) == BSUntypedPointerHandle_21_5_hNull
                 && !TestBit(*reinterpret_cast<const unsigned int*>(pActor->m_uFlags), 26))
             {
-                Actor_RequestDetectionLevel(pActor, pCriminal, 5);
+                Actor_RequestDetectionLevel(pActor, pCriminal, DETECTION_PRIORITY_CRITICAL);
                 if (AsActor(pVictim))
                 {
-                    Actor_RequestDetectionLevel(pActor, AsActor(pVictim), 5);
+                    Actor_RequestDetectionLevel(pActor, AsActor(pVictim), DETECTION_PRIORITY_CRITICAL);
                 }
                 BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console_2(pResponders, ahActor);
             }

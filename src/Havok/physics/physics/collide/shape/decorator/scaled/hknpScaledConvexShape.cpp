@@ -1644,7 +1644,7 @@ struct hknpScaledConvexShapeBase
 
 int hknpScaledConvexShapeBase::hknpScaledConvexShapeBase_getType()
 {
-    return 0xb;
+    return hknpShapeType::SCALED_CONVEX;
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getType
 

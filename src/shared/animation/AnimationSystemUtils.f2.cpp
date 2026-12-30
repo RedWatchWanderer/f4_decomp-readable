@@ -12,6 +12,7 @@
 #include "types/ScrapHeap.h"
 #include "types/AnimationClipDataSingleton.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/SyncPointTypes.h"
 
 // @f4 0x1407fff40
 namespace ns_AnimationSystemUtils_GetTimesForClipDataFromEvent {
@@ -603,7 +604,7 @@ bool CalculateSpeedAdjustToSyncAnimationCycles(float afRequestedSpeedC, float af
                                                float &arfReturnedSpeedDelta) {
     arfReturnedSpeedDelta = 0.0f;
     bool success = false;
-    if (afRequestedSpeedC > real_34000000 && arClosestSyncC < 4 && bApplyFootSyncVelocityChangeS_uValue_str) {
+    if (afRequestedSpeedC > real_34000000 && arClosestSyncC < SyncPointCount && bApplyFootSyncVelocityChangeS_uValue_str) {
         float travel = afCurrentDistToAnimC / afRequestedSpeedC;
         float phase = fmodf(travel / arCurrentSyncInfoC.fTimeMultiplier + arCurrentSyncInfoC.fCurrentTime,
                             arCurrentSyncInfoC.fDuration);

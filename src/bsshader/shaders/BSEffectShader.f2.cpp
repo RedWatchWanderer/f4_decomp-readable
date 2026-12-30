@@ -14,6 +14,7 @@
 #include "types/D3D11_MAPPED_SUBRESOURCE.h"
 #include "types/BSEffectShader.h"
 #include "types/ID3D11PixelShader.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428855a0
 #pragma push_macro("WITH_STATE")
@@ -180,8 +181,8 @@ bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t auiCurrentPass
     bool ready = BSShader_BeginTechnique(pass, vertexShader, 0, 0, pixelShader);
     if (ready) {
         pass->uiCurrentTechniqueID = auiCurrentPass;
-        ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 0);
-        ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
+        ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+        ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         uint8_t flag = !((pass->uiCurrentTechniqueID >> 29) & 1);
         WITH_STATE(SetFlagA(flag))
         if (BSShader_pCurrentVertexShader->scaleSlot != 0xff) {
@@ -223,7 +224,7 @@ bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t auiCurrentPass
             BSShaderManager_St_fCameraNear = x;
             t[2] = d;
             BSShaderManager_St_fCameraFar = y;
-            BSGraphics_RenderTargetManager_SetTextureDepth_TextureAddressMode(&BSGraphics_gRenderTargetManager, 3, 1, 0);
+            BSGraphics_RenderTargetManager_SetTextureDepth_TextureAddressMode(&BSGraphics_gRenderTargetManager, 3, 1, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
             RenderState* st;
             if (BSGraphics_pCurContext)
                 st = &BSGraphics_pCurContext->state;
@@ -527,7 +528,7 @@ void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
         return;
     }
 
-    ShaderBufferSlot* vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 1);
+    ShaderBufferSlot* vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     float* vertexFallback = &BSGraphics_Renderer_GetShaderConstantPointer_tmp.x;
     if (GetFlags() & 4) {
         if (MaterialTexture* base = apMaterial->GetTexture(0x58)) {
@@ -560,7 +561,7 @@ void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
         stage.SetFilterMode(4, 1);
     }
 
-    ShaderBufferSlot* pixel = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 1);
+    ShaderBufferSlot* pixel = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     float* pixelFallback = &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2.x;
     ShaderBufferLayout* pixelLayout = BSShader_pCurrentPixelShader;
     Float4* color = reinterpret_cast<Float4*>(pixel->GetParameter(pixelLayout->GetParameterIndex(0x12), pixelFallback));
@@ -1487,9 +1488,9 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
             falloffStart[3] = lowClamped > 1.0f ? 1.0f : lowClamped;
 
             RendererShadowState* state = ShadowState();
-            if (state->eAlphaBlendMode != 2) {
+            if (state->eAlphaBlendMode != ::BSGraphics::ALPHA_BLEND_MODE_SRCALPHA_ONE) {
                 state->uiStateUpdateFlags |= UPDATE_ALPHA_BLEND;
-                state->eAlphaBlendMode = 2;
+                state->eAlphaBlendMode = ::BSGraphics::ALPHA_BLEND_MODE_SRCALPHA_ONE;
             }
             state = ShadowState();
             if (state->uiStencilRef != 0) {
@@ -1554,30 +1555,30 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
 
     if (!((pProperty->ulFlags & 0x100000000ull) > 0) && (pProperty->ulFlags & 0x80000000ull) > 0) {
         RendererShadowState* state = ShadowState();
-        if (state->eDepthStencilDepthMode != 1) {
+        if (state->eDepthStencilDepthMode != ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST) {
             state->uiStateUpdateFlags |= UPDATE_DEPTH;
-            state->eDepthStencilDepthMode = 1;
+            state->eDepthStencilDepthMode = ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST;
         }
     }
     if (!((pProperty->ulFlags & 0x80000000ull) > 0)) {
         RendererShadowState* state = ShadowState();
-        if (state->eDepthStencilDepthMode != 0) {
+        if (state->eDepthStencilDepthMode != ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_DISABLED) {
             state->uiStateUpdateFlags |= UPDATE_DEPTH;
-            state->eDepthStencilDepthMode = 0;
+            state->eDepthStencilDepthMode = ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_DISABLED;
         }
     }
     if ((pProperty->ulFlags & 0x1000000000000ull) > 0) {
         RendererShadowState* state = ShadowState();
-        if (state->eDepthStencilStencilMode != 1) {
+        if (state->eDepthStencilStencilMode != ::BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE) {
             state->uiStateUpdateFlags |= UPDATE_STENCIL_AND_RASTER;
-            state->eDepthStencilStencilMode = 1;
+            state->eDepthStencilStencilMode = ::BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE;
         }
     }
     if (uiCurrentTechniqueID & 0x100000) {
         RendererShadowState* state = ShadowState();
-        if (state->eDepthStencilDepthMode != 0) {
+        if (state->eDepthStencilDepthMode != ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_DISABLED) {
             state->uiStateUpdateFlags |= UPDATE_DEPTH;
-            state->eDepthStencilDepthMode = 0;
+            state->eDepthStencilDepthMode = ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_DISABLED;
         }
     }
     if ((pProperty->ulFlags & 0x200000000000ull) > 0) {
@@ -1591,9 +1592,9 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
     }
     if (uiCurrentTechniqueID & 0x40000000) {
         RendererShadowState* state = ShadowState();
-        if (state->eAlphaBlendMode != 4) {
+        if (state->eAlphaBlendMode != ::BSGraphics::ALPHA_BLEND_MODE_ONE_INVSRCALPHA) {
             state->uiStateUpdateFlags |= UPDATE_ALPHA_BLEND;
-            state->eAlphaBlendMode = 4;
+            state->eAlphaBlendMode = ::BSGraphics::ALPHA_BLEND_MODE_ONE_INVSRCALPHA;
         }
     }
 

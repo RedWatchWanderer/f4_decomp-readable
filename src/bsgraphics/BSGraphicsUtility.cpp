@@ -76,6 +76,8 @@
 #include "types/BSLeafAnimNode.h"
 #include "types/NiNode.h"
 #include "types/NiExtraDataContainer.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141d23a20
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -3948,7 +3950,7 @@ unsigned int BSGraphicsUtility_lambda_35d00069_operator_call(SkinWriteContext *c
   }
   ++*context->boneIndex;
   *context->outputOffset += 12;
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSGraphicsUtility_lambda_35d00069_operator_call
 
@@ -4295,7 +4297,7 @@ int BSGraphicsUtility_lambda_4d91f0af_operator_call(void*** handle, void* apExtr
 {
     if (apExtra != 0)
         NiObjectNET_AddExtraData(**handle, apExtra);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSGraphicsUtility_lambda_4d91f0af_operator_call
 
@@ -4307,7 +4309,7 @@ int BSGraphicsUtility_lambda_8494ca67_operator_call(void*** handle, void* apExtr
 {
     if (apExtra != 0)
         NiObjectNET_AddExtraData(**handle, apExtra);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSGraphicsUtility_lambda_8494ca67_operator_call
 
@@ -4699,7 +4701,7 @@ uint32_t RefVisitor::BSGraphicsUtility_lambda_fc0c40fc_operator_call(RefSource* 
             *slot = ref;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSGraphicsUtility_lambda_fc0c40fc_operator_call
 
@@ -4896,7 +4898,7 @@ int BSGraphicsUtility_lambda_18debf14_operator_call(uint64_t handle, Context& ap
     {
         object->unknown168(0);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSGraphicsUtility_lambda_18debf14_operator_call
 
@@ -5138,7 +5140,7 @@ unsigned BSTArray_NiTransform_BSTArrayHeapAllocator_ForEach_lambda_35d00069(cons
     const BoneTransform *const &bone = *cur;
     WriteSkinBone(&functor, bone);
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_ForEach_lambda_35d00069
 
@@ -5249,7 +5251,7 @@ uint32_t NiObjectNET::ForEachExtraData(const ExtraDataAdder& aFunctor) const
         if (data)
             aFunctor(data);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiObjectNET_ForEachExtraData_lambda_4d91f0af
 
@@ -5322,7 +5324,7 @@ uint32_t NiObjectNET::ForEachExtraData(Sink*** aFunctor)
         if (item)
             NiObjectNET_AddExtraData(**aFunctor, item);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiObjectNET_ForEachExtraData_lambda_8494ca67
 

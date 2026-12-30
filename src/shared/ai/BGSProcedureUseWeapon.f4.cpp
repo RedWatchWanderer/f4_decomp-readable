@@ -15,6 +15,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSProcedureTravelExecState.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140711700
 namespace ns_BGSProcedureUseWeaponExecState_CleanUp {
@@ -331,7 +332,7 @@ int BGSProcedureUseWeapon_lambda_4a9527d0_operator_call(Closure* apThis, int, co
     if (spref.m_pObject) {
         return BGSProcedureUseWeapon_lambda_36a9ba64_operator_call(apThis->pOwner, spref.m_pObject);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_4a9527d0_operator_call
 

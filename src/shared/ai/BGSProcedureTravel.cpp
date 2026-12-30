@@ -36,6 +36,7 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "AIProcess.h"
 #include "ActorPackage.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140702040
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1472,7 +1473,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureTravel_lambda_04b6ef10_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureTravel_lambda_04b6ef10_operator_call
 
@@ -1485,7 +1486,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureTravel_lambda_b182f6fb_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureTravel_lambda_b182f6fb_operator_call
 
@@ -1685,7 +1686,7 @@ int BGSProcedureTravel_lambda_621980e0_operator_call(TypeMatcher* matcher, Form*
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureTravel_lambda_621980e0_operator_call
 
@@ -1697,7 +1698,7 @@ int BGSProcedureTravel_lambda_6dc1d655_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureTravel_lambda_6dc1d655_operator_call
 
@@ -1718,7 +1719,7 @@ int BGSProcedureTravel_lambda_3b1bb199_operator_call(TypeMatcher* matcher, Form*
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureTravel_lambda_3b1bb199_operator_call
 
@@ -1782,7 +1783,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_621980e0(ElementA
         if (element.record->unknown01a == *functor->key)
             BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor->receiver, element);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_621980e0
 
@@ -1840,7 +1841,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6de19dfe_lambda_650ba21a(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -1901,7 +1902,7 @@ int AIProcess_ForEachEquippedItem_lambda_04b6ef10(void* container, uint8_t aeFor
         }
         _InterlockedDecrement((long*)&lock->lockCount);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_04b6ef10
 

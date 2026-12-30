@@ -21,6 +21,7 @@
 #include "shared/ScatterEntry.h"
 #include "types/TESObjectCELL.h"
 #include "types/MemoryManager.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140776160
 namespace ns_PathingCell_ctor {
@@ -72,7 +73,7 @@ int PathingCell_GetClassType()
 {
     if (icrc_PathingCell == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingCell;
 }
@@ -87,7 +88,7 @@ int PathingCell_GetType()
 {
     if (icrc_PathingCell == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingCell;
 }
@@ -413,7 +414,7 @@ bool PathingCell::operator==(const PathingCellHandle& other) const {
         if (p) {
             uint32_t type = icrc_PathingCell;
             if (!type) {
-                BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", 0, 0);
+                BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", BSCRC32::FORCE_CASE_NONE, 0);
                 type = icrc_PathingCell;
             }
             if (p->GetType() != type || other.cell->gridX != gridX || other.cell->gridY != gridY)
@@ -1221,7 +1222,7 @@ int PathingStreamMasterFileRead_GetClassType()
 {
     if (PathingStreamMasterFileRead_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&PathingStreamMasterFileRead_GetClassType_icrc, "PathingStreamMasterFileRead", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&PathingStreamMasterFileRead_GetClassType_icrc, "PathingStreamMasterFileRead", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return PathingStreamMasterFileRead_GetClassType_icrc;
 }
@@ -1564,7 +1565,7 @@ static inline void InsertEntry(BSTScatterTable* table, const uint32_t& key, void
 int init_registerPathingCell() {
     {
         if (icrc_PathingCell == 0) {
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", BSCRC32::FORCE_CASE_NONE, 0);
         }
         uint32_t key = icrc_PathingCell;
         registerPathingCell = const_cast<void*>(static_cast<const void*>(AutoRegisterFactory_vftable_PathingCell));

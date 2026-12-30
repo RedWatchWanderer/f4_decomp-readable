@@ -5,6 +5,7 @@
 #include <new>
 #include <string.h>
 #include "shared/DispatchObject.h"
+#include "enums/NiMemEventType.h"
 
 // @f4 0x141b3f430
 extern const char BSNiAllocator_vftable[];
@@ -63,7 +64,7 @@ struct NiAllocator {
 void* NiAllocator::BSNiAllocator_Allocate(size_t& stSizeInBytes, uint32_t& stAlignment, uint32_t eEventType)
 {
     void* memory;
-    if (eEventType == 7)
+    if (eEventType == NI_ALIGNEDMALLOC)
     {
         EnsureHeap();
         memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, stSizeInBytes, stAlignment, true);
@@ -115,7 +116,7 @@ public:
 // src: PC_PDB_2019 0x141b3f500
 void BSNiAllocator::Deallocate(void* pvMemory, NiMemEventType eEventType, unsigned __int64 stSizeInBytes)
 {
-    if (eEventType == 10)
+    if (eEventType == NI_ALIGNEDFREE)
         MemoryManager::GetSingleton().Deallocate(pvMemory, true);
     else
         MemoryManager::GetSingleton().Deallocate(pvMemory, false);

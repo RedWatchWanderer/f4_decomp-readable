@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
 #include "types/ExtraDataList.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 // @f4 0x1400f41d0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -175,7 +176,7 @@ struct AddCellGrassTask {
 
 extern "C" AddCellGrassTask* AddCellGrassTask_ctor(AddCellGrassTask* self, void* arCell)
 {
-    QueuedFile_ctor(self, 4, 0, true);
+    QueuedFile_ctor(self, IO_TASK_PRIORITY_LOW, 0, true);
     self->vtable = &AddCellGrassTask_vftable;
     self->ptr60 = arCell;
     self->bCancel = 0;

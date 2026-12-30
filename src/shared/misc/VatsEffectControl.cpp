@@ -38,6 +38,11 @@
 #include "types/BSGeometrySegmentData.h"
 #include "types/ScrapHeap.h"
 #include "types/VatsEffectControl.h"
+#include "enums/BSContainer.h"
+#include "enums/BSGraphics.h"
+#include "enums/BSVisit.h"
+#include "types/BSShaderManager.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1401e7d70
 namespace ns_VatsEffectTarget_ctor {
@@ -876,9 +881,9 @@ void VatsEffectControl_RenderDebugMask(void* apCamera)  // VatsEffectControl::Re
     unsigned int i;
     unsigned int maxSegments;
     BSGraphics_Renderer_SetClearColor((__int64)BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget((__int64)BSGraphics_gRenderTargetManager, 0, 15, 0);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget((__int64)BSGraphics_gRenderTargetManager, 0, 15, BSGraphics::SRTM_CLEAR);
     BSGraphics_RenderTargetManager_AcquireDepthStencil((__int64)BSGraphics_gRenderTargetManager, 4);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget((__int64)BSGraphics_gRenderTargetManager, 4, 0, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget((__int64)BSGraphics_gRenderTargetManager, 4, BSGraphics::SRTM_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault((__int64)BSGraphics_gRenderTargetManager);
     BSGraphics_Renderer_Flush((__int64)BSGraphics_gRenderer);
 
@@ -890,7 +895,7 @@ void VatsEffectControl_RenderDebugMask(void* apCamera)  // VatsEffectControl::Re
     spAccumulator->pActiveShadowSceneNode = BSShaderManager_St;
     BSShaderManager_SetRenderMode(0x22);
     i = 0;
-    spAccumulator->eRenderMode = 0x22;
+    spAccumulator->eRenderMode = BSShaderManager::BSSM_RENDER_VATS_MASK_DEBUG;
 
     for (i = 0; i < VatsEffectControl_Targets_iSize; ++i)
     {
@@ -983,7 +988,7 @@ void VatsEffectControl_RenderDebugMask(void* apCamera)  // VatsEffectControl::Re
 
     BSCullingProcess_SetAccumulator((__int64)&culler, 0);
     BSGraphics_RenderTargetManager_ReleaseDepthStencil((__int64)BSGraphics_gRenderTargetManager, 4);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget((__int64)BSGraphics_gRenderTargetManager, 1, 3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget((__int64)BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSShaderManager_SetRenderMode(0);
     BSCullingProcess_dtor((__int64)&culler);
 }
@@ -1064,9 +1069,9 @@ unsigned int VatsEffectControl::SetupVatsFlags(VatsEffectTarget& arTarget, bool 
         if (!spObject)
             continue;
 
-        BSShaderProperty_SetFlagRecurse(spObject, 0x34, bVatsEnabled, false, 0x40);
+        BSShaderProperty_SetFlagRecurse(spObject, BSShaderProperty::BSSP_FLAG_VATS_TARGET, bVatsEnabled, false, BSShaderProperty::BSSP_FLAG_COUNT);
 
-        BSShaderProperty_SetFlagRecurse(spObject, 0x3B, bVatsEnabled && !arTarget.bPartiallyLit, false, 0x40);
+        BSShaderProperty_SetFlagRecurse(spObject, BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, bVatsEnabled && !arTarget.bPartiallyLit, false, BSShaderProperty::BSSP_FLAG_COUNT);
 
         BSShaderUtil_ClearRenderPasses(spObject);
 
@@ -1627,7 +1632,7 @@ int VatsEffectControl_lambda_a800e53e_operator_call(Object* object, Source* apGe
             *current = value;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_a800e53e_operator_call
 
@@ -1718,7 +1723,7 @@ uint32_t VatsEffectControl_lambda_9371c7c0_operator_call(const ShapeKeyVisitor* 
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_9371c7c0_operator_call
 
@@ -2014,7 +2019,7 @@ unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, Arg
 	BSTArray_Add_BSGeometrySegmentData(apThis->u0, v0);
 	}
 	}
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_5eba1d33_operator_call
 
@@ -2038,7 +2043,7 @@ uint64_t VatsEffectControl_lambda_b31e7909_operator_call(int64_t *self,int64_t *
     value2 = *(int *)(value1 + 0x28);
   }
   *(int *)self[1] = *(int *)self[1] + value2;
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_b31e7909_operator_call
 
@@ -2182,7 +2187,7 @@ int Unknown::VatsEffectControl_lambda_ae99e279_operator_call(Unknown_Object* apG
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_ae99e279_operator_call
 
@@ -2226,7 +2231,7 @@ uint32_t VatsEffectControl_lambda_0194d087_operator_call(void*, ResourcePair* co
             *resource = 0;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_0194d087_operator_call
 
@@ -2242,7 +2247,7 @@ void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void*, int, uint32_t,
 
 void ClearMask()
 {
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, 15, 0);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, 15, BSGraphics::SRTM_CLEAR);
     BSGraphics_Renderer_ClearColor(BSGraphics_gRenderer);
     BSGraphics_Renderer_Flush(BSGraphics_gRenderer);
     ClearMaskRequested = 0;
@@ -2288,8 +2293,8 @@ uint32_t GeometryUpdater::VatsEffectControl_lambda_ea9a6ab5_operator_call(Geomet
     for (uint32_t i = 0; i < list->count; ++i) {
         BSGeometry*& geometry = list->GetData()[i];
         if (geometry) {
-            BSShaderProperty_SetFlagRecurse(geometry, 0x34, 0, 0, 0x40);
-            BSShaderProperty_SetFlagRecurse(geometry, 0x3b, 0, 0, 0x40);
+            BSShaderProperty_SetFlagRecurse(geometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET, 0, 0, BSShaderProperty::BSSP_FLAG_COUNT);
+            BSShaderProperty_SetFlagRecurse(geometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, 0, 0, BSShaderProperty::BSSP_FLAG_COUNT);
             geometry->UpdateShaderProperty();
             VatsEffectControl_RestoreOriginalSegments(list);
         }
@@ -2297,7 +2302,7 @@ uint32_t GeometryUpdater::VatsEffectControl_lambda_ea9a6ab5_operator_call(Geomet
     for (uint32_t i = 0; i < (*aspTarget)->count; ++i) {
         AccumulateSceneWithoutSkinnedDecals(*scene, (*aspTarget)->GetData()[i], context);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_ea9a6ab5_operator_call
 
@@ -2342,7 +2347,7 @@ extern "C" int32_t VatsEffectControl_lambda_e2eb1bd2_operator_call(Args* args, C
         Geometry*& geometry = *(Geometry**)&data[i];
         if (geometry != 0)
         {
-            BSShaderProperty_SetFlagRecurse(geometry, 0x34, true, false, 0x40);
+            BSShaderProperty_SetFlagRecurse(geometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET, true, false, BSShaderProperty::BSSP_FLAG_COUNT);
             BSShaderProperty_SetFlagRecurse(geometry, 0x3b, container->fieldA0 == 0, false, 0x40);
             BSShaderUtil_ClearRenderPasses(geometry);
             VatsEffectControl_EnableVatsSegments(container, geometry);
@@ -2350,7 +2355,7 @@ extern "C" int32_t VatsEffectControl_lambda_e2eb1bd2_operator_call(Args* args, C
     }
 
     AccumulateVatsTarget(*args->first, *aspTarget, args->second);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_e2eb1bd2_operator_call
 
@@ -2393,13 +2398,13 @@ uint32_t VatsEffectControl_lambda_eeee9c5c_operator_call(void* visitor, SceneObj
         SceneObject*& object = objects->At(index);
         if (object)
         {
-            BSShaderProperty_SetFlagRecurse(object, 0x34, false, false, 0x40);
-            BSShaderProperty_SetFlagRecurse(object, 0x3b, false, false, 0x40);
+            BSShaderProperty_SetFlagRecurse(object, BSShaderProperty::BSSP_FLAG_VATS_TARGET, false, false, BSShaderProperty::BSSP_FLAG_COUNT);
+            BSShaderProperty_SetFlagRecurse(object, BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, false, false, BSShaderProperty::BSSP_FLAG_COUNT);
             BSShaderUtil_ClearRenderPasses(object);
             VatsEffectControl_RestoreOriginalSegments(objects);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_eeee9c5c_operator_call
 
@@ -2779,7 +2784,7 @@ uint32_t SegmentArray::BSTArray_ForEach_GeometrySegmentState(const CountSegments
 {
     for (SegmentState& rState : *this)
         functor(rState);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_GeometrySegmentState
 

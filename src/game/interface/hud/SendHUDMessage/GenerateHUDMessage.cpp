@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 typedef uint64_t vfunc_t(...);
 
 class MemoryManager;
@@ -58,7 +59,7 @@ void GenerateHUDMessage_uint(uint8_t *arType,uint8_t abFlag,char *apString,uint3
         *(uint32_t *)(v2 + 8) = auiValue;
         self = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v3 = ((uint8_t *)&(::InterfaceStrings::QHUDMenu()));
-        UIMessageQueue_AddMessage_HUDData(self,v3,0,(uint8_t *)phudData) ;
+        UIMessageQueue_AddMessage_HUDData(self,v3,UIMT_UPDATE,(uint8_t *)phudData) ;
         if (phudData[0] != (uint64_t *)0x0) {
             (*(vfunc_t *)(*(vfunc_t **)*phudData[0]))(phudData[0],1);
         }

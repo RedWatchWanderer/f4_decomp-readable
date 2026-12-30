@@ -57,6 +57,9 @@
 #include "types/BGSSceneActionPlayerDialogue.h"
 #include "types/BGSScene.h"
 #include "types/TESTopic.h"
+#include "enums/BSContainer.h"
+#include "enums/SCENE_ACTOR_FLAG.h"
+#include "enums/SCENE_PROGRESSION_TYPE.h"
 
 // @f4 0x14058a4a0
 namespace ns_BGSScene_lambda_3917b636_operator_call {
@@ -1534,12 +1537,12 @@ void BGSScene::BGSScene_SetSceneProgressionType(uint32_t aiAliasID, uint32_t aeA
     {
         uint32_t& word = layerFlags.entries[index];
         uint32_t updated = word;
-        if (aeProgression == 1)
+        if (aeProgression == SCENE_PROGRESSION_PAUSE)
             updated |= 1u << bit;
         else
             updated &= ~(1u << bit);
 
-        if (aeProgression == 2)
+        if (aeProgression == SCENE_PROGRESSION_END)
             updated |= 1u << (bit + 1);
         else
             updated &= ~(1u << (bit + 1));
@@ -1870,7 +1873,7 @@ bool BGSScene::ComputeSceneActorFlagValue(const TESObjectREFR* apRef, SCENE_ACTO
 {
     unsigned int sceneID = BGSScene_GetReferencesSceneID(this, apRef);
     bool result = false;
-    if (aeFlag == (SCENE_ACTOR_FLAG)1)
+    if (aeFlag == SAF_OPTIONAL)
     {
         BGSBaseAlias* alias = TESQuest_GetAlias_uint(pParentQuest, sceneID);
         if (alias != nullptr)
@@ -4442,7 +4445,7 @@ uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(uint64_t ar
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call
 
@@ -4492,7 +4495,7 @@ int BGSScene_CompleteAllActionsFunctor_operator_call(TableOwner* self, Item* apA
             apAction->flags |= 2;
         apAction->flags &= (uint8_t)~1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_CompleteAllActionsFunctor_operator_call
 
@@ -4598,7 +4601,7 @@ extern "C" int BGSScene_RestartActionFunctor_operator_call(Cls* self, Cls_b* apA
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_RestartActionFunctor_operator_call
 
@@ -4925,26 +4928,26 @@ public:
 uint32_t BGSScene_StartSceneActionsOnEarlyExit_operator_call(uint64_t arg1, uint64_t apAction)
 {
     if (apAction == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(apAction)->Invoke();
     if (static_cast<uint32_t>(callResult1) != 4) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
     if ((static_cast<uint8_t>(static_cast<uint32_t>(value3)) & 1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     if ((static_cast<uint8_t>(static_cast<uint32_t>(value3)) & 2) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(apAction + 0x10);
     if ((static_cast<uint8_t>((value4 >> 12)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
     reinterpret_cast<DispatchInterface_42*>(apAction)->Invoke(value6);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_StartSceneActionsOnEarlyExit_operator_call
 
@@ -5012,7 +5015,7 @@ int Closure::BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* item)
             item->extra = extra;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_SetSoundForRadioActionFunctor_operator_call
 
@@ -5110,7 +5113,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSScene_lambda_eb651fb8_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_lambda_eb651fb8_operator_call
 
@@ -5123,7 +5126,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSScene_lambda_bd6029a0_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_lambda_bd6029a0_operator_call
 
@@ -5178,10 +5181,10 @@ uint32_t ReferenceVisitor::CalculateActorScenePackageFunctor_operator_call(BGSSc
             entry->dispatch->GetKind(entry) == 1)
         {
             BGSSceneActionPackage_CalculateCurrentScenePackage(entry, owner, reference);
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CalculateActorScenePackageFunctor_operator_call
 
@@ -5207,10 +5210,10 @@ extern "C" int BGSScene_lambda_d9ad01da_operator_call(Cls* self, Sub* apAction)
 {
     uint32_t id = *self->unk00;
     if (apAction->unk0c > id) {
-        return 1;
+        return BSContainer::Continue;
     }
     if (id > apAction->unk0e) {
-        return 1;
+        return BSContainer::Continue;
     }
     void** vtbl = *reinterpret_cast<void***>(apAction);
     uint32_t v = reinterpret_cast<uint32_t(*)(void*)>(vtbl[8])(apAction);
@@ -5222,7 +5225,7 @@ extern "C" int BGSScene_lambda_d9ad01da_operator_call(Cls* self, Sub* apAction)
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(res) + 0xc) = *p;
     uint16_t* p2 = self->unk10;
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(res) + 0xe) = *p2;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_lambda_d9ad01da_operator_call
 
@@ -5351,7 +5354,7 @@ int BGSScene_lambda_ed088ae5_operator_call(ClosestActorFunctor* self, unsigned i
                 ref->m_pVtable->m_pDeleteThis(ref);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_lambda_ed088ae5_operator_call
 
@@ -5481,7 +5484,7 @@ int BGSScene_lambda_f8af395d_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_lambda_f8af395d_operator_call
 
@@ -5502,7 +5505,7 @@ int BGSScene_lambda_4bd41d9b_operator_call(TypeMatcher* matcher, Form** arEquipp
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_lambda_4bd41d9b_operator_call
 
@@ -6714,7 +6717,7 @@ uint32_t EntryArray::BSTArray_ForEach_ResetAllSceneActionsFunctor()
         if (entry != 0)
             entry->unknown068(0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ResetAllSceneActionsFunctor
 
@@ -6764,7 +6767,7 @@ int BSTArray_ForEach_ResetSpeechChallengeInfosFunctor(BGSScene* object, BGSScene
         if (action->unknown040() == 3)
             ((BGSSceneActionPlayerDialogue*)action)->ResetSpeechChallengeInfo();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ResetSpeechChallengeInfosFunctor
 

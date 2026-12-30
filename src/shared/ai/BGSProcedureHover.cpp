@@ -29,6 +29,8 @@
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
 #include "Actor.h"
+#include "enums/BSContainer.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x1406e5060
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -364,7 +366,7 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value2 + 0x130);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
     if ((value4 & 0x1c000) != 0xc000) {
-        const uint64_t callResult2 = Actor_StartFlight(value2, 2);
+        const uint64_t callResult2 = Actor_StartFlight(value2, FLY_STATE_CRUISING);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
         if (value7 == 0) {
             return callResult2;
@@ -378,7 +380,7 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_66*>(value7)->Invoke(1);
         return callResult3;
     }
-    const uint64_t callResult2 = Actor_StartFlight(value2, 3);
+    const uint64_t callResult2 = Actor_StartFlight(value2, FLY_STATE_HOVERING);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
     if (value7 == 0) {
         return callResult2;
@@ -981,7 +983,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureHover_lambda_12e4df1f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHover_lambda_12e4df1f_operator_call
 
@@ -994,7 +996,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureHover_lambda_bf8a5578_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHover_lambda_bf8a5578_operator_call
 
@@ -1153,7 +1155,7 @@ int BGSProcedureHover_lambda_98ec8053_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHover_lambda_98ec8053_operator_call
 
@@ -1165,7 +1167,7 @@ int BGSProcedureHover_lambda_59a2f945_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHover_lambda_59a2f945_operator_call
 
@@ -1186,7 +1188,7 @@ int BGSProcedureHover_lambda_69c2e783_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHover_lambda_69c2e783_operator_call
 

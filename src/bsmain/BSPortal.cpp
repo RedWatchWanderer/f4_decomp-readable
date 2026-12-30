@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "types/NiRTTI.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x141ccb040
 namespace ns_BSPortalSharedNode_CreateClone {
@@ -261,7 +262,7 @@ void BSPortalSharedNode::OnVisible(NiCullingProcess& kCuller) {
         BSCompoundFrustum* pOldFrustum = kCuller.pCompoundFrustum;
         BSPortalGraphEntry* pEntry = kCuller.pPortalGraphEntry;
         BSCompoundFrustum* pFrustum = pEntry ? pEntry->GetVisibilityFromMap(this) : 0;
-        if (pFrustum || kCuller.eCullMode == 1 || kCuller.eCullMode == 3) {
+        if (pFrustum || kCuller.eCullMode == BSGraphics::RASTER_STATE_CULL_MODE_BACK || kCuller.eCullMode == BSGraphics::RASTER_STATE_CULL_MODE_COUNT) {
             kCuller.pCompoundFrustum = pFrustum;
             if (pFrustum)
                 pFrustum->PrethreadOpList();

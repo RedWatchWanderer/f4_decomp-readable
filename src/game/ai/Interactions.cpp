@@ -24,6 +24,8 @@
 #include "shared/BSTDerivedCreator.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/SyncQueueObj.h"
+#include "enums/BSContainer.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140e93870
 namespace ns_Interactions_lambda_3917b636_operator_call {
@@ -179,7 +181,7 @@ class MountInteraction;
 
 unsigned int MountInteraction_QExpectedSitSleepState(const MountInteraction*)
 {
-    return 0x2u;
+    return SIT_SLEEP_WAITING_FOR_SIT_ANIM;
 }
 }   // namespace ns_MountInteraction_QExpectedSitSleepState
 
@@ -833,7 +835,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Interactions_lambda_378f78f5_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Interactions_lambda_378f78f5_operator_call
 
@@ -961,7 +963,7 @@ int Interactions_lambda_fda10884_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Interactions_lambda_fda10884_operator_call
 
@@ -973,7 +975,7 @@ int Interactions_lambda_aa9c08e9_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Interactions_lambda_aa9c08e9_operator_call
 

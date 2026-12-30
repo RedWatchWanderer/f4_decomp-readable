@@ -9,6 +9,7 @@
 #include "NiPoint3A.h"
 #include "shared/HandleManager.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/BSContainer.h"
 extern bool BSSoundHandle_IsPaused(BSSoundHandle const *self);
 extern bool BSSoundHandle_Release(BSSoundHandle *self, bool abImmediate);
 extern class BSAudio &BSAudioManager_QInstance();
@@ -156,5 +157,5 @@ int TESAudio_lambda_cfc6498f_operator_call(UpdateRepeater *self, RefHandle &aRep
     }
     aspRepeaterData.p->timeRemaining = remaining;
   }
-  return 1;
+  return BSContainer::Continue;
 }

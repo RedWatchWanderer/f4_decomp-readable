@@ -8,6 +8,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "MemoryManager.h"
 #include "types/BSTriShape.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428731b0
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_Render {
@@ -169,12 +170,12 @@ void ImageSpaceEffectScalableAmbientObscurance::ActivateEditorMode() {
     shader->bIsActive = true;
     param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
     pEffectParamList.SetAt(5, param);
-    ImageSpaceEffect_SetEffectInputs_4(this, 5, 5, 3, 12, 4, 2, 0, 0, 0);
+    ImageSpaceEffect_SetEffectInputs_4(this, 5, 5, 3, 12, 4, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(this, 5, shader, param, 11);
     shader->bIsActive = true;
     param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
     pEffectParamList.SetAt(6, param);
-    ImageSpaceEffect_SetEffectInputs_4(this, 6, 5, 3, 11, 4, 2, 0, 0, 0);
+    ImageSpaceEffect_SetEffectInputs_4(this, 6, 5, 3, 11, 4, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(this, 6, shader, param, 12);
     ImageSpaceEffectScalableAmbientObscurance_fBias = 5.0f;
     EditorMode = true;

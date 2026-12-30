@@ -28,6 +28,7 @@
 #include "shared/SinkLock.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a83b30
 uint64_t nsHUDModes_QQuestUpdateModesA();
@@ -3882,7 +3883,7 @@ uint32_t BSTValueEventSource_CanDisplayNextHUDObjective_ProcessEvent(BSTValueEve
     } else {
         ValueEventReceiver<CanDisplayNextHUDObjective>::Send(requester, BSTValueEvent<CanDisplayNextHUDObjective>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_CanDisplayNextHUDObjective_ProcessEvent
 
@@ -3960,7 +3961,7 @@ uint32_t BSTValueEventSource_ObjectivesInWayOfXP_ProcessEvent(BSTValueEventSourc
     } else {
         ValueEventReceiver<ObjectivesInWayOfXP>::Send(requester, BSTValueEvent<ObjectivesInWayOfXP>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ObjectivesInWayOfXP_ProcessEvent
 

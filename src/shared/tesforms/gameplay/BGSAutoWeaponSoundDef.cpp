@@ -20,6 +20,7 @@
 #include "types/BGSSoundCategory.h"
 #include "shared/BSISoundDescriptor.h"
 #include "shared/ScatterEntry.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1402cb2f0
 namespace ns_BGSAutoWeaponSoundDef_ctor {
@@ -124,7 +125,7 @@ int BGSAutoWeaponSoundDef_GetTypeS()
 {
     if (uiAutoWeaponSoundDefKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiAutoWeaponSoundDefKey;
 }
@@ -173,7 +174,7 @@ bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSS
     const Weapon* baseWeapon = weapon.weapon;
     const uint32_t rate = static_cast<uint32_t>(TESObjectWEAP_GetShotsPerSecond(baseWeapon, instance) * 60.0f);
     if (!uiAutoWeaponSoundDefKey)
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
 
     const ExtraResolutionData resData = { uiAutoWeaponSoundDefKey, &rate };
     BSISoundDescriptor* descriptor = arDescriptor ? &arDescriptor->descriptor : 0;
@@ -215,7 +216,7 @@ int BGSAutoWeaponSoundDef_DoGetType()
 {
     if (uiAutoWeaponSoundDefKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiAutoWeaponSoundDefKey;
 }
@@ -2240,7 +2241,7 @@ int atexit_atonexit(void* function);
 // Registers a creator with the factory manager during static initialisation.
 int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
     if (uiAutoWeaponSoundDefKey == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     {
         uint8_t result;

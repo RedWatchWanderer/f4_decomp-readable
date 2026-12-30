@@ -1,6 +1,7 @@
 // Functions of bsshader/BSShadowDirectionalLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <immintrin.h>
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x1428ccda0
 struct __declspec(align(16)) ClipVector {
@@ -50,7 +51,7 @@ void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &a
                    const unsigned *pHullSegmentIndices, unsigned auiHullIndexCount,
                    const ClipVector &arProjectionDir, const ClipVector &arCameraPosition,
                    unsigned auiMaxDepthIndex) {
-  aPlanes.active = 0;
+  aPlanes.active = NVAPI_INACTIVE;
   float fpsegmentlength[5];
   unsigned shortest = 0;
   ClipPlane plane;

@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include "shared/NoOpFunctor.h"
 #include "types/NiCamera.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x14283b6a0
 namespace ns_BSMeshCombiner_DoCombine {
@@ -110,7 +111,7 @@ NiNode *BSMeshCombiner::DoCombine(const char *apDebugRefname) {
         uiOutputsRunningTotal += outputCount;
         BSCoreMessage_DebugString(str_BSMeshCombiner_s_u_inputs_u_outputs_u_ed, apDebugRefname ? apDebugRefname : "unnamed object", inputCount, outputCount, markers.size, uiInputsRunningTotal, uiOutputsRunningTotal, uiCallsRunningTotal);
     } else {
-        BSCoreMessage_Warning_WARNING_TYPES(11, str_Ref_s_static_collection_aggregation_resu, apDebugRefname);
+        BSCoreMessage_Warning_WARNING_TYPES(WARN_MODELS, str_Ref_s_static_collection_aggregation_resu, apDebugRefname);
     }
     unsigned __int64 elapsed = static_cast<unsigned __int64>(Milliseconds()) - u0;
     ulTotalTime += elapsed;

@@ -31,6 +31,7 @@
 #include "types/CombatPathingLocationWeightedGoal.h"
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/CombatObjectSaveLoadManager.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1411ed7e0
 namespace ns_CombatPathingRequest_UpdateRequest {
@@ -1014,7 +1015,7 @@ public:
         {
             unsigned int auiClassType = 0;
             CombatPathingRequestMultiGoal_GetClassType_local_static_guard |= 1u;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestMultiGoal, 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestMultiGoal, BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingRequestMultiGoal_GetClassType_uiclassType = auiClassType;
         }
 
@@ -1197,7 +1198,7 @@ public:
         {
             unsigned int auiClassType = 0;
             CombatPathingRequestStandard_GetClassType_local_static_guard |= 1u;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestStandard, 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestStandard, BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingRequestStandard_GetClassType_uiclassType = auiClassType;
         }
 

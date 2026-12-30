@@ -37,6 +37,7 @@
 #include "types/CombatBehaviorContextBlock.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "shared/CombatBehaviorAttacker.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x1410f1750
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3135,7 +3136,7 @@ void CreateContextNode::CombatBehaviorTreeCreateContextNode2_Enter_CombatBehavio
     BehaviorTreeNode* current = apThread.pCurrentNode;
     apThread.ContextPtr = ObjectPtr(&apThread.Stack, apThread.StackFrameArray_iSize - 1);
     static_cast<ContextBlock*>(pcontextPtr.Get())->CombatBehaviorContextBlock_Enter();
-    if (current == apThread.pCurrentNode && apThread.eStatus != 1)
+    if (current == apThread.pCurrentNode && apThread.eStatus != ::CombatBehaviorThread::FAILED)
         apThread.CombatBehaviorThread_Descend_uint(0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode2_Enter_CombatBehaviorContextBlock

@@ -17,6 +17,10 @@
 #include "types/BGSStoryTeller.h"
 #include "types/TESTopic.h"
 #include "types/ExtraDataList.h"
+#include "enums/BSContainer.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/SCENE_ACTION_TYPE.h"
+#include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 
 // @f4 0x1402c6f60
 namespace ns_BGSSceneActionRadio_lambda_3917b636_operator_call {
@@ -266,7 +270,7 @@ class BGSSceneActionRadio;
 
 unsigned int BGSSceneActionRadio_GetActionType(const BGSSceneActionRadio*)
 {
-    return 0x6u;
+    return SAT_RADIO;
 }
 }   // namespace ns_BGSSceneActionRadio_GetActionType
 
@@ -460,7 +464,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
     TESTopic* topic = pTopic;
     TESTopicInfo* info = 0;
     if (TestFlag(10)) {
-        info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, pSubtypeKeyword ? 0 : 2, ref, pPlayer_2, 0, 0, pSubtypeKeyword);
+        info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, pSubtypeKeyword ? 0 : 2, ref, pPlayer_2, 0, 0, pSubtypeKeyword);
         topic = info ? info->pParentTopic : 0;
         bSoundDone = true;
     }
@@ -469,9 +473,9 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
         if (topic && ref) {
             DialogueItem item;
             if (TESTopic_InitDialogueItem(topic, item, ref, pPlayer_2, info, 0, 0)) {
-                DialogueItem_RunResult(&item, 0, false);
+                DialogueItem_RunResult(&item, TIRS_BEGIN, false);
                 DialogueItem_RunStartSceneOnEndResult(&item);
-                DialogueItem_RunResult(&item, 1, false);
+                DialogueItem_RunResult(&item, TIRS_END, false);
             }
         }
         bSoundDone = true;
@@ -509,9 +513,9 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
             if (topic) {
                 DialogueItem item;
                 if (TESTopic_InitDialogueItem(topic, item, ref, pPlayer_2, info, 0, 0)) {
-                    DialogueItem_RunResult(&item, 0, false);
+                    DialogueItem_RunResult(&item, TIRS_BEGIN, false);
                     DialogueItem_RunStartSceneOnEndResult(&item);
-                    DialogueItem_RunResult(&item, 1, false);
+                    DialogueItem_RunResult(&item, TIRS_END, false);
                 }
             }
             bSoundDone = true;
@@ -716,7 +720,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionRadio_lambda_600c10f8_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionRadio_lambda_600c10f8_operator_call
 
@@ -729,7 +733,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionRadio_lambda_0609236e_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionRadio_lambda_0609236e_operator_call
 
@@ -855,7 +859,7 @@ int CollectMatchingFormType_1402c80b0(FormTypeCollector1402c80b0* collector, con
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionRadio_lambda_1b512eef_operator_call
 
@@ -867,7 +871,7 @@ int BGSSceneActionRadio_lambda_9caa8441_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionRadio_lambda_9caa8441_operator_call
 
@@ -888,7 +892,7 @@ int BGSSceneActionRadio_lambda_f0e7c03e_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionRadio_lambda_f0e7c03e_operator_call
 

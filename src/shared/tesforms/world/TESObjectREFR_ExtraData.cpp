@@ -63,6 +63,9 @@
 #include "types/BGSLocationRefType.h"
 #include "types/BSFadeNode.h"
 #include "types/BSMultiBoundShape.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14047ba30
 namespace ns_TESObjectREFR_ExtraData_lambda_3917b636_operator_call {
@@ -6191,7 +6194,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESObjectREFR_ExtraData_lambda_81e17b85_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_81e17b85_operator_call
 
@@ -6204,7 +6207,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESObjectREFR_ExtraData_lambda_6698efe1_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_6698efe1_operator_call
 
@@ -6277,10 +6280,10 @@ int32_t CheckFurnitureInteractingStateFunctor_operator_call(Holder* self, uint32
                     && !AIProcess_IsInstantInteractionInProgress(object->field300)
                     && (object->field134 & 0xc0000) == 0x80000;
         self->field08 &= matched;
-        return 1;
+        return BSContainer::Continue;
     }
     self->field08 = false;
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CheckFurnitureInteractingStateFunctor_operator_call
 
@@ -6354,7 +6357,7 @@ int TESObjectREFR_ExtraData_lambda_d6da41d1_operator_call(Object* apArg1, int ai
             sub->vf1();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_d6da41d1_operator_call
 
@@ -6391,7 +6394,7 @@ void BGSAnimSoundStateManager_StartSavedSound(unsigned __int64, unsigned __int64
 unsigned int TESObjectREFR_ExtraData_lambda_22e5717a_operator_call(Object* apThis, unsigned __int64 aKey, Arg2* aspData)
 {
 	BGSAnimSoundStateManager_StartSavedSound(apThis->u0, aKey, &aspData->p0->k8, aspData->p0->u10);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_22e5717a_operator_call
 
@@ -6561,9 +6564,9 @@ uint8_t bhkNPCollisionObject_IsBodyConstrainedChild(void*);
 int TESObjectREFR_ExtraData_lambda_bd2b512d_operator_call(void*, void* apColObj)
 {
     if (bhkNPCollisionObject_IsBodyConstrainedChild(apColObj) == 0) {
-        bhkNPCollisionObject_SetMotionType(apColObj, 2);
+        bhkNPCollisionObject_SetMotionType(apColObj, hknpMotionPropertiesId::PRESET_KEYFRAMED);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_bd2b512d_operator_call
 
@@ -6574,7 +6577,7 @@ uint8_t bhkNPCollisionObject_IsBodyConstrainedChild(void*);
 int TESObjectREFR_ExtraData_lambda_bd2b512d_helper_func_cdecl(void* object)
 {
     if (bhkNPCollisionObject_IsBodyConstrainedChild(object) == 0) {
-        bhkNPCollisionObject_SetMotionType(object, 2);
+        bhkNPCollisionObject_SetMotionType(object, hknpMotionPropertiesId::PRESET_KEYFRAMED);
     }
     return 0;
 }
@@ -6587,10 +6590,10 @@ uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_operator_call(uint64_t self, ui
 {
     const uint64_t callResult1 = bhkNPCollisionObject_IsBodyStaticOrKeyframed(apColObj);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     *reinterpret_cast<uint16_t*>(apColObj + 0x18) = (*reinterpret_cast<const uint16_t*>(apColObj + 0x18) | 8);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_operator_call
 
@@ -6602,10 +6605,10 @@ uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl(uint64_t apCo
 {
     const uint64_t callResult1 = bhkNPCollisionObject_IsBodyStaticOrKeyframed();
     if (static_cast<uint8_t>(callResult1) != 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     *reinterpret_cast<uint16_t*>(apColObj + 0x18) = (*reinterpret_cast<const uint16_t*>(apColObj + 0x18) | 8);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl
 
@@ -6996,7 +6999,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_4b9f91bb_operator_call
 
@@ -7078,7 +7081,7 @@ int TESObjectREFR_ExtraData_lambda_ebe2d5c9_operator_call(TypeMatcher* matcher, 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_ebe2d5c9_operator_call
 
@@ -7945,7 +7948,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_bd2b512d(NiAVObject* apAVObject
     if (apAVObject) {
         NiCollisionObject* collision = apAVObject->spCollisionObject;
         if (collision && collision->GetBody() && !bhkNPCollisionObject_IsBodyConstrainedChild(collision)) {
-            bhkNPCollisionObject_SetMotionType(collision, 2);
+            bhkNPCollisionObject_SetMotionType(collision, hknpMotionPropertiesId::PRESET_KEYFRAMED);
         }
         NiNode* node = apAVObject->IsNode();
         if (node) {

@@ -34,6 +34,7 @@
 #include "types/CombatCoverSegment.h"
 #include "types/CombatCoverReservation.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141003950
 namespace ns_CombatCoverMap_lambda_3917b636_operator_call {
@@ -101,9 +102,9 @@ uint32_t CombatCoverMap_lambda_a5aa8a6a_operator_call(NodeRef* a_this, Node* arS
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatCoverMap_lambda_a5aa8a6a_operator_call
 
@@ -131,9 +132,9 @@ uint32_t CombatCoverMap_lambda_5e200629_operator_call(NodeRef* a_this, Node* arS
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatCoverMap_lambda_5e200629_operator_call
 
@@ -168,9 +169,9 @@ int ShapeFilter::CombatCoverMap_lambda_e34e79dd_operator_call(ShapeKey* arShape)
     {
         bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][shape->type](arShape, shape);
         if (result != (bool)(arShape->flags & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatCoverMap_lambda_e34e79dd_operator_call
 
@@ -935,7 +936,7 @@ __int64 __fastcall CombatCoverMap_lambda_df021635_operator_call(CombatCoverSegme
         *(uint16_t *)(v2 + 0x60) = *(uint16_t *)(pCoverLocation + 0x50);
         *(uint16_t *)(v2 + 0x62) = *(uint16_t *)(pCoverLocation + 0x52);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatCoverMap_lambda_df021635_operator_call
 
@@ -971,7 +972,7 @@ extern "C" int CombatCoverMap_lambda_37417139_helper_func_cdecl(CombatCoverMap_l
     if (target != nullptr) {
         target->flags |= 0x8000;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatCoverMap_lambda_37417139_helper_func_cdecl
 
@@ -1037,7 +1038,7 @@ int CombatCoverMap_lambda_96b28801_operator_call(Object* apArg1, Object4* apRese
         } while (BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(table, table->m20, hashValue, &key, &apReservation, &prev) == 0);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatCoverMap_lambda_96b28801_operator_call
 
@@ -1773,7 +1774,7 @@ struct Record {
 uint32_t BSContainer_HashMapDeleter_operator_call_CombatCoverReservation(void* owner, void* key, Record* apItem)
 {
     delete apItem;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_CombatCoverReservation
 

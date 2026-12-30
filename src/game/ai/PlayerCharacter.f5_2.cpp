@@ -72,6 +72,8 @@
 #include "types/VATS.h"
 #include "types/TaskQueueInterface.h"
 #include "types/BSLight.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140e9ac60
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -1489,7 +1491,7 @@ bool PlayerCharacter::CanFastTravel(unsigned auiMarkerID,
   if (!passenger && ProcessLists_AreHostileActorsNear(BSTSingletonSDMBase_pinstanceS_ProcessLists, 0)) {
     arFailureMessage.Set(sNoFastTravelHostileActorsNear_uValue_str);
     allowed = false;
-  } else if (ProcessLists_IsActorTargetingREFinPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer_2, 21, false)) {
+  } else if (ProcessLists_IsActorTargetingREFinPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer_2, PTYPE_ALARM, false)) {
     arFailureMessage.Set(sNoFastTravelAlarm_uValue_str);
     allowed = false;
   } else if (IsTakingHealthDamageFromActiveEffect()) {
@@ -1788,7 +1790,7 @@ bool PlayerCharacter::TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeak
             Actor* pact = 0;
             MenuTopicManager_GetSpeakerAsActor(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, pact);
             if (pact) {
-                if (bDialogueUseFrustrumCheckNotPick_uValue_str && (pact->nVisFlags & 1) && Actor_Request360LOS(pPlayer_2, pact, 3))
+                if (bDialogueUseFrustrumCheckNotPick_uValue_str && (pact->nVisFlags & 1) && Actor_Request360LOS(pPlayer_2, pact, DETECTION_PRIORITY_NORMAL))
                     allow = true;
                 else
                     allow = false;

@@ -39,6 +39,7 @@
 #include "shared/TableEntry.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1414a5c00
 struct Obj {
@@ -6183,7 +6184,7 @@ int BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(Containe
         }
     }
     if (!item)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_BShkbHkxDB(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BShkbHkxDB(container, apNameText, item, arResult, aPriority, arUserArgs);

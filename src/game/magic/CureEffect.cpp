@@ -8,6 +8,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "MagicTarget.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c58f60
 namespace ns_CureEffect_lambda_3917b636_operator_call {
@@ -443,7 +444,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_cureAddictionRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(cureAddictionRegistrar, 28, CureEffect_InstantiateCureAddiction, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(cureAddictionRegistrar, EffectArchetypes::CURE_ADDICTION, CureEffect_InstantiateCureAddiction, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 }   // namespace ns_init_cureAddictionRegistrar
 
@@ -457,7 +458,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_cureDiseaseRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(cureDiseaseRegistrar, 3, CureEffect_InstantiateCureDisease, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(cureDiseaseRegistrar, EffectArchetypes::CURE_DISEASE, CureEffect_InstantiateCureDisease, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 }   // namespace ns_init_cureDiseaseRegistrar
 
@@ -471,7 +472,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_cureParalysisRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(cureParalysisRegistrar, 27, CureEffect_InstantiateCureParalysis, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(cureParalysisRegistrar, EffectArchetypes::CURE_PARALYSIS, CureEffect_InstantiateCureParalysis, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 }   // namespace ns_init_cureParalysisRegistrar
 
@@ -485,7 +486,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_curePoisonRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(curePoisonRegistrar, 29, CureEffect_InstantiateCurePoison, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(curePoisonRegistrar, EffectArchetypes::CURE_POISON, CureEffect_InstantiateCurePoison, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 }   // namespace ns_init_curePoisonRegistrar
 

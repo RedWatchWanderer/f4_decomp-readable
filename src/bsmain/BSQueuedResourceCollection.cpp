@@ -7,6 +7,8 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include <emmintrin.h>
+#include "enums/BS_TASK_STATE.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 // @f4 0x141ca8810
 namespace ns_BSQueuedResourceCollectionBase_ctor {
@@ -27,12 +29,12 @@ struct BSQueuedResourceCollectionBase {
 
 extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor(BSQueuedResourceCollectionBase* self)
 {
-    QueuedFile_ctor(self, 5, 0, true);
+    QueuedFile_ctor(self, IO_TASK_PRIORITY_VERY_LOW, 0, true);
     BSResource_IEntryDB_PostFlushNotify_ctor(&self->vtable60);
     self->vtable = &BSQueuedResourceCollectionBase_vftable_QueuedFile;
     self->uiBusyCount = 0;
     self->vtable60 = &BSQueuedResourceCollectionBase_vftable_BSResource;
-    self->ePreviousPriority = 5;
+    self->ePreviousPriority = IO_TASK_PRIORITY_VERY_LOW;
     self->bWarnOnError = 1;
     return self;
 }
@@ -62,7 +64,7 @@ extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_I
     BSResource_IEntryDB_PostFlushNotify_ctor(&self->vtable60);
     self->vtable = &BSQueuedResourceCollectionBase_vftable_QueuedFile;
     self->uiBusyCount = 0;
-    self->ePreviousPriority = 5;
+    self->ePreviousPriority = IO_TASK_PRIORITY_VERY_LOW;
     self->bWarnOnError = 1;
     self->vtable60 = &BSQueuedResourceCollectionBase_vftable_BSResource;
     QueuedFile_BeginQueuing(self);
@@ -162,7 +164,7 @@ extern "C" void BSQueuedResourceCollectionBase_DoOnQueueMe(BSQueuedResourceColle
         IOManager_AddTask(pIOManager_2, self);
         self->DoRegisterPostFlush();
     } else {
-        self->eState = 5;
+        self->eState = BS_TASK_STATE_COMPLETED;
     }
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_DoOnQueueMe

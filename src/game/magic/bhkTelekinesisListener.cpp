@@ -15,6 +15,7 @@
 #include "types/hknpEvent.h"
 #include "shared/hkSignal.h"
 #include "types/bhkNPCollisionObject.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x140c56ac0
 namespace ns_bhkTelekinesisListener_lambda_3917b636_operator_call {
@@ -81,7 +82,7 @@ void bhkTelekinesisListener_SubscribeForContacts(__int64 apColObj)
             value4 = 0;
             value5 = (unsigned int)value4 + 2;
         }
-        hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(hknpWorld_getEventSignal_hknpBodyId(value3, 3, (unsigned int)*(int*)bhkNPCollisionObject_GetBodyId(apColObj, (__int64)&value7)), (__int64)bhkTelekinesisListener_onContactImpulseEvent_address, (__int64)str_bhkTelekinesisListener);
+        hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(hknpWorld_getEventSignal_hknpBodyId(value3, hknpEventType::CONTACT_IMPULSE, (unsigned int)*(int*)bhkNPCollisionObject_GetBodyId(apColObj, (__int64)&value7)), (__int64)bhkTelekinesisListener_onContactImpulseEvent_address, (__int64)str_bhkTelekinesisListener);
         if (value4 != 0) {
             value6 = value4;
             if (value5 == 0) {

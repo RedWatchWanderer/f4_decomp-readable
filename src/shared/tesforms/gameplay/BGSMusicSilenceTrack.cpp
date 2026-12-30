@@ -10,6 +10,7 @@
 #include <windows.h>
 #include "MemoryManager.h"
 #include "shared/BSIMusicTrack.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1404b88d0
 extern int uiSilenceClassKey;
@@ -19,7 +20,7 @@ int BGSMusicSilenceTrack_GetTrackTypeS()
 {
     if (uiSilenceClassKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiSilenceClassKey;
 }
@@ -492,7 +493,7 @@ int BGSMusicSilenceTrack_GetType()
 {
     if (uiSilenceClassKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiSilenceClassKey;
 }
@@ -520,7 +521,7 @@ int atexit_atonexit(void* function);
 // Registers a creator with the factory manager during static initialisation.
 int init_registerBGSMusicSilenceTrack() {
     if (uiSilenceClassKey == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     {
         uint8_t result;

@@ -27,6 +27,7 @@
 #include "stddef.h"
 #include "types/IOManagerScheduleAccess.h"
 #include "types/IOSystemTask.h"
+#include "enums/BS_TASK_STATE.h"
 
 // @f4 0x141ca21b0
 namespace ns_BSTaskThread_ctor {
@@ -2654,9 +2655,9 @@ bool IOManager_UnscheduleTask(IOManager* manager, IOTask* job);
 
 void IOManager::IOManager_FinishTask(IOTask* apTask)
 {
-    apTask->eState = 4;
+    apTask->eState = BS_TASK_STATE_FINISHED;
     apTask->Run();
-    apTask->eState = 5;
+    apTask->eState = BS_TASK_STATE_COMPLETED;
     if (IOManager_UnscheduleTask(this, apTask)) {
         uint64_t key = apTask->iKey;
         uint32_t index = (uint32_t)(key >> 0x38) * 5 + (uint8_t)(key >> 0x30);

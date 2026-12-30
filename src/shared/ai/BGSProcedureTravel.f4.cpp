@@ -42,6 +42,7 @@
 #include "types/MovementMessageUpdateRequestImmediate.h"
 #include "types/BGSLocation.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x140703940
 namespace ns_BGSProcedureTravelExecState_ProcessNonHighFlight {
@@ -277,7 +278,7 @@ void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arCont
       BGSProcessContext_SetNodeSucceeded(&arContext);
     }
   } else {
-    Actor_StartFlight(actor, 2);
+    Actor_StartFlight(actor, FLY_STATE_CRUISING);
     RequestPtr<PathingRequestFlyLand> landing(new PathingRequestFlyLand);
     landing.ptr->hRef = actor->GetHandle().iBits;
     ObjectHandle hrefDestination = pDestination->GetRef();

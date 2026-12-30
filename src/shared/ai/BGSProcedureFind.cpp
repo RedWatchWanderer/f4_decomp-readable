@@ -35,6 +35,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/BGSProcessParams.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406d1a50
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -734,7 +735,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureFind_lambda_7b1fdf4f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFind_lambda_7b1fdf4f_operator_call
 
@@ -747,7 +748,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureFind_lambda_f52d1584_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFind_lambda_f52d1584_operator_call
 
@@ -984,7 +985,7 @@ int BGSProcedureFind_lambda_79474cfa_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFind_lambda_79474cfa_operator_call
 
@@ -996,7 +997,7 @@ int BGSProcedureFind_lambda_47a98072_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFind_lambda_47a98072_operator_call
 
@@ -1092,7 +1093,7 @@ int BGSProcedureFind_lambda_0ed7e322_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFind_lambda_0ed7e322_operator_call
 
@@ -1520,10 +1521,10 @@ extern "C" uint32_t ValidateAndAddToObjectListFunctor_operator_call(Cls* self, v
     uint8_t al = BGSInventoryItem_IsEquipped_uint(arItem, 0);
     if (ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList(self, rbx, al)) {
         if (self->f20 != 0) {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ValidateAndAddToObjectListFunctor_operator_call
 

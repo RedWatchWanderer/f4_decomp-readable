@@ -13,6 +13,7 @@
 #include "shared/hkObj.h"
 #include "hkbGeneratorOutput.h"
 #include "fields/hkbModifierGenerator.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141eef6c0
 namespace ns_hkbModifierGenerator_ctor_hkbModifier {
@@ -56,7 +57,7 @@ static inline void HkAddReference(void* p)
 
 void* hkbModifierGenerator_ctor_hkbModifier(hkbModifierGenerator* apArg1, hkbModifier* modifier, hkbGenerator* generator)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 6);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_MODIFIER_GENERATOR);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m78 = 0;

@@ -14,6 +14,8 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
+#include "enums/BSPlatform.h"
+#include "enums/CreationClub.h"
 
 // @f4 0x140b51f70
 namespace ns_CreationClub_HandleAsyncRequests {
@@ -510,64 +512,64 @@ static bool retryImageAfterError_CreationClubMenu = true;
 // src: PC_PDB_2019 0x140b51f70
 void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GFx::Value& arDataObj, bool& arShouldRemoveRequest, bool& arShouldShowError) {
     switch (apRequest->_Type) {
-    case 1:
-    case 3:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_DEV_LOGIN:
+    case ::CreationClub::ART_STANDARD_LOGIN:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             if (!CreationClub_bIsAccountLinked && CreationClub_bLoginNeedsLink) {
                 LinkAccount();
             }
             onLoginSuccess();
-        } else if (apRequest->_Result == 110) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_UNACCEPTED_LEGAL_DOCUMENT) {
             CreationClub_bDoUnamePassLoginAfterEula = true;
             CreationClub_bAutoAcceptEula = false;
             PopulateEULA(false);
             arShouldShowError = false;
         }
         break;
-    case 2:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_LINKED_LOGIN:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             CreationClub_bIsAccountLinked = true;
             onLoginSuccess();
-        } else if (apRequest->_Result == 110) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_UNACCEPTED_LEGAL_DOCUMENT) {
             CreationClub_bAutoAcceptEula = false;
             CreationClub_bDoUnamePassLoginAfterEula = false;
             PopulateEULA(false);
             arShouldShowError = false;
-        } else if (apRequest->_Result == 107 || apRequest->_Result == 108) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_ACCOUNT_NOT_LINKED || apRequest->_Result == ::BSPlatform::BNET_EXTERNAL_AUTHENTICATION_ERROR) {
             CreationClub_bAutoAcceptEula = true;
             CreationClub_bIsAccountLinked = false;
             PopulateEmail(sBNetDeveloperEmail_uValue_str);
             arShouldShowError = false;
         }
         break;
-    case 4:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_LINK_1ST_PARTY_TO_BNET:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             CreationClub_bIsAccountLinked = true;
             if (CreationClub_bNeedEula) {
                 PopulateEULA(false);
             } else if (CreationClub_bAutoAcceptEula) {
                 DoLinkedLogin();
             }
-        } else if ((apRequest->_Result == 107 || apRequest->_Result == 108) && BSTSingletonSDMBase_pinstanceS_BSPlatform->IsLoggedIn(true)) {
+        } else if ((apRequest->_Result == ::BSPlatform::BNET_ACCOUNT_NOT_LINKED || apRequest->_Result == ::BSPlatform::BNET_EXTERNAL_AUTHENTICATION_ERROR) && BSTSingletonSDMBase_pinstanceS_BSPlatform->IsLoggedIn(true)) {
             arShouldShowError = false;
             onLoginSuccess();
         }
         break;
-    case 5:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_GET_LEGAL_DOCS:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             PopulateEULA(true);
         }
         break;
-    case 6:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_CREATE_QUICK_ACCT:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             LinkAccount();
-        } else if (apRequest->_Result == 120) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_BEAM_EMAIL_ADDRESS_ALREADY_TAKEN) {
             CreationClub_bAutoAcceptEula = false;
             arShouldShowError = false;
             CreationClub_LoginObj.Invoke("HideSpinner");
             Scaleform::GFx::Value arg = Scaleform::GFx::Value::Make(sBNetDeveloperUsername_uValue_str);
             CreationClub_LoginObj.Invoke("ShowLoginScreen", 0, &arg, 1);
-        } else if (apRequest->_Result == 110) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_UNACCEPTED_LEGAL_DOCUMENT) {
             CreationClub_bNeedEula = true;
             arShouldShowError = false;
             LinkAccount();
@@ -580,20 +582,20 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             CreationClub_LoginObj.Invoke("ShowNewAccountPage", 0, args, 2);
         }
         break;
-    case 7:
+    case ::CreationClub::ART_GET_CREATION_CATEGORIES:
         CreationClub_QueuedActions |= 2;
         break;
-    case 8:
+    case ::CreationClub::ART_UPDATE_WALLET:
         UpdateCreationCredits(static_cast<GetIntRequest*>(apRequest)->_Value);
         break;
-    case 20: {
+    case ::CreationClub::ART_CLOSE_CREDIT_SCREEN: {
         UpdateCreationCredits(static_cast<GetIntRequest*>(apRequest)->_Value);
         Scaleform::GFx::Value credits(CreationClub_Credits);
         CreationClub_ManagerObj.Invoke("OnExitCreditScreen", 0, &credits, 1);
         break;
     }
-    case 9:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_CATEGORY_REFRESH:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             CategorySearchRequest* req = static_cast<CategorySearchRequest*>(apRequest);
             BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>& creations = req->_Creations;
             uint32_t category = req->_Category;
@@ -618,8 +620,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             }
         }
         break;
-    case 10:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_PURCHASE_MOD:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             GetCreationRequest* req = static_cast<GetCreationRequest*>(apRequest);
             uint64_t id = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCreationAsync(req->_Name.c_str(), &BnetCreationCallbackFn);
             if (id != ~uint64_t(0)) {
@@ -649,13 +651,13 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             } else {
                 QueueBundleDownload(CurrModObj);
             }
-        } else if (apRequest->_Result == 321) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_MTX_ITEM_ALREADY_FULFILLED_AND_ACTIVE) {
             arShouldShowError = false;
             CreationClub_ManagerObj.Invoke("OnModPurchase");
         }
         break;
-    case 11:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_UPDATE_MOD_AFTER_PURCHASE:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             PurchaseRequest* req = static_cast<PurchaseRequest*>(apRequest);
             req->_Creation.bPurchased = true;
             AddCreationInfoToMap(req->_Creation);
@@ -665,8 +667,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             CreationClub_ManagerObj.Invoke("OnModPurchase");
         }
         break;
-    case 12:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_GET_CREATION:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             GetCreationRequest* req = static_cast<GetCreationRequest*>(apRequest);
             BSPlatform::BSCreation creation(req->_Creation);
             AddCreationInfoToMap(creation);
@@ -708,8 +710,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             CreationClub_ManagerObj.Invoke("onDataObjectChange", 0, &arDataObj, 1);
         }
         break;
-    case 13:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_GET_BUNDLE_CHILDREN:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             BundleChildrenRequest* req = static_cast<BundleChildrenRequest*>(apRequest);
             Scaleform::GFx::Value arrayChild, bundleObj, newArray, tempVal;
             CreationClub_CreationDataMap.GetMember(req->_Bundle.strContentID.c_str(), &bundleObj);
@@ -738,8 +740,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             CreationClub_ManagerObj.Invoke("onDataObjectChange", 0, &arDataObj, 1);
         }
         break;
-    case 14:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_DOWNLOAD_THUMBNAIL:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             CreationClub_HandleAsyncRequests_data = true;
             {
                 DownloadImageRequest* pdlReq = static_cast<DownloadImageRequest*>(apRequest);
@@ -768,7 +770,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                 arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(static_cast<double>(static_cast<DownloadImageRequest*>(apRequest)->_ImageState == 2 ? 2U : 0U)));
                 CreationClub_ManagerObj.Invoke("onDataObjectChange", 0, &arDataObj, 1);
             }
-        } else if (apRequest->_Result == 4 || apRequest->_Result == 279) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_UNKNOWN_ERROR || apRequest->_Result == ::BSPlatform::BNET_FILE_ERROR) {
             if (CreationClub_HandleAsyncRequests_data) {
                 CreationClub_HandleAsyncRequests_data = false;
                 LoadThumbnail(arDataObj);
@@ -777,8 +779,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             arShouldShowError = false;
         }
         break;
-    case 15:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_DOWNLOAD_DETAILED_IMAGE:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             retryImageAfterError_CreationClubMenu = true;
             {
                 DownloadImageRequest* pdlReq = static_cast<DownloadImageRequest*>(apRequest);
@@ -823,7 +825,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                     }
                 }
             }
-        } else if (apRequest->_Result == 4 || apRequest->_Result == 279) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_UNKNOWN_ERROR || apRequest->_Result == ::BSPlatform::BNET_FILE_ERROR) {
             arShouldShowError = false;
             if (retryImageAfterError_CreationClubMenu) {
                 retryImageAfterError_CreationClubMenu = false;
@@ -845,8 +847,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             }
         }
         break;
-    case 16:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_ACCEPT_LEGAL_DOC:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             EulaRequest* req = static_cast<EulaRequest*>(apRequest);
             bool allAccepted = true;
             for (uint32_t i = 0; i < CreationClub_LegalDocsA.size; ++i) {
@@ -878,21 +880,21 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             ReturnToLoginAfterFailure(apRequest->_Result, ASYNC_REQUEST_TYPE(16));
         }
         break;
-    case 17:
-        if (apRequest->_Result == 0) {
+    case ::CreationClub::ART_GET_EMAIL:
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             PopulateEmail(static_cast<StringRequest*>(apRequest)->_Str.c_str());
-        } else if (apRequest->_Result == 108) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_EXTERNAL_AUTHENTICATION_ERROR) {
             arShouldShowError = false;
             PopulateEmail("");
         }
         break;
-    case 18:
+    case ::CreationClub::ART_DOWNLOAD_CREATION:
         break;
-    case 19: {
+    case ::CreationClub::ART_GET_DOWNLOADED_CREATION_INFO: {
         Scaleform::GFx::Value tempCategory;
         CreationClub_CreationCategoryArray.GetElement(1, &tempCategory);
         tempCategory.SetMember("loaded", Scaleform::GFx::Value(true));
-        if (apRequest->_Result == 0) {
+        if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             GetCreationRequest* req = static_cast<GetCreationRequest*>(apRequest);
             BSPlatform::BSCreation rCreation(req->_Creation);
             AddCreationInfoToMap(rCreation);
@@ -933,7 +935,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                 UIUtils::CreateManagedString(*CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &descVal, rCreation.strDescription.c_str());
                 newModObj.SetMember("description", descVal);
             }
-        } else if (apRequest->_Result == 182 || apRequest->_Result == 179) {
+        } else if (apRequest->_Result == ::BSPlatform::BNET_UGC_CONTENT_DOES_NOT_EXIST || apRequest->_Result == ::BSPlatform::BNET_UGC_USER_NOT_ALLOWED_TO_ACCESS_CONTENT) {
             arShouldShowError = false;
         }
         break;
@@ -1291,15 +1293,15 @@ void CreationClub::HandleAsyncCallbackResults() {
                         switch (extractResult) {
                         case 1:
                         case 2:
-                            CreationClub_ShowDetailsPageError("$DetailsPageError_ExtractInvalidMod", 0, 0x145);
+                            CreationClub_ShowDetailsPageError("$DetailsPageError_ExtractInvalidMod", ::CreationClub::ART_NONE, ::BSPlatform::BNET_NONE);
                             break;
                         case 3:
                         case 4:
                         case 5:
-                            CreationClub_ShowDetailsPageError("$DetailsPageError_Generic", 0, 0x145);
+                            CreationClub_ShowDetailsPageError("$DetailsPageError_Generic", ::CreationClub::ART_NONE, ::BSPlatform::BNET_NONE);
                             break;
                         case 6:
-                            CreationClub_ShowDetailsPageError("$DetailsPageError_ModTooLarge", 0, 0x145);
+                            CreationClub_ShowDetailsPageError("$DetailsPageError_ModTooLarge", ::CreationClub::ART_NONE, ::BSPlatform::BNET_NONE);
                             break;
                         }
                     } else {
@@ -1322,10 +1324,10 @@ void CreationClub::HandleAsyncCallbackResults() {
                     case 0xf:
                         break;
                     case 0x10d:
-                        CreationClub_ShowDetailsPageError("$DetailsPageError_ModDeleted", 0, 0x145);
+                        CreationClub_ShowDetailsPageError("$DetailsPageError_ModDeleted", ::CreationClub::ART_NONE, ::BSPlatform::BNET_NONE);
                         break;
                     case 0x114:
-                        CreationClub_ShowDetailsPageError("$DetailsPageError_ModDownloadFail", 0, 0x145);
+                        CreationClub_ShowDetailsPageError("$DetailsPageError_ModDownloadFail", ::CreationClub::ART_NONE, ::BSPlatform::BNET_NONE);
                         break;
                     default:
                         CreationClub_ShowDetailsPageError("$DetailsPageError_Generic", 0x12, request->eResult);
@@ -1372,7 +1374,7 @@ void CreationClub::HandleAsyncCallbackResults() {
             ++it;
         }
     }
-    if (!CreationClub_WaitingOnAsyncTask(0x12) && CreationClub_QueuedDownloads.size > 0) {
+    if (!CreationClub_WaitingOnAsyncTask(::CreationClub::ART_DOWNLOAD_CREATION) && CreationClub_QueuedDownloads.size > 0) {
         CreationClub_DownloadCreation(*CreationClub_QueuedDownloads[0]);
         Value* creation = CreationClub_QueuedDownloads[0];
         if (creation) {
@@ -1385,7 +1387,7 @@ void CreationClub::HandleAsyncCallbackResults() {
         CreationClub_AsyncRequestLog.Add(*it);
     }
     CreationClub_PendingRequests.Clear();
-    if (CreationClub_ModDataInitState == 1 && !CreationClub_WaitingOnAsyncTask(0x13) && !CreationClub_WaitingOnAsyncTask(9)) {
+    if (CreationClub_ModDataInitState == 1 && !CreationClub_WaitingOnAsyncTask(::CreationClub::ART_GET_DOWNLOADED_CREATION_INFO) && !CreationClub_WaitingOnAsyncTask(::CreationClub::ART_CATEGORY_REFRESH)) {
         Value temp;
         CreationClub_ManagerObj.Invoke("onInitDataComplete", 0, &temp, 1);
         CreationClub_ModDataInitState = 2;

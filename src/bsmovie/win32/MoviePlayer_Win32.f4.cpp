@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "types/BSTriShape.h"
 #include "types/MoviePlayer.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142485a80
 namespace ns_Create_texture {
@@ -41,7 +42,7 @@ Texture* Create_texture(void* a_unused, uint32_t pixel_size, uint32_t width, uin
 {
 	TempBuffer buffer(pixel_size * width * height, 8);
 	memset(buffer.data, 0, pixel_size * width * height);
-	return BSGraphics_gRenderer.CreateTextureFromBuffer(width, height, buffer.data, false, false, 2, 0x1C, false);
+	return BSGraphics_gRenderer.CreateTextureFromBuffer(width, height, buffer.data, false, false, BSGraphics::USAGE_DYNAMIC, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
 }
 }   // namespace ns_Create_texture
 

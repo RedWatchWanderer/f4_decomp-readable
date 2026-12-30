@@ -421,7 +421,7 @@ void hknpCharacterRigidBody::onCollisionDetected(const hknpEventHandlerInput& in
         return;
     int numContacts = event.m_numContactPoints;
     if (numContacts == -1)
-        numContacts = hknpContactJacobianUtil_getNumContactPoints(0, event.getJacobian());
+        numContacts = hknpContactJacobianUtil_getNumContactPoints(::hknpContactSolverType::STREAM, event.getJacobian());
     if (!numContacts)
         return;
     if (event.m_manifoldCache->m_flags & 0x200000)

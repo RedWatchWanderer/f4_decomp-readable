@@ -43,6 +43,8 @@
 #include "types/BSGeometry.h"
 #include "types/BSMultiBoundNode.h"
 #include "shared/EntryBase.h"
+#include "enums/BSContainer.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407b86b0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1635,7 +1637,7 @@ void* BGSTerrainChunk::GetTexture(int aTexType)
     if (owner) {
         Entry* entry = owner->entry;
         if (entry && entry->GetType() == &BSLightingShaderProperty_ms_RTTI) {
-            if (aTexType == 0)
+            if (aTexType == ::BGSTerrainChunk::CHUNK_TEXTURE_DIFFUSE)
                 return entry->data->first;
             return entry->data->second;
         }
@@ -2263,7 +2265,7 @@ void BSResource_RHandleType_operator_assign_BGSTerrainChunk(void* first, void* s
 uint32_t BGSTerrainChunk_lambda_c5b4623b_operator_call(void* self, void* aKey, void* apEntry)
 {
     BSResource_RHandleType_operator_assign_BGSTerrainChunk(*(void**)((uint8_t*)self + 8), apEntry);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerrainChunk_lambda_c5b4623b_operator_call
 
@@ -2313,13 +2315,13 @@ uint32_t BGSTerrainChunk_lambda_e8842704_operator_call(uint64_t self, uint64_t a
             const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value7);
             if (!(value9 != value8)) {
                 *reinterpret_cast<uint32_t*>(value4 + 0x8) = (*reinterpret_cast<const uint32_t*>(value4 + 0x8) + 1);
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerrainChunk_lambda_e8842704_operator_call
 
@@ -5079,7 +5081,7 @@ int BGSBtrDB_AttachWaterFunctor_operator_call(AttachWaterFunctor* apThis, void* 
             (&value11->m22)[0] = apThis->m0;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSBtrDB_AttachWaterFunctor_operator_call
 
@@ -5141,7 +5143,7 @@ int Logger2::BGSBtrDB_OutputModelInfoFunctor_operator_call(void* unused, Outer**
     }
     if (AtomicDecrement((long*)&node->refCount) == 0)
         node->Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSBtrDB_OutputModelInfoFunctor_operator_call
 
@@ -5216,7 +5218,7 @@ uint32_t BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(GeometryRefres
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call
 
@@ -6086,7 +6088,7 @@ uint32_t EntryManager::BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk
         }
     }
     if (!entry)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
     if (arResult.entry == entry)
         arResult.BSResource_RHandleType_operator_assign_BGSTerrainChunk(0);
     return BSResource_EntryDBBase_DemandEntry_BGSBtrDB(apNameText, entry, arResult, arUserArgs, abCreateIfNotExist);
@@ -7851,7 +7853,7 @@ int BSResource_EntryDBBase_Request_BGSBtrDB_ID_BGSTerrainChunk(Container* contai
         }
     }
     if (!item)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_BGSTerrainChunk(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BGSBtrDB(container, apNameText, item, arResult, aPriority, arUserArgs);

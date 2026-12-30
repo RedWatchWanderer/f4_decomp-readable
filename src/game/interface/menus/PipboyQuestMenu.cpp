@@ -13,6 +13,7 @@
 #include "shared/VtableObject.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/PipboyValue.h"
+#include "enums/QUEST_TYPE.h"
 
 // @f4 0x140b994a0
 namespace ns_PipboyQuestMenu_lambda_3917b636_operator_call {
@@ -249,7 +250,7 @@ void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* ar
 
         loc.tempValue = 0;
         loc.tempFlags = 0;
-        equestType = 0;
+        equestType = QTYPE_NONE;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "formID", &loc.tempValue, (unsigned char)(questFlags == 0xau));
         tempData2 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "instance", &loc.tempValue, (unsigned char)((arSelectedQuest->m8 & 0x8f) == 0xau));

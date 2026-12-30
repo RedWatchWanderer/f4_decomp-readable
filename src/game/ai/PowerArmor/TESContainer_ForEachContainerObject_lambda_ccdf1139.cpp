@@ -8,6 +8,7 @@
 #include "shared/TESLeveledList.h"
 #include "types/ExtraDataList.h"
 #include "types/ContainerItemExtra.h"
+#include "enums/BSContainer.h"
 
 // The two vtables a scrap array's allocator functor switches between.  // src: RTTI
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];   // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable'
@@ -316,5 +317,5 @@ unsigned int TESContainer::ForEachContainerObject(const ContainerWalkFunc& arFun
             ++*arFunc.uibatteryCount;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }

@@ -37,6 +37,7 @@
 #include "types/UIMenuEntry.h"
 #include "types/MenuModeChangeEvent.h"
 #include "shared/Counted.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1420419c0
 namespace ns_UI_ctor {
@@ -1986,7 +1987,7 @@ unsigned int UI_lambda_9442a515_operator_call(void*, Arg1* aspMenu, Arg2* abRemo
 {
 	aspMenu->p0->V12();
 	abRemove->u0 = 1;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_9442a515_operator_call
 
@@ -2169,7 +2170,7 @@ int32_t UI_lambda_9d0c2f59_operator_call(void* param_rcx, void* parameter0, Targ
         arEntry->callback();
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_9d0c2f59_operator_call
 
@@ -2189,7 +2190,7 @@ int32_t UI_lambda_9d0c2f59_helper_func_cdecl(void* parameter0, UIMenuEntry* arEn
         arEntry->func();
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_9d0c2f59_helper_func_cdecl
 
@@ -2244,7 +2245,7 @@ int UI_lambda_5be6560c_operator_call(void* apArg1, Object* arMenu)
         IMenu_DisplayMenu(arMenu, result5);
         BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_5be6560c_operator_call
 
@@ -2332,7 +2333,7 @@ extern "C" int UI_lambda_cac9fe86_operator_call(Cls* self, void* arMenu)
         typedef void (*Fn88)(void*, void*);
         reinterpret_cast<Fn88>(vt2[17])(arMenu, self->unk08);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_cac9fe86_operator_call
 
@@ -2384,7 +2385,7 @@ int NodeStateVisitor::UI_lambda_98c18928_operator_call(VisitedNode* arMenu)
         IMenu_DisplayMenu(arMenu, *enable && active);
         BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->lock);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_98c18928_operator_call
 
@@ -2429,7 +2430,7 @@ int UI_lambda_608bdc14_operator_call(void* apArg1, Object* arMenu)
             arMenu->vf5();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_608bdc14_operator_call
 
@@ -2482,7 +2483,7 @@ int UI_lambda_ea11dcdf_operator_call(void* apArg1, Object* arMenu)
         IMenu_DisplayMenu(arMenu, 0);
         BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_ea11dcdf_operator_call
 
@@ -2527,7 +2528,7 @@ int UI_lambda_fbafdd68_operator_call(void* apArg1, Object* arMenu)
             arMenu->vf6();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_fbafdd68_operator_call
 
@@ -2572,7 +2573,7 @@ int UI_lambda_fbafdd68_helper_func_cdecl(IMenu* arMenu)
             arMenu->PostDisplay();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UI_lambda_fbafdd68_helper_func_cdecl
 
@@ -5134,12 +5135,12 @@ uint64_t CloseAllMenusFunctor_operator_call(uint64_t *argument1,int64_t *arMenuN
       (value2 = (int64_t *)InterfaceStrings_QButtonBarMenu(), *arMenuName != *value2)))) {
     value1 = (char)(IsInArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Scaleform_Ptr_IMenu((uint64_t)(*argument1), (uint64_t)(arEntry)));
     if ((value1 == '\0') && (value1 = (char)(UIMessageQueue_HasMessage((uint64_t)(BSTSingletonSDMBase_pinstanceS_UIMessageQueue), (uint64_t)(arMenuName), (uint64_t)(1))), value1 == '\0')) {
-      return 1;
+      return BSContainer::Continue;
     }
     closingAllMenus = InterfaceStrings_QClosingAllMenus();
     BSUIMessageData_SendUIStringMessage((uint64_t)(arMenuName), (uint64_t)(3), (uint64_t)(closingAllMenus));
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_CloseAllMenusFunctor_operator_call
 

@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "fields/BSEffectShaderMaterial.h"
 #include "types/BSEffectShaderMaterial.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142884610
 namespace ns_BSEffectShaderMaterial_ctor {
@@ -491,15 +492,15 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uin
     StackObj20 db;
     crc = BSShaderMaterial_ComputeCRC32(apArg1);
     const char* text = BSFixedString_QString(&apArg1->m88);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, 2, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
     text = BSFixedString_QString(&apArg1->m90);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, 2, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
     text = BSFixedString_QString(&apArg1->m98);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, 2, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
     text = BSFixedString_QString(&apArg1->ma8);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, 2, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
     text = BSFixedString_QString(&apArg1->ma0);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, 2, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
     uint8_t b4 = apArg1->ucTextureClampMode;
     float f3c = apArg1->kFalloffData_g;
     db.m0 = apArg1->kFalloffData_r;

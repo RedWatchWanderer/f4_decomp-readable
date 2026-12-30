@@ -19,6 +19,7 @@
 #include "types/BGSLoadFormData.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/ValueModifierEffect.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c5fe30
 namespace ns_InvisibilityEffect_lambda_3917b636_operator_call {
@@ -557,7 +558,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_chameleonRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(chameleonRegistrar, 49, InvisibilityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(chameleonRegistrar, EffectArchetypes::CHAMELEON, InvisibilityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 }   // namespace ns_init_chameleonRegistrar
 
@@ -611,7 +612,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_invisibilityRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(invisibilityRegistrar, 11, InvisibilityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(invisibilityRegistrar, EffectArchetypes::INVISIBILITY, InvisibilityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 
 // @f4 0x142a964b0

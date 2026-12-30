@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/DialogueMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/bnet_EventLogType.h"
 
 // @f4 0x14126b7c0
 class BSFixedString
@@ -70,7 +71,7 @@ public:
 void DialogueMenu::HandleEvent(const ButtonEvent* apEvent)
 {
     IMenu::HandleEvent(apEvent);
-    if (apEvent->eventType != 2 && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f && buttonsShown && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->flag55)
+    if (apEvent->eventType != bnet::EventLogType::UserLogin && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f && buttonsShown && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->flag55)
     {
         if (apEvent->userEvent == UserEvents::QPrimaryAttack() || apEvent->QUserEvent() == UserEvents::QMultiActivateA())
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x71);

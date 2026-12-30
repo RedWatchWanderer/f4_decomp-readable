@@ -7,6 +7,7 @@
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceManager.h"
 #include "NiPoint4.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428d7df0
 namespace ns_ImageSpaceEffectVLSLight_Render {
@@ -139,9 +140,9 @@ void ImageSpaceEffectVLSLight::Render(BSTriShape* apGeometry, ImageSpaceEffectPa
     ImageSpaceTexture_SetTextureDepthBuffer(&depthtex, 1);
     ImageSpaceTexture_SetTextureDepthBuffer(&psrc, BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager));
     ImageSpaceEffect* pass = effectList.data[7];
-    ImageSpaceEffect_SetTexture(pass, 0, &pdst, 0);
-    ImageSpaceEffect_SetTexture(pass, 2, &psrc, 0);
-    ImageSpaceEffect_SetTexture(pass, 3, &depthtex, 0);
+    ImageSpaceEffect_SetTexture(pass, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(pass, 2, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(pass, 3, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     pass->Render(apGeometry, constants);
     SetBlendMode(2);
     constants = static_cast<ImageSpaceShaderParam*>(effectParamList.data[8]);
@@ -149,9 +150,9 @@ void ImageSpaceEffectVLSLight::Render(BSTriShape* apGeometry, ImageSpaceEffectPa
     constants->clearTarget = ImageSpaceEffectVLSLight_bNewFrame;
     ImageSpaceEffectVLSLight_bNewFrame = false;
     pass = effectList.data[8];
-    ImageSpaceEffect_SetTexture(pass, 0, &pdst, 0);
-    ImageSpaceEffect_SetTexture(pass, 1, &psrc, 0);
-    ImageSpaceEffect_SetTexture(pass, 3, &depthtex, 0);
+    ImageSpaceEffect_SetTexture(pass, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(pass, 1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(pass, 3, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     pass->Render(apGeometry, effectParamList.data[8]);
     SetBlendMode(0);
 }
@@ -276,8 +277,8 @@ void ImageSpaceEffectVLS::Setup(ImageSpaceManager* apManager, ImageSpaceEffectPa
     SetEffectCount(1);
     SetTexture(1, new ImageSpaceTexture(), static_cast<BSGraphics::TextureFilterMode>(0));
     ImageSpaceTexture* texture = pTextures[1];
-    ImageSpaceTexture_SetClampMode(texture, 0);
-    ImageSpaceTexture_SetFilterMode(texture, 1);
+    ImageSpaceTexture_SetClampMode(texture, ::BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+    ImageSpaceTexture_SetFilterMode(texture, ::BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     ImageSpaceShaderParam* param = new ImageSpaceShaderParam();
     ImageSpaceShader* shader = static_cast<ImageSpaceShader*>(apManager->GetEffect(169));
     param->ResizeConstantGroup(shader->iConstantGroups - 1, shader->iConstantCount);

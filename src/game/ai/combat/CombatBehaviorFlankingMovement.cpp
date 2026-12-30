@@ -106,6 +106,8 @@
 #include "types/CombatGroup.h"
 #include "types/CombatController.h"
 #include "Actor.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141117070
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -877,9 +879,9 @@ uint32_t CombatBehaviorFlankingMovement_lambda_af3f1189_operator_call(NodeRef* a
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorFlankingMovement_lambda_af3f1189_operator_call
 
@@ -913,9 +915,9 @@ uint32_t CombatBehaviorFlankingMovement_lambda_65d78d84_operator_call(const Cond
         ConditionTarget* target = context.target;
         uint8_t evaluated = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape.type][target->type](&arShape, target);
         if (evaluated == (arShape.flags & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorFlankingMovement_lambda_65d78d84_operator_call
 
@@ -2049,7 +2051,7 @@ int CombatBehaviorFlankingMovement_lambda_600aafb8_operator_call(Filter* self, c
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorFlankingMovement_lambda_600aafb8_operator_call
 
@@ -2121,7 +2123,7 @@ int CombatBehaviorFlankingMovement_lambda_5e0c3832_operator_call(Filter* self, c
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorFlankingMovement_lambda_5e0c3832_operator_call
 
@@ -4158,7 +4160,7 @@ static inline int GetOpenEvent()
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
         int result;
         // src: STRING "CombatPathBuilderOpen"
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderOpen", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = result;
     }
     return CombatPathBuilderOpen_GetClassType_uiclassType;
@@ -4185,7 +4187,7 @@ unsigned int GetTypeCRC_CombatPathBuilderOpen()
     {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = crc;
     }
     return CombatPathBuilderOpen_GetClassType_uiclassType;
@@ -4204,7 +4206,7 @@ int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFlank()
     {
         CombatPathBuilderStandard_GetClassType_local_static_guard = CombatPathBuilderStandard_GetClassType_local_static_guard | 1;
         int result;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderStandard", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderStandard_GetClassType_uiclassType = result;
     }
     return CombatPathBuilderStandard_GetClassType_uiclassType;
@@ -4224,7 +4226,7 @@ unsigned int GetTypeCRC_CombatPathBuilderOpen()
     {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = crc;
     }
     return CombatPathBuilderOpen_GetClassType_uiclassType;
@@ -4475,7 +4477,7 @@ void CombatPathingSearchPolicy::CombatNavmeshSearch_GetSearchPolicy_CombatPathin
 	if (!(CombatPathingSearchPolicyFlank_GetClassType_local_static_guard & 1)) {
 		CombatPathingSearchPolicyFlank_GetClassType_local_static_guard |= 1;
 		id = 0;
-		BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathingSearchPolicyFlank", 0, 0);
+		BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathingSearchPolicyFlank", BSCRC32::FORCE_CASE_NONE, 0);
 		CombatPathingSearchPolicyFlank_GetClassType_uiclassType = id;
 	}
 	Unk09(CombatPathingSearchPolicyFlank_GetClassType_uiclassType);

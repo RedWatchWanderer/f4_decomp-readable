@@ -26,6 +26,7 @@
 #include "types/TESQuestStage.h"
 #include "shared/TESCondition.h"
 #include "types/BGSNumericIDIndex.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405f8d70
 namespace ns_TESQuestStage_lambda_3917b636_operator_call {
@@ -859,7 +860,7 @@ void TESQuestStageItem_InitItem(unsigned __int64, unsigned __int64, unsigned __i
 unsigned int TESQuestStage_lambda_aaceff5c_operator_call(Object* apThis, unsigned __int64 apItem)
 {
 	TESQuestStageItem_InitItem(apItem, apThis->u8, apThis->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuestStage_lambda_aaceff5c_operator_call
 
@@ -892,7 +893,7 @@ extern "C" int TESQuestStage_lambda_fd7e2e76_operator_call(Cls* self, Cls_arg* a
         BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, edx, r8, r9);
     }
     TESQuestStageItem_Resolve(apItem, self->unk11);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuestStage_lambda_fd7e2e76_operator_call
 
@@ -1155,7 +1156,7 @@ uint32_t BSTArray_ForEach_TESQuestStageItem(ItemArray* items)
             GetMemoryManager().Deallocate(item, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_TESQuestStageItem
 
@@ -1299,7 +1300,7 @@ int BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76(Arr
             BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, functor->b->v, functor->a->v, item->b);
         TESQuestStageItem_Resolve(item, functor->arg);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76
 
@@ -1508,7 +1509,7 @@ int BSContainer_ArrayElementDeleter_TESQuestStageItem_operator_call(void* apArg1
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_TESQuestStageItem_operator_call
 

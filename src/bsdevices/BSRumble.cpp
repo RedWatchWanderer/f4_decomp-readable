@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <emmintrin.h>
 #include "Setting.h"
+#include "enums/Rumble.h"
 
 // @f4 0x141b25df0
 namespace ns_Rumble_AutoRumblePause_ctor {
@@ -137,7 +138,7 @@ uint32_t __fastcall target(uint32_t aeType, float afIntensity) {
     uint32_t id = uiCurrentContinuous;
     Entry_1b25f50 ctemp = { afIntensity, id };
     Entry_1b25f50* slot = 0;
-    if (aeType == 1) {
+    if (aeType == Rumble::SMALL_MOTOR) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&SmallMotorContinuousA.alloc);
         uint32_t idx = SmallMotorContinuousA.base.AddUninitialized(functor, SmallMotorContinuousA.alloc.capacity, sizeof(Entry_1b25f50));
         if (idx != static_cast<uint32_t>(-1)) {

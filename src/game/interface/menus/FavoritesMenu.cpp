@@ -50,6 +50,8 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESFullName.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x14126f220
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -652,7 +654,7 @@ int FavoritesManager::SetFavorite(Entry** arEvent)
             Set(index, form);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_FavoritesManager_ProcessEvent_InventoryInterface
 
@@ -2176,7 +2178,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int FavoritesMenu_lambda_7baf8f77_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_7baf8f77_operator_call
 
@@ -2189,7 +2191,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int FavoritesMenu_lambda_f009e72b_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_f009e72b_operator_call
 
@@ -2316,7 +2318,7 @@ int QuickkeyUpdateFunctor::FavoritesMenu_lambda_2bdf1d2f_operator_call(unsigned 
         pMenu->quickkeySlots.Data()[oldIndex] = 0xffffffffu;
     }
     BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->SetQuickkeyIndex(*pHandleID, auiStackID, *pNewIndex);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_2bdf1d2f_operator_call
 
@@ -2529,7 +2531,7 @@ uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* self, void* pForm)
     char* v1 = *reinterpret_cast<char**>(self);
     char* v2 = *reinterpret_cast<char**>(v1);
     BGSSaveGameBuffer_SaveFormID_TESForm(v2, pForm, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_1cbf6be0_operator_call
 
@@ -2569,7 +2571,7 @@ int FavoritesMenu_lambda_23b11a20_operator_call(BufferOwner** self, Chunk** pcom
     *(uint32_t*)(buffer->data + buffer->count) = entry;
     buffer->count = newCount;
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_23b11a20_operator_call
 
@@ -2638,7 +2640,7 @@ int Equipper::FavoritesMenu_lambda_91747953_operator_call(BGSInventoryItem* arIt
                 table->slot[slot] = handle;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_91747953_operator_call
 
@@ -2807,7 +2809,7 @@ int FavoritesMenu_lambda_e07637ce_operator_call(const EntryFilter* self, const v
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_e07637ce_operator_call
 
@@ -2819,7 +2821,7 @@ int FavoritesMenu_lambda_4712f1c6_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_4712f1c6_operator_call
 
@@ -3019,7 +3021,7 @@ int BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_0449f1fc(PipboyOb
         } while (pBuffer != end);
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_0449f1fc
 
@@ -3328,7 +3330,7 @@ int BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_2bdf1d2f(IntArray
         }
         BGSInventoryInterface_SetQuickkeyIndex(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, functor->unk00, value, *functor->mode);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_2bdf1d2f
 
@@ -4662,7 +4664,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call(cha
     char* v3 = *reinterpret_cast<char**>(v1);
     char* v4 = *reinterpret_cast<char**>(v3);
     BGSSaveGameBuffer_SaveFormID_TESForm(v4, v2, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call
 

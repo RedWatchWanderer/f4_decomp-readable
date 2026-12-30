@@ -1,6 +1,7 @@
 // Functions of bsmenu/IMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "enums/bnet_EventLogType.h"
 
 // @f4 0x14210f6f0
 // src: RTTI (IMenu, ButtonEvent); name from the reconstructed 1.10.984 PDB (modding community), paired by vtable slot
@@ -28,5 +29,5 @@ public:
 
 bool IMenu::ShouldHandleEvent(const ButtonEvent* apEvent)
 {
-    return apEvent->eventType != 2 && apEvent->handled == 0 && (apEvent->IsDown() || apEvent->IsUp());
+    return apEvent->eventType != bnet::EventLogType::UserLogin && apEvent->handled == 0 && (apEvent->IsDown() || apEvent->IsUp());
 }

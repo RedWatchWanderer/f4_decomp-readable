@@ -36,6 +36,7 @@
 #include "types/MapMarkerData.h"
 #include "types/TESFaction.h"
 #include "types/TESWeather.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1413c00e0
 namespace ns_GameScript_st_Game_AdvanceSkill {
@@ -681,7 +682,7 @@ int BGSGameBindings_lambda_94d793a7_operator_call(void* apUnused, TESWorldSpace*
     for (; it != end; ++it) {
         step();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameBindings_lambda_94d793a7_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

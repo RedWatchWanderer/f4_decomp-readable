@@ -30,6 +30,7 @@
 #include "types/EffectItem.h"
 #include "types/ReferenceEffect.h"
 #include "types/TESQuestTarget.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c5d950
 namespace ns_GuideEffect_lambda_3917b636_operator_call {
@@ -1443,7 +1444,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_guideRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(guideRegistrar, 25, GuideEffect_Instantiate, 0, GuideEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(guideRegistrar, EffectArchetypes::GUIDE, GuideEffect_Instantiate, 0, GuideEffect_CheckTarget);
 }
 }   // namespace ns_init_guideRegistrar
 

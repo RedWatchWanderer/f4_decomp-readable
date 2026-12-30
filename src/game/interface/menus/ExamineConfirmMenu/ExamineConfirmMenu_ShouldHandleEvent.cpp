@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // src: PC_PDB_2019 0x140b15120
 
@@ -73,7 +74,7 @@ bool ExamineConfirmMenu::ShouldHandleEvent(InputEvent const* apEvent)
 
         if (apEvent->GetName()->m_data != UserEvents_QAccept_AcceptStr.m_data)
         {
-            if (apEvent->eEventType != 0 || apEvent->pUserData != UserEvents::QActivate().m_data)
+            if (apEvent->eEventType != IET_BUTTON || apEvent->pUserData != UserEvents::QActivate().m_data)
             {
                 BSFixedString const* cancel = &UserEvents::QCancel();
                 if (apEvent->GetName()->m_data != cancel->m_data)

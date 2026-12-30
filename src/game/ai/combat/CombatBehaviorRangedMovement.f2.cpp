@@ -21,6 +21,7 @@
 #include "types/CombatState.h"
 #include "types/CombatGroup.h"
 #include "types/CombatBehavior.h"
+#include "enums/COMBAT_STANCE.h"
 
 // @f4 0x14118b5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -314,7 +315,7 @@ void CombatBehaviorStrafe::Enter() throw() {
         if (controller->eStance == 2 && roll(fCombatStrafeCrouchChance_uValue_str) &&
             square(actor->data.Location - newLocation) < fCombatStrafeCrouchDistanceMax_uValue_str * fCombatStrafeCrouchDistanceMax_uValue_str &&
             (!lineOfSight || CombatController_CheckAim(controller, newLocation)))
-          CombatController_ChangeStance(controller, 2);
+          CombatController_ChangeStance(controller, COMBAT_STANCE_CROUCH);
         if (roll(fCombatStrafeShuffleChance_uValue_str) && !Actor_IsStartingAction(actor) && !Actor_GetMobilityCrippled(actor)) {
           CombatMovementAnimation shuffleAnim;
           CombatMovementAnimation_ctor(&shuffleAnim, actor, 29, newLocation - actor->data.Location);

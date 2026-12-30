@@ -12,6 +12,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/Form.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410225c0
 namespace ns_CombatDebugManager_lambda_3917b636_operator_call {
@@ -81,10 +82,10 @@ int32_t CombatDebugManager_lambda_312c6c38_operator_call(const ConditionContext*
         const bool expected = (arShape->flags & 1) != 0;
         if (result == expected)
         {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatDebugManager_lambda_312c6c38_operator_call
 
@@ -112,9 +113,9 @@ uint32_t CombatDebugManager_lambda_7c2605e3_operator_call(NodeRef* a_this, Node*
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatDebugManager_lambda_7c2605e3_operator_call
 
@@ -151,7 +152,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CombatDebugManager_lambda_30a45caa_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatDebugManager_lambda_30a45caa_operator_call
 
@@ -267,7 +268,7 @@ int CombatDebugManager_lambda_c3e357c4_operator_call(const EntryFilter* self, co
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatDebugManager_lambda_c3e357c4_operator_call
 

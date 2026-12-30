@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "shared/Vector4.h"
 #include "Setting.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x141e14dd0
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
@@ -42,7 +43,7 @@ class bhkCharacterStateInAir;
 
 unsigned int bhkCharacterStateInAir_getType(const bhkCharacterStateInAir*)
 {
-    return 0x2u;
+    return hknpCharacterState::HK_CHARACTER_IN_AIR;
 }
 
 // @f4 0x141e15420

@@ -33,6 +33,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141bb25f0
 namespace ns_BSSkin_BoneData_LoadBinary {
@@ -2069,7 +2070,7 @@ uint32_t SaveContext::BSSkinInstance_lambda_733ccdf0_operator_call(ObjectRecord*
 {
     NiBound_LoadBinary(arData, stream);
     NiTransform_LoadBinary(&arData->extraData, stream);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSSkinInstance_lambda_733ccdf0_operator_call
 
@@ -2101,7 +2102,7 @@ unsigned int BSSkinInstance_lambda_03bbe8c9_operator_call(Object* apThis, Arg1* 
 {
 	NiBound_SaveBinary(arData, apThis->u0);
 	NiTransform_SaveBinary(&arData->k10, apThis->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSSkinInstance_lambda_03bbe8c9_operator_call
 
@@ -2214,7 +2215,7 @@ public:
 unsigned int BSSkinInstance_lambda_32029d05_operator_call(Object* apThis, Arg1* arObject)
 {
 	apThis->p0->V11(arObject->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSSkinInstance_lambda_32029d05_operator_call
 
@@ -2239,7 +2240,7 @@ unsigned int BSSkinInstance_lambda_da81797c_operator_call(Object* apThis, Arg1* 
 {
 	unsigned __int64 r0 = NiStream_GetObjectFromLinkID(apThis->u0);
 	arObject->u0 = r0;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSSkinInstance_lambda_da81797c_operator_call
 
@@ -2291,7 +2292,7 @@ int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor::BSSkinInstance_lam
 {
     if (*arObject)
         (*arObject)->Apply(value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSSkinInstance_lambda_9ad5cb3a_operator_call
 
@@ -2335,7 +2336,7 @@ int BoundTransformArray::ForEach(const SaveFunctor& functor)
         cur->kBound.SaveBinary(*functor.pStream);
         cur->kTransform.SaveBinary(*functor.pStream);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_03bbe8c9
 
@@ -2414,7 +2415,7 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05(ItemList* 
     void** last = list->end();
     for (; it != last; ++it)
         (*functor)->Visit(*it);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05
 
@@ -2451,7 +2452,7 @@ uint32_t BSTArray_ForEach_BSSkin(LinkedEntryArray& a_entries, void* const& funct
 		it->NiBound_LoadBinary(functor);
 		it->part.NiTransform_LoadBinary(functor);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_733ccdf0
 
@@ -2546,7 +2547,7 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_9ad5cb3a(ElementArr
         if (*it)
             (*it)->Apply(functor);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_9ad5cb3a
 
@@ -2570,7 +2571,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_da81797c(Objec
     void** end = object->count == 0 ? 0 : object->items + object->count;
     for (; current != end; ++current)
         *current = NiStream_GetObjectFromLinkID(functor);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_da81797c
 

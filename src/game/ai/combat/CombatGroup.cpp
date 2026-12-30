@@ -80,6 +80,9 @@
 #include "shared/BSPrecisionTimer.h"
 #include "shared/TargetStruct.h"
 #include "types/CombatActor.h"
+#include "enums/ACTOR_COMBAT_STATE.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x141023eb0
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -5818,7 +5821,7 @@ void CombatGroup::AddDetectionListenerForMember(Actor* apMember) const
             sptarget.pObject = sptarget.spObject.m_pObject;
             if (sptarget.spObject.m_pObject != nullptr)
             {
-                Actor_AddDetectionListener(apMember, sptarget.spObject.m_pObject, spDetectionListener.m_pObject, 3);
+                Actor_AddDetectionListener(apMember, sptarget.spObject.m_pObject, spDetectionListener.m_pObject, DETECTION_PRIORITY_NORMAL);
                 pHandleRefObject = &m_pObject->handleRefObject;
                 if ((_InterlockedDecrement(&pHandleRefObject->m_uiRefCount) & 0x3FF) == 0)
                     pHandleRefObject->DeleteThis();
@@ -5880,7 +5883,7 @@ void CombatGroup::AddDetectionListenerForTarget(Actor* apTarget) const
         if (member)
         {
             if (Actor_GetProcessLevel(member) == 0)
-                Actor_AddDetectionListener(member, apTarget, listener, 3);
+                Actor_AddDetectionListener(member, apTarget, listener, DETECTION_PRIORITY_NORMAL);
             HandleRefObject* ref = &member->handleRef;
             long newRefCount = _InterlockedDecrement(&ref->refCount);
             if ((newRefCount & 0x3ff) == 0)
@@ -6595,7 +6598,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CombatGroup_lambda_31e3f1b4_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_31e3f1b4_operator_call
 
@@ -6608,7 +6611,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CombatGroup_lambda_d1658369_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_d1658369_operator_call
 
@@ -6686,7 +6689,7 @@ int CombatGroup_lambda_204d168a_operator_call(Container* container, Object* arCl
     uint32_t index = holder->base.AddUninitialized(allocator, capacity, sizeof(Pointer));
     if (index != uint32_t(-1))
         new (static_cast<Pointer*>(holder->allocator.data) + index) Pointer(arCluster);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_204d168a_operator_call
 
@@ -6826,7 +6829,7 @@ void CombatGroup_CopyTarget(void* object);
 uint32_t CombatGroup_lambda_1b847252_operator_call(void*** entry)
 {
     CombatGroup_CopyTarget(**entry);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_1b847252_operator_call
 
@@ -7167,7 +7170,7 @@ int Lambda::CombatGroup_lambda_65dba650_operator_call(TESObjectREFR* apMember)
             {
                 index = low;
                 if (index == -1)
-                    return 1;
+                    return BSContainer::Continue;
             }
         }
 
@@ -7184,9 +7187,9 @@ int Lambda::CombatGroup_lambda_65dba650_operator_call(TESObjectREFR* apMember)
                 inserted->refr = apMember;
             }
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_65dba650_operator_call
 
@@ -7308,7 +7311,7 @@ struct SetFlagVisitor
 // Applies a count of one to the object and keeps visiting.
 VisitControl SetFlagVisitor::CombatGroup_lambda_1afd16f6_operator_call(VisitedObject* apMember)
 {
-    Actor_NotifyCombatStateChanged(apMember, 1);
+    Actor_NotifyCombatStateChanged(apMember, ACTOR_COMBAT_STATE_COMBAT);
     return kVisitContinue;
 }
 }   // namespace ns_CombatGroup_lambda_1afd16f6_operator_call
@@ -7319,8 +7322,8 @@ void Actor_NotifyCombatStateChanged(void*, int);
 
 int CombatGroup_lambda_1afd16f6_helper_func_cdecl(void* apMember)
 {
-    Actor_NotifyCombatStateChanged(apMember, 1);
-    return 1;
+    Actor_NotifyCombatStateChanged(apMember, ACTOR_COMBAT_STATE_COMBAT);
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_1afd16f6_helper_func_cdecl
 
@@ -7330,8 +7333,8 @@ void Actor_NotifyCombatStateChanged(void*, int);
 
 int CombatGroup_lambda_9773eb97_operator_call(void* apArg1, void* apMember)
 {
-    Actor_NotifyCombatStateChanged(apMember, 2);
-    return 1;
+    Actor_NotifyCombatStateChanged(apMember, ACTOR_COMBAT_STATE_SEARCHING);
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_9773eb97_operator_call
 
@@ -7341,8 +7344,8 @@ void Actor_NotifyCombatStateChanged(void*, int);
 
 int CombatGroup_lambda_9773eb97_helper_func_cdecl(void* apMember)
 {
-    Actor_NotifyCombatStateChanged(apMember, 2);
-    return 1;
+    Actor_NotifyCombatStateChanged(apMember, ACTOR_COMBAT_STATE_SEARCHING);
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_9773eb97_helper_func_cdecl
 
@@ -7391,7 +7394,7 @@ uint32_t CombatGroup_lambda_69579594_operator_call(const PointQuery* query, Poin
     {
         candidate->flags |= 0x400000;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_69579594_operator_call
 
@@ -7434,11 +7437,11 @@ unsigned int CombatGroup_lambda_abdbd35d_operator_call(Object* apThis, Arg1* apM
 	unsigned __int64 v2 = f242;
 	if ((unsigned char)v2)
 	{
-	return 0;
+	return BSContainer::Stop;
 	}
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_abdbd35d_operator_call
 
@@ -7545,7 +7548,7 @@ uint32_t EntryResetter::CombatGroup_lambda_84f4f54c_operator_call(Entry* arClust
 {
     arCluster->items.clear();
     arCluster->bestDistance = FLT_MAX;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_84f4f54c_operator_call
 
@@ -7567,7 +7570,7 @@ int CombatGroup_lambda_84f4f54c_helper_func_cdecl(CombatCluster* arCluster)
     if (arCluster->MemberArray_pBuffer)
         arCluster->MemberArray_iSize = 0;
     arCluster->field90 = 3.4028234663852886e38f;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_84f4f54c_helper_func_cdecl
 
@@ -7715,7 +7718,7 @@ int CombatGroup_lambda_985c6bee_operator_call(LambdaState* aState, CombatMember*
         }
         releaseActor(member);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_985c6bee_operator_call
 
@@ -7759,7 +7762,7 @@ int CombatGroup_lambda_23519efa_operator_call(int64_t* self, int32_t* __restrict
             (**(code_t**)(*sub90 + 8))(sub90);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_23519efa_operator_call
 
@@ -7924,7 +7927,7 @@ int CombatGroup_lambda_3ae5a63b_operator_call(LambdaState* aState, CombatTarget 
         }
         releaseActor(target);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_3ae5a63b_operator_call
 
@@ -8080,7 +8083,7 @@ int CombatGroup_lambda_705eaaba_operator_call(const EntryFilter* self, const voi
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_705eaaba_operator_call
 
@@ -8092,7 +8095,7 @@ int CombatGroup_lambda_d556d82b_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_d556d82b_operator_call
 
@@ -8176,7 +8179,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_C
 int CombatGroup_lambda_9fd29d7d_operator_call(char** apThis, void* arData)
 {
 	BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2(*apThis + 8, arData, arData);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_9fd29d7d_operator_call
 
@@ -11662,7 +11665,7 @@ int CombatGroup::CombatGroup_ForEachCombatTarget_lambda_1b847252(Source* arFunct
     Entry* last = end();
     for (; it != last; ++it)
         CombatGroup_CopyTarget(arFunctor->context->handler, it);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_ForEachCombatTarget_lambda_1b847252
 
@@ -11899,12 +11902,12 @@ int CombatGroup::ForEachMemberT(void const* arFunctor, Actor* apIgnoreMember) co
             if (ar.p)
             {
                 if (ar.p != apIgnoreMember)
-                    Actor_NotifyCombatStateChanged(ar.p, 1);
+                    Actor_NotifyCombatStateChanged(ar.p, ACTOR_COMBAT_STATE_COMBAT);
                 releaseActor(ar.p);
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_ForEachMemberT_lambda_1afd16f6
 
@@ -15941,7 +15944,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_C
 int BSTSetBase_CopyValues_operator_call_Actor(char** apThis, void* aValue)
 {
 	BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2(*apThis + 8, aValue, aValue);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_CopyValues_operator_call_Actor
 
@@ -15964,7 +15967,7 @@ int BSTSetBase_SetForEachConstShimFunctor_operator_call_Actor(BSTSetBase_SetForE
 {
     BSTSetBase_SetForEachConstShimFunctor_operator_call_Actor_Node* node = self->node;
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2(&node->items[1], akKey, akKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_Actor
 
@@ -16012,7 +16015,7 @@ int BSTSetBase_SetForEachConstShimFunctor_lambda_9fd29d7d_operator_call(Outer* o
 {
     Inner* inner = object->unknown000;
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2(&inner->unknown000->unknown008, akKey, akKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_9fd29d7d_operator_call
 

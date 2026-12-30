@@ -55,6 +55,19 @@
 #include "AIProcess.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BGSInventoryItem.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/BSContainer.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/FLY_STATE.h"
+#include "enums/PACK_INTERRUPT_LOCATION.h"
+#include "enums/PACK_INTERRUPT_TARGET.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PTYPE.h"
+#include "enums/RESET_3D_FLAGS.h"
 
 // @f4 0x140d6ddb0
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -7658,8 +7671,8 @@ struct Actor {
 void Actor::InitiateSurfacePackage()
 {
     ActionScope outer(0x6d);
-    void* package = TESPackage_CreatePackage(0x1d);
-    TESPackage_SetPackType(package, 0x1d);
+    void* package = TESPackage_CreatePackage(PTYPE_SURFACE);
+    TESPackage_SetPackType(package, PTYPE_SURFACE);
     ((TESPackage*)package)->iPackFlags |= 6;
     char loc[0x20];
     PackageLocation_ctor(loc);
@@ -9573,21 +9586,21 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
             AIProcess_SetCurrentPackage(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess,v6,self);
             if ((v6[0x24] == (uint8_t)0x12) && (v3 = *(int64_t *)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x28), v3 != 0)) {
                 v7 = TESObjectREFR_GetHandle(apTarget,(uint8_t *)(&home_10));
-                BGSPackageDataList_RemapInterruptData((uint8_t *)(v3 + 8),1,1,(uint64_t)v7);
+                BGSPackageDataList_RemapInterruptData((uint8_t *)(v3 + 8),PIT_OBSERVEDEAD_DEADREF,PIL_OBSERVEDEAD_DEADREF,(uint64_t)v7);
             }
         }
         else {
-            v6 = TESPackage_CreatePackage(0x19);
+            v6 = TESPackage_CreatePackage(PTYPE_GREET);
             *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 0x400006;
             PackageLocation_ctor(ploc);
-            PackageLocation_SetLocType(ploc,0);
+            PackageLocation_SetLocType(ploc,PLT_REFERENCE);
             PackageLocation_SetLocReference(ploc,apTarget);
             PackageLocation_SetRadius(ploc,100);
             TESPackage_SetPackageLocation(v6,ploc);
             PackageTarget_ctor(pnew);
             TESPackage_SetPackageTarget(v6,pnew);
             *(uint32_t *)(v6 + 0xc0) = 0x10;
-            PackageTarget_SetTargType(*(uint8_t **)(v6 + 0x40),0);
+            PackageTarget_SetTargType(*(uint8_t **)(v6 + 0x40),PTT_REFERENCE);
             PackageTarget_SetTargReference(*(uint8_t **)(v6 + 0x40),apTarget);
             TESPackage_SetIsCreated(v6,true);
             AIProcess_ComputeLastTimeProcessed(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess);
@@ -10983,12 +10996,12 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
         NiPointer<Actor> spactor;
         ActorManager::GetSmartPointer(hactor, spactor);
         if (spactor) {
-          if (spactor != this && Actor_RequestDetectionLevel(spactor, apAttacker, 3) > 0) {
+          if (spactor != this && Actor_RequestDetectionLevel(spactor, apAttacker, DETECTION_PRIORITY_NORMAL) > 0) {
             bGuardSaw = bGuardSaw || spactor->GetFlag(30);
             pCrime->AddtoActorKnowList(actorarray[i]);
             AIProcess_SetCrimeReaction(spactor->pCurrentProcess, pCrime);
             if (!Actor_GetShouldAttackActor(spactor, this, -1) && Actor_HasFactionThatCaresAboutCrime(spactor, pFaction) &&
-                Actor_RequestDetectionLevel(spactor, pPlayer_2, 3) > 0) {
+                Actor_RequestDetectionLevel(spactor, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0) {
               bAlarm = true;
               TESFaction *pActorFaction = Actor_GetCrimeTrackingFaction(spactor);
               if (!pOtherFaction && pActorFaction && pFaction != pActorFaction && pActorFaction->usCrimeGold > 0) {
@@ -11010,8 +11023,8 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
     RefSmartPointer spcrimeRef(pCrime->GetVictim());
     ActorSmartPointer spcriminal(pCrime->GetCriminal());
     ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, pCrime);
-    Actor_SayCrimeDialogue(this, PackageNS::CRIME_ATTACK, spcriminal, spcrimeRef, 0x32);
-    if (bAlarm || (!IsDead(true) && Actor_RequestDetectionLevel(this, spcriminal, 3) > 0)) {
+    Actor_SayCrimeDialogue(this, PackageNS::CRIME_ATTACK, spcriminal, spcrimeRef, DST_COMBAT_ASSAULT);
+    if (bAlarm || (!IsDead(true) && Actor_RequestDetectionLevel(this, spcriminal, DETECTION_PRIORITY_NORMAL) > 0)) {
       Actor_AddCrimeTrackingFactionCrimeGold(this, pCrime);
       bGuardSaw = true;
       if (apAttacker == pPlayer_2) {
@@ -11042,7 +11055,7 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
       Actor_AddFactionMajorCrime(this, 1);
     else
       Actor_AddFactionMinorCrime(this, 1);
-  } else if (apAttacker == pPlayer_2 && Actor_RequestDetectionLevel(this, apAttacker, 3) > 0) {
+  } else if (apAttacker == pPlayer_2 && Actor_RequestDetectionLevel(this, apAttacker, DETECTION_PRIORITY_NORMAL) > 0) {
     if (!GetActorFlag(11))
       Actor_ClearCachedFactionFightReaction_bool(pPlayer_2, true);
     uiFlags |= 0x800;
@@ -11667,7 +11680,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
             if (spcriminal && spactor->pCurrentProcess && spactor->pCurrentProcess->cProcessLevel == 0) {
               ActorKnowledge *pKnowledge = AIProcess_CreateActorKnowledge(spactor->pCurrentProcess, spactor, spcriminal);
               if (pKnowledge) {
-                DetectionState *pState = ActorKnowledge_RequestDetectionState(pKnowledge, 3);
+                DetectionState *pState = ActorKnowledge_RequestDetectionState(pKnowledge, DETECTION_PRIORITY_NORMAL);
                 if (pState) {
                   short sLevel = pState->sPrevLevel;
                   if (pState->sLevel > sLevel)
@@ -11678,7 +11691,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
                       bAlarm = true;
                       if (!pOtherFaction && !Actor_GetShouldAttackActor(spactor, this, -1) && pActorFaction &&
                           pFaction != Actor_GetCrimeTrackingFaction(spactor) && pActorFaction->usCrimeGold > 0 &&
-                          Actor_HasFactionThatCaresAboutCrime(spactor, pFaction) && Actor_RequestDetectionLevel(spactor, pPlayer_2, 3) > 0) {
+                          Actor_HasFactionThatCaresAboutCrime(spactor, pFaction) && Actor_RequestDetectionLevel(spactor, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0) {
                         if (spactor->GetFlag(30)) {
                           pFaction = Actor_GetCrimeTrackingFaction(spactor);
                           bGuardFaction = true;
@@ -11688,7 +11701,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
                         }
                         pCrime->AddtoActorKnowList(actorarray[i]);
                         AIProcess_SetCrimeReaction(spactor->pCurrentProcess, pCrime);
-                        Actor_RequestDetectionLevel(spactor, pKiller, 3);
+                        Actor_RequestDetectionLevel(spactor, pKiller, DETECTION_PRIORITY_NORMAL);
                       }
                     }
                   }
@@ -17547,7 +17560,7 @@ bool Actor::PlayTalkIdle(TESIdleForm* apResponseSpeakerIdle, const char* arSound
     bool bResult = false;
     if (!pCurrentProcess->QRunningPackageIdle()) {
         pCurrentProcess->SetPickNewIdle(true);
-        const unsigned int* pHandle = pCurrentProcess->GetCurrentHeadTrackTarget(3).GetBits();
+        const unsigned int* pHandle = pCurrentProcess->GetCurrentHeadTrackTarget(::AIProcess::HEAD_TRACK_TYPE_DIALOG).GetBits();
         NiPointer<TESObjectREFR> ptarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pHandle, ptarget);
         TESIdleForm* pTalkIdle = pCurrentProcess->GetTalkIdle();
@@ -17568,9 +17581,9 @@ bool Actor::PlayTalkIdle(TESIdleForm* apResponseSpeakerIdle, const char* arSound
                             pTalkIdle->AnimEventName = BSFixedString("dyn_Talk");
                             bool bflavoreplaying = false;
                             AnimGraphHolder.GetGraphVariableBool(0x1c, bflavoreplaying);
-                            if (!pCurrentProcess->SetupSpecialIdle(*this, 0x53, pTalkIdle, true, ptarget)) {
+                            if (!pCurrentProcess->SetupSpecialIdle(*this, DO_ACTION_IDLE_TALKING, pTalkIdle, true, ptarget)) {
                                 if (pCurrentProcess->GetPickNewIdle() && !bflavoreplaying)
-                                    pCurrentProcess->SetupSpecialIdle(*this, 0x53, 0, true, ptarget);
+                                    pCurrentProcess->SetupSpecialIdle(*this, DO_ACTION_IDLE_TALKING, 0, true, ptarget);
                                 int iLimit = iTryTalkAnimationAmount_uValue_str;
                                 if (pCurrentProcess->GetTryTalkAmount() <= iLimit)
                                     pCurrentProcess->SetTryTalkTimer(fTryTalkAnimationTimer_uValue_str);
@@ -17583,11 +17596,11 @@ bool Actor::PlayTalkIdle(TESIdleForm* apResponseSpeakerIdle, const char* arSound
                         }
                     }
                 } else {
-                    pCurrentProcess->SetupSpecialIdle(*this, 0x53, pTalkIdle, true, ptarget);
+                    pCurrentProcess->SetupSpecialIdle(*this, DO_ACTION_IDLE_TALKING, pTalkIdle, true, ptarget);
                 }
             }
         } else {
-            pCurrentProcess->SetupSpecialIdle(*this, 0x53, apResponseSpeakerIdle, true, ptarget);
+            pCurrentProcess->SetupSpecialIdle(*this, DO_ACTION_IDLE_TALKING, apResponseSpeakerIdle, true, ptarget);
             if (!IsTalkingToPlayer())
                 pCurrentProcess->SetPlayingPCap(false);
         }
@@ -18159,7 +18172,7 @@ bool Actor::InitiateDialogue(Actor *apTarget, PackageLocation *apPackLoc,
   bool valid = true;
   if (!apTarget || !apTarget->pCurrentProcess || apTarget->InInteraction())
     valid = false;
-  if (IsDead(false) && TESObjectREFR_GetDismembered(this, 1))
+  if (IsDead(false) && TESObjectREFR_GetDismembered(this, BGSBodyPartDefs::LIMB_HEAD_1))
     valid = false;
   else if (valid) {
     AIProcess_ClearRunOncePackage(pCurrentProcess, *this);
@@ -18167,7 +18180,7 @@ bool Actor::InitiateDialogue(Actor *apTarget, PackageLocation *apPackLoc,
         ActorManager::GetHandle(this), ActorManager::GetHandle(apTarget), true);
     if (current)
       TESPackage_CopyAllFlags(package, current);
-    TESPackage_SetPackType(package, 28);
+    TESPackage_SetPackType(package, PTYPE_IN_GAME_DIALOGUE);
     package->uiPackFlags |= 6;
     PackageLocation temploc;
     if (apPackLoc)
@@ -18197,7 +18210,7 @@ bool Actor::InitiateDialogue(Actor *apTarget, PackageLocation *apPackLoc,
         ActorKnowledge *knowledge =
             AIProcess_CreateActorKnowledge(pCurrentProcess, this, apTarget);
         if (knowledge)
-          state = ActorKnowledge_RequestDetectionState(knowledge, 3);
+          state = ActorKnowledge_RequestDetectionState(knowledge, DETECTION_PRIORITY_NORMAL);
       }
       if ((state ? state->Has360LOS() : false) ||
           (!Actor_IsOnMount(this) && !InInteraction() &&
@@ -18931,7 +18944,7 @@ void Actor::InitiateAlarm(Crime *apCrime, int aiProcedureIndex,
   void *memory = operator_new(sizeof(AlarmPackage));
   AlarmPackage *alarm =
       memory ? AlarmPackage_ctor_Crime(static_cast<AlarmPackage *>(memory), apCrime) : 0;
-  TESPackage_SetPackType(alarm, 0x15);
+  TESPackage_SetPackType(alarm, PTYPE_ALARM);
   if (current) {
     alarm->SetFlag(0x800000, current->GetFlag(23));
     alarm->SetFlag(0x200000, current->GetFlag(21));
@@ -19031,8 +19044,8 @@ void Actor::InitiateNewFlee(TESObjectREFR* apFleeFromRef, float afFleeDist, floa
     MemoryContextScope context(109);
     TESPackage* current = currentProcess ? currentProcess->currentPackage : 0;
 
-    TESPackage* package = TESPackage_CreatePackage(0x12);
-    TESPackage_SetPackType(package, 0x12);
+    TESPackage* package = TESPackage_CreatePackage(PTYPE_CUSTOM);
+    TESPackage_SetPackType(package, PTYPE_CUSTOM);
     package->packFlags |= 6;
     if (current) {
         package->combatStyle = current->combatStyle;
@@ -19835,14 +19848,14 @@ void Actor::InitiateGetUpPackage() {
       return;
     if (flyState == 4)
       return;
-    TESPackage *package = TESPackage_CreatePackage(0x1a);
+    TESPackage *package = TESPackage_CreatePackage(PTYPE_GET_UP);
     package->SetFlag(2, false);
     package->SetFlag(4, true);
     PackageLocation loc;
     PackageLocation_SetLocReference(&loc, this);
     TESPackage_SetPackageLocation(package, &loc);
     PackageTarget target;
-    PackageTarget_SetTargType(&target, 0);
+    PackageTarget_SetTargType(&target, PTT_REFERENCE);
     PackageTarget_SetTargReference_BSPointerHandle(&target, pCurrentProcess->GetOccupiedFurniture());
     TESPackage_SetPackageTarget(package, &target);
     package->eProcedureType = 0x13;
@@ -23738,7 +23751,7 @@ void Actor::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
                 sizeof(eprocessLevel), 0);
   unsigned flags = m_uFlags;
   apSaveGameBuffer->SaveData(&flags, sizeof(flags));
-  if (eprocessLevel == 0 && AIProcess_QFarGeometry(pCurrentProcess))
+  if (eprocessLevel == PROCESS_TYPE_HIGH && AIProcess_QFarGeometry(pCurrentProcess))
     Actor_RemoveFarSkinObject(this);
   TESObjectREFR_SaveGame(this, apSaveGameBuffer);
   if (pCurrentProcess)
@@ -29515,7 +29528,7 @@ int Actor::OnPathComplete(MovementMessagePathComplete* arPathCompleteMessage)
             {
             case 0:
             case 5:
-                Actor_StartFlight(this, 1);
+                Actor_StartFlight(this, FLY_STATE_TAKEOFF);
                 break;
             case 3:
                 Actor_StopHover(this);
@@ -29545,7 +29558,7 @@ int Actor::OnPathComplete(MovementMessagePathComplete* arPathCompleteMessage)
 
     BSPathEventManager_TriggerEvents(BSTSingletonSDMBase_pinstanceS_BSPathEventManager, arPathCompleteMessage->spRequest, true);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_OnPathComplete
 
@@ -31218,7 +31231,7 @@ void Actor::Actor_InitiateClearPowerArmorExit()
 {
     ContextScope context(0x6d);
     if (pCurrentProcess) {
-        Unknown_Message* message = TESPackage_CreatePackage(0x2c);
+        Unknown_Message* message = TESPackage_CreatePackage(PTYPE_CLEAR_POWER_ARMOR_EXIT);
         message->flags &= ~6u;
         message->flags |= 0x100000;
         Unknown_Temp1 loc;
@@ -34071,7 +34084,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
           if (!ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, this)) {
             if (this != TESObjectREFR_pBackgroundLoadingRef) {
               TaskQueueInterface_QueueAttachWeapon(TaskQueueInterface_pInstance, this, weapon, aEquipIndex);
-            } else if (pCurrentProcess && !AIProcess_Get3DUpdateFlag(pCurrentProcess, 1)) {
+            } else if (pCurrentProcess && !AIProcess_Get3DUpdateFlag(pCurrentProcess, RESET_MODEL)) {
               AttachWeapon(weapon, aEquipIndex);
             }
           }
@@ -34085,7 +34098,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
         }
       } else if (apObject->cFormType == 0x22) {
         TESObjectLIGH *ptorch = Actor_GetCurrentTorch(this, aEquipIndex);
-        if (ptorch && pCurrentProcess && !AIProcess_Get3DUpdateFlag(pCurrentProcess, 1)) {
+        if (ptorch && pCurrentProcess && !AIProcess_Get3DUpdateFlag(pCurrentProcess, RESET_MODEL)) {
           if (this != TESObjectREFR_pBackgroundLoadingRef)
             TaskQueueInterface_QueueAttachTorch(TaskQueueInterface_pInstance, this, ptorch, aEquipIndex);
           else
@@ -34094,7 +34107,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
       } else if (apObject->cFormType == 0x2c) {
         if (pCurrentProcess) {
           TESAmmo *pammo = AIProcess_GetCurrentAmmo(pCurrentProcess, aEquipIndex);
-          if (pammo && pCurrentProcess && !AIProcess_Get3DUpdateFlag(pCurrentProcess, 1)) {
+          if (pammo && pCurrentProcess && !AIProcess_Get3DUpdateFlag(pCurrentProcess, RESET_MODEL)) {
             if (this != TESObjectREFR_pBackgroundLoadingRef)
               TaskQueueInterface_QueueAttachAmmo(TaskQueueInterface_pInstance, this, pammo, aEquipIndex);
             else
@@ -34103,8 +34116,8 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
         }
       } else if (apObject->cFormType == 0x1d) {
         if (pCurrentProcess) {
-          AIProcess_Set3DUpdateFlag(pCurrentProcess, 1);
-          AIProcess_Set3DUpdateFlag(pCurrentProcess, 0x10);
+          AIProcess_Set3DUpdateFlag(pCurrentProcess, RESET_MODEL);
+          AIProcess_Set3DUpdateFlag(pCurrentProcess, RESET_SCALE);
         }
         BGSObjectInstance object(GetEquippedObject(apObject));
         WornArmorChanged(bSkipRemovePart ? BGSObjectInstance(0, 0) : object);
@@ -37306,7 +37319,7 @@ uint32_t RefrInteractionArray::BSTArray_ForEach_lambda_9a100de1(const Lambda& fu
         } while (first != last);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9a100de1
 
@@ -38606,7 +38619,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_085c1c85
 
@@ -38834,7 +38847,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_78a1ec2e
 
@@ -40087,7 +40100,7 @@ int32_t Host::Run(void* arg) {
         p.m_ptr = &localPtr;
         return sub->BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_333b013a(p);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachMuzzleFlash_lambda_866ea7a0
 

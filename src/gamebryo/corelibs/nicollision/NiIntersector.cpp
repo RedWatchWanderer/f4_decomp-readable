@@ -42,7 +42,7 @@ NiIntersector* NiIntersector_ctor(NiIntersector* apArg1, float fMaxTime, float f
     apArg1->m_fInvDerivativeTimeStep = 1.0f / fDerivativeTimeStep;
     apArg1->m_fMaxTime = fMaxTime;
     apArg1->m_fDerivativeTimeStep = fDerivativeTimeStep;
-    apArg1->m_eIntersectionType = 0;
+    apArg1->m_eIntersectionType = ::NiIntersector::IT_INVALID;
     apArg1->m_fContactTime = 0x7f7fffff;
     apArg1->m_fPseudodistanceThreshold = fPseudodistanceThreshold;
     return apArg1;

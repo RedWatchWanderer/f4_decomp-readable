@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "shared/HandleManager.h"
 #include "types/TaskQueueInterface.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -470,7 +471,7 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
                     old->DecRefCount();
             }
             params->bRobot = robotRefData;
-            BSUIMessageData_SendUIPtrMessage(InterfaceStrings_QRobotModMenu(), 1, params);
+            BSUIMessageData_SendUIPtrMessage(InterfaceStrings_QRobotModMenu(), UIMT_SHOW, params);
         }
 
     } else {

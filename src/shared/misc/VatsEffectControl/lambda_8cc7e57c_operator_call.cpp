@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "enums/BSContainer.h"
 
 extern "C" const char BSTScatterTableKernel_deadbeef_uint_BSFixedString[];
 extern "C" const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDefaultC;
@@ -149,5 +150,5 @@ int SegmentLightingVisitor::VatsEffectControl_lambda_8cc7e57c_operator_call(cons
     }
 
     *drawCount += aspSegment->GetDrawCount();
-    return 1;
+    return BSContainer::Continue;
 }

@@ -14,6 +14,8 @@
 #include "IKeywordFormBase.h"
 #include "types/TESRace.h"
 #include "shared/SubgraphIdentifier.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "types/BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x1400c8cd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -186,11 +188,11 @@ void ExtraAnimGraphPreload::BackgroundTaskFinishedLoading() throw() {
   if (pactor && pRace && pactor->pCurrentProcess &&
       GetAnimationGraphManager(spanimGraphMgr) && spanimGraphMgr) {
     KeywordArray keywordBaseA;
-    BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(*pactor, *pRace, *spanimGraphMgr, 0, keywordBaseA, 3,
+    BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(*pactor, *pRace, *spanimGraphMgr, BGSAnimationSubGraphDataSingleton::SGR_MT, keywordBaseA, IO_TASK_PRIORITY_MID,
                   SubGraphHandleA[0], DefaultSubGraphID,
                   &DefaultIdleManagerRootsA);
     MiddleHighUtil_AddActorWeaponsToTargetKeywords(*pactor, keywordBaseA);
-    BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(*pactor, *pRace, *spanimGraphMgr, 1, keywordBaseA, 3,
+    BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(*pactor, *pRace, *spanimGraphMgr, BGSAnimationSubGraphDataSingleton::SGR_WEAPON, keywordBaseA, IO_TASK_PRIORITY_MID,
                   SubGraphHandleA[2], WeaponSubGraphID,
                   &WeaponIdleManagerRootsA);
     NiPointer<TESObjectREFR> pfurniture;
@@ -200,7 +202,7 @@ void ExtraAnimGraphPreload::BackgroundTaskFinishedLoading() throw() {
     if (pfurniture) {
       keywordBaseA.Clear();
       BSTArray_Add_IKeywordFormBase(&keywordBaseA, pfurniture);
-      BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(*pactor, *pRace, *spanimGraphMgr, 2, keywordBaseA, 3,
+      BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(*pactor, *pRace, *spanimGraphMgr, BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, keywordBaseA, IO_TASK_PRIORITY_MID,
                     SubGraphHandleA[5], FurnitureSubGraphID,
                     &FurnitureIdleManagerRootsA);
     }

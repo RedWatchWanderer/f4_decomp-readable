@@ -9,6 +9,7 @@
 #include "shared/TESPackageData.h"
 #include "types/PackageLocation.h"
 #include "types/TESTopic.h"
+#include "enums/PDIAL_TRIGGER_TYPE.h"
 
 // @f4 0x140722760
 namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue {
@@ -36,7 +37,7 @@ TESDialoguePackageData* TESDialoguePackageData_ctor_PackageDataDialogue(TESDialo
 	apThis->pTargetLocation = 0;
 	apThis->u20 = 0;
 	apThis->bSayTo = 0;
-	apThis->eTriggerType = 0;
+	apThis->eTriggerType = PDTT_NONE;
 	apThis->fDistanceStartTalking = 0;
 	return apThis;
 }

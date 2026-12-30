@@ -58,6 +58,8 @@
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
 #include "types/BSFadeNode.h"
+#include "enums/BSContainer.h"
+#include "enums/BSResource.h"
 
 // @f4 0x14035bf00
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1592,7 +1594,7 @@ int BGSCombinedCellGeometryDB_lambda_c1dcb444_operator_call(const Captures* self
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_lambda_c1dcb444_operator_call
 
@@ -18461,7 +18463,7 @@ int BSResource_EntryDBBase_Request_BGSCombinedCellGeometryDB_ModelDB_char(Contai
         }
     }
     if (!item)
-        return 1;
+        return ::BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_ModelDB(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BGSCombinedCellGeometryDB(container, apNameText, item, arResult, aPriority, arUserArgs);

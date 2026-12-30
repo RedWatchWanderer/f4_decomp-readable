@@ -2524,7 +2524,7 @@ public:
 };
 
 int BGSActionData::hkResourceContainer_getType() {
-    return 0;
+    return hkResourceBase::TYPE_RESOURCE;
 }
 }   // namespace ns_hkResourceContainer_getType
 
@@ -2537,7 +2537,7 @@ public:
 };
 
 int BGSActionData::hkResourceHandle_getType() {
-    return 0;
+    return hkResourceBase::TYPE_RESOURCE;
 }
 }   // namespace ns_hkResourceHandle_getType
 

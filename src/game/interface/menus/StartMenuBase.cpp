@@ -17,6 +17,9 @@
 #include "shared/Part.h"
 #include "shared/BSGFxShaderFXTarget.h"
 #include "types/BSInputDeviceManager.h"
+#include "enums/BackgroundColorTypes.h"
+#include "enums/UI_SCREENSHOT_TYPE.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x140bbb9d0
 namespace ns_StartMenuBase_lambda_3917b636_operator_call {
@@ -346,7 +349,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* arSaveEntry)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(value1, aiSaveIndex, arSaveEntry, 0);
+    uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(value1, aiSaveIndex, arSaveEntry, UIST_SCENE);
     if (result2 != 0) {
         uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x208));
         char* value4 = *reinterpret_cast<char**>((self + 0x210));
@@ -385,7 +388,7 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* dat
 // Asks the menu to confirm loading the save, or shows the default message when it cannot be loaded.
 void StartMenuBase_CheckForValidSavedGame(StartMenuBase* unused, Value* arSavePanel, int aiSaveIndex) {
     if (!UISaveLoadManager_IsSaveValid(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, aiSaveIndex)) {
-        MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sSaveGameCorruptMenuMessage_uValue_str, 0, 6, false);
+        MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sSaveGameCorruptMenuMessage_uValue_str, 0, WARN_SAVELOAD, false);
         return;
     }
     Scaleform_GFx_Value_ObjectInterface_Invoke(arSavePanel->objectInterface, arSavePanel->data, 0, "onOKToLoadConfirm", 0, 0, arSavePanel->IsObject());
@@ -708,7 +711,7 @@ void PauseMenu::UpdateTargetColors() {
         BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(dlcImageSizer, NiColor_WHITE, 1.0f);
         BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(dlcPanelBrackets, 3, 1.0f);
     }
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(loadPanelBackground, 2, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(loadPanelBackground, PLAYER_SET_COLOR, 1.0f);
     if (StartMenuBase_DLC_DataVersion >= 2)
         BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(dlcPanel, 3, 1.0f);
     if (StartMenuBase_DLC_DataVersion >= 3)
@@ -752,7 +755,7 @@ void ClipRegistry::StartMenuBase_SetUpPanelBackground(MovieClip* a_clip)
         uint32_t index = list->base.AddUninitialized(functor, list->allocator.capacity, sizeof(MovieClip*));
         new (static_cast<MovieClip**>(list->allocator.data) + index) MovieClip*(a_clip);
     }
-    a_clip->BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(2, real_3f800000);
+    a_clip->BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(PLAYER_SET_COLOR, real_3f800000);
     a_clip->BSGFxShaderFXTarget_SetBackgroundEnabled(false);
 }
 

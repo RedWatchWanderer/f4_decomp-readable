@@ -23,6 +23,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSFixedStringCS.h"
 #include "types/InventoryItemDisplayData.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140aa08d0
 namespace ns_InventoryUserUIInterfaceEntry_AddStackID {
@@ -3457,7 +3458,7 @@ void BSTValueEventSink_IsPipboyActiveEvent_OnEventReceived();
 int BSTValueEventSink_IsPipboyActiveEvent_ProcessEvent()
 {
     BSTValueEventSink_IsPipboyActiveEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_IsPipboyActiveEvent_ProcessEvent
 
@@ -3538,7 +3539,7 @@ uint32_t BSTValueEventSource_BlockPipboyOpeningEvent_ProcessEvent(BSTValueEventS
     } else {
         ValueEventReceiver<BlockPipboyOpeningEvent>::Send(requester, BSTValueEvent<BlockPipboyOpeningEvent>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_BlockPipboyOpeningEvent_ProcessEvent
 
@@ -3610,7 +3611,7 @@ uint32_t BSTValueEventSource_RolloverSuppressedEvent_ProcessEvent(BSTValueEventS
     } else {
         ValueEventReceiver<RolloverSuppressedEvent>::Send(requester, BSTValueEvent<RolloverSuppressedEvent>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_RolloverSuppressedEvent_ProcessEvent
 

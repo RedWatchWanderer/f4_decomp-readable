@@ -13,6 +13,8 @@
 #include "BaseFormComponent.h"
 #include "fields/SpellItem.h"
 #include "types/BGSEquipSlot.h"
+#include "enums/BSContainer.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x14007d200
 namespace ns_SpellItem_lambda_3763db3e_ctor {
@@ -1036,7 +1038,7 @@ void *GetSpellEffectAssociation(const void *spell) {
   case 11:
     break;
   default: {
-    uint8_t *effect = MagicItem_GetCostliestEffect(spell, 5, 0);
+    uint8_t *effect = MagicItem_GetCostliestEffect(spell, MagicSystem::DELIVERY_COUNT, 0);
     if (effect) {
       uint8_t *definition = *reinterpret_cast<uint8_t **>(effect + 0x10);
       association = *reinterpret_cast<void **>(definition + 0x80);
@@ -1904,7 +1906,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

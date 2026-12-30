@@ -12,6 +12,7 @@
 #include "shared/HandleManager.h"
 #include "BSTEventSink.h"
 #include "BSReadWriteLock.h"
+#include "enums/ITEM_REMOVE_REASON.h"
 
 // @f4 0x1403eb590
 namespace ns_TESObjectREFR_ctor {
@@ -397,7 +398,7 @@ void TESObjectREFR::RemoveAllItems(TESObjectREFR* apOtherContainer, ITEM_REMOVE_
     }
     BGSInventoryList* inventory = source->inventory;
     if (!inventory) return;
-    if (!apOtherContainer && aeReason != 3) {
+    if (!apOtherContainer && aeReason != IRR_DROPPING) {
         BGSInventoryList_Clear(inventory);
         return;
     }

@@ -45,6 +45,12 @@
 #include "types/VATS.h"
 #include "types/ThumbstickEvent.h"
 #include "types/BSInputEnableLayer.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/GUN_STATE.h"
+#include "enums/PLAYER_ACTION.h"
+#include "enums/Workshop.h"
+#include "types/ActionInput.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140f42340
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
@@ -1354,7 +1360,7 @@ void AttackBlockHandler::DoRightAttack()
 
         int attackAction = ActorUtils_GetAttackAction_Actor(pPlayer_2.m_pObject);
 
-        if (PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, attackAction, 2))
+        if (PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, attackAction, ActionInput::AP_TRY))
         {
             unsigned __int64 tickCount = GetTickCount64();
             fRightAttackLastHeldSeconds = -1.0f;
@@ -1588,7 +1594,7 @@ void AutoMoveHandler::HandleEvent(ButtonEvent* apEvent)
     if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f) {
         data->bAutoMove = !data->bAutoMove;
     }
-    apEvent->eHandled = 2;
+    apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
 }
 }   // namespace ns_AutoMoveHandler_HandleEvent
 
@@ -1672,7 +1678,7 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
         PlayerCharacter_ModGrabUserRotation(pPlayer_2, source->ucCurrentGrabRotAxis, scale * apEvent->fValue * real_3d4ccccd);
     }
 
-    apEvent->eHandled = 2;
+    apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
 }
 }   // namespace ns_GrabRotationHandler_HandleEvent
 
@@ -1713,13 +1719,13 @@ void JumpHandler_HandleEvent(JumpHandler* self, ButtonEvent* apEvent)
             || ActorState_DoGetMoveModeBits((char*)pPlayer_2 + 0x128, 0x400))
             Actor_Jump(pPlayer_2, -FLT_MAX);
     } else if (!self->m_bAirborneReported && height != 0.0f && apEvent->fHeldDownSecs >= 0.4f) {
-        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x8c, 2);
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_INTERACTION_EXIT_ALT, ActionInput::AP_TRY);
         self->m_bAirborneReported = 1;
     } else if (height == 0.0f && apEvent->fHeldDownSecs >= 0.0f) {
         self->m_bAirborneReported = 0;
     }
 
-    apEvent->eHandled = 1;
+    apEvent->eHandled = InputEvent::HR_HANDLED_CONTINUE;
 }
 }   // namespace ns_JumpHandler_HandleEvent
 
@@ -1783,7 +1789,7 @@ void LookHandler::HandleEvent(ThumbstickEvent* apEvent)
         data->LookInputVec_x = apEvent->fXValue;
         data->LookInputVec_y = apEvent->fYValue;
     }
-    apEvent->eHandled = 1;
+    apEvent->eHandled = InputEvent::HR_HANDLED_CONTINUE;
 }
 }   // namespace ns_LookHandler_HandleEvent_ThumbstickEvent
 
@@ -1961,11 +1967,11 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
 
         if (thrownWeapon.object)
         {
-            if (PlayerControls_CanPerformAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x76))
+            if (PlayerControls_CanPerformAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_THROW))
             {
                 float fshowGrenadeTrajectory = 0.0f;
                 if (thrownWeapon.object->unk2cf == 0xa &&
-                    BGSEntryPoint_HandleEntryPoint(0x85, pPlayer_2, &fshowGrenadeTrajectory) &&
+                    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::SHOW_GRENADE_TRAJECTORY, pPlayer_2, &fshowGrenadeTrajectory) &&
                     fshowGrenadeTrajectory > 0.0f)
                     PerkUtilities_CreateGrenadeTrajectory(&thrownWeapon);
 
@@ -1995,8 +2001,8 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
             if (entered) {}
             else if (((int)(pPlayer_2->flags134 >> 1) & 7) < 3)
                 pPlayer_2->HandleAction(1);
-            else if (!PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x3e, 2))
-                self->bButtonHoldDebounce = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x70, 2);
+            else if (!PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_RIGHT_SYNC_ATTACK, ActionInput::AP_TRY))
+                self->bButtonHoldDebounce = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_MELEE, ActionInput::AP_TRY);
         }
 
         RefCounted* ref = thrownWeapon.refCounted;
@@ -2017,16 +2023,16 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
         if (*(void* const*)name != UserEvents_QForceRelease_ForceReleaseStr.data)
         {
             if (!self->bButtonHoldDebounce && self->bPressRegistered &&
-                !PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x3e, 2))
+                !PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_RIGHT_SYNC_ATTACK, ActionInput::AP_TRY))
             {
                 if (((int)(pPlayer_2->flags134 >> 1) & 7) < 3)
                     pPlayer_2->HandleAction(1);
                 else
-                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x70, 2);
+                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_MELEE, ActionInput::AP_TRY);
             }
             else if (self->bQueueThrow)
             {
-                if (!PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x76, 2))
+                if (!PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_THROW, ActionInput::AP_TRY))
                     PerkUtilities_RemoveGrenadeTrajectory();
             }
 
@@ -2361,7 +2367,7 @@ void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
         else
             pPlayer_2->DrawWeaponMagicHands( pPlayer_2->IsSheathed());
         bActionTaken = true;
-        apEvent->eHandled = 2;
+        apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
     } else if (apEvent->QReleased()) {
         BSPointerHandleSmartPointer<TESObjectREFR> sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
         bool holotape = sppickRef && sppickRef->pObjectReference->cFormType == 0x32;
@@ -2400,7 +2406,7 @@ void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
                     BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(ReloadAction,ActionInput::Normal);
             } else
                 pPlayer_2->DrawWeaponMagicHands(true);
-            apEvent->eHandled = 2;
+            apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
         }
         bActionTaken = false;
     }
@@ -2571,14 +2577,14 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
         {
             unsigned char status;
             void* nearby = Workshop_FindNearbyWorkshop(&status);
-            self->NearbyWorkshop = nearby != nullptr && status == 0;
+            self->NearbyWorkshop = nearby != nullptr && status == Workshop::OK;
         }
         unsigned int gunState = (((PlayerCharacter*)pPlayer_2)->gunState >> 14) & 0xF;
         if (((gunState - 6) & ~2u) == 0)
         {
             void* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QScopeMenu()))
-                Actor_ChangeGunState(pPlayer_2, 0);
+                Actor_ChangeGunState(pPlayer_2, GUN_STATE_NONE);
         }
     }
 
@@ -2605,7 +2611,7 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
             DialogueMenuUtils_CloseMenu();
             PlayerCharacter_StopDialogueCamera(pPlayer_2, false, false);
             unsigned char status;
-            if (Workshop_StartNearbyWorkshop(&status) != nullptr && status == 0)
+            if (Workshop_StartNearbyWorkshop(&status) != nullptr && status == Workshop::OK)
                 self->rData->bTogglePOV = false;
             self->NearbyWorkshop = false;
         }
@@ -2631,7 +2637,7 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
 
     if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f)
         self->bPressRegistered = false;
-    apEvent->eHandled = 1;
+    apEvent->eHandled = InputEvent::HR_HANDLED_CONTINUE;
 }
 }   // namespace ns_TogglePOVHandler_HandleEvent
 
@@ -2971,12 +2977,12 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	{
 	if (0.0f == apArg1->fHeldDownSecs)
 	{
-	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x176, 2);
+	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_BEGIN_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 1;
 	Type* v0 = pPlayer_2;
 	Result1* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
 	v0->ua5c = activatePickRef->u0;
-	apArg1->eHandled = 2;
+	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	if (!spInputLayer)
 	{
 	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, str_Activation_Handler_Disable);
@@ -2992,10 +2998,10 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	{
 	if (0.0f <= apArg1->fHeldDownSecs)
 	{
-	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x177, 2);
+	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_END_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 0;
 	pPlayer_2->ua5c = BSUntypedPointerHandle_21_5_hNull;
-	apArg1->eHandled = 2;
+	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	ActivateHandler_ReenableInput(this);
 	}
 	}
@@ -3383,7 +3389,7 @@ void AttackBlockHandler::HandleMagicEvent(const ButtonEvent &arEvent,
           break;
         }
       case MagicCaster::kUnk5: {
-        PlayerCharacter_AddPlayerAction(pPlayer_2, 2, 0);
+        PlayerCharacter_AddPlayerAction(pPlayer_2, PLAYER_ACTION_CAST_PROJECTILE_SPELL, 0);
         SpellAttack::Event event = {caster->currentSpell};
         BSTEventSource_SpellAttack_Event_Notify(&SpellAttack_QEventSource(), event);
       }

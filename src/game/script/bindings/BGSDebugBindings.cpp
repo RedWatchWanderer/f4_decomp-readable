@@ -24,6 +24,8 @@
 #include "shared/Form.h"
 #include "shared/StringHandle.h"
 #include "types/Main.h"
+#include "enums/BSContainer.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x1413b8f60
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -398,7 +400,7 @@ uint32_t BGSDebugBindings_lambda_da6d0106_operator_call(void* self, void* parame
 {
     char* v1 = *reinterpret_cast<char**>(arpKnowledge);
     ActorKnowledge_ClearDetectionState(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDebugBindings_lambda_da6d0106_operator_call
 
@@ -416,7 +418,7 @@ void ActorKnowledge_ClearDetectionState(unsigned __int64);
 unsigned int BGSDebugBindings_lambda_da6d0106_helper_func_cdecl(void*, Arg1* arpKnowledge)
 {
 	ActorKnowledge_ClearDetectionState(arpKnowledge->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSDebugBindings_lambda_da6d0106_helper_func_cdecl
 
@@ -541,7 +543,7 @@ void* BSFixedString_QString(void*);
 
 void GameScript_st_Debug_MessageBox(void*, void*, void*, void* arg1)
 {
-    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "DEBUG", BSFixedString_QString(arg1), 0, 5, 0);
+    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "DEBUG", BSFixedString_QString(arg1), 0, WARN_SCRIPTS, 0);
 }
 }   // namespace ns_GameScript_st_Debug_MessageBox
 
@@ -1903,7 +1905,7 @@ uint32_t BGSDebugBindings_lambda_e515f5b9_operator_call(const FormTypeFilter* fi
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDebugBindings_lambda_e515f5b9_operator_call
 
@@ -1937,7 +1939,7 @@ uint32_t BGSDebugBindings_lambda_e4ed6564_operator_call(void* self, char* arData
 {
     char* v1 = *reinterpret_cast<char**>((arData + 0x8));
     ActorKnowledge_ClearDetectionState(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDebugBindings_lambda_e4ed6564_operator_call
 
@@ -1998,7 +2000,7 @@ uint32_t MenuEntryArray::BSTArray_ForEach_lambda_e4ed6564() const
 
     for (; current != end; ++current)
         ActorKnowledge_ClearDetectionState(current->entry);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e4ed6564
 

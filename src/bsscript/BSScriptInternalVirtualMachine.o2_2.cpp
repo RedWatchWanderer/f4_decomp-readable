@@ -52,6 +52,7 @@
 #include "shared/FixedStr.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x142730650
 namespace ns_BSScript_Internal_FunctionMessage_PreSave {
@@ -5131,7 +5132,7 @@ int BSScriptInternalVirtualMachine_lambda_c6b68e8a_operator_call(Object4* apArg1
             value2->vf0(1);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_c6b68e8a_operator_call
 
@@ -5151,7 +5152,7 @@ struct Owner {
 uint32_t BSScriptInternalVirtualMachine_lambda_51394d9e_operator_call(Owner** holder)
 {
     (*holder)->target->Run();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_51394d9e_operator_call
 
@@ -5317,7 +5318,7 @@ uint32_t DumpVarsVisitor::BSScriptInternalVirtualMachine_lambda_53908e77_operato
             script->DumpVarsPointingAtObjToLog(objectName->CStr(), objectHandle, *vm->pErrorLogger);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_53908e77_operator_call
 
@@ -5357,7 +5358,7 @@ int Target::BSScriptInternalVirtualMachine_lambda_a26ac5fa_operator_call(void** 
 			name = str_empty;
 		BSScript_Object_DumpVarsPointingAtObjToLog(p, name, self->first, self->owner->value);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_a26ac5fa_operator_call
 
@@ -5447,7 +5448,7 @@ uint32_t ScriptObjectVisitor::BSScriptInternalVirtualMachine_lambda_2fa2c789_ope
 {
     if (aspStack)
         BSScript_Stack_DumpVarsPointingAtObjToLog(aspStack, owner->name ? owner->name : "", source, context->handler);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_2fa2c789_operator_call
 
@@ -5471,7 +5472,7 @@ int BSScriptInternalVirtualMachine_lambda_b22c91e9_operator_call(Ctx* self, uint
         const char* name = self->mid->name;
         BSScript_Object_DumpVarsPointingAtObjToLog(obj, name ? name : str_empty, self->first, self->inner->v80);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_b22c91e9_operator_call
 
@@ -5526,7 +5527,7 @@ uint32_t BSScriptInternalVirtualMachine_lambda_ec1c822c_operator_call(Context* c
         const char* name = context->info->name;
         BSScript_Internal_EventRelay_DumpEventsSentToObj(*aspRelay, name ? name : str_empty, aSource, context->a, context->b, context->c);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_ec1c822c_operator_call
 
@@ -6206,7 +6207,7 @@ int BSScriptInternalVirtualMachine_lambda_bc0ddda2_operator_call(Holder* self, S
         Target* t = self->target;
         BSScript_Variable_PreSave(s->slot, t ? t->part : 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_bc0ddda2_operator_call
 
@@ -8506,7 +8507,7 @@ __int64 BSTSmallSharedArray_ForEach_lambda_b22c91e9(const AttachedScriptArray* t
             BSScript_Object_DumpVarsPointingAtObjToLog((void*)obj, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s ? text : text, arFunctor.aObject, arFunctor.thisPtr->rkErrorLogger);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_lambda_b22c91e9
 
@@ -8549,7 +8550,7 @@ extern "C" uint32_t BSTArray_ForEach_lambda_bc0ddda2(Cls* self, void** functor)
         }
         ++begin;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_bc0ddda2
 
@@ -8697,10 +8698,10 @@ int BSTArray_ForEach_FunctionMessage_DumpEmptyWaitingCallsFunctor(const MessageA
 {
     for (const BSScript::Internal::FunctionMessage* it = messages->begin(), *last = messages->end(); it != last; ++it) {
         if (functor(*it) == 0) {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_FunctionMessage_DumpEmptyWaitingCallsFunctor
 
@@ -8755,7 +8756,7 @@ int BSTArray_ForEach_SuspendedStack_DumpEmptyWaitingCallsFunctor(EntryArray* arr
             BSScript_Stack_DumpDebugInfo_BSTSmartPointer((Target*)entry->key, &entry->value, functor->unk08);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_SuspendedStack_DumpEmptyWaitingCallsFunctor
 
@@ -9005,7 +9006,7 @@ uint32_t ObjectEntryArray::BSTArray_ForEach_SuspendedStack_PreSaveFunctor(void**
 		if (it->object)
 			it->object->BSScript_Internal_IFuncCallQuery_PreSave(*functor);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_SuspendedStack_PreSaveFunctor
 
@@ -9041,7 +9042,7 @@ uint32_t BSTArray_ForEach_Array_PreSaveFunctor(ElementArray* array, PreSaveFunct
         if (*element)
             BSScript_Array_PreSave(*element, functor->visitorData);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_Array_PreSaveFunctor
 
@@ -9058,7 +9059,7 @@ int BSTArray_ForEach_Object_PreSaveFunctor(PointerList* list, void** functor)
             BSScript_Object_PreSave(element, *functor);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_Object_PreSaveFunctor
 
@@ -9097,7 +9098,7 @@ uint32_t NodeArray::BSTArray_ForEach_Struct_PreSaveFunctor(PreSaveFunctor* funct
         if (*current)
             BSScript_Struct_PreSave(*current, functor->unknown000);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_Struct_PreSaveFunctor
 
@@ -12308,7 +12309,7 @@ int Node::BSTBTreePolicy_IterateNode_lambda_51394d9e(VisitContext* arFunctor)
         int result = *child ? (*child)->BSTBTreePolicy_IterateNode_lambda_51394d9e(arFunctor) : 1;
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_51394d9e
 

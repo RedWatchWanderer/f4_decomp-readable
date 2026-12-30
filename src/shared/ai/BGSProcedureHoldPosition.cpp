@@ -33,6 +33,7 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/TESPackage.h"
 #include "types/CustomActorPackageData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406e3dd0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -822,7 +823,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureHoldPosition_lambda_ad85e935_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHoldPosition_lambda_ad85e935_operator_call
 
@@ -835,7 +836,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureHoldPosition_lambda_7a4240f9_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHoldPosition_lambda_7a4240f9_operator_call
 
@@ -1030,7 +1031,7 @@ int BGSProcedureHoldPosition_lambda_af11114a_operator_call(TypeMatcher* matcher,
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHoldPosition_lambda_af11114a_operator_call
 
@@ -1042,7 +1043,7 @@ int BGSProcedureHoldPosition_lambda_a3508f48_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHoldPosition_lambda_a3508f48_operator_call
 
@@ -1063,7 +1064,7 @@ int BGSProcedureHoldPosition_lambda_33f53dbf_operator_call(TypeMatcher* matcher,
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureHoldPosition_lambda_33f53dbf_operator_call
 

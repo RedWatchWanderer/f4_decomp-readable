@@ -52,6 +52,9 @@
 #include "types/Projectile.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatController.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x140fef050
 namespace ns_CombatAimController_lambda_3917b636_operator_call {
@@ -651,7 +654,7 @@ bool CombatAimController::IsTargetObstructed() const  // src: PC_PDB_2019 0x140f
         }
 
         if (current != nullptr && sptarget.pObject != nullptr && sptarget.pActor != nullptr)
-            bTargetObstructed = !Actor_Request360LOS(current, sptarget.pActor, 3);
+            bTargetObstructed = !Actor_Request360LOS(current, sptarget.pActor, DETECTION_PRIORITY_NORMAL);
         else
             bTargetObstructed = false;
 
@@ -2791,7 +2794,7 @@ void CombatProjectileAimController::CalculateAimOffset(Actor *apTarget, const Ni
       (target - origin).lengthSquared() >
           fCombatAimProjectileAdjacentLocationDistance_uValue_str * fCombatAimProjectileAdjacentLocationDistance_uValue_str) {
     int adjacent = 3;
-    if (aeLOSLocation == 3)
+    if (aeLOSLocation == ACTOR_LOS_LOCATION_TORSO)
       adjacent = BSRandom_UnsignedInt() < 0x7fffffffu ? 2 : 4;
     NiPoint3 adjacentAttackOffset = CombatUtilities_GetTargetAttackOffset(apTarget, adjacent);
     NiPoint3 delta = adjacentAttackOffset - arTargetAttackOffset;
@@ -3542,7 +3545,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CombatAimController_lambda_9d0f66d2_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatAimController_lambda_9d0f66d2_operator_call
 
@@ -3555,7 +3558,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CombatAimController_lambda_c801f881_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatAimController_lambda_c801f881_operator_call
 
@@ -3779,7 +3782,7 @@ int CombatAimController_lambda_9467d1e5_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatAimController_lambda_9467d1e5_operator_call
 
@@ -3791,7 +3794,7 @@ int CombatAimController_lambda_b6c60809_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatAimController_lambda_b6c60809_operator_call
 
@@ -5519,7 +5522,7 @@ int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData(void
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData
 

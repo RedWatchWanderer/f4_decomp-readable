@@ -3,6 +3,7 @@
 #include <string.h>
 #include "types/ThumbstickDirectionHandler.h"
 #include "types/BSInputEventQueue.h"
+#include "enums/DIRECTION_VAL.h"
 
 // @f4 0x141b32580
 struct __declspec(align(8)) GamepadState {
@@ -64,14 +65,14 @@ void BSPCGamepadDevice::Poll(float afPollDelta)
         BSInputDevice_CreateButtonEvent(this, 9, afPollDelta, PrevState.leftValue, CurrState.leftValue);
         BSInputDevice_CreateButtonEvent(this, 10, afPollDelta, PrevState.rightValue, CurrState.rightValue);
         if (PrevState.lx || PrevState.ly || CurrState.lx || CurrState.ly) {
-            int eprevDir = 0, ecurrDir = 0;
+            int eprevDir = DV_NONE, ecurrDir = DV_NONE;
             ThumbstickDirectionHandler_HandleThumbstickEvent(&LTDirectionHandler, afPollDelta, CurrState.lx, CurrState.ly, eprevDir, ecurrDir);
-            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, _DeviceID, 11, CurrState.lx, CurrState.ly, eprevDir, ecurrDir);
+            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, _DeviceID, ThumbstickEvent::TI_LEFT, CurrState.lx, CurrState.ly, eprevDir, ecurrDir);
         }
         if (PrevState.rx || PrevState.ry || CurrState.rx || CurrState.ry) {
-            int eprevDir = 0, ecurrDir = 0;
+            int eprevDir = DV_NONE, ecurrDir = DV_NONE;
             ThumbstickDirectionHandler_HandleThumbstickEvent(&RTDirectionHandler, afPollDelta, CurrState.rx, CurrState.ry, eprevDir, ecurrDir);
-            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, _DeviceID, 12, CurrState.rx, CurrState.ry, eprevDir, ecurrDir);
+            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, _DeviceID, ThumbstickEvent::TI_RIGHT, CurrState.rx, CurrState.ry, eprevDir, ecurrDir);
         }
     } else if (result == 1167) {
         memset(&CurrState, 0, sizeof(CurrState));

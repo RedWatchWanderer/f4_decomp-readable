@@ -1,6 +1,7 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1400ba180
 namespace ns_ExtraLinkedRef_InitItem {
@@ -125,6 +126,6 @@ uint32_t RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_operator_call(E
         iter.pRef = pref;
     else
         abRemove = true;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_72dbd5e1_operator_call

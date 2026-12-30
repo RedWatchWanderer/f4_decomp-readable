@@ -13,6 +13,7 @@
 #include "types/BSMultiBound.h"
 #include "types/BSMultiBoundSphere.h"
 #include "types/NiCamera.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140e92af0
 namespace ns_HighActorCuller_lambda_3917b636_operator_call {
@@ -74,7 +75,7 @@ struct HighActorCuller {
 extern "C" HighActorCuller* HighActorCuller_ctor(HighActorCuller* self)
 {
     self->vtable = &HighActorCuller_vftable;
-    self->eType = 0;
+    self->eType = PROCESS_TYPE_HIGH;
     NiCullingProcess_ctor(&self->vtable10, 0);
     self->vtable10 = &BSFadeNodeCuller_vftable;
     self->spMBNode_m_pObject = nullptr;

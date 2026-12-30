@@ -13,6 +13,7 @@
 #include "BSTEventSink.h"
 #include "shared/HandleTarget.h"
 #include "types/IUIMessageData.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140ba13b0
 namespace ns_PlayBinkMenu_dtor {
@@ -148,13 +149,13 @@ uint32_t PlayBinkMenu_ProcessEvent(uint64_t self)
     if ((static_cast<uint8_t>((value1 >> 4)) & 1) == 0) {
         const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const uint64_t callResult1 = InterfaceStrings_QPlayBinkMenu();
-        const uint64_t callResult2 = UIMessageQueue_AddMessage(value2, callResult1, 3);
+        const uint64_t callResult2 = UIMessageQueue_AddMessage(value2, callResult1, UIMT_HIDE);
         return 0;
     }
     const uint64_t callResult1 = SendUIMessage_SetImmediateWhiteFullFade();
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const uint64_t callResult2 = InterfaceStrings_QPlayBinkMenu();
-    UIMessageQueue_AddMessage(value3, callResult2, 3);
+    UIMessageQueue_AddMessage(value3, callResult2, UIMT_HIDE);
     return 0;
 }
 

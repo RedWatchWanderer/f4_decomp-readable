@@ -23,6 +23,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSEquipSlot.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401a5bb0
 namespace ns_BGSInventoryItem_Stack_InitLoadGame {
@@ -1608,9 +1609,9 @@ uint32_t LocalFn(Arg1* a1, Arg2* arExtra) {
     }
     if (ok) {
         a1->flag1 = 1;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindExtraFunctor_operator_call
 

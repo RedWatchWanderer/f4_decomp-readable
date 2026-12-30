@@ -41,6 +41,13 @@
 #include "types/stbi__pngchunk.h"
 #include "types/ScrapHeap.h"
 #include "types/BSGameDataSystemUtility.h"
+#include "enums/BSContainer.h"
+#include "enums/BSGraphics.h"
+#include "enums/BSPlatform.h"
+#include "enums/CreationClub.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x140b46030
 namespace ns_CreationClubMenu_lambda_3917b636_operator_call {
@@ -205,8 +212,8 @@ CreationClubMenu* CreationClubMenu_ctor(CreationClubMenu* menu)
     menu->pCategoryListPanel = 0;
     menu->pDetailsPanel = 0;
     menu->pCCButtons = 0;
-    menu->eInputContext = 0x18;
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x20);
+    menu->eInputContext = UserEvents::ICI_MAINMENU;
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_CREATION_CLUB);
     menu->uiMenuFlags |= 0x8008409;
     menu->ucDepthPriority = 14;
     CreationClub_bHasInitPurchaseCallback = CreationClub_bHasInitPurchaseCallback ? CreationClub_bHasInitPurchaseCallback : 1;
@@ -244,7 +251,7 @@ CreationClubMenu* CreationClubMenu_ctor(CreationClubMenu* menu)
     else
     {
         void* messageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(messageQueue, InterfaceStrings_QCreationClubMenu(), 3);
+        UIMessageQueue_AddMessage(messageQueue, InterfaceStrings_QCreationClubMenu(), UIMT_HIDE);
     }
     return menu;
 }
@@ -329,7 +336,7 @@ void CreationClubMenu_dtor(CreationClubMenu* apArg1)
     apArg1->m10 = CreationClubMenu_vftable_BSInputEventUser;
     apArg1->me0 = CreationClubMenu_vftable;
     BSTEventSource_MenuOpenCloseEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m18, &apArg1->me0);
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x20);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_CREATION_CLUB);
     if (CreationClub_bIsClosing == 0)
     {
         Scaleform_GFx_Value_ObjectInterface_Invoke(CreationClub_ManagerObj, CreationClub_ManagerObj_mValue_IValue, 0, "onConfirmCloseManager", 0, 0, ((CreationClub_ManagerObj_Type & 0x8f) == 0xa));
@@ -3487,7 +3494,7 @@ void ReturnToLoginAfterFailure(BSPlatform::BNetResult aResult, ASYNC_REQUEST_TYP
     pBnetResultString.sLen = 0;
     pBnetResultString.sMaxLen = 0;
     pBnetResultString.Set(pBnetResult, 0);
-    if (aResult == 149 && aType == 4)
+    if (aResult == ::BSPlatform::BNET_BEAM_OBJECT_ALREADY_EXISTS && aType == ::CreationClub::ART_LINK_1ST_PARTY_TO_BNET)
         pBnetResultString += str_STEAM;
 
     char* pString = pBnetResultString.pString;
@@ -4232,7 +4239,7 @@ void CreationClub_FinishClosingCreationClub()
 {
     void* manager = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* value = InterfaceStrings_QCreationClubMenu();
-    UIMessageQueue_AddMessage(manager, value, 3);
+    UIMessageQueue_AddMessage(manager, value, UIMT_HIDE);
     if (CreationClub_bChangedPluginOrder != 0)
     {
         Target* p = (Target*)appMain;
@@ -4658,7 +4665,7 @@ void Value::CreationClub_UninstallCreation_NoUpdate() {
     BSFixedString strmanifestName;
     CreationClubPluginUtility_GetManifestFilepath(this, &strmanifestName);
     SomeObj manifestFile;
-    BSSystemFileStorage_ctor(&manifestFile, BSFixedString_QString(&strmanifestName), 0, 0);
+    BSSystemFileStorage_ctor(&manifestFile, BSFixedString_QString(&strmanifestName), BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
     if (BSSystemFileStorage_IsGood(&manifestFile)) {
         ScrapArray pluginFiles;
         CreationClubPluginUtility_GetPluginFilesFromManifest(&manifestFile, &pluginFiles);
@@ -5213,7 +5220,7 @@ void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageRecei
     const int rgba8UnormFormat = 28;
     if (components == rgbaComponents) {
         texture->pRendererTexture =
-            BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, imageBuffer, false, false, 0, rgba8UnormFormat, false);
+            BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, imageBuffer, false, false, BSGraphics::USAGE_DEFAULT, rgba8UnormFormat, false);
     }
 
     BSScaleformExternalTexture_SetTexture(apDestData, texture);
@@ -5500,7 +5507,7 @@ extern "C" int CreationClubMenu_lambda_056534fd_operator_call(void* self, const 
             BSSystemFile_DeleteFileA(apFilePath);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CreationClubMenu_lambda_056534fd_operator_call
 
@@ -5513,7 +5520,7 @@ int32_t CreationClubMenu_lambda_056534fd_helper_func_cdecl(const char* apFilePat
     const char* extension = strrchr(apFilePath, '.');
     if (extension && _stricmp(extension, ".ckm") == 0)
         BSSystemFile_DeleteFileA(apFilePath);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CreationClubMenu_lambda_056534fd_helper_func_cdecl
 
@@ -6611,7 +6618,7 @@ uint32_t ItemArray::BSTArray_ForEach_CreationClub_AsyncModRequest()
         if (item != 0)
             item->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_CreationClub_AsyncModRequest
 
@@ -9053,7 +9060,7 @@ unsigned int BSContainer_ArrayElementDeleter_operator_call_DownloadCreationData(
 	}
 	MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_DownloadCreationData
 

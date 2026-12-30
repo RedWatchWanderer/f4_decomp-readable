@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "shared/ImageSpaceEffectParam.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428d3240
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -114,9 +115,9 @@ void ImageSpaceEffectBlurCS::Setup(ImageSpaceManager *apManager,
   ImageSpaceShaderParam_SetBlurClearMode(p);
   pEffectParamList.SetAt(0, p);
   if (bBrightPass)
-    ImageSpaceEffect_SetEffectInputs_2(this, 0, 1, 3, 0, 0);
+    ImageSpaceEffect_SetEffectInputs_2(this, 0, 1, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   else
-    ImageSpaceEffect_SetEffectInputs(this, 0, 1, 0);
+    ImageSpaceEffect_SetEffectInputs(this, 0, 1, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ImageSpaceEffect_SetEffect(this, 0, s, p, 2);
   p = new ImageSpaceShaderParam;
   s = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[horizontal]);
@@ -124,6 +125,6 @@ void ImageSpaceEffectBlurCS::Setup(ImageSpaceManager *apManager,
   ImageSpaceShaderParam_ResizeConstantGroup(p, s->vertexConstants - 1, s->pixelConstants);
   ImageSpaceShaderParam_SetBlurClearMode(p);
   pEffectParamList.SetAt(1, p);
-  ImageSpaceEffect_SetEffectInputs(this, 1, 2, 0);
+  ImageSpaceEffect_SetEffectInputs(this, 1, 2, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ImageSpaceEffect_SetEffect(this, 1, s, p, 0);
 }

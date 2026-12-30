@@ -17,6 +17,7 @@
 #include <cstdint>
 #include "shared/LuaState.h"
 #include "shared/Local.h"
+#include "enums/hkbInternal_hks.h"
 
 // @f4 0x141a39940
 namespace ns_hkbInternal_hks_debug_getmetatable {
@@ -5419,7 +5420,7 @@ void* hkbInternal_hks_getMemoryNoHeader(void*, int, int);
 MemoryBuffer* hkbInternal_hks_MemoryBuffer_ctor(MemoryBuffer* apArg1, void* s)
 {
     apArg1->m18 = s;
-    void* result = hkbInternal_hks_getMemoryNoHeader(s, 0x400, 0x15);
+    void* result = hkbInternal_hks_getMemoryNoHeader(s, 0x400, hkbInternal::hks::Alloc_Serialize_MemBuffer);
     apArg1->m8 = 0x400;
     apArg1->m10 = 0;
     apArg1->m0 = result;
@@ -5700,7 +5701,7 @@ int serialize_unpersist(lua_State* L)
     reader.m_L = L;
     const char* str = luaL_checklstring(L, -1, &reader.m_size);
     reader.m_remaining = reader.m_size;
-    reader.m_data = getMemoryNoHeader(reader.m_L, reader.m_size, 0x16);
+    reader.m_data = getMemoryNoHeader(reader.m_L, reader.m_size, ::hkbInternal::hks::Alloc_Serialize_StringReader);
     memcpy(reader.m_data, str, reader.m_remaining);
     L->m_top--;
     hkbInternal_hks_pushnamedcclosure(L, unpersist_wrapper, 0, "unpersist_wrapper", 0);
@@ -20585,7 +20586,7 @@ extern "C" void hkbInternal_hks_HksDynamicDestructVector_dtor_Method(LocalHksDyn
         do {
             void* mm = self->context->memoryManager;
             Chunk* next = node->next;
-            hkbInternal_hks_MemoryManager_release(mm, node, 0x118, 0x21);
+            hkbInternal_hks_MemoryManager_release(mm, node, 0x118, hkbInternal::hks::Alloc_Dynamic_Buffer);
             node = next;
         } while (node != nullptr);
     }
@@ -20616,7 +20617,7 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_Preprocessor(__int64 obj)
                 do {
                     ptr3 = *(__int64*)cursor;
                     ptr4 = *(__int64*)(ptr2 + 0x608);
-                    hkbInternal_hks_MemoryManager_release(*(__int64*)(ptr3 + 0x10), ptr2, 1560, 33);
+                    hkbInternal_hks_MemoryManager_release(*(__int64*)(ptr3 + 0x10), ptr2, 1560, hkbInternal::hks::Alloc_Dynamic_Buffer);
                     ptr2 = ptr4;
                 } while (ptr4 != 0);
             }
@@ -20642,7 +20643,7 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_Preprocessor(__int64 obj)
         do {
             ptr6 = *(__int64*)obj;
             ptr7 = *(__int64*)(ptr5 + 0x1968);
-            hkbInternal_hks_MemoryManager_release(*(__int64*)(ptr6 + 0x10), ptr5, 6520, 33);
+            hkbInternal_hks_MemoryManager_release(*(__int64*)(ptr6 + 0x10), ptr5, 6520, hkbInternal::hks::Alloc_Dynamic_Buffer);
             ptr5 = ptr7;
         } while (ptr7 != 0);
     }
@@ -20711,7 +20712,7 @@ extern "C" void hkbInternal_hks_HksDynamicDestructVector_dtor_BlockState(LocalHk
         do {
             void* mm = self->context->memoryManager;
             Chunk* next = node->next;
-            hkbInternal_hks_MemoryManager_release(mm, node, 0x118, 0x21);
+            hkbInternal_hks_MemoryManager_release(mm, node, 0x118, hkbInternal::hks::Alloc_Dynamic_Buffer);
             node = next;
         } while (node != nullptr);
     }
@@ -21050,7 +21051,7 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_ExpListEntry(__int64 obj)
         do {
             ptr3 = *(__int64*)obj;
             ptr4 = *(__int64*)(ptr2 + 0x568);
-            hkbInternal_hks_MemoryManager_release(*(__int64*)(ptr3 + 0x10), ptr2, 1400, 33);
+            hkbInternal_hks_MemoryManager_release(*(__int64*)(ptr3 + 0x10), ptr2, 1400, ::hkbInternal::hks::Alloc_Dynamic_Buffer);
             ptr2 = ptr4;
         } while (ptr4 != 0);
     }

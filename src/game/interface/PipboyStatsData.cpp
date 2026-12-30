@@ -29,6 +29,10 @@
 #include "types/PipboyThrottleManager.h"
 #include "types/EffectItem.h"
 #include "shared/RefObj.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/MagicSystem.h"
+#include "enums/PlayerActiveEffectChanged.h"
 
 // @f4 0x140c40510
 namespace ns_PipboyStatsData_lambda_3917b636_operator_call {
@@ -297,7 +301,7 @@ uint32_t PipboyStatsData_ProcessEvent_ActorValueEvents(char* self, char* rEvent)
     char* value2 = *reinterpret_cast<char**>(rEvent);
     PipboyStatsData_UpdateEntry((self - 0x98), value2);
     PipboyDataGroup_UnlockDataGroup((self - 0x98));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyStatsData_ProcessEvent_ActorValueEvents
 
@@ -377,7 +381,7 @@ int PipboyStatsData_ProcessEvent_BGSInventoryListEvent(PipboyStatsData* sink, Ev
             SetStat(sink, &PipboyStatsData_RadawayCountKeySC, TESObjectREFR_GetInventoryObjectCount(pPlayer_2, RadAwayObject_pForm));
         data->Unlock();
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyStatsData_ProcessEvent_BGSInventoryListEvent
 
@@ -436,13 +440,13 @@ int PipboyStatsData_ProcessEvent_PlayerActiveEffectChanged(Sink* sink, EffectEve
             PipboyDataGroup_LockDataGroup(obj);
 
             switch (arEvent.eStatus) {
-            case 0:
+            case PlayerActiveEffectChanged::ADDED:
                 PipboyStatsData_AddEffect(obj, arEvent.spEffect);
                 break;
-            case 1:
+            case PlayerActiveEffectChanged::REMOVED:
                 PipboyStatsData_RemoveEffect(obj, arEvent.spEffect);
                 break;
-            case 2: {
+            case PlayerActiveEffectChanged::ACTIVE_STATUS_CHANGED: {
                 uint64_t key = arEvent.spEffect.ptr->effectId;
                 uint32_t crc;
                 BSCRC32_GenerateCRC_uint64(crc, key, 0);
@@ -478,7 +482,7 @@ int PipboyStatsData_ProcessEvent_PlayerActiveEffectChanged(Sink* sink, EffectEve
             PipboyDataGroup_UnlockDataGroup(obj);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyStatsData_ProcessEvent_PlayerActiveEffectChanged
 
@@ -653,7 +657,7 @@ int PipboyStatsData::ProcessEvent(const ConditionBoyEvent& arEvent, void* source
     rPlayerStatsObject->values.Find(PipboyStatsData_HeadFlagKeySC, secondValue);
     secondValue->SetState(second);
     PipboyDataGroup_UnlockDataGroup();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyStatsData_ProcessEvent_ConditionBoyEvent
 
@@ -962,7 +966,7 @@ uint32_t PipboyStatsData_PopulateActiveEffectsFunctor_operator_call(char* arg0, 
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyStatsData_PopulateActiveEffectsFunctor_operator_call
 
@@ -1828,7 +1832,7 @@ bool nsPipboyStatsData_ShouldDisplayEffect(Self* arspEffect, float aDuration)
     bool b = (p->uiFlags & 0x8000) == 0;
     if (b)
     {
-        if (p->eCastingSource != 3 || aDuration > 0.0f)
+        if (p->eCastingSource != MagicSystem::INSTANT || aDuration > 0.0f)
             return true;
         ActiveEffect* r = (ActiveEffect*)ActiveEffect_QEffectSetting(p);
         bool ok = (r->m_u70 >> 9) & 1;

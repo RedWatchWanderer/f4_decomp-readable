@@ -15,6 +15,7 @@
 #include "shared/RefCounted.h"
 #include "shared/Rect.h"
 #include "shared/ScaleformHeap.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x1424688e0
 // addr: 0x1424688e0
@@ -2155,14 +2156,14 @@ FillData* Scaleform_Render_FillData_ctor_FillType(FillData* value, uint32_t kind
 
 void Scaleform_Render_VectorGlyphShape_GetFillData(void* unused, FillData* out) {
     FillData temp;
-    FillData* source = Scaleform_Render_FillData_ctor_FillType(&temp, 3);
+    FillData* source = Scaleform_Render_FillData_ctor_FillType(&temp, Scaleform::Render::Fill_VColor);
     out->Type = source->Type;
     out->data.intValue = source->data.intValue;
     out->data.numberValue = source->data.numberValue;
     out->data.objectValue = source->data.objectValue;
     out->PrimFill = source->PrimFill;
     out->FillMode = source->FillMode;
-    out->PrimFill = 3;
+    out->PrimFill = Scaleform::Render::PrimFill_VColor;
     out->pVFormat = Scaleform_Render_VertexXY16iCF32_Format;
 }
 }   // namespace ns_Scaleform_Render_VectorGlyphShape_GetFillData
@@ -2399,7 +2400,7 @@ int TextMeshProvider::GetMeshUseStatus()
 {
     int result = 0;
     if (flag != 0)
-        return 5;
+        return Scaleform::Render::MUS_Pinned;
 
     for (uint64_t i = 0; i < count(); ++i)
     {
@@ -3706,7 +3707,7 @@ void TextMeshProvider::Scaleform_Render_TextMeshProvider_addBackground(TmpTextSt
     memset(&e.operation, 0, sizeof(e.operation));
     e.sequence = static_cast<uint32_t>(queue->commands.count);
     e.layer = color;
-    PrimitiveFill* resource = Scaleform_Render_GlyphCache_GetFill(resources, 0, 0);
+    PrimitiveFill* resource = Scaleform_Render_GlyphCache_GetFill(resources, Scaleform::Render::TextLayer_Background, 0);
     ++resource->references;
     e.resource = resource;
     e.bounds.left = rect->left;

@@ -35,6 +35,7 @@
 #include "types/TESFullName.h"
 #include "types/TESReactionForm.h"
 #include "types/FACTION_DATA.h"
+#include "enums/PC_FACTION_FLAG.h"
 
 // @f4 0x140147d40
 namespace ns_TESActorBaseData_lambda_3917b636_operator_call {
@@ -1988,13 +1989,13 @@ void TESActorBaseData::SetPCFactionFlags(PC_FACTION_FLAG aeflag)
     void (*pSetFlag)(TESFaction*) = 0;
     switch (aeflag)
     {
-    case 0:
+    case PC_FACTIONFLAG_MURDER:
         pSetFlag = &SetFactionPCMurder;
         break;
-    case 1:
+    case PC_FACTIONFLAG_ATTACK:
         pSetFlag = &SetFactionPCAttack;
         break;
-    case 2:
+    case PC_FACTIONFLAG_PLAYER_IS_ENEMY:
         pSetFlag = &SetFactionPCAnEnemy;
         break;
     }

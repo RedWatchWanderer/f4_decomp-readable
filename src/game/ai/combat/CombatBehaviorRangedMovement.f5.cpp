@@ -51,6 +51,7 @@
 #include "types/ActionInput.h"
 #include "IMovementState.h"
 #include "types/CombatBehaviorTreeNode.h"
+#include "enums/COMBAT_STANCE.h"
 
 // @f4 0x14118b300
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2838,7 +2839,7 @@ void CombatBehaviorAdjustRange::Enter()
 
                     if (pcombatController->CheckStraightPath(newLocation, fspeed, fradius * 2.0f, iflags))
                     {
-                        if (pcombatController->eCurrentStance == 2 && BSRandom::Float0To1() <= fCombatAdjustRangeCrouchChance.Float())
+                        if (pcombatController->eCurrentStance == COMBAT_STANCE_CROUCH && BSRandom::Float0To1() <= fCombatAdjustRangeCrouchChance.Float())
                         {
                             const float fdx = rattackerLocation.x - newLocation.x;
                             const float fdy = rattackerLocation.y - newLocation.y;
@@ -2846,7 +2847,7 @@ void CombatBehaviorAdjustRange::Enter()
                             if (!(fdx * fdx + fdy * fdy + fdz * fdz >= fCombatAdjustRangeCrouchDistanceMax.Float() * fCombatAdjustRangeCrouchDistanceMax.Float()) &&
                                 (!bflag || pcombatController->CheckAim(newLocation)))
                             {
-                                CombatController_ChangeStance(pcombatController, 2);
+                                CombatController_ChangeStance(pcombatController, COMBAT_STANCE_CROUCH);
                             }
                         }
 

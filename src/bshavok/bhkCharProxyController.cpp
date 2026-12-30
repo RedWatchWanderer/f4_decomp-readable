@@ -23,6 +23,7 @@
 #include "fields/bhkCharacterProxy.h"
 #include "fields/hknpBSCharacterProxy.h"
 #include "shared/CFilter.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x141dc27e0
 namespace ns_bhkCharProxyControllerCinfo_ctor {
@@ -1066,7 +1067,7 @@ void bhkCharProxyController::triggerVolumeInteractionCallback(const hknpCharacte
             }
             else
             {
-                hknpEventSignal* eventSignal = hknpWorld_getEventSignal_hknpBodyId(world, 0, triggerBodyId);
+                hknpEventSignal* eventSignal = hknpWorld_getEventSignal_hknpBodyId(world, hknpEventType::TRIGGER, triggerBodyId);
                 if (eventSignal->hasSlots())
                 {
                     hknpTriggerEvent event(triggerBodyId, characterBodyId, hknpTriggerEvent::SOURCE_CHARACTER, cmd);
@@ -1294,7 +1295,7 @@ void bhkCharProxyController_BeforeWholePhysicsUpdate_Finish(const DeferredCmdArr
 
         for (const TriggerVolumeEventCmd& rTrigger : rCmd.TriggerVolumeEventCmdA)
         {
-            hknpEventSignal* pEventSignal = hknpWorld_getEventSignal_hknpBodyId(rTrigger.pPhysicsWorld, 0, rTrigger.TriggerBodyId.m_value);
+            hknpEventSignal* pEventSignal = hknpWorld_getEventSignal_hknpBodyId(rTrigger.pPhysicsWorld, hknpEventType::TRIGGER, rTrigger.TriggerBodyId.m_value);
 
             if (pEventSignal->m_slots.qSlot())
             {

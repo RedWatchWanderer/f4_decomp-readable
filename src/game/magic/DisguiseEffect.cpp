@@ -9,6 +9,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/RefCounted.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c5b200
 namespace ns_DisguiseEffect_lambda_3917b636_operator_call {
@@ -1104,7 +1105,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_disguiseRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(disguiseRegistrar, 44, DisguiseEffect_Instantiate, 0, DisguiseEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(disguiseRegistrar, EffectArchetypes::DISGUISE, DisguiseEffect_Instantiate, 0, DisguiseEffect_CheckTarget);
 }
 
 // @f4 0x142a95920

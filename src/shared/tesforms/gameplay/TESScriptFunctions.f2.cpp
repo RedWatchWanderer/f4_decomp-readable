@@ -12,6 +12,7 @@
 #include "AIProcess.h"
 #include "NiAVObject.h"
 #include "TESForm.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1404f0f90
 namespace ns_Script_SetActorValueFunction {
@@ -1343,8 +1344,8 @@ uint32_t FindQueriedFormVisitor::CheckFlagFunctor_operator_call(TESForm* apForm)
         *out = 1.0f;
     }
     if (*result != 0.0f) {
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CheckFlagFunctor_operator_call

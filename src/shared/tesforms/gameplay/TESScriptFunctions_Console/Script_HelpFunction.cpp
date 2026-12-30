@@ -329,7 +329,7 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
         if (ifilter == 0 || ifilter == 3) {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("----GLOBAL VARIABLES--------------------");
             ShowGlobalHelp fn(helpSearchString);
-            TESDataHandler_ForEachFormOfType_ShowGlobalHelp(BSTSingletonSDMBase_pinstanceS_TESDataHandler, static_cast<ENUM_FORM_ID>(0xb), fn);
+            TESDataHandler_ForEachFormOfType_ShowGlobalHelp(BSTSingletonSDMBase_pinstanceS_TESDataHandler, GLOB_ID, fn);
         }
         if (ifilter == 0 || ifilter == 4) {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("----OTHER FORMS--------------------");

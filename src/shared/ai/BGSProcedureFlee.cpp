@@ -45,6 +45,9 @@
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/BSPathingCell.h"
 #include "BSPathingLocation.h"
+#include "enums/BSContainer.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x1406d3c10
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2679,7 +2682,7 @@ void BGSProcedureFleeExecState::StartFleeDialogue(Owner*** arContext)
         {
             fDialogueTimer = CombatFormulas_GetRandomBetween(fCombatDialogueFleeMinElapsedTime_uValue_str, fCombatDialogueFleeMaxElapsedTime_uValue_str);
             if (!bQuiet)
-                AIProcess_ProcessGreet_DIALOGUE_TYPE(target, owner, 3, 0x1d, pPlayer_2, 0, 0, 0, 0, 0);
+                AIProcess_ProcessGreet_DIALOGUE_TYPE(target, owner, DT_COMBAT, DST_COMBAT_FLEE, pPlayer_2, 0, 0, 0, 0, 0);
         }
     }
 }
@@ -2694,7 +2697,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureFlee_lambda_b7c15fa6_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlee_lambda_b7c15fa6_operator_call
 
@@ -2707,7 +2710,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureFlee_lambda_27db0b3f_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlee_lambda_27db0b3f_operator_call
 
@@ -2783,7 +2786,7 @@ int FleeFleeLambda::BGSProcedureFlee_lambda_a3b4bc66_operator_call(const unsigne
             destroy(ref);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlee_lambda_a3b4bc66_operator_call
 
@@ -2976,7 +2979,7 @@ int BGSProcedureFlee_lambda_0aeaf383_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlee_lambda_0aeaf383_operator_call
 
@@ -2988,7 +2991,7 @@ int BGSProcedureFlee_lambda_a9fa575c_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlee_lambda_a9fa575c_operator_call
 
@@ -3009,7 +3012,7 @@ int BGSProcedureFlee_lambda_93b267aa_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlee_lambda_93b267aa_operator_call
 

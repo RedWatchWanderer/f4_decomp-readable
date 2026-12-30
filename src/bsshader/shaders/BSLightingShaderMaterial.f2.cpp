@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <math.h>
+#include "types/BSShaderProperty.h"
 
 // @f4 0x142826a20
 struct NiBinaryStream {
@@ -153,9 +154,9 @@ bool BSLightingShaderMaterialBase_IsBaseCopy(const BSLightingShaderMaterialBase 
   if (fabsf(a.lookupScale - apMaterial.lookupScale) > 0.001f)
     return false;
   if (left) {
-    if (!BSTextureSet_CompareTextureNames(left, right, 0))
+    if (!BSTextureSet_CompareTextureNames(left, right, BSShaderProperty::TEXTYPE_DIFFUSE))
       return false;
-    if (!BSTextureSet_CompareTextureNames(a.textureSet, apMaterial.textureSet, 1))
+    if (!BSTextureSet_CompareTextureNames(a.textureSet, apMaterial.textureSet, BSShaderProperty::TEXTYPE_NORMAL))
       return false;
   }
   return true;

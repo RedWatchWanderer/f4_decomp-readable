@@ -17,6 +17,7 @@
 #include "shared/BSPathingRequest.h"
 #include "types/BSPathingGoal.h"
 #include "BSPathingLocation.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140793d20
 namespace ns_PathingRequestFlyHover_ctor_2 {
@@ -141,7 +142,7 @@ int PathingRequestFlyHover_GetType()
 {
     if (icrc_PathingRequestFlyHover == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyHover;
 }
@@ -156,7 +157,7 @@ int PathingRequestFlyHover_GetClassType()
 {
     if (icrc_PathingRequestFlyHover == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyHover;
 }
@@ -1443,7 +1444,7 @@ void init_autoRegisterPathingRequestFlyHover()
 {
     if (icrc_PathingRequestFlyHover == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover(autoRegisterPathingRequestFlyHover, icrc_PathingRequestFlyHover);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlyHover);

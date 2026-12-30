@@ -41,6 +41,8 @@
 #include "types/BSPathingStart.h"
 #include "types/BSPathingGoal.h"
 #include "types/MovementParametersFixed.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140f1ebd0
 namespace ns_ActorMover_lambda_3917b636_operator_call {
@@ -1793,7 +1795,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void *object);
 
 int ActorMover_lambda_f44117b8_operator_call(void *object) {
   BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*reinterpret_cast<void **>(object));
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_ActorMover_lambda_f44117b8_operator_call
 
@@ -1806,7 +1808,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ActorMover_lambda_406d4f93_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorMover_lambda_406d4f93_operator_call
 
@@ -1964,7 +1966,7 @@ int ActorMover_lambda_c46ea825_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorMover_lambda_c46ea825_operator_call
 
@@ -3626,7 +3628,7 @@ void init_autoRegisterMovementParameters()
 {
     if (MovementParameters_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParameters_GetClassType_icrc, "MovementParameters", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParameters_GetClassType_icrc, "MovementParameters", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters(autoRegisterMovementParameters, MovementParameters_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementParameters);
@@ -3646,7 +3648,7 @@ void init_autoRegisterMovementParametersFixed()
 {
     if (MovementParametersFixed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed(autoRegisterMovementParametersFixed, MovementParametersFixed_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementParametersFixed);

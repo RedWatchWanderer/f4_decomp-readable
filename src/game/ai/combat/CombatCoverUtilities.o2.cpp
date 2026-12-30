@@ -51,6 +51,7 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/CombatCoverEdge.h"
 #include "types/CombatCoverEdgeSegment.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x14101f4e0
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -543,7 +544,7 @@ SearchPolicy* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindCo
     {
         uint32_t nameHash = 0;
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard = flags | 1;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&nameHash, "CombatPathingSearchPolicyStandard", 0, false);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&nameHash, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, false);
         policyType = nameHash;
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = policyType;
     }
@@ -579,7 +580,7 @@ CombatPathingSearchPolicy* GetSearchPolicy(CombatPathRequest* request, uint32_t 
     if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
         uint32_t hash = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathingSearchPolicyStandard", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = hash;
     }
     CombatPathingSearchPolicy* policy = 0;

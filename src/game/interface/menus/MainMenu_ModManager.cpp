@@ -38,6 +38,12 @@
 #include "types/stbi__zhuffman.h"
 #include "types/stbi__zbuf.h"
 #include "types/stbi__pngchunk.h"
+#include "enums/BSContainer.h"
+#include "enums/BSGraphics.h"
+#include "enums/BSPlatform.h"
+#include "enums/BSPlatform_BizInt.h"
+#include "enums/ModManager.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x140b5f400
 namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor {
@@ -374,11 +380,11 @@ void StartMenuBase::ModManager_Call(
     break;
   case 76:
     MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$CantInstallMod_Dependency", 0,
-                  0x14, false);
+                  WARN_MENUS, false);
     break;
   case 77:
     MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$CantInstallMod_Invalid", 0,
-                  0x14, false);
+                  WARN_MENUS, false);
     break;
   case 71:
     ModManager_ReportMod(params.args[0]);
@@ -529,7 +535,7 @@ void StartMenuBase::StartMenuBase_UpdateModManager()
     if (elapsed >= fEULATimeOutSeconds_uValue_str) {
         ModManager_IsDownloadingEULA = false;
         ModManager_EULATimeStamp = 0.0f;
-        ModManager_ReturnToLoginAfterFailure(12, 0x15);
+        ModManager_ReturnToLoginAfterFailure(BSPlatform::BNET_CANNOT_CONNECT, ModManager::ART_GET_LEGAL_DOCS);
     }
 }
 }   // namespace ns_StartMenuBase_UpdateModManager
@@ -3109,7 +3115,7 @@ void ModManager_ShowSpinnerText(const char* text);
 // Stores the three values, clears the counter and starts with the initializing text.
 void ModManager_StartInitModManager(const Value& arManagerObj, const Value& arLoginObj, const Value& arPluginArray)
 {
-    BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSTSingletonSDMBase_pinstanceS_BSPlatform, 2);
+    BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSTSingletonSDMBase_pinstanceS_BSPlatform, BSPlatform::BizInt::OpenModsMenu);
     if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->unk0A) {
         BSPlatform_BSBethesdaPlatform_Initialize(BSTSingletonSDMBase_pinstanceS_BSPlatform, nullptr, nullptr);
     }
@@ -3802,7 +3808,7 @@ void ModManager_SearchForMods(const char* astrSearchText)
         void* mem = operator_new(0x40);
         if (mem != 0)
         {
-            pRequest = (AsyncRequest*)ModManager_CategorySearchRequest_ctor(mem, 15, requestId, 0);
+            pRequest = (AsyncRequest*)ModManager_CategorySearchRequest_ctor(mem, ModManager::ART_CATEGORY_REFRESH, requestId, 0);
         }
         else
         {
@@ -4567,7 +4573,7 @@ void ModManager_DeleteAllMods()
 	r1->u8 = 0;
 	r1->pVtable = ModManager_DeleteAllMods_ConfirmCallback_vftable;
 	}
-	MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_DeleteAllMods_Confirm, r1, 0x14, 1, 0);
+	MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_DeleteAllMods_Confirm, r1, WARN_MENUS, 1, 0);
 }
 }   // namespace ns_ModManager_DeleteAllMods
 
@@ -4760,7 +4766,7 @@ void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* apDe
     const int rgba8UnormFormat = 28;
     if (components == rgbaComponents) {
         texture->pRendererTexture =
-            BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, imageBuffer, false, false, 0, rgba8UnormFormat, false);
+            BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, imageBuffer, false, false, BSGraphics::USAGE_DEFAULT, rgba8UnormFormat, false);
     }
 
     BSScaleformExternalTexture_SetTexture(apDestData, texture);
@@ -5858,7 +5864,7 @@ extern "C" int MainMenu_ModManager_lambda_a4f87ba9_operator_call(const ManifestV
             captures->foundManifest = true;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_a4f87ba9_operator_call
 
@@ -5872,7 +5878,7 @@ int MainMenu_ModManager_lambda_9e1d48c8_operator_call(void* owner, const char* a
     if (extension != nullptr && _stricmp(extension, ".ckm") == 0) {
         BSSystemFile_DeleteFileA(apFilePath);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_9e1d48c8_operator_call
 
@@ -5892,7 +5898,7 @@ uint32_t MainMenu_ModManager_lambda_9e1d48c8_helper_func_cdecl(char* apFilePath)
             BSSystemFile_DeleteFileA(apFilePath);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_9e1d48c8_helper_func_cdecl
 
@@ -6183,7 +6189,7 @@ int BSTArray_ForEach_ModManager(PointerArray* array)
         if (*it)
             (*it)->Destroy(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ModManager
 
@@ -7347,7 +7353,7 @@ GetDependencyRequest* ModManager_GetDependencyRequest_ctor(GetDependencyRequest*
 	apThis->_ID = aID;
 	apThis->_AffectedContentID = aAffectedContent;
 	apThis->_Type = (unsigned int)aType;
-	apThis->_Result = 0x145;
+	apThis->_Result = BSPlatform::BNET_NONE;
 	apThis->pVtable = ModManager_GetDetailsRequest_vftable;
 	BSPlatform_BSUserContent_ctor(&apThis->_ContentUGC);
 	apThis->pVtable = ModManager_GetDependencyRequest_vftable;
@@ -8440,7 +8446,7 @@ int BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call(voi
     {
         apThing->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call
 

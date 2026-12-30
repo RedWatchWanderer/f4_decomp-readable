@@ -40,6 +40,7 @@
 #include "types/BGSMessage.h"
 #include "types/TESFaction.h"
 #include "types/QueuedPromoteQuestTask.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140579de0
 namespace ns_BGSRefAlias_lambda_3917b636_operator_call {
@@ -1476,7 +1477,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSRefAlias_lambda_2d907275_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSRefAlias_lambda_2d907275_operator_call
 
@@ -1489,7 +1490,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSRefAlias_lambda_7d53ac54_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSRefAlias_lambda_7d53ac54_operator_call
 
@@ -1671,7 +1672,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSRefAlias_lambda_dfb4ff7c_operator_call
 
@@ -1683,7 +1684,7 @@ int BGSRefAlias_lambda_3fece20b_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSRefAlias_lambda_3fece20b_operator_call
 
@@ -1704,7 +1705,7 @@ int BGSRefAlias_lambda_112c6151_operator_call(TypeMatcher* matcher, Form** arEqu
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSRefAlias_lambda_112c6151_operator_call
 
@@ -4755,7 +4756,7 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_BGSBaseAlias(Alloc* self
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSBaseAlias
 

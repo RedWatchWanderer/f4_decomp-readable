@@ -27,6 +27,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSLight.h"
 #include "types/BSTriShape.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428529b0
 #pragma push_macro("ClearComputeTexture")
@@ -1416,11 +1417,11 @@ void DeferredComposite() {
   bool bWetness = BSShaderManager_St_ScreenSpaceSubsurfaceScatteringEnabled;
   bool bSplit = bSSR || bWetness;
   if (bSplit)
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 2, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 2, ::BSGraphics::SRTM_NO_CLEAR);
   else
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, 3);
-  BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
-  BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, ::BSGraphics::SRTM_NO_CLEAR);
+  BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, ::BSGraphics::SRTM_NO_CLEAR);
+  BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, ::BSGraphics::SRTM_NO_CLEAR, 0, false);
   BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
   unsigned int uiFlags = 8;
   if (!bSplit) {
@@ -1446,10 +1447,10 @@ void DeferredComposite() {
     BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, true, DrawWorld_fFullNear, DrawWorld_fFullFar);
     unsigned int uiOldDepthMode = GetDepthStencilDepthMode();
     SetDepthStencilDepthMode(9);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 30, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 30, ::BSGraphics::SRTM_NO_CLEAR);
     BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, 21, false);
     SetDepthStencilDepthMode(uiOldDepthMode);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, ::BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, true, 0.0f, 1.0f);
     if (ImageSpaceEffectTemporalAA_MaskS == 0)
       ImageSpaceEffectTemporalAA_MaskS = 2;
@@ -1463,8 +1464,8 @@ void DeferredComposite() {
     DrawWorld_hasWaterPrepass = DrawWorld_spDrawWorldAccum->pDecalState && DrawWorld_spDrawWorldAccum->pDecalState->iCount != 0;
     int iDepthMode = (bHadDecals || DrawWorld_hasWaterPrepass) ? 0 : 3;
     BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 4, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 8, 0);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 4, ::BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 8, ::BSGraphics::SRTM_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 2, iDepthMode, 0, false);
     if (DrawWorld_hasWaterPrepass) {
       BSImagespaceShader *pCopy = ImageSpaceManager_pInstance->GetShaderEffect(76);
@@ -1482,15 +1483,15 @@ void DeferredComposite() {
     ImageSpaceManager_pInstance->RenderEffect(197, 0);
     ImageSpaceManager_pInstance->RenderEffect(198, 0);
     BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, 6);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, ::BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, ::BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, ::BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
     BSGraphics_Renderer_RestorePreviousClearColor(&BSGraphics_gRenderer);
   } else {
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, ::BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, ::BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, ::BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
   }
   BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, false, DrawWorld_fFullNear, DrawWorld_fFullFar);
@@ -1502,7 +1503,7 @@ void DeferredComposite() {
       uiFogFlags |= 0x800;
     if (bWetness) {
       uiFogFlags |= 0x100;
-      BSGraphics_RenderTargetManager_SetTextureRenderTarget_TextureAddressMode(&BSGraphics_gRenderTargetManager, 15, 40, 0, false);
+      BSGraphics_RenderTargetManager_SetTextureRenderTarget_TextureAddressMode(&BSGraphics_gRenderTargetManager, 15, 40, ::BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T, false);
       SetTextureFilterMode(15, 0);
     }
     if (DrawWorld_bTiledLighting)
@@ -1526,7 +1527,7 @@ void DeferredComposite() {
     temppass.ucLODMode = 0;
     BSBatchRenderer_RenderPassImmediately(&temppass, temppass.uiPassEnum, false);
     BSBatchRenderer_EndPass();
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, ::BSGraphics::SRTM_NO_CLEAR);
     BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, 10, false);
     BSGraphics_RenderTargetManager_SyncRenderTarget(&BSGraphics_gRenderTargetManager, 2, false);
   }

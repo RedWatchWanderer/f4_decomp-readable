@@ -48,6 +48,7 @@
 #include "NiAVObject.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/AIPerkData.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140e8af70
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
@@ -2750,7 +2751,7 @@ extern "C" uint32_t EquippedWeaponData_GetClassType()
     if ((flags & 1) == 0) {
         EquippedWeaponData_GetClassType_local_static_guard = flags | 1;
         uint32_t result;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "EquippedWeaponData", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "EquippedWeaponData", BSCRC32::FORCE_CASE_NONE, 0);
         EquippedWeaponData_GetClassType_uitype = result;
         return result;
     }

@@ -56,6 +56,10 @@
 #include "types/BSAudioManager.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/BGSKeyword.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140c52310
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -558,7 +562,7 @@ void ActorMagicCaster::ActorMagicCaster_StartCastImpl()
         MagicCaster_FinishCast();
         return;
     }
-    uint32_t ereason = 0;
+    uint32_t ereason = MagicSystem::NOCAST_OK;
     bool started = Start(current, GetStartFlag(), 0, &ereason, false);
     int32_t currentState = state;
     if (started) {
@@ -3501,16 +3505,16 @@ uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t 
         ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&handle), (char const *)(v5), v6, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
         ((BSSoundHandle *)((uint8_t *)&handle))->SetObjectToFollow((NiAVObject *)(v3));
         ((BSSoundHandle *)((uint8_t *)&handle))->Play();
-        return 0;
+        return Continue;
     }
     if ((FixedStrings_strImod == *(int64_t *)(arEventC + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength(), v1 != 0)) {
         ImageSpaceModifierInstanceForm::Trigger(*(BSFixedString const *)((uint8_t *)(arEventC + 0x10)));
-        return 0;
+        return Continue;
     }
     if ((FixedStrings_strRimod == *(int64_t *)(arEventC + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength(), v1 != 0)) {
         ImageSpaceModifierInstanceForm::Stop(*(BSFixedString const *)((uint8_t *)(arEventC + 0x10)));
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ActorMagicCaster_ProcessEvent
 
@@ -3745,7 +3749,7 @@ void ActorMagicCaster::CheckAttachCastingArt() {
       NiObjectNET_SetName(clone, static_cast<BSFixedString &&>(name));
       bool attach = true;
       if (clone)
-        attach = !SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(&graph, *clone, 0);
+        attach = !SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(&graph, *clone, IO_TASK_PRIORITY_CRITICAL);
       BSFixedString_dtor(&name);
       if (clone)
         clone->DecRefCount();
@@ -4114,7 +4118,7 @@ uint32_t ActorMagicCaster_lambda_d762b856_operator_call(const FormTypeFilter* fi
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorMagicCaster_lambda_d762b856_operator_call
 
@@ -4126,7 +4130,7 @@ int ActorMagicCaster_lambda_2c86464a_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorMagicCaster_lambda_2c86464a_operator_call
 
@@ -4329,7 +4333,7 @@ int BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(EntryArray* array,
         } while (rtti);
         ++it;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor
 
@@ -4715,14 +4719,14 @@ uint32_t OwnerSink::ClearControllerEnchantmentEffectsVisitor_operator_call(GameE
         for (EventNode* node = apEffect->GetChain(); node; node = node->next) {
             if (node == &ReferenceEffect_ms_RTTI) {
                 if (apEffect->owner != owner) {
-                    return 1;
+                    return BSContainer::Continue;
                 }
                 apEffect->owner = 0;
-                return 1;
+                return BSContainer::Continue;
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ClearControllerEnchantmentEffectsVisitor_operator_call
 

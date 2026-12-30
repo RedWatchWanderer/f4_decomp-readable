@@ -20,6 +20,7 @@
 #include "types/BSPathingLOSGrid.h"
 #include "types/BSPathingLOSGridCell.h"
 #include "types/BSPathingStreamWrite.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14251b6d0
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
@@ -1365,7 +1366,7 @@ int BSPathingLOSGridMap_lambda_cf1976af_operator_call(const LOSGridCellCopy* cop
     cell->navmeshInfo = apLOSGridCell->navmeshInfo;
     cell->navmeshCellIndex = apLOSGridCell->navmeshCellIndex;
     copier->destination->cells.Add(cell);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPathingLOSGridMap_lambda_cf1976af_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

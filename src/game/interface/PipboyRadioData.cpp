@@ -15,6 +15,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "BSTArray_inst.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c4b8a0
 namespace ns_PipboyRadioData_ctor {
@@ -218,7 +219,7 @@ void PipboyRadioData_AddStation(Target* target);
 int PipboyRadioData_lambda_321bd5c9_operator_call(Target** slot)
 {
     PipboyRadioData_AddStation(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyRadioData_lambda_321bd5c9_operator_call
 
@@ -694,7 +695,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call(cha
     float value2 = *reinterpret_cast<float*>(akKey);
     char* value3 = *reinterpret_cast<char**>(value1);
     PipboyRadioData_AddStation(value3, value2, arg2, arg3);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call
 

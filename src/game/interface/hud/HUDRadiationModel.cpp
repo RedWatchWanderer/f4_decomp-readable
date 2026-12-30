@@ -36,6 +36,9 @@
 #include "shared/BSISoundDescriptor.h"
 #include "types/BSAudioManager.h"
 #include "types/PlayerRadiationDamageData.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/SetValueCondition.h"
 
 // @f4 0x140aa9e70
 namespace ns_HUDRadiationModel_lambda_3917b636_operator_call {
@@ -426,7 +429,7 @@ void HUDRadiationModel_AcquireActiveRadiationEffects(HUDRadiationModel* object);
 int HUDRadiationModel_ProcessEvent(HUDRadiationModel* object)
 {
     HUDRadiationModel_AcquireActiveRadiationEffects(reinterpret_cast<HUDRadiationModel*>(reinterpret_cast<char*>(object) - 8));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HUDRadiationModel_ProcessEvent_EndLoadGameEvent
 
@@ -1115,7 +1118,7 @@ extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Cls_ar
         float* rcx = static_cast<float*>(self->unk00);
         *rcx = *rcx + xmm0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDRadiationModel_lambda_dccd9040_operator_call
 
@@ -1489,7 +1492,7 @@ bool BSTValueEventSource_CurrentRadiationSourceCount_SetValueIfDifferent(void* f
 // src: reasoned name (one instance of a template). Mode 0 runs 0x140ab0930 and succeeds; other modes go to 0x140ab0b00.
 bool ConditionalSetValue_BSTValueEventSource_CurrentRadiationSourceCount(void* arContainer, void* arValue, uint32_t aeCondition)
 {
-    if (aeCondition == 0) {
+    if (aeCondition == SET_VALUE) {
         BSTValueEventSource_CurrentRadiationSourceCount_SetValue(arContainer, arValue, aeCondition);
         return true;
     }
@@ -1505,7 +1508,7 @@ bool BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValueIfDifferent(void* f
 // src: reasoned name (one instance of a template). Mode 0 runs 0x140ab09b0 and succeeds; other modes go to 0x140ab0bb0.
 bool ConditionalSetValue_BSTValueEventSource_CurrentRadsDisplayMagnitude(void* arContainer, void* arValue, uint32_t aeCondition)
 {
-    if (aeCondition == 0) {
+    if (aeCondition == SET_VALUE) {
         BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValue(arContainer, arValue, aeCondition);
         return true;
     }
@@ -1521,7 +1524,7 @@ bool BSTValueEventSource_CurrentRadsPercentOfLethal_SetValueIfDifferent(void* fi
 // src: reasoned name (one instance of a template). Mode 0 runs 0x140ab0a30 and succeeds; other modes go to 0x140ab0c60.
 bool ConditionalSetValue_BSTValueEventSource_CurrentRadsPercentOfLethal(void* arContainer, void* arValue, uint32_t aeCondition)
 {
-    if (aeCondition == 0) {
+    if (aeCondition == SET_VALUE) {
         BSTValueEventSource_CurrentRadsPercentOfLethal_SetValue(arContainer, arValue, aeCondition);
         return true;
     }
@@ -5128,7 +5131,7 @@ uint32_t BSTValueEventSource_CurrentRadsDisplayMagnitude_ProcessEvent(PackedValu
     } else {
         ValueEventReceiver<float>::Send(requester, BSTValueEvent<float>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_ProcessEvent
 
@@ -5213,7 +5216,7 @@ uint32_t BSTValueEventSource_CurrentRadsPercentOfLethal_ProcessEvent(PackedValue
     } else {
         ValueEventReceiver<float>::Send(requester, BSTValueEvent<float>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_ProcessEvent
 

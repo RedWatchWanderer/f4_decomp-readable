@@ -47,6 +47,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CombatMagicEffectData.h"
 #include "types/CombatUtilities.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x141053a70
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -410,7 +411,7 @@ struct AttackTarget {
 };
 
 float CombatMagicItemData::CombatMagicItemData_CalculateCost() {
-    void* projectile = MagicUtilities_GetAssociatedResource(pMagic, 0);
+    void* projectile = MagicUtilities_GetAssociatedResource(pMagic, MagicSystem::LEFT_HAND);
     if (!pBestEffect || !projectile)
         return 0.0f;
 
@@ -418,7 +419,7 @@ float CombatMagicItemData::CombatMagicItemData_CalculateCost() {
     spattacker.Resolve(*pCombatController);
     Actor* retained = spattacker.retained;
     float damage = MagicItem_GetCost(pMagic, spattacker.selected);
-    if (MagicUtilities_UsesResourceWhileCasting(pMagic, 0))
+    if (MagicUtilities_UsesResourceWhileCasting(pMagic, MagicSystem::LEFT_HAND))
         damage *= pBestEffectData->scale->multiplier;
     spattacker.Release(retained);
     return damage;

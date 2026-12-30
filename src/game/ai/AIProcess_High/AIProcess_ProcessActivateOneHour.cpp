@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "types/DoorTeleportData.h"
 #include "types/ObjectstoAcquire.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 template <class T> class NiPointer
 {
@@ -272,7 +273,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                         AIProcess_ClearTarget(process);
                         if (process->iNumberItemsActivate >= 1)
                             goto done; // Leave the activation scope and release the target.
-                        if (pPackage->ePROCEDURE_TYPE == 0x18 && pPackage->iDuration == 0)
+                        if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC && pPackage->iDuration == 0)
                             AIProcess_AddToProcedureIndexRunning(process, apActor, 2);
                         else
                             AIProcess_AddToProcedureIndexRunning(process, apActor, 1);

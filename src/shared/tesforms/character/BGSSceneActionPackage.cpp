@@ -23,6 +23,8 @@
 #include "Actor.h"
 #include "types/TESPackage.h"
 #include "types/BGSScene.h"
+#include "enums/BSContainer.h"
+#include "enums/SCENE_ACTION_TYPE.h"
 
 // @f4 0x14059b9a0
 namespace ns_BGSSceneActionPackage_lambda_3917b636_operator_call {
@@ -269,7 +271,7 @@ public:
 // Returns the constant 1 for this class.
 uint32_t BGSSceneActionPackage::BGSSceneActionPackage_GetActionType()
 {
-    return 1;
+    return SAT_PACKAGE;
 }
 }   // namespace ns_BGSSceneActionPackage_GetActionType
 
@@ -733,7 +735,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionPackage_lambda_1f804ed9_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPackage_lambda_1f804ed9_operator_call
 
@@ -746,7 +748,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionPackage_lambda_d2792d0b_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPackage_lambda_d2792d0b_operator_call
 
@@ -904,7 +906,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPackage_lambda_af92aadb_operator_call
 
@@ -916,7 +918,7 @@ int BGSSceneActionPackage_lambda_b0645568_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPackage_lambda_b0645568_operator_call
 
@@ -937,7 +939,7 @@ int BGSSceneActionPackage_lambda_dea8bf51_operator_call(TypeMatcher* matcher, Fo
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionPackage_lambda_dea8bf51_operator_call
 

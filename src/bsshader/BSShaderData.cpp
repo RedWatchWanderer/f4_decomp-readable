@@ -32,6 +32,10 @@
 #include "types/BSWaterShaderProperty.h"
 #include "NiPoint2.h"
 #include "types/BSShaderMaterial.h"
+#include "enums/BSGraphics.h"
+#include "enums/BSVisit.h"
+#include "enums/Json.h"
+#include "types/BSShaderManager.h"
 
 // @f4 0x1427bd630
 namespace ns_BSShaderData_ctor {
@@ -1045,7 +1049,7 @@ void BSShaderData_LoadBinary(BSShaderData *shaderData, ScrapStreamer &arStreamer
   arStreamer.Read(shaderData->bGrayscaleToPaletteColor);
 
 
-  if (aeShaderType == 0) {
+  if (aeShaderType == BSShaderManager::BSSM_SHADER_EFFECT) {
     shaderData->bNonOccluder = shaderData->bNonOccluder || !shaderData->bZBufferWrite;
     ReadTexture(&arStreamer, texName, shaderData, 0);
     ReadTexture(&arStreamer, texName, shaderData, 1);
@@ -1069,7 +1073,7 @@ void BSShaderData_LoadBinary(BSShaderData *shaderData, ScrapStreamer &arStreamer
     arStreamer.Read(shaderData->fLightingInfluence);
     arStreamer.Read(shaderData->ucEnvmapMinLOD);
     arStreamer.Read(shaderData->fSoftDepth);
-  } else if (aeShaderType == 8) {
+  } else if (aeShaderType == BSShaderManager::BSSM_SHADER_LIGHTING) {
     ReadTexture(&arStreamer, texName, shaderData, 0);
     ReadTexture(&arStreamer, texName, shaderData, 1);
     ReadTexture(&arStreamer, texName, shaderData, 7);
@@ -1322,7 +1326,7 @@ void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* arStre
 {
     arStreamer->Write('B');
     arStreamer->Write('G');
-    if (aeShaderType == 0)
+    if (aeShaderType == BSShaderManager::BSSM_SHADER_EFFECT)
         arStreamer->Write('E');
     else
         arStreamer->Write('S');
@@ -1356,7 +1360,7 @@ void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* arStre
 
     BSFixedString texName;
     BSFixedString_ctor(&texName);
-    if (aeShaderType == 0) {
+    if (aeShaderType == BSShaderManager::BSSM_SHADER_EFFECT) {
         {
             BSFixedString environment;
             BSFixedString grayscale;
@@ -1397,7 +1401,7 @@ void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* arStre
         arStreamer->Write(material->fLightingInfluence);
         arStreamer->Write(material->ucEnvmapMinLOD);
         arStreamer->Write(material->fSoftDepth);
-    } else if (aeShaderType == 8) {
+    } else if (aeShaderType == BSShaderManager::BSSM_SHADER_LIGHTING) {
         {
             BSFixedString displacement;
             BSFixedString flow;
@@ -1890,8 +1894,8 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
 {
     Value dummy;
     Value val;
-    Json_Value_ctor_ValueType(&dummy, 0);
-    Json_Value_ctor_ValueType(&val, 0);
+    Json_Value_ctor_ValueType(&dummy, Json::nullValue);
+    Json_Value_ctor_ValueType(&val, Json::nullValue);
 
     if (!spTextureSet) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1956,7 +1960,7 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
     fEnvironmentMappingMaskScale = ReadFloat(root, val, ENVIRONMENT_MAPPING_MASK_SCALE_JSON_NAME, 1.0);
     bGrayscaleToPaletteColor = ReadToggle(root, val, GRAYSCALE_TO_PALETTE_COLOR_JSON_NAME, false);
 
-    if (aeShaderType == 0) {
+    if (aeShaderType == BSShaderManager::BSSM_SHADER_EFFECT) {
         bNonOccluder = bNonOccluder || !bZBufferWrite;
         LoadJSONTexture(BASE_TEXTURE_JSON_NAME, EffectTexture::Base, root, spTextureSet);
         if (Json_Value_isMember_jsoncpp_2(root, GRAYSCALE_TEXTURE_JSON_NAME))
@@ -1988,7 +1992,7 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
         fLightingInfluence = ReadFloat(root, val, LIGHTING_INFLUENCE_JSON_NAME, 0.0);
         ucEnvmapMinLOD = static_cast<uint8_t>(ReadInteger(root, val, ENVMAP_MIN_LOD_JSON_NAME, 0));
         fSoftDepth = ReadFloat(root, val, SOFT_DEPTH_JSON_NAME, 0.0);
-    } else if (aeShaderType == 8) {
+    } else if (aeShaderType == BSShaderManager::BSSM_SHADER_LIGHTING) {
         LoadJSONTexture(DIFFUSE_TEXTURE_JSON_NAME, LightingTexture::Diffuse, root, spTextureSet);
         LoadJSONTexture(NORMAL_TEXTURE_JSON_NAME, LightingTexture::Normal, root, spTextureSet);
         LoadJSONTexture(SMOOTHSPEC_TEXTURE_JSON_NAME, LightingTexture::SmoothSpecular, root, spTextureSet);
@@ -2681,7 +2685,7 @@ void BSShader_Util_BSShader_MetaData(Value* arRoot)
 {
     Value wip;
     Value copy;
-    Json_Value_ctor_ValueType(&wip, 0);
+    Json_Value_ctor_ValueType(&wip, Json::nullValue);
 
     PublishProperty(arRoot, wip, copy, TILE_U_JSON_NAME,
         BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
@@ -2853,7 +2857,7 @@ void BSShader_Util_BSEffectShader_MetaData(Value* arRoot)
     BSShader_Util_BSShader_MetaData(arRoot);
     Value wip;
     Value copy;
-    Json_Value_ctor_ValueType(&wip, 0);
+    Json_Value_ctor_ValueType(&wip, Json::nullValue);
 
     PublishProperty(arRoot, wip, copy, BLOOD_ENABLED_JSON_NAME,
         BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
@@ -3051,7 +3055,7 @@ void BSShader_Util_BSLightingShader_MetaData(Value* arRoot)
     BSShader_Util_BSShader_MetaData(arRoot);
     Value wip;
     Value copy;
-    Json_Value_ctor_ValueType(&wip, 0);
+    Json_Value_ctor_ValueType(&wip, Json::nullValue);
 
     PublishProperty(arRoot, wip, copy, DIFFUSE_TEXTURE_JSON_NAME,
         BGSJSONUtil_AddGroup(
@@ -3584,9 +3588,9 @@ void BSShader_Util_BSShader_CollectValues(Value* arRoot, const BSShaderData& arD
     bool tileU = false;
     bool tileV = false;
     switch (arData.eClampMode) {
-        case 1: tileV = true; break;
-        case 2: tileU = true; break;
-        case 3: tileU = tileV = true; break;
+        case BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T: tileV = true; break;
+        case BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T: tileU = true; break;
+        case BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T: tileU = tileV = true; break;
     }
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TILE_U_JSON_NAME), Json_Value_ctor_bool(&value, tileU));
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TILE_V_JSON_NAME), Json_Value_ctor_bool(&value, tileV));
@@ -3597,12 +3601,12 @@ void BSShader_Util_BSShader_CollectValues(Value* arRoot, const BSShaderData& arD
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_JSON_NAME), Json_Value_ctor_double(&value, arData.fAlpha));
     const char* blendMode = BLEND_MODE_NONE;
     if (arData.bAlphaBlend) {
-        if (arData.eAlphaSrcBlendMode == 6) {
-            if (arData.eAlphaDestBlendMode == 7)
+        if (arData.eAlphaSrcBlendMode == NiAlphaProperty::ALPHA_SRCALPHA) {
+            if (arData.eAlphaDestBlendMode == NiAlphaProperty::ALPHA_INVSRCALPHA)
                 blendMode = BLEND_MODE_STANDARD;
-            else if (arData.eAlphaDestBlendMode == 0)
+            else if (arData.eAlphaDestBlendMode == NiAlphaProperty::ALPHA_ONE)
                 blendMode = BLEND_MODE_ADDITIVE;
-        } else if (arData.eAlphaSrcBlendMode == 4 && arData.eAlphaDestBlendMode == 1) {
+        } else if (arData.eAlphaSrcBlendMode == NiAlphaProperty::ALPHA_DESTCOLOR && arData.eAlphaDestBlendMode == NiAlphaProperty::ALPHA_ZERO) {
             blendMode = BLEND_MODE_MULTIPLICATIVE;
         }
     }
@@ -3729,11 +3733,11 @@ void BSShader_Util_BSEffectShader_CollectValues(Value* arRoot, const BSShaderDat
     Value value;
     char color[8];
     if (MaterialTextureSet* textures = material.spTextureSet) {
-        BSShader_Util_SetJSONTextureName(arRoot, BASE_TEXTURE_JSON_NAME, HAS_BASE_TEXTURE_JSON_NAME, textures, 0);
-        BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, textures, 1);
-        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, textures, 2);
-        BSShader_Util_SetJSONTextureName(arRoot, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, 3);
-        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, textures, 4);
+        BSShader_Util_SetJSONTextureName(arRoot, BASE_TEXTURE_JSON_NAME, HAS_BASE_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_DIFFUSE);
+        BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_NORMAL);
+        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_GLOW);
+        BSShader_Util_SetJSONTextureName(arRoot, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_HEIGHT);
+        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_ENV);
     } else {
         Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BASE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
         Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
@@ -3953,15 +3957,15 @@ void BSShader_Util_BSLightingShader_CollectValues(Value* arRoot, const BSShaderD
     char color[8];
     if (BSShaderTextureSet* textures = material.spTextureSet)
     {
-        BSShader_Util_SetJSONTextureName(arRoot, DIFFUSE_TEXTURE_JSON_NAME, HAS_DIFFUSE_TEXTURE_JSON_NAME, textures, 0);
-        BSShader_Util_SetJSONTextureName(arRoot, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, 1);
-        BSShader_Util_SetJSONTextureName(arRoot, SMOOTHSPEC_TEXTURE_JSON_NAME, HAS_SMOOTHSPEC_TEXTURE_JSON_NAME, textures, 7);
-        BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, textures, 3);
-        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, textures, 4);
-        BSShader_Util_SetJSONTextureName(arRoot, GLOW_TEXTURE_JSON_NAME, HAS_GLOW_TEXTURE_JSON_NAME, textures, 2);
-        BSShader_Util_SetJSONTextureName(arRoot, INNER_LAYER_TEXTURE_JSON_NAME, HAS_INNER_LAYER_TEXTURE_JSON_NAME, textures, 6);
-        BSShader_Util_SetJSONTextureName(arRoot, WRINKLES_TEXTURE_JSON_NAME, HAS_WRINKLES_TEXTURE_JSON_NAME, textures, 5);
-        BSShader_Util_SetJSONTextureName(arRoot, DISPLACEMENT_TEXTURE_JSON_NAME, HAS_DISPLACEMENT_TEXTURE_JSON_NAME, textures, 8);
+        BSShader_Util_SetJSONTextureName(arRoot, DIFFUSE_TEXTURE_JSON_NAME, HAS_DIFFUSE_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_DIFFUSE);
+        BSShader_Util_SetJSONTextureName(arRoot, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_NORMAL);
+        BSShader_Util_SetJSONTextureName(arRoot, SMOOTHSPEC_TEXTURE_JSON_NAME, HAS_SMOOTHSPEC_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_SMOOTHSPEC);
+        BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_HEIGHT);
+        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_ENV);
+        BSShader_Util_SetJSONTextureName(arRoot, GLOW_TEXTURE_JSON_NAME, HAS_GLOW_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_GLOW);
+        BSShader_Util_SetJSONTextureName(arRoot, INNER_LAYER_TEXTURE_JSON_NAME, HAS_INNER_LAYER_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_MULTILAYER);
+        BSShader_Util_SetJSONTextureName(arRoot, WRINKLES_TEXTURE_JSON_NAME, HAS_WRINKLES_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_WRINKLES);
+        BSShader_Util_SetJSONTextureName(arRoot, DISPLACEMENT_TEXTURE_JSON_NAME, HAS_DISPLACEMENT_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_DISPLACEMENT);
     }
     else
     {
@@ -4182,7 +4186,7 @@ void BSShaderData_LoadAndApplyMaterialData(void*, void*);
 int BSShaderData_lambda_7c49c534_operator_call(void* apArg1, void* apGeom)
 {
     BSShaderData_LoadAndApplyMaterialData(apGeom, apGeom);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSShaderData_lambda_7c49c534_operator_call
 
@@ -4194,7 +4198,7 @@ void BSShaderData_LoadAndApplyMaterialData();
 int BSShaderData_lambda_7c49c534_helper_func_cdecl()
 {
     BSShaderData_LoadAndApplyMaterialData();
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSShaderData_lambda_7c49c534_helper_func_cdecl
 

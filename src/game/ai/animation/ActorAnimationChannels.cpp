@@ -28,6 +28,7 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/Form.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140f62670
 namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call {
@@ -1693,7 +1694,7 @@ uint32_t ActorAnimationChannels_lambda_779f9797_operator_call(const FormTypeFilt
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_779f9797_operator_call
 
@@ -1705,7 +1706,7 @@ int ActorAnimationChannels_lambda_302b879f_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_302b879f_operator_call
 

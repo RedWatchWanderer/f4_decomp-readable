@@ -15,6 +15,8 @@
 #include "types/BSPathingFaceTarget.h"
 #include "types/PlayerCamera.h"
 #include "types/UI.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/FALLOUT_BEHAVIORS.h"
 
 class bhkCharacterController;
 
@@ -408,7 +410,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
         self->pCurrentProcess->ucProcessLevel == 0) {
         ActorKnowledge* pKnowledge = AIProcess_CreateActorKnowledge(self->pCurrentProcess, self, pPlayer_2);
         if (pKnowledge) {
-            DetectionState* pDetection = ActorKnowledge_RequestDetectionState(pKnowledge, 3);
+            DetectionState* pDetection = ActorKnowledge_RequestDetectionState(pKnowledge, DETECTION_PRIORITY_NORMAL);
             if (pDetection) {
                 short sLevel = pDetection->sPrevLevel;
                 if (pDetection->sLevel > sLevel)
@@ -460,7 +462,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                         } else {
                             Actor_GetBestDefaultHeadTrackTarget(self, spcurrentBestTarget);
                             if (!Virtuals(self)->GetCurrentScene(self) && spcurrentBestTarget != sphtTarget &&
-                                ActorMover_IsPathing(Actor_GetCurrentActorMover(self)) && !Actor_ShouldSkipFallOutBehavior(self, 1) &&
+                                ActorMover_IsPathing(Actor_GetCurrentActorMover(self)) && !Actor_ShouldSkipFallOutBehavior(self, FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS) &&
                                 spcurrentBestTarget && spcurrentBestTarget != TESObjectREFR_pPlayerRefr &&
                                 AsActor(spcurrentBestTarget) &&
                                 !Virtuals(spcurrentBestTarget)->GetCurrentScene(spcurrentBestTarget)) {

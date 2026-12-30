@@ -47,6 +47,8 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/BSGeometrySegmentData.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402adc00
 namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments {
@@ -1196,7 +1198,7 @@ void BGSDismembermentManager::HandleLimbReplacement(const DISMEMBERMENT_CREATION
     NiAVObject* p3D = pActor->Get3D(false);
     if (arLimbreplacement) {
         NiAVObject* pObject = BSUtilities::GetObjectByName(p3D, FixedStrings_strLimbNodeName, true, true);
-        if ((arInput.bExplode && arInput.eLimb == 0) || arLimbreplacement) {
+        if ((arInput.bExplode && arInput.eLimb == ::BGSBodyPartDefs::LIMB_TORSO) || arLimbreplacement) {
             BGSBodyPartData* pBodyPartData = pActor->GetBodyPartData();
             pActor->ProcessNonLethalDismemberment(pBodyPartData ? pBodyPartData->GetBodyPart(arInput.eLimb) : 0);
             ProcessDismemberedLimb(arInput, arLimbreplacement, aspPrevLimbReplacement);
@@ -2004,7 +2006,7 @@ int BSDismember_lambda_b9bbc979_operator_call(Closure *self, BSSubIndexTriShape 
   BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
 
   self->info.dataA.Add(data);
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_b9bbc979_operator_call
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

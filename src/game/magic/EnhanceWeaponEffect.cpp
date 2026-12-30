@@ -20,6 +20,10 @@
 #include "BSTEventSink.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/EnhanceWeaponEffect.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/EffectArchetypes.h"
+#include "enums/INVENTORY_EVENT.h"
 
 // @f4 0x140d22510
 namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call {
@@ -63,7 +67,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int EnhanceWeaponEffect_lambda_a06376a7_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_a06376a7_operator_call
 
@@ -76,7 +80,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int EnhanceWeaponEffect_lambda_15025c6c_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_15025c6c_operator_call
 
@@ -188,7 +192,7 @@ extern "C" uint32_t EnhanceWeaponEffect_lambda_83504d80_operator_call(EnhanceWea
         uint32_t value = Actor_GetMagicCastingSource_BGSEquipIndex(self->unk00[0], arEquippedWeapon->unk18);
         Actor_SetSelectedSpell(self->unk00[0], value, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_83504d80_operator_call
 
@@ -491,7 +495,7 @@ int EnhanceWeaponEffect_lambda_c05d4c9a_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_c05d4c9a_operator_call
 
@@ -503,7 +507,7 @@ int EnhanceWeaponEffect_lambda_7064ed5d_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_7064ed5d_operator_call
 
@@ -572,7 +576,7 @@ uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(int64_t *self,int64_t
     bGSEquipIndex = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex((uint64_t)(*(uint64_t *)*value1),(uint64_t)(*(uint32_t *)(arEquippedItem + 0x18))));
     Actor_SetSelectedSpell((uint64_t)(*(uint64_t *)*value1),(uint64_t)(bGSEquipIndex),(uint64_t)(0));
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_b87a6658_operator_call
 
@@ -683,7 +687,7 @@ int EnhanceWeaponEffect_lambda_50f60f70_operator_call(Slot22 *a, Rec22 *arEquipp
         *o->flag00 = (r == nullptr);
         return *o->flag00 == 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_50f60f70_operator_call
 
@@ -1930,9 +1934,9 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
 
     if (apEvent.eEvent)
     {
-        if (apEvent.eEvent != 2)
+        if (apEvent.eEvent != INVENTORY_EVENT_SHEATH)
         {
-            return 0;
+            return Continue;
         }
         if ((0 != actor) && (actor->m300 != 0))
         {
@@ -1954,7 +1958,7 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
         }
     }
     ActiveEffect_Dispel((uint64_t)sink, 1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_EnhanceWeaponEffect_ProcessEvent
 
@@ -2294,7 +2298,7 @@ void EnhanceWeaponEffect_Instantiate();
 
 void init_enhanceWeaponRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(enhanceWeaponRegistrar, 39, EnhanceWeaponEffect_Instantiate, EnhanceWeaponEffect_CheckCast, CheckEnhanceWeaponTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(enhanceWeaponRegistrar, EffectArchetypes::ENHANCE_WEAPON, EnhanceWeaponEffect_Instantiate, EnhanceWeaponEffect_CheckCast, CheckEnhanceWeaponTarget);
 }
 }   // namespace ns_init_enhanceWeaponRegistrar
 

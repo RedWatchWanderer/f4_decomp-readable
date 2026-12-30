@@ -17,6 +17,7 @@
 #include "types/BGSLocation.h"
 #include "types/BGSLocationRefType.h"
 #include "types/ExtraDataList.h"
+#include "enums/ITEM_REMOVE_REASON.h"
 
 template <class Manager>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
@@ -153,7 +154,7 @@ namespace Workshop
                 {
                     if (TESObjectREFR_GetInventoryCount(arspRefr, true, false) > 0 && (!pMannequin || IsMannequin(arspRefr)))
                     {
-                        TESObjectREFR_RemoveAllItems(arspRefr, spworkshopContainer, 0);
+                        TESObjectREFR_RemoveAllItems(arspRefr, spworkshopContainer, IRR_NONE);
                         if (!aBatch)
                             ShowWorkshopMessage(Workshop_sWorkshopContainerContentsTransferred_uValue_str);
                         RefillSharedWorkshopContainer();

@@ -42,6 +42,7 @@
 #include "types/CombatPosition.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatPositionMap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1408bf7b0
 namespace ns_CombatPositionMap_lambda_3917b636_operator_call {
@@ -1069,9 +1070,9 @@ uint32_t CombatPositionMap_lambda_183adfb8_operator_call(NodeRef* a_this, Node* 
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatPositionMap_lambda_183adfb8_operator_call
 
@@ -1099,9 +1100,9 @@ uint32_t CombatPositionMap_lambda_ed91ea8f_operator_call(NodeRef* a_this, Node* 
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatPositionMap_lambda_ed91ea8f_operator_call
 
@@ -1136,10 +1137,10 @@ uint32_t CombatPositionMap_lambda_84a3d0a8_operator_call(CollisionPairQuery* que
 {
     if (arShape->flags & 0x80) {
         if (Handle(arShape, query->other) != (arShape->flags & 1)) {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPositionMap_lambda_84a3d0a8_operator_call
 
@@ -1186,7 +1187,7 @@ uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *
     }
     ((BGSSaveGameBuffer *)(*(uint8_t **)*a1))->SaveDataEndian((void const *)((uint8_t *)(positionKey + 1)), 4, 4, 0);
     ((CombatPosition *)(position))->SaveGame((BGSSaveGameBuffer *)(*(uint8_t **)*a1));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPositionMap_lambda_522c9eb8_operator_call
 

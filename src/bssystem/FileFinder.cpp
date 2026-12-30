@@ -11,6 +11,7 @@
 #include <io.h>
 #include "shared/ListNode.h"
 #include "BSTArray_inst.h"
+#include "enums/ARCHIVE_TYPE.h"
 
 // @f4 0x141b4ec90
 namespace ns_FileFinder_ctor {
@@ -293,7 +294,7 @@ struct Object
 void Object::FileFinder_GetFileTime(_FILETIME* arFileTime)
 {
     *arFileTime = _FILETIME();
-    Entry* entry = ArchiveManager_GetArchiveForFile(this, 0xffff);
+    Entry* entry = ArchiveManager_GetArchiveForFile(this, ARCHIVE_TYPE_ALL);
     Target* target = entry ? (Target*)entry->target : (Target*)this->target;
     FileFinder_PlatformGetFileTime(target, arFileTime);
 }

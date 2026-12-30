@@ -49,6 +49,8 @@
 #include "types/NiShadeProperty.h"
 #include "types/ExtraDataList.h"
 #include "BSFixedString.h"
+#include "enums/BSContainer.h"
+#include "enums/BSResource.h"
 
 // @f4 0x14018f7d0
 namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
@@ -2924,7 +2926,7 @@ int BSContainer_HashMapDeleter_unsigned_int64_GrassType_operator_call(void* apAr
     {
         GrassType_scalar_deleting_dtor(apItem, 1, apItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_unsigned_int64_GrassType_operator_call
 
@@ -4200,7 +4202,7 @@ int BSResource_EntryDBBase_Demand_BSModelDB_char(BSResource_EntryDBBase_Demand_B
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
 found:
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arResult, 0);
@@ -5523,7 +5525,7 @@ int BSResource_EntryDBBase_Request_BSModelDB_char(Container* container, void* ap
         }
     }
     if (!item)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BSModelDB(container, apNameText, item, arResult, aPriority, arUserArgs);

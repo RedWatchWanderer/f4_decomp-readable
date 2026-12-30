@@ -32,6 +32,7 @@
 #include "types/TESFullName.h"
 #include "types/BSAudioManager.h"
 #include "types/BGSKeyword.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14082f0a0
 namespace ns_BGSAudio_lambda_b4f61d57_operator_call {
@@ -1567,7 +1568,7 @@ int Lambda::BGSAudio_lambda_6c017379_operator_call(const Keyword* apKeyword) con
         pArray->pData[index].second = apKeyword;
     else
         BSTArray_Add_uint_BGSKeyword(pArray, id, apKeyword);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAudio_lambda_6c017379_operator_call
 
@@ -1598,7 +1599,7 @@ uint32_t BGSAudio_lambda_3bd7ec2c_operator_call(ScrapCollectVisitor* visitor, Co
     if (index != static_cast<uint32_t>(-1)) {
         new (&static_cast<void**>(array->data)[index]) void*(arRankedKW->value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAudio_lambda_3bd7ec2c_operator_call
 
@@ -1637,7 +1638,7 @@ uint32_t BGSAudio_lambda_e6371a22_operator_call(void* unused, KeywordStringSearc
         BSTArrayHeapAllocator_dtor(&apNode->allocator);
         GetMemoryManager().Deallocate(apNode, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAudio_lambda_e6371a22_operator_call
 
@@ -1684,7 +1685,7 @@ int BGSAudio_lambda_29b20eac_operator_call(State* state, const void* apKeyword)
         found = KeywordStringSearchNode_AddChild(registry, apKeyword);
     Node* node = state->node;
     node->current = static_cast<Registry*>(node->current)->items[found];
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAudio_lambda_29b20eac_operator_call
 
@@ -1796,7 +1797,7 @@ int BGSAudio_lambda_58e8db15_helper_func_cdecl(TESForm* apForm)
 {
     if (!apForm->IsSkipped())
         KeywordStringSearchTree_Insert(&SKMSearchTree, apForm);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAudio_lambda_58e8db15_helper_func_cdecl
 

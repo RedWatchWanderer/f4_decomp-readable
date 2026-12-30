@@ -80,6 +80,15 @@
 #include "types/TESWaterSystem.h"
 #include "types/BGSCameraPath.h"
 #include "types/VATS.h"
+#include "enums/BSGraphics.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
+#include "types/ActionInput.h"
+#include "types/BSTreeManager.h"
+#include "types/ConsoleData.h"
 
 // @f4 0x1405179d0
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
@@ -2942,8 +2951,8 @@ bool Script_RenderLocalMap(void* apParameters, void* apCompiledParams, void* apR
     BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
     BSGraphics_Renderer_Begin(&BSGraphics_gRenderer, 0);
     r.Render(false);
-    BSGraphics_RenderTargetManager_SaveRenderTargetToFile(&BSGraphics_gRenderTargetManager, 0x13, "LocalMap-PreFX-NoAlpha.tga", 2, false);
-    BSGraphics_RenderTargetManager_SaveRenderTargetToFile(&BSGraphics_gRenderTargetManager, 0x13, "LocalMap-PreFX-Raw.tga", 2, true);
+    BSGraphics_RenderTargetManager_SaveRenderTargetToFile(&BSGraphics_gRenderTargetManager, 0x13, "LocalMap-PreFX-NoAlpha.tga", BSGraphics::TEXTURE_FILE_FORMAT_TGA, false);
+    BSGraphics_RenderTargetManager_SaveRenderTargetToFile(&BSGraphics_gRenderTargetManager, 0x13, "LocalMap-PreFX-Raw.tga", BSGraphics::TEXTURE_FILE_FORMAT_TGA, true);
     BSGraphics_Renderer_End(&BSGraphics_gRenderer);
     BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Rendered local map images to LocalMap-*.tga.");
@@ -5563,7 +5572,7 @@ bool Script_PlaySyncAnim(const SCRIPT_PARAMETER* apParameters, const char* apCom
         return false;
 
     inputData.fData = 0.0f;
-    ActionInput_ctor(&action, 0, pOptRef ? pOptRef : pPlayer_2, 0, refA, inputData);
+    ActionInput_ctor(&action, ActionInput::AP_IMPERATIVE, pOptRef ? pOptRef : pPlayer_2, 0, refA, inputData);
 
     BSFixedString_ctor(&action.animName);
     BSFixedString_ctor(&action.eventName);
@@ -6397,9 +6406,9 @@ bool Cmd_ToggleFlyCam_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     const bool flying = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3);
     reinterpret_cast<PlayerCameraVirtuals2*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->Unk02(flying || bcameraPreviouslyEnabled);
     if (flying) {
-        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 10);
+        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_TFC);
     } else {
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 10);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_TFC);
     }
     return true;
 }
@@ -6464,13 +6473,13 @@ bool Script_ToggleFXCam(void* apParameters, void* apCompiledParams, void* apRefO
 
     if (bFXCamEnabled != 0)
     {
-        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x0a);
+        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_TFC);
         bFXCam_RestorePlayerCamState = ((uint8_t*)BSTSingletonSDMBase_pinstanceS_PlayerCamera)[0x30];
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->Unknown10(1);
     }
     else
     {
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x0a);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_TFC);
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->Unknown10(bFXCam_RestorePlayerCamState);
     }
 
@@ -9674,7 +9683,7 @@ void UIMessageQueue_AddMessage(void*, void*, int);
 bool Script_ShowSPECIALMenu()
 {
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QSPECIALMenu(), 1);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QSPECIALMenu(), UIMT_SHOW);
     return true;
 }
 }   // namespace ns_Script_ShowSPECIALMenu
@@ -10945,7 +10954,7 @@ bool Script_ResetDialogueFlags(const SCRIPT_PARAMETER* apParameters, const char*
     {
         MobIterOperator mobDialogueFlagResetter;
         mobDialogueFlagResetter.vtable = &Script_ResetDialogueFlags_MobDialogueFlagResetter_vftable;
-        mobDialogueFlagResetter.eType = 0;
+        mobDialogueFlagResetter.eType = PROCESS_TYPE_HIGH;
         ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, &mobDialogueFlagResetter);
     }
     PlayerCharacter_ResetPlayerGreetFlag(pPlayer_2);
@@ -11466,9 +11475,9 @@ process:
             handleBits = (int)handle.iBits;
         }
         data->hPickRef_iBits = handleBits;
-        data->Type = 2;
+        data->Type = ::ConsoleData::BatchFile;
         void* messageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage_ConsoleData(messageQueue, InterfaceStrings_QConsole(), 0, &pdata);
+        UIMessageQueue_AddMessage_ConsoleData(messageQueue, InterfaceStrings_QConsole(), UIMT_UPDATE, &pdata);
         if (pdata.p != 0)
             pdata.p->vf0(1);
     }
@@ -11533,7 +11542,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 extern void BSTreeManager_SetTreeFlexibility(void*,TESObjectTREE*,float,unsigned);
 extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);
 // src: F03 command reference; target RTTI TESObjectTREE and TESBoundObject.
-bool Script_SetTreeTrunkFlexibility(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){float fvalue=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&fvalue))return false;if(apRefObject){TESObjectTREE* tree=dynamic_cast<TESObjectTREE*>(apRefObject->data_pObjectReference);if(tree)BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager,tree,fvalue,0);}return true;}
+bool Script_SetTreeTrunkFlexibility(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){float fvalue=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&fvalue))return false;if(apRefObject){TESObjectTREE* tree=dynamic_cast<TESObjectTREE*>(apRefObject->data_pObjectReference);if(tree)BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager,tree,fvalue,BSTreeManager::TREE_PART_TRUNK);}return true;}
 }   // namespace ns_Script_SetTreeTrunkFlexibility
 
 // @f4 0x1405270e0
@@ -11579,7 +11588,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 extern void BSTreeManager_SetTreeFlexibility(void*,TESObjectTREE*,float,unsigned);
 extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);
 // src: F03 command reference; target RTTI TESObjectTREE and TESBoundObject.
-bool Script_SetTreeBranchFlexibility(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){float fvalue=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&fvalue))return false;if(apRefObject){TESObjectTREE* tree=dynamic_cast<TESObjectTREE*>(apRefObject->data_pObjectReference);if(tree)BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager,tree,fvalue,1);}return true;}
+bool Script_SetTreeBranchFlexibility(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){float fvalue=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&fvalue))return false;if(apRefObject){TESObjectTREE* tree=dynamic_cast<TESObjectTREE*>(apRefObject->data_pObjectReference);if(tree)BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager,tree,fvalue,BSTreeManager::TREE_PART_BRANCH);}return true;}
 }   // namespace ns_Script_SetTreeBranchFlexibility
 
 // @f4 0x140527190
@@ -11847,7 +11856,7 @@ bool Script_SetTreeLeafFlexibility(const ScriptParameters* apParameters, const u
         TreeInstance* instance = apRefObject->dispatch->getTreeInstance(apRefObject);
         if (tree)
         {
-            BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, tree, fvalue, 2);
+            BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, tree, fvalue, BSTreeManager::TREE_PART_LEAF);
             memcpy(&instance->minimumValue, &tree->minimumValue, sizeof(float));
             memcpy(&instance->maximumValue, &tree->maximumValue, sizeof(float));
         }
@@ -16056,7 +16065,7 @@ bool Cmd_GetHelloorGreeting_Execute(const SCRIPT_PARAMETER* apParameters, const 
     }
     TESTopicInfo* greeting;
     if (refObject == TESObjectREFR_pPlayerRefr && actor) {
-        greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 0x76, pPlayer_2, actor, NULL, NULL, NULL);
+        greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, actor, NULL, NULL, NULL);
     } else {
         greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(refObject);
     }

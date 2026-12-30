@@ -27,6 +27,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSLocation.h"
 #include "types/PackageLocation.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140726450
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
@@ -2029,7 +2030,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int PackageLocation_lambda_90df34cf_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageLocation_lambda_90df34cf_operator_call
 
@@ -2042,7 +2043,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int PackageLocation_lambda_7776a817_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageLocation_lambda_7776a817_operator_call
 
@@ -2207,7 +2208,7 @@ int PackageLocation_lambda_fc19cf8f_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageLocation_lambda_fc19cf8f_operator_call
 
@@ -2219,7 +2220,7 @@ int PackageLocation_lambda_0d38383c_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageLocation_lambda_0d38383c_operator_call
 
@@ -2240,7 +2241,7 @@ int PackageLocation_lambda_5be484ed_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageLocation_lambda_5be484ed_operator_call
 

@@ -1,3 +1,4 @@
+#include "enums/CALENDAR_MONTH.h"
 /* libpng 1.5.13 png.c: png_convert_to_rfc1123 */
 typedef unsigned short png_uint_16;
 typedef unsigned int png_uint_32;
@@ -51,7 +52,7 @@ png_const_charp png_convert_to_rfc1123(png_structp png_ptr,
       return (NULL);
 
    if (ptime->year > 9999 /* RFC1123 limitation */ ||
-       ptime->month == 0    ||  ptime->month > 12  ||
+       ptime->month == MONTH_NONE    ||  ptime->month > MONTH_DECEMBER  ||
        ptime->day   == 0    ||  ptime->day   > 31  ||
        ptime->hour  > 23    ||  ptime->minute > 59 ||
        ptime->second > 60)

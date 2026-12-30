@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "types/ButtonEvent.h"
 #include "types/InputEvent.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bca740
 namespace ns_TerminalMenu_HandleEvent {
@@ -110,7 +111,7 @@ retry:
 finish:
     void* target = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* handle = InterfaceStrings_QTerminalMenu();
-    UIMessageQueue_AddMessage(target, handle, 3);
+    UIMessageQueue_AddMessage(target, handle, UIMT_HIDE);
 }
 }   // namespace ns_TerminalMenu_HandleEvent
 

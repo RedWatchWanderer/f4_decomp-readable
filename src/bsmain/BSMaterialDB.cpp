@@ -25,6 +25,7 @@
 #include "shared/VolInt.h"
 #include "shared/RefPtr.h"
 #include "shared/RefObject.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141c9cb60
 namespace ns_BSMaterialDB_DBTraits_Destroy {
@@ -3696,7 +3697,7 @@ int BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(BSResource_E
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
-        return 1;
+        return ::BSResource::EC_NOT_EXIST;
 found:
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_BSShaderData(arResult, 0);
@@ -4804,7 +4805,7 @@ int BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(Container* 
         }
     }
     if (!item)
-        return 1;
+        return ::BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_BSShaderData(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BSMaterialDB(container, apNameText, item, arResult, aPriority, arUserArgs);

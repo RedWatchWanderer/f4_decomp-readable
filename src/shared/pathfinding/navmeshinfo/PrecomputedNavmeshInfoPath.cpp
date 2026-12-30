@@ -20,6 +20,7 @@
 #include "shared/QueueNode.h"
 #include "shared/ForEachReferenceFunc.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140754f70
 void BSPrecomputedNavmeshInfoPathMap_ctor();
@@ -1229,7 +1230,7 @@ int Functor::FindRoadMarkersFunctor_operator_call(TESObjectREFR* apReference)
                 *slot = apReference;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindRoadMarkersFunctor_operator_call
 #pragma pop_macro("LocalBSTObjectArenaScrapAlloc")

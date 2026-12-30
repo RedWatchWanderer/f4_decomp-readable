@@ -16,6 +16,7 @@
 #include "shared/Form.h"
 #include "types/TESFaction.h"
 #include "TESForm.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1413e9df0
 namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
@@ -59,7 +60,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSTESFactionBindings_lambda_51b7987e_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_51b7987e_operator_call
 
@@ -72,7 +73,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSTESFactionBindings_lambda_a9e6a75a_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_a9e6a75a_operator_call
 
@@ -1577,7 +1578,7 @@ int BGSTESFactionBindings_lambda_0814f81a_operator_call(const EntryFilter* self,
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_0814f81a_operator_call
 
@@ -1589,7 +1590,7 @@ int BGSTESFactionBindings_lambda_f5fcbb33_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_f5fcbb33_operator_call
 

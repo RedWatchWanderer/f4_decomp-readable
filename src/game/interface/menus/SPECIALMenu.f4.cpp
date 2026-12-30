@@ -22,6 +22,7 @@
 #include "TESObjectREFR.h"
 #include "types/NiNode.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140bb8780
 namespace ns_SPECIALMenu_ctor {
@@ -317,7 +318,7 @@ public:
 class SPECIALMenu : public GameMenuBase {
 public:
     __forceinline virtual ~SPECIALMenu() {
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
         BSSoundHandle_Stop(reinterpret_cast<MenuTimer*>(&timer));
         SendHUDMessage_PopHudMode(HUDMode_QSpecialMode());
         texture.Clear();

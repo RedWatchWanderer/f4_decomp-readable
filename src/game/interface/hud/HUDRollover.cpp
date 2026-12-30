@@ -26,6 +26,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/ShowRolloverParameters.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140ab19d0
 namespace ns_HUDRollover_ShowRollover {
@@ -3585,7 +3586,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverStateEvent(void* source, 
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverStateEvent
 

@@ -24,6 +24,8 @@
 #include "Actor.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSConstructibleObject.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/QUEST_OBJECTIVE_STATE.h"
 
 // @f4 0x140d65af0
 namespace ns_TESTrackedEvents_lambda_3917b636_operator_call {
@@ -3393,7 +3395,7 @@ struct Incrementer
 int MiscStatIncrementer_AssaultCrime_Event_ProcessEvent(Incrementer* self)
 {
     MiscStatManager_Increment(self->stats, self->amount);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_AssaultCrime_Event_ProcessEvent
 
@@ -3411,7 +3413,7 @@ int MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent(Object* apObject)
 {
     uint32_t value = apObject->field10;
     MiscStatManager_Increment(apObject->field8, value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent
 
@@ -3429,7 +3431,7 @@ int MiscStatIncrementer_CorpseEaten_Event_ProcessEvent(Object* apObject)
 {
     uint32_t value = apObject->field10;
     MiscStatManager_Increment(apObject->field8, value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_CorpseEaten_Event_ProcessEvent
 
@@ -3447,7 +3449,7 @@ int MiscStatIncrementer_InvestmentMade_Event_ProcessEvent(Object* apObject)
 {
     uint32_t value = apObject->field10;
     MiscStatManager_Increment(apObject->field8, value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_InvestmentMade_Event_ProcessEvent
 
@@ -3465,7 +3467,7 @@ int MiscStatIncrementer_LocationCleared_Event_ProcessEvent(Object* apObject)
 {
     uint32_t value = apObject->field10;
     MiscStatManager_Increment(apObject->field8, value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_LocationCleared_Event_ProcessEvent
 
@@ -3483,7 +3485,7 @@ int MiscStatIncrementer_LocksPicked_Event_ProcessEvent(Object* apObject)
 {
     uint32_t value = apObject->field10;
     MiscStatManager_Increment(apObject->field8, value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_LocksPicked_Event_ProcessEvent
 
@@ -3501,7 +3503,7 @@ int MiscStatIncrementer_MurderCrime_Event_ProcessEvent(Object* apObject)
 {
     uint32_t value = apObject->field10;
     MiscStatManager_Increment(apObject->field8, value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_MurderCrime_Event_ProcessEvent
 
@@ -3519,7 +3521,7 @@ int MiscStatIncrementer_RicochetHit_Event_ProcessEvent(Object* apObject)
 {
     uint32_t value = apObject->field10;
     MiscStatManager_Increment(apObject->field8, value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_RicochetHit_Event_ProcessEvent
 
@@ -3537,7 +3539,7 @@ int MiscStatIncrementer_SandmanKill_Event_ProcessEvent(Object* apObject)
 {
     uint32_t value = apObject->field10;
     MiscStatManager_Increment(apObject->field8, value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_SandmanKill_Event_ProcessEvent
 
@@ -3769,7 +3771,7 @@ int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_Proce
             MiscStatManager::Increment(TESTrackedEvents_strFoodEaten, true);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ActorItemEquippedToMiscStatHandler_ProcessEvent
 
@@ -3901,7 +3903,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
     } else {
         v11 = self;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ActorKillToMiscStatHandler_ProcessEvent
 
@@ -3943,7 +3945,7 @@ __int64 BookReadToMiscStatHandler_ProcessEvent(void* self, const Event* arEvt, v
         if (book->keywordFormBase.HasKeyword(keyword, nullptr))
             MiscStatManager_Increment((__int64)TESTrackedEvents_strSkillBooksRead, 1);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BookReadToMiscStatHandler_ProcessEvent
 
@@ -3975,7 +3977,7 @@ extern "C" int CriticalHitToMiscStatHandler_ProcessEvent(Cls* self, Cls* arEvt)
             }
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_CriticalHitToMiscStatHandler_ProcessEvent
 
@@ -3995,11 +3997,11 @@ uint32_t DaysPassedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t arEvt)
     const uint64_t value3 = pPlayer_2;
     const uint64_t callResult2 = PlayerCharacter_GetDifficultyLevel(value3);
     if (static_cast<uint32_t>(callResult2) != 6) {
-        return 0;
+        return Continue;
     }
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arEvt);
     MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strDaysSurvived), value5, 1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_DaysPassedToMiscStatHandler_ProcessEvent
 
@@ -4027,7 +4029,7 @@ uint32_t DisarmedToMiscStatHandler::ProcessEvent(const Event* arEvt) {
     if (arEvt->pAttacker && arEvt->pAttacker == TESObjectREFR_pPlayerRefr) {
         MiscStatManager_Increment(&TESTrackedEvents_strWeaponsDisarmed, true);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_DisarmedToMiscStatHandler_ProcessEvent
 
@@ -4055,7 +4057,7 @@ int32_t MiscStatManager_Increment(ResourceRegistration* registration, bool notif
 int32_t FusionCoreConsumedToMiscStatHandler_ProcessEvent()
 {
     MiscStatManager_Increment(&TESTrackedEvents_strFusionCoresConsumed, true);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_FusionCoreConsumedToMiscStatHandler_ProcessEvent
 
@@ -4067,7 +4069,7 @@ void MiscStatManager_Increment(void*, unsigned char);
 int FusionCoreEjectedToMiscStatHandler_ProcessEvent()
 {
     MiscStatManager_Increment(TESTrackedEvents_strCoresEjected, 1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_FusionCoreEjectedToMiscStatHandler_ProcessEvent
 
@@ -4083,7 +4085,7 @@ extern "C" int32_t HarvestToMiscStatHandler_ProcessEvent(void* self, uint8_t* ar
     if (p != nullptr && p == TESObjectREFR_pPlayerRefr && *reinterpret_cast<void**>(arEvt) != nullptr) {
         MiscStatManager_Increment(&TESTrackedEvents_strPlantsHarvested, 1);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HarvestToMiscStatHandler_ProcessEvent
 
@@ -4116,7 +4118,7 @@ int HoursPassedToMiscStatHandler::HoursPassedToMiscStatHandler_ProcessEvent(cons
         MiscStatManager_Increment(&TESTrackedEvents_strHoursSlept, true);
     else
         MiscStatManager_Increment(&TESTrackedEvents_strHoursWaiting, true);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HoursPassedToMiscStatHandler_ProcessEvent
 
@@ -4141,7 +4143,7 @@ uint32_t InventoryKillStatHandler_ProcessEvent(EventSink*, const SourceEvent& ar
 {
     if (arEvent.source == pPlayer_2)
         MiscStatManager_ModVal(&TESTrackedEvents_strPantsExploded, 1, true);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_InventoryKillStatHandler_ProcessEvent
 
@@ -4182,7 +4184,7 @@ uint32_t InventoryToMiscStatHandler_ProcessEvent(DamageSink* sink, const CountCh
             MiscStatManager_ModVal(TESTrackedEvents_strCapsFound, arEvt->iNewCount - arEvt->iOldCount, true);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_InventoryToMiscStatHandler_ProcessEvent
 
@@ -4297,7 +4299,7 @@ __int64 ItemCraftedToMiscStatHandler_ProcessEvent(void* self, const Event* arEvt
                 if (formAsKeywordForm->keywordFormBase.HasKeyword(keyword, nullptr))
                 {
                     MiscStatManager_Increment(TESTrackedEvents_strItemsCraftedDLC03, true); // strItemsCraftedDLC03
-                    return 0;
+                    return Continue;
                 }
 
                 // NukaColaRecipe
@@ -4310,7 +4312,7 @@ __int64 ItemCraftedToMiscStatHandler_ProcessEvent(void* self, const Event* arEvt
         }
     }
 
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ItemCraftedToMiscStatHandler_ProcessEvent
 
@@ -4322,7 +4324,7 @@ void MiscStatManager_Increment(void*, unsigned char);
 int ItemPlacedToMiscStatHandler_ProcessEvent()
 {
     MiscStatManager_Increment(TESTrackedEvents_strObjectsBuilt, 1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ItemPlacedToMiscStatHandler_ProcessEvent
 
@@ -4334,7 +4336,7 @@ void MiscStatManager_Increment(void*, unsigned char);
 int ItemScrappedToMiscStatHandler_ProcessEvent()
 {
     MiscStatManager_Increment(TESTrackedEvents_strItemsScrapped, 1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ItemScrappedToMiscStatHandler_ProcessEvent
 
@@ -4362,7 +4364,7 @@ uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t
             }
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ItemsPickpocketedToMiscStatHandler_ProcessEvent
 
@@ -4391,7 +4393,7 @@ struct ItemsStolenToMiscStatHandler
 uint32_t ItemsStolenToMiscStatHandler::ItemsStolenToMiscStatHandler_ProcessEvent(const Event& arEvt, void* a_source)
 {
 	TESTrackedEvents_strItemsStolen.MiscStatManager_ModVal(arEvt.uiNumStolen, true);
-	return 0;
+	return Continue;
 }
 }   // namespace ns_ItemsStolenToMiscStatHandler_ProcessEvent
 
@@ -4405,7 +4407,7 @@ uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t self, uint64_t arEvent)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
     MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strJunkCollected), value1, 1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_JunkItemFoundStatHandler_ProcessEvent
 
@@ -4513,7 +4515,7 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
             sub->vf1();
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_LocationDiscoveryMiscStatHandler_ProcessEvent
 
@@ -4525,7 +4527,7 @@ void MiscStatManager_Increment(void*, unsigned char);
 int MineDisarmedToMiscStatHandler_ProcessEvent()
 {
     MiscStatManager_Increment(TESTrackedEvents_strMinesDisarmed, 1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MineDisarmedToMiscStatHandler_ProcessEvent
 
@@ -4585,16 +4587,16 @@ int ObjectiveStateToMiscStatHandler_ProcessEvent(void* self, Event* arEvt)
 {
     BGSQuestObjective* who = arEvt->pObj;
     if ((who->flags & 2) > 0)
-        return 0;
+        return Continue;
     if (arEvt->ePrevState == arEvt->eNewState)
-        return 0;
-    if (arEvt->eNewState != 3)
-        return 0;
+        return Continue;
+    if (arEvt->eNewState != QOS_COMPLETED_DISPLAYED)
+        return Continue;
     if (((SubjectForm*)who->pOwnerQuest)->type != 6)
-        return 0;
+        return Continue;
 
     MiscStatManager_Increment(TESTrackedEvents_strMiscObjectivesCompleted, true);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ObjectiveStateToMiscStatHandler_ProcessEvent
 
@@ -4608,7 +4610,7 @@ extern "C" int32_t PlayerAddictedToMiscStatHandler_ProcessEvent(void* self, void
     if (*reinterpret_cast<void**>(arEvt) != nullptr) {
         MiscStatManager_Increment(&TESTrackedEvents_strTimesAddicted, 1);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerAddictedToMiscStatHandler_ProcessEvent
 
@@ -4691,7 +4693,7 @@ int QuestStatusToMiscStatHandler::ProcessEvent(Event* arg)
             MiscStatManager_Increment(&name, true);
         MiscStatManager_Increment(&TESTrackedEvents_strQuestsCompleted, true);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_QuestStatusToMiscStatHandler_ProcessEvent
 
@@ -4703,7 +4705,7 @@ void MiscStatManager_Increment(void*, unsigned char);
 int SpeechChallengeSucceededStatHandler_ProcessEvent()
 {
     MiscStatManager_Increment(TESTrackedEvents_strSpeechSuccesses, 1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_SpeechChallengeSucceededStatHandler_ProcessEvent
 
@@ -4715,7 +4717,7 @@ void MiscStatManager_Increment(void*, unsigned char);
 int TerminalsHackedToMiscStatHandler_ProcessEvent()
 {
     MiscStatManager_Increment(TESTrackedEvents_strComputersHacked, 1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_TerminalsHackedToMiscStatHandler_ProcessEvent
 
@@ -4731,7 +4733,7 @@ extern "C" int32_t TrespassToMiscStatHandler_ProcessEvent(void* self, void* arEv
     if (p != nullptr && p == TESObjectREFR_pPlayerRefr) {
         MiscStatManager_Increment(&TESTrackedEvents_strTrespasses, 1);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_TrespassToMiscStatHandler_ProcessEvent
 

@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "fields/hkbDelayedModifier.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ececd0
 namespace ns_hkbDelayedModifier_ctor {
@@ -29,7 +30,7 @@ void hkbModifierWrapper_ctor_hkbNodeType(void*, int);
 
 void* hkbDelayedModifier_ctor(hkbDelayedModifier* apArg1)
 {
-    hkbModifierWrapper_ctor_hkbNodeType(apArg1, 0x48);
+    hkbModifierWrapper_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_DELAYED_MODIFIER);
     apArg1->m0 = hkbDelayedModifier_vftable;
     apArg1->m60 = 0;
     apArg1->m_secondsElapsed = 0;

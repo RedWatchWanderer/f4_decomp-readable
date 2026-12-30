@@ -22,6 +22,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/PathingStreamLoadGame.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140f3fa20
 namespace ns_PathingStreamLoadGame_ctor {
@@ -62,7 +63,7 @@ int PathingStreamLoadGame_GetType()
 {
     if (icrc_PathingStreamSaveLoadGame == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame, "PathingStreamLoadGame", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame, "PathingStreamLoadGame", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingStreamSaveLoadGame;
 }
@@ -77,7 +78,7 @@ int PathingStreamLoadGame_GetClassType()
 {
     if (icrc_PathingStreamSaveLoadGame == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame, "PathingStreamLoadGame", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame, "PathingStreamLoadGame", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingStreamSaveLoadGame;
 }
@@ -450,7 +451,7 @@ int PathingStreamSaveGame_GetType()
 {
     if (icrc_PathingStreamSaveLoadGame_2 == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame_2, "PathingStreamSaveGame", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame_2, "PathingStreamSaveGame", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingStreamSaveLoadGame_2;
 }
@@ -464,7 +465,7 @@ int PathingStreamSaveGame_GetClassType()
 {
     if (icrc_PathingStreamSaveLoadGame_2 == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame_2, "PathingStreamSaveGame", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame_2, "PathingStreamSaveGame", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingStreamSaveLoadGame_2;
 }

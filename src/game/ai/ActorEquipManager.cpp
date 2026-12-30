@@ -33,6 +33,8 @@
 #include "types/ExtraDataList.h"
 #include "types/EquippedItem.h"
 #include "types/ObjectEquipParams.h"
+#include "enums/BSContainer.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140e1b9b0
 namespace ns_ActorEquipManager_lambda_3917b636_operator_call {
@@ -915,7 +917,7 @@ uint64_t ActorEquipManager_GetDesiredUnequipSlot(uint64_t self, uint64_t apEquip
             const uint64_t callResult1 = Actor_GetSelectedSpellPower(apEquipper);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arItem);
             if (!(callResult1 != value4)) {
-                const uint64_t callResult2 = Actor_GetMagicEquipSlot(apEquipper, 2);
+                const uint64_t callResult2 = Actor_GetMagicEquipSlot(apEquipper, MagicSystem::OTHER);
                 return callResult2;
             }
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apEquipper + 0x300);
@@ -1183,7 +1185,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ActorEquipManager_lambda_78001456_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_78001456_operator_call
 
@@ -1212,10 +1214,10 @@ uint64_t ActorEquipManager_lambda_cc268e97_operator_call(uint64_t *self,int64_t 
     uint = (char)(BGSInventoryItem_IsEquipped_uint((uint64_t)(arInventoryItem),(uint64_t)(0)));
     if (uint != '\0') {
       (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)self[1] + 0x390)))((uint64_t)(*(int64_t **)self[1]), (uint64_t)(*(uint64_t *)*self), (uint64_t)(*(uint8_t *)self[2]));
-      return 0;
+      return BSContainer::Stop;
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_cc268e97_operator_call
 
@@ -1362,7 +1364,7 @@ unsigned int ActorEquipManager_lambda_919b325d_operator_call(Object* apThis)
 	Type2_28* p282 = apThis->p28;
 	unsigned __int64 r0 = BGSEquipSlot_GetBaseSlot(apThis->p20->u0);
 	ActorEquipManager_UnequipObject(apThis->u0, apThis->p8->u0, apThis->u10, apThis->p18->u0, r0, 0xffffffff, (unsigned char)p282->u0, 0, 1, 0, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_919b325d_operator_call
 
@@ -1744,7 +1746,7 @@ int ActorEquipManager_lambda_b97f6098_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_b97f6098_operator_call
 
@@ -1756,7 +1758,7 @@ int ActorEquipManager_lambda_c0685737_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_c0685737_operator_call
 
@@ -1831,7 +1833,7 @@ void PlayerCharacter_AddLastOneHandItem(void*);
 int ActorEquipManager_lambda_1b1d7206_operator_call()
 {
     PlayerCharacter_AddLastOneHandItem(pPlayer_2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_1b1d7206_operator_call
 
@@ -1843,7 +1845,7 @@ void PlayerCharacter_AddLastOneHandItem(void*, void*);
 int ActorEquipManager_lambda_1b1d7206_helper_func_cdecl(void* arEquippedItem)
 {
     PlayerCharacter_AddLastOneHandItem(pPlayer_2, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_1b1d7206_helper_func_cdecl
 
@@ -2101,7 +2103,7 @@ void PlayerCharacter_AddLastOneHandItem(void*, void*);
 int ActorEquipManager_lambda_59e4fc32_helper_func_cdecl(void* arEquippedItem)
 {
     PlayerCharacter_AddLastOneHandItem(pPlayer_2, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_59e4fc32_helper_func_cdecl
 
@@ -2113,7 +2115,7 @@ int ActorEquipManager_lambda_66e60d31_operator_call(void** self, void* arItem) {
     if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
         return UnequipFormTypeFunctor_operator_call(*self, arItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_66e60d31_operator_call
 
@@ -2189,7 +2191,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_1b1d7206(ScrapArr
     EquippedItem* last = arr->end();
     for (; it != last; ++it)
         pPlayer_2->AddLastOneHandItem(*it);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_1b1d7206
 
@@ -2327,7 +2329,7 @@ int Array::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(c
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598
 
@@ -2376,7 +2378,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_59e4fc32(ItemList
     Item* last = list->end();
     for (; it != last; ++it)
         PlayerCharacter_AddLastOneHandItem(pPlayer_2, it);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_59e4fc32
 
@@ -2861,7 +2863,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -3316,7 +3318,7 @@ int BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d(uint32_t* flags
             ActorEquipManager_UnequipObject(arFunctor->target, *arFunctor->second, arFunctor->third, *arFunctor->count, item, -1, *mode, 0, 1, 0, 0);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d
 

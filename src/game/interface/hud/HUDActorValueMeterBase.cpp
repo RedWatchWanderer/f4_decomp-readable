@@ -14,6 +14,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "enums/HUDDataClass.h"
 
 // @f4 0x140a0d990
 namespace ns_HUDActorValueMeterBase_lambda_3917b636_operator_call {
@@ -284,7 +285,7 @@ protected:
 bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
 {
     bool r = HUDMeter::ProcessHUDMessage(arHUDDataBase);
-    if (!r && arHUDDataBase.eClassType == 1)
+    if (!r && arHUDDataBase.eClassType == HUD_DATA)
     {
         FormLike* f = GetForm();
         unsigned int val = arHUDDataBase.m_value;

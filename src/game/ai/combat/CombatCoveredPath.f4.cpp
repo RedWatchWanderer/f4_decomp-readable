@@ -57,6 +57,7 @@
 #include "types/CombatCoveredPathParameters.h"
 #include "types/BSNavmesh.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1408ab830
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -1720,7 +1721,7 @@ public:
         {
             unsigned int auiClassType = 0;
             CombatPathingRequestCovered_GetClassType_local_static_guard |= 1u;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestCovered, 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestCovered, BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingRequestCovered_GetClassType_uiclassType = auiClassType;
         }
 

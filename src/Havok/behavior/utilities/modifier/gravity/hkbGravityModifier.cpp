@@ -13,6 +13,7 @@
 #include "shared/hkObj.h"
 #include "hkbContext.h"
 #include "types/hkbNodeInfo.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141f50b40
 namespace ns_hkbGravityModifier_ctor {
@@ -38,7 +39,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbGravityModifier_ctor(hkbGravityModifier* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0x67);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_OTHER_MODIFIER);
     apArg1->m50 = 1;
     apArg1->m0 = hkbGravityModifier_vftable;
     apArg1->m60 = g_vectorfConstants_2_m128_f32_0;

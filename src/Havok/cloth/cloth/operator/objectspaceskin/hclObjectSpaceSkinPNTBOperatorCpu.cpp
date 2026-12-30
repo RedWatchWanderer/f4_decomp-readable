@@ -12,6 +12,7 @@
 #include "shared/Worker.h"
 #include "types/hclVectorBuffer.h"
 #include "types/hclTransformSet.h"
+#include "enums/hclOperatorType.h"
 
 // @f4 0x141e9e380
 namespace ns_hclObjectSpaceSkinPNTBOperator_ctor_hclObjectSpaceSkinPNTBOperatorCpu {
@@ -75,7 +76,7 @@ struct hclObjectSpaceSkinPNTBOperator
 // hclObjectSpaceSkinPNTBOperator::hclObjectSpaceSkinPNTBOperator  // src: PDB 1.10.155
 hclObjectSpaceSkinPNTBOperator* hclObjectSpaceSkinPNTBOperator_ctor(hclObjectSpaceSkinPNTBOperator* apThis)
 {
-    hclObjectSpaceSkinOperator_ctor(apThis, 0x19);
+    hclObjectSpaceSkinOperator_ctor(apThis, HCL_OPERATOR_OBJECTSPACE_SKIN_PNTB);
     apThis->__vftable = hclObjectSpaceSkinPNTBOperator_vftable;
     apThis->m_localPNTBs.Init();
     apThis->m_localUnpackedPNTBs.Init();

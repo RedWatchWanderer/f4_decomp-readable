@@ -8,6 +8,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "types/BSPathingSpace.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x14077ba80
 struct RC { unsigned int rc; RC() : rc(0) {} };
@@ -102,7 +103,7 @@ extern "C" void BSCRC32_GenerateCRC_char_ForceCaseMode(int* out, const char* nam
 int PathingSpace_GetType(int unused)
 {
     int value = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&value, "PathingSpace", 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&value, "PathingSpace", BSCRC32::FORCE_CASE_NONE, 0);
     return value;
 }
 }   // namespace ns_PathingSpace_GetType
@@ -117,7 +118,7 @@ uint32_t PathingSpace_GetClassType()
 {
     uint32_t icrc;
     icrc = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>(str_PathingSpace), 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>(str_PathingSpace), BSCRC32::FORCE_CASE_NONE, 0);
     const uint32_t value3 = icrc;
     return value3;
 }

@@ -184,7 +184,7 @@ bool Main_InitStartCell(TESObjectCELL*& apOutStartCell)
         int iy = atoi(sStartingCellY_uValue_str);
         TESWorldSpace* world = static_cast<TESWorldSpace*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetFormOfTypeAtIndex(0x4a, 0));
         FindStartingWorld func = {world, sStartingWorld_uValue_str};
-        TESDataHandler_ForEachFormOfType_FindStartingWorld(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x4a, func);
+        TESDataHandler_ForEachFormOfType_FindStartingWorld(BSTSingletonSDMBase_pinstanceS_TESDataHandler, WRLD_ID, func);
         if (world) {
             apOutStartCell = world->LoadCell(ix, iy);
             if (!apOutStartCell) {

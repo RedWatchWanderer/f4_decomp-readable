@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -40,7 +41,7 @@ bool Actor::ReserveFurniture(TESObjectREFR* apFurniture)
             && AIProcess_CalculateFurnitureEntryPointandAnimation(pCurrentProcess, *this, false)) {
             bResult = TESObjectREFR_SetMarkerReserved(apFurniture, AIProcess_GetFurnitureIndex(pCurrentProcess), this, true, false);
             if (!bResult)
-                AIProcess_ClearFurniture(pCurrentProcess, *this, 9);
+                AIProcess_ClearFurniture(pCurrentProcess, *this, SIT_SLEEP_COUNT);
         }
     }
     return bResult;

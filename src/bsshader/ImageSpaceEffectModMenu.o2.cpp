@@ -10,6 +10,7 @@
 #include "shared/Shader.h"
 #include "types/ImageSpaceEffectModMenu.h"
 #include "types/MemoryManager.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142890090
 namespace ns_ImageSpaceEffectModMenu_ctor {
@@ -244,29 +245,29 @@ void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceMa
     ImageSpaceEffect_SetEffectCount(effect, 2);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->targets, 6);
     {
-        ImageSpaceEffect_SetTexture(effect, 2, new ImageSpaceTexture, 0);
+        ImageSpaceEffect_SetTexture(effect, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceTexture* target = effect->targets.entries[2];
         ImageSpaceTexture_SetTextureRenderTarget(target, 15);
-        ImageSpaceTexture_SetClampMode(target, 0);
+        ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 3, new ImageSpaceTexture, 0);
+        ImageSpaceEffect_SetTexture(effect, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceTexture* target = effect->targets.entries[3];
         ImageSpaceTexture_SetTextureRenderTarget(target, 27);
-        ImageSpaceTexture_SetClampMode(target, 0);
+        ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 4, new ImageSpaceTexture, 0);
+        ImageSpaceEffect_SetTexture(effect, 4, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceTexture* target = effect->targets.entries[4];
         ImageSpaceTexture_SetTextureRenderTarget(target, 37);
-        ImageSpaceTexture_SetClampMode(target, 0);
+        ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 5, new ImageSpaceTexture, 0);
+        ImageSpaceEffect_SetTexture(effect, 5, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceTexture* target = effect->targets.entries[5];
         ImageSpaceTexture_SetTextureRenderTarget(target, 52);
-        ImageSpaceTexture_SetClampMode(target, 0);
-        ImageSpaceTexture_SetFilterMode(target, 1);
+        ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     }
     {
         ShaderPass* pass = NewShaderPass();
@@ -274,7 +275,7 @@ void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceMa
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(0, pass);
-        ImageSpaceEffect_SetEffectInputs_4(effect, 0, 1, 2, 3, 4, 0, 0, 0, 0);
+        ImageSpaceEffect_SetEffectInputs_4(effect, 0, 1, 2, 3, 4, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceEffect_SetEffect(effect, 0, *shader, pass, 5);
     }
     {
@@ -283,7 +284,7 @@ void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceMa
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(1, pass);
-        ImageSpaceEffect_SetEffectInputs_5(effect, 1, 1, 2, 3, 4, 5, 0, 0, 0, 0, 0);
+        ImageSpaceEffect_SetEffectInputs_5(effect, 1, 1, 2, 3, 4, 5, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceEffect_SetEffect(effect, 1, *shader, pass, 0);
     }
 }

@@ -30,6 +30,7 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderFullScreenColor.h"
 #include "shared/NiTMallocInterface.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1427d9950
 namespace ns_ImageSpaceManager_ctor {
@@ -18337,16 +18338,16 @@ void Renderer::ApplyConstantGroupVSPS(ConstantGroup* apConstantGroupVS, Constant
 {
     CheckCurrentThread();
     RendererShadowState* pState = GetCurrentShadowState();
-    if (aeLevel >= 3 || apConstantGroupVS->pBuffer != pState->VSConstantBuffers[aeLevel])
+    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupVS->pBuffer != pState->VSConstantBuffers[aeLevel])
     {
         BSGraphics_pContext->VSSetConstantBuffers(aeLevel, 1, &apConstantGroupVS->pBuffer);
-        if (aeLevel < 3)
+        if (aeLevel < ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT)
             pState->VSConstantBuffers[aeLevel] = apConstantGroupVS->pBuffer;
     }
-    if (aeLevel >= 3 || apConstantGroupPS->pBuffer != pState->PSConstantBuffers[aeLevel])
+    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupPS->pBuffer != pState->PSConstantBuffers[aeLevel])
     {
         BSGraphics_pContext->PSSetConstantBuffers(aeLevel, 1, &apConstantGroupPS->pBuffer);
-        if (aeLevel < 3)
+        if (aeLevel < ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT)
             pState->PSConstantBuffers[aeLevel] = apConstantGroupPS->pBuffer;
     }
 }
@@ -18417,7 +18418,7 @@ void BSImagespaceShaderCopy_CopyRenderTarget(uint8_t* self, int32_t aDest, int32
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, aDest, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, aDest, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(BSGraphics_gRenderTargetManager);
     BSBatchRenderer_BeginPass(0, self);
     BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(BSGraphics_gRenderTargetManager, 0, aSrc, false);

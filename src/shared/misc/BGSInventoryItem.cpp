@@ -27,6 +27,7 @@
 #include "types/TESWeightForm.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSEquipSlot.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401a5530
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4406,7 +4407,7 @@ int BGSInventoryItem_lambda_5cf4822e_operator_call(Lambda* self, Stack* arStack)
         }
     }
 done:
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_lambda_5cf4822e_operator_call
 
@@ -4444,7 +4445,7 @@ uint32_t Lambda::BGSInventoryItem_lambda_2f6af06e_operator_call(unsigned int aSl
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(&array)),
         array.capacity, sizeof(const BGSEquipSlot*));
     new (array.data + index) const BGSEquipSlot*(slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_lambda_2f6af06e_operator_call
 
@@ -4487,7 +4488,7 @@ extern "C" int BGSInventoryItem_lambda_efad530c_operator_call(BGSInventoryItem_l
         result *= arStack->unk20;
     }
     *self->unk10 += result;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_lambda_efad530c_operator_call
 
@@ -5145,7 +5146,7 @@ int BGSInventoryItem::ForEachStack(const Functor& arFunctor) const
             stack = stack->spNext;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_efad530c
 
@@ -5367,7 +5368,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_GetWeightFunctor(GetWeightFu
             entry = entry->spNextStack;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_GetWeightFunctor
 
@@ -5733,7 +5734,7 @@ unsigned int GetValueFunctor_operator_call(Object* apThis, Arg1* arStack)
 	unsigned __int64 v1 = u182;
 	unsigned int formValue = TESValueForm_GetFormValue(apThis->u0, v1);
 	apThis->u8 = apThis->u8 + ((unsigned int)formValue * u202);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_GetValueFunctor_operator_call
 
@@ -5769,7 +5770,7 @@ int GetWeightFunctor_operator_call(Self* self, Some* arStack)
     float fn = (float)n;
     float acc = v * fn;
     self->m_f8 += acc;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GetWeightFunctor_operator_call
 

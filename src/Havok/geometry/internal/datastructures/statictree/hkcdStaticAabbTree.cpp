@@ -18,6 +18,7 @@
 #include "shared/SlotPair.h"
 #include "shared/ThreadData.h"
 #include "hkbGeneratorOutput.h"
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x141f3c8a0
 namespace ns_hkcdStaticAabbTree_ctor {
@@ -2679,18 +2680,18 @@ struct Wrapper
 
 void hkcdStaticTree_Tree_processLeaf_AabbOverlapsWithEarlyExitWrapper(Tree* tree, Wrapper* q, Query* leaf)
 {
-    if (q->active != 0)
+    if (q->active != NVAPI_INACTIVE)
     {
         NodeHolder* holder = q->unknown000;
         Codec3Axis6* node = leaf->unknown030;
         uint32_t key = ((uint32_t)node->value3 << 16) | node->value4;
         if (holder->unknown000->unknown008(key) != 0)
         {
-            q->active = 1;
+            q->active = NVAPI_ACTIVE;
             return;
         }
     }
-    q->active = 0;
+    q->active = NVAPI_INACTIVE;
 }
 }   // namespace ns_hkcdStaticTree_Tree_processLeaf_AabbOverlapsWithEarlyExitWrapper
 

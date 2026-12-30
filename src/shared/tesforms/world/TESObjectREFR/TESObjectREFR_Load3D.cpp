@@ -21,6 +21,8 @@
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSKeyword.h"
 #include "types/BSLight.h"
+#include "enums/ENUM_LOD_MULT.h"
+#include "types/BSShaderProperty.h"
 
 // The virtual slot labels, names of partial views, and local names for
 // base subobjects and register values are ours where the symbols omit them.
@@ -1237,7 +1239,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                         if (pInstanceExtra != nullptr)
                         {
                             BSModelDBArgs args;
-                            args.eLODFadeMult = 0;
+                            args.eLODFadeMult = LOD_MULT_NONE;
                             args.uiLoadLevel = 0;
                             args.bPrepareAfterLoad = true;
                             args.bFaceGenModel = false;
@@ -1264,7 +1266,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                         Actor_InitLightingPropertyPtr(pActor, sp3D);
                         // Q14: the actor cast is repeated for the flag test
                         if (!Actor::HasActorFlag(pActor, 9))
-                            BSShaderProperty_SetFlagRecurse(sp3D, 0x1C, true, false, 0x36);
+                            BSShaderProperty_SetFlagRecurse(sp3D, BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
                         if (pActor->pCurrentProcess != nullptr)
                         {
                             if (Actor_GetProcessLevel(pActor) == 0)
@@ -1308,7 +1310,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
         NavMeshObstacleManager_AddObstacleForReference((NavMeshObstacleManager *)BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, this);
 
     if (!GetOnLocalMap())
-        BSShaderProperty_SetFlagRecurse(sp3D, 0x32, true, false, 0x40);
+        BSShaderProperty_SetFlagRecurse(sp3D, BSShaderProperty::BSSP_FLAG_HIDE_ON_LOCAL_MAP, true, false, BSShaderProperty::BSSP_FLAG_COUNT);
 
     if (abBackgroundLoading)
     {

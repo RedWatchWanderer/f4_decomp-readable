@@ -15,6 +15,7 @@
 #include "shared/CountedList.h"
 #include "shared/RefObject.h"
 #include "shared/SortedRange.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141b88680
 namespace ns_BSResource_ICacheDriveOp_dtor {
@@ -1515,7 +1516,7 @@ extern "C" uint32_t BSResource_CacheDrive_DoTraversePrefix(CacheDrive* self, voi
             --count;
         } while (count != 0);
     }
-    return 0;
+    return BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_CacheDrive_DoTraversePrefix
 

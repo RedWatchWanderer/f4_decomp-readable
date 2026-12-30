@@ -6,6 +6,7 @@
 #include "shared/BSISoundDescriptor.h"
 #include "shared/BSAudioManager.h"
 #include "shared/BSAudio.h"
+#include "types/BGSKeyword.h"
 
 class ExtraDataList;
 class TESObjectCELL;
@@ -81,7 +82,7 @@ void ActorSounds::UpdateAwakeSound(Actor& arActor)
         if (base) {
             const CreatureSounds* sounds = base->GetEffectiveCreatureSounds();
             if (sounds && !GetLifeStateStopsAwakeSound(arActor, *sounds) && !GetFurnitureStopsAwakeSound(arActor)) {
-                const BGSKeyword* filter = ActorUtils_GetKeywordForType(arActor, 7);
+                const BGSKeyword* filter = ActorUtils_GetKeywordForType(arActor, BGSKeyword::AnimArchetype);
                 descriptor = CreatureSounds_PickCreatureSound(sounds, CreatureSounds_QAwakeTag(), filter);
                 descriptorID = descriptor ? descriptor->iFormID : 0;
             }

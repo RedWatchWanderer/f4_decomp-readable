@@ -14,6 +14,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "Setting.h"
 #include "types/bhkICharOrientationController.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141e168c0
 namespace ns_bhkQuadOrientationController_SetSizeImpl {
@@ -322,7 +323,7 @@ int bhkQuadOrientationController_lambda_39e30753_operator_call(StabilityPointVis
 			self->points->right.m_quad = pos.m_quad;
 		}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_bhkQuadOrientationController_lambda_39e30753_operator_call
 

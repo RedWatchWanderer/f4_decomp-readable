@@ -16,6 +16,7 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "types/TESPackage.h"
 #include "types/ActorPackageData.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 // @f4 0x140e21680
 namespace ns_ActorPackage_lambda_3917b636_operator_call {
@@ -446,7 +447,7 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
     TESPackage* package = pPackage;
     if (package != nullptr) {
-        if (package->ePROCEDURE_TYPE == -1)
+        if (package->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_NONE)
             TESPackage_CalculateProcedureType(package, nullptr);
         int procedureCount = Procedure_GetProcedureCount(pPackage->ePROCEDURE_TYPE);
         if (iCurrentProcedureIndex >= procedureCount)

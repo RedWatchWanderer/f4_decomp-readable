@@ -42,6 +42,8 @@
 #include "types/FORM.h"
 #include "types/FILE_HEADER.h"
 #include "types/FORM_GROUP.h"
+#include "enums/BSContainer.h"
+#include "enums/TES_RETURN_CODE.h"
 
 // @f4 0x14012d650
 namespace ns_TESPageCache_ctor {
@@ -2013,7 +2015,7 @@ bool __fastcall TESFile_GetNextForm(TESFile *tesFile)
     memset(&tesFile->m_currentform, 0, sizeof(tesFile->m_currentform));
     if (tesFile->m_currentform.form == 0 && TESFile_ReadFormHeader(tesFile))
     {
-        tesFile->m_currentchunkID = 0;
+        tesFile->m_currentchunkID = NO_CHUNK;
         tesFile->m_actualChunkSize = 0;
         TESFile_ReadChunkHeader(tesFile);
     }
@@ -2326,7 +2328,7 @@ unsigned int TESFile::TESFile_GetFormAtOffset(unsigned int offset)
 {
     this->m_pFile->unk38(offset, NiFile_ms_iSeekSet);
     if (!TESFile_ReadFormHeader(this)) {
-        return 0;
+        return NO_FORM;
     }
     return TESForm_GetFormTypeFromFormString(this->m_currentform_form);
 }
@@ -2489,7 +2491,7 @@ struct TESFile
 uint32_t TESFile::TESFile_GetTESChunk()
 {
     if (currentChunk.tag == 0 && !TESFile_ReadChunkHeader(this))
-        return 0;
+        return NO_CHUNK;
 
     return currentChunk.tag;
 }
@@ -3162,7 +3164,7 @@ TES_RETURN_CODE TESFile::AddChunk(CHUNK_ID aChunkID, void* apData, unsigned int 
 
     // Chunks > 0xFFFF bytes emit an 'XXXX' (0x58585858) 4-byte size prefix first.
     if (aiSize > 0xFFFF) {
-        chunk.eChunkID = static_cast<CHUNK_ID>(0x58585858);
+        chunk.eChunkID = XXXX_ID;
         chunk.sSize = 4;
         m_savechunkoffset += 10;
         if (m_pFile->Write(&chunk, 6) < 6) {
@@ -4435,11 +4437,11 @@ int TESFile::TESFile_EasyWrite(void* ptr, uint32_t count)
         if (written < count) {
             _errno();
             m_lastError = 10;
-            return 10;
+            return TES_ERROR_WRITE_FAILURE;
         }
     }
     m_lastError = 0;
-    return 0;
+    return TES_ERROR_NONE;
 }
 }   // namespace ns_TESFile_EasyWrite
 
@@ -4799,7 +4801,7 @@ public:
 // src: PC_PDB_2019 0x140133010
 void TESFile::SetTypeForTransientFormID(uint32_t auiID, ENUM_FORM_ID aeType)
 {
-    if (aeType == 0)
+    if (aeType == NO_FORM)
         TESFile_TransientFormTypeMap_at_8.Remove(auiID);
     else
         TESFile_TransientFormTypeMap_at_8.SetAt(auiID, aeType);
@@ -4938,7 +4940,7 @@ int32_t TESFile_lambda_27b39169_operator_call(void* map, void* key, Object* apFi
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apFile, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFile_lambda_27b39169_operator_call
 
@@ -4961,7 +4963,7 @@ int TESFile_lambda_27b39169_helper_func_cdecl(void* apArg1, void* apFile)
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apFile, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFile_lambda_27b39169_helper_func_cdecl
 

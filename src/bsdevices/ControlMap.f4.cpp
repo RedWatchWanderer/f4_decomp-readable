@@ -15,6 +15,7 @@
 #include "Setting.h"
 #include "BSTSingletonSDM.h"
 #include "shared/NiBinaryStream.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x141b27a00
 namespace ns_ControlMap_SwitchGamepadBindings {
@@ -412,7 +413,7 @@ inline uint32_t SortedFind(const BSTArray<T, Allocator>& arArray, const Key& aKe
 void ControlMap::MapToUserEvent(InputEvent* apEvent)
 {
     nsControlMap_ContextArrayLock.LockForRead();
-    if (apEvent->eEventType == 5)
+    if (apEvent->eEventType == IET_DEVICE_CONNECT)
         bIgnoreKeyboardMouse = static_cast<DeviceConnectEvent*>(apEvent)->bConnected;
     if (apEvent->HasIDCode() && apEvent->QUserEvent() == BSShaderDataEmptyPath()) {
         IDEvent* pIDEvent = static_cast<IDEvent*>(apEvent);

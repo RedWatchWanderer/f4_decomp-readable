@@ -11,6 +11,7 @@
 #include "shared/Form.h"
 #include "types/TESRegionGrassObject.h"
 #include "types/TESLandTexture.h"
+#include "enums/REGION_OBJECT_ID.h"
 
 // @f4 0x140290d70
 namespace ns_TESRegionGrassObject_ctor {
@@ -256,7 +257,7 @@ class TESRegionGrassObject;
 
 unsigned int TESRegionGrassObject_GetID(const TESRegionGrassObject*)
 {
-    return 0x1u;
+    return REGION_OBJECT_GRASS_ID;
 }
 }   // namespace ns_TESRegionGrassObject_GetID
 

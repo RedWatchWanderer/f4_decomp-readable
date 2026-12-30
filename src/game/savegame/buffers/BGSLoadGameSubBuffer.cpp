@@ -27,6 +27,8 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSLoadGameSubBuffer.h"
 #include "types/BGSSaveLoadQueuedSubBufferMap.h"
+#include "enums/BSContainer.h"
+#include "enums/QUEUED_SUB_BUFFER_TYPE.h"
 
 // @f4 0x140d071c0
 namespace ns_BGSLoadGameSubBuffer_lambda_3917b636_operator_call {
@@ -638,9 +640,9 @@ void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(void*, int);
 
 void BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers()
 {
-    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(this, 0);
-    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(this, 1);
-    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(this, 2);
+    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(this, QUEUED_SUB_BUFFER_ANIMATION);
+    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(this, QUEUED_SUB_BUFFER_CHAR_CONTROLLER);
+    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(this, QUEUED_SUB_BUFFER_HAVOK_DATA);
 }
 
 
@@ -803,7 +805,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSLoadGameSubBuffer_lambda_d1e87784_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_lambda_d1e87784_operator_call
 
@@ -813,7 +815,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void *object);
 
 int BGSLoadGameSubBuffer_lambda_117e0635_operator_call(void *object) {
   BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*reinterpret_cast<void **>(object));
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_lambda_117e0635_operator_call
 
@@ -933,7 +935,7 @@ int BGSLoadGameSubBuffer_lambda_0eb4a25b_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_lambda_0eb4a25b_operator_call
 
@@ -944,7 +946,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apObject);
 int BGSLoadGameSubBuffer_lambda_94773b21_operator_call(void*** apppObject)
 {
 	BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**apppObject);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_lambda_94773b21_operator_call
 

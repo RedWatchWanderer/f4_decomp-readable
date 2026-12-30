@@ -22,6 +22,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSTArray_inst.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
+#include "enums/BSScript_ByteCode.h"
 
 // @f4 0x14278aa00
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -2120,7 +2122,7 @@ int BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Opcode
         } while (!BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->m20, value, &auiBitOffset, &apArg1->m8, &functor));
     }
     (&apArg1->m8)[0] += 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Opcode
 
@@ -2368,12 +2370,12 @@ int BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Argument(Holder* 
         BSFixedString_ctor(&name);
         BSScript_ByteCode_Argument_GetTypeName(value, &name);
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 
     BSScript_Internal_WritableStringTable_AddToStringTable(holder->target, &name);
     BSFixedString_dtor(&name);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Argument
 
@@ -2669,7 +2671,7 @@ uint32_t BSScriptUnlinkedTypes_lambda_aa2e6866_operator_call(void* self, void* k
         BSTScatterTableBase_dtor_UnlinkedTypes_Function(&table);
         ScrapDeallocateObject(apState);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_aa2e6866_operator_call
 
@@ -5225,7 +5227,7 @@ int BSContainer_ArrayElementDeleter_operator_call_PropertyGroupInfo(void* apArg1
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_PropertyGroupInfo
 
@@ -5248,7 +5250,7 @@ int BSContainer_ArrayElementDeleter_operator_call_StructOrderInfo(void* apArg1, 
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_StructOrderInfo
 
@@ -5281,7 +5283,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_ObjStruct(void* a, void* b, Ob
         }
         MemoryManager_Instance_cbuffer.Deallocate(apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_ObjStruct
 
@@ -5325,7 +5327,7 @@ int BSContainer_HashMapDeleter_operator_call_Property(void* aUnused1, void* aUnu
         apItem->m_s08.~BSFixedString();
         ScrapHeap_Deallocate(*(void**)((char*)apItem - 8), (BlockHeader*)((char*)apItem - 8));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_Property
 
@@ -6144,7 +6146,7 @@ void BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(Target* targ
 InstructionBuilder* BSScript_UnlinkedTypes_InstructionBuilder_scalar_deleting_dtor(InstructionBuilder* object, uint32_t flags)
 {
     if (!object->bAllArgsValid) {
-        object->eOpcode = 0;
+        object->eOpcode = BSScript::ByteCode::Noop;
         BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(object);
     }
 

@@ -92,6 +92,8 @@
 #include "types/BSPathingSolution.h"
 #include "types/CombatPathingSolution.h"
 #include "types/CombatPathUtilities.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1411f7700
 namespace ns_CombatPathUtilities_lambda_3917b636_operator_call {
@@ -159,9 +161,9 @@ uint32_t CombatPathUtilities_lambda_7bd23131_operator_call(NodeRef* a_this, Node
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatPathUtilities_lambda_7bd23131_operator_call
 
@@ -189,9 +191,9 @@ uint32_t CombatPathUtilities_lambda_32c8a2a2_operator_call(NodeRef* a_this, Node
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatPathUtilities_lambda_32c8a2a2_operator_call
 
@@ -1610,7 +1612,7 @@ extern "C" uint32_t CombatPathUtilities_GetGoalIndex(Cls* self)
             eax |= 1;
             uint32_t local = 0;
             CombatPathingRequestMultiGoal_GetClassType_local_static_guard = eax;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&local, "CombatPathingRequestMultiGoal", 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&local, "CombatPathingRequestMultiGoal", BSCRC32::FORCE_CASE_NONE, 0);
             edi = local;
             CombatPathingRequestMultiGoal_GetClassType_uiclassType = edi;
         } else {
@@ -3346,7 +3348,7 @@ int CombatPathUtilities_lambda_2d288505_operator_call(Filter* self, const uint32
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPathUtilities_lambda_2d288505_operator_call
 
@@ -3418,7 +3420,7 @@ int CombatPathUtilities_lambda_b995c300_operator_call(Filter* self, const uint32
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPathUtilities_lambda_b995c300_operator_call
 
@@ -7128,7 +7130,7 @@ int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFollow()
     {
         CombatPathBuilderStandard_GetClassType_local_static_guard = CombatPathBuilderStandard_GetClassType_local_static_guard | 1;
         int result;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderStandard", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderStandard_GetClassType_uiclassType = result;
     }
     return CombatPathBuilderStandard_GetClassType_uiclassType;

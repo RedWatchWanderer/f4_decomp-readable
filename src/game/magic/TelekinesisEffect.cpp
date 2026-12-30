@@ -19,6 +19,7 @@
 #include "hknpCollisionTypes.h"
 #include "BSTSingletonImplicit.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c89010
 namespace ns_TelekinesisEffect_lambda_3917b636_operator_call {
@@ -1187,7 +1188,7 @@ void TelekinesisEffect_Instantiate();
 
 void init_telekinesisRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(telekinesisRegistrar, 20, TelekinesisEffect_Instantiate, TelekinesisEffect_CheckCastFunction, 0);
+    ActiveEffectFactory_AutoAERegistrar_ctor(telekinesisRegistrar, EffectArchetypes::TELEKINESIS, TelekinesisEffect_Instantiate, TelekinesisEffect_CheckCastFunction, 0);
 }
 
 // @f4 0x142a993a0

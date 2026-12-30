@@ -28,6 +28,8 @@
 #include "shared/BGSLocalizedStringDL.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "ActorPackage.h"
+#include "enums/GUN_STATE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 class TESRace;
 
@@ -1187,14 +1189,14 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   int eweapPackObjType = pexecState->uiWeaponType;
   bool bneedWeaponOrTarget = true;
   switch (eweapPackObjType) {
-  case 0:
-  case 18:
+  case POTYPE_NONE:
+  case POTYPE_WEAP_NONE:
     bneedWeaponOrTarget = false;
     break;
-  case 11:
-  case 12:
-  case 19:
-  case 20: {
+  case POTYPE_WEAP:
+  case POTYPE_AMMO:
+  case POTYPE_WEAP_MELEE:
+  case POTYPE_WEAP_RANGED: {
     int eout;
     if (!Actor_HasObjects(actor, pexecState->pWeaponObject, eweapPackObjType, 1, 0, eout)) {
       arContext.SetNodeFailed();
@@ -1233,7 +1235,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   // two-handed melee and bows (types 5..7)
   if (currentWeapon.pObject && IsBow5(static_cast<int>(currentWeapon.GetObject()->WeaponData.eType))) {
     AIProcess_SetTorchEvalTimer(pproc, fTorchEvaluationTimer_uValue_str);
-    ActorEquipManager_UnequipFormType(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, *actor, static_cast<ENUM_FORM_ID>(0x22), false);
+    ActorEquipManager_UnequipFormType(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, *actor, LIGH_ID, false);
   }
   BGSPackageDataBool *prandomShots = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 5, data));
   BGSPackageDataBool *pdoNoDamage = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 7, data));
@@ -1314,7 +1316,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
       pexecState->eUseWeaponStatus = 13;
     }
   }
-  if (eweapPackObjType == 18) {
+  if (eweapPackObjType == POTYPE_WEAP_NONE) {
     if (currentWeapon.pObject) {
       ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, currentWeapon, 1, 0, 0xffffffff, true, false, true, false, 0);
       pexecState->eUseWeaponStatus = 4;
@@ -1371,7 +1373,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   }
   const ActorState &ractorState = *actor; // Q14: Read the state word twice through the base reference.
   if (ractorState.nGunState >= 1 && ractorState.nGunState <= 3) {
-    Actor_ChangeGunState(actor, 5);
+    Actor_ChangeGunState(actor, GUN_STATE_READY);
     return;
   }
   if (breadyToFire) {
@@ -1379,7 +1381,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         (currentWeapon.GetObject()->WeaponData.eType == 7 || currentWeapon.GetObject()->WeaponData.eType == 9)) {
       ATTACK_STATE_ENUM eweaponAttackState = Actor_GetAttackState(actor, weaponEquipIndex);
       if (bholdFire) {
-        if (Actor_CanUseGunState(actor, 6) && actor->nGunState != 6 && actor->nGunState != 8) {
+        if (Actor_CanUseGunState(actor, GUN_STATE_SIGHTED) && actor->nGunState != 6 && actor->nGunState != 8) {
           BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
           TESActionData actionData(ActionInput::Normal, actor, rdefaults.QDefaultAction(110), spattackTarget,
                                    ActionInput::Data(weaponEquipIndex.uiIndex));
@@ -1406,7 +1408,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         bool bcanFire = false;
         switch (actor->nGunState) {
         case 0:
-          bcanFire = !Actor_CanUseGunState(actor, 5) && !Actor_CanUseGunState(actor, 6);
+          bcanFire = !Actor_CanUseGunState(actor, GUN_STATE_READY) && !Actor_CanUseGunState(actor, GUN_STATE_SIGHTED);
           break;
         case 5:
         case 6:

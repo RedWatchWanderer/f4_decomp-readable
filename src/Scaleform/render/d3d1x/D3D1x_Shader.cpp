@@ -9,6 +9,7 @@
 #include "shared/TableType.h"
 #include "shared/TwoPointers.h"
 #include "shared/ObjectSlot.h"
+#include "enums/Scaleform_Render_D3D1x_ShaderDesc.h"
 
 // @f4 0x14233a030
 namespace ns_Scaleform_HashSetBase_GetAlt_SourceFormatHash {
@@ -2163,13 +2164,13 @@ bool ShaderManager::Initialize(HAL* phal)
         break;
     }
 
-    if (level == 3 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(3))
+    if (level == 3 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion_D3D1xFL11X))
         level = 2;
-    if (level == 2 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(2))
+    if (level == 2 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion_D3D1xFL10X))
         level = 1;
-    if (level == 1 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(1))
+    if (level == 1 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion_D3D1xFL93))
         level = 0;
-    if (level == 0 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(0))
+    if (level == 0 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion_D3D1xFL91))
         return false;
 
     for (uint32_t vertexIndex = 0; vertexIndex < 0x1fb; ++vertexIndex)

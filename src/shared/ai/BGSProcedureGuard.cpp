@@ -29,6 +29,8 @@
 #include "types/CustomActorPackageData.h"
 #include "types/PackageTarget.h"
 #include "shared/IAIWorldLocation.h"
+#include "enums/BSContainer.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1406e1a80
 namespace ns_BGSProcedureGuard_lambda_3763db3e_ctor {
@@ -412,7 +414,7 @@ extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessCon
         }
     }
 
-    if (arContext->rParams->eProcessLevel > 1) {
+    if (arContext->rParams->eProcessLevel > PROCESS_TYPE_MIDDLE_HIGH) {
         return;
     }
 
@@ -846,7 +848,7 @@ extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSPr
         }
     }
 
-    if (arContext->rParams->eProcessLevel > 1) {
+    if (arContext->rParams->eProcessLevel > PROCESS_TYPE_MIDDLE_HIGH) {
         return;
     }
 
@@ -1791,7 +1793,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureGuard_lambda_3841c968_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_3841c968_operator_call
 
@@ -1804,7 +1806,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureGuard_lambda_bdcc92db_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_bdcc92db_operator_call
 
@@ -2006,7 +2008,7 @@ int BGSProcedureGuard_lambda_d9ca0027_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_d9ca0027_operator_call
 
@@ -2018,7 +2020,7 @@ int BGSProcedureGuard_lambda_bee513c8_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_bee513c8_operator_call
 
@@ -2039,7 +2041,7 @@ int BGSProcedureGuard_lambda_94075058_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_94075058_operator_call
 

@@ -21,6 +21,7 @@
 #include "types/hkJob.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "hkbContext.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x1418a99e0
 namespace ns_hkbBehaviorReferenceGenerator_ctor {
@@ -45,7 +46,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbBehaviorReferenceGenerator_ctor(hkbBehaviorReferenceGenerator* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 2);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbBehaviorReferenceGenerator_vftable;

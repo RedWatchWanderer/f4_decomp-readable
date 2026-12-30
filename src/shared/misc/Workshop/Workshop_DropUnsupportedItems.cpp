@@ -22,6 +22,7 @@
 #include "types/BGSKeyword.h"
 #include "types/bhkIWorldStepListener.h"
 #include "types/hkbnpPhysicsInterface.h"
+#include "enums/ITEM_REMOVE_REASON.h"
 
 class TESBoundObject : public TESForm {};
 // The primary reference table calls Get3D at slot 140 and IsProjectile at slot 181.
@@ -176,7 +177,7 @@ void DestroyItem(const ContextData &arContext, RefrPtr &arspRefr, bool aPreExist
         if (TESObjectREFR_GetInventoryCount(arspRefr, true, false) > 0 &&
             (!actor || Workshop_IsMannequin(arspRefr))) {
           TESObjectREFR_RemoveAllItems(arspRefr, spworkshopContainer,
-                        static_cast<ITEM_REMOVE_REASON>(0));
+                        IRR_NONE);
           if (!aBatch && Workshop_sWorkshopContainerContentsTransferred_uValue_str && *Workshop_sWorkshopContainerContentsTransferred_uValue_str)
             SendHUDMessage_ShowHUDMessage(Workshop_sWorkshopContainerContentsTransferred_uValue_str, 0, true, true);
           Workshop_RefillSharedWorkshopContainer();

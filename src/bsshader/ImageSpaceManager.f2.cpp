@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "types/BSRenderPass.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1427dac90
 extern char PushedData[];
@@ -193,7 +194,7 @@ extern ShaderMatrix *DirectX_XMMatrixMultiply(ShaderMatrix *, const ShaderMatrix
 void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
   ScatterShaderLayout *layout = BSShader_pCurrentPixelShader;
   BSGraphics_CheckCurrentThread();
-  ConstantGroup &group = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+  ConstantGroup &group = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   if (group.buffer) {
     MappedResource mapped;
     BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.buffer, 0, 4, 0, &mapped);
@@ -330,7 +331,7 @@ extern ShaderMatrix *DirectX_XMMatrixMultiply(ShaderMatrix *, const ShaderMatrix
 void BSImagespaceShaderVLSSliceInterp::SetupGeometry(BSRenderPass *pass) {
   ScatterShaderLayout *layout = BSShader_pCurrentPixelShader;
   BSGraphics_CheckCurrentThread();
-  ConstantGroup &group = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+  ConstantGroup &group = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   if (group.buffer) {
     MappedResource mapped;
     BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.buffer, 0, 4, 0, &mapped);

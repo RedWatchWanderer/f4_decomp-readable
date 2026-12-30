@@ -14,6 +14,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/ArrayCount.h"
 #include "types/BGSKeyword.h"
+#include "enums/BSContainer.h"
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x14004a130
 namespace ns_BGSMod_Attachment_Instance_Init {
@@ -108,7 +110,7 @@ void Instance::Load(ScrapStreamer* arStream)
     }
     else
     {
-        this->active = 1;
+        this->active = NVAPI_ACTIVE;
         this->visible = 1;
         state = 0;
     }
@@ -1120,7 +1122,7 @@ int BGSMod_Container_lambda_b4f61d57_operator_call(S* self, void* a, void* apSet
         bool r = ((bool(*)(void*, void*))vt[3])(obj, apSetting);
         *flag &= (uint8_t)r;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Container_lambda_b4f61d57_operator_call
 
@@ -1135,7 +1137,7 @@ int BGSMod_Container_lambda_8070c6ed_operator_call(S* self, void* a, void* apSet
         bool r = ((bool(*)(void*, void*))vt[4])(obj, apSetting);
         *flag &= (uint8_t)r;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Container_lambda_8070c6ed_operator_call
 
@@ -1241,7 +1243,7 @@ void BGSMod_Attachment_Instance_Init(BGSMod::Attachment::Instance* instance, TES
 __int64 BGSMod_Container_lambda_4ee126a6_operator_call(BGSMod::Attachment::Instance* arMod, BGSMod::Attachment::Instance* a2)
 {
     BGSMod_Attachment_Instance_Init(a2, (TESForm*)arMod->pMod->vftable);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Container_lambda_4ee126a6_operator_call
 
@@ -1267,7 +1269,7 @@ int CollectUniquePointer(ScrapPointerArray* const& entries, void* apKeyword)
 {
     if (apKeyword)
         AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(entries, apKeyword);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Container_lambda_4067664c_operator_call
 
@@ -1284,7 +1286,7 @@ int CollectUniquePointer(ScrapPointerArray* const& entries, void* apKeyword)
 {
     if (apKeyword)
         AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(entries, apKeyword);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Container_lambda_d416128d_operator_call
 
@@ -1300,7 +1302,7 @@ bool RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Contain
 int RemovePointerFromCollection(ScrapPointerArray* const& entries, void* apParent)
 {
     RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Container(entries, apParent);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Container_lambda_d8d906d4_operator_call
 

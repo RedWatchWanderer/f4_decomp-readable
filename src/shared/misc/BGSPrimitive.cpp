@@ -98,16 +98,16 @@ extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3& aRadii, 
 {
     void* result = 0;
     switch (eType) {
-    case 1: {
+    case BGSPrimitive::PRIMITIVE_BOX: {
         NiPoint3 extents;
         extents.x = aRadii.x * 2.0f;
         extents.y = aRadii.y * 2.0f;
         extents.z = aRadii.z * 2.0f;
         result = BGSPrimitive_CreateBox(extents, aColor); break;
     }
-    case 2:
+    case BGSPrimitive::PRIMITIVE_SPHERE:
         result = BGSPrimitive_CreateSphere(aRadii.x, aColor); break;
-    case 3: {
+    case BGSPrimitive::PRIMITIVE_PLANE: {
         NiPoint2 initial;
         initial.x = aRadii.x;
         initial.y = aRadii.z;
@@ -116,9 +116,9 @@ extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3& aRadii, 
         extents.y = extents.y * 2.0f;
         result = BGSPrimitive_CreatePlane(extents, aColor); break;
     }
-    case 4:
+    case BGSPrimitive::PRIMITIVE_LINE:
         result = BGSPrimitive_CreateLine(aRadii.x, aColor); break;
-    case 5: {
+    case BGSPrimitive::PRIMITIVE_ELLIPSOID: {
         NiPoint3 extents;
         extents.x = aRadii.x * 2.0f;
         extents.y = aRadii.y * 2.0f;
@@ -232,7 +232,7 @@ extern void* BGSPrimitivePlane_vftable[];
 BGSPrimitivePlane* BGSPrimitivePlane_ctor(BGSPrimitivePlane* apThis)
 {
 	apThis->spNode = 0;
-	apThis->eType = 3;
+	apThis->eType = BGSPrimitive::PRIMITIVE_PLANE;
 	apThis->pVtable = BGSPrimitivePlane_vftable;
 	return apThis;
 }
@@ -418,7 +418,7 @@ extern void* BGSPrimitiveSphere_vftable[];
 BGSPrimitiveSphere* BGSPrimitiveSphere_ctor(BGSPrimitiveSphere* apThis)
 {
 	apThis->spNode = 0;
-	apThis->eType = 2;
+	apThis->eType = BGSPrimitive::PRIMITIVE_SPHERE;
 	apThis->pVtable = BGSPrimitiveSphere_vftable;
 	return apThis;
 }

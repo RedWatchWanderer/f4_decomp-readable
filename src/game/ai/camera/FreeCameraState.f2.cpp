@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "shared/BSTPointDefaultOps.h"
 #include "shared/BSTPoint2.h"
+#include "types/InputEvent.h"
 
 // @f4 0x1412456d0
 namespace ns_FreeCameraState_HandleEvent_ButtonEvent {
@@ -83,7 +84,7 @@ void FreeCameraState::HandleEvent(const ButtonEvent *apEvent) {
     else if (userEvent == strLockToZPlane && apEvent->QReleased())
       bLockToZPlane = !bLockToZPlane;
   }
-  apEvent->eHandled = 2;
+  apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
 }
 }   // namespace ns_FreeCameraState_HandleEvent_ButtonEvent
 

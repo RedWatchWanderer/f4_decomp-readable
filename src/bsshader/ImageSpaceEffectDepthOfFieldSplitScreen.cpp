@@ -6,6 +6,7 @@
 #include "shared/Shader.h"
 #include "fields/ImageSpaceEffectDepthOfFieldSplitScreen.h"
 #include "types/ImageSpaceTexture.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428d1810
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
@@ -242,18 +243,18 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageSpaceEffectDepthOfFieldS
         ImageSpaceShaderParam_SetPixelConstant_3(pass,2,fDownSample1024,64);
         ImageSpaceEffect_SetEffect(effect,0,*shader,pass,2);
         effect->Passes().SetAt(0,pass);
-        ImageSpaceEffect_SetEffectInputs(effect,0,1,1);
+        ImageSpaceEffect_SetEffectInputs(effect,0,1,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     }
     {
         ShaderPass* pass=NewPass();
         effect->Passes().SetAt(1,pass);
-        ImageSpaceEffect_SetEffectInputs_2(effect,1,2,5,0,0);
+        ImageSpaceEffect_SetEffectInputs_2(effect,1,2,5,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceEffect_SetEffect(effect,1,*apManager->pEffectList_m_pBase[25],pass,3);
     }
     {
         ShaderPass* pass=NewPass();
         effect->Passes().SetAt(2,pass);
-        ImageSpaceEffect_SetEffectInputs_2(effect,2,2,5,0,0);
+        ImageSpaceEffect_SetEffectInputs_2(effect,2,2,5,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceEffect_SetEffect(effect,2,*apManager->pEffectList_m_pBase[25],pass,4);
     }
     {
@@ -264,10 +265,10 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageSpaceEffectDepthOfFieldS
         pass->StencilState().mask=255;
         pass->StencilState().mode=21;
         effect->Passes().SetAt(3,pass);
-        ImageSpaceEffect_SetEffectInputs_3(effect,3,1,3,6,3,1,0);
+        ImageSpaceEffect_SetEffectInputs_3(effect,3,1,3,6,BSGraphics::TEXTURE_FILTER_MODE_ANISO,BSGraphics::TEXTURE_FILTER_MODE_BILERP,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceEffect_SetEffect(effect,3,*shader,pass,0);
         effect->Passes().SetAt(5,pass);
-        ImageSpaceEffect_SetEffectInputs(effect,5,1,0);
+        ImageSpaceEffect_SetEffectInputs(effect,5,1,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceEffect_SetEffect(effect,5,*apManager->pEffectList_m_pBase[72],pass,0);
     }
     {
@@ -278,10 +279,10 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageSpaceEffectDepthOfFieldS
         pass->StencilState().mode=21;
         pass->StencilState().mask=0;
         effect->Passes().SetAt(4,pass);
-        ImageSpaceEffect_SetEffectInputs_3(effect,4,1,4,6,3,1,0);
+        ImageSpaceEffect_SetEffectInputs_3(effect,4,1,4,6,BSGraphics::TEXTURE_FILTER_MODE_ANISO,BSGraphics::TEXTURE_FILTER_MODE_BILERP,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceEffect_SetEffect(effect,4,*shader,pass,0);
         effect->Passes().SetAt(6,pass);
-        ImageSpaceEffect_SetEffectInputs(effect,6,1,0);
+        ImageSpaceEffect_SetEffectInputs(effect,6,1,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         ImageSpaceEffect_SetEffect(effect,6,*apManager->pEffectList_m_pBase[72],pass,0);
     }
 }
@@ -467,7 +468,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen::SetRenderStates(ImageSpaceEffectPa
     {
         if (apParam->bSplitScreen)
         {
-            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget((__int64)BSGraphics_gRenderTargetManager, 1, 3, 0, false);
+            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget((__int64)BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_NO_CLEAR, 0, false);
 
             unsigned int uiStencilRef = apParam->uiStencilRef;
             unsigned int eStencilMode = apParam->eDepthStencilStencilMode;
@@ -582,10 +583,10 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen::RestoreRenderStates(ImageSpaceEffe
     {
         BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(1, BSGraphics::SRTM_RESTORE, 0, false);
         BSGraphics::RendererShadowState& rState = BSGraphics::GetRendererShadowState();
-        if (rState.eDepthStencilStencilMode != 0 || rState.uiStencilRef != 0xFF)
+        if (rState.eDepthStencilStencilMode != ::BSGraphics::DEPTH_STENCIL_STENCIL_MODE_DISABLED || rState.uiStencilRef != 0xFF)
         {
             rState.uiDirty |= 4;
-            rState.eDepthStencilStencilMode = 0;
+            rState.eDepthStencilStencilMode = ::BSGraphics::DEPTH_STENCIL_STENCIL_MODE_DISABLED;
             rState.uiStencilRef = 0xFF;
         }
     }

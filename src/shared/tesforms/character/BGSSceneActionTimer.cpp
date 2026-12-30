@@ -23,6 +23,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "types/BGSSceneActionTimer.h"
 #include "types/BGSScene.h"
+#include "enums/BSContainer.h"
+#include "enums/SCENE_ACTION_TYPE.h"
 
 // @f4 0x14059cc60
 namespace ns_BGSSceneActionTimer_ctor {
@@ -590,7 +592,7 @@ public:
 // Returns the constant 2 for this class.
 uint32_t BGSSceneActionTimer::GetActionType()
 {
-    return 2;
+    return SAT_TIMER;
 }
 }   // namespace ns_BGSSceneActionTimer_GetActionType
 
@@ -989,7 +991,7 @@ int BGSSceneActionTimer_lambda_ca60abbb_helper_func_cdecl(BGSBaseAlias* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionTimer_lambda_ca60abbb_helper_func_cdecl
 

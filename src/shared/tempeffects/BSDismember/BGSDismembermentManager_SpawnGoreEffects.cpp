@@ -22,6 +22,7 @@
 #include <DirectXMath.h>
 #include "shared/HandleManager.h"
 #include "AIProcess.h"
+#include "ACTOR_CRITICAL_STAGE.h"
 
 // src: PC_PDB_2019 0x1402ae970 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -613,7 +614,7 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
         BGSImpactData* pImpactData = pImpactDataSet ? pImpactDataSet->GetImpactData(pMaterial) : 0;
         TESModel* pModel = pImpactData;
         int iDecalCount = !arInput.bExplode && aspLimb ? pRace->GetDismemberDecalCount(pBodyPart) : pRace->GetExplosionDecalCount(pBodyPart);
-        if (pModel && pModel->cModel.QLength() && pActor->eCriticalStage == 0 && pGoreNode)
+        if (pModel && pModel->cModel.QLength() && pActor->eCriticalStage == ACS_NONE && pGoreNode)
         {
             if (arInput.bBodyBloodSpray)
             {

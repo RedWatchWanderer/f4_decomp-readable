@@ -719,7 +719,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
         const uint64_t value351 = typed1->field18;
         const uint32_t value391 = typed1->field20;
         outputValue1 = value351;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, value391, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(typed1) + 0x10, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value391, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(typed1) + 0x10, fStartTime, fEndTime);
         const uint64_t value711 = outputValue1;
         typed1->field18 = value711;
     }
@@ -728,7 +728,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
         const uint64_t value901 = typed1->field28;
         const uint32_t value941 = typed1->field30;
         outputValue1 = value901;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, value941, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(typed1) + 0x24, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value941, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(typed1) + 0x24, fStartTime, fEndTime);
         const uint64_t value1261 = outputValue1;
         typed1->field28 = value1261;
     }
@@ -737,7 +737,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
         const uint64_t value1451 = typed1->field38;
         const uint32_t value1491 = typed1->field40;
         outputValue1 = value1451;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, value1491, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(typed1) + 0x34, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value1491, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(typed1) + 0x34, fStartTime, fEndTime);
         const uint64_t value1811 = outputValue1;
         typed1->field38 = value1811;
     }
@@ -746,7 +746,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
         const uint64_t value2001 = typed1->field48;
         const uint32_t value2041 = typed1->field50;
         outputValue1 = value2001;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, value2041, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(typed1) + 0x44, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value2041, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(typed1) + 0x44, fStartTime, fEndTime);
         const uint64_t value2361 = outputValue1;
         typed1->field48 = value2361;
     }

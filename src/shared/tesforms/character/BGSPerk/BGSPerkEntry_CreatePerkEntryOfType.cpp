@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "types/BGSEntryPointFunctionData.h"
 #include "types/BGSPerk.h"
+#include "enums/PERK_ENTRY_TYPE.h"
 
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager::FlagsMemoryManager
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -79,13 +80,13 @@ BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t aePerkEntryType, BGSPe
     BGSPerkEntry* entry = 0;
     switch (aePerkEntryType)
     {
-    case 0:
+    case PERK_ENTRY_TYPE_QUEST:
         entry = new BGSQuestPerkEntry;
         break;
-    case 1:
+    case PERK_ENTRY_TYPE_ABILITY:
         entry = new BGSAbilityPerkEntry;
         break;
-    case 2:
+    case PERK_ENTRY_TYPE_ENTRY_POINT:
         entry = new BGSEntryPointPerkEntry;
         break;
     }

@@ -25,6 +25,7 @@
 #include "types/hkbRagdollInterface.h"
 #include "types/hknpAction.h"
 #include "types/hknpPhysicsSystem.h"
+#include "types/hknpActivationMode.h"
 
 // @f4 0x1417360a0
 namespace ns_hkbnpRagdollInterface_ctor_hknpRagdoll {
@@ -332,7 +333,7 @@ extern "C" void hknpPhysicsSystem_addToWorld(hknpPhysicsSystem* ragdoll, int cou
 // src: PC_PDB_2019 0x141736e00
 void hkbnpRagdollInterface::addToWorld(hkbPhysicsInterface* physicsInterface) const
 {
-    hknpPhysicsSystem_addToWorld(m_ragdoll, 1, false, 1);
+    hknpPhysicsSystem_addToWorld(m_ragdoll, 1, false, hknpActivationMode::ACTIVATE);
     m_addedToWorld = true;
 }
 }   // namespace ns_hkbnpRagdollInterface_addToWorld

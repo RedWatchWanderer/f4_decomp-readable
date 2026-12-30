@@ -40,6 +40,7 @@
 #include "types/CombatObjectBase.h"
 #include "TESObjectREFR.h"
 #include "types/BSPathingSolution.h"
+#include "enums/ACTOR_STANCE.h"
 
 // @f4 0x141009a60
 namespace ns_CombatCoverSearchData_dtor {
@@ -927,10 +928,10 @@ bool CombatEnterCoverPathController::EnterCoverLocation(Actor* apActor, CombatPa
         fEnterCoverDistance = -3.402823466e+38f;
         switch (spCoverLocation->eActorStance)
         {
-        case 2:
-        case 3:
-        case 4:
-        case 5:
+        case STANCE_COVER_VERY_LOW:
+        case STANCE_COVER_LOW:
+        case STANCE_COVER_MID:
+        case STANCE_COVER_HIGH:
         {
             float fTimeRemaining = apActor->GetTweenerTimeRemaining();
             spTweener = new CombatPathingTweener(apActor, spCoverLocation->GetPosition(),

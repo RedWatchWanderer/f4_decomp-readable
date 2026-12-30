@@ -18,6 +18,7 @@
 #include "shared/CombatPathingGoalPolicy.h"
 #include "types/CombatGroup.h"
 #include "TESForm.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14113e060
 namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call {
@@ -397,7 +398,7 @@ int CombatBehaviorFlee_lambda_074c1d2b_operator_call(FleeToAllyLambda* self, TES
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call
 

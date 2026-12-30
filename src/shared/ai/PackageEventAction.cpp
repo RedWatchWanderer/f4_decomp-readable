@@ -10,6 +10,7 @@
 #include "types/TESTopic.h"
 #include "types/BGSTopicSubtypeUnion.h"
 #include "types/PackageEventAction.h"
+#include "enums/PACK_EVENT_ACTION_TYPE.h"
 
 // @f4 0x140725120
 namespace ns_PackageEventAction_ctor {
@@ -30,7 +31,7 @@ PackageEventAction* PackageEventAction_ctor(PackageEventAction* apThis)
 {
 	BGSTopicSubtypeUnion_ctor(&apThis->TopicSubtypeUnion);
 	apThis->pIdle = 0;
-	apThis->eType = 0;
+	apThis->eType = PEAT_BEGIN;
 	return apThis;
 }
 }   // namespace ns_PackageEventAction_ctor

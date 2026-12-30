@@ -10,6 +10,8 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "enums/BSContainer.h"
+#include "enums/SCENE_ACTION_TYPE.h"
 
 // @f4 0x1402c29d0
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_3917b636_operator_call {
@@ -108,7 +110,7 @@ class BGSSceneActionNPCResponseDialogue;
 
 unsigned int BGSSceneActionNPCResponseDialogue_GetActionType(const BGSSceneActionNPCResponseDialogue*)
 {
-    return 0x5u;
+    return SAT_NPC_RESPONSE_DIALOGUE;
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_GetActionType
 
@@ -201,7 +203,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionNPCResponseDialogue_lambda_e137708e_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_e137708e_operator_call
 
@@ -214,7 +216,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionNPCResponseDialogue_lambda_7fd265d6_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_7fd265d6_operator_call
 
@@ -328,7 +330,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_256cad91_operator_call
 
@@ -340,7 +342,7 @@ int BGSSceneActionNPCResponseDialogue_lambda_b8f8a195_operator_call(void* apArg1
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_b8f8a195_operator_call
 
@@ -361,7 +363,7 @@ int BGSSceneActionNPCResponseDialogue_lambda_b99056d7_operator_call(TypeMatcher*
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_b99056d7_operator_call
 

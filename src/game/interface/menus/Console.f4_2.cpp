@@ -11,6 +11,7 @@
 #include "types/NiCamera.h"
 #include "types/UI.h"
 #include "types/BSPortalGraph.h"
+#include "types/NiPick.h"
 
 // @f4 0x14125bfc0
 namespace ns_Console_CalculateConsolePickRefs {
@@ -256,7 +257,7 @@ void Console::CalculateConsolePickRefs() {
   NiPick activatePick(0, 8);
   activatePick.m_bObserveAppCullFlag = true;
   activatePick.m_spRoot = tes_2->root;
-  activatePick.m_eSortType = 0;
+  activatePick.m_eSortType = ::NiPick::SORT;
   UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
   bool open = UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QConsole());
   BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov, false, 0, false);

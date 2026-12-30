@@ -21,6 +21,8 @@
 #include "types/ControlMap.h"
 #include "types/BackgroundScreenModel.h"
 #include "types/IUIMessageData.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x140b7e6d0
 #pragma push_macro("SF_INLINE")
@@ -774,7 +776,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
     if (pPlayer_2)
       PlayerCharacter_TogglePlayingTimeFreezing(pPlayer_2, true);
     UIUtils_KillScreenEffects();
-    TutorialMenu_OpenTutorialMenu(0x126);
+    TutorialMenu_OpenTutorialMenu(DO_HELP_JOURNAL);
     PauseMenu_CheckIfSaveLoadPossible(this);
     BookMenu_SetBookVisibility(false);
     ++BSGraphics_gState_TaaDisableCounter;
@@ -816,12 +818,12 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
             void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, NoExitSaveQuitConfirmCallBack_vftable) : 0;
             MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$sNoExitSaveQuitConfirm",
-                          (IMessageBoxCallback *)cb, 0x14, false, false);
+                          (IMessageBoxCallback *)cb, WARN_MENUS, false, false);
           } else {
             void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, NoExitSaveQuitConfirmCallBack_vftable) : 0;
             MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$sNoExitSaveQuit",
-                          (IMessageBoxCallback *)cb, 0x14, false);
+                          (IMessageBoxCallback *)cb, WARN_MENUS, false);
           }
           menuObj.Invoke("ReturnToMainState", 0, 0, 0);
         } else if (!QuitToMainMenuQueued) {
@@ -843,7 +845,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
  PauseCallback *cb = storage ? MakeCallback(storage, NoExitSaveQuitToDesktopConfirmCallBack_vftable) : 0;
           MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty,
                         "$sNoExitSaveQuitToDesktopConfirm",
-                        (IMessageBoxCallback *)cb, 0x14, false, false);
+                        (IMessageBoxCallback *)cb, WARN_MENUS, false, false);
           menuObj.Invoke("ReturnToMainState", 0, 0, 0);
         } else if (!QuitToDesktopQueued) {
           QuitToDesktopQueued = true;
@@ -851,7 +853,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
             menuObj.Invoke("SetSavingText", 0, 0, 0);
         } else {
           QuitToDesktopQueued = false;
-          BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 0x10000);
+          BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, BGSSaveLoadManager::QUEUED_SAVE_AND_QUIT_TO_DESKTOP);
         }
       } else if (data->str.QLength() == 0 && !data->flag) {
         if (StartMenuBase_ShouldUpdateModManager(this))
@@ -860,7 +862,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
         void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, nsPauseMenu_UserDisengagedCallback_vftable) : 0;
         MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$NoProfileSelected",
-                      (IMessageBoxCallback *)cb, 6, false);
+                      (IMessageBoxCallback *)cb, WARN_SAVELOAD, false);
       }
     }
     break;

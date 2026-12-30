@@ -69,12 +69,12 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(
 {
     if (rEvent.pOwnerOfValue == pPlayer_2)
     {
-        ENUM_FORM_ID eCategory = static_cast<ENUM_FORM_ID>(0);
+        ENUM_FORM_ID eCategory = NO_FORM;
         if (&rEvent.rActorValue == ActorValue::QInstance().pSTRENGTH
             || &rEvent.rActorValue == ActorValue::QInstance().pATTACK_DAMAGE_MULT)
         {
             // Q14: 1-element loop preserves the loop-header alignment nop at +0x5d before WEAP_ID (+0x60).
-            const ENUM_FORM_ID aWeaponCategories[] = { static_cast<ENUM_FORM_ID>(0x2b) };
+            const ENUM_FORM_ID aWeaponCategories[] = { WEAP_ID };
             for (ENUM_FORM_ID eFormID : aWeaponCategories)
             {
                 eCategory = eFormID;
@@ -87,7 +87,7 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(
             if (&rEvent.rActorValue == rActorValue.pRAD_INGESTION_RESISTANCE
                 || HC_ActorValueCausesAlchemyItemRepopulate(rEvent.rActorValue))
             {
-                eCategory = static_cast<ENUM_FORM_ID>(0x30);
+                eCategory = ALCH_ID;
             }
             else
             {

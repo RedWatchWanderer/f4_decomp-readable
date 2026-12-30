@@ -10,6 +10,7 @@
 #include "shared/ScaleformHeap.h"
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x142323070
 namespace ns_Scaleform_Render_Viewport_GetClippedRect_int {
@@ -2105,16 +2106,16 @@ extern void Scaleform_Render_MeshKeyManager_DestroyAllKeys(void*);
 
 void Scaleform_Render_Renderer2DImpl_OnHALEvent(Renderer2DImpl* self, int type) {
     switch (type) {
-    case 0:
-    case 3:
+    case Scaleform::Render::HAL_Initialize:
+    case Scaleform::Render::HAL_RestoreAfterReset:
         Scaleform_Render_GlyphCache_Initialize(self->MPool_HandleTable_PartiallyFreePages_Root_pNext, self->pRTCommandQueue, self->block);
         break;
-    case 1:
+    case Scaleform::Render::HAL_Shutdown:
         Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData((char*)self - 0x38);
         Scaleform_Render_MeshKeyManager_DestroyAllKeys(self->MPool_HandleTable_PartiallyFreePages_Root_pPrev);
         Scaleform_Render_GlyphCache_Destroy(self->MPool_HandleTable_PartiallyFreePages_Root_pNext);
         break;
-    case 2:
+    case Scaleform::Render::HAL_PrepareForReset:
         Scaleform_Render_GlyphCache_Destroy(self->MPool_HandleTable_PartiallyFreePages_Root_pNext);
         break;
     }

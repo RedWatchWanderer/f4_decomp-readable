@@ -7,6 +7,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "Actor.h"
 #include "types/BGSEntryPointFunctionData.h"
+#include "types/MultiActivateManager.h"
 
 // @f4 0x1408329a0
 namespace ns_ActivateChoiceListener_PopulateData {
@@ -214,7 +215,7 @@ void ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIn
     if (ActivateChoiceListA.size() != 0) {
       BGSObjectInstance pickRefInstance(sppickRef, 0);
       unsigned int uiIndex = SkipDefaultChoice == 0.0f ? aIndex - 1 : aIndex;
-      if (aIndex == 0 && SkipDefaultChoice == 0.0f) {
+      if (aIndex == ::MultiActivateManager::BTN_A && SkipDefaultChoice == 0.0f) {
         sppickRef->GetActivateText(aData.strText);
         unsigned __int64 uiPos = BSStrrchr(aData.strText, '\n');
         if (uiPos != (unsigned __int64)-1)
@@ -394,7 +395,7 @@ void ActivateChoiceListener::OnButtonRelease(MultiActivateManager::BUTTON_INDEX 
   NiPointer<TESObjectREFR> sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
   if (sppickRef) {
     unsigned int uiIndex = SkipDefaultChoice == 0.0f ? aIndex - 1 : aIndex;
-    if (aIndex == 0 && SkipDefaultChoice == 0.0f) {
+    if (aIndex == ::MultiActivateManager::BTN_A && SkipDefaultChoice == 0.0f) {
       TESObjectREFR *pPlayer = pPlayer_2;
       sppickRef->ActivateRef(pPlayer, 0, ExtraDataList_GetCount(sppickRef->extraList), false, false, false);
     } else if (uiIndex < ActivateChoiceListA.size()) {

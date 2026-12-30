@@ -22,6 +22,7 @@
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "types/BSPathingLOSMap.h"
 #include "types/CombatPathingGoalPolicyFollow.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1411f9780
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -317,7 +318,7 @@ int CombatPathUtilities_lambda_3d75c1ac_operator_call(PathVisitor &visitor, cons
       visitor.limit = visitor.limit < d ? visitor.limit : d;
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_CombatPathUtilities_lambda_3d75c1ac_operator_call
 

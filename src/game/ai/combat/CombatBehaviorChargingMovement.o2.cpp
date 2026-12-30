@@ -46,6 +46,7 @@
 #include "types/BSNavmesh.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorThread.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140860af0
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -10355,7 +10356,7 @@ uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, ui
 uint32_t BSCRC32_CRC_char_uint(uint64_t apString, uint64_t aInitialValue)
 {
     uint32_t uiCRC;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&uiCRC), apString, 0, static_cast<uint32_t>(aInitialValue));
+    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&uiCRC), apString, BSCRC32::FORCE_CASE_NONE, static_cast<uint32_t>(aInitialValue));
     const uint32_t value2 = uiCRC;
     return value2;
 }

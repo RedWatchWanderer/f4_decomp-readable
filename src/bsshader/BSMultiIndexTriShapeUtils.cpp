@@ -19,6 +19,8 @@
 #include "types/BSMultiIndexTriShape.h"
 #include "NiObject.h"
 #include "types/NiNode.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x142841790
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -346,7 +348,7 @@ int ItemArray::BSTArray_ForEach_NiProperty(DoSetShaderProperty* functor)
             functor->geometry->property->SetFlag(0x1a, true);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_NiProperty
 
@@ -821,7 +823,7 @@ unsigned int BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call(void*
 	{
 	BSMultiIndexTriShape_RemoveAdditionalTriList(v0);
 	}
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call
 
@@ -1082,7 +1084,7 @@ int BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(DoProcessSha
         tri->fMaterialScale = fScale;
         tri->fNormalDampener = self->pMaterial->fNormalDampener;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call
 
@@ -1144,6 +1146,6 @@ int CombinedGeometryShaderVisitor::Visit(NiObject* const& aspProp) const
         geometry->shaderProperty->shaderData = shaderData;
         geometry->shaderProperty->SetFlag(26, true);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSMultiIndexTriShapeUtils_DoSetShaderProperty_operator_call

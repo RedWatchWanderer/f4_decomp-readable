@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x140d56710
 namespace ns_ScreenShot_TakeScreenShot {
@@ -186,7 +187,7 @@ void ScreenShot_SaveScreenShot(char* apSaveFile, char* aspScreenshot)
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
     char* value2 = *reinterpret_cast<char**>(aspScreenshot);
     char* value3 = *reinterpret_cast<char**>((value2 + 0x38));
-    BSGraphics_Renderer_MapTexture(BSGraphics_gRenderer, value3, 1, &textureAccess);
+    BSGraphics_Renderer_MapTexture(BSGraphics_gRenderer, value3, BSGraphics::MAP_READ, &textureAccess);
     uint32_t value5 = textureAccess.fC;
     char* value6 = textureAccess.f0;
     BGSSaveLoadFile_Write(apSaveFile, value6, value5);
@@ -231,11 +232,11 @@ void * ScreenShot_GetScreenShotData(uint32_t auiSourceRenderTarget, uint32_t aui
     struct { void * m0; uint32_t m8; unsigned int mc; } textureAccess;
 
     ptextureScreenshot = (int64_t *)0x0;
-    ScreenShot_BufferScreenShot((int64_t *)(&ptextureScreenshot), auiSourceRenderTarget, auiDestinationRenderTarget, 3);
+    ScreenShot_BufferScreenShot((int64_t *)(&ptextureScreenshot), auiSourceRenderTarget, auiDestinationRenderTarget, BSGraphics::USAGE_STAGING);
     pl1 = ptextureScreenshot;
     if (ptextureScreenshot != (int64_t *)0x0) {
         BSGraphics_Renderer_Lock((uint64_t)(&BSGraphics_gRenderer));
-        BSGraphics_Renderer_MapTexture((uint64_t)(&BSGraphics_gRenderer), pl1[7], 1, (int64_t)(&textureAccess));
+        BSGraphics_Renderer_MapTexture((uint64_t)(&BSGraphics_gRenderer), pl1[7], BSGraphics::MAP_READ, (int64_t)(&textureAccess));
         arWidth = (textureAccess.m8) >> 2;
         arHeight = (textureAccess.mc) / (textureAccess.m8);
         _DstSize = (uint64_t)(textureAccess.mc);

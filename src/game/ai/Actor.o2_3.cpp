@@ -47,6 +47,9 @@
 #include "types/CombatAnimationEvent.h"
 #include "types/BGSKeyword.h"
 #include "ActorPackage.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "enums/FIGHT_REACTION.h"
 
 // @f4 0x140dde260
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -1319,7 +1322,7 @@ struct Table {
 // src: PC_PDB_2019 0x140ddf250
 bool Table::UnregisterMessageHandler() {
     if (MovementMessageNewPath_GetClassType_icrc == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, string_2, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, string_2, BSCRC32::FORCE_CASE_NONE, 0);
     }
     uint32_t key = MovementMessageNewPath_GetClassType_icrc;
     uint32_t hash;
@@ -1412,7 +1415,7 @@ struct Table {
 // src: PC_PDB_2019 0x140ddf390
 bool Table::UnregisterMessageHandler() {
     if (MovementMessagePathComplete_GetClassType_icrc == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, string_4, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, string_4, BSCRC32::FORCE_CASE_NONE, 0);
     }
     uint32_t key = MovementMessagePathComplete_GetClassType_icrc;
     uint32_t hash;
@@ -1505,7 +1508,7 @@ struct Table {
 // src: PC_PDB_2019 0x140ddf4d0
 bool Table::UnregisterMessageHandler() {
     if (MovementMessagePathFailed_GetClassType_icrc == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, string_5, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, string_5, BSCRC32::FORCE_CASE_NONE, 0);
     }
     uint32_t key = MovementMessagePathFailed_GetClassType_icrc;
     uint32_t hash;
@@ -1818,7 +1821,7 @@ struct Table {
 // src: PC_PDB_2019 0x140ddf850
 bool Table::UnregisterMessageHandler() {
     if (MovementMessageUpdateRequestImmediate_GetClassType_icrc == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, string_3, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, string_3, BSCRC32::FORCE_CASE_NONE, 0);
     }
     uint32_t key = MovementMessageUpdateRequestImmediate_GetClassType_icrc;
     uint32_t hash;
@@ -7705,7 +7708,7 @@ int AddPackagesToListFunc_operator_call(Container* object, void* apPack)
     {
         AddUnique_TESPackage_BSScrapArrayAllocator(object->unknown008, &apPack);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AddPackagesToListFunc_operator_call
 
@@ -7946,9 +7949,9 @@ void ActorKnowledge_CalculateFightReaction(ActorKnowledge* object);
 int CalculateFactionFightReactionFunctor_operator_call(Context* context, Arg* arg, ActorKnowledge** arspKnowledge)
 {
     ActorKnowledge* object = *arspKnowledge;
-    if (object->eFactionFightReaction == 4)
+    if (object->eFactionFightReaction == FIGHT_REACTION_COUNT)
         ActorKnowledge_CalculateFightReaction(object);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CalculateFactionFightReactionFunctor_operator_call
 
@@ -8006,7 +8009,7 @@ bool Source::ClearActorCachedFightReactionFunctor_operator_call(Handle* ahActor)
             if (entry) {
                 FloatBits v;
                 v.f = real_ff7fffff;
-                entry->eFactionFightReaction = 4;
+                entry->eFactionFightReaction = FIGHT_REACTION_COUNT;
                 entry->fShouldAttackTargetTimeStamp = v.u;
                 AIProcess_ForceDetectionUpdate(form->pCurrentProcess);
             }
@@ -8054,7 +8057,7 @@ unsigned int DeathItemAdder_operator_call(Object* apThis, unsigned __int64 arRef
 	unsigned __int64 v0 = deathItem;
 	unsigned char r1 = AddLevItemToActor(v0, apThis->u8);
 	apThis->u10 = apThis->u10 | (unsigned char)r1;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_DeathItemAdder_operator_call
 
@@ -8153,7 +8156,7 @@ __int64 __fastcall EquipActorOutfitItemsFunctor_operator_call_BSTTuple(
 	{
 		((void(__fastcall*)(TBO_InstanceData*, __int64))pPtr->__vftable[0])(pPtr, 1);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_EquipActorOutfitItemsFunctor_operator_call_BSTTuple
 
@@ -9046,7 +9049,7 @@ int FlagRestartMagicShaderForActorFunctor_operator_call(Owner* self, Object* apE
 {
     if (apEffect && apEffect->GetType() == 10 && ReferenceEffect_GetTargetActor(apEffect) == self->key)
         apEffect->flags |= 4;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FlagRestartMagicShaderForActorFunctor_operator_call
 
@@ -9066,12 +9069,12 @@ uint32_t GetBestFoodItemFunctor_operator_call(char* arg0, char* arItem)
             if (result6 != 0) {
                 char* value7 = *reinterpret_cast<char**>(arItem);
                 *reinterpret_cast<char**>(arg0) = value7;
-                return 0;
+                return BSContainer::Stop;
             }
-            return 1;
+            return BSContainer::Continue;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GetBestFoodItemFunctor_operator_call
 

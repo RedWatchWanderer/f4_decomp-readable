@@ -98,6 +98,9 @@
 #include "types/BGSOutfit.h"
 #include "types/TESFaction.h"
 #include "types/ExtraDataList.h"
+#include "enums/BGSCharacterMorph.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1405ae4c0
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -192,7 +195,7 @@ int TESNPC_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* 
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_8070c6ed_operator_call
 
@@ -329,7 +332,7 @@ int MaterialVisitor::HeadPart_HideHeadPartFunctor_operator_call(MaterialNode* ap
             ++child;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HeadPart_HideHeadPartFunctor_operator_call
 
@@ -2537,7 +2540,7 @@ void TESNPC::TESNPC_MakeFriendIntoEnemyofPlayer()
             Relationship* relationship = *it;
             if (relationship && BGSRelationship_GetRelationshipLevel(relationship) <= 3) {
                 RelationshipOwner* owner = relationship->owner;
-                owner->BGSRelationship_SetRelationshipLevel_TESNPC(Actor_GetNPC(pPlayer_2), 6);
+                owner->BGSRelationship_SetRelationshipLevel_TESNPC(Actor_GetNPC(pPlayer_2), BGSRelationship::FOE);
             }
         }
     }
@@ -7239,7 +7242,7 @@ uint64_t TESNPC_ApplyChangesToTemplatedNPCs(uint64_t self)
     uint64_t outputValue1;
     outputValue1 = self;
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    const uint64_t callResult1 = TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(value2, 0x2d, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(value2, NPC__ID, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_TESNPC_ApplyChangesToTemplatedNPCs
@@ -8792,7 +8795,7 @@ extern "C" float TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph(const TESNPC* 
 {
     if (self->pMorphRegionSliderValuesA != nullptr)
     {
-        if (aeRegion != 5)
+        if (aeRegion != BGSCharacterMorph::BMR_COUNT)
         {
             float* array = self->pMorphRegionSliderValuesA[0];
             return array[aeRegion];
@@ -9275,7 +9278,7 @@ int TESNPC_lambda_aca36f50_operator_call(void* self, Closable21e* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_aca36f50_operator_call
 
@@ -9309,7 +9312,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESNPC_lambda_abcb7d41_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_abcb7d41_operator_call
 
@@ -9322,7 +9325,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESNPC_lambda_98d7f784_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_98d7f784_operator_call
 
@@ -10052,7 +10055,7 @@ void BGSPropertySheet_SetPropertyValue(unsigned __int64, unsigned __int64, float
 unsigned int TESNPC_lambda_52269e97_operator_call(Object* apThis, unsigned __int64 arInfo)
 {
 	BGSPropertySheet_SetPropertyValue(apThis->u0 + 0x1a0, arInfo, 0.0f);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_52269e97_operator_call
 
@@ -10086,7 +10089,7 @@ int Reader::TESNPC_lambda_6cba09bc_operator_call(void* arInfo)
 {
     int value = values->values[(*index)++];
     BGSPropertySheet_SetPropertyValue(owner->target, arInfo, (float)value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_6cba09bc_operator_call
 
@@ -10244,7 +10247,7 @@ int32_t TESNPC_lambda_3816f566_operator_call(void* self)
 
     BGSTypedKeywordValueArray_2_RemoveKeyword(param_rcx_offset);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_3816f566_operator_call
 
@@ -10384,7 +10387,7 @@ int TESNPC_lambda_5638f28c_operator_call(const SaveValueCallback& callback, uint
 {
     callback.buffer->SaveData(&auiID, 1);
     callback.buffer->SaveData(&afValue, 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_5638f28c_operator_call
 
@@ -10444,7 +10447,7 @@ int SaveTransformClosure::TESNPC_lambda_4623e97c_operator_call(unsigned int auiI
 {
     (*m_ppBuffer)->SaveData(&auiID, 4, 1, 0);
     (*m_ppBuffer)->SaveData(&akTransform, sizeof(akTransform), 1, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_4623e97c_operator_call
 
@@ -10650,7 +10653,7 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(Object* apArg2)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_eff6b177_operator_call
 
@@ -10744,7 +10747,7 @@ void TESNPC_RemoveHeadPart(void* object, void* context, bool flag);
 int TESNPC_lambda_b294399e_operator_call(void** object, void* apExtra)
 {
     TESNPC_RemoveHeadPart(*object, apExtra, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_b294399e_operator_call
 
@@ -10756,7 +10759,7 @@ uint32_t TESNPC_lambda_fdc2ba58_operator_call(uint64_t self, uint64_t apExtra)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     TESNPC_AddHeadPart(value1, apExtra, 1, 0, 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_fdc2ba58_operator_call
 
@@ -11093,7 +11096,7 @@ uint32_t TESNPC_lambda_989850a1_operator_call(SceneVisitor*, SceneObject* apObj)
         if (name && BSstristr_BGSModelMaterialSwap(name, "skin_bone") == name)
             NiObjectNET_RemoveExtraData(apObj, &BSTransformExtra_TagS);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESNPC_lambda_989850a1_operator_call
 
@@ -11117,7 +11120,7 @@ uint32_t TESNPC_lambda_989850a1_helper_func_cdecl(uint64_t apObj)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESNPC_lambda_989850a1_helper_func_cdecl
 
@@ -11143,7 +11146,7 @@ uint32_t TESNPC_lambda_e90c382f_operator_call(uint64_t self, uint64_t apObj)
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESNPC_lambda_e90c382f_operator_call
 
@@ -11170,7 +11173,7 @@ int32_t TESNPC_lambda_5c4cb3bf_operator_call(TransformEventSink* sink, int32_t a
         ++*sink->appliedCount;
         BGSCharacterMorph_Transform_operator_add_assign(sink->accumulator, sink->delta);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_5c4cb3bf_operator_call
 
@@ -11228,7 +11231,7 @@ int TESNPC_lambda_0ff3e5d8_operator_call(Context* self, uint32_t auiSlider, uint
         if (key == 0)
         {
             *arbRemove = true;
-            return 1;
+            return BSContainer::Continue;
         }
 
         Holder* holder = self->holder18;
@@ -11253,7 +11256,7 @@ int TESNPC_lambda_0ff3e5d8_operator_call(Context* self, uint32_t auiSlider, uint
                     if (high < count && node->key[high] == key)
                     {
                         *arbRemove = true;
-                        return 1;
+                        return BSContainer::Continue;
                     }
                 }
                 node = node->child[high];
@@ -11267,13 +11270,13 @@ int TESNPC_lambda_0ff3e5d8_operator_call(Context* self, uint32_t auiSlider, uint
         {
             uint32_t sex = TESActorBase_GetSex(self->npc20);
             if (TESRace_GetOwnerMorphGroupForSlider(*self->root, sex, auiSlider) != nullptr)
-                return 1;
+                return BSContainer::Continue;
             *arbRemove = true;
-            return 1;
+            return BSContainer::Continue;
         }
         *arbRemove = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_0ff3e5d8_operator_call
 
@@ -11296,7 +11299,7 @@ int TESNPC_lambda_c93269ff_operator_call(Outer** self, uint32_t auiSlider, void*
         if (!TESRace_GetMorphPreset((*self)->inner, auiSlider))
             *arbRemove = 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_c93269ff_operator_call
 
@@ -11336,7 +11339,7 @@ extern "C" uint32_t TESNPC_lambda_3e80dd2d_operator_call(Cls* self, Cls_rdx* apF
         }
         ++ebx;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_3e80dd2d_operator_call
 
@@ -11652,19 +11655,19 @@ int TESNPC_lambda_01f69bba_operator_call(HandlerContainer* container, StatusObje
     if (apMod != 0) {
         uint8_t flag = apMod->unkC2;
         if (flag != 0 && flag != 0x2d)
-            return 1;
+            return BSContainer::Continue;
     }
 
     uint32_t index = arProp->index & 0x7ff;
     if (index >= 6)
-        return 1;
+        return BSContainer::Continue;
 
     HandlerFunc handler = BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA[(uint64_t)index * 6];
     if (handler == 0)
-        return 1;
+        return BSContainer::Continue;
 
     ((HandlerCallFunc)handler)(container->first->value, arProp, container->second->value, acRank);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_01f69bba_operator_call
 
@@ -11900,7 +11903,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_ed01a8b5_operator_call
 
@@ -11912,7 +11915,7 @@ int TESNPC_lambda_161bbcd6_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_161bbcd6_operator_call
 
@@ -11943,7 +11946,7 @@ uint32_t TESNPC_lambda_2b5e59b9_operator_call(uint8_t* self, uint8_t* apForm)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_2b5e59b9_operator_call
 
@@ -12017,7 +12020,7 @@ int TESNPC_lambda_0af681fb_operator_call(void** self, void* arItem) {
     if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
         return TESNPC_lambda_f273d939_operator_call(*self, arItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_0af681fb_operator_call
 
@@ -12109,7 +12112,7 @@ int TESNPC_lambda_fee5c5e4_operator_call(Captures* apCaptures, PackedEntry* arPr
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_fee5c5e4_operator_call
 
@@ -12148,7 +12151,7 @@ uint32_t TESNPC_lambda_3fd26022_operator_call(CategoryVisitor* visitor, VisitedI
         *visitor->current = 0;
         *visitor->currentFlag = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_3fd26022_operator_call
 
@@ -12169,7 +12172,7 @@ int TESNPC_lambda_caa849f6_operator_call(TypeMatcher* matcher, Form** arEquipped
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_caa849f6_operator_call
 
@@ -12222,26 +12225,26 @@ extern void BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4(WorkSection* sec
 int TESNPC_lambda_31775d25_operator_call(WorkerContext* context, WorkItem* arMod, WorkRequest* arData)
 {
     if (arData->skip)
-        return 1;
+        return BSContainer::Continue;
 
     if (*context->active)
     {
         const bool selected = ((arMod->flags >> 7) & 1) != 0;
         if (selected)
-            return 1;
+            return BSContainer::Continue;
     }
 
     uint8_t priority = arData->priority;
     WorkState* state = context->state;
     if (*state->inUse && arMod->ownerId != *state->ownerId)
-        return 1;
+        return BSContainer::Continue;
 
     *state->current = arMod;
     *state->state = priority;
     BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4(&arMod->section, state->context);
     *state->current = 0;
     *state->state = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_31775d25_operator_call
 
@@ -12313,7 +12316,7 @@ int TESNPC_lambda_2a6cbed1_operator_call(void** object, uint32_t* arData)
     void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
     if (found != NULL)
         return TESNPC_lambda_31775d25_operator_call(*object, found, arData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_2a6cbed1_operator_call
 
@@ -14163,7 +14166,7 @@ uint32_t NodeArray::BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_b2
     Node** end = count == 0 ? 0 : items + count;
     for (; current != end; ++current)
         TESNPC_RemoveHeadPart(*(void**)functor, *current, 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_b294399e
 
@@ -14203,7 +14206,7 @@ uint32_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_fdc2ba58(cons
     for (; current != end; ++current)
         TESNPC_AddHeadPart(functor->visitor, *current, true, 0, true);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_fdc2ba58
 
@@ -14647,7 +14650,7 @@ void Loader::ActorValue_ForEachActorValue_lambda_6cba09bc(int32_t aeType) {
         }
     } else {
         LoadCallback callback = { &aeType, this };
-        TESDataHandler_ForEachFormOfType_lambda_42c641d7(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, &callback);
+        TESDataHandler_ForEachFormOfType_lambda_42c641d7(BSTSingletonSDMBase_pinstanceS_TESDataHandler, AVIF_ID, &callback);
     }
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_6cba09bc
@@ -14729,7 +14732,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_fb4f32e8_lambda_af8432db(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -20255,7 +20258,7 @@ int BSTHashMapBase_CopyKV_operator_call_float(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableHeapAllocator(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTHashMapBase_CopyKV_operator_call_float
 
@@ -20343,7 +20346,7 @@ int Collector::AddNpcsToListFunctor_operator_call(TESNPC* apForm)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AddNpcsToListFunctor_operator_call
 
@@ -20385,7 +20388,7 @@ extern "C" int FindMinMaxRelationships_operator_call(Cls* self, void* apRel)
             self->ptr10 = apRel;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindMinMaxRelationships_operator_call
 
@@ -20403,10 +20406,10 @@ extern "C" int FindPackageFunctor_operator_call(FindPackageFunctor_operator_call
     if (apForm != nullptr) {
         if (TESPackage_QualifyAsCurrentPackage(apForm, self->unk08)) {
             self->unk00 = apForm;
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindPackageFunctor_operator_call
 
@@ -20424,10 +20427,10 @@ extern "C" int MakeFriendanEnemyofPlayerfunctor_operator_call(void* self, void* 
             void* global = pPlayer_2;
             void* field = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apRel) + 0x28);
             void* result = Actor_GetNPC(global);
-            BGSRelationship_SetRelationshipLevel_TESNPC(field, result, 6);
+            BGSRelationship_SetRelationshipLevel_TESNPC(field, result, BGSRelationship::FOE);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MakeFriendanEnemyofPlayerfunctor_operator_call
 
@@ -20482,7 +20485,7 @@ int Collector::TESNPCHelper_MergeHeadPartsFunctor_operator_call(void* apPart)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPCHelper_MergeHeadPartsFunctor_operator_call
 

@@ -57,6 +57,7 @@
 #include "types/NiNode.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402fc770
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -1642,7 +1643,7 @@ uint32_t ModelVisitor::BGSStaticCollection_lambda_6d69de54_operator_call(TESBoun
     {
         TESModelDB_TESQueuedHandles_AddRequest(*BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_operator_arrow(owner), model, request);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStaticCollection_lambda_6d69de54_operator_call
 
@@ -1672,18 +1673,18 @@ uint32_t BGSStaticCollection_lambda_cbeb122f_operator_call(uint64_t self, uint64
             if ((addUninitialized != 0xffffffffu)) {
                 if (((*(uint64_t*)((uint8_t*)(uint8_t*)t0) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
                     *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t0) + ((uint64_t)addUninitialized * (uint64_t)8))) = apCol;
-                    return 1;
+                    return BSContainer::Continue;
                 } else {
-                    return 1;
+                    return BSContainer::Continue;
                 }
             } else {
-                return 1;
+                return BSContainer::Continue;
             }
         } else {
-            return 1;
+            return BSContainer::Continue;
         }
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_BGSStaticCollection_lambda_cbeb122f_operator_call
@@ -4805,7 +4806,7 @@ int BSContainer_HashMapDeleter_operator_call_TESBoundObject(void* apArg1, void* 
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_TESBoundObject
 

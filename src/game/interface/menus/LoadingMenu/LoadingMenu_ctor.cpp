@@ -22,6 +22,8 @@
 #include "types/BGSLocation.h"
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BSFixedStringCS.h"
+#include "enums/HUDColorTypes.h"
+#include "enums/INPUT_DEVICE.h"
 
 using Scaleform::GFx::Value;
 using Scaleform::GFx::Movie;
@@ -291,7 +293,7 @@ LoadingMenu::LoadingMenu(const UIMessage&)
             }
         }
         BSGFxObject_make_unique_ptr_Movie_22(filterHolder, *uiMovie, "root1.FilterHolder_mc");
-        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(filterHolder, 3, real_3f800000);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(filterHolder, PLAYER_SET_COLOR, real_3f800000);
         addShaderTarget(shaderFXObjects, filterHolder);
     }
     SendHUDMessage_PushHudMode(HUDMode_QLoading());
@@ -307,9 +309,9 @@ LoadingMenu::LoadingMenu(const UIMessage&)
     DrawWorld_SetDoTiledLighting(false);
     if (LoadingMenu_bSetToSpinnerOnly_S)
         Scaleform_GFx_Value_ObjectInterface_Invoke(menuObj.pObjectInterface, menuObj.mValue.pData, 0, "SpinnerOnly", 0, 0, displayObject(menuObj));
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QForward(), 0, 0, nsLoadingMenu_strForwardPCKey);
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QBack(), 0, 0, nsLoadingMenu_strBackPCKey);
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QStrafeLeft(), 0, 0, nsLoadingMenu_strStrafeLeftPCKey);
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QStrafeRight(), 0, 0, nsLoadingMenu_strStrafeRightPCKey);
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QVATS(), 0, 0, nsLoadingMenu_strVATSPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QForward(), ID_KEYBOARD, 0, nsLoadingMenu_strForwardPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QBack(), ID_KEYBOARD, 0, nsLoadingMenu_strBackPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QStrafeLeft(), ID_KEYBOARD, 0, nsLoadingMenu_strStrafeLeftPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QStrafeRight(), ID_KEYBOARD, 0, nsLoadingMenu_strStrafeRightPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QVATS(), ID_KEYBOARD, 0, nsLoadingMenu_strVATSPCKey);
 }

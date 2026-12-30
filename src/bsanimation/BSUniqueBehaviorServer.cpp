@@ -32,6 +32,7 @@
 #include "types/LoadedBehavior.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "enums/ProcessResult.h"
 
 // @f4 0x141717820
 namespace ns_UniqueBehaviorServer_InitSDM {
@@ -3898,7 +3899,7 @@ void BSTSmartPointer_operator_assign_hkbBehaviorGraph(void*);
 int DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ProcessNow(void*, void*, void* arProcessedItem)
 {
     BSTSmartPointer_operator_assign_hkbBehaviorGraph(arProcessedItem);
-    return 0;
+    return Success;
 }
 }   // namespace ns_DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ProcessNow
 

@@ -37,6 +37,10 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/ExtraDataList.h"
 #include "types/ShowRolloverParameters.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/UserEvents.h"
+#include "types/MultiActivateManager.h"
 
 // @f4 0x140ab6060
 namespace ns_HUDRolloverModel_lambda_3917b636_operator_call {
@@ -309,7 +313,7 @@ void HUDRolloverModel_HandleEvent(void* apArg1, void* apEvent)
         BSFixedString_ctor_char(UserEvents_QSpecialActivate_SpecialActivateStr, "SpecialActivate");
         atexit_atonexit(atexit_UserEvents_QSpecialActivate_SpecialActivateStr);
     }
-    unsigned char result3 = HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSpecialActivate_SpecialActivateStr, 0);
+    unsigned char result3 = HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSpecialActivate_SpecialActivateStr, MultiActivateManager::BTN_A);
     if (result3 == 0)
     {
         if ((UserEvents_QSecondaryActivate_local_static_guard & 1) == 0)
@@ -318,7 +322,7 @@ void HUDRolloverModel_HandleEvent(void* apArg1, void* apEvent)
             BSFixedString_ctor_char(UserEvents_QSecondaryActivate_SecondaryActivateStr, "SecondaryActivate");
             atexit_atonexit(atexit_UserEvents_QSecondaryActivate_SecondaryActivateStr);
         }
-        HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSecondaryActivate_SecondaryActivateStr, 1);
+        HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSecondaryActivate_SecondaryActivateStr, MultiActivateManager::BTN_B);
     }
 }
 }   // namespace ns_HUDRolloverModel_HandleEvent
@@ -362,7 +366,7 @@ uint32_t HUDRolloverModel_ProcessEvent_TESCommandModeEnterEvent(HUDRolloverModel
         sub->flag9 = 1;
     }
     BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(sub);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HUDRolloverModel_ProcessEvent_TESCommandModeEnterEvent
 
@@ -427,7 +431,7 @@ int HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent(HUDRolloverModel* owne
         }
     }
 
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent
 
@@ -451,7 +455,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int HUDRolloverModel_lambda_83030965_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDRolloverModel_lambda_83030965_operator_call
 
@@ -6322,12 +6326,12 @@ int HUDRolloverModel_lambda_c5c594b1_operator_call(Owner* self) {
         }
         switch (b->value) {
         case 0:
-            return 0x1a;
+            return UserEvents::ICI_SPECIALACTIVATEROLLOVER;
         case 1:
-            return 0x1b;
+            return UserEvents::ICI_TWOBUTTONROLLOVER;
         }
     }
-    return 0x22;
+    return UserEvents::ICI_NONE;
 }
 }   // namespace ns_HUDRolloverModel_lambda_c5c594b1_operator_call
 
@@ -6370,7 +6374,7 @@ uint32_t Lambda::HUDRolloverModel_lambda_d183f9fc_operator_call()
     {
         return self->value;
     }
-    return 0x22;
+    return UserEvents::ICI_NONE;
 }
 }   // namespace ns_HUDRolloverModel_lambda_d183f9fc_operator_call
 
@@ -7088,7 +7092,7 @@ int HUDRolloverModel_lambda_19554d22_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDRolloverModel_lambda_19554d22_operator_call
 
@@ -7100,7 +7104,7 @@ int HUDRolloverModel_lambda_43fc41bf_operator_call(void *object) {
   void *first = *reinterpret_cast<void **>(object);
   void *second = *reinterpret_cast<void **>(first);
   BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(second);
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_HUDRolloverModel_lambda_43fc41bf_operator_call
 
@@ -7121,7 +7125,7 @@ int HUDRolloverModel_lambda_1410aff3_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDRolloverModel_lambda_1410aff3_operator_call
 

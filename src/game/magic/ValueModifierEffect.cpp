@@ -17,6 +17,8 @@
 #include "MagicTarget.h"
 #include "types/ValueModifierEffect.h"
 #include "types/EffectItem.h"
+#include "enums/BSContainer.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c8a780
 namespace ns_ValueModifierEffect_lambda_3917b636_operator_call {
@@ -1003,7 +1005,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ValueModifierEffect_lambda_a94235c9_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ValueModifierEffect_lambda_a94235c9_operator_call
 
@@ -1016,7 +1018,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ValueModifierEffect_lambda_d148fe26_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ValueModifierEffect_lambda_d148fe26_operator_call
 
@@ -1186,7 +1188,7 @@ int ValueModifierEffect_lambda_d229ee97_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ValueModifierEffect_lambda_d229ee97_operator_call
 
@@ -1224,7 +1226,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(CallArg*, Arg2*);
 int ValueModifierEffect_lambda_c2cbe7f1_operator_call(Arg1* a, Arg2* arEquippedItem) {
     if (arEquippedItem->cmp->code == a->byteSource->value)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(a->chain->holder->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ValueModifierEffect_lambda_c2cbe7f1_operator_call
 
@@ -1513,7 +1515,7 @@ void ValueModifierEffect_CheckTarget();
 // src: reasoned name -- registers a handler table with the runtime.
 void RegisterHandlerTable()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(&valueModifierRegistrar, 0, (void*)&ValueModifierEffect_Instantiate, 0, (void*)&ValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(&valueModifierRegistrar, EffectArchetypes::VALUE_MODIFIER, (void*)&ValueModifierEffect_Instantiate, 0, (void*)&ValueModifierEffect_CheckTarget);
 }
 
 // @f4 0x142bd6480

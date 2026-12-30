@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/Member40_Object.h"
+#include "enums/hclOperatorType.h"
 
 // @f4 0x141eb5930
 namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_ctor_hclBoneSpaceMeshMeshDeformPNTOperatorCpu {
@@ -42,7 +43,7 @@ struct hclBoneSpaceMeshMeshDeformPNTOperator
 
 hclBoneSpaceMeshMeshDeformPNTOperator* hclBoneSpaceMeshMeshDeformPNTOperator_ctor(hclBoneSpaceMeshMeshDeformPNTOperator* self)
 {
-    hclBoneSpaceMeshMeshDeformOperator_ctor(self, 0x1C);
+    hclBoneSpaceMeshMeshDeformOperator_ctor(self, HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_PNT);
 
     // Installed before anything else of this operator is touched: from here on the object
     // dispatches as a PNT operator while the rest of it is still being filled in.

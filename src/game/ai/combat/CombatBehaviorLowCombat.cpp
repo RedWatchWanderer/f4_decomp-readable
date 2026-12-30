@@ -19,6 +19,7 @@
 #include "Actor.h"
 #include "shared/CombatState.h"
 #include "fields/CombatBehaviorThread.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14115bbb0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -198,9 +199,9 @@ uint32_t CombatBehaviorLowCombat_lambda_e0e23801_operator_call(NodeRef* a_this, 
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorLowCombat_lambda_e0e23801_operator_call
 
@@ -228,9 +229,9 @@ uint32_t CombatBehaviorLowCombat_lambda_c48594d8_operator_call(NodeRef* a_this, 
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorLowCombat_lambda_c48594d8_operator_call
 

@@ -17,6 +17,7 @@
 #include "shared/RefCounted.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1409c3bb0
 namespace ns_MovementParametersFixed_lambda_3917b636_operator_call {
@@ -274,7 +275,7 @@ int MovementParametersFixed_GetType()
 {
     if (MovementParametersFixed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementParametersFixed_GetClassType_icrc;
 }
@@ -455,7 +456,7 @@ int MovementParametersFixed_GetClassType()
 {
     if (MovementParametersFixed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementParametersFixed_GetClassType_icrc;
 }

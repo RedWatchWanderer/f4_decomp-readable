@@ -56,6 +56,7 @@
 #include "types/BSAnimationGraphChannel.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSAnimationGraphVariableCache.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1403df4a0
 namespace ns_TESObjectCELL_Reference_lambda_3917b636_operator_call {
@@ -3606,7 +3607,7 @@ int TESObjectCELL_Reference_lambda_929c5b2e_operator_call(void* unused, Block* b
             ((void (*)(RefCounted*))ref->vtable[1])(ref);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_Reference_lambda_929c5b2e_operator_call
 

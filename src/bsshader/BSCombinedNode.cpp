@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "shared/Scratch.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1428a24b0
 namespace ns_BSCombinedNode_ctor {
@@ -120,7 +121,7 @@ public:
 uint32_t BSCombinedNode_lambda_92e46936_operator_call(void* context, Object* apGeometry)
 {
     apGeometry->Run();
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSCombinedNode_lambda_92e46936_operator_call
 
@@ -186,7 +187,7 @@ public:
 uint32_t BSCombinedNode_lambda_92e46936_helper_func_cdecl(BSGeometry* apGeometry)
 {
     apGeometry->Run();
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSCombinedNode_lambda_92e46936_helper_func_cdecl
 
@@ -252,7 +253,7 @@ public:
 uint32_t BSCombinedNode_lambda_47e35658_operator_call(void* context, Object* apGeometry)
 {
     apGeometry->Run();
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSCombinedNode_lambda_47e35658_operator_call
 
@@ -328,7 +329,7 @@ public:
 uint32_t BSCombinedNode_lambda_aa06b2d0_operator_call(void* context, Object* apGeometry)
 {
     apGeometry->Run();
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSCombinedNode_lambda_aa06b2d0_operator_call
 
@@ -394,7 +395,7 @@ public:
 uint32_t BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl(BSGeometry* apGeometry)
 {
     apGeometry->Run();
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl
 

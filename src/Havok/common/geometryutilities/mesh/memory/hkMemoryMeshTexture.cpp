@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include "types/hkClass.h"
 #include "types/hkImage.h"
+#include "types/hkMeshTexture.h"
 
 // @f4 0x141f5d3f0
 // Empty stub: returns immediately without touching any state.
@@ -153,7 +154,7 @@ public:
 void hkMemoryMeshTexture::setData(unsigned char* data, int size, Format format)
 {
     m_format = (signed char)format;
-    if (format == 5)
+    if (format == ::hkMeshTexture::RAW)
     {
         hkArrayBase<unsigned char>& arr = m_data;
         int capacity = arr.m_capacityAndFlags & 0x3fffffff;

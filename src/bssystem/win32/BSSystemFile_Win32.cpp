@@ -227,7 +227,7 @@ unsigned int BSTranslateFileError_ulong(unsigned long err);
 unsigned int BSSystemFile_SetTime(const char* apcPath, const _FILETIME* apCreateTime, const _FILETIME* apAccessTime, const _FILETIME* apWriteTime)
 {
     BSSystemFile file;
-    BSSystemFile_ctor_char(&file, apcPath, 1, 0, false, 0, false);
+    BSSystemFile_ctor_char(&file, apcPath, BSSystemFile::AM_RDWR, BSSystemFile::OM_NONE, false, 0, false);
     unsigned int result = file.uiFlags & 0x3fffffff;
     if (result == 0) {
         if (!SetFileTime(file.hFile, apCreateTime, apAccessTime, apWriteTime)) {
@@ -500,9 +500,9 @@ int BSSystemFile::DoSeek(int64_t aiOffset, unsigned long aeWhence, int64_t* auiP
             return BSTranslateFileError_ulong(GetLastError());
 
         *auiPos = lPos;
-        return 0;
+        return ::BSSystemFile::EC_NONE;
     }
-    return 6;
+    return ::BSSystemFile::EC_FAILED;
 }
 }   // namespace ns_BSSystemFile_DoSeek
 
@@ -523,7 +523,7 @@ struct BSSystemFile {
 int BSSystemFile::DoSetEndOfFile() const
 {
     if (SetEndOfFile(hFile)) {
-        return 0;
+        return ::BSSystemFile::EC_NONE;
     }
     return BSTranslateFileError_ulong(GetLastError());
 }
@@ -543,10 +543,10 @@ extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* auiSiz
     int64_t size;
     if (GetFileSizeEx(self->hFile, &size)) {
         *auiSize = static_cast<uint64_t>(size);
-        return 0;
+        return ::BSSystemFile::EC_NONE;
     }
     *auiSize = 0;
-    return 6;
+    return ::BSSystemFile::EC_FAILED;
 }
 }   // namespace ns_BSSystemFile_DoGetSize
 
@@ -619,9 +619,9 @@ int32_t BSSystemFile::BSSystemFile_DoReadAsync(void* apvBuffer, size_t auiBytes,
             if (error != endOfFile)
                 return BSTranslateFileError_ulong(error);
         }
-        return 0;
+        return ::BSSystemFile::EC_NONE;
     }
-    return 6;
+    return ::BSSystemFile::EC_FAILED;
 }
 }   // namespace ns_BSSystemFile_DoReadAsync
 
@@ -675,9 +675,9 @@ int BSSystemFile_DoWriteAsync(BSSystemFile* pThis, const void* apvBuffer,
             return BSTranslateFileError_ulong(GetLastError());
         }
         arFunctor->uiState = 0xFFFFFFFFu;
-        return 0;
+        return BSSystemFile::EC_NONE;
     }
-    return 6;
+    return BSSystemFile::EC_FAILED;
 }
 }   // namespace ns_BSSystemFile_DoWriteAsync
 

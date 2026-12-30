@@ -8,6 +8,7 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/ScrapHeap.h"
 #include "types/Main.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x140ced6f0
 namespace ns_BGSSaveLoadManager_DoLoadGame {
@@ -285,7 +286,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
     uiLoadGameMissingContentOutputStats = auiOutputStats;
     LoadGameMissingContentType = 0x8000;
     MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$LoadVanillaSaveWithMods",
-                  reinterpret_cast<IMessageBoxCallback *>(new LoadGameMissingContentCallBack), 6, false, false);
+                  reinterpret_cast<IMessageBoxCallback *>(new LoadGameMissingContentCallBack), WARN_SAVELOAD, false, false);
   } else {
     pfile = pSaveLoadFile;
     if (!pfile) {
@@ -349,7 +350,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
           LoadGameMissingContentCallBack *pcallback = new LoadGameMissingContentCallBack;
           char *ptext = msgText.pString;
           MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, ptext ? ptext : str_empty,
-                        reinterpret_cast<IMessageBoxCallback *>(pcallback), 6, false, false);
+                        reinterpret_cast<IMessageBoxCallback *>(pcallback), WARN_SAVELOAD, false, false);
           if (ptext)
             MemoryManager_Deallocate(MemoryManager::GetSingleton(), ptext, false);
         }

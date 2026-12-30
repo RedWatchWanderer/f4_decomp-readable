@@ -13,6 +13,7 @@
 #include "shared/RefCounted.h"
 #include "types/NiStream.h"
 #include "types/bhkNPCollisionObjectBase.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141d82040
 namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl {
@@ -57,7 +58,7 @@ extern "C" int bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl(bhkNPColli
             r->unk88 = 0;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl
 

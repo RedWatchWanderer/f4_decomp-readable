@@ -440,7 +440,7 @@ unsigned int NiBoolInterpolator_GetKeyType(const NiBoolInterpolator* object)
 {
     NiBoolData* data = object->m_spBoolData;
     if (!data) {
-        return 0;
+        return NiAnimationKey::NOINTERP;
     }
     return data->m_eType;
 }

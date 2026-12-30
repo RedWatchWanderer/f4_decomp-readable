@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "types/NiNode.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
 
 // @f4 0x1409e5950
 namespace ns_BackgroundScreenModel_ctor {
@@ -48,7 +49,7 @@ BackgroundScreenModel* BackgroundScreenModel_ctor(BackgroundScreenModel* self)
     self->hModelTranslucent = 0;
     self->spNode = 0;
     self->bShowing = 0;
-    Renderer* node = Interface3D_Renderer_Create(InterfaceStrings_QBackgroundScreenModel(), 13, 0.0f, true);
+    Renderer* node = Interface3D_Renderer_Create(InterfaceStrings_QBackgroundScreenModel(), UIDP_LOADING_3D_MODEL, 0.0f, true);
     node->bHideScreenWhenDisabled = 0;
     ArgsType argstype;
     argstype.parent = 0;

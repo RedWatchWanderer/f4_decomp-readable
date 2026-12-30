@@ -43,6 +43,7 @@
 #include "types/CombatSuppressiveFireRequest.h"
 #include "types/CombatState.h"
 #include "types/CombatGroup.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1409b5490
 uint64_t CombatObjectT_LoadGame_CombatSharedObject();
@@ -650,9 +651,9 @@ uint32_t CombatTacticalUtilities_lambda_38b77bb3_operator_call(NodeRef* a_this, 
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatTacticalUtilities_lambda_38b77bb3_operator_call
 
@@ -681,9 +682,9 @@ uint32_t ConditionVisitor::CombatTacticalUtilities_lambda_c074e161_operator_call
         const Condition* operand = input;
         const uint8_t result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->valueType][operand->valueType](arShape, operand);
         if (result == (arShape->flags & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatTacticalUtilities_lambda_c074e161_operator_call
 
@@ -718,10 +719,10 @@ uint32_t CombatTacticalUtilities_lambda_c7828306_operator_call(CollisionPairQuer
 {
     if (arShape->flags & 0x80) {
         if (Handle(arShape, query->other) != (arShape->flags & 1)) {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatTacticalUtilities_lambda_c7828306_operator_call
 
@@ -777,7 +778,7 @@ extern "C" int CombatTacticalUtilities_lambda_9172fddc_operator_call(CombatTacti
         *threshold = result;
         *self->unk20 = arObject;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatTacticalUtilities_lambda_9172fddc_operator_call
 
@@ -801,7 +802,7 @@ int CombatTacticalUtilities_lambda_295c099c_operator_call(Holder* holder, const 
     uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(uint32_t));
     if (index != 0xffffffff)
         new ((uint32_t*)array->data + index) uint32_t(*arPartnerData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatTacticalUtilities_lambda_295c099c_operator_call
 
@@ -949,7 +950,7 @@ extern "C" int CombatTacticalUtilities_lambda_cb2e72ea_operator_call(Cls* self, 
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatTacticalUtilities_lambda_cb2e72ea_operator_call
 

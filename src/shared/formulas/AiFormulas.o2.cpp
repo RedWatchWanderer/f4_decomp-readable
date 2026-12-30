@@ -289,11 +289,11 @@ int AiFormulas::GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelM
     int iValue = 0;
     switch (aeSoundLevel)
     {
-    case 0: iValue = iSoundLevelLoud.uValue.i; break;
-    case 1: iValue = iSoundLevelNormal.uValue.i; break;
-    case 2: iValue = iSoundLevelSilent.uValue.i; break;
-    case 3: iValue = iSoundLevelVeryLoud.uValue.i; break;
-    case 4: iValue = iSoundLevelQuiet.uValue.i; break;
+    case SOUND_LEVEL_LOUD: iValue = iSoundLevelLoud.uValue.i; break;
+    case SOUND_LEVEL_NORMAL: iValue = iSoundLevelNormal.uValue.i; break;
+    case SOUND_LEVEL_SILENT: iValue = iSoundLevelSilent.uValue.i; break;
+    case SOUND_LEVEL_VERY_LOUD: iValue = iSoundLevelVeryLoud.uValue.i; break;
+    case SOUND_LEVEL_QUIET: iValue = iSoundLevelQuiet.uValue.i; break;
     }
     return (int)(iValue * afSoundLevelMult);
 }

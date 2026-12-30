@@ -16,6 +16,7 @@
 #include "BSSpinLock.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSSaveLoadFile.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140ce9b70
 void BSTArrayHeapAllocator_ctor();
@@ -424,7 +425,7 @@ uint32_t BlockArray::BSTArray_ForEach_char()
 {
     for (void* block : *this)
         GetMemoryManager().Deallocate(block, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_char
 

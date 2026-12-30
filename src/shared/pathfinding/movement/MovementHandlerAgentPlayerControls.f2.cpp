@@ -9,6 +9,7 @@
 #include "IMovementState.h"
 #include "BSReadWriteLock.h"
 #include <math.h>
+#include "types/PathingRequestFlyOrbit.h"
 
 // @f4 0x140284790
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -255,7 +256,7 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                     lastFrameMovementVector.fSpeed = arPreviousFrameMovementData.fMovementSpeed;
                     lastFrameMovementVector.GetVector(idleSelectionData.LastFrameMovementVector);
                 }
-                if (calculatedEnum.From.eDirection == 2 && calculatedEnum.To.eDirection == 5)
+                if (calculatedEnum.From.eDirection == PathingRequestFlyOrbit::DIR_CCW && calculatedEnum.To.eDirection == 5)
                     DisableLargeDeltaTimer = 1.0f;
 
                 if (fAngleDelta > 3.1415927f)

@@ -38,6 +38,8 @@
 #include "types/ScrapHeap.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/BSContainer.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141db5330
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -314,7 +316,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call(void*, unsi
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);
 	hknpWorld_disableBodyFlags(accessWorld, bodyId->u0, 0x100, 0);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call
 
@@ -355,7 +357,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl(unsigne
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);
 	hknpWorld_disableBodyFlags(accessWorld, bodyId->u0, 0x100, 0);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl
 
@@ -652,7 +654,7 @@ bool CastRay(hknpBSWorld const& arWorld, hknpRayCastQuery const& arQuery, hkVect
     rayCollector.m_hit.m_normal.setZero();
     rayCollector.m_hints = 0;
     rayCollector.rWorld = (hknpBSWorld*)&arWorld;
-    rayCollector.m_hit.m_queryType = 0;
+    rayCollector.m_hit.m_queryType = hknpCollisionQueryType::UNDEFINED;
     rayCollector.m_hit.m_hitResult = 0;
     rayCollector.m_hit.m_queryBodyInfo.m_bodyId = 0x7fffffff;
     rayCollector.m_hit.m_queryBodyInfo.m_shapeKey = 0xffffffff;

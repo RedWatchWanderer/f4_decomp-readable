@@ -18,6 +18,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSVirtualPathingNode.h"
 #include "types/ScrapHeap.h"
+#include "types/MeanderSettingsData.h"
 
 // @f4 0x142520ee0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -301,7 +302,7 @@ static const float fMinNodeSpacing = 16.0f;
 void BSPathBuilder::ApplyMeanderSettings()
 {
     BSPathingRequest* pRequest = spRequest.pPtr;
-    if (pRequest->MeanderSettings.eType == 0)
+    if (pRequest->MeanderSettings.eType == ::MeanderSettingsData::MT_None)
         return;
     int iNumPathNodes = spSolution->CurrentPathingNodes.QSize();
     if (iNumPathNodes < 2)
@@ -368,7 +369,7 @@ void BSPathBuilder::ApplyMeanderSettings()
     {
         BSTArray<WaveSettings, BSScrapArrayAllocator> waveSettingsA;
         float fWaveStart = 0.0f;
-        float fDirection = pRequest->MeanderSettings.eType == 1 ? -1.0f : 1.0f;
+        float fDirection = pRequest->MeanderSettings.eType == ::MeanderSettingsData::MT_StartLeft ? -1.0f : 1.0f;
         while (fWaveStart < fPathLength)
         {
             float fWaveRandom = BSRandom::Float0To1();

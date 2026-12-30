@@ -3,6 +3,7 @@
 #include <string.h>
 #include "shared/Member8_Object.h"
 #include "BSFixedString.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x142050220
 namespace ns_UIMessage_ctor_BSFixedString {
@@ -88,7 +89,7 @@ UIMessage* UIMessage_ctor(UIMessage* apThis)
 {
 	apThis->pVtable = UIMessage_vftable;
 	BSFixedString_ctor(&apThis->Menu);
-	apThis->eType = 0xd;
+	apThis->eType = UIMT_COUNT;
 	return apThis;
 }
 }   // namespace ns_UIMessage_ctor

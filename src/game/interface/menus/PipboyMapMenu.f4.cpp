@@ -15,6 +15,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b85d60
 namespace ns_PipboyMapMenu_SetMapPageObj {
@@ -2459,7 +2460,7 @@ int PipboyMapMenu_lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, P
         }
         ctx->list->PushBack(*ctx->entry);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapMenu_lambda_ccbe45fa_operator_call
 
@@ -2839,7 +2840,7 @@ int PipboyMapMenu_lambda_8c8900bb_operator_call(const DoorMarkerClosure& arClosu
         }
         arClosure.rMarkerArray.PushBack(arClosure.rMarker);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapMenu_lambda_8c8900bb_operator_call
 

@@ -8,6 +8,7 @@
 #include <stdarg.h>
 #include <cstdarg>
 #include <memory>
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x142616c70
 namespace ns_bnet_ChunkedUploadFlow_dtor {
@@ -722,7 +723,7 @@ void bnet_ChunkedUploadFlow_OnFileCompleted(Context* context, void* arg2, void* 
             ObjectGuard pendingGuard;
             Pending* pending = (Pending*)bnet_impl_UniquePtrFactory_Create_bnet_UgcChunkUploadResult(&pendingGuard, change);
             StateNode* node = (StateNode*)state.object;
-            node->active = 1;
+            node->active = NVAPI_ACTIVE;
 
             void (*oldRelease)(void*) = node->pendingRelease;
             node->pendingRelease = pending->release;

@@ -31,6 +31,8 @@
 #include "BSFixedString.h"
 #include "types/BGSImpactDataSet.h"
 #include "shared/IOTask.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x1400775e0
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -2438,7 +2440,7 @@ void SelectCandidate(CombatCandidate* apItem, int32_t aeDelivery, bool abAreaOnl
                 if (EffectItem_GetArea(apItem) <= 0)
                     return;
             }
-            if (aeDelivery != 5)
+            if (aeDelivery != MagicSystem::DELIVERY_COUNT)
             {
                 int32_t mode = apItem->m_pThing ? apItem->m_pThing->m_iFieldF4 : 5;
                 if (mode != aeDelivery)
@@ -3116,7 +3118,7 @@ void* BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(void*, int, int, unsi
 void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, MagicItem* apMagicItem, EffectSetting* apAVEffect)
 {
     StackObj20 tmp;
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(apThis, 0, 0, 1);
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(apThis, IO_TASK_PRIORITY_CRITICAL, 0, 1);
     apThis->m0 = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
     apThis->m60 = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     (&apThis->m88)[0] = 0x80000000;

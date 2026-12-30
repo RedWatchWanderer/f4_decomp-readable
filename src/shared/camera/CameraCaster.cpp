@@ -38,6 +38,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140822cf0
 namespace ns_CameraCaster_lambda_3917b636_operator_call {
@@ -1672,7 +1673,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t CameraCaster_lambda_4f119525_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CameraCaster_lambda_4f119525_operator_call
 
@@ -2121,7 +2122,7 @@ int CameraCaster_lambda_6d8ae5cd_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CameraCaster_lambda_6d8ae5cd_operator_call
 
@@ -2136,7 +2137,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t CameraCaster_lambda_ac35425d_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CameraCaster_lambda_ac35425d_operator_call
 
@@ -2157,7 +2158,7 @@ int CameraCaster_lambda_7d5d5e28_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CameraCaster_lambda_7d5d5e28_operator_call
 

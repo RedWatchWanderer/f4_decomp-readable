@@ -47,6 +47,7 @@
 #include "types/HUDComponentBase.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b09790
 namespace ns_DisableHeavyItemsFunc_FindEncumbrance {
@@ -3364,7 +3365,7 @@ int ContainerMenuBase_lambda_3dafc956_operator_call(const lambda_3dafc9562918b24
             0, SortedInsert(apThis->pinterface->stackedEntries, newEntry, *apThis->psorter));
         apThis->pinterface->BSTEventSource_InvInterfaceStateChangeEvent_Notify(newAddEvent);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_3dafc956_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -3613,7 +3614,7 @@ int ContainerMenuBase_lambda_dfe16f1f_operator_call(const lambda_dfe16f1f34cd310
             0, SortedInsert(apThis->pinterface->stackedEntries, newEntry, *apThis->psorter));
         apThis->pinterface->BSTEventSource_InvInterfaceStateChangeEvent_Notify(newAddEvent);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 }   // namespace ns_ContainerMenuBase_lambda_dfe16f1f_operator_call

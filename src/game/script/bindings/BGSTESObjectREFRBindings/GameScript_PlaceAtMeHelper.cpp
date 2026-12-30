@@ -13,6 +13,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/BaseExtraList.h"
+#include "enums/LeveledListAllBelowForce.h"
 
 class TESWorldSpace;
 class TESBoundObject : public TESForm {};
@@ -193,7 +194,7 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
     if (arObject.cFormType == kLeveledActor || arObject.cFormType == kLeveledItem) {
         BSScrapArray<CALCED_OBJECT> calcobjA(16);
         TESLeveledList_CalculateCurrentFormList(&static_cast<LeveledObject &>(arObject).list, ausCalcLevel,
-                      static_cast<unsigned short>(auiCount), calcobjA, 0, true, 0, 0);
+                      static_cast<unsigned short>(auiCount), calcobjA, DEFAULT, true, 0, 0);
         for (CALCED_OBJECT &item : calcobjA) {
             if (item.object) {
                 while (item.count > 0 && auiCount > 0) {

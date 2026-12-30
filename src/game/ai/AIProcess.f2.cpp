@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <limits.h>
 #include <stddef.h>
+#include "enums/BSContainer.h"
 
 // @f4 0x140e290b0
 // Elapsed time since the stored start hour (+0x48), wrapping past midnight (real_41c00000 hours), scaled by
@@ -191,5 +192,5 @@ unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, 
       head.item = result;
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }

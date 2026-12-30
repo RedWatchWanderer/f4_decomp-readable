@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "enums/BSContainer.h"
 
 // @f4 0x140e8f480
 // The engine's thread-local state word at .tls offset 0x9c0.  src: data in the executable
@@ -69,7 +70,7 @@ uint32_t BGSFootstepManager_lambda_c1bcd173_operator_call(uint64_t self, uint64_
             BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), apForm + 0x20, apForm + 0x20);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSFootstepManager_lambda_c1bcd173_operator_call
 

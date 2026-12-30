@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "enums/SOUND_MSG.h"
 
 // @f4 0x141aee0e0
 void* BSSoundCategoryHandle_ctor(void** self, void* value) { *self = value; return self; }
@@ -164,7 +165,7 @@ void BSSoundCategoryHandle::SetVolume()
     if (pCategory)
     {
         pCategory->Detach();
-        BSAudioManager_ComposeMessage(BSAudioManager_QInstance(), 0x11, 0, 0, 0, 0, &NiPoint3_ZERO);
+        BSAudioManager_ComposeMessage(BSAudioManager_QInstance(), MVOLUME_LEVELS_CHANGED, 0, 0, 0, 0, &NiPoint3_ZERO);
     }
 }
 }   // namespace ns_BSSoundCategoryHandle_SetVolume
@@ -199,7 +200,7 @@ void BSSoundCategoryHandle::SetFrequency(float afFrequencyCoeffecient)
 {
     if (pCategory) {
         pCategory->SetCategoryFrequency();
-        BSAudioManager_ComposeMessage(BSAudioManager_QInstance(), 0x2e, 4, 0, pCategory, nullptr, &NiPoint3_ZERO);
+        BSAudioManager_ComposeMessage(BSAudioManager_QInstance(), MCATEGORY_MESSAGE, 4, 0, pCategory, nullptr, &NiPoint3_ZERO);
     }
 }
 }   // namespace ns_BSSoundCategoryHandle_SetFrequency

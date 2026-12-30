@@ -31,6 +31,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSStringT.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1413129c0
 namespace ns_GameScript_CustomEventHandler_ctor {
@@ -1525,7 +1526,7 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_529dcc57_operator_call(char* sel
     char* value2 = *reinterpret_cast<char**>(value1);
     char* result3 = (*reinterpret_cast<char* (***)(char*)>(value1))[20](value1);
     BSScript_Internal_WritableStringTable_AddToStringTable(result3, asEventName);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_529dcc57_operator_call
 
@@ -1900,7 +1901,7 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t 
     uint64_t localState2;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspTargets);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value3 = aEventName;
@@ -1909,7 +1910,7 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t 
     localState1.value2 = value5;
     localState2 = reinterpret_cast<uintptr_t>(&localState1);
     BSTScatterTableBase_ForEachImpl_lambda_6a5e608e((value1 + 16), reinterpret_cast<uintptr_t>(&localState2), aspTargets, self);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call
 
@@ -1937,7 +1938,7 @@ struct CachedError
 int BGSGameScriptCustomEventHandler_lambda_6a5e608e_operator_call(const void* src, const void* aspTargetObj)
 {
     if (!*(const void**)aspTargetObj)
-        return 1;
+        return BSContainer::Continue;
     void* logger = *(void**)((const char*)src + 8);
     Copy payload;
     payload.a = *(const uint64_t*)src;
@@ -1951,7 +1952,7 @@ int BGSGameScriptCustomEventHandler_lambda_6a5e608e_operator_call(const void* sr
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &err, 0);
     BSFixedString_dtor(&err.str);
     BSScript_ICachedErrorMessage_dtor(&err);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_6a5e608e_operator_call
 
@@ -2149,14 +2150,14 @@ int BGSGameScriptCustomEventHandler_lambda_2e810bba_operator_call(Context* conte
 {
     void* value = aspTargetObj->unk00;
     if (value == 0)
-        return 1;
+        return BSContainer::Continue;
 
     if (BSScript_Object_GetHandle(value) != context->unk10)
-        return 1;
+        return BSContainer::Continue;
 
     if (BSFixedString_QLength(context->unk18) != 0) {
         if (!BSScript_IsTypeOrParentType(context->unk18, aspTargetObj->unk00))
-            return 1;
+            return BSContainer::Continue;
     }
 
     ErrorReport report;
@@ -2176,7 +2177,7 @@ int BGSGameScriptCustomEventHandler_lambda_2e810bba_operator_call(Context* conte
     BSFixedString_dtor(&report.stringData);
     BSScript_ICachedErrorMessage_dtor(&report);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_2e810bba_operator_call
 
@@ -2449,7 +2450,7 @@ int BGSGameScriptCustomEventHandler_lambda_0fad5b1f_operator_call(Lambda* self, 
         BSTScatterTableBase_ConditionalRemoveImpl_CustomEventTargets(&apRelay->Targets, &functor);
         arbRemove = apRelay->Targets.empty();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_0fad5b1f_operator_call
 

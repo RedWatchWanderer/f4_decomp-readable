@@ -1792,7 +1792,7 @@ namespace
 
             MenuModeHandler_PausableUICats.Clear(false);
 
-            BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(static_cast<ENUM_FORM_ID>(134), SoundCategoryFormVisit());  // SNCT_ID
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(SNCT_ID, SoundCategoryFormVisit());  // SNCT_ID
 
             BSScrapArray<BSFixedString> menusToCheck;
             menusToCheck.Add(InterfaceStrings::QConsole());
@@ -3009,7 +3009,7 @@ namespace
             MenuModeHandler::InitSDM();
             PlayerOPMMgr_OPMArray.Clear();
             lambda_4d88665955b24f4419cc9141728c4f9c kAddOutputModel;
-            BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(0x87, kAddOutputModel);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(SOPM_ID, kAddOutputModel);
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->RegisterSink(&PlayerOPMMgr_TheHotloadRefresher);
             {
                 BSAutoLock<BSSpinLock> kLock(AllAudioPauseLock);

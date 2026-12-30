@@ -5,6 +5,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 #include "types/BGSEquipSlot.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x14007d340
 namespace ns_SpellItem_ctor {
@@ -147,10 +148,10 @@ SpellItem::SpellItem()
     formType = FORM_TYPE_SPELL;
     data.iCostOverride = -1;
     data.uiFlags = 0;
-    data.eSpellType = 0;
+    data.eSpellType = MagicSystem::SPELL;
     data.fChargeTime = 0.0f;
     data.eCastingType = 3;
-    data.eDelivery = 5;
+    data.eDelivery = MagicSystem::DELIVERY_COUNT;
     data.fRange = 0.0f;
     data.pCastingPerk = 0;
     MagicItem::InitializeData();

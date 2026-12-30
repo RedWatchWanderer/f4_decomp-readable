@@ -19,6 +19,8 @@
 #include "types/NiCamera.h"
 #include "NiAVObject.h"
 #include "types/TESProduceForm.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140161dc0
 namespace ns_TESProduceForm_lambda_3917b636_operator_call {
@@ -105,7 +107,7 @@ int TESProduceForm_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESProduceForm_lambda_8070c6ed_operator_call
 
@@ -777,7 +779,7 @@ int TESProduceForm_lambda_71105d9a_helper_func_cdecl(NiAVObject* apObj)
 {
     if (apObj->IsLight())
         apObj->SetAppCulled(0);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESProduceForm_lambda_71105d9a_helper_func_cdecl
 

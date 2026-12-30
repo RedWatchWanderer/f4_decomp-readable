@@ -29,6 +29,8 @@
 #include "BSTSingletonSDM.h"
 #include "types/MenuTopicManager.h"
 #include "types/PositionPlayerEvent.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140ca24c0
 namespace ns_MenuTopic_lambda_3917b636_operator_call {
@@ -394,7 +396,7 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
     }
 
     if (!isTarget)
-        return 0;
+        return Continue;
 
     if (!arEvent->unk08 && arEvent->vtable == InterfaceStrings_QBarterMenu()->vtable)
         ((void (*)(MenuTopicTarget*, int))((void**)found->vtable)[97])(found, 0);
@@ -404,21 +406,21 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
         if (arEvent->vtable != InterfaceStrings_QBarterMenu()->vtable)
         {
             if (arEvent->vtable != InterfaceStrings_QPipboyMenu()->vtable)
-                return 0;
+                return Continue;
         }
     }
     {
         if (arEvent->unk08)
         {
             ((void (*)(MenuTopicTarget*))((void**)found->vtable)[99])(found);
-            return 0;
+            return Continue;
         }
         bool busy = (found->stateFlags >> 20) & 1;
         if (busy)
-            return 0;
+            return Continue;
         ((void (*)(MenuTopicTarget*))((void**)found->vtable)[100])(found);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MenuTopicManager_ProcessEvent_MenuOpenCloseEvent
 
@@ -441,7 +443,7 @@ extern "C" int MenuTopicManager_ProcessEvent_PositionPlayerEvent(MenuTopicManage
         void* result = reinterpret_cast<Fn>(vtbl[0x2e0 / 8])(p);
         MenuTopicManager_SpeakerShutMenu(reinterpret_cast<uint8_t*>(self) - 8, 0, result, true);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MenuTopicManager_ProcessEvent_PositionPlayerEvent
 
@@ -1423,7 +1425,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int MenuTopic_lambda_2ed9bd8a_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MenuTopic_lambda_2ed9bd8a_operator_call
 
@@ -1754,7 +1756,7 @@ int MenuTopic_lambda_ddb6fbbb_operator_call(TypeMatcher* matcher, Form** arEquip
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MenuTopic_lambda_ddb6fbbb_operator_call
 
@@ -1766,7 +1768,7 @@ int MenuTopic_lambda_0a820ad1_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MenuTopic_lambda_0a820ad1_operator_call
 

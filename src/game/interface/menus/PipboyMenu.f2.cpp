@@ -4,6 +4,10 @@
 #include <stdlib.h>
 #include <new>
 #include "types/BSInputDeviceManager.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140b94080
 namespace ns_PipboyMenu_Call {
@@ -261,10 +265,10 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
             if (arg->GetType() == Value::UInt) {
                 const char* sound;
                 if (StoredTabs[CurrPage] < arg->data.integer) {
-                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x82, 2);
+                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY_TAB, ActionInput::AP_TRY);
                     sound = "UIPipBoyRotaryHorizontalRight";
                 } else {
-                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x83, 2);
+                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY_TAB_PREVIOUS, ActionInput::AP_TRY);
                     sound = "UIPipBoyRotaryHorizontalLeft";
                 }
                 UIUtils_PlayPipboySound(sound);
@@ -311,11 +315,11 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
         break;
 
     case 10:
-        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x17);
+        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LEVELUPMENU_PREVNEXT);
         break;
 
     case 11:
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x17);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LEVELUPMENU_PREVNEXT);
         break;
 
     case 12:
@@ -454,7 +458,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
                     MarkerHandle fastTravelLoc = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map.PipboyMapData_GetTravelLocationRefr(params->pArgs->data.integer);
                     BSTSingletonSDMBase_pinstanceS_PipboyManager->marker = fastTravelLoc;
                     void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                    UIMessageQueue_AddMessage(queue, InterfaceStrings_QPipboyMenu(), 3);
+                    UIMessageQueue_AddMessage(queue, InterfaceStrings_QPipboyMenu(), UIMT_HIDE);
                 }
             }
         }

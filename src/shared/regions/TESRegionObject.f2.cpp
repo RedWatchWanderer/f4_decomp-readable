@@ -63,33 +63,33 @@ void TESRegionObject::ConvertOldToNew(TESRegionObject::REGION_OBJECT_DATA_OLD& a
 
     switch (aOld.eUnderwater)
     {
-    case 0:
+    case ::TESRegionObject::ROWS_ABOVE_ONLY_ATLEAST:
         aNew.fMinimumZ = fDistance;
         aNew.fMaximumZ = 200000.0F;
         break;
-    case 1:
+    case ::TESRegionObject::ROWS_ABOVE_ONLY_ATMOST:
         aNew.fMinimumZ = 0.0F;
         aNew.fMaximumZ = fDistance;
         break;
-    case 2:
+    case ::TESRegionObject::ROWS_BELOW_ONLY_ATLEAST:
         aNew.fMinimumZ = -200000.0F;
         aNew.fMaximumZ = fNegDistance;
         break;
-    case 3:
+    case ::TESRegionObject::ROWS_BELOW_ONLY_ATMOST:
         aNew.fMinimumZ = fNegDistance;
         aNew.fMaximumZ = 0.0F;
         break;
-    case 4:
+    case ::TESRegionObject::ROWS_BOTH_ATLEAST:
         break;
-    case 5:
+    case ::TESRegionObject::ROWS_BOTH_ATMOST:
         aNew.fMinimumZ = fNegDistance;
         aNew.fMaximumZ = fDistance;
         break;
-    case 6:
+    case ::TESRegionObject::ROWS_BOTH_ATMOST_ABOVE:
         aNew.fMinimumZ = -200000.0F;
         aNew.fMaximumZ = fDistance;
         break;
-    case 7:
+    case ::TESRegionObject::ROWS_BOTH_ATMOST_BELOW:
         aNew.fMinimumZ = fNegDistance;
         aNew.fMaximumZ = 200000.0F;
         break;

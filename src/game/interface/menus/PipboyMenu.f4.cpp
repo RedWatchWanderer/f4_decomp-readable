@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "shared/IMenu.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140b935c0
 namespace ns_PipboyMenu_ProcessMessage {
@@ -258,9 +260,9 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
         break;
     case 3:
         if (message->Data() && message->Data()->enabled) {
-            BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QLevelUpMenu(), 3, true);
+            BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QLevelUpMenu(), UIMT_HIDE, true);
         } else if (message->Data() && message->Data()->name.data == InterfaceStrings_QClosingAllMenus()->data) {
-            BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QLevelUpMenu(), 3, true);
+            BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QLevelUpMenu(), UIMT_HIDE, true);
             PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, true);
         } else {
             PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, false);
@@ -350,9 +352,9 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
         if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Active()) {
             menu->uiMenuFlags |= 0x10000;
             if (CurrPage == 3)
-                ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 5);
+                ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LTHUMB_CURSOR);
         } else {
-            ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 5);
+            ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LTHUMB_CURSOR);
             menu->uiMenuFlags &= ~0x10000u;
         }
         PipboyMenu_RefreshCursor(menu);

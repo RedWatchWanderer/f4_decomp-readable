@@ -6,6 +6,7 @@
 #include <wincodec.h>
 #include "shared/TexMetadata.h"
 #include "types/TGA_HEADER.h"
+#include "enums/DirectX.h"
 
 // @f4 0x141d3b340
 namespace ns_DirectX_GetMetadataFromTGAFile {
@@ -498,7 +499,7 @@ HRESULT DirectX_DecodeTGAHeader(const void* pSource, size_t size, TexMetadata& m
     metadata.width = ReadWord(pHeader->wWidth);
     metadata.height = ReadWord(pHeader->wHeight);
     metadata.depth = metadata.arraySize = metadata.mipLevels = 1;
-    metadata.dimension = 3; // TEX_DIMENSION_TEXTURE2D
+    metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE2D; // TEX_DIMENSION_TEXTURE2D
 
     if (convFlags)
     {

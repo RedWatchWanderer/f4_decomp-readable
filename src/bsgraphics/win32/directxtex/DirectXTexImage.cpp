@@ -6,6 +6,7 @@
 #include <dxgiformat.h>
 #include "MemoryManager.h"
 #include "shared/TexMetadata.h"
+#include "enums/DirectX.h"
 
 // @f4 0x141d3ed90
 namespace ns_DirectX_ScratchImage_Initialize {
@@ -210,7 +211,7 @@ HRESULT ScratchImage::Initialize1D(DXGI_FORMAT fmt, size_t length, size_t arrayS
     if (hr < 0)
         return hr;
 
-    metadata.dimension = 2; // TEX_DIMENSION_TEXTURE1D
+    metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE1D; // TEX_DIMENSION_TEXTURE1D
 
     return 0;
 }
@@ -285,7 +286,7 @@ HRESULT ScratchImage::Initialize2D(DXGI_FORMAT fmt, size_t width, size_t height,
     metadata.mipLevels = mipLevels;
     metadata.miscFlags = 0;
     metadata.format = fmt;
-    metadata.dimension = 3; // TEX_DIMENSION_TEXTURE2D
+    metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE2D; // TEX_DIMENSION_TEXTURE2D
 
     size_t pixelSizeOut, nimagesOut;
     DirectX_DetermineImageArray(metadata, 0, nimagesOut, pixelSizeOut);
@@ -385,7 +386,7 @@ HRESULT ScratchImage::Initialize3D(DXGI_FORMAT fmt, size_t width, size_t height,
     metadata.mipLevels = mipLevels;
     metadata.miscFlags = 0;
     metadata.format = fmt;
-    metadata.dimension = 4; // TEX_DIMENSION_TEXTURE3D
+    metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE3D; // TEX_DIMENSION_TEXTURE3D
 
     size_t pixelSizeOut, nimagesOut;
     DirectX_DetermineImageArray(metadata, 0, nimagesOut, pixelSizeOut);

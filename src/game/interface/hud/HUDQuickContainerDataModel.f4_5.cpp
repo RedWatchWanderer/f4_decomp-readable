@@ -8,6 +8,7 @@
 #include <new>
 #include "shared/InvInterfaceStateChangeEvent.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140a96230
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -230,7 +231,7 @@ int HUDQuickContainerDataModel_lambda_6e1e0665_operator_call(const lambda_6e1e06
             0, SortedInsert(apThis->pinterface->stackedEntries, newEntry, *apThis->psorter));
         apThis->pinterface->BSTEventSource_InvInterfaceStateChangeEvent_Notify(newAddEvent);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_6e1e0665_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

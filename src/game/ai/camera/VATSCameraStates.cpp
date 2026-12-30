@@ -24,6 +24,7 @@
 #include "BSHandleRefObject.h"
 #include "types/PlayerCamera.h"
 #include "NiPoint2.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14083e400
 namespace ns_VATSCameraStates_lambda_3917b636_operator_call {
@@ -1269,7 +1270,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t VATSCameraStates_lambda_d690fc33_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSCameraStates_lambda_d690fc33_operator_call
 
@@ -1283,7 +1284,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t VATSCameraStates_lambda_a233cf68_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSCameraStates_lambda_a233cf68_operator_call
 
@@ -1436,7 +1437,7 @@ int VATSCameraStates_lambda_45775258_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSCameraStates_lambda_45775258_operator_call
 
@@ -1451,7 +1452,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t VATSCameraStates_lambda_6872bdec_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSCameraStates_lambda_6872bdec_operator_call
 
@@ -1472,7 +1473,7 @@ int VATSCameraStates_lambda_87a5a5aa_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSCameraStates_lambda_87a5a5aa_operator_call
 
@@ -1632,7 +1633,7 @@ uint32_t ElementArray::BSTArray_ForEach_VATSCamera(Element** functor)
         Element* element = *functor;
         item->unknown000(element);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_VATSCamera
 

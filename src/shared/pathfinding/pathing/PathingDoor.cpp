@@ -24,6 +24,7 @@
 #include "types/BSPathingCell.h"
 #include "types/PathingDoor.h"
 #include "shared/ScatterEntry.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1407779a0
 namespace ns_PathingDoor_dtor {
@@ -60,7 +61,7 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, const char* name, 
 uint32_t PathingDoor::GetClassType()
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "PathingDoor", 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "PathingDoor", BSCRC32::FORCE_CASE_NONE, 0);
     return hash;
 }
 
@@ -1977,7 +1978,7 @@ void init_registerPathingDoor()
         int tmp2;
         void* tmp3;
         int tmp4;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "PathingDoor", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "PathingDoor", BSCRC32::FORCE_CASE_NONE, 0);
         tmp2 = tmp;
         registerPathingDoor = AutoRegisterFactory_vftable_PathingDoor;
         tmp3 = &registerPathingDoor;

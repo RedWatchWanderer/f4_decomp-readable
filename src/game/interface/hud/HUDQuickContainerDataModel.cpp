@@ -50,6 +50,10 @@
 #include "types/QuickContainerStateData.h"
 #include "types/BGSInventoryItem.h"
 #include "types/InventoryItemDisplayData.h"
+#include "enums/BSContainer.h"
+#include "enums/QuickContainerMode.h"
+#include "enums/SetValueCondition.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140a8f830
 namespace ns_HUDQuickContainerDataModel_lambda_3917b636_operator_call {
@@ -1309,24 +1313,24 @@ uint64_t* GetAButtonText(int aeMode)
     uint64_t* result = 0;
     switch (aeMode)
     {
-    case 0:
+    case LOOT:
         result = &take_SC;
         break;
-    case 2:
-    case 3:
+    case POWER_ARMOR:
+    case TURRET:
         result = &enter_SC;
         break;
-    case 1:
+    case TEAMMATE:
         result = &talk_SC;
         break;
-    case 4:
+    case WORKSHOP:
         result = &workshop_SC;
         break;
-    case 5:
+    case CRAFTING:
         result = &craft_SC;
         break;
-    case 6:
-    case 7:
+    case STEALING:
+    case STEALING_POWER_ARMOR:
         result = &steal_SC;
         break;
     }
@@ -3480,12 +3484,12 @@ uint32_t HUDQuickContainerDataModel_lambda_9bc426d7_operator_call(uint64_t self,
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t1 + (uint64_t)0x18), ((uint8_t*)l18), t2, 8);
         if (((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
             *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = arEntry;
-            return 1;
+            return BSContainer::Continue;
         } else {
-            return 1;
+            return BSContainer::Continue;
         }
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_9bc426d7_operator_call
@@ -3546,7 +3550,7 @@ unsigned int HUDQuickContainerDataModel_lambda_bba0e22e_operator_call(Object* ap
 	}
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_bba0e22e_operator_call
 
@@ -5120,7 +5124,7 @@ bool BSTValueEventSource_QuickContainerStateEvent_SetValueIfDifferent(void* firs
 // src: reasoned name (one instance of a template). Mode 0 runs 0x140aa5f10 and succeeds; other modes go to 0x140aa60e0.
 bool ConditionalSetValue_BSTValueEventSource_QuickContainerStateEvent(void* arContainer, void* arValue, uint32_t aeCondition)
 {
-    if (aeCondition == 0) {
+    if (aeCondition == SET_VALUE) {
         BSTValueEventSource_QuickContainerStateEvent_SetValue(arContainer, arValue, aeCondition);
         return true;
     }
@@ -12790,7 +12794,7 @@ extern "C" Cls* BSTCachedCalculation_lambda_741ff5bc_operator_call(Cls* self)
 {
     if (self->unk01 == 0) {
         void* p = static_cast<uint8_t*>(self->unk08) + 0x250;
-        self->unk00 = UIMessageQueue_HasMessage_BSTArray(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, p, 1);
+        self->unk00 = UIMessageQueue_HasMessage_BSTArray(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, p, UIMT_SHOW);
         if (self->unk01 == 0) {
             self->unk01 = 1;
         }

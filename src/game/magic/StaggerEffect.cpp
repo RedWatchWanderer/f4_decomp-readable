@@ -11,6 +11,7 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c840e0
 namespace ns_StaggerEffect_lambda_3917b636_operator_call {
@@ -394,7 +395,7 @@ void StaggerEffect_CheckTarget();
 
 void init_staggerRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(staggerRegistrar, 33, StaggerEffect_Instantiate, 0, StaggerEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(staggerRegistrar, EffectArchetypes::STAGGER, StaggerEffect_Instantiate, 0, StaggerEffect_CheckTarget);
 }
 }   // namespace ns_init_staggerRegistrar
 

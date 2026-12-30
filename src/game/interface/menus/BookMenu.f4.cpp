@@ -31,6 +31,11 @@
 #include "types/HUDModeType.h"
 #include "types/UIMessageQueue.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
+#include "enums/INTERFACE_LIGHT_SCHEME.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/Interface3D.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x141257720
 namespace ns_BookMenu_ctor {
@@ -551,7 +556,7 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
         BookMenu_BookLoc.x = real_c1b80000;
         BookMenu_BookLoc.y = real_43fa8000;
         BookMenu_BookLoc.z = real_42700000;
-        UIMessageQueue_AddMessage(queue, InterfaceStrings_QBookMenu(), 1);
+        UIMessageQueue_AddMessage(queue, InterfaceStrings_QBookMenu(), UIMT_SHOW);
     }
     unsigned short usuniqueID = 0;
     unsigned uibaseID = 0;
@@ -1470,7 +1475,7 @@ void BookMenu::LoadBook() {
         BSModelDB_Demand("Note01/Note01.nif", &spdbBook, &dbArgs);
     spBookModel.Set(static_cast<NiAVObject *>(NiObject_Clone(spdbBook.p)));
     if (spBookModel.p && BookMenu_pBookObject) {
-        SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(&graphHolder,*spBookModel.p,0);
+        SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(&graphHolder,*spBookModel.p,IO_TASK_PRIORITY_CRITICAL);
         InventoryArt *currentArt = BookMenu_pBookObject->art;
         if (currentArt) BGSModelMaterialSwap_Apply(spBookModel.p,currentArt->swap,FLT_MAX,FLT_MAX,0);
     }
@@ -1479,15 +1484,15 @@ void BookMenu::LoadBook() {
     spBookModel.p->rotation = BookMenu_BookRot;
     NiUpdateData update;
     NiAVObject_Update(spBookModel.p, update);
-    UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager,spBookModel.p,3);
-    Renderer *render = static_cast<Renderer *>(Interface3D_Renderer_Create(name,2,0.0f,false));
+    UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager,spBookModel.p,ILS_BOOK_MENU);
+    Renderer *render = static_cast<Renderer *>(Interface3D_Renderer_Create(name,UIDP_BOOK,0.0f,false));
     if (render && spBookModel.p) {
         Interface3D_Renderer_Enable(render,false);
-        Interface3D_Renderer_MainScreen_SetBackgroundMode(render,0);
+        Interface3D_Renderer_MainScreen_SetBackgroundMode(render,Interface3D::BG_LIVE);
         Interface3D_Renderer_MainScreen_SetScreenAttached3D(render,spBookModel.p);
-        Interface3D_Renderer_Offscreen_SetRenderTargetSize(render,2);
+        Interface3D_Renderer_Offscreen_SetRenderTargetSize(render,Interface3D::OM_FULL_FRAME_TEXT);
         Interface3D_Renderer_Offscreen_SetDisplayMode(render,2,"Base Page1",0);
-        Interface3D_Renderer_Offscreen_SetPostEffect(render,0);
+        Interface3D_Renderer_Offscreen_SetPostEffect(render,Interface3D::PE_NONE);
         render->enabledTargets=1;
         Rect renderArea = {fFPBookViewportX1,fFPBookViewportX2,fFPBookViewportY1,fFPBookViewportY2};
         if (!bSetBookOffsetOverride && BookMenu_pBookObject) {

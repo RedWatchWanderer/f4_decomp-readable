@@ -12,6 +12,7 @@
 #include "shared/IFormFactory.h"
 #include "types/TESTopic.h"
 #include "types/BGSDialogueBranch.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x1405601f0
 namespace ns_BGSDialogueBranch_ctor {
@@ -35,7 +36,7 @@ BGSDialogueBranch* BGSDialogueBranch_ctor(BGSDialogueBranch* apThis)
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSDialogueBranch_vftable;
 	apThis->cFormType = 0x77;
-	apThis->eType = 0;
+	apThis->eType = DT_PLAYERDIALOGUE;
 	apThis->pQuest = 0;
 	apThis->pStartingTopic = 0;
 	apThis->uiFlags = 1;

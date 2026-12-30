@@ -6,6 +6,8 @@
 #include "fields/BGSSaveLoadFileEntry.h"
 #include "shared/BSSystemFile.h"
 #include "types/BGSSaveLoadFile.h"
+#include "enums/UI_SCREENSHOT_TYPE.h"
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x140cda2f0
 namespace ns_BGSSaveLoadFile_ctor {
@@ -645,14 +647,14 @@ void BGSSaveLoadManager_CloseSaveFile(Manager* manager, Entry* entry, uint32_t f
 void BGSSaveLoadFileEntry::GetScreenshot(uint32_t type, Target* aspTexture, uint32_t aeUsage)
 {
 	uint32_t a, b, c;
-	if (type == 0) {
+	if (type == UIST_SCENE) {
 		a = iScreenshotOffset;
 		b = iScreenshotWidth;
 		c = iScreenshotHeight;
 	} else {
 		c = b = a = 0;
 	}
-	Entry* entry = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, 0, iDeviceID);
+	Entry* entry = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, BGSSaveLoadManager::SAVEFILE_SCREENSHOT, iDeviceID);
 	if (entry) {
 		if (!bLoaded)
 			BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(this, entry);
@@ -753,7 +755,7 @@ void BGSSaveLoadFileEntry::CalculateFileTime()
     WorkBuffer pfullFileName;
 
     BGSSaveLoadManager_GetFullPath((*&pSaveLoadManager), pFileName, &pfullFileName, 0);
-    BSSystemFile_ctor_char(&infofile, &pfullFileName, 0, 0, 0, 0, 0);
+    BSSystemFile_ctor_char(&infofile, &pfullFileName, BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE, 0, 0, 0);
 
     if ((infofile.uiFlags & 0x3fffffff) == 0)
     {
@@ -904,7 +906,7 @@ void BGSSaveLoadFileEntry::LoadData()
 	{
 	if (!bCorrupt)
 	{
-	unsigned __int64 u602 = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, 1, iDeviceID);
+	unsigned __int64 u602 = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, BGSSaveLoadManager::SAVEFILE_LOAD, iDeviceID);
 	if (!u602)
 	{
 	bCorrupt = 1;

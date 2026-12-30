@@ -35,6 +35,8 @@
 #include "types/BGSPropertySheet.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "types/ContainerItemExtra.h"
+#include "enums/BSContainer.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140338c10
 namespace ns_TESObjectCONT_lambda_3917b636_operator_call {
@@ -878,7 +880,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESObjectCONT_lambda_86400717_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCONT_lambda_86400717_operator_call
 
@@ -1205,7 +1207,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCONT_lambda_a5be97c7_operator_call
 
@@ -1236,7 +1238,7 @@ int TESObjectCONT_lambda_ab97484f_operator_call(TypeMatcher* matcher, Form** arE
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCONT_lambda_ab97484f_operator_call
 
@@ -1503,7 +1505,7 @@ public:
 // The factory's registered object type for TESObjectCONT.
 unsigned int ContainerFormFactory::ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectType() const
 {
-    return 3;
+    return OBJECT_CONTAINER;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectType
 

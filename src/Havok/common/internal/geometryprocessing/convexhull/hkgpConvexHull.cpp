@@ -2841,7 +2841,7 @@ void hkgpConvexHull_fetchPositions(const hkgpConvexHull* hull, int inputs, Posit
     int required = oldSize + numUsed;
     int result;
 
-    if (inputs == 0)
+    if (inputs == ::hkgpConvexHull::SOURCE_VERTICES)
     {
         if (capacity < required)
         {
@@ -2934,7 +2934,7 @@ int hkgpConvexHullImpl_generateIndexedFaces_unsigned_char_unsigned_short(void *i
 
 int hkgpConvexHull::generateIndexedFaces(int inputs, void *verticesPerFace, void *indices, hkBool maximizeArea) const
 {
-	return hkgpConvexHullImpl_generateIndexedFaces_unsigned_char_unsigned_short(m_data, verticesPerFace, indices, inputs == 0, maximizeArea.m_bool != 0);
+	return hkgpConvexHullImpl_generateIndexedFaces_unsigned_char_unsigned_short(m_data, verticesPerFace, indices, inputs == ::hkgpConvexHull::SOURCE_VERTICES, maximizeArea.m_bool != 0);
 }
 }   // namespace ns_hkgpConvexHull_generateIndexedFaces_uchar
 
@@ -2957,7 +2957,7 @@ int hkgpConvexHullImpl_generateIndexedFaces_int_int(void *impl, void *verticesPe
 
 int hkgpConvexHull::generateIndexedFaces(int inputs, void *verticesPerFace, void *indices, hkBool maximizeArea) const
 {
-	return hkgpConvexHullImpl_generateIndexedFaces_int_int(m_data, verticesPerFace, indices, inputs == 0, maximizeArea.m_bool != 0);
+	return hkgpConvexHullImpl_generateIndexedFaces_int_int(m_data, verticesPerFace, indices, inputs == ::hkgpConvexHull::SOURCE_VERTICES, maximizeArea.m_bool != 0);
 }
 }   // namespace ns_hkgpConvexHull_generateIndexedFaces_int
 

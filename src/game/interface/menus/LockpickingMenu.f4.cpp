@@ -33,6 +33,11 @@
 #include "types/NiRTTI.h"
 #include "types/INSTANCE_FILTER.h"
 #include "NiPoint3.h"
+#include "enums/HUDColorTypes.h"
+#include "enums/Interface3D.h"
+#include "enums/Rumble.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x14129c0b0
 namespace ns_LockpickingMenu_ctor {
@@ -262,9 +267,9 @@ LockpickingMenu::LockpickingMenu(const UIMessage &)
                     "root1.LockpickingMenu_mc", 3, 0.0f)) {
     spLockRoot = new NiNode(0);
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&shaderTarget, &menuObj);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(shaderTarget, 2, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(shaderTarget, GAMEPLAY_HUD_COLOR, 1.0f);
     shaderTargets.Add(shaderTarget);
-    GameMenuBase_SetUpButtonBar(this, *shaderTarget, "ButtonHintBar_mc", 2);
+    GameMenuBase_SetUpButtonBar(this, *shaderTarget, "ButtonHintBar_mc", GAMEPLAY_HUD_COLOR);
     inputContext = 12;
     SendHUDMessage_PushHudMode(HUDMode_QLockpickingMode());
     Value params[2];
@@ -272,9 +277,9 @@ LockpickingMenu::LockpickingMenu(const UIMessage &)
     params[1].SetNumber(fPickMaxAngle_uValue_str);
     menuObj.Invoke("SetPickMinMax", params, 2);
     if (LockpickingMenu_uiRotateLockRumbleID_S == ~0u)
-      LockpickingMenu_uiRotateLockRumbleID_S = Rumble_AddContinuousRumble(1, 0);
+      LockpickingMenu_uiRotateLockRumbleID_S = Rumble_AddContinuousRumble(Rumble::SMALL_MOTOR, 0);
     if (LockpickingMenu_uiPickDamageRumbleID_S == ~0u)
-      LockpickingMenu_uiPickDamageRumbleID_S = Rumble_AddContinuousRumble(0, 0);
+      LockpickingMenu_uiPickDamageRumbleID_S = Rumble_AddContinuousRumble(Rumble::BIG_MOTOR, 0);
     BGSSoundDescriptorForm *desc = BGSAudio_GetSoundDescriptor_char("UILockpickingPickTensionLPM");
     if (desc) {
       const BSISoundDescriptor &sound = desc->sound;
@@ -287,7 +292,7 @@ LockpickingMenu::LockpickingMenu(const UIMessage &)
     } renderArea = {0.05f, 0.95f, 0.05f, 0.95f};
     GameMenuBase_SetViewportRect(this, &renderArea);
     UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(queue, InterfaceStrings_QVignetteMenu(), 1);
+    UIMessageQueue_AddMessage(queue, InterfaceStrings_QVignetteMenu(), UIMT_SHOW);
     ++ImageSpaceManager_pInstance->disableCount;
     if (VatsEffectControl_bEffectEnabled) {
       VatsEffectControl_Disable(false);
@@ -647,7 +652,7 @@ void LockpickingMenu::Init3DElements() {
         pLockIntroAnim = NiControllerManager_GetSequenceByName(pLockAnimManager, BSFixedString("Intro"));
         pLockRotateAnim = NiControllerManager_GetSequenceByName(pLockAnimManager, BSFixedString("Rotate"));
         if (pLockRotateAnim)
-            pLockRotateAnim->m_eCycleType = 2;
+            pLockRotateAnim->m_eCycleType = NiTimeController::CLAMP;
         pLockAnimManager->DeactivateAll(0.0f);
         NiTimeController_StartAnimations(hLockModel.Get());
     }
@@ -659,15 +664,15 @@ void LockpickingMenu::Init3DElements() {
         pPickBendAnim = NiControllerManager_GetSequenceByName(pPickAnimManager, BSFixedString("PickDamage"));
         pPickBreakAnim = NiControllerManager_GetSequenceByName(pPickAnimManager, BSFixedString("PickBreak"));
         if (pPickBreakAnim)
-            pPickBreakAnim->m_eCycleType = 2;
+            pPickBreakAnim->m_eCycleType = NiTimeController::CLAMP;
         pPickAnimManager->DeactivateAll(0.0f);
         NiTimeController_StartAnimations(hPickModel.Get());
     }
 
-    Interface3D::Renderer *renderer = Interface3D_Renderer_Create(InterfaceStrings_QLockpickingMenu3D(), 6, 0.0f, false);
+    Interface3D::Renderer *renderer = Interface3D_Renderer_Create(InterfaceStrings_QLockpickingMenu3D(), UIDP_STANDARD, 0.0f, false);
     if (renderer) {
         Interface3D_Renderer_Enable(renderer, false);
-        Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, 1);
+        Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, ::Interface3D::BG_STATIC);
         spLockRoot->methods->AttachChild(spLockRoot, hPickModel.Get(), true);
         spLockRoot->methods->AttachChild(spLockRoot, hLockModel.Get(), true);
         Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, spLockRoot);

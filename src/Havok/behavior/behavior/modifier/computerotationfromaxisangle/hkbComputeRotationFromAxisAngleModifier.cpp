@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ece440
 namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor {
@@ -32,7 +33,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbComputeRotationFromAxisAngleModifier_ctor(hkbComputeRotationFromAxisAngleModifier* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0x45);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_COMPUTE_ROTATION_FROM_AXIS_ANGLE_MODIFIER);
     apArg1->m50 = 1;
     __m128 axis = xmm_0000000000000000000000003f800000;
     apArg1->m0 = hkbComputeRotationFromAxisAngleModifier_vftable;

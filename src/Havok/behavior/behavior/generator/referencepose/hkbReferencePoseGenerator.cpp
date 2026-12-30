@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x1418a5090
 namespace ns_hkbReferencePoseGenerator_ctor {
@@ -30,7 +31,7 @@ struct hkbReferencePoseGenerator {
 
 hkbReferencePoseGenerator* hkbReferencePoseGenerator_ctor(hkbReferencePoseGenerator* self)
 {
-    hkbNode_ctor_hkbNodeType(self, 7);
+    hkbNode_ctor_hkbNodeType(self, HKB_NODE_TYPE_REFERENCE_POSE_GENERATOR);
     self->vtable = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(self->partitionInfo);
     self->m_syncInfo = 0;
@@ -64,7 +65,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbReferencePoseGenerator_ctor_hkaSkeleton(hkbReferencePoseGenerator* apArg1, void* skeleton)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 7);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_REFERENCE_POSE_GENERATOR);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbReferencePoseGenerator_vftable;

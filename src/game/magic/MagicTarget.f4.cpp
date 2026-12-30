@@ -19,6 +19,8 @@
 #include "types/EffectItem.h"
 #include "types/TESObjectCELL.h"
 #include "types/ScrapHeap.h"
+#include "enums/MagicSystem.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140c6ac60
 namespace ns_ActiveEffectList_Insert {
@@ -1729,7 +1731,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
 
     EffectItem* pUsageEffect = arData.pSpell->GetUsageMonitorEffect();
     if (arData.pEffectItem == pUsageEffect) {
-        if (arData.pSpell->GetSpellType() == (MagicSystem::SpellType)7 && IsAddicted(static_cast<AlchemyItem*>(arData.pSpell)))
+        if (arData.pSpell->GetSpellType() == ::MagicSystem::POTION && IsAddicted(static_cast<AlchemyItem*>(arData.pSpell)))
             goto fail;
         HasSameUsageEffect visitor(pUsageEffect);
         ActiveEffectList* pList = GetActiveEffectList();
@@ -1748,12 +1750,12 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
 
     float fnewduration = 0.0f;
     MagicSystem::SpellType eSpellType = arData.pSpell->GetSpellType();
-    if ((eSpellType == (MagicSystem::SpellType)10 || eSpellType == (MagicSystem::SpellType)7) && MagicTargetIsActor()) {
+    if ((eSpellType == ::MagicSystem::ADDICTION || eSpellType == ::MagicSystem::POTION) && MagicTargetIsActor()) {
         Actor* pActor = static_cast<Actor*>(this);
         if (pActor && arData.pEffectItem) {
             fnewduration = arData.pEffectItem->GetFullDuration();
             BGSEntryPoint::ENTRY_POINT eEntryPoint = eSpellType != (MagicSystem::SpellType)10 ? (BGSEntryPoint::ENTRY_POINT)13 : (BGSEntryPoint::ENTRY_POINT)12;
-            if (eEntryPoint == (BGSEntryPoint::ENTRY_POINT)12 || !arData.pEffectItem->IsHostile())
+            if (eEntryPoint == ::BGSEntryPoint::MODIFY_ADDICTION_DURATION || !arData.pEffectItem->IsHostile())
                 BGSEntryPoint::HandleEntryPoint(eEntryPoint, pActor, &fnewduration);
         }
     }
@@ -1761,12 +1763,12 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     bool bDispel = arData.pEffectItem ? !EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->unknown0d0, 0x10) : false;
 
     bool bWorn;
-    if (arData.pSource && arData.pEffectItem && eSpellType == (MagicSystem::SpellType)6 && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->cFormType == 0x2d || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
+    if (arData.pSource && arData.pEffectItem && eSpellType == ::MagicSystem::ENCHANTMENT && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->cFormType == 0x2d || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
         bWorn = true;
     else
         bWorn = false;
 
-    if (!bWorn && (arData.pSpell->GetCastingType() == (MagicSystem::CastingType)2 || (arData.pSpell->GetSpellType() == (MagicSystem::SpellType)6 && (arData.pSpell->GetData()->unknown004 & 4)))) {
+    if (!bWorn && (arData.pSpell->GetCastingType() == ::MagicSystem::CONCENTRATION || (arData.pSpell->GetSpellType() == ::MagicSystem::ENCHANTMENT && (arData.pSpell->GetData()->unknown004 & 4)))) {
         ResetElapsedTimeMatchingEffects visitor;
         visitor.pData = &arData;
         visitor.fMagnitude = fMagnitude;

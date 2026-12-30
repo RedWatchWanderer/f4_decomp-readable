@@ -25,6 +25,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/EffectItem.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140c735b0
 namespace ns_MagicUtilities_lambda_3917b636_operator_call {
@@ -220,7 +221,7 @@ void* MagicUtilities_GetAssociatedResource(MagicItem* apSpell, int aeSource)
                         if (apSpell->GetCastingType() != 0)
                         {
                             Global* global = BSTSingletonImplicit_ActorValue_QInstance();
-                            if (aeSource == 0)
+                            if (aeSource == MagicSystem::LEFT_HAND)
                                 return global->unk120;
                             return global->unk200;
                         }
@@ -256,13 +257,13 @@ uint64_t MagicUtilities_GetAssociatedResourceReason(void)
 
     if (associatedResource != *(int64_t *)(instance + 0x120)) {
 
-      return 0;
+      return MagicSystem::NOCAST_OK;
 
     }
 
   }
 
-  return 5;
+  return MagicSystem::NOCAST_ITEM_CHARGE;
 
 }
 }   // namespace ns_MagicUtilities_GetAssociatedResourceReason
@@ -1084,7 +1085,7 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
 {
     if (apItem) {
         if (!(uiFlags & 1))
-            MagicItem_CheckItemCost(apItem, 5, false, &pCostliestEffect, &iHighestCost);
+            MagicItem_CheckItemCost(apItem, MagicSystem::DELIVERY_COUNT, false, &pCostliestEffect, &iHighestCost);
 
         uint8_t flag1 = (uint8_t)(uiFlags >> 1);
         if (!(flag1 & 1)) {
@@ -1272,10 +1273,10 @@ void* GetAssociatedResourceHelper(Object* apSpell, int aeSource, bool abForConsu
     }
     if (!apSpell->GetCount())
         return 0;
-    if (abForConsumption && aeSource == 3)
+    if (abForConsumption && aeSource == MagicSystem::INSTANT)
         return 0;
     Source* source = BSTSingletonImplicit_ActorValue_QInstance();
-    if (aeSource == 0)
+    if (aeSource == MagicSystem::LEFT_HAND)
         return source->slot120;
     return source->slot200;
 }

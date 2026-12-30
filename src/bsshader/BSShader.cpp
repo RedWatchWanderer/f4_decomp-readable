@@ -19,6 +19,7 @@
 #include "types/NiAlphaProperty.h"
 #include "types/BSMergeInstancedTriShape.h"
 #include "types/ID3D11InputLayout.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x142890be0
 namespace ns_BSShader_SetupMaterial {
@@ -3171,7 +3172,7 @@ void BSGraphics_Renderer_DestroyShader_ComputeShader(void*, void*, void*);
 int BSContainer_HashMapDeleter_operator_call_ComputeShader(void* apArg1, void* apArg2, void* apItem)
 {
     BSGraphics_Renderer_DestroyShader_ComputeShader(BSGraphics_gRenderer, apItem, apItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_ComputeShader
 
@@ -3183,7 +3184,7 @@ void BSGraphics_Renderer_DestroyShader_DomainShader(void*, void*, void*);
 int BSContainer_HashMapDeleter_operator_call_DomainShader(void* apArg1, void* apArg2, void* apItem)
 {
     BSGraphics_Renderer_DestroyShader_DomainShader(BSGraphics_gRenderer, apItem, apItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_DomainShader
 
@@ -3195,7 +3196,7 @@ void BSGraphics_Renderer_DestroyShader_HullShader(void*, void*, void*);
 int BSContainer_HashMapDeleter_operator_call_HullShader(void* apArg1, void* apArg2, void* apItem)
 {
     BSGraphics_Renderer_DestroyShader_HullShader(BSGraphics_gRenderer, apItem, apItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_HullShader
 
@@ -3207,7 +3208,7 @@ void BSGraphics_Renderer_DestroyShader_PixelShader(void*, void*, void*);
 int BSContainer_HashMapDeleter_operator_call_PixelShader(void* apArg1, void* apArg2, void* apItem)
 {
     BSGraphics_Renderer_DestroyShader_PixelShader(BSGraphics_gRenderer, apItem, apItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_PixelShader
 
@@ -3219,7 +3220,7 @@ void BSGraphics_Renderer_DestroyShader_VertexShader(void*, void*, void*);
 int BSContainer_HashMapDeleter_operator_call_VertexShader(void* apArg1, void* apArg2, void* apItem)
 {
     BSGraphics_Renderer_DestroyShader_VertexShader(BSGraphics_gRenderer, apItem, apItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_VertexShader
 

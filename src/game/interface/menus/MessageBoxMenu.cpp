@@ -17,6 +17,10 @@
 #include "types/HUDModeType.h"
 #include "types/MenuModeChangeEvent.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x1412ad040
 // src: modding community (BSReadWriteLock)
@@ -174,7 +178,7 @@ bool MessageMenuManager::MessageMenuManager_CanShowMessage(int aWarningContext)
     Global* g = tes_2;
     if (g && !g->flagA && !g->flagB)
         return true;
-    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA_iSize < 0x14 || aWarningContext == 0x1a) && aWarningContext != 0x22 && !flags[aWarningContext])
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA_iSize < 0x14 || aWarningContext == WARN_INGAME_MESSAGE) && aWarningContext != MAX_WARNING_TYPES && !flags[aWarningContext])
         return true;
     return false;
 }
@@ -225,7 +229,7 @@ extern "C" void MessageMenuManager_ShowMessages(MessageMenuManager* self)
     }
     void* rbx2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* rax2 = InterfaceStrings_QMessageBoxMenu();
-    UIMessageQueue_AddMessage(rbx2, rax2, 1);
+    UIMessageQueue_AddMessage(rbx2, rax2, UIMT_SHOW);
 }
 }   // namespace ns_MessageMenuManager_ShowMessages
 
@@ -530,7 +534,7 @@ uint32_t MenuInvalidationSink::MessageBoxMenu_ProcessEvent(const MenuModeChangeE
         const bool displayObject = (root.valueType & 0x8f) == 0x0a;
         Scaleform_GFx_Value_ObjectInterface_Invoke(root.movie, root.object, 0, "InvalidateMenu", 0, 0, displayObject);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MessageBoxMenu_ProcessEvent
 
@@ -965,7 +969,7 @@ uint32_t ItemArray::BSTArray_ForEach_MessageBoxData()
         if (item != 0)
             item->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_MessageBoxData
 

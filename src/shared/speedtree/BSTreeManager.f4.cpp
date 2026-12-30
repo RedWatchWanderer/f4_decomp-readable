@@ -18,6 +18,8 @@
 #include "types/NiRTTI.h"
 #include "types/BSCompoundFrustum.h"
 #include "types/NiVisibleArray.h"
+#include "types/BSCullingProcess.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x140694f80
 namespace ns_BSTreeManager_dtor {
@@ -709,9 +711,9 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* apCullingProcess)
             if (pTree) {
                 BSMultiBoundNode* pMultiBoundNode = pTree->GetMultiBoundNode();
                 if (pMultiBoundNode) {
-                    pMultiBoundNode->spMultiBound->spShape->kCullResult = 0;
+                    pMultiBoundNode->spMultiBound->spShape->kCullResult = ::BSMultiBoundShape::BS_CULL_UNTESTED;
                     BSShaderManager_St->UpdateMultiboundVisibility(pMultiBoundNode, kviewPoint, kprocess);
-                    if (pMultiBoundNode->spMultiBound->spShape->kCullResult == 1 || apCullingProcess->kCullMode == 3) {
+                    if (pMultiBoundNode->spMultiBound->spShape->kCullResult == ::BSMultiBoundShape::BS_CULL_VISIBLE || apCullingProcess->kCullMode == ::BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS) {
                         __m128 vDelta = _mm_sub_ps(_mm_loadu_ps(&pTree->m_kWorld.m_Translate.x), vViewPoint);
                         __m128 vSqr = _mm_mul_ps(vDelta, vDelta);
                         __m128 vTemp = _mm_shuffle_ps(vSqr, vSqr, _MM_SHUFFLE(2, 1, 2, 1));

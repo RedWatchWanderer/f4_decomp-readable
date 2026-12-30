@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "havok_base.h"
+#include "types/hclTransformSetUsage.h"
 
 // @f4 0x141f80260
 namespace ns_hclBoneSpaceSkinOperator_ctor_hclOperatorType {
@@ -189,7 +190,7 @@ void hclBoneSpaceSkinOperator::UpdateTransformUsage(hclTransformSetUsage* tracke
     const int numTransforms = m_transformSubset.getSize();
     if (numTransforms > 0) {
         for (int i = 0; i < numTransforms; i++)
-            hclTransformSetUsageTracker_flagTransformRead(tracker, m_transformSetIndex, m_transformSubset[i], 0);
+            hclTransformSetUsageTracker_flagTransformRead(tracker, m_transformSetIndex, m_transformSubset[i], ::hclTransformSetUsage::COMPONENT_TRANSFORM);
     } else {
         m_skinning.hclBoneSpaceDeformer_flagTransformsRead(tracker, m_transformSetIndex);
     }

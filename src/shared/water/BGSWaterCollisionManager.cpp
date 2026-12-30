@@ -37,6 +37,8 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "BSHandleRefObject.h"
 #include "types/hknpMotionPropertiesLibrary.h"
+#include "enums/BSContainer.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x1407d66c0
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
@@ -1129,7 +1131,7 @@ void BGSWaterCollisionManager_bhkPlaceableWater_dtor(BGSWaterCollisionManager::b
             int out48;
             bool out40;
             hkSignal2_unsubscribe_bhkPlaceableWater(
-                hknpWorld_getEventSignal_hknpBodyId(bhkNPCollisionObject_AccessWorld(p), 0, *bhkNPCollisionObject_GetBodyId(p, &out48)),
+                hknpWorld_getEventSignal_hknpBodyId(bhkNPCollisionObject_AccessWorld(p), hknpEventType::TRIGGER, *bhkNPCollisionObject_GetBodyId(p, &out48)),
                 &out40, self, cb);
         }
     }
@@ -1403,7 +1405,7 @@ void BGSWaterCollisionManager_AutoWater_dtor(BGSWaterCollisionManager::AutoWater
             int out48;
             bool out40;
             hkSignal2_unsubscribe_AutoWater(
-                hknpWorld_getEventSignal_hknpBodyId(bhkNPCollisionObject_AccessWorld(p), 0, *bhkNPCollisionObject_GetBodyId(p, &out48)),
+                hknpWorld_getEventSignal_hknpBodyId(bhkNPCollisionObject_AccessWorld(p), hknpEventType::TRIGGER, *bhkNPCollisionObject_GetBodyId(p, &out48)),
                 &out40, self, cb);
         }
     }
@@ -1533,7 +1535,7 @@ struct Capture {
 int BGSWaterCollisionManager_lambda_88d50a50_operator_call(const Capture* capture, Item* aBodyId)
 {
     BGSWaterCollisionManager_BGSWaterUpdateI_Remove(capture->first, aBodyId, *capture->second);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSWaterCollisionManager_lambda_88d50a50_operator_call
 
@@ -2582,7 +2584,7 @@ void BGSWaterCollisionManager_BGSWaterUpdateI_Remove(unsigned __int64, unsigned 
 unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call(Object* apThis, Arg1* akKey)
 {
 	BGSWaterCollisionManager_BGSWaterUpdateI_Remove(apThis->p0->u0, akKey->u0, apThis->p0->p8->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call
 

@@ -28,6 +28,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/DynamicIdleDataSingletonHelper.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1400376e0
 namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor {
@@ -559,12 +561,12 @@ int CompareIndexedValue(const IndexedValueComparison* self, void* arEntry, bool*
 {
     const uint32_t minimum = static_cast<uint32_t>(*self->inputCount > 2u) + 1u;
     if (self->source->count <= minimum)
-        return 0;
+        return BSContainer::Stop;
 
     uint32_t value;
     BSResource_FileID_ctor_char(&value, BSFixedString_QString(arEntry));
     *abRemove = value == self->values[*self->index];
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DynamicIdleDataSingleton_lambda_28326011_operator_call
 
@@ -931,7 +933,7 @@ uint32_t BSTArray_ForEach_DynamicIdleDataSingletonHelper(const RecordArray* sour
         end = source->records + source->count;
     for (; first != end; ++first)
         functor->Append(first);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_DynamicIdleDataSingletonHelper
 
@@ -1685,7 +1687,7 @@ int BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper(void
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper
 
@@ -2818,7 +2820,7 @@ int ClearOccupiedEntries(EntryCleanupState* self)
     const uint32_t count = self->count;
     self->firstIndex = count;
     self->secondIndex = count;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_AnimationDataCleanupEvent
 
@@ -2866,7 +2868,7 @@ unsigned int DynamicIdleDataSingletonHelper_ProcessEvent(unsigned __int64 auiArg
 	kLocalm28.u10 = directoryFileID;
 	Result1* bSResourceID = BSResource_ID_ctor_char_BSResourceID(&kLocalm28, ClipGeneratorDataRelativePathSC);
 	BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->k100, bSResourceID->u8, &kLocalm28.u10);
-	return 0;
+	return Continue;
 }
 }   // namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_AnimationDataSetupEvent
 

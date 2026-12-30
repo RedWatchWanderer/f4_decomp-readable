@@ -39,6 +39,7 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x14063b7c0
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
@@ -2390,7 +2391,7 @@ int Holder::TEShavokUtilities_lambda_622235e1_operator_call(Obj* apColObj)
 				++counts->a;
 		}
 	}
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_TEShavokUtilities_lambda_622235e1_operator_call
 
@@ -2412,7 +2413,7 @@ uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(uint64_t self, uint64_t
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TEShavokUtilities_lambda_499c6ed8_operator_call
 

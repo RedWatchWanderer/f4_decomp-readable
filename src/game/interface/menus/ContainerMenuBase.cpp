@@ -28,6 +28,9 @@
 #include "NiPoint2.h"
 #include "types/InventoryUserUIInterface.h"
 #include "types/ExtraDataList.h"
+#include "enums/BSContainer.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140b095f0
 namespace ns_ContainerMenuBase_lambda_3917b636_operator_call {
@@ -201,7 +204,7 @@ void ContainerMenuBase_dtor(__int64 obj)
     *(__int64*)(obj + 0xe0) = (__int64)ContainerMenuBase_vftable_InvInterfaceStateChangeEvent;
     *(__int64*)(obj + 0xe8) = (__int64)ContainerMenuBase_vftable_MenuOpenCloseEvent;
     __int64 value = BSTSingletonSDMBase_pinstanceS_ControlMap;
-    ControlMap_PopInputContext(value, 3);
+    ControlMap_PopInputContext(value, UserEvents::ICI_VIRT_CONTROLLER);
     __int64 value2 = obj + 416;
     BSTEventSource_InvInterfaceStateChangeEvent_UnregisterSink(value2, obj + 224);
     __int64 value3 = obj + 544;
@@ -225,7 +228,7 @@ void ContainerMenuBase_dtor(__int64 obj)
     }
     *(int *)&((fields::ContainerMenuBase *)obj)->hContainerRef_iBits = (unsigned int)BSUntypedPointerHandle_21_5_hNull;
     __int64 value7 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value7, InterfaceStrings_QVignetteMenu(), 3);
+    UIMessageQueue_AddMessage(value7, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
     Rumble_AutoRumblePause_dtor(obj + 1044);
     if (*(__int64 *)&((fields::ContainerMenuBase *)obj)->PartialContainerUpdateList_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 1016);
@@ -900,7 +903,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ContainerMenuBase_lambda_0635c13c_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_0635c13c_operator_call
 
@@ -913,7 +916,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ContainerMenuBase_lambda_6f7e1503_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_6f7e1503_operator_call
 
@@ -1553,7 +1556,7 @@ int ContainerMenuBase_lambda_5dd57bdf_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_5dd57bdf_operator_call
 
@@ -1565,7 +1568,7 @@ int ContainerMenuBase_lambda_3421db50_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_3421db50_operator_call
 
@@ -1666,7 +1669,7 @@ int ContainerMenuBase_lambda_a18ae243_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_a18ae243_operator_call
 
@@ -1709,7 +1712,7 @@ int CountingVisitor::ContainerMenuBase_lambda_ae555a86_operator_call(void* iter,
 	} else {
 		++*count;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_ae555a86_operator_call
 

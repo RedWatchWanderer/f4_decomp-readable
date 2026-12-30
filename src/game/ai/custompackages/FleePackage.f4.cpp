@@ -17,6 +17,7 @@
 #include "types/TESObjectCELL.h"
 #include "shared/TESPackageData.h"
 #include "types/BGSIdleCollection.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140f53c40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -642,7 +643,7 @@ void FleePackage::UpdateAvoidedRefList(Actor& arActor)
                 abRemove = false;
                 if (bCombatMode)
                 {
-                    Actor* pTargetActor = pRef->cFormType == static_cast<ENUM_FORM_ID>(0x41) ? static_cast<Actor*>(pRef) : 0;  // ACHR_ID
+                    Actor* pTargetActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;  // ACHR_ID
                     if (!pTargetActor)
                     {
                         abRemove = true;
@@ -817,7 +818,7 @@ bool FleePackage_EvaluateReferenceforTeleportDoor(Reference_FleePackage_Evaluate
         if(link && (link->flags&1) && !reference->TESObjectREFR_IsAnOwner(other,true,0)) {
             Reference_FleePackage_EvaluateReferenceforTeleportDoor* destination=link->destination;
             if(!destination) return false;
-            if(!other->Actor_HasObjects(destination,0,1,0,&status)) return false;
+            if(!other->Actor_HasObjects(destination,POTYPE_NONE,1,0,&status)) return false;
         }
         Location_BSPathingLocation_dtor target;
         BSTSingletonSDMBase_pinstanceS_Pathing->Pathing_MakePathingLocation_Actor(&target,other);

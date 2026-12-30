@@ -107,6 +107,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/hknpShapeKeyMask.h"
 #include "types/hknpShapeTagCodec.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14021d3b0
 namespace ns_Workshop_lambda_a0bd3c64_operator_call {
@@ -140,7 +141,7 @@ int Workshop_lambda_a0bd3c64_operator_call(EvaluationState* state, ObjectReferen
           ConnectPointNamesMatch(state->handle->instance, &it->object->payload))) {
         if (state->handle->instance == 0)
             return Workshop_lambda_e75324c6_operator_call(state->context, it);
-        return 1;
+        return BSContainer::Continue;
     }
     return Workshop_lambda_e75324c6_operator_call(state->context, it);
 }
@@ -230,7 +231,7 @@ int Workshop_lambda_e4fa9703_operator_call(Object* apArg1, void* arhItem)
         }
         value11 = value2;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_e4fa9703_operator_call
 
@@ -352,7 +353,7 @@ int Workshop_lambda_1e128cbe_operator_call(const VisitContext* context, const Re
         }
         reference->handle.Release();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_1e128cbe_operator_call
 
@@ -420,7 +421,7 @@ int32_t Workshop_lambda_19e96a0f_operator_call(Manager* manager, void* arhItem)
             ((void(*)(Inner*))inner->vtbl[1])(inner);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_19e96a0f_operator_call
 
@@ -481,7 +482,7 @@ uint32_t Workshop_lambda_3425b214_operator_call(HandleVisitContext* context, voi
 	BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
 	HandleTarget* object = spchild;
 	if (!object)
-		return 1;
+		return BSContainer::Continue;
 	if (!TESObjectREFR_IsSpline(object))
 	{
 		if (object->IsFlagged())
@@ -500,7 +501,7 @@ uint32_t Workshop_lambda_3425b214_operator_call(HandleVisitContext* context, voi
 		}
 	}
 	object->handle.DecRefHandle();
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_3425b214_operator_call
 
@@ -563,7 +564,7 @@ int Workshop_lambda_6cf27b34_operator_call(Owner* self, void* arhItem)
         if (((_InterlockedExchangeAdd((long*)&b->ref, -1) - 1) & 0x3ff) == 0)
             b->Destroy();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_6cf27b34_operator_call
 
@@ -684,7 +685,7 @@ int Workshop_lambda_7ea01dca_operator_call(const VisitContext* context, const Re
         }
         reference->handle.Release();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_7ea01dca_operator_call
 
@@ -779,7 +780,7 @@ int Workshop_lambda_2babbac5_operator_call(Object* apArg1, void* arhItem)
         }
         value11 = value2;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_2babbac5_operator_call
 
@@ -864,7 +865,7 @@ uint32_t Workshop_lambda_df16a1f2_operator_call(uint64_t self, uint64_t apCompon
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1);
     Workshop_AggregateItemAndCount_TESForm(value2, apComponent, (value3 > static_cast<uint32_t>(aCount)) ? value4 : static_cast<uint32_t>(aCount));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_df16a1f2_operator_call
 
@@ -877,7 +878,7 @@ void Workshop_AggregateItemAndCount_TESForm(Target* target);
 int Workshop_lambda_ecc49ca6_operator_call(Target** slot)
 {
     Workshop_AggregateItemAndCount_TESForm(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_ecc49ca6_operator_call
 
@@ -898,7 +899,7 @@ int Workshop_lambda_85e211b4_operator_call(TypeMatcher* matcher, Form** arEquipp
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_85e211b4_operator_call
 
@@ -922,7 +923,7 @@ uint32_t Workshop_lambda_1e44b046_operator_call(uint64_t self, uint64_t arMod, u
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_1e44b046_operator_call
 
@@ -1018,7 +1019,7 @@ uint32_t Callback::Workshop_lambda_b40b585f_operator_call(const ModEntry& arData
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_b40b585f_operator_call
 
@@ -3852,7 +3853,7 @@ uint32_t BSTArray_ForEach_Workshop(const AllocationArray* allocations)
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_DeletedItemInfo
 
@@ -3917,7 +3918,7 @@ __int64 BSTArray_ForEach_PowerUtils(BSTArray<PowerGrid*, BSTArrayHeapAllocator>*
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, element, false);
         }
     }
-    return 1;
+    return ::BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_PowerUtils
 
@@ -3966,7 +3967,7 @@ int ItemList::BSTArray_ForEach_lambda_02b4f902(ApplyContext& functor)
 		if (item)
 			TESObjectREFR_CopyInventoryList(item, functor.target, 0, true);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_02b4f902
 
@@ -5033,7 +5034,7 @@ uint32_t BSTArray_ForEach_lambda_83bbf3b8(SceneObjectArray* source, CollectionCo
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_83bbf3b8
 
@@ -6620,7 +6621,7 @@ int GridCellArray::GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* ar
             TESObjectCELL_ForEachReference_lambda_3f2169cc(node, arFunctor->argument);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_1b331e43
 
@@ -6704,7 +6705,7 @@ extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(GridCellArray* 
             ++ebp;
         } while (ebp < eax);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_d67039b4
 
@@ -10823,7 +10824,7 @@ int32_t TESObjectCELL_ForEachReference_lambda_1ffa9604(Object* self, Argument* a
         }
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_1ffa9604
 
@@ -12654,7 +12655,7 @@ uint32_t BSTBTreePolicy_IterateNode_lambda_7d192be0(BTreeNode* apNode, const Fun
         result = 1;
     return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_7d192be0
 
@@ -12863,7 +12864,7 @@ uint32_t BSTBTreePolicy_IterateNode_lambda_da5f5823(Node * apNode, Functor & arF
     switch (uiCount)
     {
     case 0:
-        return 1;
+        return BSContainer::Continue;
     default:
         break;
     }
@@ -12956,7 +12957,7 @@ int BSTBTreePolicy_IterateNode_lambda_e48c2df3(Node* apNode, void** arFunctor)
             r = BSTBTreePolicy_IterateNode_lambda_e48c2df3(*kid, arFunctor);
         return r;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_e48c2df3
 
@@ -15668,7 +15669,7 @@ extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, uint
                 real_bf800000);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_GridAdjacencyMapNode
 

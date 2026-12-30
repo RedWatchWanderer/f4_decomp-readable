@@ -15,6 +15,8 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSAction.h"
 #include "BSReadWriteLock.h"
+#include "enums/BSContainer.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x14070bc90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -685,8 +687,8 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
             ProcedureParam* ammo = BGSProcedureBase_ParameterArray_GetParam_2(settings, 10, ammoKey);
             bDualCast = ammo ? ((ammo->flags >> 1) & 1) != 0 : false;
         }
-        pRightSlot = Actor_GetMagicEquipSlot(pActor, 1);
-        pLeftSlot = Actor_GetMagicEquipSlot(pActor, 0);
+        pRightSlot = Actor_GetMagicEquipSlot(pActor, MagicSystem::RIGHT_HAND);
+        pLeftSlot = Actor_GetMagicEquipSlot(pActor, MagicSystem::LEFT_HAND);
         bCanFallback = 1;
         if (!pExecState->item) {
             int kind = pExecState->itemKind;
@@ -716,7 +718,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 if (found && found->IsUsable()) {
                     pExecState->item = found;
                 } else {
-                    int ereason = 0;
+                    int ereason = MagicSystem::NOCAST_OK;
                     Actor_FindASpellToUse(pActor, kind, bDualCast, &ereason);
                     pExecState->item = pProcess->GetCurrentPackageSpell();
                     if (!pExecState->item || ereason)
@@ -993,7 +995,7 @@ int BGSProcedureUseMagic_lambda_fcf1201d_operator_call(Closure* apThis, int, con
     if (spref.m_pObject) {
         return BGSProcedureUseMagic_lambda_3dd6173c_operator_call(apThis->pOwner, spref.m_pObject);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureUseMagic_lambda_fcf1201d_operator_call
 

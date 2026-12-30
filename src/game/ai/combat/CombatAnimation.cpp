@@ -31,6 +31,7 @@
 #include "types/BGSAction.h"
 #include "types/ScrapHeap.h"
 #include "BSTArray_inst.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140ff9560
 namespace ns_CombatAnimation_lambda_3917b636_operator_call {
@@ -890,7 +891,7 @@ typedef bool (*ExecuteFn)(Anim* self);
 bool CombatAnimation_Execute_Actor(Actor* apActor, int aeAnim, uint32_t aActionData)
 {
     Anim anim;
-    ActionInput_ctor(&anim, 2, apActor, 0, 0, aActionData);
+    ActionInput_ctor(&anim, ActionInput::AP_TRY, apActor, 0, 0, aActionData);
     BSFixedString_ctor(&anim.name1);
     BSFixedString_ctor(&anim.name2);
 

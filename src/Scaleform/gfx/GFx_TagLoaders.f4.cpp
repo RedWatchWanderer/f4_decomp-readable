@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <new>
 #include <intrin.h>
+#include "enums/Scaleform_GFx.h"
 
 // @f4 0x14212fb40
 namespace ns_Scaleform_GFx_GFx_DefineBitsJpegLoader {
@@ -3606,7 +3607,7 @@ void GFx_DefineBitsLossless2Loader(LoadProcess* p, const TagInfo& tagInfo)
     {
         p->LogError(str_Error_GFxZlibState_is_not_set_can_t_load);
     }
-    else if (tagInfo.TagType == 20)
+    else if (tagInfo.TagType == ::Scaleform::GFx::Tag_DefineBitsLossless)
     {
         if (bitmapFormat == 3)
         {

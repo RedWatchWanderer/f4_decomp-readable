@@ -51,6 +51,7 @@
 #include "types/bhkCharacterStateChangeEvent.h"
 #include "types/PACKAGE_DATA.h"
 #include "types/TESPackage.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140d72ae0
 namespace ns_Actor_IsOnMovingObject {
@@ -1394,7 +1395,7 @@ void Actor::DoDeathStuff() {
     AIProcess_SetGreetingTimer(pCurrentProcess, FLT_MAX);
     BGSKeyword const *keyword = InteractionUtils_GetStayInFurnitureOnDeathKeyword();
     if (!keywords.HasKeyword(keyword, 0))
-      AIProcess_SetSitSleepState(pCurrentProcess, this, 0);
+      AIProcess_SetSitSleepState(pCurrentProcess, this, SIT_SLEEP_NORMAL);
     Actor_EndInterruptPackage(this, false);
     AIProcess_ClearRunOncePackage(pCurrentProcess, *this);
     AIProcess_ClearCurrentPackage(pCurrentProcess, *this);

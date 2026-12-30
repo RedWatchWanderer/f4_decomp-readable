@@ -21,6 +21,7 @@
 #include "shared/StringHandle.h"
 #include "BSTArray_inst.h"
 #include "shared/BSStorage.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14146c770
 namespace ns_BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call {
@@ -1917,7 +1918,7 @@ int BGSGameScriptTimerEventHandler_lambda_0319b62d_operator_call(Object2_46fa70*
         BSFixedString_dtor(tmp3);
         BSScript_ICachedErrorMessage_dtor(&tmp2);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_0319b62d_operator_call
 
@@ -2040,7 +2041,7 @@ int BGSGameScriptTimerEventHandler_lambda_be1fd3be_operator_call(Object2* apArg1
         BSFixedString_dtor(tmp3);
         BSScript_ICachedErrorMessage_dtor(&tmp2);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_be1fd3be_operator_call
 
@@ -2270,7 +2271,7 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
         result = 1;
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call
 
@@ -2351,7 +2352,7 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
         result = 1;
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call
 
@@ -3224,7 +3225,7 @@ int BSTArray_ForEach_lambda_0319b62d(PtrArray* arr, Param2* functor)
             BSScript_ICachedErrorMessage_dtor(&msg);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_0319b62d
 
@@ -3575,7 +3576,7 @@ int BSTArray_ForEach_lambda_be1fd3be(PtrArray* arr, Functor* functor)
             BSScript_ICachedErrorMessage_dtor(&msg);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_be1fd3be
 

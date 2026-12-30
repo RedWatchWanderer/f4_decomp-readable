@@ -59,6 +59,8 @@
 #include "types/BSAudioManager.h"
 #include "types/RADIO_DATA.h"
 #include "types/BSActorPathingMessageQueue.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140cc0a60
 namespace ns_RadioManager_lambda_3917b636_operator_call {
@@ -1673,7 +1675,7 @@ int CollectMatchingPointer(void* context, void* unused, void* apRcvrData)
                 *slot = apRcvrData;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_4eb2a017_operator_call
 
@@ -2410,7 +2412,7 @@ int RadioManager_lambda_d6be22a3_operator_call(Closure* closure, void*, ChannelO
         if (BSSoundHandle_IsValid(&handles[0]))
             BSSoundHandle_Release(&handles[0], false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_d6be22a3_operator_call
 
@@ -2827,7 +2829,7 @@ int RadioManager_lambda_8f3db67f_operator_call(RadioSyncCapture* self, void* __f
     if (ReceiverData_ActivelyReceives(self->receiver, apTransData)) {
         *self->flag = SyncToTransmitter(self->receiver, apTransData) || *self->flag;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_8f3db67f_operator_call
 
@@ -3248,7 +3250,7 @@ uint32_t RadioManager_lambda_90003d2a_operator_call(char* self, char* parameter0
     if (result4 != 0) {
         BSSoundHandle_Release(arHandles, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_90003d2a_operator_call
 
@@ -3280,7 +3282,7 @@ int Owner::RadioManager_lambda_90003d2a_helper_func_cdecl(const HandlePair* arHa
         BSSoundHandle_Release(&pair.second, 0);
     if (BSSoundHandle_IsValid(&pair.first))
         BSSoundHandle_Release(&pair.first, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_90003d2a_helper_func_cdecl
 
@@ -3292,7 +3294,7 @@ void StaticObjectCache_SceneChannel_32_Release(void*, void*, void*);
 int RadioManager_lambda_11de3acc_operator_call(void* apArg1, void* apArg2, void* apChannel)
 {
     StaticObjectCache_SceneChannel_32_Release(SceneChannelCache_2, apChannel, apChannel);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_11de3acc_operator_call
 
@@ -3304,7 +3306,7 @@ void StaticObjectCache_SceneChannel_32_Release(void*);
 int RadioManager_lambda_11de3acc_helper_func_cdecl()
 {
     StaticObjectCache_SceneChannel_32_Release(SceneChannelCache_2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_11de3acc_helper_func_cdecl
 
@@ -3646,7 +3648,7 @@ void StaticObjectCache_RangeInfo_256_Release(void*, void*, void*);
 int RadioManager_lambda_4ff32c8f_operator_call(void* apArg1, void* apArg2, void* apInfo)
 {
     StaticObjectCache_RangeInfo_256_Release(RangeInfoCache_2, apInfo, apInfo);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_4ff32c8f_operator_call
 
@@ -3658,7 +3660,7 @@ void StaticObjectCache_RangeInfo_256_Release(void*);
 int RadioManager_lambda_4ff32c8f_helper_func_cdecl()
 {
     StaticObjectCache_RangeInfo_256_Release(RangeInfoCache_2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_4ff32c8f_helper_func_cdecl
 
@@ -3683,7 +3685,7 @@ extern "C" int RadioManager_lambda_5013f851_operator_call(void* self, void* aRep
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_5013f851_operator_call
 
@@ -3707,7 +3709,7 @@ extern "C" int RadioManager_lambda_11b8970e_operator_call(void* self, void* aRep
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_11b8970e_operator_call
 
@@ -3733,7 +3735,7 @@ extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(void* self)
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_11b8970e_helper_func_cdecl
 
@@ -3755,7 +3757,7 @@ void StaticObjectCache_TransmitterData_64_Release(void*);
 int RadioManager_lambda_a6ccea12_helper_func_cdecl()
 {
     StaticObjectCache_TransmitterData_64_Release(TransmitterDataCache);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_a6ccea12_helper_func_cdecl
 
@@ -3773,7 +3775,7 @@ extern "C" int RadioManager_lambda_7cda01f4_operator_call(void* unused, void* un
         BSSoundHandle_Release(p + 0x30, 0);
     }
     StaticObjectCache_ReceiverData_64_Release(&ReceiverDataCache, apRcvrData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_7cda01f4_operator_call
 
@@ -3792,7 +3794,7 @@ uint32_t RadioManager_lambda_7cda01f4_helper_func_cdecl(char* parameter0, char* 
         BSSoundHandle_Release((apRcvrData + 0x30), 0);
     }
     StaticObjectCache_ReceiverData_64_Release(ReceiverDataCache, apRcvrData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_7cda01f4_helper_func_cdecl
 
@@ -3804,7 +3806,7 @@ void StaticObjectCache_RepeaterData_16_Release(void*, void*, void*);
 int RadioManager_lambda_6e35c7d1_operator_call(void* apArg1, void* apArg2, void* apRepeaterData)
 {
     StaticObjectCache_RepeaterData_16_Release(RepeaterDataCache, apRepeaterData, apRepeaterData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_6e35c7d1_operator_call
 
@@ -3816,7 +3818,7 @@ void StaticObjectCache_RepeaterData_16_Release(void*);
 int RadioManager_lambda_6e35c7d1_helper_func_cdecl()
 {
     StaticObjectCache_RepeaterData_16_Release(RepeaterDataCache);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_6e35c7d1_helper_func_cdecl
 
@@ -3858,7 +3860,7 @@ int32_t WriteFloat(Context* self, float ffreq)
         BGSSaveGameBuffer_ExpandBuffer(w, newSize);
     *(float*)((char*)w->data + w->size) = ffreq;
     w->size = newSize;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_fccf3dca_operator_call
 
@@ -3889,7 +3891,7 @@ extern "C" uint32_t RadioManager_lambda_593b10fd_operator_call(void** self, uint
         void* rdx2 = local50;
         StaticObjectCache_SceneChannel_32_Release(&SceneChannelCache_2, rdx2);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_593b10fd_operator_call
 
@@ -4222,7 +4224,7 @@ uint32_t RadioManager_lambda_140beac6_operator_call(uint8_t* self, uint64_t a1, 
         *(uint8_t*)((uint8_t*)(uint8_t*)arbRemoveChannel) = (uint8_t)0x1;
         StaticObjectCache_SceneChannel_32_Release(SceneChannelCache_2, (uint8_t*)t0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_140beac6_operator_call
 
@@ -4286,7 +4288,7 @@ int RadioManager_lambda_626279af_operator_call(void** ppOuter, uint32_t uiUnused
     const uint32_t* pKey = &pObject->m_uiKey;
     HandlePair* pHandles = &handles;
     if (!BSTScatterTableKernel_ConditionalRemoveAt_Handles(pMap, pMap->m_pBuckets, uiHash, pKey, &pHandles))
-        return 1;
+        return BSContainer::Continue;
 
     uint16_t usKind = BGSAudio_QRadioStaticAttackTimeMS();
 
@@ -4306,7 +4308,7 @@ int RadioManager_lambda_626279af_operator_call(void** ppOuter, uint32_t uiUnused
             BSSoundHandle_Release(&handles.m_auHandles[0], 0);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_626279af_operator_call
 
@@ -11206,7 +11208,7 @@ void BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHea
 int BSTSetBase_CopyValues_operator_call_float(char** apThis, void* aValue)
 {
 	BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(*apThis + 8, aValue, aValue);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_CopyValues_operator_call_float
 
@@ -11234,7 +11236,7 @@ int BSTSetBase_SetForEachConstShimFunctor_operator_call_float(Outer* object, voi
 {
     Inner* inner = object->unknown000;
     BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(&inner->unknown000->unknown008, akKey, akKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_float
 
@@ -11281,7 +11283,7 @@ extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_ca
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_call
 
@@ -11403,7 +11405,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_fccf3dca_operator_call(Sav
 {
     float data = *akKey;
     writer->context->storage->buffer->SaveData(&data, sizeof(data), 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_fccf3dca_operator_call
 
@@ -15312,7 +15314,7 @@ uint32_t WorkshopListener_ProcessEvent(char* self, char* arEvt)
 {
     char* value1 = *reinterpret_cast<char**>((arEvt + 0x8));
     TESObjectREFR_MakeTransmitterRepeater(value1, 0, 0.0f, 0.0f, 0x0);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_WorkshopListener_ProcessEvent
 

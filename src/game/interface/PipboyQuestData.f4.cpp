@@ -44,6 +44,9 @@
 #include "types/QuestTargetArray.h"
 #include "types/TESObjectCELL.h"
 #include "types/TeleportPath.h"
+#include "enums/BSContainer.h"
+#include "enums/TESQuestEvent.h"
+#include "enums/bnet_EventLogType.h"
 
 // @f4 0x140c35120
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -383,7 +386,7 @@ BSEventNotifyControl
 PipboyQuestData::ProcessEvent(const TESQuestEvent::Event &arEvent,
                               BSTEventSource<TESQuestEvent::Event> *) {
   PipboyDataGroup_LockDataGroup(this);
-  if (arEvent.ChangeType == 3) {
+  if (arEvent.ChangeType == ::TESQuestEvent::UpdateMiscQuestVisibility) {
     PipboyObject *quest = GetQuest(PipboyQuestData_MiscQuestKeySC);
     if (quest) {
       PipboyPrimitive *active = PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(quest, PipboyQuestData_ActiveKeySC);
@@ -1996,17 +1999,17 @@ struct QuestUpdateClosure {
 int32_t PipboyQuestData_lambda_29be46f5_operator_call(const QuestUpdateClosure* self, PipboyObject* apUpdatedObject) {
     const QuestUpdateEvent* event = self->event;
     switch (event->eventType) {
-    case 0: {
+    case bnet::EventLogType::GameStart: {
         bool active = TESQuest_GetActive(event->quest);
         apUpdatedObject->SetMemberValue(PipboyQuestData_ActiveKeySC, active);
         break;
     }
-    case 1:
+    case bnet::EventLogType::GameStop:
         if (event->quest->IsCompleted()) {
             apUpdatedObject->SetMemberValue(PipboyQuestData_EnableKeySC, false);
         }
         break;
-    case 2: {
+    case bnet::EventLogType::UserLogin: {
         const TESQuest* quest = event->quest;
         if (quest && quest->questType == 6) {
             break;
@@ -2017,7 +2020,7 @@ int32_t PipboyQuestData_lambda_29be46f5_operator_call(const QuestUpdateClosure* 
         break;
     }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyQuestData_lambda_29be46f5_operator_call
 

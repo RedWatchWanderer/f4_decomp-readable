@@ -22,6 +22,7 @@
 #include "types/IMovementParameters.h"
 #include "types/MovementMessage.h"
 #include "types/BSPathingNode.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14248c560
 namespace ns_FindTriangleForLocationFilterCheckDeltaZ_IsValidTri {
@@ -998,7 +999,7 @@ int Functor::FindClosestOpenEdgeFunctor_operator_call(void* apMesh, uint16_t aus
             closest = projectedPoint;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindClosestOpenEdgeFunctor_operator_call
 
@@ -1067,7 +1068,7 @@ __int64 SortIntersectingEdgesFunctor_operator_call(SortIntersectingEdgesFunctor*
     NiPoint3 edgeVert0;
     NiPoint3 edgeVert1;
     if (!BSNavmesh_GetEdgeVertices_NiPoint3(apMesh, ausTriangle, aiEdge, &edgeVert0, &edgeVert1))
-        return 1;
+        return BSContainer::Continue;
 
     NiPoint3 projectedPoint;
     BSNavmeshMath_ProjectPointOntoSegment(apThis->center, &edgeVert0, &edgeVert1, &projectedPoint);
@@ -1080,9 +1081,9 @@ __int64 SortIntersectingEdgesFunctor_operator_call(SortIntersectingEdgesFunctor*
     const float fxyDistSqrValue = dySquared + deltaX * deltaX;
     float fxyDistSqr = fxyDistSqrValue;
     if (fxyDistSqrValue > apThis->radiusSqr)
-        return 1;
+        return BSContainer::Continue;
     if (deltaZ <= -apThis->heightBelow || deltaZ >= apThis->heightAbove)
-        return 1;
+        return BSContainer::Continue;
 
     FloatScrapArray* distances = &apThis->squareDistances;
     uint32_t index = FindFirstGreaterEqualSorted_float_BSScrapArrayAllocator(distances, &fxyDistSqr);
@@ -1113,7 +1114,7 @@ __int64 SortIntersectingEdgesFunctor_operator_call(SortIntersectingEdgesFunctor*
         scratch.z = projectedPoint.z;
         BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(apThis->outEdges, apMesh, ausTriangle, aiEdge, &scratch);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SortIntersectingEdgesFunctor_operator_call
 

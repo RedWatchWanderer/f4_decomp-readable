@@ -18,6 +18,7 @@
 #include "types/BSNavmeshMath.h"
 #include "types/Sphere.h"
 #include "types/AngleSinCosArc.h"
+#include "enums/ANGLE_DIRECTION.h"
 
 // @f4 0x1424c4570
 namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains2D {
@@ -1524,7 +1525,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
     float r2 = center.GetSquaredXYLength();
     if (r2 == 0.0)
     {
-        aResults.eType = 0;
+        aResults.eType = BSNavmeshMath::CCT_NONE;
         return 0;
     }
     float difference = delta - count;
@@ -1533,7 +1534,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
     {
         float tangent = 1.0f / r2;
         float inverse = FUN_004019b0(r2 - distance);
-        if (aDirection == 0)
+        if (aDirection == AD_CCW)
         {
             aResults.tangents[sumSquared].direction = CLOCKWISE;
             aResults.tangents[sumSquared].start.fCos = (difference * center.x + center.y * inverse) * tangent;
@@ -1555,7 +1556,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
     {
         float inverse2 = 1.0f / r2;
         float tangent2 = FUN_004019b0(r2 - differenceSquared);
-        if (aDirection == 0)
+        if (aDirection == AD_CCW)
         {
             aResults.tangents[sumSquared].direction = COUNTERCLOCKWISE;
             aResults.tangents[sumSquared].start.fCos = (sum * center.x + center.y * tangent2) * inverse2;

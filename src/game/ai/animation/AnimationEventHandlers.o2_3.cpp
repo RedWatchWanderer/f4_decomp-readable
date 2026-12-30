@@ -9,6 +9,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/ScatterEntry.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/GUN_STATE.h"
 
 // @f4 0x140f8ad30
 namespace ns_BSTDerivedCreator_Destroy_ArrowDetachHandler {
@@ -4630,7 +4631,7 @@ extern "C" void ActorState_SetGunState(void* self, uint32_t size, uint8_t flag);
 extern "C" void ActorState_SetReloading(void* self, uint8_t flag)
 {
     uint8_t saved = flag;
-    ActorState_SetGunState(self, 4, flag);
+    ActorState_SetGunState(self, GUN_STATE_RELOADING, flag);
     void** vtable = *reinterpret_cast<void***>(self);
     typedef void (*Func)(void*, uint8_t);
     Func fn = reinterpret_cast<Func>(vtable[0x130 / 8]);

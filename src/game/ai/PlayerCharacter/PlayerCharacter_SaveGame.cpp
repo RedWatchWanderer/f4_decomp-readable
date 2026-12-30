@@ -9,6 +9,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/BGSQuestObjective.h"
 #include "types/BGSInstancedQuestObjective.h"
+#include "enums/PLAYER_ACTION.h"
 template <class T> struct BSTOptional {
     T value;
     bool engaged;
@@ -719,7 +720,7 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     uint32_t countOffset = apSaveGameBuffer->StartVariableSizedValue();
     uint32_t actions = 0;
     int32_t ecurr = this->mostRecentAction;
-    while (ecurr > 0 && ecurr < 15) {
+    while (ecurr > PLAYER_ACTION_NONE && ecurr < PLAYER_ACTION_TOTAL) {
         ++actions;
         apSaveGameBuffer->SaveDataEndian(&ecurr, sizeof(ecurr), sizeof(ecurr), 0);
         apSaveGameBuffer->Write(this->playerActionObjects[ecurr].time);

@@ -50,6 +50,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSShaderProperty.h"
 #include "types/hclInstantiationUtil.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141daae30
 namespace ns_BSClothUtils_CreateClothFor3d {
@@ -2141,7 +2142,7 @@ int BSClothUtils_lambda_43578cf2_operator_call(void*, void* apGeom)
     if (NiObjectNET_GetExtraData(apGeom, CachedNameExtraDataNameSC) != 0) {
         NiObjectNET_RemoveExtraData(apGeom, CachedNameExtraDataNameSC);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSClothUtils_lambda_43578cf2_operator_call
 
@@ -2175,7 +2176,7 @@ int BSClothUtils_lambda_a1d1e4a7_operator_call(uint8_t** holder, void* apObj)
         **holder = 1;
         BSClothExtraData_SetWorld(property, 0);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSClothUtils_lambda_a1d1e4a7_operator_call
 

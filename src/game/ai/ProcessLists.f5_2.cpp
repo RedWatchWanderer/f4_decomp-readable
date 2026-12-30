@@ -36,6 +36,11 @@
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
 #include "types/TESFaction.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/FALLOUT_BEHAVIORS.h"
+#include "enums/PLAYER_ACTION.h"
 
 // @f4 0x140f058c0
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -864,20 +869,20 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
   NiPointer<Actor> spcombatTarget;
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(combat, spcombatTarget);
   const PickedReference sppickref(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
-  if (eAction == 8) {
+  if (eAction == PLAYER_ACTION_IRON_SIGHTS) {
     subtype = 109;
     if (sppickref.m_pObject) {
       speaker =
           sppickref.m_pObject->cFormType == 65 ? static_cast<Actor *>(sppickref.m_pObject) : 0;
       if (!speaker || SitSleep(speaker) == 7 || !GetFlag(speaker, 13) ||
           (Methods(speaker).IsTalking(speaker) && AIProcess_GetGreetingFlag(speaker->pCurrentProcess) &&
-           Actor_RequestDetectionLevel(speaker, pPlayer_2, 3) <= 0) ||
-          Actor_ShouldSkipFallOutBehavior(speaker, 4) ||
+           Actor_RequestDetectionLevel(speaker, pPlayer_2, DETECTION_PRIORITY_NORMAL) <= 0) ||
+          Actor_ShouldSkipFallOutBehavior(speaker, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) ||
           TESObjectREFR_GetDistanceSqFromReference(speaker, pPlayer_2, false, false, true) > real_481c4000 ||
           Methods(speaker).IsDead(speaker, false) || Methods(speaker).IsInCombat(speaker))
         speaker = 0;
     }
-  } else if (!apObject || sppickref.m_pObject == apObject || eAction == 6) {
+  } else if (!apObject || sppickref.m_pObject == apObject || eAction == PLAYER_ACTION_KNOCKING_OVER_OBJECTS) {
     ActorHandle closeToPlayerA[10];
     unsigned count = CollectNearby(closeToPlayerA, 10, 122500.f, CheckCanComment);
     for (unsigned i = 0; i < count; ++i) {
@@ -888,7 +893,7 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
         continue;
       float distanceSquared = TESObjectREFR_GetDistanceSqFromReference(actor, pPlayer_2, false, false, true);
       if (fPlayerActionCommentTimer <= 0 && !speaker) {
-        if (eAction == 4 || eAction == 6) {
+        if (eAction == PLAYER_ACTION_Z_KEY_OBJECT || eAction == PLAYER_ACTION_KNOCKING_OVER_OBJECTS) {
           if (apObject && TESObjectREFR_IsAnOwner(apObject, actor, true, false) &&
               fPlayerKnockObjectCommentTimer <= 0) {
             fPlayerKnockObjectCommentTimer = fCommentOnPlayerKnockingThings_uValue_str;
@@ -897,30 +902,30 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
         } else
           speaker = actor;
         switch (eAction) {
-        case 1: subtype = 89; break;
-        case 3: subtype = 90; break;
-        case 4: subtype = 91; break;
-        case 5: subtype = 92; break;
-        case 6: subtype = 93; break;
-        case 9: subtype = 94; break;
-        case 7: subtype = 95; break;
-        case 10: subtype = 96; break;
-        case 11: subtype = 97; break;
-        case 2: subtype = 101; break;
-        case 12: subtype = 102; break;
-        case 13: subtype = 103; break;
+        case PLAYER_ACTION_SWING_MELEE_WEAPON: subtype = 89; break;
+        case PLAYER_ACTION_SHOOT_BOW: subtype = 90; break;
+        case PLAYER_ACTION_Z_KEY_OBJECT: subtype = 91; break;
+        case PLAYER_ACTION_JUMPING: subtype = 92; break;
+        case PLAYER_ACTION_KNOCKING_OVER_OBJECTS: subtype = 93; break;
+        case PLAYER_ACTION_DESTROY_OBJECT: subtype = 94; break;
+        case PLAYER_ACTION_STAND_ON_TABLE_CHAIR: subtype = 95; break;
+        case PLAYER_ACTION_LOCKED_OBJECT: subtype = 96; break;
+        case PLAYER_ACTION_PICKPOCKET: subtype = 97; break;
+        case PLAYER_ACTION_CAST_PROJECTILE_SPELL: subtype = 101; break;
+        case PLAYER_ACTION_CAST_SELF_SPELL: subtype = 102; break;
+        case PLAYER_ACTION_SHOUT: subtype = 103; break;
         }
         switch (eAction) {
-        case 1:
-        case 2:
-        case 3:
+        case PLAYER_ACTION_SWING_MELEE_WEAPON:
+        case PLAYER_ACTION_CAST_PROJECTILE_SPELL:
+        case PLAYER_ACTION_SHOOT_BOW:
           if (distanceSquared < fTriggerAvoidPlayerDistance_uValue_str * fTriggerAvoidPlayerDistance_uValue_str &&
-              Actor_RequestLOS(actor, pPlayer_2, 3) && !Actor_IsRunningRunOnce(actor) &&
+              Actor_RequestLOS(actor, pPlayer_2, DETECTION_PRIORITY_NORMAL) && !Actor_IsRunningRunOnce(actor) &&
               (!Actor_GetMoving(actor) || Actor_InitiateAvoidPackage(actor, pPlayer_2, 1.f))) {
             AIProcess *process = actor->pCurrentProcess;
             AIProcess_SetPlayerActionReactionType(process, eAction);
             AIProcess_SetPickNewIdle(process, true);
-            AIProcess_SetupSpecialIdle(process, *actor, 53, 0, true, 0);
+            AIProcess_SetupSpecialIdle(process, *actor, DO_ACTION_IDLE, 0, true, 0);
             AIProcess_SetPlayerActionReactionType(process, kNoAction);
           }
           break;
@@ -928,10 +933,10 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
       }
     }
   }
-  if (fPlayerActionCommentTimer <= 0 && eAction == 1)
+  if (fPlayerActionCommentTimer <= 0 && eAction == PLAYER_ACTION_SWING_MELEE_WEAPON)
     PlayerCharacter_RemovePlayerAction(pPlayer_2, eAction, 0);
   if (speaker) {
-    TESTopicInfo *info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, subtype, speaker, pPlayer_2, 0, 0, 0);
+    TESTopicInfo *info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, subtype, speaker, pPlayer_2, 0, 0, 0);
     if (info)
       Actor_StartGreetingPlayer(speaker, info, false);
     fPlayerActionCommentTimer = fCommentOnPlayerActionsTimer_uValue_str;

@@ -34,6 +34,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/ContainerObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140379940
 namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_ctor {
@@ -342,7 +343,7 @@ int FindObjectIterator_operator_call(Object* apArg1, Object2* arItem)
             BGSInventoryItem_ForEachStack_lambda_abbeec9d(arItem, &tmp2);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindObjectIterator_operator_call
 
@@ -805,26 +806,26 @@ namespace ns_BGSLoadedReferenceCollection_GetFormTypeMap {
 void* BGSLoadedReferenceCollection_GetFormTypeMap(char* self, int32_t aeFormType) {
     void* res = 0;
     switch (aeFormType) {
-    case 44:
+    case AMMO_ID:
         res = self + 0x70;
         break;
-    case 43:
+    case WEAP_ID:
         res = self + 0x38;
         break;
-    case 45:
+    case NPC__ID:
         res = self + 0xe0;
         break;
-    case 31:
+    case CONT_ID:
         res = self + 0xa8;
         break;
-    case 42:
-    case 55:
+    case FURN_ID:
+    case TERM_ID:
         res = self + 0x188;
         break;
-    case 49:
+    case IDLM_ID:
         res = self + 0x1c0;
         break;
-    case 38:
+    case MSTT_ID:
         res = self + 0x1f8;
         break;
     }
@@ -1146,7 +1147,7 @@ int BGSLoadedReferenceCollection_lambda_abbeec9d_operator_call(Context* context,
     else
         *context->flag = 1;
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLoadedReferenceCollection_lambda_abbeec9d_operator_call
 
@@ -1703,7 +1704,7 @@ extern "C" unsigned int TESContainer_ForEachContainerObject_lambda_c66ea436(TESC
     } while (++i < p->uiNumContainerObjects);
     return next;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_c66ea436
 
@@ -1969,7 +1970,7 @@ int BGSInventoryItem_ForEachStack_lambda_abbeec9d(BGSInventoryItem* list, Contex
             e = e->next;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_abbeec9d
 

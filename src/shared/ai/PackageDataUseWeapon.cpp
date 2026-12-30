@@ -23,6 +23,8 @@
 #include "types/PackageTarget.h"
 #include "types/PackageLocation.h"
 #include "types/TESUseWeaponPackageData.h"
+#include "enums/BSContainer.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140723fd0
 namespace ns_PackageDataUseWeapon_lambda_3917b636_operator_call {
@@ -571,7 +573,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int PackageDataUseWeapon_lambda_32413bb1_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_32413bb1_operator_call
 
@@ -584,7 +586,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int PackageDataUseWeapon_lambda_374ded76_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_374ded76_operator_call
 
@@ -705,7 +707,7 @@ int PackageDataUseWeapon_lambda_f5cd2171_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_f5cd2171_operator_call
 
@@ -736,7 +738,7 @@ int PackageDataUseWeapon_lambda_4a7745f2_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_4a7745f2_operator_call
 
@@ -868,7 +870,7 @@ public:
 // Returns the constant 16 for this class.
 uint32_t UseWeaponActorPackageData::GetPackageType()
 {
-    return 16;
+    return PTYPE_USEWEAPON;
 }
 }   // namespace ns_UseWeaponActorPackageData_GetPackageType
 

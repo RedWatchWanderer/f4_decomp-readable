@@ -47,6 +47,7 @@
 #include "types/IMenu.h"
 #include "types/UIMessage.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140ba2d70
 namespace ns_PowerArmorModMenu_lambda_3917b636_operator_call {
@@ -2022,7 +2023,7 @@ int PowerArmorModMenu_lambda_f659dd12_operator_call(const Handle* handle, void* 
 {
     Handle copy = *handle;
     BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(apItem, &copy);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_f659dd12_operator_call
 
@@ -2035,7 +2036,7 @@ void AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_PowerArmorModMenu(Tar
 int PowerArmorModMenu_lambda_cf9576ac_operator_call(Target** slot)
 {
     AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_PowerArmorModMenu(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_cf9576ac_operator_call
 
@@ -2141,7 +2142,7 @@ int Owner::PowerArmorModMenu_lambda_e5813745_operator_call(Args* arItem)
         VisitList(arItem->list, f);
     }
     *dest += result;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_e5813745_operator_call
 
@@ -2174,7 +2175,7 @@ int Object::PowerArmorModMenu_lambda_765d97b0_operator_call(Form** arItem)
         TESObjectREFR_AddTemporaryInventoryItem(pPlayer_2, &newItem);
         BGSInventoryItem_dtor(&newItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_765d97b0_operator_call
 
@@ -2216,7 +2217,7 @@ extern "C" int32_t PowerArmorModMenu_lambda_765d97b0_helper_func_cdecl(BGSInvent
         TESObjectREFR_AddTemporaryInventoryItem(pPlayer_2, &temp);
         BGSInventoryItem_dtor(&temp);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_765d97b0_helper_func_cdecl
 
@@ -2821,7 +2822,7 @@ int PowerArmorModMenu_lambda_ba7a0f48_operator_call(Object* apArg1, Object2* apC
             BGSInventoryItem_dtor(tmp);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_ba7a0f48_operator_call
 
@@ -3172,7 +3173,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_765d97b0(List
             BGSInventoryItem_dtor(&temp);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_765d97b0
 
@@ -3359,7 +3360,7 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_f659dd12(void** functor)
         void* contextValue = *functor;
         BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(*current, &contextValue);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_f659dd12
 
@@ -3752,7 +3753,7 @@ uint32_t TESContainer::ForEachContainerObject(Context** arFunc)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_ba7a0f48
 

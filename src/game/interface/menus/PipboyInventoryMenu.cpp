@@ -23,6 +23,9 @@
 #include "types/ExtraDataList.h"
 #include "AIProcess.h"
 #include "Actor.h"
+#include "enums/BSContainer.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140b8d4f0
 namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call {
@@ -182,7 +185,7 @@ void UIUtils_PlayPipboySound(const char*);
 void PipboyInventoryMenu_OnSelectItem()
 {
     if (PipboyInventoryMenu_DoSelectItem() != 0) {
-        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 132, 2);
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY_SELECT, ActionInput::AP_TRY);
         UIUtils_PlayPipboySound("UIPipBoyOKPress");
     }
 }
@@ -1231,7 +1234,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int PipboyInventoryMenu_lambda_94c163ea_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_94c163ea_operator_call
 
@@ -1244,7 +1247,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int PipboyInventoryMenu_lambda_566e73e7_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_566e73e7_operator_call
 
@@ -1671,7 +1674,7 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Argum
         value->type=0;
     } while(--remaining>=0);
     ReleaseManaged(newItemObj);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_c6399665_operator_call
 
@@ -1684,7 +1687,7 @@ void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(Target* target);
 int PipboyInventoryMenu_lambda_c9117b68_operator_call(Target** slot)
 {
     BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_c9117b68_operator_call
 
@@ -1976,7 +1979,7 @@ int PipboyInventoryMenu_lambda_28d687ca_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_28d687ca_operator_call
 
@@ -1988,7 +1991,7 @@ int PipboyInventoryMenu_lambda_04407c21_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_04407c21_operator_call
 
@@ -2009,7 +2012,7 @@ int PipboyInventoryMenu_lambda_47259300_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_47259300_operator_call
 

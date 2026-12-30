@@ -7,6 +7,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSAudioListener.h"
 #include "types/BSAudio.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141accf10
 // A three-component vector.  src: reasoned name
@@ -201,7 +202,7 @@ int BSAudioManager_lambda_003f823b_operator_call(const Lambda* self, unsigned in
     if (self->pManager->soundMap.GetAt(auiSoundID, psound))
         self->pRemoveSet->SetAtImpl(psound, psound);
     arbRemove = !psound || arspCrossfade.ptr->elapsed >= arspCrossfade.ptr->limit;
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x141ad4580
@@ -289,7 +290,7 @@ int BSAudioManager_lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned i
   arbDescRemove = fade->elapsed >= fade->duration;
   if (fade)
     fade->release();
-  return 1;
+  return BSContainer::Continue;
 }
 
 // @f4 0x141ae1ea0

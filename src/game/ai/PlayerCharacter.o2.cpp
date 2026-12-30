@@ -36,6 +36,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESQuestTarget.h"
 #include "types/SayOnceTimeStampStruct.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140ed2b00
 namespace ns_IsInArray_BSTEventSink_PlayerCharacterQuestEvent_Event {
@@ -10211,7 +10212,7 @@ int BSTHashMapBase_CopyKV_operator_call_BSPointerHandle(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_PlayerCharacter_4(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BSPointerHandle
 
@@ -10241,7 +10242,7 @@ int32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSMovem
         self->m_bDirty = 1;
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSMovementDataChangedEvent
 
@@ -10253,12 +10254,12 @@ uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTran
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     BSTArray_Add_BSTransformDeltaEvent(value2, value1);
     *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTransformDeltaEvent
 
@@ -10294,7 +10295,7 @@ extern "C" int BSContainer_HashMapDeleter_TESQuest_QuestTargetArray_operator_cal
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_TESQuest_QuestTargetArray_operator_call
 
@@ -10324,7 +10325,7 @@ extern "C" int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ResetGrap
             BShkbUtils_GraphInspection(b, static_cast<uint8_t*>(a) + 0x1C8, &functor);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ResetGraphJigglerModifiersFunctor
 
@@ -10473,7 +10474,7 @@ int32_t Visitor::CheckGetMatchesPCLevelVisitor_operator_call(const uint32_t* arH
             counted->DeleteThis();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CheckGetMatchesPCLevelVisitor_operator_call
 
@@ -10718,7 +10719,7 @@ int ResetGraphJigglerModifiersFunctor::ResetGraphJigglerModifiersFunctor_operato
     WSJigglerFunctor resetWSJiggleFunctor;
     resetWSJiggleFunctor.vptr = &ResetJigglerWSModifiersFunctor_vftable;
     BShkbUtils_GraphInspection(h.value, &arhkbGraph.jigglerModifiers, &resetWSJiggleFunctor);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ResetGraphJigglerModifiersFunctor_operator_call
 
@@ -10749,11 +10750,11 @@ uint32_t SetIsFirstPersonActiveVarFunctor_operator_call(uint64_t arg1, uint64_t 
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arhkbGraph + 0x220);
     if (value1 == 0) {
-        return 0;
+        return BSContainer::Stop;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1);
     hkbFootIkDriver_setDisabled(value1, static_cast<uint32_t>(value2));
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_SetIsFirstPersonActiveVarFunctor_operator_call
 

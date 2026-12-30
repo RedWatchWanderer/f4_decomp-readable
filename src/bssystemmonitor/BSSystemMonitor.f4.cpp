@@ -205,7 +205,7 @@ void BSSystemMonitor::SendMemoryCapture()
 {
     BSSystemMonitorMessage endMsg;
     endMsg.uiSize = sizeof(endMsg);
-    endMsg.eType = 0x13;
+    endMsg.eType = ::BSSystemMonitorMessage::TYPE_REPLY_MEMORY_CAPTURE_END;
     endMsg.uiVersion = 1;
     BSAutoLock<BSSpinLock> kLock(SocketSendLock);
     Socket.Send(&endMsg, endMsg.uiSize);
@@ -358,13 +358,13 @@ public:
 
 void BSSystemMonitor::ProcessClientMessage(const BSSystemMonitorMessage& arMsgC) {
     switch (arMsgC.eType) {
-    case 6:
+    case BSSystemMonitorMessage::TYPE_REQUEST_MEMORY_CAPTURE:
         SendMemoryCapture();
         break;
-    case 26:
-    case 28:
+    case BSSystemMonitorMessage::TYPE_FILE_OP_CAPTURE_BEGIN:
+    case BSSystemMonitorMessage::TYPE_FILE_OP_CAPTURE_END:
         break;
-    case 30: {
+    case BSSystemMonitorMessage::TYPE_TOGGLE_MEM_OPS: {
         bool old = bSendMemOpMessages;
         bSendMemOpMessages = static_cast<const MsgBool&>(arMsgC).flag;
         if (old && !bSendMemOpMessages) SetEvent(MessageAvailEvent);
@@ -372,9 +372,9 @@ void BSSystemMonitor::ProcessClientMessage(const BSSystemMonitorMessage& arMsgC)
         ThreadMemOps.SetThreadPriority(bSendMemOpMessages ? 2 : -1);
         break;
     }
-    case 32: {
+    case BSSystemMonitorMessage::TYPE_TEXTURE_INFO_REQUEST: {
         BSSystemMonitorMessageTextureInfoSendBegin beginMsg;
-        beginMsg.uiMsgSize = 12; beginMsg.eType = 0x21; beginMsg.uiEndianFlag = 1;
+        beginMsg.uiMsgSize = 12; beginMsg.eType = BSSystemMonitorMessage::TYPE_TEXTURE_INFO_SEND_BEGIN; beginMsg.uiEndianFlag = 1;
         SendClientMessage(beginMsg);
         BSSystemMonitorMessageTextureInfoSendPacket packetMsg;
         BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo info;
@@ -406,13 +406,13 @@ void BSSystemMonitor::ProcessClientMessage(const BSSystemMonitorMessage& arMsgC)
         if (packetMsg.NumInfo > 0) SendClientMessage(packetMsg);
         LeaveCriticalSection(NiTexture_ms_kTextureListCriticalSection);
         BSSystemMonitorMessageTextureInfoSendEnd endMsg;
-        endMsg.uiMsgSize = 12; endMsg.eType = 0x22; endMsg.uiEndianFlag = 1;
+        endMsg.uiMsgSize = 12; endMsg.eType = BSSystemMonitorMessage::TYPE_TEXTURE_INFO_SEND_END; endMsg.uiEndianFlag = 1;
         SendClientMessage(endMsg);
         break;
     }
-    case 36: {
+    case BSSystemMonitorMessage::TYPE_MODEL_INFO_REQUEST: {
         BSSystemMonitorMessageModelInfoSendBegin beginMsg;
-        beginMsg.uiMsgSize = 12; beginMsg.eType = 0x25; beginMsg.uiEndianFlag = 1;
+        beginMsg.uiMsgSize = 12; beginMsg.eType = BSSystemMonitorMessage::TYPE_MODEL_INFO_SEND_BEGIN; beginMsg.uiEndianFlag = 1;
         SendClientMessage(beginMsg);
         BSSystemMonitorMessageModelInfoSendPacket packetMsg;
         SendModelInfoFunctor functor;
@@ -421,21 +421,21 @@ void BSSystemMonitor::ProcessClientMessage(const BSSystemMonitorMessage& arMsgC)
         BSResource_EntryDBBase_CachedForEach_BSModelDB(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x100, &functor);
         if (packetMsg.NumInfo > 0) SendClientMessage(packetMsg);
         BSSystemMonitorMessageModelInfoSendEnd endMsg;
-        endMsg.uiMsgSize = 12; endMsg.eType = 0x26; endMsg.uiEndianFlag = 1;
+        endMsg.uiMsgSize = 12; endMsg.eType = BSSystemMonitorMessage::TYPE_MODEL_INFO_SEND_END; endMsg.uiEndianFlag = 1;
         SendClientMessage(endMsg);
         break;
     }
-    case 40: {
+    case BSSystemMonitorMessage::TYPE_SCREENSHOT_REQUEST: {
         TlsTagScope tagScope(0x59);
         if (pScreenshotCallback) pScreenshotCallback();
         break;
     }
-    case 45: {
+    case BSSystemMonitorMessage::TYPE_FORCE_CRASH: {
         int* bad = 0;
         *bad = 0;
         break;
     }
-    case 43:
+    case BSSystemMonitorMessage::TYPE_TOGGLE_CELL_INFO:
         SendCellInfoMessages = static_cast<const MsgBool&>(arMsgC).flag;
         break;
     default:

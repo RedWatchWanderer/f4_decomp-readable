@@ -17,6 +17,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingSpline.h"
 #include "types/BGSDeferredPathHelper.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x1406c4630
 namespace ns_BGSProcedureActivateExecState_ProcessHigh {
@@ -986,7 +987,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         }
         if (uiSitSleep == 0) {
           if (TESObjectREFR_GetMarkerUsed(sptarget, AIProcess_GetFurnitureIndex(pprocess), true) && !Actor_IsPathingComplete(pactor)) {
-            AIProcess_ClearFurniture(pprocess, *pactor, 9);
+            AIProcess_ClearFurniture(pprocess, *pactor, SIT_SLEEP_COUNT);
             RefrHandle hnull = BSUntypedPointerHandle_21_5_hNull;
             AIProcess_SetTarget(pprocess, pactor, hnull);
             return;
@@ -1005,7 +1006,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
           bRecalcLoc ||
           (bLocationIsExactForFurniture && !AIProcess_GetFurnitureIdle(pprocess)))) {
           if (sptarget->GetHandle() != pprocess->GetCurrentFurniture()) {
-            AIProcess_ClearFurniture(pprocess, *pactor, 9);
+            AIProcess_ClearFurniture(pprocess, *pactor, SIT_SLEEP_COUNT);
           }
           AIProcess_SetFurniture(pprocess, *pactor, sptarget->GetHandle());
           if (bTargetLoaded) {
@@ -1379,7 +1380,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 }
               } else if (uiSitSleep == 3 || uiSitSleep == 7) {
                 if (spcurrentFurniture != sptarget) {
-                  AIProcess_ClearFurniture(pprocess, *pactor, 9);
+                  AIProcess_ClearFurniture(pprocess, *pactor, SIT_SLEEP_COUNT);
                   RefrHandle hnull = BSUntypedPointerHandle_21_5_hNull;
                   AIProcess_SetTarget(pprocess, pactor, hnull);
                   return;

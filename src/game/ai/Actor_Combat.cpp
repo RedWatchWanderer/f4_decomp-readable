@@ -77,6 +77,10 @@
 #include "types/CombatGroup.h"
 #include "shared/Part.h"
 #include "types/TESIdleManager.h"
+#include "enums/ACTOR_COMBAT_STATE.h"
+#include "enums/BSContainer.h"
+#include "enums/GUN_STATE.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140dfc920
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
@@ -1478,12 +1482,12 @@ unsigned int Actor::GetCombatState()
 	{
 	if (r1->u98 > 0)
 	{
-	return 2;
+	return ACTOR_COMBAT_STATE_SEARCHING;
 	}
 	}
-	return 1;
+	return ACTOR_COMBAT_STATE_COMBAT;
 	}
-	return 0;
+	return ACTOR_COMBAT_STATE_NONE;
 }
 }   // namespace ns_Actor_GetCombatState
 
@@ -3925,17 +3929,17 @@ bool Actor::CanCast(uint32_t aeSource)
 {
     if (!Bit21()) {
         switch (aeSource) {
-        case 0: {
+        case MagicSystem::LEFT_HAND: {
             bool value = false;
             sub.GetBool(&FixedStrings_strIsLeftCastReady, &value);
             return value;
         }
-        case 1: {
+        case MagicSystem::RIGHT_HAND: {
             bool value = false;
             sub.GetBool(&FixedStrings_strIsRightCastReady, &value);
             return value;
         }
-        case 3:
+        case MagicSystem::INSTANT:
             return true;
         }
     }
@@ -5732,19 +5736,19 @@ bool Actor::CanUseGunState(GUN_STATE aeGunState) const
     bool result = false;
 
     switch (aeGunState) {
-    case 1:
+    case GUN_STATE_RELAXED:
         result = BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(this, BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().action_04a8);
         break;
-    case 2:
+    case GUN_STATE_DOWN:
         result = BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(this, BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().action_04a0);
         break;
-    case 3:
+    case GUN_STATE_ALERT:
         result = BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(this, BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().action_04b0);
         break;
-    case 5:
+    case GUN_STATE_READY:
         result = BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(this, BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().action_04b8);
         break;
-    case 6:
+    case GUN_STATE_SIGHTED:
         result = BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(this, BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().action_0390);
         break;
     }
@@ -6306,7 +6310,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Actor_Combat_lambda_76e329f6_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_76e329f6_operator_call
 
@@ -6319,7 +6323,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int Actor_Combat_lambda_81a74c4b_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_81a74c4b_operator_call
 
@@ -6588,11 +6592,11 @@ void TESObjectREFR_QuickRelease_MagicItem(Owner* owner, MagicItem* object, void*
 int Actor_Combat_lambda_bfc5a609_operator_call(Context* context, MagicItem* apEnch)
 {
     if (!apEnch)
-        return 1;
+        return BSContainer::Continue;
     if (apEnch->GetCastingType() != 1)
-        return 1;
+        return BSContainer::Continue;
     if (apEnch->GetDelivery() != 1)
-        return 1;
+        return BSContainer::Continue;
 
     void* entry = MagicUtilities_GetAssociatedResource(apEnch, Actor_GetMagicCastingSource_BGSEquipIndex(context->owner, *context->id));
     if (entry)
@@ -6615,12 +6619,12 @@ int Actor_Combat_lambda_bfc5a609_operator_call(Context* context, MagicItem* apEn
         {
             if (context->owner == TESObjectREFR_pPlayerRefr)
                 PlayerCharacter_ShowInsufficientChargeMessage(pPlayer_2, *context->id);
-            return 1;
+            return BSContainer::Continue;
         }
     }
 
     TESObjectREFR_QuickRelease_MagicItem(context->owner, apEnch, *context->condition, *context->other);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_bfc5a609_operator_call
 
@@ -7046,7 +7050,7 @@ int32_t Actor_Combat_lambda_f6564e63_operator_call_FindBest::Actor_Combat_lambda
         *bestIndex = *index;
     }
     ++*index;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_f6564e63_operator_call
 
@@ -7188,7 +7192,7 @@ void StopActorAttack_Actor_Combat(unsigned __int64, unsigned int, unsigned int);
 unsigned int Actor_Combat_lambda_193bef10_operator_call(Object* apThis, unsigned int aeAttackState, void*, unsigned int aEquipIndex)
 {
 	StopActorAttack_Actor_Combat(apThis->u0, (unsigned int)aEquipIndex, (unsigned int)aeAttackState);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_193bef10_operator_call
 
@@ -7367,7 +7371,7 @@ int Actor_Combat_lambda_71e7575b_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_71e7575b_operator_call
 
@@ -7379,7 +7383,7 @@ int Actor_Combat_lambda_b3304082_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_b3304082_operator_call
 
@@ -7426,7 +7430,7 @@ uint32_t Actor_Combat_lambda_e687dbce_operator_call(uint64_t self, uint64_t arIt
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
         return value4;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_e687dbce_operator_call
 
@@ -7517,7 +7521,7 @@ extern "C" uint32_t Actor_Combat_lambda_9b50db13_operator_call(const Functor* se
         }
         return stop ? 0 : 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_9b50db13_operator_call
 
@@ -7690,7 +7694,7 @@ uint32_t Actor_Combat_lambda_8b7375a5_operator_call(Outer* outer, Source* arEqui
     holder->flag = (uint8_t)enabled;
     if (value != 0)
         StopActorAttack_Actor_Combat(*outer->target, arEquippedWeapon->index, value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_8b7375a5_operator_call
 
@@ -7770,7 +7774,7 @@ int Actor_Combat_lambda_ec6ee90b_operator_call(Arg1* a, Arg2* arEquippedItem)
 
         return cell->slot->object == nullptr;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_ec6ee90b_operator_call
 
@@ -7796,7 +7800,7 @@ int Actor_Combat_lambda_5b112882_operator_call(Closure* self, EquippedItem* arEq
         else if (type == 15) r = true;
         return !r;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_5b112882_operator_call
 
@@ -8002,7 +8006,7 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, Object2* arEquipp
             StopActorAttack_Actor_Combat(value3->m8->m0, arEquippedItem->m18, value2, value3);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_b467c6d8_operator_call
 
@@ -8656,7 +8660,7 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8(con
 
     for (; current != end; ++current)
         functor.Visit(*current);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8
 
@@ -9444,7 +9448,7 @@ int __fastcall Actor::ForEachAttackState(void** arArg) {
         Obj obj;
         BGSObjectInstance_ctor_TESForm(&obj, 0, 0);
         StopActorAttack_Actor_Combat(*arArg, BGSEquipIndex_DEFAULT, (f130 >> 0x19) & 7);
-        return 1;
+        return BSContainer::Continue;
     }
     return res;
 }

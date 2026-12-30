@@ -39,6 +39,7 @@
 #include "types/BSNavmeshObstacleData.h"
 #include "types/BSNavmesh.h"
 #include "types/NavMeshInfo.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14073d9d0
 namespace ns_NavMesh_ctor {
@@ -1858,7 +1859,7 @@ uint32_t NavMesh_lambda_fcdff03b_operator_call(LambdaClosure* closure, unsigned 
             ((unsigned __int16*)apTrisA->data)[replaceIndex] = *closure->aiTri;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMesh_lambda_fcdff03b_operator_call
 
@@ -2004,7 +2005,7 @@ int IndexMapUpdater::NavMesh_lambda_5553ead6_operator_call(uint32_t aFormID, Ind
         while (!map.BSTScatterTableKernel_SetAt_BSTArray_ushort_NoOpPreviousValueFunctor(map.entries, hash, aFormID, pnewTriIndices, hint))
             map.BSTScatterTableBase_Rehash_BSTArray_ushort();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMesh_lambda_5553ead6_operator_call
 
@@ -2062,7 +2063,7 @@ int NavMesh_lambda_8ece5a94_operator_call(Object* apArg1, unsigned short ausTria
             BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData(value);
         } while ((BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor(value, value->m20, value2, &ausTriangle, arPtr, &tmp2)) == 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMesh_lambda_8ece5a94_operator_call
 
@@ -4716,7 +4717,7 @@ int BSTHashMapBase_CopyKV_operator_call_ushort(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableHeapAllocator(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTHashMapBase_CopyKV_operator_call_ushort
 
@@ -4738,7 +4739,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeap
 int BSTSetBase_CopyValues_operator_call_uint(char** apThis, void* aValue)
 {
 	BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(*apThis + 8, aValue, aValue);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_CopyValues_operator_call_uint
 
@@ -4766,7 +4767,7 @@ int BSTSetBase_SetForEachConstShimFunctor_operator_call_uint(Outer* object, void
 {
     Inner* inner = object->unknown000;
     BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(&inner->unknown000->unknown008, akKey, akKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_uint
 
@@ -4801,7 +4802,7 @@ int Ref::Transformer_operator_call(NiPoint3* aVert)
     tmp.y *= scale;
     tmp.z *= scale;
     NiMatrix3_TransformVertices(obj, obj->body, 1, &tmp, aVert);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Transformer_operator_call
 

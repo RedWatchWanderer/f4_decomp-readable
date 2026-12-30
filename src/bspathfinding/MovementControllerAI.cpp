@@ -23,6 +23,7 @@
 #include "types/ScrapHeap.h"
 #include "IMovementState.h"
 #include "BSReadWriteLock.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1424ec510
 namespace ns_MovementControllerAI_dtor {
@@ -764,7 +765,7 @@ struct Tagged {
 uint32_t MovementControllerAI_Activate_MovementControllerAI_ActiveAgentSmartPtr(uintptr_t* arAgentOrArbiter)
 {
     reinterpret_cast<Tagged*>(*arAgentOrArbiter & ~static_cast<uintptr_t>(1))->Notify();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_Activate_MovementControllerAI_ActiveAgentSmartPtr
 
@@ -784,7 +785,7 @@ struct Tagged {
 uint32_t MovementControllerAI_Activate_MovementControllerAI_ActiveArbiterSmartPtr(uintptr_t* arAgentOrArbiter)
 {
     reinterpret_cast<Tagged*>(*arAgentOrArbiter & ~static_cast<uintptr_t>(1))->Notify();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_Activate_MovementControllerAI_ActiveArbiterSmartPtr
 
@@ -1730,7 +1731,7 @@ struct ActiveAgentSmartPtr
 int ActiveAgentSmartPtr::MovementControllerAI_SetActive_MovementControllerAI_ActiveAgentSmartPtr()
 {
 	m_flags |= 1;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_SetActive_MovementControllerAI_ActiveAgentSmartPtr
 
@@ -1748,7 +1749,7 @@ struct ActiveArbiterSmartPtr
 int ActiveArbiterSmartPtr::MovementControllerAI_SetActive()
 {
 	m_flags |= 1;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_SetActive
 
@@ -2826,7 +2827,7 @@ struct Visitor {
 uint32_t RegisterWithController_MovementArbiter_operator_call(void** object, Visitor* apItem)
 {
     apItem->Visit(*object);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RegisterWithController_MovementArbiter_operator_call
 
@@ -2855,7 +2856,7 @@ struct Visitor {
 uint32_t AddAgentToArbiters_AddAgentToArbiter_operator_call(void* object, Visitor* apArbiter)
 {
     apArbiter->Visit(object);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AddAgentToArbiters_AddAgentToArbiter_operator_call
 
@@ -2995,7 +2996,7 @@ uint64_t MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_c
     Lookup* lookup = context->lookup;
     if (lookup->Find(apArbiter->GetKey()))
         apArbiter->Visit(context);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_call
 

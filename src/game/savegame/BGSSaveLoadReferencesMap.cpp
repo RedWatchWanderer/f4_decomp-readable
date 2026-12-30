@@ -15,6 +15,7 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
 #include "types/BGSSaveLoadReferencesMap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140cfc8e0
 extern "C" {
@@ -1298,7 +1299,7 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_uint_BSTArray(Alloc* sel
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_uint_BSTArray
 
@@ -1324,7 +1325,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap(char*
         }
         MemoryManager_Instance_cbuffer.Deallocate(apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap
 

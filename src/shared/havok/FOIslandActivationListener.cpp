@@ -33,6 +33,8 @@
 #include "types/TaskQueueInterface.h"
 #include "types/NiTimeController.h"
 #include "NiPointer.h"
+#include "enums/BSContainer.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x140631ee0
 namespace ns_FOIslandActivationListener_lambda_3917b636_operator_call {
@@ -129,7 +131,7 @@ void FOIslandActivationListener_AddToWorld(bhkWorld* apWorld)
         unlockMode = 2;
     }
 
-    void* pSignal = hknpWorld_getEventSignal(pWorld, 0xbu);
+    void* pSignal = hknpWorld_getEventSignal(pWorld, hknpEventType::BODY_ACTIVATION);
     hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(pSignal, (const void*)&FOIslandActivationListener_onBodyActivationEvent, str_FOIslandActivationListener);
     hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pWorld->m_bodyAdded, (const void*)&FOIslandActivationListener_onBodyAddedSignal, str_FOIslandActivationListener);
     hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pWorld->m_bodyRemoved, (const void*)&FOIslandActivationListener_onBodyRemovedSignal, str_FOIslandActivationListener);
@@ -162,7 +164,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apObject);
 int FOIslandActivationListener_lambda_b2d8878c_operator_call(void** appObject)
 {
 	BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*appObject);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_FOIslandActivationListener_lambda_b2d8878c_operator_call
 
@@ -818,7 +820,7 @@ int FOIslandActivationListener_lambda_e1f805ad_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FOIslandActivationListener_lambda_e1f805ad_operator_call
 

@@ -20,6 +20,7 @@
 #include "types/BSFadeNode.h"
 #include "types/TESObjectCELL.h"
 #include "TESForm.h"
+#include "types/BSThread.h"
 
 // @f4 0x140370730
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
@@ -299,7 +300,7 @@ void BSThread_SetThreadPriority(Thread*, unsigned int);
 void Thread::Start(unsigned __int64 auiArg1)
 {
 	pData = auiArg1;
-	BSThread_Initialize(this, 0x10000, str_UnpackTrishapeThread);
+	BSThread_Initialize(this, BSThread::SS_64K, str_UnpackTrishapeThread);
 	BSThread_SetThreadPriority(this, 0);
 }
 

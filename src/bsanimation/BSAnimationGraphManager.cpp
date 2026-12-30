@@ -35,6 +35,7 @@
 #include "types/BSAnimationGraphLoadScrapper.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/RefObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141607a50
 namespace ns_BSAnimationGraphManager_ctor {
@@ -876,7 +877,7 @@ int BSAnimationGraphManager_lambda_ef7c0a6e_operator_call(void* unused, Holder**
 {
     void* result;
     BSTEventSource_BSActiveGraphIfInactiveEvent_Notify((*item)->list, &result);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAnimationGraphManager_lambda_ef7c0a6e_operator_call
 
@@ -896,7 +897,7 @@ int BSAnimationGraphManager_lambda_ef7c0a6e_helper_func_cdecl(Holder** item)
 {
     void* result;
     BSTEventSource_BSActiveGraphIfInactiveEvent_Notify((*item)->list, &result);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAnimationGraphManager_lambda_ef7c0a6e_helper_func_cdecl
 

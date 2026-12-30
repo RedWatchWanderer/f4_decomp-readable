@@ -66,6 +66,8 @@
 #include "types/BSSoundInfo.h"
 #include "types/BSMultisound.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
+#include "enums/SOUND_MSG.h"
 
 // @f4 0x141ac8b60
 namespace ns_BSAudioManager_SyncedPlaybackManager_GetSyncFamily {
@@ -962,7 +964,7 @@ void BSAudioManager_ComposeMessage(BackgroundTaskOwner* owner, int type, void* a
 void BackgroundTaskOwner_PostAndWait(BackgroundTaskOwner* owner)
 {
     if (owner->thread && !owner->thread->stopped) {
-        BSAudioManager_ComposeMessage(owner, 0x20, 0, 0, 0, 0, NiPoint3_ZERO);
+        BSAudioManager_ComposeMessage(owner, MSUSPEND_THREAD, 0, 0, 0, 0, NiPoint3_ZERO);
         WaitForSingleObject(owner->thread->finishedEvent, 0xFFFFFFFF);
     }
 }
@@ -1369,7 +1371,7 @@ void BSAudioManager::ClearLocationOverride(void* apAVObj) {
     }
     if (m_o20c & 1) {
         MessageSpinLock.Lock(nullptr);
-        RenderCommand* cmd = BSAudioManager_AcquireMessage(this, 0x33, nullptr, nullptr, apAVObj, 0, &NiPoint3_ZERO);
+        RenderCommand* cmd = BSAudioManager_AcquireMessage(this, MCLEAR_LOCATION_OVERRIDE, nullptr, nullptr, apAVObj, 0, &NiPoint3_ZERO);
         m_o8[iMessageListIndex]->PushBack(cmd);
         MessageSpinLock.Unlock();
     }
@@ -1421,7 +1423,7 @@ void BSAudioManager::BSAudioManager_Play(uint32_t auiSoundID)
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
-        void* event = BSAudioManager_AcquireMessage(this, 0x8, auiSoundID, 0, 0, 0, NiPoint3_ZERO);
+        void* event = BSAudioManager_AcquireMessage(this, MPLAY, auiSoundID, 0, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(targets[iMessageListIndex], event);
     }
 }
@@ -1455,7 +1457,7 @@ void BSAudioManager::PlayAfter(uint32_t auiSoundID, uint64_t auiDelay) {
     uint64_t t = now + (auiDelay < 10000 ? auiDelay : 10000);
     if (flags20c & 1) {
         MessageSpinLock.Lock();
-        RenderCommand* cmd = BSAudioManager_AcquireMessage(this, 0xc, auiSoundID, t, 0, 0, &NiPoint3_ZERO);
+        RenderCommand* cmd = BSAudioManager_AcquireMessage(this, MPLAY_AFTER, auiSoundID, t, 0, 0, &NiPoint3_ZERO);
         cmdLists[iMessageListIndex]->PushBack(cmd);
         MessageSpinLock.Unlock();
     }
@@ -1507,7 +1509,7 @@ void BSAudioManager::BSAudioManager_Pause(uint32_t auiSoundID)
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
-        void* event = BSAudioManager_AcquireMessage(this, 0x9, auiSoundID, 0, 0, 0, NiPoint3_ZERO);
+        void* event = BSAudioManager_AcquireMessage(this, MPAUSE, auiSoundID, 0, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(targets[iMessageListIndex], event);
     }
 }
@@ -1565,7 +1567,7 @@ void BSAudioManager::BSAudioManager_UnPause(uint32_t auiSoundID)
     if (flags & 1)
     {
         BSSpinLock_Lock(&MessageSpinLock, 0);
-        AttachRequest* request = BSAudioManager_AcquireMessage(this, 10, auiSoundID, 0, 0, 0, &NiPoint3_ZERO);
+        AttachRequest* request = BSAudioManager_AcquireMessage(this, MUNPAUSE, auiSoundID, 0, 0, 0, &NiPoint3_ZERO);
         SoundMessageList_AddTail(points[iMessageListIndex], request);
         MessageSpinLock.Unlock();
     }
@@ -1617,7 +1619,7 @@ void BSAudioManager::BSAudioManager_Stop(uint32_t auiSoundID)
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
-        void* event = BSAudioManager_AcquireMessage(this, 0xb, auiSoundID, 0, 0, 0, NiPoint3_ZERO);
+        void* event = BSAudioManager_AcquireMessage(this, MSTOP, auiSoundID, 0, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(targets[iMessageListIndex], event);
     }
 }
@@ -1828,7 +1830,7 @@ void BSAudioManager_SetSoundCategory(uint64_t self, uint64_t auiSoundID, uint64_
     if (apCategory == 0) {
         return;
     }
-    BSAudioManager_ComposeMessage(self, 0x2a, static_cast<uint32_t>(auiSoundID), static_cast<uint32_t>(static_cast<uint16_t>(ausTransitionOver)), apCategory, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
+    BSAudioManager_ComposeMessage(self, MSET_CATEGORY, static_cast<uint32_t>(auiSoundID), static_cast<uint32_t>(static_cast<uint16_t>(ausTransitionOver)), apCategory, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
     return;
 }
 }   // namespace ns_BSAudioManager_SetSoundCategory
@@ -1895,7 +1897,7 @@ void BSAudioManager::BSAudioManager_SetEffectChain(uint32_t auiSoundID, const BS
     if (uiStateFlags & 1)
     {
         BSSpinLock_Lock(&MessageSpinLock, 0);
-        RenderCommand* command = BSAudioManager_AcquireMessage(this, 0x2c, auiSoundID, 0, apEffectChain, 0, NiPoint3_ZERO);
+        RenderCommand* command = BSAudioManager_AcquireMessage(this, MSET_EFFECT_CHAIN, auiSoundID, 0, apEffectChain, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(queues[iMessageListIndex], command);
         ReleaseQueueLock();
     }
@@ -2013,7 +2015,7 @@ void BSAudioManager::BSAudioManager_SetVolume(uint32_t auiSoundID, float afNewVo
     }
     MessageSpinLock.Lock(0);
     int32_t ms = (int32_t)(afNewVolume * 1000.0f);
-    RenderCommand* cmd = BSAudioManager_AcquireMessage(this, 0xd, auiSoundID, (int64_t)ms, 0, 0, &NiPoint3_ZERO);
+    RenderCommand* cmd = BSAudioManager_AcquireMessage(this, MSET_VOLUME, auiSoundID, (int64_t)ms, 0, 0, &NiPoint3_ZERO);
     m_o08[m_o00]->PushBack(cmd);
     MessageSpinLock.Unlock();
 }
@@ -2039,7 +2041,7 @@ extern "C" void BSAudioManager_SetFrequencyVariance(BSAudioManager* self, uint32
         return;
     }
     BSSpinLock_Lock(&MessageSpinLock, 0);
-    void* r = BSAudioManager_AcquireMessage(self, 0x10, auiSoundID, aiFreqVariance, nullptr, nullptr, &NiPoint3_ZERO);
+    void* r = BSAudioManager_AcquireMessage(self, MSET_FREQUENCY_VARIANCE, auiSoundID, aiFreqVariance, nullptr, nullptr, &NiPoint3_ZERO);
     int32_t idx = *reinterpret_cast<int32_t*>(self);
     void* slot = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + idx * 8 + 8);
     SoundMessageList_AddTail(slot, r);
@@ -2159,7 +2161,7 @@ void BSAudioManager_ComposeMessage(void* manager, unsigned int message, unsigned
 // src: reasoned; posts message 0x13 for the id with the pointer. Name unknown.
 void BSAudioManager_SetPosition(BSAudioManager* manager, unsigned int auiSoundID, void* arPos)
 {
-    BSAudioManager_ComposeMessage(manager, 0x13, auiSoundID, 0, 0, 0, arPos);
+    BSAudioManager_ComposeMessage(manager, MSET_POS, auiSoundID, 0, 0, 0, arPos);
 }
 }   // namespace ns_BSAudioManager_SetPosition
 
@@ -2171,7 +2173,7 @@ void BSAudioManager_ComposeMessage(void* manager, unsigned int message, unsigned
 // src: reasoned; posts message 0x14 for the id with the pointer. Name unknown.
 void BSAudioManager_SetBeamEnd(BSAudioManager* manager, unsigned int auiSoundID, void* arPos)
 {
-    BSAudioManager_ComposeMessage(manager, 0x14, auiSoundID, 0, 0, 0, arPos);
+    BSAudioManager_ComposeMessage(manager, MSET_BEAM_END, auiSoundID, 0, 0, 0, arPos);
 }
 }   // namespace ns_BSAudioManager_SetBeamEnd
 
@@ -2197,7 +2199,7 @@ extern "C" void BSAudioManager_SetStaticAttenuation(BSAudioManager* self, uint32
     }
     if ((self->unk20c & 1) != 0) {
         BSSpinLock_Lock(&MessageSpinLock, 0);
-        void* cmd = BSAudioManager_AcquireMessage(self, 0x15, auiSoundID, count, 0, 0, &NiPoint3_ZERO);
+        void* cmd = BSAudioManager_AcquireMessage(self, MSET_STATIC_ATTENUATION, auiSoundID, count, 0, 0, &NiPoint3_ZERO);
         int32_t idx = *reinterpret_cast<int32_t*>(self);
         void* list = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + idx * 8 + 8);
         SoundMessageList_AddTail(list, cmd);
@@ -2336,7 +2338,7 @@ void BSAudioManager::BSAudioManager_Release(uint32_t auiSoundID, bool abImmediat
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
-        void* event = BSAudioManager_AcquireMessage(this, 0x18, auiSoundID, abImmediate, 0, 0, NiPoint3_ZERO);
+        void* event = BSAudioManager_AcquireMessage(this, MRELEASE_SOUND_ID, auiSoundID, abImmediate, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(targets[iMessageListIndex], event);
     }
 }
@@ -2387,7 +2389,7 @@ void BSAudioManager::BSAudioManager_NonForwardingRelease(uint32_t auiSoundID, bo
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
-        void* event = BSAudioManager_AcquireMessage(this, 0x19, auiSoundID, abImmediate, 0, 0, NiPoint3_ZERO);
+        void* event = BSAudioManager_AcquireMessage(this, MNON_FORWARDING_RELEASE_ID, auiSoundID, abImmediate, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(targets[iMessageListIndex], event);
     }
 }
@@ -2400,7 +2402,7 @@ void BSAudioManager_ComposeMessage(unsigned __int64, unsigned int, unsigned int,
 
 void BSAudioManager_SetCompletionCallback(unsigned __int64 auiArg0, unsigned int auiSoundID, unsigned __int64 apfnCallback, unsigned __int64 apSoundContext)
 {
-	BSAudioManager_ComposeMessage(auiArg0, 0x24, (unsigned int)auiSoundID, apSoundContext, apfnCallback, 0, NiPoint3_ZERO);
+	BSAudioManager_ComposeMessage(auiArg0, MSET_COMPLETION_CALLBACK, (unsigned int)auiSoundID, apSoundContext, apfnCallback, 0, NiPoint3_ZERO);
 }
 }   // namespace ns_BSAudioManager_SetCompletionCallback
 
@@ -2426,7 +2428,7 @@ void SoundMessageList_AddTail(void* list, void* cmd);
 void BSAudioManager::SetObjectToFollow(uint32_t auiSoundID, NiAVObject* apObj) {
     if (uiStateFlags & 1) {
         MessageSpinLock.Lock();
-        void* cmd = BSAudioManager_AcquireMessage(this, 0x1c, auiSoundID, 0, 0, apObj, &NiPoint3_ZERO);
+        void* cmd = BSAudioManager_AcquireMessage(this, MREGISTER_MOVING_SOUND, auiSoundID, 0, 0, apObj, &NiPoint3_ZERO);
         SoundMessageList_AddTail(lists[iMessageListIndex], cmd);
         MessageSpinLock.Unlock();
     }
@@ -2478,7 +2480,7 @@ void BSAudioManager::BSAudioManager_ClearFollowedObject(uint32_t auiSoundID)
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
-        void* event = BSAudioManager_AcquireMessage(this, 0x1d, auiSoundID, 0, 0, 0, NiPoint3_ZERO);
+        void* event = BSAudioManager_AcquireMessage(this, MUNREGISTER_MOVING_SOUND, auiSoundID, 0, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(targets[iMessageListIndex], event);
     }
 }
@@ -2535,7 +2537,7 @@ void BSAudioManager::BSAudioManager_FollowedObjectSwap(NiAVObject* apWasFollowin
     if (uiStateFlags & 1)
     {
         ScopedSpinLock locker(&MessageSpinLock);
-        Message* message = BSAudioManager_AcquireMessage(this, 0x1f, 0, 0, apWasFollowing, apNowFollowing, &NiPoint3_ZERO);
+        Message* message = BSAudioManager_AcquireMessage(this, MSWAP_MOVING_SOUND_TARGET, 0, 0, apWasFollowing, apNowFollowing, &NiPoint3_ZERO);
         SoundMessageList_AddTail(outputs[iMessageListIndex], message);
     }
 }
@@ -2579,7 +2581,7 @@ void BSAudioManager::Seek(unsigned int auiSoundID, void* auiMilliseconds)
 
     BSSpinLock_Lock(&MessageSpinLock, 0);
 
-    void* event = BSAudioManager_AcquireMessage(this, 0x25, auiSoundID, auiMilliseconds, NULL, NULL, NiPoint3_ZERO);
+    void* event = BSAudioManager_AcquireMessage(this, MSEEK, auiSoundID, auiMilliseconds, NULL, NULL, NiPoint3_ZERO);
     SoundMessageList_AddTail(slots[iMessageListIndex], event);
 
     long old = MessageSpinLock_uiLockCount;
@@ -2701,7 +2703,7 @@ void BSAudioManager::BSAudioManager_InvalidateAudioSourceID(unsigned int auiSour
 
     BSSpinLock_Lock(&MessageSpinLock, 0);
 
-    void* node = BSAudioManager_AcquireMessage(this, 0x28, auiSourceID, 0, 0, 0, &NiPoint3_ZERO);
+    void* node = BSAudioManager_AcquireMessage(this, MINVALIDATE_SOURCE, auiSourceID, 0, 0, 0, &NiPoint3_ZERO);
     int32_t slot = iMessageListIndex;
     void* list = reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 8)[slot];
     SoundMessageList_AddTail(list, node);
@@ -2762,7 +2764,7 @@ void BSAudioManager::BSAudioManager_SetPriority(uint32_t auiSoundID, unsigned ch
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
-        void* event = BSAudioManager_AcquireMessage(this, 0x27, auiSoundID, aucPriority, 0, 0, NiPoint3_ZERO);
+        void* event = BSAudioManager_AcquireMessage(this, MSET_PRIORITY, auiSoundID, aucPriority, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(targets[iMessageListIndex], event);
     }
 }
@@ -2813,7 +2815,7 @@ void BSAudioManager::BSAudioManager_SetReverbIndex(uint32_t auiSourceID, unsigne
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
-        void* event = BSAudioManager_AcquireMessage(this, 0x2d, auiSourceID, aucDesiredReverb, 0, 0, NiPoint3_ZERO);
+        void* event = BSAudioManager_AcquireMessage(this, MSET_REVERB_INDEX, auiSourceID, aucDesiredReverb, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(targets[iMessageListIndex], event);
     }
 }
@@ -2826,7 +2828,7 @@ void BSAudioManager_ComposeMessage(unsigned __int64, unsigned int, unsigned int,
 
 void BSAudioManager_StopMovingSounds(unsigned __int64 auiArg0, unsigned __int64 apObj, float afFadeSeconds, unsigned int auiFlags)
 {
-	BSAudioManager_ComposeMessage(auiArg0, 0x1e, 0, (__int64)(afFadeSeconds * 1000.0f), (unsigned __int64)((unsigned int)auiFlags), apObj, NiPoint3_ZERO);
+	BSAudioManager_ComposeMessage(auiArg0, MSTOP_MOVING_SOUNDS_ON_TARGET, 0, (__int64)(afFadeSeconds * 1000.0f), (unsigned __int64)((unsigned int)auiFlags), apObj, NiPoint3_ZERO);
 }
 }   // namespace ns_BSAudioManager_StopMovingSounds
 
@@ -2838,7 +2840,7 @@ void BSAudioManager_ComposeMessage(void* manager, unsigned int message, unsigned
 // src: reasoned; posts message 0x21 (no id) with the pointer. Name unknown.
 void BSAudioManager_PositionListener(BSAudioManager* manager, void* arNewPosition)
 {
-    BSAudioManager_ComposeMessage(manager, 0x21, 0, 0, 0, 0, arNewPosition);
+    BSAudioManager_ComposeMessage(manager, MSET_LISTENER_POSITION, 0, 0, 0, 0, arNewPosition);
 }
 }   // namespace ns_BSAudioManager_PositionListener
 
@@ -2849,8 +2851,8 @@ void BSAudioManager_ComposeMessage(void*, uint32_t, int, int, int64_t, int64_t, 
 
 void BSAudioManager_OrientListener(BSAudioManager* object, void* arFront, void* arTop)
 {
-    BSAudioManager_ComposeMessage(object, 34, 0, 0, 0, 0, arFront);
-    BSAudioManager_ComposeMessage(object, 35, 0, 0, 0, 0, arTop);
+    BSAudioManager_ComposeMessage(object, MSET_LISTENER_ORIENTATION_FRONT, 0, 0, 0, 0, arFront);
+    BSAudioManager_ComposeMessage(object, MSET_LISTENER_ORIENTATION_TOP, 0, 0, 0, 0, arTop);
 }
 }   // namespace ns_BSAudioManager_OrientListener
 
@@ -3221,7 +3223,7 @@ void BSAudioManager::BSAudioManager_SetSpeedOfSound(float afSpeedInUnitsPerSecon
         state.frameTime = real_447a0000 / afSpeedInUnitsPerSecond;
         if (state.flags & 1) {
             BSSpinLock_Lock(&MessageSpinLock, 0);
-            void* command = BSAudioManager_AcquireMessage(0x29, 0, static_cast<int>(afSpeedInUnitsPerSecond), 0, 0, &NiPoint3_ZERO);
+            void* command = BSAudioManager_AcquireMessage(MSET_SPEED_OF_SOUND, 0, static_cast<int>(afSpeedInUnitsPerSecond), 0, 0, &NiPoint3_ZERO);
             buffers[current]->SoundMessageList_AddTail(command);
             MessageSpinLock.Unlock();
         }
@@ -4575,7 +4577,7 @@ uint32_t Visitor::BSAudioManager_lambda_3aa5bda0_operator_call(uint64_t apCatego
         BSTScatterTableBase_ConditionalRemoveImpl_BSISoundCategoryUtils(&(*arspEntry)->table, &inner);
         *arbEntryRemove = (*arspEntry)->table.empty();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_3aa5bda0_operator_call
 
@@ -4587,7 +4589,7 @@ void BSGameSound_SetVolume(void* sound, float value);
 int BSAudioManager_lambda_971cc72a_operator_call(void* unused, Sound* apSound)
 {
     BSGameSound_SetVolume(apSound, apSound->volume);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_971cc72a_operator_call
 
@@ -4599,7 +4601,7 @@ void BSGameSound_SetVolume(void* sound, float value);
 int BSAudioManager_lambda_971cc72a_helper_func_cdecl(Sound* apSound)
 {
     BSGameSound_SetVolume(apSound, apSound->volume);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_971cc72a_helper_func_cdecl
 
@@ -4626,7 +4628,7 @@ uint64_t BSAudioManager_lambda_71e87d4c_operator_call(uint64_t *self,uint64_t ar
       }
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_71e87d4c_operator_call
 
@@ -4723,7 +4725,7 @@ int BSAudioManager::BSAudioManager_lambda_09be600c_operator_call(UpdateContext* 
                 *slot = auiKey;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_09be600c_operator_call
 
@@ -5287,30 +5289,30 @@ bool IsPossibleMultiMessage(int aeMsg)
     bool valid = false;
     switch (aeMsg)
     {
-    case 6:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 24:
-    case 28:
-    case 29:
-    case 37:
-    case 38:
-    case 39:
-    case 42:
-    case 43:
-    case 44:
-    case 45:
+    case MMUTE:
+    case MPLAY:
+    case MPAUSE:
+    case MUNPAUSE:
+    case MSTOP:
+    case MPLAY_AFTER:
+    case MSET_VOLUME:
+    case MFADE_VOLUME:
+    case MSET_FREQUENCY:
+    case MSET_FREQUENCY_VARIANCE:
+    case MFADE_TO:
+    case MSET_POS:
+    case MSET_BEAM_END:
+    case MSET_STATIC_ATTENUATION:
+    case MRELEASE_SOUND_ID:
+    case MREGISTER_MOVING_SOUND:
+    case MUNREGISTER_MOVING_SOUND:
+    case MSEEK:
+    case MSET_AT_LISTENER:
+    case MSET_PRIORITY:
+    case MSET_CATEGORY:
+    case MSET_OUTPUT_MODEL:
+    case MSET_EFFECT_CHAIN:
+    case MSET_REVERB_INDEX:
         valid = true;
         break;
     default:
@@ -5361,7 +5363,7 @@ extern "C" int BSAudioManager_lambda_34468085_operator_call(Cls* self, uint32_t 
     if (BSAudioManager_ProcessMessage(self->field00, node) != 1) {
         BSAudioManager_FreeMessage(self->field00, node);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_34468085_operator_call
 
@@ -5381,7 +5383,7 @@ int BSAudioManager_lambda_523efaab_operator_call(const Visitor* visitor, void* a
     if (*visitor->key == *arspOldObj) {
         BSAudioManager_HandleRegisterMovingSound(visitor->a, auiID, visitor->b);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_523efaab_operator_call
 
@@ -5393,7 +5395,7 @@ void BSGameSound_SetVolume(void* sound, float value);
 int BSAudioManager_lambda_9a9c7dad_operator_call(void* unused0, void* unused1, Sound* apSnd)
 {
     BSGameSound_SetVolume(apSnd, apSnd->volume);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_9a9c7dad_operator_call
 
@@ -5405,7 +5407,7 @@ void BSGameSound_SetVolume(void* sound, float value);
 int BSAudioManager_lambda_9a9c7dad_helper_func_cdecl(void* unused, Sound* apSnd)
 {
     BSGameSound_SetVolume(apSnd, apSnd->volume);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_9a9c7dad_helper_func_cdecl
 
@@ -5439,7 +5441,7 @@ int Owner::BSAudioManager_lambda_12d2e65b_operator_call(uint32_t auiKey, Obj* ap
         if (BSAudioManager_ProcessMessage(list, entry) != 1)
             BSAudioManager_FreeMessage(list, entry);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_12d2e65b_operator_call
 
@@ -5571,7 +5573,7 @@ int Handler::BSAudioManager_lambda_5d82e822_operator_call(uint32_t auiKey, void*
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_5d82e822_operator_call
 
@@ -7752,7 +7754,7 @@ int IdList::BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_34468085(
         instance->id = id;
         if (BSAudioManager_ProcessMessage(functor.manager, instance) != 1) BSAudioManager_FreeMessage(functor.manager, instance);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_34468085
 
@@ -7976,7 +7978,7 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
             }
         } while (count != 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_67678690
 
@@ -15887,7 +15889,7 @@ extern "C" int BSContainer_ArrayElementDeleter_operator_call_BSTSmallArray(void*
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apThing, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSTSmallArray
 
@@ -15910,7 +15912,7 @@ int BSContainer_HashMapDeleter_unsigned_int_BSMultisound_operator_call(void* apA
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_unsigned_int_BSMultisound_operator_call
 
@@ -15928,7 +15930,7 @@ int BSContainer_HashMapDeleter_unsigned_int_BSSoundInfo_operator_call(void* apAr
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apItem);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_unsigned_int_BSSoundInfo_operator_call
 
@@ -15940,7 +15942,7 @@ void BSGameSound_SetVolume(Sound* sound, float value);
 int BSTScrapSet_SetForEachConstShimFunctor_lambda_971cc72a_operator_call(void* unused, Sound** akKey)
 {
     BSGameSound_SetVolume(*akKey, (*akKey)->volume);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_971cc72a_operator_call
 
@@ -16075,7 +16077,7 @@ int SoundKiller_operator_call(void* self, void* a2, Obj* apSound)
     uint32_t v = apSound->m_uField98;
     v = (v & ~0x800u) | 0x400u;
     apSound->m_uField98 = v;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SoundKiller_operator_call
 

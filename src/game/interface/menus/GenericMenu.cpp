@@ -6,6 +6,8 @@
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "enums/COMPILER_NAME.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b331e0
 namespace ns_GenericMenu_lambda_3917b636_operator_call {
@@ -161,7 +163,7 @@ void GenericMenu_HideGenericMenu()
     Scope scope(0x42);
 
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(queue, *InterfaceStrings_QGenericMenu(), 3);
+    UIMessageQueue_AddMessage(queue, *InterfaceStrings_QGenericMenu(), UIMT_HIDE);
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -222,7 +224,7 @@ void UIMessageQueue_AddMessage(void*, void*, int);
 void GenericMenu_ProcessConsoleLog()
 {
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QGenericMenu(), 0);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QGenericMenu(), UIMT_UPDATE);
 }
 
 // @f4 0x140b33ba0
@@ -249,7 +251,7 @@ extern "C" void GenericMenu_ExecuteCommand(Cls* self, void* arg)
     void* r9 = GenericMenu_spPickRef;
     void* rdx = self->unk_e0;
     *reinterpret_cast<void**>(buf + 0x58) = rax;
-    Script_CompileAndRun(buf, rdx, 1, r9);
+    Script_CompileAndRun(buf, rdx, SYSTEM_WINDOW_COMPILER, r9);
     Script_dtor(buf);
 }
 

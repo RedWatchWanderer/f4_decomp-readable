@@ -17,6 +17,7 @@
 #include "shared/TESModel.h"
 #include "fields/BGSTextureSet.h"
 #include "types/BSShaderData.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1404c2cc0
 // Copies the tracked counter into this cell and returns the cell.
@@ -624,14 +625,14 @@ BSFixedString const& BGSTextureSet_GetTextureFilenameFS(BGSTextureSet const* sel
     unsigned int idx;
     switch (aiType)
     {
-    case 0: idx = 0; break;
-    case 1: idx = 1; break;
-    case 2: idx = 2; break;
-    case 3: idx = 3; break;
-    case 4: idx = 4; break;
-    case 6: idx = 6; break;
-    case 7: idx = 7; break;
-    case 5: idx = 5; break;
+    case BSShaderProperty::TEXTYPE_DIFFUSE: idx = 0; break;
+    case BSShaderProperty::TEXTYPE_NORMAL: idx = 1; break;
+    case BSShaderProperty::TEXTYPE_GLOW: idx = 2; break;
+    case BSShaderProperty::TEXTYPE_HEIGHT: idx = 3; break;
+    case BSShaderProperty::TEXTYPE_ENV: idx = 4; break;
+    case BSShaderProperty::TEXTYPE_MULTILAYER: idx = 6; break;
+    case BSShaderProperty::TEXTYPE_SMOOTHSPEC: idx = 7; break;
+    case BSShaderProperty::TEXTYPE_WRINKLES: idx = 5; break;
     default:
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
@@ -679,14 +680,14 @@ const char* BGSTextureSet::BGSTextureSet_GetTextureFilename(int32_t aiType) cons
     const char* path = 0;
     switch (aiType)
     {
-    case 0: path = BSFixedString_QString(&BoundData); break;
-    case 1: path = BSFixedString_QString(&ObjectTemplate); break;
-    case 2: path = BSFixedString_QString(&specular); break;
-    case 3: path = BSFixedString_QString(&PreviewTransform); break;
-    case 4: path = BSFixedString_QString(&SoundTagComponent); break;
-    case 6: path = BSFixedString_QString(&environmentMask); break;
-    case 7: path = BSFixedString_QString(&auxiliary); break;
-    case 5: path = BSFixedString_QString(&environment); break;
+    case BSShaderProperty::TEXTYPE_DIFFUSE: path = BSFixedString_QString(&BoundData); break;
+    case BSShaderProperty::TEXTYPE_NORMAL: path = BSFixedString_QString(&ObjectTemplate); break;
+    case BSShaderProperty::TEXTYPE_GLOW: path = BSFixedString_QString(&specular); break;
+    case BSShaderProperty::TEXTYPE_HEIGHT: path = BSFixedString_QString(&PreviewTransform); break;
+    case BSShaderProperty::TEXTYPE_ENV: path = BSFixedString_QString(&SoundTagComponent); break;
+    case BSShaderProperty::TEXTYPE_MULTILAYER: path = BSFixedString_QString(&environmentMask); break;
+    case BSShaderProperty::TEXTYPE_SMOOTHSPEC: path = BSFixedString_QString(&auxiliary); break;
+    case BSShaderProperty::TEXTYPE_WRINKLES: path = BSFixedString_QString(&environment); break;
     }
     if (path && !*path)
         path = 0;

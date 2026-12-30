@@ -69,6 +69,9 @@
 #include "types/EffectItem.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESActorBaseData.h"
+#include "enums/BSContainer.h"
+#include "enums/EffectArchetypes.h"
+#include "enums/FALLOUT_BEHAVIORS.h"
 
 // @f4 0x140dfd310
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -3480,7 +3483,7 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
     return;
   if (arWeapon.pObject && arWeapon.GetFlag(12))
     return;
-  MagicTarget_Dispel_EffectArchetypes(this, 6, 0);
+  MagicTarget_Dispel_EffectArchetypes(this, EffectArchetypes::CALM, 0);
   bool bIgnoreCombat = (uiFlags >> 14) & 1;
   CombatController *pController = pCombatController;
   bool bMinor = false;
@@ -3517,7 +3520,7 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
             AddChange(0x80000000);
             if (iHits <= iAllowed &&
                 (!GetMoreFlag(3) || iHits <= 1)) {
-              if (!Actor_ShouldSkipFallOutBehavior(this, 5)) {
+              if (!Actor_ShouldSkipFallOutBehavior(this, FALLOUT_BEHAVIORS_FRIENDLY_FIRE_COMMENTS)) {
                 StopCurrentDialogue(false);
                 CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, this, apAttacker, 3, 0x1c, true,
                               -1.0f);
@@ -4237,9 +4240,9 @@ uint32_t Actor::ForEachAttackState(void* target)
         switch ((flags >> 25) & 7) {
         case 8: case 9: case 10: case 11: case 12:
         case 13: case 14: case 15: case 16: case 17:
-            return 0;
+            return BSContainer::Stop;
         default:
-            return 1;
+            return BSContainer::Continue;
         }
     }
     return result;

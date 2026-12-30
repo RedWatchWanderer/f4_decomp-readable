@@ -40,6 +40,8 @@
 #include "types/SCRIPT_HEADER.h"
 #include "types/GridCellArray.h"
 #include "types/Console.h"
+#include "enums/BSContainer.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x14125a680
 namespace ns_Console_lambda_3917b636_operator_call {
@@ -172,9 +174,9 @@ void Console_SetTargetREFR(const uint32_t* commandId)
     if (!initialized)
     {
         MessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(queue, InterfaceStrings_QConsole(), 1);
+        UIMessageQueue_AddMessage(queue, InterfaceStrings_QConsole(), UIMT_SHOW);
         queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(queue, InterfaceStrings_QConsole(), 3);
+        UIMessageQueue_AddMessage(queue, InterfaceStrings_QConsole(), UIMT_HIDE);
         Console_bCreated = true;
     }
 
@@ -185,7 +187,7 @@ void Console_SetTargetREFR(const uint32_t* commandId)
     ConsoleMessage* message = command;
     command->commandId = id;
     MessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage_ConsoleData(queue, InterfaceStrings_QConsole(), 0, &message);
+    UIMessageQueue_AddMessage_ConsoleData(queue, InterfaceStrings_QConsole(), UIMT_UPDATE, &message);
     if (message)
         message->Destroy();
 
@@ -302,10 +304,10 @@ extern "C" void Console_CreateConsoleMenu()
     }
     void* rbx = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* rax = InterfaceStrings_QConsole();
-    UIMessageQueue_AddMessage(rbx, rax, 1);
+    UIMessageQueue_AddMessage(rbx, rax, UIMT_SHOW);
     rbx = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     rax = InterfaceStrings_QConsole();
-    UIMessageQueue_AddMessage(rbx, rax, 3);
+    UIMessageQueue_AddMessage(rbx, rax, UIMT_HIDE);
     Console_bCreated = 1;
 }
 }   // namespace ns_Console_CreateConsoleMenu
@@ -414,7 +416,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Console_lambda_60711d3d_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Console_lambda_60711d3d_operator_call
 
@@ -427,7 +429,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int Console_lambda_0b2bd252_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Console_lambda_0b2bd252_operator_call
 
@@ -1247,7 +1249,7 @@ uint32_t FormNameCollector::Console_lambda_02321fea_operator_call(TESForm* apFor
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(names, ptemp);
         *first = false;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Console_lambda_02321fea_operator_call
 
@@ -1467,7 +1469,7 @@ int Console_lambda_94d05c44_operator_call(const EntryFilter* self, const void* c
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Console_lambda_94d05c44_operator_call
 
@@ -1479,7 +1481,7 @@ int Console_lambda_31c0e77e_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Console_lambda_31c0e77e_operator_call
 

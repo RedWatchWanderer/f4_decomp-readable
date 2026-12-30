@@ -64,6 +64,9 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSKeyword.h"
 #include "types/EffectItem.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c0a670
 namespace ns_PipboyInventoryData_lambda_3917b636_operator_call {
@@ -154,7 +157,7 @@ int PipboyInventoryData_lambda_8070c6ed_operator_call(CheckAll* state, Unused* u
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_8070c6ed_operator_call
 
@@ -1296,7 +1299,7 @@ int PipboyInventoryData::PipboyInventoryData_ProcessEvent_BGSInventoryListEvent(
         }
         PipboyDataGroup_UnlockDataGroup(data);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_BGSInventoryListEvent
 
@@ -1353,11 +1356,11 @@ extern "C" int PipboyInventoryData_ProcessEvent_ActorEquipManagerEvent(PipboyInv
                 entry->unk18 = v;
                 reinterpret_cast<void(*)(void*)>(vtbl[5])(entry);
             }
-            PipboyInventoryData_QueueItemCardRepopulate(base, 0x2b);
+            PipboyInventoryData_QueueItemCardRepopulate(base, WEAP_ID);
         }
         PipboyDataGroup_UnlockDataGroup(base);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_ActorEquipManagerEvent
 
@@ -1377,13 +1380,13 @@ uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char
             char* value4 = *reinterpret_cast<char**>(value3);
             uint32_t result5 = (*reinterpret_cast<uint32_t (***)(char*)>(value3))[4](value3);
             if (result5 != 1) {
-                PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), 0x2B);
-                PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), 0x1D);
-                PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), 0x30);
+                PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), WEAP_ID);
+                PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), ARMO_ID);
+                PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), ALCH_ID);
             }
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent
 
@@ -1398,11 +1401,11 @@ uint32_t PipboyInventoryData_ProcessEvent_PerkValueChangedEvent(char* self, char
     uint32_t value1 = hPlayer_2;
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arEvent + 0x4));
     if (value2 == value1) {
-        PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), 0x2B);
-        PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), 0x1D);
-        PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), 0x30);
+        PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), WEAP_ID);
+        PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ARMO_ID);
+        PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ALCH_ID);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_PerkValueChangedEvent
 
@@ -1419,7 +1422,7 @@ uint32_t PipboyInventoryData_ProcessEvent_InventoryInterface(char* self, char* r
     char* value2 = *reinterpret_cast<char**>(rEvent);
     PipboyInventoryData_RepopulateItem((self - 0xC0), value2);
     PipboyDataGroup_UnlockDataGroup((self - 0xC0));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_InventoryInterface
 
@@ -1563,7 +1566,7 @@ int PipboyInventoryData::PipboyInventoryData_ProcessEvent_HolotapeStateChanged(c
         entry->value = playing;
         entry->SetDirty();
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_HolotapeStateChanged
 
@@ -1701,11 +1704,11 @@ void PipboyInventoryData_QueueItemCardRepopulate(char*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PlayerDifficultySettingChanged(char* self)
 {
-    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), 0x2B);
-    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), 0x1D);
-    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), 0x30);
-    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), 0x2C);
-    return 0;
+    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), WEAP_ID);
+    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), ARMO_ID);
+    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), ALCH_ID);
+    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), AMMO_ID);
+    return Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_PlayerDifficultySettingChanged
 
@@ -4030,7 +4033,7 @@ int PipboyInventoryData_lambda_e2ac6d63_operator_call(Context* context, SecondAr
             array->items[index].amount += value;
     }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_e2ac6d63_operator_call
 
@@ -4111,7 +4114,7 @@ int PipboyInventoryData_lambda_c82a2352_operator_call(Modifier* self, Source* ap
         total *= *self->base;
         table->data[found].value += total;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_c82a2352_operator_call
 
@@ -4231,7 +4234,7 @@ int PipboyInventoryData_lambda_3d2fbbf5_operator_call(InventoryAddClosure* self,
         (*self->data)->AddItemToData(self->item, arStack, *self->index);
     }
     ++(*self->index);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_3d2fbbf5_operator_call
 
@@ -4273,21 +4276,21 @@ uint32_t PipboyInventoryData_lambda_b561313f_operator_call(uint8_t* self, uint8_
                 if ((addUninitialized != 0xffffffffu)) {
                     if (((*(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
                         *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)mergeableStackEntry;
-                        return 1;
+                        return BSContainer::Continue;
                     } else {
-                        return 1;
+                        return BSContainer::Continue;
                     }
                 } else {
-                    return 1;
+                    return BSContainer::Continue;
                 }
             } else {
-                return 1;
+                return BSContainer::Continue;
             }
         } else {
-            return 1;
+            return BSContainer::Continue;
         }
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_PipboyInventoryData_lambda_b561313f_operator_call
@@ -4468,7 +4471,7 @@ extern "C" int32_t PipboyInventoryData_lambda_7dfd42c3_operator_call(Owner* owne
             BSFixedStringCS_dtor(&string);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_7dfd42c3_operator_call
 
@@ -4543,7 +4546,7 @@ uint64_t Context::PipboyInventoryData_lambda_4ce1469b_operator_call(uint8_t *apF
         v4 = (uint8_t *)0x0;
     }
     PipboyObject_AddMember(self,(uint8_t *)&PipboyInventoryData_TaggedForSearchKeySC,v4);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_4ce1469b_operator_call
 
@@ -4713,7 +4716,7 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 	abbrev.sMaxLen = 0;
 
 	bool bShowAsDescription = true;
-	bool bShowAsDuration = apItem->pEffectSetting->data.eArchetype == 0
+	bool bShowAsDuration = apItem->pEffectSetting->data.eArchetype == EffectArchetypes::VALUE_MODIFIER
 		&& duration > 0.0f
 		&& ((unsigned char)(apItem->pEffectSetting->data.iFlags >> 1) & 1) == 0;
 
@@ -4726,7 +4729,7 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 		BSFixedStringCS_dtor(&builtText);
 	}
 
-	if (apItem->pEffectSetting->data.eArchetype == 0x1F)
+	if (apItem->pEffectSetting->data.eArchetype == EffectArchetypes::STIMPAK)
 	{
 		bShowAsDescription = false;
 		bShowAsPercent = true;
@@ -4885,7 +4888,7 @@ uint32_t PipboyInventoryData_lambda_21694398_operator_call(EffectItem* apItem, u
             *slot = value;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_21694398_operator_call
 
@@ -4967,7 +4970,7 @@ int PipboyInventoryData_lambda_2be16369_operator_call(Ctx* self, Ref* ref)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_2be16369_operator_call
 
@@ -5053,7 +5056,7 @@ extern "C" int PipboyInventoryData_lambda_c53eda14_operator_call(PipboyInventory
         uint8_t flag = *(static_cast<uint8_t*>(inner) + 0x1A);
         PipboyInventoryData_PopulateComparisonInfoForItem(self->unk00, flag, *static_cast<void**>(result));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_c53eda14_operator_call
 
@@ -5069,7 +5072,7 @@ uint32_t PipboyInventoryData_lambda_88d973a9_operator_call(char* self, char* apI
     char* value2 = *reinterpret_cast<char**>(self);
     char* value3 = *reinterpret_cast<char**>(value2);
     PipboyArray_CreateElement_unsigned_int(value3, result1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_88d973a9_operator_call
 
@@ -5130,7 +5133,7 @@ void PipboyInventoryData_RepopulateItemCardOnSection(Target* target);
 int PipboyInventoryData_lambda_5fb977fc_operator_call(Target** slot)
 {
     PipboyInventoryData_RepopulateItemCardOnSection(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_5fb977fc_operator_call
 
@@ -5306,7 +5309,7 @@ int PipboyInventoryData_lambda_de3bfc3d_operator_call(void** self, void* arItem)
     if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
         return PipboyInventoryData_lambda_e99e71c7_operator_call(*self, arItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_de3bfc3d_operator_call
 
@@ -6926,7 +6929,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_cf2873d9_lambda_6ad8a051(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -9307,7 +9310,7 @@ void PipboyInventoryData_RepopulateItemCardOnSection(Owner* owner, uint32_t valu
 int BSTSetBase_SetForEachConstShimFunctor_lambda_5fb977fc_operator_call(Owner*** capture, const uint32_t* akKey)
 {
     PipboyInventoryData_RepopulateItemCardOnSection(**capture, *akKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5fb977fc_operator_call
 

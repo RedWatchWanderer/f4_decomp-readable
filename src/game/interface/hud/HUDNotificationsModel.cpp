@@ -37,6 +37,7 @@
 #include "types/HUDNotificationDisplayData.h"
 #include "types/ExperienceMeterDisplayEvent.h"
 #include "types/BGSBaseAlias.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a64d70
 namespace ns_HUDNotificationsModel_ctor {
@@ -428,7 +429,7 @@ extern "C" uint32_t HUDNotificationsModel_ProcessEvent(HUDNotificationsModel* se
     HUDModes_OnHUDModesChanged(reinterpret_cast<uint8_t*>(self) + 8, value);
     value = *arEvent;
     HUDModes_OnHUDModesChanged(self->field48, value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HUDNotificationsModel_ProcessEvent_HUDModeEvent
 

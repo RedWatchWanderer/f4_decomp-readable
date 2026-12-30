@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/ManagedObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402abb90
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -232,7 +233,7 @@ extern "C" uint32_t BGSRefCollectionAlias_lambda_d437f942_operator_call(Holder* 
         if (slot != 0)
             *slot = *ahRef;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSRefCollectionAlias_lambda_d437f942_operator_call
 

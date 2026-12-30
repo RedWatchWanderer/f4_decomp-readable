@@ -15,6 +15,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x141e1d3f0
 namespace ns_hknpBSCharacterRigidBody_setWorld {
@@ -116,7 +117,7 @@ void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
     hkSignal1_subscribe_hknpBSCharacterRigidBody((value4 + 0x590), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPostSolveSignal), reinterpret_cast<uintptr_t>(str_hknpCharacterRigidBody));
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, 2, value6);
+    const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, value6);
     hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(callResult3, self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_vcall_32), reinterpret_cast<uintptr_t>(str_hknpBSCharacterRigidBody_manifold_proces));
     *reinterpret_cast<uint8_t*>(self + 0xa8) = 1;
     return;
@@ -142,7 +143,7 @@ void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t self)
     hkSignal_unsubscribeAll((value4 + 0x590), self);
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, 2, value6);
+    const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, value6);
     hkSignal_unsubscribeAll(callResult3, self);
     *reinterpret_cast<uint8_t*>(self + 0xa8) = 0;
     return;

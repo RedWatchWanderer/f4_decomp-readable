@@ -12,6 +12,7 @@
 #include "shared/FixedString.h"
 #include "shared/MovementMessage.h"
 #include "shared/BSPathingStreamRead.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142535d60
 namespace ns_MovementMessageWarpToMultiple_ctor {
@@ -90,7 +91,7 @@ int MovementMessageWarpToMultiple_GetType()
 {
     if (icrc_MovementMessageWarpToMultiple == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageWarpToMultiple;
 }
@@ -104,7 +105,7 @@ int MovementMessageWarpToMultiple_GetClassType()
 {
     if (icrc_MovementMessageWarpToMultiple == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageWarpToMultiple;
 }
@@ -927,7 +928,7 @@ void init_autoRegisterMovementMessageWarpToMultiple()
 {
     if (icrc_MovementMessageWarpToMultiple == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(autoRegisterMovementMessageWarpToMultiple, icrc_MovementMessageWarpToMultiple);
     atexit_atonexit(atexit_autoRegisterMovementMessageWarpToMultiple);

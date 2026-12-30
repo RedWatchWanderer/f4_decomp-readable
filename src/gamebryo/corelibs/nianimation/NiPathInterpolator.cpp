@@ -38,6 +38,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 #include "types/NiFloatKey.h"
+#include "types/NiPathInterpolator.h"
 
 // @f4 0x141c21070
 namespace ns_NiPathInterpolator_CreateClone {
@@ -144,7 +145,7 @@ NiPathInterpolator* NiPathInterpolator_CreateClone(NiPathInterpolator* self, voi
         (&clone->m_uFlags)[0] &= 0xffcb;
         clone->m_fMaxBankAngle = 0;
         clone->m_fSmoothing = 0;
-        clone->m_eBankDir = 1;
+        clone->m_eBankDir = ::NiPathInterpolator::POSITIVE;
         clone->m_sFollowAxis = 0;
         (&clone->m_uFlags)[0] &= 0xffbf;
         (&clone->m_uFlags)[0] |= 2;
@@ -1119,7 +1120,7 @@ uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyType(uint16_t usChannel) c
     {
         return percentData->data.interpolation;
     }
-    return 0;
+    return NiAnimationKey::NOINTERP;
 }
 }   // namespace ns_NiPathInterpolator_GetKeyType
 

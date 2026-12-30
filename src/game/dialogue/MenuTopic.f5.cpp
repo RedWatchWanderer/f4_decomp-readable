@@ -22,6 +22,8 @@
 #include "types/BGSScene.h"
 #include "types/BSInputEnableManager.h"
 #include "types/UI.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 
 // @f4 0x140ca32e0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -295,7 +297,7 @@ void MenuTopicManager::UpdateSpeaker() {
               AIProcess_SetTalkingtoPC(ppickactor->pCurrentProcess, true);
             SetSpeaker(spcurrentpickref);
             spspeaker = spcurrentpickref;
-            PlayerCharacter_SetLastDialogueInput(pPlayer_2, 4);
+            PlayerCharacter_SetLastDialogueInput(pPlayer_2, SAPR_NONE);
             if (spcurrentpickref->GetCurrentScene() &&
                 PlayerCharacter::GetSingleton()->GetCurrentScene() != spcurrentpickref->GetCurrentScene())
               PlayerCharacter::GetSingleton()->SetCurrentScene(spcurrentpickref->GetCurrentScene());
@@ -373,7 +375,7 @@ void MenuTopicManager::UpdateSpeaker() {
       if (boveractor && !bNeedEnterDialogueAction && fButtonShowTimer <= 0.0f &&
           PlayerCharacter::GetSingleton()->GetCurrentScene() && bShowhelpbutton &&
           (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc) || !pactor ||
-           Actor_Request360LOS(pPlayer_2, pactor, 3))) {
+           Actor_Request360LOS(pPlayer_2, pactor, DETECTION_PRIORITY_NORMAL))) {
         if (!bAllowInput && BGSScene_DisplayPlayerSpeechChallenge(PlayerCharacter::GetSingleton()->GetCurrentScene())) {
           DialogueMenuUtils_ShowButtons();
           fMenuStart = 0.0f;
@@ -509,7 +511,7 @@ void MenuTopicManager::SetSpeaker(TESObjectREFR* apRef) {
         hSpeaker = apRef->GetHandle();
         if (!bNeedEnterDialogueAction && fButtonShowTimer <= 0.0f &&
             pPlayer_2->methods()->GetCurrentScene(pPlayer_2) && bShowhelpbutton &&
-            (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) || !previous || Actor_Request360LOS(pPlayer_2, previous, 3)) &&
+            (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) || !previous || Actor_Request360LOS(pPlayer_2, previous, DETECTION_PRIORITY_NORMAL)) &&
             !bAllowInput && BGSScene_DisplayPlayerSpeechChallenge(pPlayer_2->methods()->GetCurrentScene(pPlayer_2))) {
             DialogueMenuUtils_ShowButtons();
             bAllowInput = true;

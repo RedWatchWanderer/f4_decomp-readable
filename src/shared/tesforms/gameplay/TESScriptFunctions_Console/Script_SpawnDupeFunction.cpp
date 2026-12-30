@@ -14,6 +14,7 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "types/BGSInventoryItem.h"
 #include "types/BaseExtraList.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 class NiAVObject;
 class TESActorBase;
@@ -318,7 +319,7 @@ bool Script::SpawnDupeFunction(const SCRIPT_PARAMETER* apParameters, const char*
                     }
                 }
             }
-            ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, spplacedref.m_pObject, 0, false);
+            ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, spplacedref.m_pObject, IO_TASK_PRIORITY_CRITICAL, false);
         }
         bResult = true;
         if (spplacedref.m_pObject)

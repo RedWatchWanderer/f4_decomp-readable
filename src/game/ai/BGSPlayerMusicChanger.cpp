@@ -10,6 +10,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "types/BGSMusicType.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140e8fe80
 namespace ns_BGSPlayerMusicChanger_lambda_3917b636_operator_call {
@@ -113,7 +114,7 @@ int BGSPlayerMusicChanger::BGSPlayerMusicChanger_ProcessEvent(void* aEvt)
     }
     if (r)
         r->handle.release();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BGSPlayerMusicChanger_ProcessEvent_BGSActorDeathEvent
 

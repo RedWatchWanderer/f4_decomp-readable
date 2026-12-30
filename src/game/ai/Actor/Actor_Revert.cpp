@@ -1474,7 +1474,7 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     if (bremovedDismemberedLimbs)
         Set3D(0, true);
 
-    eCriticalStage = static_cast<ACTOR_CRITICAL_STAGE>(0);
+    eCriticalStage = ACS_NONE;
     ActorState::Revert(apLoadGameBuffer);
     SetHeadTracking(true);
     TESActorBase* pactorBase = GetActorBase();

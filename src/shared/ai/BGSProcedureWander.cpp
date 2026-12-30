@@ -28,6 +28,7 @@
 #include "fields/PathingRequestClosePoint.h"
 #include "types/CustomActorPackageData.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140714c10
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1537,7 +1538,7 @@ uint32_t BGSProcedureWander_lambda_a5373626_operator_call(const FormTypeFilter* 
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureWander_lambda_a5373626_operator_call
 
@@ -1549,7 +1550,7 @@ int BGSProcedureWander_lambda_0e936e3b_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureWander_lambda_0e936e3b_operator_call
 

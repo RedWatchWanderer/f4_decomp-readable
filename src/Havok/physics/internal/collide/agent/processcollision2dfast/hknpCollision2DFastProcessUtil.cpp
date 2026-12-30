@@ -291,7 +291,7 @@ int setupManifoldAndCvxManifoldCache(
         manifoldOut->m_collisionCacheInMainMemory = 0;
         manifoldCache->fireManifoldDestroyed(
             tl, sharedData, cdBodyA, cdBodyB,
-            static_cast<hknpCollisionCacheDestructReason::Enum>(4));
+            static_cast<hknpCollisionCacheDestructReason::Enum>(::hknpCollisionCacheDestructReason::CACHE_DISABLED));
         manifoldCache->demoteToCvxCvxCache();
         return numManifoldsGenerated;
       }

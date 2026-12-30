@@ -11,6 +11,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "types/Calendar.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "enums/BGSSandbox.h"
 
 class TESQuest;
 class TESIdleForm;
@@ -427,7 +428,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
       bReservationWasStolen = false;
       if (sameProcedure || eProcedure == -1) {
         bShouldPickNewProcedure = false;
-        BGSProcedureSandboxExecState_SetProcedureAndTarget(this, arContext, 4, invalidTarget());
+        BGSProcedureSandboxExecState_SetProcedureAndTarget(this, arContext, BGSSandbox::PROCEDURE_WANDER, invalidTarget());
       }
     }
   }

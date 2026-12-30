@@ -35,6 +35,7 @@
 #include "types/BSNavmeshEdgeLocation.h"
 #include "types/BSPathManager.h"
 #include "types/BSNavmeshTriangle.h"
+#include "enums/RAYCAST_REQUEST_TYPE.h"
 
 // @f4 0x142520750
 namespace ns_BSPathBuilder_BuildPath {
@@ -1803,7 +1804,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildStraightPathUsingRayCasts(BSPathingLocati
     BSRayCastPathRequest rayCastRequest;
     rayCastRequest.StartLocation = aStartLocation;
     rayCastRequest.GoalLocation = aGoalLocation;
-    rayCastRequest.eType = 2;
+    rayCastRequest.eType = RCRT_NOMESH;
     rayCastRequest.spInitialPathRequest.assign(spRequest.ptr);
     BSRayCastPath retPath;
     BSPathingSearchRayCast rayCastSearch(FLT_MAX);

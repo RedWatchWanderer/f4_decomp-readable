@@ -28,6 +28,7 @@
 #include "shared/SmartPtr.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/PackageTarget.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406a2100
 namespace ns_BGSAIGuardUtils_lambda_3917b636_operator_call {
@@ -573,7 +574,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSAIGuardUtils_lambda_88e59851_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_88e59851_operator_call
 
@@ -586,7 +587,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSAIGuardUtils_lambda_9ffb68e8_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_9ffb68e8_operator_call
 
@@ -742,7 +743,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_9a5e2330_operator_call
 
@@ -754,7 +755,7 @@ int BGSAIGuardUtils_lambda_c4323135_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_c4323135_operator_call
 
@@ -775,7 +776,7 @@ int BGSAIGuardUtils_lambda_7db1ec80_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_7db1ec80_operator_call
 

@@ -15,6 +15,7 @@
 #include "shared/QueueEntry.h"
 #include "fields/BSInputEnableManager.h"
 #include "types/BSInputEnableLayer.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x141b20510
 namespace ns_BSInputEnableManager_ctor {
@@ -962,7 +963,7 @@ void BSInputEnableManager::BSInputEnableManager_ResetLayer(uint32_t auiLayer)
 	WalkFunctor functor;
 	functor.value = &auiLayer;
 	functor.target = this;
-	BSInputEnableManager_NotifyLayerChanged_lambda_43246aca(&functor, 0);
+	BSInputEnableManager_NotifyLayerChanged_lambda_43246aca(&functor, UserEvents::SENDER_NONE);
 	etMemContextS = saved;
 }
 }   // namespace ns_BSInputEnableManager_ResetLayer

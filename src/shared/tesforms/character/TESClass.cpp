@@ -15,6 +15,7 @@
 #include "types/TESFullName.h"
 #include "types/TESDescription.h"
 #include "types/TESTexture.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405a30e0
 namespace ns_TESClass_ctor {
@@ -234,7 +235,7 @@ void TESClass::InitializeData()
     memset(&data, 0, sizeof(data));
     data.fBleedoutDefault = fBleedoutDefault.uValue.f;
     ClearSkillProperty kFunctor(this);
-    BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(99, kFunctor);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(CAMS_ID, kFunctor);
 }
 }   // namespace ns_TESClass_InitializeData
 
@@ -572,7 +573,7 @@ void BGSPropertySheet_SetPropertyValue(unsigned __int64, unsigned __int64, float
 unsigned int TESClass_lambda_3a4ecca3_operator_call(Object* apThis, unsigned __int64 arInfo)
 {
 	BGSPropertySheet_SetPropertyValue(apThis->u0 + 0x58, arInfo, 0.0f);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESClass_lambda_3a4ecca3_operator_call
 
@@ -651,7 +652,7 @@ int TESClass_lambda_9f8e891c_operator_call(Owner* self, Target* apForm)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESClass_lambda_9f8e891c_operator_call
 

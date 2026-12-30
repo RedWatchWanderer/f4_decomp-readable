@@ -92,6 +92,7 @@
 #include "types/hknpMassChangerModifier.h"
 #include "types/hknpTriggerModifier.h"
 #include "types/hknpShapeKeyMask.h"
+#include "enums/hknpConstraintSolverType.h"
 
 // @f4 0x1414bc8c0
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* self);
@@ -5890,16 +5891,16 @@ void setupModifierManager(int64_t cinfo, int64_t *defaultModifierSet, uint64_t c
       (**(code_t **)(*defaultModifierSet + 0x18))(defaultModifierSet);
     }
   }
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x60, defaultModifierSet + 2, 1);
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x80, defaultModifierSet + 3, 1);
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x200000, defaultModifierSet + 0xc, 1);
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x100000, defaultModifierSet + 10, 1);
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x400000, defaultModifierSet + 4, 1);
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x800000, defaultModifierSet + 0xe, 1);
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x1000000, defaultModifierSet + 0xb, 1);
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x2000000, defaultModifierSet + 0xd, 1);
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x40, defaultModifierSet + 5, 1);
-  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x80, defaultModifierSet + 6, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x60, defaultModifierSet + 2, hknpModifierManager::PRIORITY_LOWER);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x80, defaultModifierSet + 3, hknpModifierManager::PRIORITY_LOWER);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x200000, defaultModifierSet + 0xc, hknpModifierManager::PRIORITY_LOWER);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x100000, defaultModifierSet + 10, hknpModifierManager::PRIORITY_LOWER);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x400000, defaultModifierSet + 4, hknpModifierManager::PRIORITY_LOWER);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x800000, defaultModifierSet + 0xe, hknpModifierManager::PRIORITY_LOWER);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x1000000, defaultModifierSet + 0xb, hknpModifierManager::PRIORITY_LOWER);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x2000000, defaultModifierSet + 0xd, hknpModifierManager::PRIORITY_LOWER);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x40, defaultModifierSet + 5, hknpModifierManager::PRIORITY_LOWER);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x80, defaultModifierSet + 6, hknpModifierManager::PRIORITY_LOWER);
   *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_neighborWeldingModifier = defaultModifierSet + 7;
   *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_motionWeldingModifier = defaultModifierSet + 8;
   *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_triangleWeldingModifier = defaultModifierSet + 9;
@@ -5907,15 +5908,15 @@ void setupModifierManager(int64_t cinfo, int64_t *defaultModifierSet, uint64_t c
   if (ref != 0) {
     hknpModifierManager_setCollisionFilter(modifierManager, ref);
   }
-  hknpModifierManager_setCollisionDetector(modifierManager, 1, (uint64_t)(defaultModifierSet + 0x13));
-  hknpModifierManager_setCollisionDetector(modifierManager, 2, (uint64_t)(defaultModifierSet + 0x11));
-  hknpModifierManager_setCollisionDetector(modifierManager, 6, (uint64_t)(defaultModifierSet + 0xf));
-  hknpModifierManager_setCollisionDetector(modifierManager, 3, (uint64_t)(defaultModifierSet + 0x15));
-  hknpModifierManager_setCollisionDetector(modifierManager, 4, (uint64_t)(defaultModifierSet + 0x17));
-  hknpModifierManager_setCollisionDetector(modifierManager, 5, (uint64_t)(defaultModifierSet + 0x19));
-  hknpModifierManager_setCollisionDetector(modifierManager, 0, (uint64_t)(defaultModifierSet + 0x1b));
-  hknpModifierManager_setSolver(modifierManager, 0, contactSolver);
-  hknpModifierManager_setSolver(modifierManager, 1, constraintAtomSolver);
+  hknpModifierManager_setCollisionDetector(modifierManager, hknpCollisionCacheType::GSK, (uint64_t)(defaultModifierSet + 0x13));
+  hknpModifierManager_setCollisionDetector(modifierManager, hknpCollisionCacheType::SET_SHAPE_KEY_A, (uint64_t)(defaultModifierSet + 0x11));
+  hknpModifierManager_setCollisionDetector(modifierManager, hknpCollisionCacheType::SHAPE_KEY_ARRAY, (uint64_t)(defaultModifierSet + 0xf));
+  hknpModifierManager_setCollisionDetector(modifierManager, hknpCollisionCacheType::COMPOSITE_BASE, (uint64_t)(defaultModifierSet + 0x15));
+  hknpModifierManager_setCollisionDetector(modifierManager, hknpCollisionCacheType::COMPOSITE_COMPOSITE, (uint64_t)(defaultModifierSet + 0x17));
+  hknpModifierManager_setCollisionDetector(modifierManager, hknpCollisionCacheType::DISTANCE_FIELD, (uint64_t)(defaultModifierSet + 0x19));
+  hknpModifierManager_setCollisionDetector(modifierManager, hknpCollisionCacheType::TRIGGER, (uint64_t)(defaultModifierSet + 0x1b));
+  hknpModifierManager_setSolver(modifierManager, hknpConstraintSolverType::CONTACT_CONSTRAINT_SOLVER, contactSolver);
+  hknpModifierManager_setSolver(modifierManager, hknpConstraintSolverType::ATOM_CONSTRAINT_SOLVER, constraintAtomSolver);
 }
 }   // namespace ns_setupModifierManager
 

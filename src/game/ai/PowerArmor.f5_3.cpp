@@ -278,7 +278,7 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
                 PowerArmor_PlaySoundAtPlayer(*PowerArmor_GetBatteryDepletedSound());
         }
         BSScrapArray<TESForm *> batteryList(1, 8);
-        unsigned count = TESObjectREFR_GetKeywordItemCount(apActor, PowerArmor_GetBatteryKeyword(), 0, false, &batteryList);
+        unsigned count = TESObjectREFR_GetKeywordItemCount(apActor, PowerArmor_GetBatteryKeyword(), NO_FORM, false, &batteryList);
         if (count) {
             const BGSInventoryItem *item = TESObjectREFR_GetInventoryItem(apActor, reinterpret_cast<TESBoundObject *>(batteryList[0]));
             if (item) {

@@ -14,6 +14,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSTEventSink.h"
 #include "types/BSThread.h"
+#include "types/hkMemorySystem.h"
 
 // @f4 0x141dbada0
 namespace ns_BSHavok_SetHavokStackSize {
@@ -137,7 +138,7 @@ void BSHavok_SetHavokStackSize(const BSThread* apThread, uint32_t auiSize, uint3
         if (!FindThreadValue(thread, crcs[0], entry.First)) {
             void* router = MemoryManager::Instance().Allocate(0x260, 0, false);
             if (router != 0) {
-                router = bhkThreadMemoryRouter_ctor(router, HavokStackThreadNameSC, auiSize, true, 3);
+                router = bhkThreadMemoryRouter_ctor(router, HavokStackThreadNameSC, auiSize, true, hkMemorySystem::FLAG_ALL);
                 if (router != 0) {
                     _InterlockedIncrement((long*)router);
                     thread = apThread;

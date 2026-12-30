@@ -12,6 +12,7 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/IBSTCreator.h"
 #include "BSPathingLocation.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1407965d0
 namespace ns_PathingRequestHide_ctor {
@@ -183,7 +184,7 @@ int PathingRequestHide_GetType()
 {
     if (icrc_PathingRequestHide == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestHide, "PathingRequestHide", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestHide, "PathingRequestHide", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestHide;
 }
@@ -198,7 +199,7 @@ int PathingRequestHide_GetClassType()
 {
     if (icrc_PathingRequestHide == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestHide, "PathingRequestHide", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestHide, "PathingRequestHide", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestHide;
 }
@@ -712,7 +713,7 @@ void init_autoRegisterPathingRequestHide()
 {
     if (icrc_PathingRequestHide == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestHide, "PathingRequestHide", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestHide, "PathingRequestHide", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(autoRegisterPathingRequestHide, icrc_PathingRequestHide);
     atexit_atonexit(atexit_autoRegisterPathingRequestHide);

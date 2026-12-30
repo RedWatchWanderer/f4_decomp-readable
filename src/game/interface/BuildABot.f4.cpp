@@ -38,6 +38,7 @@
 #include "types/BSFadeNode.h"
 #include "types/BGSKeyword.h"
 #include "types/BSInputEventQueue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1409e6e20
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -2319,7 +2320,7 @@ struct EquipVisitor {
 int EquipVisitor::BuildABot_lambda_5340594c_operator_call(TESForm* apObj) const {
     BGSObjectInstance object(apObj, 0);
     BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(actor, object, 0, 1, 0, false, false, false, true, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_5340594c_operator_call
 

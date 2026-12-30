@@ -9,6 +9,7 @@
 #include "havok_base.h"
 #include "shared/Batch.h"
 #include "shared/hclConstraintSet.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f7b890
 namespace ns_hclBendStiffnessConstraintSetMx_ctor_hclBendStiffnessConstraintSetMxCpu {
@@ -50,7 +51,7 @@ struct hclBendStiffnessConstraintSetMx
 // hclBendStiffnessConstraintSetMx::hclBendStiffnessConstraintSetMx  // src: PDB 1.10.155
 hclBendStiffnessConstraintSetMx* hclBendStiffnessConstraintSetMx_ctor(hclBendStiffnessConstraintSetMx* apThis)
 {
-    hclConstraintSet_ctor_hclConstraintSetType(apThis, 0x10);
+    hclConstraintSet_ctor_hclConstraintSetType(apThis, HCL_CONSTRAINTSET_BEND_STIFFNESS_MX);
     apThis->__vftable = hclBendStiffnessConstraintSetMx_vftable;
     apThis->m_batches.Init();
     apThis->m_singles.Init();

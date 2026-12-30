@@ -3,6 +3,8 @@
 #include "TESForm.h"
 #include "NiAVObject.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "enums/OBJECT_ACTION.h"
+#include "enums/QUEUED_SUB_BUFFER_TYPE.h"
 
 class TESBoundObject : public TESForm {};
 class TESObjectREFR;
@@ -166,9 +168,9 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     pInventoryList->LoadGame(apLoadGameBuffer);
   }
   if (apLoadGameBuffer->HasChange(28))
-    BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, 0, apLoadGameBuffer, 0);
+    BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, QUEUED_SUB_BUFFER_ANIMATION, apLoadGameBuffer, 0);
   if (!AsActor() && apLoadGameBuffer->HasChange(22))
-    ExtraDataList_ToggleAction(spExtraList, 8);
+    ExtraDataList_ToggleAction(spExtraList, OBJECT_ACTION_OPEN_BY_DEFAULT);
   if (HasFormFlag(24) && pLoadedData && pLoadedData->pData3D &&
       spExtraList->GetObjectHealth() != real_bf800000) {
     BGSDestructibleObjectForm *destruction =

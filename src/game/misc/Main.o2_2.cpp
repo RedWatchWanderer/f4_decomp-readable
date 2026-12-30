@@ -52,6 +52,13 @@
 #include "types/ScrapHeap.h"
 #include "types/RangeFollowerInfo.h"
 #include "types/RangeLeaderInfo.h"
+#include "enums/BSContainer.h"
+#include "enums/INPUT_DEVICE.h"
+#include "enums/JobListManager.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/WARNING_TYPES.h"
+#include "types/BSSaveDataSystemUtility.h"
+#include "types/ImageSpaceManager.h"
 
 // @f4 0x140d35930
 namespace ns_WinMain {
@@ -167,7 +174,7 @@ int Main_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* ap
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_8070c6ed_operator_call
 
@@ -180,7 +187,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Main_lambda_2ccfc522_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_2ccfc522_operator_call
 
@@ -193,7 +200,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int Main_lambda_99f846e7_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_99f846e7_operator_call
 
@@ -234,7 +241,7 @@ int Main_lambda_f5be4cdf_helper_func_cdecl(BGSBaseAlias* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_f5be4cdf_helper_func_cdecl
 
@@ -1297,7 +1304,7 @@ extern "C" void Main_OnSettingsLoaded()
     if (bInvertMovementThumbstick_uValue_str) {
         void* p = BSTSingletonSDMBase_pinstanceS_ControlMap;
         if (p) {
-            ControlMap_RemapButton(p, UserEvents_QMove(), 2, 12);
+            ControlMap_RemapButton(p, UserEvents_QMove(), ID_GAMEPAD, 12);
         }
     }
 }
@@ -1870,14 +1877,14 @@ bool Main_DrawGamePause(Main* owner)
 			DrawWorld_Render_UI();
 			DrawWorld_Render_PostUI();
 			DrawWorld_ClearSunShadowFocusTargets();
-			ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 9, 1, 1, 0);
+			ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_FULLSCREEN_BLUR, 1, 1, 0);
 			ImageSpaceManager_Copy(1, 0x36);
 			BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFreezeFrameScreenshotReady = true;
 			return result;
 		}
 		ImageSpaceManager_Copy(0x36, 1);
 		DrawWorld_NotifyDoneRendering();
-		if (JobListManager_CheckState(1))
+		if (JobListManager_CheckState(JobListManager::RS_JOBS))
 		{
 			BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
 			BSThreadStagesManager_WaitOnThreadStage(0, 1);
@@ -1913,7 +1920,7 @@ void UI_BeginRender(void*);
 
 void Main_BeginScaleformRender()
 {
-    if (JobListManager_CheckState(1) != 0) {
+    if (JobListManager_CheckState(JobListManager::RS_JOBS) != 0) {
         BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
         BSThreadStagesManager_WaitOnThreadStage(0, 1);
         BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
@@ -1951,7 +1958,7 @@ void DrawWorld_Render_UI();
 
 void Main_RenderUIFunc()
 {
-    if (JobListManager_CheckState(1) != 0) {
+    if (JobListManager_CheckState(JobListManager::RS_JOBS) != 0) {
         BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
         BSThreadStagesManager_WaitOnThreadStage(0, 1);
         BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
@@ -2550,15 +2557,15 @@ extern uint8_t Main_bSaveDataMenuPauseActive;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
 {
-    if (aeSaveDataEvent >= 0) {
-        if (aeSaveDataEvent > 1) {
-            if (aeSaveDataEvent == 2) {
+    if (aeSaveDataEvent >= BSSaveDataSystemUtility::SAVE_DATA_EVENT_UNSPECIFIED_FAILURE) {
+        if (aeSaveDataEvent > BSSaveDataSystemUtility::SAVE_DATA_EVENT_INSUFFICIENT_SPACE_FAILURE) {
+            if (aeSaveDataEvent == BSSaveDataSystemUtility::SAVE_DATA_EVENT_POST_OP) {
                 uint8_t value4 = Main_bSaveDataMenuPauseActive;
                 if (value4 != 0) {
                     char* value5 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                     if (value5 != 0) {
                         char* result6 = InterfaceStrings_QConsoleNativeUIMenu();
-                        UIMessageQueue_AddMessage(value5, result6, 3);
+                        UIMessageQueue_AddMessage(value5, result6, UIMT_HIDE);
                         Main_bSaveDataMenuPauseActive = 0;
                         return;
                     }
@@ -2572,7 +2579,7 @@ void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
                 if (value2 != 0) {
                     Main_bSaveDataMenuPauseActive = 1;
                     char* result3 = InterfaceStrings_QConsoleNativeUIMenu();
-                    UIMessageQueue_AddMessage(value2, result3, 1);
+                    UIMessageQueue_AddMessage(value2, result3, UIMT_SHOW);
                 }
                 return;
             }
@@ -2785,13 +2792,13 @@ uint64_t Main_lambda_5101354c_operator_call(uint64_t self,int64_t *spref,uint8_t
       (((value1 = ((Callback1)(*(uint64_t *)(*(int64_t *)*spref + 0x460)))((void *)*spref), value1 == 0 &&
         (*(char *)(*spref + 0x10a) != '\x01')) || (*(int64_t *)(*spref + 0xb8) == 0)))) {
     *abRemove = 1;
-    return 1;
+    return BSContainer::Continue;
   }
   if (*(char *)(*(int64_t *)(*spref + 0xb8) + 0x44) == '\b') {
     Main_iSceneIsComplex = Main_iSceneIsComplex + 1;
-    return 1;
+    return BSContainer::Continue;
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_5101354c_operator_call
 
@@ -2968,13 +2975,13 @@ int Main_lambda_5101354c_helper_func_cdecl_Holder::Main_lambda_5101354c_helper_f
         if (current) {
             if (current->cCellState == 8) {
                 Main_iSceneIsComplex++;
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
     }
     *abRemove = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_5101354c_helper_func_cdecl
 
@@ -3096,7 +3103,7 @@ uint32_t Main_lambda_d5ea5ca5_operator_call(char* self, char* arCell)
     char* value1 = *reinterpret_cast<char**>(self);
     uint32_t result2 = TESObjectCELL_GetQueuedRefCount(arCell);
     *reinterpret_cast<uint32_t*>(value1) += result2;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_d5ea5ca5_operator_call
 
@@ -3161,7 +3168,7 @@ void* BSFixedString_QString(void*);
 uint32_t Main_lambda_cacd573c_operator_call(void*, void* arFilename)
 {
     TESDataHandler_RegisterBaseArchivesForFile(BSFixedString_QString(arFilename));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_cacd573c_operator_call
 
@@ -3507,7 +3514,7 @@ extern "C" void CheckForNewlyInstalledDLC()
     if (MainMenu_AddonsMenuOpen != 0) {
         return;
     }
-    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_ChangedDLC_WarnReset, nullptr, 0x14, true);
+    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_ChangedDLC_WarnReset, nullptr, WARN_MENUS, true);
     void* mgr2 = BSGameDataSystemUtility_QInstance();
     *(reinterpret_cast<uint8_t*>(mgr2) + 0x671) = 0;
 }
@@ -3924,7 +3931,7 @@ int Main_lambda_108ae921_operator_call(TypeMatcher* matcher, Form** arEquippedIt
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_108ae921_operator_call
 
@@ -3936,7 +3943,7 @@ int Main_lambda_af76e864_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_af76e864_operator_call
 
@@ -4435,7 +4442,7 @@ int StringOwner::Process()
     for (; it != end; ++it) {
         TESDataHandler_RegisterBaseArchivesForFile(BSFixedString_QString(it));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_cacd573c
 
@@ -4475,7 +4482,7 @@ extern "C" int TES_ForEachBufferedCell_lambda_d5ea5ca5(TES* self, int** arFunc)
             ++j;
         } while (j < static_cast<uint32_t>(TES_GetExteriorBufferSize(self)));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_ForEachBufferedCell_lambda_d5ea5ca5
 

@@ -276,7 +276,7 @@ BSLookIKNote* BSLookIKNote_ctor(BSLookIKNote* apThis, float afTime, float afGain
 	apThis->fTime = afTime;
 	apThis->pVtable = BSLookIKNote_vftable;
 	apThis->fGain = afGain;
-	apThis->eType = 2;
+	apThis->eType = BSAnimNote::BS_ANT_LOOKIK;
 	apThis->eState = (unsigned int)aeState;
 	return apThis;
 }

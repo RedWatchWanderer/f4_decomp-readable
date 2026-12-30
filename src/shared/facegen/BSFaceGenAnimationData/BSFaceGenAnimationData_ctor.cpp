@@ -65,7 +65,7 @@ BSFaceGenAnimationData::BSFaceGenAnimationData()
     bMustUpdate = false;
     bDoNotUpdateNextTime = false;
     bDead = false;
-    eSex = static_cast<SEX>(0);
+    eSex = SEX_MALE;
     ucLipSynchState = LIP_SYNC_STATE_NO_LIP;
     memset(CurrentSpeechMorphData, 0, sizeof(CurrentSpeechMorphData));
     memset(CurrentMorphData, 0, sizeof(CurrentMorphData));

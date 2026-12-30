@@ -40,6 +40,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSKeyword.h"
 #include "types/TESFullName.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402dad70
 namespace ns_BGSSoundKeywordMapping_ctor {
@@ -698,7 +699,7 @@ int BGSSoundKeywordMapping_lambda_40111c93_operator_call(Owner* owner, TESForm* 
         TESForm_AddCompileIndex(&uitempID, file);
         apKeyword = (TESForm*)RTDynamicCast(TESForm_GetFormByNumericID(uitempID), 0, &TESForm_RTTI_Type_Descriptor, &BGSKeyword_RTTI_Type_Descriptor, 0);
         if (apKeyword == 0)
-            return 1;
+            return BSContainer::Continue;
     }
 
     Iterable* item = &owner->wrapper->item;
@@ -710,7 +711,7 @@ int BGSSoundKeywordMapping_lambda_40111c93_operator_call(Owner* owner, TESForm* 
     while (!BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping(item, item->unk20, id, &apKeyword, &apKeyword, &scratch))
         BSTScatterTableBase_Rehash_BGSSoundKeywordMapping(item);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSoundKeywordMapping_lambda_40111c93_operator_call
 
@@ -821,10 +822,10 @@ int BGSSoundKeywordMapping_lambda_5c8ec54b_operator_call(const SoundMapCapture& 
         TESForm::AddCompileIndex(id, form->GetFile(-1));
         apDescriptor = BGSAudio::GetSoundDescriptor(id);
         if (!apDescriptor)
-            return 1;
+            return BSContainer::Continue;
     }
     capture.map.InsertHashedKey(key, auiKey, apDescriptor);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSoundKeywordMapping_lambda_5c8ec54b_operator_call
 
@@ -871,7 +872,7 @@ unsigned int BGSSoundKeywordMapping_lambda_e2569c66_operator_call(Object* apThis
 	v3->u8 = apKeyword;
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSSoundKeywordMapping_lambda_e2569c66_operator_call
 
@@ -913,7 +914,7 @@ int Holder::BGSSoundKeywordMapping_lambda_40f4a315_operator_call(Source* arRanke
     uint32_t index = a->base.AddUninitialized(functor, capacity, sizeof(void*));
     if (index != 0xffffffff)
         new (a->data + index) void*(arRankedKW->value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSoundKeywordMapping_lambda_40f4a315_operator_call
 
@@ -1127,7 +1128,7 @@ int BSTArray_ForEach_lambda_40f4a315(EntryArray* arr, ScrapArray** holder)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_40f4a315
 

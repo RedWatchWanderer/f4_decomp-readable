@@ -59,6 +59,7 @@
 #include "types/CombatBehaviorContextFlee.h"
 #include "types/CombatBlackboardFlag.h"
 #include "types/BSPathingSolution.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14113a6e0
 namespace ns_CombatBehaviorContextFlee_CheckShouldFlee {
@@ -3439,7 +3440,7 @@ int CombatBehaviorFlee_lambda_6f261b38_operator_call(Closure_14070dfe0* apThis, 
     if (spref.m_pObject) {
         return CombatBehaviorFlee_lambda_074c1d2b_operator_call(apThis->pOwner, spref.m_pObject);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorFlee_lambda_6f261b38_operator_call
 

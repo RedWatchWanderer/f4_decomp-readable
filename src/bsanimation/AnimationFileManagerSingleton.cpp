@@ -30,6 +30,7 @@
 #include "types/hkbAnimationBindingWithTriggers.h"
 #include "types/IAnimationClipLoaderSingleton.h"
 #include "types/AnimationFileManagerSingleton.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1416a65b0
 namespace ns_AnimationFileManagerSingleton_ctor {
@@ -794,16 +795,16 @@ uint32_t RequestIdleFunctor_operator_call(uint64_t arg1, uint64_t aspGraph)
 {
     const uint64_t callResult1 = BSFixedString_QLength((arg1 + 8));
     if (static_cast<uint32_t>(callResult1) == 0) {
-        return 0;
+        return BSContainer::Stop;
     }
     const uint64_t callResult2 = BSFixedString_QLength(arg1);
     if (static_cast<uint32_t>(callResult2) == 0) {
-        return 0;
+        return BSContainer::Stop;
     }
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
     const uint64_t callResult3 = AnimationFileManagerSingleton_RequestIdles(value3, arg1, aspGraph, arg1 + 0x8, arg1 + 0x10);
     *reinterpret_cast<uint8_t*>(arg1 + 0x18) = static_cast<uint8_t>(callResult3);
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_RequestIdleFunctor_operator_call
 
@@ -1379,7 +1380,7 @@ extern "C" uint32_t AnimationFileManagerSingleton_lambda_1638893e_operator_call(
     pair.b = v;
     BSTArray_ConditionalRemove_lambda_2e4fee3c(&LoadedHandleAndBindingA, &pair, true);
     BSReadWriteLock_UnlockWrite(&LoadedIdleLock);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationFileManagerSingleton_lambda_1638893e_operator_call
 

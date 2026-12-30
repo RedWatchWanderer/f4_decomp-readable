@@ -22,6 +22,8 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "types/CompanionMenuEnabled.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/GetEventReceivedAction.h"
 
 // @f4 0x140ac7a10
 namespace ns_BSTCachedCalculation_lambda_8d2ff190_operator_call {
@@ -6217,7 +6219,7 @@ bool BSTValueEventSink_AutoLoadDoorRolloverEvent_GetEventReceived(LockedLatch_28
 {
     BSAutoSpinLock locker(&owner->lock);
     bool latched = owner->latch;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         owner->latch = false;
     }
     return latched;
@@ -6268,7 +6270,7 @@ bool BSTValueEventSink_HUDReinitializedEvent_GetEventReceived(ValueEventSinkFiel
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         sink->changed = false;
     }
     return changed;
@@ -6319,7 +6321,7 @@ bool BSTValueEventSink_PickRefStateChangedEvent_GetEventReceived(ValueEventSinkF
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         sink->changed = false;
     }
     return changed;
@@ -6370,7 +6372,7 @@ bool BSTValueEventSink_CompanionMenuEnabled_GetEventReceived(ValueEventSinkField
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         sink->changed = false;
     }
     return changed;
@@ -6421,7 +6423,7 @@ bool BSTValueEventSink_InventoryUpdateEvent_GetEventReceived(ValueEventSinkField
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         sink->changed = false;
     }
     return changed;
@@ -6472,7 +6474,7 @@ bool BSTValueEventSink_IsPipboyActiveEvent_GetEventReceived(ValueEventSinkFields
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         sink->changed = false;
     }
     return changed;
@@ -6523,7 +6525,7 @@ bool BSTValueEventSink_MultiActivateUseRolloverEvent_GetEventReceived(ValueEvent
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         sink->changed = false;
     }
     return changed;
@@ -6574,7 +6576,7 @@ bool BSTValueEventSink_PlayerCommandTypeEvent_GetEventReceived(ValueEventSinkFie
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         sink->changed = false;
     }
     return changed;
@@ -6621,7 +6623,7 @@ bool BSTValueEventSink_QuickContainerStateEvent_GetEventReceived(LockedLatch_d0_
 {
     BSAutoSpinLock locker(&owner->lock);
     bool latched = owner->latch;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         owner->latch = false;
     }
     return latched;
@@ -6672,7 +6674,7 @@ bool BSTValueEventSink_QuickContainerStateRequiresUpdate_GetEventReceived(ValueE
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         sink->changed = false;
     }
     return changed;
@@ -6723,7 +6725,7 @@ bool BSTValueEventSink_RolloverSuppressedEvent_GetEventReceived(ValueEventSinkFi
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         sink->changed = false;
     }
     return changed;
@@ -6770,7 +6772,7 @@ bool BSTValueEventSink_ViewCasterUpdateEvent_GetEventReceived(LockedLatch_50_48*
 {
     BSAutoSpinLock locker(&owner->lock);
     bool latched = owner->latch;
-    if (eActionFlag == 1) {
+    if (eActionFlag == CLEAR_EVENT_RECEIVED_FLAG) {
         owner->latch = false;
     }
     return latched;
@@ -10072,7 +10074,7 @@ void BSTValueEventSink_HUDReinitializedEvent_OnEventReceived();
 int BSTValueEventSink_HUDReinitializedEvent_ProcessEvent()
 {
     BSTValueEventSink_HUDReinitializedEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_HUDReinitializedEvent_ProcessEvent
 
@@ -10083,7 +10085,7 @@ void BSTValueEventSink_PickRefStateChangedEvent_OnEventReceived();
 int BSTValueEventSink_PickRefStateChangedEvent_ProcessEvent()
 {
     BSTValueEventSink_PickRefStateChangedEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_PickRefStateChangedEvent_ProcessEvent
 
@@ -10094,7 +10096,7 @@ void BSTValueEventSink_CompanionMenuEnabled_OnEventReceived();
 int BSTValueEventSink_CompanionMenuEnabled_ProcessEvent()
 {
     BSTValueEventSink_CompanionMenuEnabled_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_CompanionMenuEnabled_ProcessEvent
 
@@ -10105,7 +10107,7 @@ void BSTValueEventSink_InventoryUpdateEvent_OnEventReceived();
 int BSTValueEventSink_InventoryUpdateEvent_ProcessEvent()
 {
     BSTValueEventSink_InventoryUpdateEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_InventoryUpdateEvent_ProcessEvent
 
@@ -10116,7 +10118,7 @@ void BSTValueEventSink_PlayerCommandTypeEvent_OnEventReceived();
 int BSTValueEventSink_PlayerCommandTypeEvent_ProcessEvent()
 {
     BSTValueEventSink_PlayerCommandTypeEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_PlayerCommandTypeEvent_ProcessEvent
 
@@ -10127,7 +10129,7 @@ void BSTValueEventSink_QuickContainerStateRequiresUpdate_OnEventReceived();
 int BSTValueEventSink_QuickContainerStateRequiresUpdate_ProcessEvent()
 {
     BSTValueEventSink_QuickContainerStateRequiresUpdate_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateRequiresUpdate_ProcessEvent
 
@@ -10138,7 +10140,7 @@ void BSTValueEventSink_RolloverSuppressedEvent_OnEventReceived();
 int BSTValueEventSink_RolloverSuppressedEvent_ProcessEvent()
 {
     BSTValueEventSink_RolloverSuppressedEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_RolloverSuppressedEvent_ProcessEvent
 
@@ -10215,7 +10217,7 @@ uint32_t BSTValueEventSource_HUDCommmandModeEvent_ProcessEvent(BSTValueEventSour
     } else {
         ValueEventReceiver<HUDCommmandModeEvent>::Send(requester, BSTValueEvent<HUDCommmandModeEvent>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDCommmandModeEvent_ProcessEvent
 
@@ -10287,7 +10289,7 @@ uint32_t BSTValueEventSource_HUDRolloverIsCrime_ProcessEvent(BSTValueEventSource
     } else {
         ValueEventReceiver<HUDRolloverIsCrime>::Send(requester, BSTValueEvent<HUDRolloverIsCrime>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverIsCrime_ProcessEvent
 

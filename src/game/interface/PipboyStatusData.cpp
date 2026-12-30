@@ -28,6 +28,8 @@
 #include "types/PipboyThrottleManager.h"
 #include "types/ScrapHeap.h"
 #include "types/UserEventEnabledEvent.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140c442d0
 namespace ns_PipboyStatusData_lambda_3917b636_operator_call {
@@ -1493,7 +1495,7 @@ extern "C" int PipboyStatusData_ProcessEvent_MenuOpenCloseEvent(PipboyStatusData
         }
     }
     PipboyStatusData_UpdateMenuOpened(reinterpret_cast<uint8_t*>(self) - 0xa8);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_MenuOpenCloseEvent
 
@@ -1983,7 +1985,7 @@ int PipboyStatusData::ProcessEvent(const UserEventEnabledEvent& arEvent)
     *static_cast<PipboyBool*>(object->GetMember(PipboyStatusData_IsPlayerMovementLockedSC)) = (~flags & 1) != 0;
     flags = arEvent.iNewUserEventFlag;
     *static_cast<PipboyBool*>(object->GetMember(PipboyStatusData_IsPlayerPipboyLockedSC)) = (~(flags >> 8) & 1) != 0;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_UserEventEnabledEvent
 
@@ -2619,12 +2621,12 @@ uint32_t PipboyStatusData_lambda_bf5eea74_operator_call(char* self, char* arItem
             if (value9 != value8) {
                 char* value10 = *reinterpret_cast<char**>((self + 0x10));
                 *value10 = 1;
-                return 0;
+                return BSContainer::Stop;
             }
-            return 1;
+            return BSContainer::Continue;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyStatusData_lambda_bf5eea74_operator_call
 

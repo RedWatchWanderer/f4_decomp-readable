@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "shared/ConstructedObject.h"
+#include "enums/INPUT_DEVICE.h"
 
 // @f4 0x141b2f5e0
 namespace ns_BSInputDeviceFactory_CreateInputDevice {
@@ -54,7 +55,7 @@ void* BSInputDeviceFactory_CreateInputDevice(uint32_t aeDeviceID)
 
     switch (aeDeviceID)
     {
-    case 4:
+    case ID_VIRTUAL_KEYBOARD:
         EnsureInitState();
         {
             void* device = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
@@ -63,7 +64,7 @@ void* BSInputDeviceFactory_CreateInputDevice(uint32_t aeDeviceID)
         }
         break;
 
-    case 2:
+    case ID_GAMEPAD:
         EnsureInitState();
         {
             void* device = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);
@@ -72,7 +73,7 @@ void* BSInputDeviceFactory_CreateInputDevice(uint32_t aeDeviceID)
         }
         break;
 
-    case 1:
+    case ID_MOUSE:
         EnsureInitState();
         {
             void* device = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
@@ -86,7 +87,7 @@ void* BSInputDeviceFactory_CreateInputDevice(uint32_t aeDeviceID)
         }
         break;
 
-    case 0:
+    case ID_KEYBOARD:
         EnsureInitState();
         {
             void* device = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x270, 0, false);

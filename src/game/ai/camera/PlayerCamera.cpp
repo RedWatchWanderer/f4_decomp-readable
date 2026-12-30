@@ -58,6 +58,10 @@
 #include "TESForm.h"
 #include "types/VATS.h"
 #include "types/TESCamera.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/CameraStates.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x1412489b0
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
@@ -207,18 +211,18 @@ void PlayerCamera::PerformInputProcessing(const InputEvent* apQueueHead)
     if (!pCurrentState || !apQueueHead)
         return;
     for (const InputEvent* ev = apQueueHead; ev; ev = ev->pNext) {
-        if (ev->eHandled == 2)
+        if (ev->eHandled == InputEvent::HR_HANDLED_STOP)
             continue;
         BSInputEventUser* st = pCurrentState;
         if (st->InputEventHandlingEnabled && st->ShouldHandleEvent(ev)) {
             switch (ev->eEventType) {
-            case 0: st->OnButtonEvent(ev); break;
-            case 3: st->OnCharEvent(ev); break;
-            case 1: st->OnMouseMoveEvent(ev); break;
-            case 2: st->OnCursorMoveEvent(ev); break;
-            case 4: st->OnThumbstickEvent(ev); break;
-            case 5: st->OnDeviceConnectEvent(ev); break;
-            case 6: st->OnKinectEvent(ev); break;
+            case IET_BUTTON: st->OnButtonEvent(ev); break;
+            case IET_CHAR: st->OnCharEvent(ev); break;
+            case IET_MOUSE_MOVE: st->OnMouseMoveEvent(ev); break;
+            case IET_CURSOR_MOVE: st->OnCursorMoveEvent(ev); break;
+            case IET_THUMBSTICK: st->OnThumbstickEvent(ev); break;
+            case IET_DEVICE_CONNECT: st->OnDeviceConnectEvent(ev); break;
+            case IET_KINECT: st->OnKinectEvent(ev); break;
             }
         }
         if (bTrailerCameraMode)
@@ -358,7 +362,7 @@ uint32_t PlayerCamera_ProcessEvent_IdleInputEvent(PlayerCamera* sink, const bool
     } else {
         PlayerCamera_StopAutoVanityMode(reinterpret_cast<PlayerCamera*>(reinterpret_cast<char*>(sink) - 0x48));
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerCamera_ProcessEvent_IdleInputEvent
 
@@ -392,15 +396,15 @@ uint32_t PlayerCamera_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint64_
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arEvent + 0x4);
     if ((value1 & 8) == 0) {
-        return 0;
+        return Continue;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arEvent);
     if ((value2 & 8) != 0) {
-        return 0;
+        return Continue;
     }
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     PlayerCamera_StopAutoVanityMode(value3);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerCamera_ProcessEvent_OtherEventEnabledEvent
 
@@ -3038,7 +3042,7 @@ void PlayerCamera::StartMountMode(Object2* arspMount)
         }
         HorseCameraState_SetMount(mount, &tmp);
         HorseCameraState_Init(mount);
-        PlayerCamera_PushState(this, 0xa);
+        PlayerCamera_PushState(this, CS_MOUNT);
     }
 }
 }   // namespace ns_PlayerCamera_StartMountMode
@@ -4514,7 +4518,7 @@ void TargetTrackingState_Refresh(TargetTrackingState* state)
         uint32_t handle;
         state->targetHandle = *Actor_GetMountHandle(pPlayer_2, &handle);
     }
-    PlayerCamera_PushState(state, 1);
+    PlayerCamera_PushState(state, CS_AUTOVANITY);
 }
 }   // namespace ns_PlayerCamera_StartAutoVanityMode
 
@@ -4863,7 +4867,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int PlayerCamera_lambda_9293f56e_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCamera_lambda_9293f56e_operator_call
 
@@ -5052,7 +5056,7 @@ int PlayerCamera_lambda_9c90f6ec_operator_call(const EntryFilter* self, const vo
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCamera_lambda_9c90f6ec_operator_call
 
@@ -5064,7 +5068,7 @@ int PlayerCamera_lambda_a3da07a4_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCamera_lambda_a3da07a4_operator_call
 

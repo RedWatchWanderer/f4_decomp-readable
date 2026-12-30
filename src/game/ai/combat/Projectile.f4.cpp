@@ -90,6 +90,7 @@
 #include "types/BGSProjectileData.h"
 #include "types/NiTimeController.h"
 #include "types/BGSSaveLoadFormHeader.h"
+#include "enums/COL_LAYER.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -6964,8 +6965,8 @@ bool Projectile::HandleSpellCollision(TESObjectREFR *apTargetRef,
         area = 0.0f;
       handled = true;
       CastSpell(apTargetRef, arHitLocation, -1.0f, area);
-      if (aeCollisionLayer != 12 && aeCollisionLayer != 23 &&
-          aeCollisionLayer != 24)
+      if (aeCollisionLayer != L_TRIGGER && aeCollisionLayer != L_PROJECTILEZONE &&
+          aeCollisionLayer != L_GASTRAP)
         SpawnCollisionEffects(apTargetRef, arHitLocation, arHitNormal,
                               auiMaterial, false, 0);
     } else if (WeaponSource.pObject && spshooter && !shooterActor &&

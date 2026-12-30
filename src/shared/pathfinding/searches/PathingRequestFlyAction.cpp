@@ -14,6 +14,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/HandleManager.h"
 #include "shared/BSPathingRequest.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140792ff0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -208,7 +209,7 @@ int PathingRequestFlyAction_GetType()
 {
     if (icrc_PathingRequestFlyAction == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyAction;
 }
@@ -223,7 +224,7 @@ int PathingRequestFlyAction_GetClassType()
 {
     if (icrc_PathingRequestFlyAction == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyAction;
 }
@@ -934,7 +935,7 @@ void init_autoRegisterPathingRequestFlyAction()
 {
     if (icrc_PathingRequestFlyAction == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(autoRegisterPathingRequestFlyAction, icrc_PathingRequestFlyAction);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlyAction);

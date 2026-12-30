@@ -45,6 +45,11 @@
 #include "types/BGSConstructibleObject.h"
 #include "NiAVObject.h"
 #include "types/GameMenuBase.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/BSVisit.h"
+#include "enums/MENU_RENDER_CONTEXT.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140beddf0
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -219,7 +224,7 @@ public:
 bool WorkshopMenu::PassesRenderConditionText(int aeReason, void** arCustomRendererName)
 {
     bool result = IMenu_PassesRenderConditionText();
-    if (aeReason == 3 && IMenu_IsMenuDisplayEnabled() && flag63 && (menuFlags & 0x8000) > 0 && BSFixedString_QLength(arCustomRendererName) && *arCustomRendererName == strWorkshopMenu3D)
+    if (aeReason == MRC_RENDER_COPYQUADS && IMenu_IsMenuDisplayEnabled() && flag63 && (menuFlags & 0x8000) > 0 && BSFixedString_QLength(arCustomRendererName) && *arCustomRendererName == strWorkshopMenu3D)
     {
         void* guard = lock;
         BSReadWriteLock_LockForRead(guard);
@@ -435,7 +440,7 @@ class WorkshopMenu;
 
 int WorkshopMenu_ProcessEvent_BuildableAreaEvent(const WorkshopMenu*)
 {
-    return 0;
+    return Continue;
 }
 }   // namespace ns_WorkshopMenu_ProcessEvent_BuildableAreaEvent
 
@@ -594,8 +599,8 @@ void BSUIMessageData_SendUIStringMessage(void*, uint32_t, void*);
 
 int WorkshopMenu_ProcessEvent_PlacementStatusEvent()
 {
-    BSUIMessageData_SendUIStringMessage(InterfaceStrings_QWorkshopMenu(), 6, strPlacementStatusChanged);
-    return 0;
+    BSUIMessageData_SendUIStringMessage(InterfaceStrings_QWorkshopMenu(), UIMT_USER_EVENT, strPlacementStatusChanged);
+    return Continue;
 }
 }   // namespace ns_WorkshopMenu_ProcessEvent_PlacementStatusEvent
 
@@ -1400,7 +1405,7 @@ extern "C" uint32_t WorkshopMenu_lambda_aedd03bc_operator_call(void* self, void*
         float f = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
         reinterpret_cast<void(*)(void*, float)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(nvtable) + 0x190))(node, f);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_aedd03bc_operator_call
 
@@ -1498,7 +1503,7 @@ int WorkshopMenu_lambda_7802e7d6_operator_call(__int64 obj, __int64 apForm, int 
         }
     }
 done:
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_7802e7d6_operator_call
 
@@ -2308,7 +2313,7 @@ uint32_t WorkshopMenu_lambda_f900566a_operator_call(Holder* self, void* apForm, 
         x = out;
     }
     WorkshopMenu_AddLoadTask(obj, obj + 0x2f0, apForm, (uint16_t)(c + 2), val, x, auiColumn, auiUniqueIndex);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_f900566a_operator_call
 
@@ -2339,7 +2344,7 @@ int WorkshopMenu_lambda_030bd659_operator_call(Lambda* self, Entry* aItem, bool*
         aItem->task->value = src.task->value;
         aItem->pos = src.pos;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_030bd659_operator_call
 
@@ -2365,7 +2370,7 @@ void AddUnique_BSTTuple(Part* part, Item* item, Arg* arg);
 int WorkshopMenu_lambda_2bc305e1_operator_call(Capture* capture, Item* aItem)
 {
     AddUnique_BSTTuple(&capture->owner->part, aItem, capture->arg);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_2bc305e1_operator_call
 
@@ -2977,10 +2982,10 @@ uint64_t WorkshopMenu_lambda_6041d409_operator_call(uint64_t *self,void *apForm)
     l2 = *(int64_t *)(*(int64_t *)(self[2] + 0x10) + (uint64_t)*(uint32_t *)self[3] * 8);
     WorkshopMenu_lambda_f900566a_operator_call((void *)self[1],apForm,*(uint16_t *)(l2 + 0x44),u1,*(uint32_t *)(l2 + 0x40) ,*(uint8_t *)self[5]);
     *(uint8_t *)self[6] = 1;
-    return 0;
+    return BSContainer::Stop;
   }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_6041d409_operator_call
 
@@ -3119,10 +3124,10 @@ uint64_t WorkshopMenu_lambda_0ff4a838_operator_call(uint64_t *self,void *apForm)
     l2 = *(int64_t *)(*(int64_t *)(self[2] + 0x10) + (uint64_t)*(uint32_t *)self[3] * 8);
     WorkshopMenu_lambda_433b68d9_operator_call((void *)self[1],apForm,*(uint16_t *)(l2 + 0x44),u1,*(uint32_t *)(l2 + 0x40) ,*(uint8_t *)self[5]);
     *(uint8_t *)self[6] = 1;
-    return 0;
+    return BSContainer::Stop;
   }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_0ff4a838_operator_call
 
@@ -3231,7 +3236,7 @@ void BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_3161e915(char *list, Part
 int WorkshopMenu_lambda_364e9d12_operator_call(FormVisitor *self, void *apForm)
 {
     void *partObj = apForm;
-    int eresult = 1;
+    int eresult = BSContainer::Continue;
     PartVisitor visitor;
     visitor.partObj = &partObj;
     visitor.a = self->a;
@@ -3419,9 +3424,9 @@ int WorkshopMenu_lambda_3161e915_operator_call(Closure* self, void* pkeyword)
         *self->counter = (uint16_t)(old + 1);
         Item* item = (*self->list)->items[*self->index];
         WorkshopMenu_lambda_f900566a_operator_call(self->target, *self->argPtr, item->id, old, item->value, *self->extra);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_3161e915_operator_call
 
@@ -3479,9 +3484,9 @@ int WorkshopMenu_lambda_9ec0138a_operator_call(Context* ctx, void* pkeyword)
         *ctx->counter = (uint16_t)(old + 1);
         Elem* elem = (*ctx->lists)->items[*ctx->index];
         WorkshopMenu_lambda_433b68d9_operator_call(ctx->arg18, *ctx->arg20, elem->small, old, elem->value, *ctx->extra);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_9ec0138a_operator_call
 
@@ -4684,7 +4689,7 @@ uint32_t TupleArray::BSTArray_ForEach_nsInventory3DManager(const AddTaskFunctor&
             BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(&tasks, *it);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_nsInventory3DManager
 

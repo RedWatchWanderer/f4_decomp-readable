@@ -35,6 +35,8 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/internal_state.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141c81450
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor_uint64 {
@@ -8089,7 +8091,7 @@ void BSQueuedResourceCollection_DoOnRequeue_BSStaticTriShapeDB(void* apThis, voi
 namespace ns_BSStaticTriShapeDB_CsgStream_DoOpen {
 int BSStaticTriShapeDB_CsgStream_DoOpen()
 {
-    return 0;
+    return BSResource::EC_NONE;
 }
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoOpen
 
@@ -8459,15 +8461,15 @@ int32_t BSStaticTriShapeDB_CsgStream_DoSeek(CsgStream* self, int64_t aOffset, in
     int64_t pos = self->CurrentOffset;
     int64_t size = self->uiTotalSize;
     switch (aeWhence) {
-    case 0: pos = aOffset; break;
-    case 1: pos += aOffset; break;
-    case 2: pos = size + aOffset; break;
+    case BSResource::SM_SET: pos = aOffset; break;
+    case BSResource::SM_CUR: pos += aOffset; break;
+    case BSResource::SM_END: pos = size + aOffset; break;
     }
     if (pos < 0) pos = 0;
     else if (pos >= size) pos = size;
     self->CurrentOffset = pos;
     *arPos = pos;
-    return 0;
+    return BSResource::EC_NONE;
 }
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoSeek
 
@@ -9348,7 +9350,7 @@ void BSStaticTriShapeDB_Index_OnClearRegistry(void* apThis);
 int BSStaticTriShapeDB_Manager_ProcessEvent(Manager* apThis)
 {
 	BSStaticTriShapeDB_Index_OnClearRegistry(&apThis->Registry);
-	return 0;
+	return Continue;
 }
 }   // namespace ns_BSStaticTriShapeDB_Manager_ProcessEvent
 

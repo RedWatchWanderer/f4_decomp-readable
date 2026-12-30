@@ -82,7 +82,7 @@ bool GroundPathRayValidator::ValidateZDelta(const BSPathSmootherPOV& arParentPOV
 	const float dz = arThisPOV.z - arParentPOV.z;
 	const float horiz = dy * dy + dx * dx;
 	const float dzSq = dz * dz;
-	const float step = (arThisPOV.eType == 3) ? fMaxZStep : fSmoothingStepHeight_uValue_str;
+	const float step = (arThisPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL) ? fMaxZStep : fSmoothingStepHeight_uValue_str;
 	const float slope = horiz * 2.0f * 2.0f;
 	const float stepSq = step * step;
 	const float allowed = (stepSq > slope) ? stepSq : slope;

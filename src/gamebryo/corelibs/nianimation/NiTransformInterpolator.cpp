@@ -660,7 +660,7 @@ uint32_t NiTransformInterpolator::GetKeyType(uint16_t usChannel) const
     {
         return data->scaleType;
     }
-    return 0;
+    return NiAnimationKey::NOINTERP;
 }
 }   // namespace ns_NiTransformInterpolator_GetKeyType
 
@@ -681,9 +681,9 @@ public:
 uint32_t NiTransformInterpolator::GetKeyContent(uint16_t usChannel) const
 {
     if (usChannel == 0)
-        return 1;
+        return NiAnimationKey::POSKEY;
     if (usChannel == 1)
-        return 2;
+        return NiAnimationKey::ROTKEY;
     return usChannel == 2 ? 0 : 6;
 }
 }   // namespace ns_NiTransformInterpolator_GetKeyContent

@@ -27,6 +27,7 @@
 #include "shared/Task.h"
 #include "MemoryManager.h"
 #include "types/BGSKeyword.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140046dd0
 namespace ns_BGSAttachParentArray_ctor {
@@ -588,7 +589,7 @@ int BGSAttachParentArray_lambda_930cf47e_operator_call(H_47a20* self, void* apKe
     uint32_t r = BGSAttachParentArray_GetParentGroupNumber(*p, apKeyword);
     if (r)
         BGSAttachParentArray_SetParentGroupNumber(self->f8, apKeyword, r);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAttachParentArray_lambda_930cf47e_operator_call
 
@@ -606,7 +607,7 @@ int BGSAttachParentArray_lambda_a08bec8d_operator_call(S* self, T* arPair)
         AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray(self->p8);
         *(uint8_t*)self->p10 = 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAttachParentArray_lambda_a08bec8d_operator_call
 
@@ -915,7 +916,7 @@ struct Array
 void Array::BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_930cf47e(Context* aFunc)
 {
     for (uint32_t i = 0; i < size; ++i) {
-        void* item = BGSKeyword_GetTypedKeywordByIndex(2, data[i]);
+        void* item = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, data[i]);
         uint32_t count = BGSAttachParentArray_GetParentGroupNumber(*aFunc->source, item);
         if (count)
             BGSAttachParentArray_SetParentGroupNumber(aFunc->sink, item, count);
@@ -1823,7 +1824,7 @@ void BGSTypedKeywordValue_2_Load_uint(uint16_t* keywordIndex, uint32_t formId, S
         keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(adjustedFormId));
     }
     if (keyword)
-        *keywordIndex = BGSKeyword_GetIndexForTypedKeyword(keyword, 2);
+        *keywordIndex = BGSKeyword_GetIndexForTypedKeyword(keyword, BGSKeyword::AttachPoint);
 }
 }   // namespace ns_BGSTypedKeywordValue_2_Load_uint
 

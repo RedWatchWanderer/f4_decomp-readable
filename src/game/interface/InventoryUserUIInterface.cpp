@@ -41,6 +41,8 @@
 #include "types/BGSKeyword.h"
 #include "types/ExtraDataList.h"
 #include "ActorValue.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140aec790
 namespace ns_InventoryUserUIInterface_lambda_3917b636_operator_call {
@@ -2216,7 +2218,7 @@ int TheBestFunctor::InventoryUserUIUtils_TheBestFunctor_operator_call(InventoryU
         {
         case 0x2c:
             InventoryUserUIUtils_TheBestFunctor_StoreBest(this, &pBestAmmo, &arEntry);
-            return 1;
+            return BSContainer::Continue;
         case 0x2b:
         {
             const int weaponType = object->weaponType;
@@ -2224,14 +2226,14 @@ int TheBestFunctor::InventoryUserUIUtils_TheBestFunctor_operator_call(InventoryU
             {
             case 9:
                 InventoryUserUIUtils_TheBestFunctor_StoreBest(this, &pBestOneHanded, &arEntry);
-                return 1;
+                return BSContainer::Continue;
             case 7:
                 InventoryUserUIUtils_TheBestFunctor_StoreBest(this, &pBestBow, &arEntry);
-                return 1;
+                return BSContainer::Continue;
             case 5:
             case 6:
                 InventoryUserUIUtils_TheBestFunctor_StoreBest(this, &pBestTwoHanded, &arEntry);
-                return 1;
+                return BSContainer::Continue;
             }
             break;
         }
@@ -2253,7 +2255,7 @@ int TheBestFunctor::InventoryUserUIUtils_TheBestFunctor_operator_call(InventoryU
         }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIUtils_TheBestFunctor_operator_call
 
@@ -2419,7 +2421,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int InventoryUserUIInterface_lambda_246f385a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_246f385a_operator_call
 
@@ -2580,7 +2582,7 @@ int IntArrayOwner::InventoryUserUIInterface_lambda_900fde0c_operator_call(uint32
         if (slot)
             *slot = auiStackID;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_900fde0c_operator_call
 
@@ -2601,7 +2603,7 @@ struct CallFunctorBE0 {
 uint32_t InventoryUserUIInterface_lambda_b2a4f8bf_operator_call(CallFunctorBE0* functor, void* unused, void* auiStackID)
 {
     BGSInventoryInterface_SetQuickkeyIndex(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, functor->first, auiStackID, *functor->value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_b2a4f8bf_operator_call
 
@@ -2863,16 +2865,16 @@ uint32_t InventoryUserUIInterface_lambda_0c8daead_operator_call(uint64_t self, u
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value3 + 0x1a);
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
     if (value5 != static_cast<uint8_t>(static_cast<uint32_t>(value4))) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arItem, 0, value3, value2);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult2 = BGSInventoryItem_GetEquippedStackID(arItem);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     BSTArray_Add_BGSInventoryItem_uint(value8, arItem, static_cast<uint32_t>(callResult2));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_0c8daead_operator_call
 
@@ -3182,7 +3184,7 @@ int NumberSetter::InventoryUserUIInterface_lambda_8372f29c_operator_call(GameFor
 			str.BSFixedStringCS_dtor();
 		}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_8372f29c_operator_call
 
@@ -3364,7 +3366,7 @@ int InventoryUserUIInterface_lambda_ca715b8d_operator_call(Context* context, Bou
 
     Scaleform_GFx_Value_ObjectInterface_PushBack(context->target->interface, context->target->object, elemObj);
     ReleaseValue(elemObj);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_ca715b8d_operator_call
 
@@ -3706,7 +3708,7 @@ uint32_t InventoryUserUIInterface_lambda_396d5779_operator_call(EntryArrayRef* r
         if (slot)
             *slot = apItem;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_396d5779_operator_call
 
@@ -3828,7 +3830,7 @@ int InventoryUserUIInterface_lambda_f530f1fc_operator_call(Object4* apArg1, Obje
         }
         value19 = value18;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_f530f1fc_operator_call
 
@@ -3863,7 +3865,7 @@ uint32_t Visitor::InventoryUserUIInterface_lambda_232f0e82_operator_call(Item* a
     {
         arItem->PipboyInventoryUtils_FillDamageTypeInfo(arItem->BGSInventoryItem_GetStackAt(arItem->BGSInventoryItem_GetEquippedStackID()), context);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_232f0e82_operator_call
 
@@ -3897,7 +3899,7 @@ void* BGSInventoryItem_GetStackAt(void* object, uint32_t value);
 int InventoryUserUIInterface_lambda_18b00a79_operator_call(Source* source, Object* arItem)
 {
     if (arItem->header->kind != 0x1d)
-        return 1;
+        return BSContainer::Continue;
 
     uint32_t value = BGSInventoryItem_GetEquippedStackID(arItem);
     void* result = BGSInventoryItem_GetStackAt(arItem, value);
@@ -3911,7 +3913,7 @@ int InventoryUserUIInterface_lambda_18b00a79_operator_call(Source* source, Objec
         }
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_18b00a79_operator_call
 
@@ -3966,7 +3968,7 @@ int InventoryUserUIInterface_lambda_32713eb1_operator_call(Object3* apArg1, Obje
         nsStatsMenuUtils_GetEffectDisplayInfo(value3->m0, apArg2, &duration, &magnitude);
         apArg1->m8->m0 = (duration * 0.01f) + apArg1->m8->m0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_32713eb1_operator_call
 
@@ -4109,7 +4111,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
     if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)bestObj + 0x8) >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0)) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)(bestObj), ((uint8_t*)bestObj), (uint8_t*)*(uint64_t*)((uint8_t*)bestObj + 0x10));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_6a92c181_operator_call
 
@@ -4311,7 +4313,7 @@ int InventoryUserUIInterface_lambda_e011d522_operator_call(TypeMatcher* matcher,
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_e011d522_operator_call
 
@@ -4323,7 +4325,7 @@ int InventoryUserUIInterface_lambda_c1309333_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_c1309333_operator_call
 
@@ -4697,7 +4699,7 @@ uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(uint64_t self, u
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_5ea149dd_operator_call
 
@@ -4730,7 +4732,7 @@ int InventoryUserUIInterface_lambda_356d7052_operator_call(void** self, void* ar
     if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
         return InventoryUserUIInterface_lambda_18b00a79_operator_call(*self, arItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_356d7052_operator_call
 
@@ -4751,7 +4753,7 @@ int InventoryUserUIInterface_lambda_40107f52_operator_call(TypeMatcher* matcher,
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_40107f52_operator_call
 
@@ -4794,7 +4796,7 @@ int CountingVisitor::InventoryUserUIInterface_lambda_991ba1a3_operator_call(void
 	} else {
 		++*count;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_991ba1a3_operator_call
 
@@ -4886,7 +4888,7 @@ unsigned int InventoryUserUIInterface_lambda_af13aa08_operator_call(const Invent
     {
         ++*iter->puiRemovalIndex;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_af13aa08_operator_call
 
@@ -5049,7 +5051,7 @@ uint32_t EffectItemArray::BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lamb
             *functor.pfTotal += fMagnitude * 0.01f;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_32713eb1
 
@@ -5171,7 +5173,7 @@ int BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_396d5779(PtrArray* 
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_396d5779
 
@@ -5231,7 +5233,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c(Pair
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c
 
@@ -5693,7 +5695,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_a62d061d_lambda_dcd76be2(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -5767,7 +5769,7 @@ int TESContainer::TESContainer_ForEachContainerObject_lambda_5ea149dd(Context* a
         if (c->typed->kind == (*ref->typed)->kind && HasIndexedStackActivity(c, 0))
             BSTArray_Add_BGSInventoryItem_uint(ref->sink, c, BGSInventoryItem_GetEquippedStackID(c));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_5ea149dd
 
@@ -7948,7 +7950,7 @@ uint32_t MainStatusHandler_ProcessEvent_InventoryUserUIInterface(void* owner, co
     if (*arEvt == 2) {
         InitResistanceActorValuePointers(owner, arEvt);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MainStatusHandler_ProcessEvent_InventoryUserUIInterface
 

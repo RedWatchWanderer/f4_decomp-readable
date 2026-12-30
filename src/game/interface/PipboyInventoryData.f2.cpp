@@ -564,7 +564,7 @@ void PipboyInventoryData::PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, Pipbo
     unsigned int uiArmorHandle;
     switch (aItemTypeID)
     {
-    case 0x2b:  // WEAP_ID (the shared header's enumeration declares no enumerators)
+    case WEAP_ID:  // WEAP_ID (the shared header's enumeration declares no enumerators)
     {
         uiHandle = apItemObj->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
         const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(uiHandle);
@@ -604,7 +604,7 @@ void PipboyInventoryData::PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, Pipbo
         break;
     }
 
-    case 0x1d:  // ARMO_ID (the shared header's enumeration declares no enumerators)
+    case ARMO_ID:  // ARMO_ID (the shared header's enumeration declares no enumerators)
     {
         InitResistComparisonDifference(apItemObj);
         uiArmorHandle = apItemObj->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;

@@ -36,6 +36,8 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ReferenceEffect.h"
 #include "types/NiCamera.h"
+#include "enums/BSContainer.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c85120
 namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
@@ -841,7 +843,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* object);
 int SummonCreatureEffect_lambda_ea480e74_operator_call(void** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SummonCreatureEffect_lambda_ea480e74_operator_call
 
@@ -854,7 +856,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int SummonCreatureEffect_lambda_be62b537_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SummonCreatureEffect_lambda_be62b537_operator_call
 
@@ -2165,7 +2167,7 @@ __int64 SummonCreatureEffect_lambda_11ed4f80_operator_call(const ComparableItem*
     const ComparableForm* form2 = arEquippedItem->pObject;
     if (form2->cFormType == form1->vtableLowByte)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(self->pInstanceData->pArray, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SummonCreatureEffect_lambda_11ed4f80_operator_call
 
@@ -2177,7 +2179,7 @@ int SummonCreatureEffect_lambda_6909323b_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SummonCreatureEffect_lambda_6909323b_operator_call
 
@@ -2938,7 +2940,7 @@ void SummonCreatureEffect_Instantiate();
 
 void init_summonCreatureRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(summonCreatureRegistrar, 18, SummonCreatureEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(summonCreatureRegistrar, EffectArchetypes::SUMMON_CREATURE, SummonCreatureEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 }   // namespace ns_init_summonCreatureRegistrar
 

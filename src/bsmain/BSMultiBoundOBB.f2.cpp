@@ -78,7 +78,7 @@ int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
                 contained &= !(distance - (extentZ - radius) > 0.0f);
             overlaps &= !(distance - (extentZ + radius) > 0.0f);
             if (contained)
-                return 2;
+                return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
         }
     }
     return overlaps ? 1 : 0;

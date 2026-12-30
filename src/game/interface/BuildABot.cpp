@@ -89,6 +89,9 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/TESRace.h"
 #include "types/BSFadeNode.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x1409e6d70
 namespace ns_BuildABot_lambda_3917b636_operator_call {
@@ -753,7 +756,7 @@ namespace BuildABot
         }
         {
             ModTreeNodeAddModsFunctor addMod = { &arKeyword, &aIdx, this };
-            TESDataHandler_ForEachFormOfType_lambda_f618be34(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x90, addMod);
+            TESDataHandler_ForEachFormOfType_lambda_f618be34(BSTSingletonSDMBase_pinstanceS_TESDataHandler, OMOD_ID, addMod);
         }
     }
 }
@@ -843,7 +846,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t BuildABot_lambda_d599038a_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_d599038a_operator_call
 
@@ -857,7 +860,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t BuildABot_lambda_2b190df0_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_2b190df0_operator_call
 
@@ -1606,7 +1609,7 @@ uint32_t BuildABot_lambda_f618be34_operator_call(uint64_t self, uint64_t apForm)
         return 1;
     }
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(apForm + 0xc0);
-    const uint64_t callResult1 = BGSKeyword_GetTypedKeywordByIndex(2, static_cast<uint32_t>(value2));
+    const uint64_t callResult1 = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, static_cast<uint32_t>(value2));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     if (callResult1 != value4) {
         return 1;
@@ -1807,12 +1810,12 @@ int BuildABot_lambda_8f819832_operator_call(LambdaCtx* ctx, ModNode* node)
                     if (ap != 0)
                         _InterlockedIncrement((long*)ap);
                     if (BuildABot_lambda_f1e3f634_operator_call(&frame, &ap) != 1)
-                        return 1;
+                        return BSContainer::Continue;
                 }
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_8f819832_operator_call
 
@@ -1876,7 +1879,7 @@ uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *self,int64_t *apParen
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v1)), false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_f1e3f634_operator_call
 
@@ -1928,7 +1931,7 @@ uint32_t NamedObjectVisitor::BuildABot_lambda_e651b510_operator_call(SceneObject
             inserted = true;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_e651b510_operator_call
 
@@ -2008,7 +2011,7 @@ int BuildABot_lambda_c0f20f60_operator_call(Holder* holder, Form* arModAndIdx)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_c0f20f60_operator_call
 
@@ -2147,7 +2150,7 @@ uint32_t BuildABot_lambda_fb5de576_operator_call(void** const* functor, void* ap
     if (apKeyword) {
         BuildABot_ModTreeNode_AddChild(**functor, apKeyword, 0, true);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_fb5de576_operator_call
 
@@ -2201,7 +2204,7 @@ uint32_t BuildABot_lambda_375966a2_operator_call(VisitContext020* const* functor
         VisitContext020* context = *functor;
         BuildABot_ModTreeNode_AddChild(context, apKeyword, context->mode, true);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_375966a2_operator_call
 
@@ -2885,7 +2888,7 @@ int BuildABot_lambda_c26b93d3_operator_call(Collector* self, Form* apForm)
             slot->second = second;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_c26b93d3_operator_call
 
@@ -2975,7 +2978,7 @@ int RecordModFormVisitor::BuildABot_lambda_f3564348_operator_call(TESForm* apMod
         uint32_t formID = apModForm->formID;
         BuildABot_ModFormToRaceFormMap_at_8.Insert(formID, value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_f3564348_operator_call
 
@@ -3035,7 +3038,7 @@ int BuildABot_lambda_7f379cf0_operator_call(Holder* self, Node* apExclusionMod)
             BGSListForm_ForEachInList_lambda_64928907(node, &slot);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_7f379cf0_operator_call
 
@@ -3133,7 +3136,7 @@ uint32_t BuildABot_lambda_a986462d_operator_call(void* visitor, const IdPair* ex
             new (&static_cast<IdPair*>(BuildABot_DirectionalExclusionA.data)[slot]) IdPair(*exclusionAndRemovalForms);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_a986462d_operator_call
 
@@ -3209,7 +3212,7 @@ int BuildABot_lambda_f060e465_operator_call(Object2* apArg1, Object* apArg2)
             } while ((BSTScatterTableKernel_SetAt_uchar_NoOpPreviousValueFunctor(BuildABot_AssignedModToIndexMap_at_8, BuildABot_AssignedModToIndexMap_pTable, value4, &tmp, &tmp2, &tmp4)) == 0);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_f060e465_operator_call
 
@@ -3430,12 +3433,12 @@ void BGSObjectInstanceExtra_AddMod(void* target, Mod* form, uint8_t flag, bool a
 int BuildABot_lambda_afbc0fb9_operator_call(Context* context, Mod* arMod, uint8_t aIndex)
 {
     if (!BGSKeyword_GetTypedKeywordByIndex(2, arMod->unkC0))
-        return 1;
+        return BSContainer::Continue;
 
     void* resolved = BGSKeyword_GetTypedKeywordByIndex(2, arMod->unkC0);
     void* list = BuildABot_FindModTreeNode_BGSKeyword(BuildABot_pModRootNode, resolved, aIndex);
     if (BuildABot_pCurrentModNode == list || list == 0)
-        return 1;
+        return BSContainer::Continue;
 
     List* typedList = (List*)list;
     void* entry;
@@ -3445,7 +3448,7 @@ int BuildABot_lambda_afbc0fb9_operator_call(Context* context, Mod* arMod, uint8_
         entry = 0;
 
     if (entry == arMod)
-        return 1;
+        return BSContainer::Continue;
 
     BuildABot_ModTreeNode_SetSelectedMod(reinterpret_cast<SelectableEntry*>(list), arMod);
 
@@ -3454,7 +3457,7 @@ int BuildABot_lambda_afbc0fb9_operator_call(Context* context, Mod* arMod, uint8_
         BGSObjectInstanceExtra_AddMod(current, arMod, aIndex, true, true);
 
     *context->flag = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_afbc0fb9_operator_call
 
@@ -3510,15 +3513,15 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
             if (((uint64_t)modFromID == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8)))) {
                 if ((*(uint8_t*)(extraData + 0x2c) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8) + 0x8))) {
                     BSTObjectArena_Add_BSGeometry(*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x10), r1);
-                    return 0;
+                    return BSVisit::Continue;
                 } else {
-                    return 0;
+                    return BSVisit::Continue;
                 }
             } else {
-                return 0;
+                return BSVisit::Continue;
             }
         } else {
-            return 0;
+            return BSVisit::Continue;
         }
     } else {
         t6 = *(uint64_t*)(apAVObj);
@@ -3537,7 +3540,7 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
         } else {
             v1 = 0;
         }
-        return 0;
+        return BSVisit::Continue;
     }
 }
 }   // namespace ns_BuildABot_lambda_0d46497f_operator_call
@@ -3632,7 +3635,7 @@ int32_t BuildABot_lambda_f469b709_operator_call(LookupOwner* self, Target* targe
         BSTArray_ForEach_lambda_f469b709(reinterpret_cast<char*>(local) + 8, &copy);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_f469b709_operator_call
 
@@ -3676,7 +3679,7 @@ int BuildABot_lambda_f3875e8c_operator_call(BuildABotModArray** ppArray, void* a
 		}
 	}
 
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_f3875e8c_operator_call
 
@@ -3718,7 +3721,7 @@ void BSShaderUtil_SetMaterialAlpha(void*, float, int);
 int BuildABot_lambda_d84a282d_operator_call(void* apArg1, void* apGeom)
 {
     BSShaderUtil_SetMaterialAlpha(apGeom, 1.0f, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_d84a282d_operator_call
 
@@ -3729,7 +3732,7 @@ void BSShaderUtil_SetMaterialAlpha(void*, float, int);
 int BuildABot_lambda_d84a282d_helper_func_cdecl(void* apGeom)
 {
     BSShaderUtil_SetMaterialAlpha(apGeom, 1.0f, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_d84a282d_helper_func_cdecl
 
@@ -4052,11 +4055,11 @@ int BuildABot_lambda_30e194a1_operator_call(Owner* owner, Arg* arModAndIdx)
                 childrenOfExcludedModA.unk18.unk00 = 0;
             }
             BSTArrayBase_dtor(&childrenOfExcludedModA.unk18);
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_30e194a1_operator_call
 
@@ -4084,7 +4087,7 @@ uint32_t BuildABot_lambda_e66688cd_operator_call(TableHolder* holder, const Word
         slot->word = arExcludedModAndIdx->word;
         slot->byte = arExcludedModAndIdx->byte;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_e66688cd_operator_call
 
@@ -4316,7 +4319,7 @@ uint32_t RecordFormIdVisitor::BuildABot_lambda_6fb9b56f_operator_call(TESForm* c
         uint32_t id = form->formID;
         BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(target, &id, &id);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_6fb9b56f_operator_call
 
@@ -4501,32 +4504,32 @@ uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t self, uint64_t arEquip
     uint64_t localState3;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x10);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x38);
     if ((static_cast<uint8_t>((value2 >> 2)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arEquippedItem);
     const uint64_t callResult1 = BGSKeywordForm_GetFormAsKeywordForm(value3);
     if (callResult1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x8);
     const uint64_t callResult2 = BGSKeywordForm_GetInstanceKeywordData(callResult1, value5);
     if (callResult2 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     pkeywordBase = (callResult2 + 8);
     if ((callResult2 + 8) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = value8;
     localState1.value2 = reinterpret_cast<uintptr_t>(&pkeywordBase);
     localState3 = reinterpret_cast<uintptr_t>(&localState1);
     BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5(reinterpret_cast<uintptr_t>(BuildABot_EquipWeapFirstKeywords_at_8), reinterpret_cast<uintptr_t>(&localState3));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_0180d530_operator_call
 
@@ -4580,7 +4583,7 @@ uint32_t BuildABot_lambda_02efe055_operator_call(HandlePartFunctor* functor, voi
 {
     uint32_t handle = BSUntypedPointerHandle_21_5_hNull;
     MagicTarget_Dispel_BSPointerHandle((*functor->owner)->part, apEnch, &handle, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_02efe055_operator_call
 
@@ -4689,7 +4692,7 @@ int RemoveBuildABotItem(const BuildABotRemoval* callback, TESForm* apObj)
         const uint8_t weaponForm = 0x2b;
         if (removeData->formType == leveledItemForm) {
             callback->workshop->RemoveAllFromLeveledItem(removeData);
-            return 1;
+            return BSContainer::Continue;
         }
 
         if (removeData->formType == weaponForm) {
@@ -4715,7 +4718,7 @@ int RemoveBuildABotItem(const BuildABotRemoval* callback, TESForm* apObj)
         }
         BSTArrayBase_dtor(&removal.array);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_d4369bdd_operator_call
 
@@ -5024,7 +5027,7 @@ int BuildABot_lambda_95d94ec2_operator_call(TypeMatcher* matcher, Form** arEquip
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_95d94ec2_operator_call
 
@@ -5039,7 +5042,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t BuildABot_lambda_07226dc8_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_07226dc8_operator_call
 
@@ -5060,7 +5063,7 @@ int BuildABot_lambda_4c7f5157_operator_call(TypeMatcher* matcher, Form** arEquip
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_4c7f5157_operator_call
 
@@ -5948,7 +5951,7 @@ uint32_t BSTArray_ForEach_BuildABot_ModTreeNode(ItemArray* items)
             GetMemoryManager().Deallocate(item, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BuildABot_ModTreeNode
 
@@ -6141,7 +6144,7 @@ int BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_02efe055(Objec
         int tmp = BSUntypedPointerHandle_21_5_hNull;
         MagicTarget_Dispel_BSPointerHandle(&functor->m0->m0->m110, item, &tmp, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_02efe055
 
@@ -6301,7 +6304,7 @@ int BSTArrayStandin::BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambd
             delete p;
         ++(*itCur);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_5340594c
 
@@ -6365,7 +6368,7 @@ uint32_t FormArray::BSTArray_ForEach_lambda_6fb9b56f(FormIdSet* const& functor) 
             BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(functor, &id, &id);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6fb9b56f
 
@@ -6563,7 +6566,7 @@ int BSTObjectArena_ForEach_BSConnectPoint(Queue * queue, Context * aFunctor)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_BSConnectPoint
 
@@ -6634,7 +6637,7 @@ int BSTArray_ForEach_lambda_bb5ba120(PointerList* list, void** functor)
             BuildABot_CollectModsUnderNode(element, *functor);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_bb5ba120
 
@@ -7071,7 +7074,7 @@ int Source::BSTArray_ForEach_lambda_e66688cd(Arena** functor)
         if (entry)
             new (entry) Entry(*it);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e66688cd
 
@@ -7449,7 +7452,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e0ef3388_lambda_326af00f(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -8535,7 +8538,7 @@ extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_2c232a36(Cls* 
     while (i < self->size) {
         uint16_t* data = self->data;
         uint16_t val = data[i];
-        void* rax = BGSKeyword_GetTypedKeywordByIndex(2, val);
+        void* rax = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, val);
         if (rax != nullptr) {
             ModTreeNode* inner = *aFunc->inner;
             BuildABot_ModTreeNode_AddChild(inner, rax, inner->ucIndex, true);
@@ -8585,7 +8588,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(int64_t *self,ui
     if (*(uint32_t*)(r15 + 1) <= ebx) return;
     do {
         auto t1 = *(uint16_t*)(*r15 + (uint64_t)ebx * 2);
-        uint64_t typedKeywordByIndex = BGSKeyword_GetTypedKeywordByIndex(2, t1);
+        uint64_t typedKeywordByIndex = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, t1);
         uint64_t rdx = *(uint64_t*)typedKeywordByIndex;
         uint64_t rax = ((uint64_t(*)(uint64_t))(*(uint64_t*)(rdx + 0x1d0)))(typedKeywordByIndex);
         int64_t bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((int64_t)(strrchr((char*)rax, 0x5f)), (char*)(*rdi));
@@ -10849,7 +10852,7 @@ int BSContainer_ArrayElementDeleter_BuildABot_ModTreeNode_operator_call(void* ap
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BuildABot_ModTreeNode_operator_call
 
@@ -10925,7 +10928,7 @@ void BSShaderUtil_SetMaterialAlpha(void* object, float value, uint32_t flags);  
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_d84a282d_operator_call(void* functor, void* const* akKey)
 {
     BSShaderUtil_SetMaterialAlpha(*akKey, real_3f800000, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_d84a282d_operator_call
 
@@ -11000,7 +11003,7 @@ int32_t Action::BuildABot_ChangeRegistrationForTransformDelta_operator_call(Targ
     {
         BSTEventSource_BSTransformDeltaEvent_RegisterSink(arhkbGraph->list, source ? &source->part : NULL);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_ChangeRegistrationForTransformDelta_operator_call
 
@@ -13706,27 +13709,27 @@ void BSInputEventSingleUser::PerformInputProcessing(InputEvent const* apQueueHea
 
     InputEvent const* pEvent = apQueueHead;
     while (pEvent) {
-        if (pEvent->eHandled != 2 && bEnabled && receiver.AcceptEvent(pEvent)) {
+        if (pEvent->eHandled != InputEvent::HR_HANDLED_STOP && bEnabled && receiver.AcceptEvent(pEvent)) {
             switch (pEvent->eEventType) {
-            case 0:
+            case IET_BUTTON:
                 receiver.HandleType0(pEvent);
                 break;
-            case 3:
+            case IET_CHAR:
                 receiver.HandleType3(pEvent);
                 break;
-            case 1:
+            case IET_MOUSE_MOVE:
                 receiver.HandleType1(pEvent);
                 break;
-            case 2:
+            case IET_CURSOR_MOVE:
                 receiver.HandleType2(pEvent);
                 break;
-            case 4:
+            case IET_THUMBSTICK:
                 receiver.HandleType4(pEvent);
                 break;
-            case 5:
+            case IET_DEVICE_CONNECT:
                 receiver.HandleType5(pEvent);
                 break;
-            case 6:
+            case IET_KINECT:
                 receiver.HandleType6(pEvent);
                 break;
             }

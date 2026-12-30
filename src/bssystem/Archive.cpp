@@ -654,7 +654,7 @@ extern "C" int BSHash_WildCardCompare(void* self, void* a);
 extern "C" bool ArchiveManager_WildCardMatch(void* apSearchName, BSHash* apHash)
 {
     uint8_t hash[8];
-    BSHash_ctor(hash, apSearchName, 0);
+    BSHash_ctor(hash, apSearchName, ::BSHash::HASH_FILENAME);
     return BSHash_WildCardCompare(apHash, hash) == 0;
 }
 }   // namespace ns_ArchiveManager_WildCardMatch

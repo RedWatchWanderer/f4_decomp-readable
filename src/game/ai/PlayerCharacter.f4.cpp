@@ -90,6 +90,14 @@
 #include "types/TESPackage.h"
 #include "types/TESTopicInfo.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
+#include "enums/BSContainer.h"
+#include "enums/COMMAND_TYPE.h"
+#include "enums/INTERACTION_EXIT.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PLAYER_ACTION.h"
+#include "enums/RESET_3D_FLAGS.h"
+#include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140e99540
 namespace ns_PlayerCharacter_Sleep {
@@ -2858,7 +2866,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   forceQuestTargetRepath = true;
   PlayerCharacter_UpdatePlayerCombat(this, 0.0f);
   Methods()->CheckTempModifiers(this);
-  AIProcess_Set3DUpdateFlag(pCurrentProcess, 1);
+  AIProcess_Set3DUpdateFlag(pCurrentProcess, RESET_MODEL);
   float health = Actor_GetHealthPercentage(this);
   TESAudio_UpdatePlayerHeartbeatSound(health);
   bool lowHealth = bLowHealthIModEnabled_uValue_str && !(health > fPlayerHealthHeartbeatSlow_uValue_str);
@@ -2873,7 +2881,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   if (pSaveLoadGame->TestFlag(6)) {
     NiPointer<Actor> spmount;
     if (Actor_GetMount(this, &spmount)) {
-      Actor_Dismount(this, 1);
+      Actor_Dismount(this, INTERACTION_EXIT_QUICK);
       NiPointer<TESObjectREFR> spmountmarker;
       auto loc = TESObjectREFR_GetCurrentLocation(this);
       while (loc && loc->horseMarker.value == BSUntypedPointerHandle_21_5_hNull)
@@ -2891,7 +2899,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   BSSceneGraph *graph = Main_spWorldRoot;
   BSShaderUtil_SetCameraFOV_BSSceneGraph(graph, PlayerCamera_GetDefaultFOV(BSTSingletonSDMBase_pinstanceS_PlayerCamera), true, 0, false);
   UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-  UIMessageQueue_AddMessage(queue, InterfaceStrings_QScopeMenu(), 4);
+  UIMessageQueue_AddMessage(queue, InterfaceStrings_QScopeMenu(), UIMT_FORCE_HIDE);
   if (RadioEnableQueued) {
     RadioManager_EnablePlayerRadio(true, false);
     RadioEnableQueued = false;
@@ -2905,7 +2913,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   PerkUtilities_PreloadGrenadeTrajectory();
   PlayerCharacter_SynchronizePlayerLevelAndExperience(this);
   if (!GetActorDoingPlayerCommand())
-    AIProcess_SetCommandType(pCurrentProcess, 0);
+    AIProcess_SetCommandType(pCurrentProcess, COMMAND_NONE);
   if (ExtraDataList_GetDismembermentExtra(extraList) && !Methods()->IsDead(this, false))
     ExtraDataList_RemoveDismembermentExtra(extraList);
 }
@@ -4022,7 +4030,7 @@ bool PlayerCharacter::TryUnlockObject(TESObjectREFR *apLockedRef,
   bool unlocked = false;
   if (apLockedRef) {
     int eUseItem;
-    bool hasPick = Actor_HasObjects(this, pLockpick, 0, 1, 0, &eUseItem);
+    bool hasPick = Actor_HasObjects(this, pLockpick, POTYPE_NONE, 1, 0, &eUseItem);
     REFR_LOCK *lock = TESObjectREFR_GetLock(apLockedRef);
     ExtraLock *extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apLockedRef);
     if (lock && extraLock) {
@@ -8519,7 +8527,7 @@ extern bool bDialogueCameraEnable_uValue_str;
 
 // src: PC_PDB_2019 0x140eb8c50
 void PlayerCharacter::SetLastDialogueInput(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeInput) {
-  if (aeInput != 4) {
+  if (aeInput != SAPR_NONE) {
     NiPointer<TESObjectREFR> spspeaker;
     ObjectRefHandle hSpeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker);
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hSpeaker, spspeaker);
@@ -10657,7 +10665,7 @@ void PlayerCharacter::UpdatePlayerActions()
     while(action<endAction)
     {
         PlayerActionObject& current=PlayerActionObjectsA[action];
-        if(!(current.fTimer>0.0f) && action!=static_cast<PLAYER_ACTION>(4) && action!=static_cast<PLAYER_ACTION>(7))
+        if(!(current.fTimer>0.0f) && action!=PLAYER_ACTION_Z_KEY_OBJECT && action!=PLAYER_ACTION_STAND_ON_TABLE_CHAIR)
         {
             if(previous!=endAction) PlayerActionObjectsA[previous].eNext=current.eNext;
             else eMostRecentAction=current.eNext;
@@ -12790,7 +12798,7 @@ int PlayerCharacter_lambda_8e9c9783_operator_call(Closure* apThis, int, const ui
     if (spref.m_pObject) {
         return PlayerCharacter_lambda_b9221fcd_operator_call(apThis->pOwner, spref.m_pObject);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_8e9c9783_operator_call
 
@@ -13693,7 +13701,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_3ca1d188
 
@@ -13761,7 +13769,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_dce27d52
 

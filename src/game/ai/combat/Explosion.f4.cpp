@@ -45,6 +45,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSExplosionData.h"
 #include "types/TESLeveledList.h"
+#include "enums/LeveledListAllBelowForce.h"
 
 // @f4 0x140fa9d90
 namespace ns_Explosion_Manager_Add {
@@ -1130,7 +1131,7 @@ void Explosion::Initialize() {
     INSTANCE_FILTER filter;
     if (list) {
         BSScrapArray<CALCED_OBJECT> calcobjA(0x10, 0x58);
-        TESLeveledList_CalculateCurrentFormList(list, Actor_GetLevel(pPlayer_2), 1, &calcobjA, 0, true, &filter, 0);
+        TESLeveledList_CalculateCurrentFormList(list, Actor_GetLevel(pPlayer_2), 1, &calcobjA, DEFAULT, true, &filter, 0);
         TESForm *pCalced;
         if (calcobjA.size && (pCalced = calcobjA[0].pForm))
             INSTANCE_FILTER_operator_assign(&filter, calcobjA[0].filter);

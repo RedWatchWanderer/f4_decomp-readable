@@ -57,6 +57,8 @@
 #include "types/AnimationFileManagerSingleton.h"
 #include "NiRefObject.h"
 #include "types/BShkbAnimationGraphSwapData.h"
+#include "enums/BSContainer.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140f90250
 namespace ns_BGSAnimationSystemUtils_lambda_3917b636_operator_call {
@@ -109,7 +111,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSAnimationSystemUtils_lambda_60fd6728_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_60fd6728_operator_call
 
@@ -122,7 +124,7 @@ void __fastcall BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* a1, cons
 __int64 __fastcall BGSAnimationSystemUtils_lambda_ed62f482_operator_call(const EquippedWeapon* self, const EquippedWeapon* arEquippedWeapon)
 {
 	BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(self->Item.pObject, arEquippedWeapon);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_ed62f482_operator_call
 
@@ -1592,7 +1594,7 @@ int TaskCallback::BGSAnimationSystemUtils_lambda_27d4e7fb_operator_call(TaskCont
     TaskOwner* owner = BShkbAnimationGraph_GetProjectNameImpl(arhkbAnimationGraph);
     BSFixedString_operator_assign(entry, owner);
     BShkbUtils_GetActiveDynamicIdlesForCharacter(reinterpret_cast<TaskQueue*>(&arhkbAnimationGraph->queueHead), payload);
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_27d4e7fb_operator_call
 
@@ -1714,7 +1716,7 @@ bool GetAnimationEventForAction(void* apRef, int32_t* indexPtr, void* arEvent)
     DelayBits delay;
     delay.value = 0.0f;
     ActionData actionData;
-    ActionInput_ctor(&actionData, 2, apRef, element, 0, delay.bits);
+    ActionInput_ctor(&actionData, ActionInput::AP_TRY, apRef, element, 0, delay.bits);
     BSFixedString_ctor(&actionData.unk28);
     BSFixedString_ctor(&actionData.unk30);
 
@@ -1997,7 +1999,7 @@ unsigned int BGSAnimationSystemUtils_lambda_b74c0df3_operator_call(Object* apThi
 {
 	unsigned char k1c82 = BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(&arAnimationGraph->k1c8);
 	apThis->p0->u0 = (unsigned char)k1c82;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_b74c0df3_operator_call
 
@@ -2322,7 +2324,7 @@ int BGSAnimationSystemUtils_lambda_d422b52e_operator_call(TypeMatcher* matcher, 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_d422b52e_operator_call
 
@@ -2334,7 +2336,7 @@ int BGSAnimationSystemUtils_lambda_e679f392_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_e679f392_operator_call
 
@@ -2366,7 +2368,7 @@ void AIProcess_AddSubGraphIdleManagerRoot(unsigned __int64, Arg1*, unsigned int,
 unsigned int BGSAnimationSystemUtils_lambda_cb91ed30_operator_call(Object* apThis, Arg1* arIdleManagerRoot)
 {
 	AIProcess_AddSubGraphIdleManagerRoot(apThis->u0, arIdleManagerRoot, arIdleManagerRoot->u8, &arIdleManagerRoot->k10);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_cb91ed30_operator_call
 
@@ -2398,7 +2400,7 @@ void AIProcess_AddSubGraphIdleManagerRoot(unsigned __int64, Arg1*, unsigned int,
 unsigned int BGSAnimationSystemUtils_lambda_34fecfe6_operator_call(Object* apThis, Arg1* arIdleManagerRoot)
 {
 	AIProcess_AddSubGraphIdleManagerRoot(apThis->u0, arIdleManagerRoot, arIdleManagerRoot->u8, &arIdleManagerRoot->k10);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_34fecfe6_operator_call
 
@@ -2822,7 +2824,7 @@ uint64_t BSTObjectArena_ForEach_SubgraphIdentifier(int64_t self,uint64_t *aFunct
       value1 = value2 + 0x300;
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_34fecfe6
 
@@ -2871,7 +2873,7 @@ uint32_t target(ChunkIter* it, Ctx* aFunctor) {
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_cb91ed30
 
@@ -4434,7 +4436,7 @@ extern "C" int AnimationSystemUtils_VisithkbGraphFunctor_lambda_b74c0df3_operato
             *reinterpret_cast<char*>(*reinterpret_cast<void**>(b)) = result;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_lambda_b74c0df3_operator_call
 

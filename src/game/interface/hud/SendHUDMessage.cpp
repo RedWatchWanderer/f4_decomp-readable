@@ -19,6 +19,8 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/HUDPerkVaultBoyData.h"
+#include "enums/BSContainer.h"
+#include "enums/HUDDataClass.h"
 
 // @f4 0x140ae1ff0
 namespace ns_SendHUDMessage_PushHudMode {
@@ -1034,7 +1036,7 @@ uint32_t SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl(BGSBaseAlias* apAlias)
     if (apAlias) {
         apAlias->UpdateFromExternalAlias();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl
 
@@ -1423,7 +1425,7 @@ extern "C" HUDData* HUDData_ctor(HUDData* self)
     self->vtable = &HUDDataBase_vftable;
     BSFixedString_ctor_char(&self->unk18, 0);
     self->vtable = &HUDData_vftable;
-    self->eClassType = 1;
+    self->eClassType = HUD_DATA;
     BSFixedStringCS_ctor(&self->String_pData);
     BSFixedString_ctor(&self->FixedStringData_pData);
     self->hPickRefFar_iBits = 0;

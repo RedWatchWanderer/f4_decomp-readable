@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "shared/hclOperator.h"
+#include "types/hclConstraintStiffnessModelUtil.h"
 
 // @f4 0x141ebce50
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -135,7 +136,7 @@ public:
 // src: PC_PDB_2019 0x141ebce50
 void hclSimulateOperator::notifyPreExecution(const hclOperatorExecutionData& data) const {
     hclSimClothInstance* sim = data.m_clothInstance->m_simClothInstances[m_simClothIndex];
-    const float slowMotion = sim->m_constraintStiffnessModelType == 1 ? 1.0f : sim->m_slowMotionFactor;
+    const float slowMotion = sim->m_constraintStiffnessModelType == hclConstraintStiffnessModelUtil::NONE ? 1.0f : sim->m_slowMotionFactor;
     const unsigned overrideSteps = sim->getSimulationInfo().m_subSteps;
     const float step = data.m_timestep / (slowMotion * (overrideSteps ? overrideSteps : m_subSteps));
     if (sim->m_lastTimeStepUsed == 0.0f && sim->getSimulationInfo().m_transferMotionEnabled) {

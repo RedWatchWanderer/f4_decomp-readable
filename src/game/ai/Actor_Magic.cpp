@@ -28,6 +28,11 @@
 #include "shared/Scratch.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/BSContainer.h"
+#include "enums/EffectArchetypes.h"
+#include "enums/MagicSystem.h"
+#include "enums/SOUL_LEVEL.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140e10680
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
@@ -409,7 +414,7 @@ bool Actor::AddSpell(SpellItem* apSpellIn)
                     scratch.functor.pfnNewVoicePower = (void*)&AddSpellPermanentMagicSuccessCallback;
                     scratch.functor.pActor = this;
                     scratch.functor.eSourceFormType = 0xff;
-                    scratch.functor.eTargetFormType = 0x0a;
+                    scratch.functor.eTargetFormType = MICN_ID;
                     CastPermanentMagicFunctor_operator_call(&scratch.functor, apSpellIn);
                 }
             }
@@ -3815,8 +3820,8 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* 
         void* r2 = reinterpret_cast<void*(*)(void*, int)>(vtbl[7])(r, 0);
         if (r2 != nullptr) {
             if ((*(reinterpret_cast<uint8_t*>(r2) + 0x38) & 1) != 0) {
-                Actor_DoSetSelectedSpell(self, 0, apSelectedSpell);
-                Actor_DoSetSelectedSpell(self, 1, apSelectedSpell);
+                Actor_DoSetSelectedSpell(self, MagicSystem::LEFT_HAND, apSelectedSpell);
+                Actor_DoSetSelectedSpell(self, MagicSystem::RIGHT_HAND, apSelectedSpell);
                 return;
             }
         }
@@ -3977,7 +3982,7 @@ void Actor_HandleMustStopTrigger(Actor* this_)
     Frame actionData;
     float zero = 0.0f;
     uint32_t eax = *(uint32_t*)&zero;
-    ActionInput_ctor(&actionData, 2, this_, r9, 0, eax);
+    ActionInput_ctor(&actionData, ActionInput::AP_TRY, this_, r9, 0, eax);
     BSFixedString_ctor(&actionData.bsFixed1);
     BSFixedString_ctor(&actionData.bsFixed2);
     __m128i z = _mm_setzero_si128();
@@ -4539,7 +4544,7 @@ int Actor::Actor_GetWardState()
 {
     if (pCurrentProcess)
         return AIProcess_GetWardState(pCurrentProcess);
-    return 0;
+    return MagicSystem::WS_NONE;
 }
 }   // namespace ns_Actor_GetWardState
 
@@ -4839,7 +4844,7 @@ void Actor::Actor_StartBeingSummoned()
         BGSActionData actionData;
         BGSAction* action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->GetDefaultAction();
         ActionPriority priority = { 0.0f };
-        ActionInput_ctor(&actionData, 2, this, action, 0, priority);
+        ActionInput_ctor(&actionData, ::ActionInput::AP_TRY, this, action, 0, priority);
         BSFixedString_ctor(&actionData.AnimEvent);
         BSFixedString_ctor(&actionData.TargetAnimEvent);
         actionData.vtable = TESActionData_vftable;
@@ -5259,7 +5264,7 @@ extern "C" uint32_t Actor_GetSoulLevel(Actor* self)
         uint16_t a = Actor_GetLevel(self);
         return MagicFormulas_GetActorSoulLevel(a, b);
     }
-    return 0;
+    return SOUL_NONE;
 }
 }   // namespace ns_Actor_GetSoulLevel
 
@@ -5294,17 +5299,17 @@ void Actor::DispelAlteredStates(unsigned int aeException)
 {
 	if ((ucFlags & 2))
 	{
-	if ((unsigned int)aeException != 0xb)
+	if ((unsigned int)aeException != EffectArchetypes::INVISIBILITY)
 	{
-	MagicTarget_Dispel_EffectArchetypes(&k110, 0xb, 0);
+	MagicTarget_Dispel_EffectArchetypes(&k110, EffectArchetypes::INVISIBILITY, 0);
 	}
 	}
 	unsigned char ghost = Actor_GetGhost(this);
 	if ((unsigned char)ghost)
 	{
-	if ((unsigned int)aeException != 0x29)
+	if ((unsigned int)aeException != EffectArchetypes::ETHEREALIZE)
 	{
-	MagicTarget_Dispel_EffectArchetypes(&k110, 0x29, 0);
+	MagicTarget_Dispel_EffectArchetypes(&k110, EffectArchetypes::ETHEREALIZE, 0);
 	}
 	}
 }
@@ -5822,7 +5827,7 @@ bool Actor_SetWeaponMagicDrawn(Actor* self, bool abDrawn)
     bool drawnA = false;
     if (actor->selectedSpell[0] != nullptr)
     {
-        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals((void*)TaskQueueInterface_pInstance, actor, 0, abDrawn, true);
+        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals((void*)TaskQueueInterface_pInstance, actor, MagicSystem::LEFT_HAND, abDrawn, true);
         if (!abDrawn)
         {
             MagicCaster* caster = actor->magicCasters[0];
@@ -5835,7 +5840,7 @@ bool Actor_SetWeaponMagicDrawn(Actor* self, bool abDrawn)
     drawnB = false;
     if (actor->selectedSpell[1] != nullptr)
     {
-        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals((void*)TaskQueueInterface_pInstance, actor, 1, abDrawn, true);
+        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals((void*)TaskQueueInterface_pInstance, actor, MagicSystem::RIGHT_HAND, abDrawn, true);
         if (!abDrawn)
         {
             MagicCaster* caster = actor->magicCasters[1];
@@ -6220,7 +6225,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Actor_Magic_lambda_e6936b44_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_e6936b44_operator_call
 
@@ -6233,7 +6238,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int Actor_Magic_lambda_443a6c42_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_443a6c42_operator_call
 
@@ -6496,7 +6501,7 @@ extern "C" int Actor_Magic_lambda_c33335fe_operator_call(Cls* self, void* apEnch
         void* r8 = *reinterpret_cast<void**>(self->unk08);
         MagicCaster_CastWornEnchantment(result, apEnch, r8, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_c33335fe_operator_call
 
@@ -6719,19 +6724,19 @@ uint64_t MagicCaster_CastWornEnchantment(uint64_t, uint64_t, uint64_t, uint8_t);
 uint32_t Actor_Magic_lambda_0143ac9f_operator_call(uint64_t self, uint64_t apEnch, uint64_t arg3, uint64_t arg4)
 {
     if (apEnch == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult1 = Actor_CanCastWornEnchantment(value1, apEnch, arg3, arg4);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
     MagicCaster_CastWornEnchantment(value6, apEnch, value5, 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_0143ac9f_operator_call
 
@@ -6772,7 +6777,7 @@ extern "C" int32_t Actor_Magic_lambda_656e4340_operator_call(void* unused, Objec
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_656e4340_operator_call
 
@@ -6798,7 +6803,7 @@ extern "C" int Actor_Magic_lambda_656e4340_helper_func_cdecl(Cls* apEnch)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_656e4340_helper_func_cdecl
 
@@ -6826,7 +6831,7 @@ extern "C" int32_t Actor_Magic_lambda_d7f70a92_operator_call(void* self, Object*
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_d7f70a92_operator_call
 
@@ -6854,7 +6859,7 @@ int Actor_Magic_lambda_d7f70a92_helper_func_cdecl(EnchantmentItem* apEnch)
     if (apEnch && apEnch->vtable->isBusy(apEnch) == 0 && apEnch->vtable->isLocked(apEnch) == 0)
         MagicItem_Unload(apEnch, true);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_d7f70a92_helper_func_cdecl
 
@@ -7236,7 +7241,7 @@ bool SlotOwner::DrawSheathMagicHelper(int32_t aeSource, bool abDrawn) throw()
 {
     if (entries[aeSource]) {
         TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, this, aeSource, abDrawn, true);
-        if (!abDrawn && aeSource != 4) {
+        if (!abDrawn && aeSource != MagicSystem::CASTING_SOURCE_COUNT) {
             SlotObject* object = objects[aeSource];
             if (object) {
                 MagicCaster_InterruptCast(object, true);
@@ -7514,7 +7519,7 @@ public:
 unsigned int Actor_Magic_lambda_de079bdf_operator_call(Object* apThis, Arg1* arEquippedWeapon)
 {
 	apThis->p0->V239(arEquippedWeapon, arEquippedWeapon->u18);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_de079bdf_operator_call
 
@@ -7679,7 +7684,7 @@ int Actor_Magic_lambda_4a8c7ae9_operator_call(TypeMatcher* matcher, Form** arEqu
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_4a8c7ae9_operator_call
 
@@ -7691,7 +7696,7 @@ int Actor_Magic_lambda_5c3dfe35_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_5c3dfe35_operator_call
 
@@ -7806,7 +7811,7 @@ int Actor_Magic_lambda_a16fca6a_operator_call(void** self, void* arItem) {
     if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
         return DispelWornItemEnchantsVisitor_operator_call(*self, arItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_a16fca6a_operator_call
 
@@ -7850,7 +7855,7 @@ int Actor_Magic_lambda_29703125_operator_call(OuterLambda* self, EnchantTarget* 
         EnchantingVisitor visitor;
         TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(arItem->form, arItem->GetExtraData(), instance, &visitor);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_29703125_operator_call
 
@@ -7888,7 +7893,7 @@ int Actor_Magic_lambda_434d2c2d_operator_call(void* self, Obj* arItem)
         TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(arItem->m_pField0, arItem->m_pField8->m_pField18, r, &out);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_434d2c2d_operator_call
 
@@ -8164,7 +8169,7 @@ public:
 unsigned int Actor_Magic_lambda_f9a0de36_operator_call(Object* apThis, Arg1* arEquippedItem)
 {
 	apThis->p0->p0->V239(arEquippedItem, arEquippedItem->u18);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_f9a0de36_operator_call
 
@@ -8181,7 +8186,7 @@ int Actor_Magic_lambda_b99b719f_operator_call(const EntryFilter* self, const voi
     if (actual == expected) {
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_b99b719f_operator_call
 
@@ -8482,7 +8487,7 @@ unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, Arg1* arE
 	{
 	apThis->p8->p0->p0->V239(arEquippedItem, arEquippedItem->u18, v0);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_794956d3_operator_call
 
@@ -9102,7 +9107,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125(Pair
             TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(pair->first, pair->second->unk18, result, &local);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125
 
@@ -9184,7 +9189,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_794956d3(Equipped
             fn(obj, it, it->equipIndex);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_794956d3
 
@@ -9757,7 +9762,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d(BSTA
             TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(item.object, item.stackData->extra.get(), instance, &result);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d
 
@@ -10129,7 +10134,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -11553,7 +11558,7 @@ int LocalCastAliasSpellVisitor::CastAliasSpellVisitor_operator_call(void* arRefA
     {
         BSTArray_ForEach_SpellItem(BGSRefAlias_QAliasSpellArray(arRefAlias), pFunctor);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CastAliasSpellVisitor_operator_call
 
@@ -11847,7 +11852,7 @@ void MagicTarget_Dispel_EffectItem(void*, unsigned __int64, unsigned __int64, un
 unsigned int DispelFirstOnlyFunctor_operator_call(Object* apThis, unsigned __int64 apEffect)
 {
 	MagicTarget_Dispel_EffectItem(&apThis->p10->k110, apEffect, apThis->u18, 0, 1);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_DispelFirstOnlyFunctor_operator_call
 
@@ -11894,7 +11899,7 @@ int Closure::DispelWornItemEnchantsVisitor_operator_call(Item* item)
     TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(item->context, key, other, FlagRef(&found));
     if (found)
         MagicTarget_Dispel_TESBoundObject(target, item->context, enable);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DispelWornItemEnchantsVisitor_operator_call
 
@@ -12137,7 +12142,7 @@ int PreloadWornItemEnchantsVisitor_operator_call(void* apThis, Object* arItem)
     __int64 tmp;
     auto t1 = arItem->m8->m18;
     TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(arItem->m0, arItem->m8->m18, (ExtraDataList_GetInstanceData(t1, arItem)), &tmp);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PreloadWornItemEnchantsVisitor_operator_call
 
@@ -12424,7 +12429,7 @@ uint64_t UnloadWornItemEnchantsVisitor_operator_call(uint64_t argument1,uint64_t
 
   value1 = (uint64_t)list->GetInstanceData();
   TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92((uint64_t)(*argument2), (uint64_t)(*(uint64_t *)(argument2[1] + 0x18)), (uint64_t)(value1), (uint64_t)(&buffer10));
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_UnloadWornItemEnchantsVisitor_operator_call
 

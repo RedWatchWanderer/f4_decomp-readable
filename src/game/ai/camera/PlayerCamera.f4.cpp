@@ -34,6 +34,8 @@
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 #include "types/hkLocalFrame.h"
+#include "enums/CameraStates.h"
+#include "types/hknpActivationMode.h"
 
 // @f4 0x141248a50
 namespace ns_PlayerCamera_ctor {
@@ -1515,11 +1517,11 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
       NiPointer<Actor> spactor;
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCameraTarget, spactor);
       if (spactor.ptr && spactor.ptr->actorState.interactingState != 2)
-        PushState(0);
+        PushState(CS_FIRSTPERSON);
     } else {
       pPlayer_2->Show1stPerson(false);
       pFurnitureState->bPathTo = TESFurniture_IsThirdOnly(*apFurnitureREFR);
-      PushState(9);
+      PushState(CS_FURNITURE);
     }
     pFurnitureState->SetFurniture(apFurnitureREFR);
   }
@@ -2666,7 +2668,7 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
   if (spPhysicsWorld.val() && CameraBodyId.value() != 0x7fffffff) {
     {
       WorldLock lock(spPhysicsWorld.val());
-      hknpWorld_destroyBodies(spPhysicsWorld.val(), &CameraBodyId, 1, 1);
+      hknpWorld_destroyBodies(spPhysicsWorld.val(), &CameraBodyId, 1, hknpActivationMode::ACTIVATE);
     }
     CameraBodyId = hknpBodyId(0x7fffffff);
     spPhysicsWorld = 0;

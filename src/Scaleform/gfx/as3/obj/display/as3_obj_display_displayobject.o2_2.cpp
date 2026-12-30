@@ -11,6 +11,7 @@
 #include "shared/RefObject.h"
 #include "shared/RefCounted.h"
 #include "shared/ASStringNode.h"
+#include "enums/Scaleform_GFx_AS3.h"
 
 // @f4 0x142256680
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All {
@@ -10192,7 +10193,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::DisplayObject::parentGet(
         AS3::AvmDisplayObj* avmParent = static_cast<AS3::AvmDisplayObj*>(
             const_cast<GFx::AvmDisplayObjBase*>(parent->GetAvmObjImpl())->ToAvmDispObj());
         Instances::fl_display::DisplayObject* as3Parent = avmParent->GetAS3Obj();
-        if (as3Parent && as3Parent->pTraits->TraitsType >= 0x18)
+        if (as3Parent && as3Parent->pTraits->TraitsType >= ::Scaleform::GFx::AS3::Traits_DisplayObjectContainer)
         {
             result.SetPtr(static_cast<DisplayObjectContainer*>(as3Parent));
             return;

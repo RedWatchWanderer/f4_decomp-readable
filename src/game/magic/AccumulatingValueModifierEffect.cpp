@@ -14,6 +14,7 @@
 #include "shared/NiRefObj.h"
 #include "Actor.h"
 #include "BSTSingletonImplicit.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c4cfc0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1182,7 +1183,7 @@ void ValueModifierEffect_CheckTarget();
 
 void init_accumulatorRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(accumulatorRegistrar, 32, AccumulatingValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(accumulatorRegistrar, EffectArchetypes::ACCUMULATING_MAGNITUDE, AccumulatingValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
 
 // @f4 0x142a941d0

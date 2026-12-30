@@ -97,6 +97,9 @@
 #include "types/ExtraFactionChanges.h"
 #include "types/ExtraAmmo.h"
 #include "types/ExtraLastFinishedSequence.h"
+#include "enums/LEV_CREA_MODIFIER.h"
+#include "enums/LOCK_LEVEL.h"
+#include "enums/LeveledListAllBelowForce.h"
 
 // @f4 0x1400b7040
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -1082,19 +1085,19 @@ extern int iLockLevelMaxInaccessible_uValue_str; // iLockLevelMaxInaccessible
 int ClassifyLockLevel(int aiVal)
 {
     if (aiVal <= iLockLevelMaxEasy_uValue_str)
-        return 0;
+        return LL_EASY;
     if (aiVal <= iLockLevelMaxAverage_uValue_str)
-        return 1;
+        return LL_AVERAGE;
     if (aiVal <= iLockLevelMaxHard_uValue_str)
-        return 2;
+        return LL_HARD;
     if (aiVal <= iLockLevelMaxVeryHard_uValue_str)
-        return 3;
+        return LL_VERYHARD;
     if (aiVal <= iLockLevelMaxBarred_uValue_str)
-        return 7;
+        return LL_BARRED;
     if (aiVal <= iLockLevelMaxChained_uValue_str)
-        return 8;
+        return LL_CHAINED;
     if (aiVal <= iLockLevelMaxTerminal_uValue_str)
-        return 6;
+        return LL_TERMINAL;
     return aiVal <= iLockLevelMaxInaccessible_uValue_str ? 5 : 4;
 }
 }   // namespace ns_REFR_LOCK_NumericValueToEnum
@@ -5449,7 +5452,7 @@ struct Record350 {
 // src: value-type table lookup, with a default for out-of-range indices
 float ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER(int aeModifier) {
     Record350** table = (Record350**)pLevCreaModMult;
-    if ((unsigned)aeModifier <= 3) return table[aeModifier]->f08;
+    if ((unsigned)aeModifier <= LCM_VERYHARD) return table[aeModifier]->f08;
     return real_3f800000;
 }
 }   // namespace ns_ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER
@@ -5494,10 +5497,10 @@ struct ExtraLevCreaModifier {
 // src: map the value-type selector to a compact code
 int ExtraLevCreaModifier::GetAllBelowForce() {
     switch (eModifier) {
-    case 0: return 1;
-    case 3: return 2;
-    case 4: return 0;
-    default: return -1;
+    case 0: return ALWAYS;
+    case 3: return SHIFT_UP;
+    case 4: return DEFAULT;
+    default: return NEVER;
     }
 }
 }   // namespace ns_ExtraLevCreaModifier_GetAllBelowForce

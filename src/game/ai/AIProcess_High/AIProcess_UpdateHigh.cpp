@@ -16,6 +16,12 @@
 #include "types/BGSEquipSlot.h"
 #include "types/BGSAIOperationsMeter.h"
 #include "types/BGSKeyword.h"
+#include "enums/COMBAT_WEAPON_TYPE.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/WEAPON_TYPE.h"
 
 class BGSScene;
 class BGSSoundOutput;
@@ -760,7 +766,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
             REFRVIRT(apActor)->SetPosition(sptargetRef->data.Location, true);
             TESObjectREFR_MoveRefToNewSpace(apActor, GetParentCell(sptargetRef), TESObjectREFR_GetWorldSpace(sptargetRef));
         }
-        self->pHigh->eFadeState = 1;
+        self->pHigh->eFadeState = AIProcess::FADE_IN;
         REFRVIRT(apActor)->Resurrect(true, true);
         AIProcess_ClearAll3DUpdateFlags(self);
         TESObjectCELL* pCell = apActor->pParentCell;
@@ -795,7 +801,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
             self->pHigh->bpCapLineFailed = false;
         }
     }
-    if (!self->pHigh->bGreetingFlag && Actor_RequestDetectionLevel(apActor, pPlayer_2, 3) > 0) {
+    if (!self->pHigh->bGreetingFlag && Actor_RequestDetectionLevel(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0) {
         self->pHigh->fGreetingTimer -= appTimer_fDelta;
         self->pHigh->fExclusiveTimer -= appTimer_fDelta;
     }
@@ -963,7 +969,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                             if (self->pHigh->bFistsDrawn && !self->pHigh->bProcedureDoesEquip && weaponArray.size) {
                                 ActorEquipManager_UnequipItems(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, weaponArray, true);
                             } else if (!weaponArray.size && !self->pHigh->bProcedureDoesEquip) {
-                                TESForm* pBestWeapon = ACTORCALLS(apActor)->TESObjectREFR_GetBestWeapon(7, -1, false, 0).pObject;
+                                TESForm* pBestWeapon = ACTORCALLS(apActor)->TESObjectREFR_GetBestWeapon(COMBAT_WEAPON_NONE, WEAPON_NONE, false, 0).pObject;
                                 if (pBestWeapon && !TESObjectREFR_WearingObject(apActor, static_cast<TESBoundObject*>(pBestWeapon), 0)) {
                                     BGSObjectInstance BestWeapon(pBestWeapon, 0);
                                     ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, BestWeapon, 0, 1, 0, true, false, true, false,
@@ -980,7 +986,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                         if (self->pHigh->bFistsDrawn && !self->pHigh->bProcedureDoesEquip && weaponArray.size) {
                             ActorEquipManager_UnequipItems(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, weaponArray, true);
                         } else if (!weaponArray.size && !self->pHigh->bProcedureDoesEquip) {
-                            TESForm* pBestWeapon = ACTORCALLS(apActor)->TESObjectREFR_GetBestWeapon(7, -1, false, 0).pObject;
+                            TESForm* pBestWeapon = ACTORCALLS(apActor)->TESObjectREFR_GetBestWeapon(COMBAT_WEAPON_NONE, WEAPON_NONE, false, 0).pObject;
                             if (pBestWeapon && !TESObjectREFR_WearingObject(apActor, static_cast<TESBoundObject*>(pBestWeapon), 0)) {
                                 BGSObjectInstance BestWeapon(pBestWeapon, 0);
                                 ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, BestWeapon, 0, 1, 0, true, false, true, false,
@@ -998,7 +1004,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                     REFRVIRT(apActor)->DrawWeaponMagicHands(false);
             }
         }
-        if (pPackage && pPackage->ePROCEDURE_TYPE != -1) {
+        if (pPackage && pPackage->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_NONE) {
             if (!REFRVIRT(apActor)->IsDead(true)) {
                 NiPointer<TESObjectREFR> sploc;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hGenericLocation, sploc);
@@ -1115,7 +1121,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                             AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                         } else if (pPackage->PackData.cPackType == 1) {
                             const TESFollowPackageData* pFollowData = TESPackage_GetFollowPackageData(pPackage);
-                            if (pPackage->ePROCEDURE_TYPE == 7 && TESPackage_GetPackageSecondLocation(pPackage)) {
+                            if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_AMBUSH_FOLLOW && TESPackage_GetPackageSecondLocation(pPackage)) {
                                 if (TESPackage_IsTargetAtSecondLocation(pPackage, apActor, pFollowData->fTriggerRadius))
                                     AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                             } else {
@@ -1136,7 +1142,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                                     if (IsFartherThan(apActor, sptarget,
                                                       static_cast<float>(PackageTarget_GetTargValue(pPackage->pPackTarg))))
                                         AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
-                                } else if (pPackage->ePROCEDURE_TYPE == 0x14) {
+                                } else if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_NPC) {
                                     float fHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
                                     if (fHour >= self->pHigh->fDetectListTimer + fAIConversationExploreTime_uValue_str) {
                                         self->pHigh->fDetectListTimer = fHour;
@@ -1195,7 +1201,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                             NiPointer<TESObjectREFR> sptarget2;
                             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget2);
                             if (sptarget2)
-                                AIProcess_ProcessGreet_DIALOGUE_TYPE(self, apActor, 7, 0x62, sptarget2, 0, true, false, false, false);
+                                AIProcess_ProcessGreet_DIALOGUE_TYPE(self, apActor, DT_MISCELLANEOUS, DST_MISC_PURSUE_IDLE, sptarget2, 0, true, false, false, false);
                         }
                         if (self->pHigh)
                             self->pHigh->fGreetingTimer = fAIForceGreetingTimer_uValue_str;
@@ -1242,7 +1248,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                     }
                     if (eType == 33 || eType == 46 || eType == 48 || eType == 49)
                         AIProcess_ProcessCustom(self, apActor, bNewPackage, true, appTimer_fDelta);
-                    if (pPackage->ePROCEDURE_TYPE == 36) {
+                    if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_PATROL) {
                         const TESPatrolPackageData* pPatrolData = TESPackage_GetPatrolPackageData(pPackage);
                         bool bRepeatable = pPatrolData && pPatrolData->bRepeatable;
                         const PackageSchedule* pSchedule = &pPackage->packSched;
@@ -1257,7 +1263,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                         }
                         return;
                     }
-                    if (pPackage->ePROCEDURE_TYPE == 26 && pPackage->pPackTarg && TESPackage_GetInitialTargetCount(pPackage) == 0) {
+                    if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_USEITEMAT && pPackage->pPackTarg && TESPackage_GetInitialTargetCount(pPackage) == 0) {
                         AIProcess_AddToProcedureIndexRunning(self, apActor, -3);
                         return;
                     }
@@ -1272,7 +1278,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                     }
                     if (TESPackage_GetOncePerDay(pPackage))
                         Actor_SetRunOnceExtraPackage(apActor, pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
-                    if (pPackage->ePROCEDURE_TYPE == 2 || pPackage->ePROCEDURE_TYPE == 24) {
+                    if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACTIVATE || pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC) {
                         if (AIProcess_GetCurrentActionComplete(self)) {
                             if (!sptarget) {
                                 AIProcess_SetTargetForPackage(self, apActor);

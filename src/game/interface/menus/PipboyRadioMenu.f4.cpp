@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/PipboyRadioMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/MemberValue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b9b180
 namespace ns_PipboyRadioMenu_UpdateData {
@@ -300,7 +301,7 @@ int PipboyRadioMenu_lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObjec
         sfRadioStation.SetMember("enabled", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(arRadioStation, &PipboyRadioData_StationInRangeKeySC)->value);
         ctx->list->PushBack(sfRadioStation);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyRadioMenu_lambda_4e03de11_operator_call
 

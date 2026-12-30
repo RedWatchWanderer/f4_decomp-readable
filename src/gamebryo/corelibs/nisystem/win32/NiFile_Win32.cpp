@@ -242,7 +242,7 @@ extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
 {
     uint64_t out = 0;
     uint32_t* field = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
-    uint32_t result = BSSystemFile_DoSeek(field, 0, 1, &out);
+    uint32_t result = BSSystemFile_DoSeek(field, 0, BSSystemFile::SM_CUR, &out);
     *field = (*field & 0x80000000U) | result;
     return out;
 }

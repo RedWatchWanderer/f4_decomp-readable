@@ -12,6 +12,7 @@
 #include "types/hclVectorBuffer.h"
 #include "types/hclSimdVectorAccessor.h"
 #include "types/hclBufferUsageTracker.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f85330
 extern void* hclLocalRangeConstraintSet_vftable[]; // ??_7hclLocalRangeConstraintSet@@6B@
@@ -47,7 +48,7 @@ struct LocalHclLocalRangeConstraintSet
 
 LocalHclLocalRangeConstraintSet* LocalHclLocalRangeConstraintSet::hclLocalRangeConstraintSet_ctor()
 {
-    hclConstraintSet_ctor_hclConstraintSetType(this, 5);
+    hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_LOCAL_RANGE);
     vtable = hclLocalRangeConstraintSet_vftable;
     settings.Init();
     settings.scale = 1.0f;

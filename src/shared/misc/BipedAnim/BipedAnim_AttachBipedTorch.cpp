@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/ProcessLists.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -201,7 +202,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
         AIProcess *process = actor->pCurrentProcess;
         if (process && Actor_GetProcessLevel(actor) == 0 && Methods(actor)->GetBiped(actor).pPtr == this &&
             (!pSaveLoadGame || !pSaveLoadGame->HasFlag(1)))
-            AIProcess_FindSpecialIdletoPlay(process, *actor, 43, apTorch, 0);
+            AIProcess_FindSpecialIdletoPlay(process, *actor, DO_ACTION_ACTIVATE, apTorch, 0);
     }
 
     if (object[slot].Parent.pObject && object[slot].spPartClone) {

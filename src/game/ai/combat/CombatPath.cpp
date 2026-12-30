@@ -70,6 +70,7 @@
 #include "types/CombatPathingRequest.h"
 #include "types/CombatGroup.h"
 #include "types/CombatPathDestinationFollowActor.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1411d8d40
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -6547,9 +6548,9 @@ uint32_t CombatPath_lambda_f5fbdbd8_operator_call(NodeRef* a_this, Node* arShape
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatPath_lambda_f5fbdbd8_operator_call
 
@@ -6577,9 +6578,9 @@ uint32_t CombatPath_lambda_acc77f5c_operator_call(NodeRef* a_this, Node* arShape
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatPath_lambda_acc77f5c_operator_call
 
@@ -6625,7 +6626,7 @@ struct Object
 int CombatPath_lambda_46fd67cf_operator_call(void* const& value, Object* apPathController)
 {
     apPathController->unknown040(value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPath_lambda_46fd67cf_operator_call
 
@@ -6658,7 +6659,7 @@ struct Target
 int32_t CombatPath_lambda_fedd8e83_operator_call(Source* source, Target* apPathController)
 {
     apPathController->Method(source->m_pValue);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPath_lambda_fedd8e83_operator_call
 
@@ -6697,7 +6698,7 @@ struct Callback
 int CombatPath_lambda_dbde230e_operator_call(void* const& source, Callback* apPathController)
 {
     apPathController->unknown038(source);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatPath_lambda_dbde230e_operator_call
 

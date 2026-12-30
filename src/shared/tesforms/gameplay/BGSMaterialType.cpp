@@ -15,6 +15,8 @@
 #include "shared/TESModel.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/ScatterEntry.h"
+#include "enums/BSCRC32.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404b2e30
 namespace ns_BGSMaterialType_ctor {
@@ -824,7 +826,7 @@ extern "C" void BGSMaterialType_CalcMaterialID(BGSMaterialType* self)
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void* result = BSFixedString_QString(p + 0x60);
     if (result != nullptr) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(p + 0x68, result, 1, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(p + 0x68, result, BSCRC32::FORCE_CASE_LOWER, 0);
     } else {
         *reinterpret_cast<uint32_t*>(p + 0x68) = 0;
     }
@@ -1623,7 +1625,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<BGSMaterialType, 102, 75, 6>::GetObjectType() const
 {
-    return 75;
+    return OBJECT_MATERIALTYPE;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectType
 

@@ -20,6 +20,7 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSScene.h"
+#include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 
 // @f4 0x140ca2d00
 namespace ns_MenuTopicManager_SetCanSkip {
@@ -686,16 +687,16 @@ void MenuTopicManager::OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType
 
     DIALOGUE_SUBTYPE eSubtype = (DIALOGUE_SUBTYPE)0x73;
     switch (aType) {
-    case 0:
+    case SAPR_POSITIVE:
         eSubtype = (DIALOGUE_SUBTYPE)0x71;
         break;
-    case 1:
+    case SAPR_NEGATIVE:
         eSubtype = (DIALOGUE_SUBTYPE)0x72;
         break;
-    case 2:
+    case SAPR_NEUTRAL:
         eSubtype = (DIALOGUE_SUBTYPE)0x73;
         break;
-    case 3:
+    case SAPR_QUESTION:
         eSubtype = (DIALOGUE_SUBTYPE)0x74;
         break;
     }

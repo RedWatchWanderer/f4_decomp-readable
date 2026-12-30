@@ -27,6 +27,8 @@
 #include "shared/VolInt.h"
 #include "BSTSingletonImplicit.h"
 #include "NiPointer.h"
+#include "enums/BSContainer.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141c95c20
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
@@ -1182,9 +1184,9 @@ int BSTextureDB_CreateNullTexture(void* apNameText, Object* apArg2)
     if (apArg2->m0 != 0)
     {
         BSTextureDB_SetTexture(apArg2->m0);
-        return 0;
+        return BSResource::EC_NONE;
     }
-    return 1;
+    return BSResource::EC_NOT_EXIST;
 }
 }   // namespace ns_BSTextureDB_CreateNullTexture
 
@@ -1920,7 +1922,7 @@ struct Forwarder_141c987b0
 int32_t Forwarder_141c987b0::BSTextureDB_lambda_f4e3275e_operator_call(void* aKey, void* apEntry)
 {
     BSResource_RHandleType_operator_assign_TESDataHandler(target, apEntry);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTextureDB_lambda_f4e3275e_operator_call
 
@@ -4185,7 +4187,7 @@ int BSResource_EntryDBBase_Demand_BSTextureDB_char(BSResource_EntryDBBase_Demand
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
-        return 1;
+        return ::BSResource::EC_NOT_EXIST;
 found:
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_TESDataHandler(arResult, 0);
@@ -5116,7 +5118,7 @@ int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData
         }
     }
     BSResource_EntryDBBaseUtil_PostDemandEntryAction(result);
-    return 0;
+    return ::BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_EntryDBBase_RegisterAt_BSTextureDB
 
@@ -5319,7 +5321,7 @@ int BSResource_EntryDBBase_Request_BSTextureDB_char(Container* container, void* 
         }
     }
     if (!item)
-        return 1;
+        return ::BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_TESDataHandler(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BSTextureDB(container, apNameText, item, arResult, aPriority, arUserArgs);

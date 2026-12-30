@@ -11,6 +11,9 @@
 #include "types/CombatController.h"
 #include "types/CastPowerItem.h"
 #include "types/TESFaction.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/COL_LAYER.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140da0660
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -539,7 +542,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             int layer = (State(a) != 0 || rag) ? 0x21 : 8;
             if (pc) layer = !IsDead(a, true) ? 8 : 0x20;
             int motion = pc ? 1 : 2;
-            void* extra = TESObjectREFR_GetDismembered(a, 0x1a) ? BSUtilities_GetObjectByName(obj, &FixedStrings_strLimbNodeName, true, true) : 0;
+            void* extra = TESObjectREFR_GetDismembered(a, BGSBodyPartDefs::LIMB_COUNT) ? BSUtilities_GetObjectByName(obj, &FixedStrings_strLimbNodeName, true, true) : 0;
             BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e(extra, EmptyLambda());
             uint32_t grp;
             if (!Actor_IsOnMount(a)) {
@@ -594,8 +597,8 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             }
             if (extra) {
                 bhkWorld_AddObjects(a->pParentCell->GetHavokWorld(), extra, true, false, 0, true, 0);
-                bhkWorld_SetMotion(extra, 1, true, true, false);
-                bhkUtilFunctions_SetLayerAndSync(extra, 0x20, true);
+                bhkWorld_SetMotion(extra, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, false);
+                bhkUtilFunctions_SetLayerAndSync(extra, L_DEADBIP, true);
             }
         }
         if (cc) bhkCharacterController_SetWorld(cc, attach ? world : 0);
@@ -608,7 +611,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (State(a) == 7 || (a->actorState.uiState1 & 0x1e0000) == 0x60000 || IsDead(a, false)) {
         if (a->pCurrentProcess) AIProcess_CloseEyesInstantly(a->pCurrentProcess, a);
     }
-    if (a->eCriticalStage != 0 && VF(void* (*)(Actor*), a, 0x460)(a))
+    if (a->eCriticalStage != ACS_NONE && VF(void* (*)(Actor*), a, 0x460)(a))
         TaskQueueInterface_QueueActorApplyCriticalStage(TaskQueueInterface_pInstance, a);
     Actor_UpdateCombatData(a);
     Actor_UpdateDismemberedLimbVel(a);
@@ -697,7 +700,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             a->pBaseForm->pCrimeFaction = 0;
     }
     if (PowerArmor_QActorInPowerArmor(a)) {
-        if (TESObjectREFR_GetKeywordItemCount(a, PowerArmor_GetFrameKeyword(), 0x1d, true, 0) == 0 && a->pBaseForm && a->pBaseForm->pPowerArmorRef != 0)
+        if (TESObjectREFR_GetKeywordItemCount(a, PowerArmor_GetFrameKeyword(), ARMO_ID, true, 0) == 0 && a->pBaseForm && a->pBaseForm->pPowerArmorRef != 0)
             PowerArmor_SwitchToPowerArmor(a, 0, 0);
     }
     a->fVoiceTimer = 0;

@@ -12,6 +12,7 @@
 #include "shared/IFormFactory.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1404b0210
 namespace ns_BGSListForm_ctor {
@@ -908,7 +909,7 @@ int BGSListForm_lambda_ececaa8c_operator_call(LoadContext* context, FormReferenc
         it->form = form;
     else
         *abRemove = true;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSListForm_lambda_ececaa8c_operator_call
 

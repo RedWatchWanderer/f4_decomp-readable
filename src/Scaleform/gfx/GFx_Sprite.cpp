@@ -5,6 +5,7 @@
 #include <stdarg.h>
 #include <string.h>
 #include "shared/ObjectSlot.h"
+#include "enums/Scaleform_GFx.h"
 
 // @f4 0x14226af00
 void Scaleform_GFx_Resource_AddRef(void* object);
@@ -1933,7 +1934,7 @@ uint32_t Scaleform_GFx_Sprite_GetPlayState(const Sprite* object)
     uint16_t flags = object->flags;
     if ((uint8_t)((flags >> 0xb) & 1))
         return object->value;
-    return 1;
+    return Scaleform::GFx::State_Stopped;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetPlayState
 
@@ -3502,7 +3503,7 @@ bool Scaleform_GFx_InteractiveObject_IsFocusEnabled(Sprite* state, int action);
 
 bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
 {
-    if (fmt == 1)
+    if (fmt == Scaleform::GFx::GFx_FocusMovedByMouse)
         return Scaleform_GFx_InteractiveObject_IsFocusEnabled(state, fmt);
 
     if (state->mode == 0)

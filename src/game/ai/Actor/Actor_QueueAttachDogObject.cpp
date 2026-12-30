@@ -1520,7 +1520,7 @@ void Actor::QueueAttachDogObject(ENUM_FORM_ID aeType, NiAVObject* apObject, TESB
         translate.y = 5.0f;
         NiPoint3 kAngles = NiPoint3::ZERO;
 
-        if (aeType != static_cast<ENUM_FORM_ID>(0x2b))   // WEAP_ID (src: PDB 1.10.155); bound-settings arm first, as measured
+        if (aeType != WEAP_ID)   // WEAP_ID (src: PDB 1.10.155); bound-settings arm first, as measured
         {
             if (apBound)
             {

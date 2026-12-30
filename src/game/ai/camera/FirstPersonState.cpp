@@ -20,6 +20,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCamera.h"
 #include "types/NiNode.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141242ff0
 namespace ns_FirstPersonState_lambda_3917b636_operator_call {
@@ -1264,7 +1265,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int FirstPersonState_lambda_e455e94a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FirstPersonState_lambda_e455e94a_operator_call
 
@@ -1277,7 +1278,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int FirstPersonState_lambda_f896ea49_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FirstPersonState_lambda_f896ea49_operator_call
 
@@ -1509,7 +1510,7 @@ int FirstPersonState_lambda_1d6788e1_operator_call(const EntryFilter* self, cons
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FirstPersonState_lambda_1d6788e1_operator_call
 
@@ -1521,7 +1522,7 @@ int FirstPersonState_lambda_f0c2c854_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FirstPersonState_lambda_f0c2c854_operator_call
 

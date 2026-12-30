@@ -22,6 +22,13 @@
 #include "types/MenuCursor.h"
 #include "types/PipboyDataManager.h"
 #include "types/PipboyMenu.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/JobListManager.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140b92f20
 namespace ns_PipboyMenu_lambda_3917b636_operator_call {
@@ -284,9 +291,9 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     {
         apThis->uiMenuFlags |= 0x10000;
     }
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 2);
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_BASIC_MENU_NAV);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, apThis, &apThis->m40, "PipboyMenu", "root1.Menu_mc", 1, 0.0f);
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&apThis->pFilterHolder__Myptr, &apThis->m20);
     {
@@ -438,7 +445,7 @@ void PipboyMenu_dtor(PipboyMenu* apThis)
         MenuCursor_RestoreDefaultGamepadCursorSpeed(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         if (apThis->PipboyCursorEnabled != 0)
         {
-            ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 5);
+            ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LTHUMB_CURSOR);
             MenuCursor_UnregisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         }
     }
@@ -448,10 +455,10 @@ void PipboyMenu_dtor(PipboyMenu* apThis)
     }
     BSTEventSource_MenuOpenCloseEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m18, &apThis->me0);
     PlayerCamera_SetAllowAutoVanityMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x17);
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 2);
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LEVELUPMENU_PREVNEXT);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_BASIC_MENU_NAV);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
     void* result13 = HUDMode_QPipboy();
     SendHUDMessage_PopHudMode(result13);
     PipboyMenu_RemoveAllDataListeners(apThis);
@@ -610,7 +617,7 @@ uint8_t IMenu_CanAdvanceMovie();
 bool PipboyMenu_CanAdvanceMovie()
 {
     if (IMenu_CanAdvanceMovie() != 0) {
-        if (JobListManager_CheckState(1) == 0) {
+        if (JobListManager_CheckState(JobListManager::RS_JOBS) == 0) {
             return true;
         }
     }
@@ -725,7 +732,7 @@ struct PipboyMenu {
 
 // True when no menu blocks the action.
 bool PipboyMenu::PipboyMenu_ShouldHandleEvent() {
-    return !JobListManager_CheckState(1) && !(openCount > 0) && !BSTSingletonSDMBase_pinstanceS_PipboyManager->busy && !BSTSingletonSDMBase_pinstanceS_PipboyManager->locked && !BSTSingletonSDMBase_pinstanceS_PipboyManager->pendingCount;
+    return !JobListManager_CheckState(JobListManager::RS_JOBS) && !(openCount > 0) && !BSTSingletonSDMBase_pinstanceS_PipboyManager->busy && !BSTSingletonSDMBase_pinstanceS_PipboyManager->locked && !BSTSingletonSDMBase_pinstanceS_PipboyManager->pendingCount;
 }
 }   // namespace ns_PipboyMenu_ShouldHandleEvent
 
@@ -1209,12 +1216,12 @@ bool PipboyMenu_OnButtonEventRelease(char* self, char* arEventName)
         }
         char* value15 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         char* result16 = InterfaceStrings_QPipboyMenu();
-        UIMessageQueue_AddMessage(value15, result16, 3);
+        UIMessageQueue_AddMessage(value15, result16, UIMT_HIDE);
         return true;
     }
     char* value18 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     char* result19 = InterfaceStrings_QPipboyMenu();
-    UIMessageQueue_AddMessage(value18, result19, 3);
+    UIMessageQueue_AddMessage(value18, result19, UIMT_HIDE);
     return true;
 }
 
@@ -1232,11 +1239,11 @@ public:
 int PipboyMenu::ProcessEvent(const bool& arEvent)
 {
     if (arEvent) {
-        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 53, 2);
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_IDLE, ActionInput::AP_TRY);
     } else {
-        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 70, 2);
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_IDLE_STOP, ActionInput::AP_TRY);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyMenu_ProcessEvent_IdleInputEvent
 
@@ -1743,29 +1750,29 @@ void PipboyMenu::OnLeavePage(uint32_t aPage)
     ProcessTutorialEvent(aPage);
     switch (aPage) {
     case 0:
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &statsMenu, 0);
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &specialMenu, 1);
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &perksMenu, 2);
-        BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(0x17));
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &statsMenu, PipboyDataManager::STATS);
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &specialMenu, PipboyDataManager::SPECIAL);
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &perksMenu, PipboyDataManager::PERKS);
+        BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(::UserEvents::ICI_LEVELUPMENU_PREVNEXT);
         break;
     case 1:
         ++BSTSingletonSDMBase_pinstanceS_PipboyManager->inventory3DManager.DisableInputUserCount;
         BSTSingletonSDMBase_pinstanceS_PipboyManager->inventory3DManager.ClearModel();
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &inventoryMenu, 3);
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &inventoryMenu, PipboyDataManager::INVENTORY);
         break;
     case 2:
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &questMenu, 4);
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &workshopMenu, 5);
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &logMenu, 6);
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &questMenu, PipboyDataManager::QUEST);
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &workshopMenu, PipboyDataManager::WORKSHOP);
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &logMenu, PipboyDataManager::LOG);
         break;
     case 3:
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &mapMenu, 7);
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &mapMenu, PipboyDataManager::MAP);
         break;
     case 4:
         if (radioMenu.radioModeActive) {
             radioMenu.ToggleRadioMode();
         }
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &radioMenu, 8);
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &radioMenu, PipboyDataManager::RADIO);
         break;
     }
 }
@@ -1995,9 +2002,9 @@ void PipboyMenu::OnEnterPage(unsigned int aPage)
     {
     case 0:
         BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_PIPBOY_STATS, ActionInput::ACTIONPRIORITY_2);
-        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, StatsMenuObj, 0);
-        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, SpecialMenuObj, 1);
-        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, PerksMenuObj, 2);
+        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, StatsMenuObj, PipboyDataManager::STATS);
+        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, SpecialMenuObj, PipboyDataManager::SPECIAL);
+        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, PerksMenuObj, PipboyDataManager::PERKS);
         break;
     case 1:
         BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_PIPBOY_INVENTORY, ActionInput::ACTIONPRIORITY_2);
@@ -2005,17 +2012,17 @@ void PipboyMenu::OnEnterPage(unsigned int aPage)
         {
             --BSTSingletonSDMBase_pinstanceS_PipboyManager->_3DModelManager_DisableInputUserCount;
         }
-        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, InventoryMenuObj, 3);
+        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, InventoryMenuObj, PipboyDataManager::INVENTORY);
         break;
     case 2:
         BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_PIPBOY_DATA, ActionInput::ACTIONPRIORITY_2);
-        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, QuestMenuObj, 4);
-        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, WorkshopMenuObj, 5);
-        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, LogMenuObj, 6);
+        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, QuestMenuObj, PipboyDataManager::QUEST);
+        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, WorkshopMenuObj, PipboyDataManager::WORKSHOP);
+        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, LogMenuObj, PipboyDataManager::LOG);
         break;
     case 3:
         BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_PIPBOY_MAP, ActionInput::ACTIONPRIORITY_2);
-        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, MapMenuObj, 7);
+        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, MapMenuObj, PipboyDataManager::MAP);
         if (PerformFastTravelCheck)
         {
             MapMenuObj.CheckFastTravel((unsigned int)-1);
@@ -2027,7 +2034,7 @@ void PipboyMenu::OnEnterPage(unsigned int aPage)
         {
             RadioMenuObj.ToggleRadioMode();
         }
-        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, RadioMenuObj, 8);
+        PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, RadioMenuObj, PipboyDataManager::RADIO);
         break;
     }
 }
@@ -2065,7 +2072,7 @@ void PipboyMenu_DoInitAnimation()
         return;
     }
 
-    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, value, 2);
+    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, value, ActionInput::AP_TRY);
 }
 }   // namespace ns_PipboyMenu_DoInitAnimation
 
@@ -2115,16 +2122,16 @@ struct PipboyMenu
 // Registers the ten slots with the manager, 8 before 7.
 void PipboyMenu::PipboyMenu_RemoveAllDataListeners()
 {
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &StatsMenuObj, 0);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &SpecialMenuObj, 1);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &PerksMenuObj, 2);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &InventoryMenuObj, 3);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &QuestMenuObj, 4);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &WorkshopMenuObj, 5);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &LogMenuObj, 6);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &RadioMenuObj, 8);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &MapMenuObj, 7);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &PlayerInfoMenuObj, 9);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &StatsMenuObj, PipboyDataManager::STATS);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &SpecialMenuObj, PipboyDataManager::SPECIAL);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &PerksMenuObj, PipboyDataManager::PERKS);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &InventoryMenuObj, PipboyDataManager::INVENTORY);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &QuestMenuObj, PipboyDataManager::QUEST);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &WorkshopMenuObj, PipboyDataManager::WORKSHOP);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &LogMenuObj, PipboyDataManager::LOG);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &RadioMenuObj, PipboyDataManager::RADIO);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &MapMenuObj, PipboyDataManager::MAP);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &PlayerInfoMenuObj, PipboyDataManager::PLAYER_INFO);
 }
 }   // namespace ns_PipboyMenu_RemoveAllDataListeners
 
@@ -2367,7 +2374,7 @@ int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
         }
         value8 = value2;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMenu_lambda_08aa2a5f_operator_call
 

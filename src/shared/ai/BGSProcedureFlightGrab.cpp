@@ -26,6 +26,8 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "types/CustomActorPackageData.h"
+#include "enums/BSContainer.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x1406d8760
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -452,7 +454,7 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
         void* value12 = TaskQueueInterface_pInstance;
         float result5 = value5->GetHeading();
         TaskQueueInterface_QueueActorSetPosition(value12, value5, value10, &elevatedPos, result5, 0, 0);
-        Actor_StartFlight(value5, 2);
+        Actor_StartFlight(value5, FLY_STATE_CRUISING);
         TESObjectREFR_MoveRefToNewSpace(value5, value10, result4);
         union { Object6* value19; unsigned char pad_1[4]; }; value19 = value8;
         if (value->m10 != 0)
@@ -713,7 +715,7 @@ extern "C" void BGSProcedureFlightGrabExecState_CleanUp(BGSProcedureFlightGrabEx
         if (rax != nullptr) {
             self->bInitInFlight = 0;
             self->bGrabStarted = 0;
-            Actor_StartFlight(*arContext, 2);
+            Actor_StartFlight(*arContext, FLY_STATE_CRUISING);
         }
     }
     void* ptr = self->spPathRequest;
@@ -994,7 +996,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureFlightGrab_lambda_8e906526_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_8e906526_operator_call
 
@@ -1007,7 +1009,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureFlightGrab_lambda_2460296e_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_2460296e_operator_call
 
@@ -1123,7 +1125,7 @@ int BGSProcedureFlightGrab_lambda_31664758_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_31664758_operator_call
 
@@ -1135,7 +1137,7 @@ int BGSProcedureFlightGrab_lambda_c883d716_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_c883d716_operator_call
 
@@ -1156,7 +1158,7 @@ int BGSProcedureFlightGrab_lambda_1a938e01_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_1a938e01_operator_call
 

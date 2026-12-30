@@ -15,6 +15,8 @@
 #include "MemoryManager.h"
 #include "shared/TableType.h"
 #include "shared/MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3.h"
+#include "enums/Scaleform_GFx_AS3_Abc.h"
 
 // @f4 0x142050400
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1360 {
@@ -9559,7 +9561,7 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
     Traits *traits = object->pTraits;
     if (traits->TraitsType - 17 < 12 && traits->IsInstance())
       objectType = V::DisplayObject;
-    else if (traits->TraitsType == 7 && traits->IsInstance())
+    else if (traits->TraitsType == ::Scaleform::GFx::AS3::Traits_Array && traits->IsInstance())
       objectType = V::Array;
     pdestVal->Type = objectType | 64;
     pdestVal->mValue.data = object;
@@ -59738,7 +59740,7 @@ void Object::FindProperty(PropRef& result, const Multiname& mn, FindPropAttr att
     }
 
     const Traits& tr = GetTraits();
-    if (tr.IsDynamic() && !(attr == FindCall && tr.TraitsType == 13 && tr.IsNotFlag5()))
+    if (tr.IsDynamic() && !(attr == FindCall && tr.TraitsType == ::Scaleform::GFx::AS3::Traits_XML && tr.IsNotFlag5()))
         result = FindDynamicSlot(mn);
 
     if (!result.IsFound() && attr != FindSet)
@@ -71653,7 +71655,7 @@ CheckResult Scaleform_GFx_AS3_GetPropertyUnsafe(VM& vm, const Value& _this, cons
         return _this.GetObject()->GetProperty(prop_name, value);
 
     PropRef prop;
-    FindObjProperty(prop, vm, _this, prop_name, 0);
+    FindObjProperty(prop, vm, _this, prop_name, ::Scaleform::GFx::AS3::FindGet);
     if (!prop.IsFound())
         return false;
 
@@ -94885,21 +94887,21 @@ protected:
 int StackReader::Read(Multiname &obj) const {
   for (;;)
     switch (obj.Kind) {
-    case 16:
+    case ::Scaleform::GFx::AS3::Abc::MN_Typename:
       VMRef.pUI->ops->output(VMRef.pUI, 2,
                              "Reading chained multiname in itself.");
       break;
 
     default:
       return 0;
-    case 1:
-    case 9: {
+    case ::Scaleform::GFx::AS3::Abc::MN_RTQName:
+    case ::Scaleform::GFx::AS3::Abc::MN_RTQNameA: {
       Value discarded = StateRef.OpStack.Pop();
     }
       return 1;
 
-    case 5:
-    case 13: {
+    case ::Scaleform::GFx::AS3::Abc::MN_RTQNameL:
+    case ::Scaleform::GFx::AS3::Abc::MN_RTQNameLA: {
       Value discarded = StateRef.OpStack.Pop();
     }
       {
@@ -94908,8 +94910,8 @@ int StackReader::Read(Multiname &obj) const {
       }
       return 2;
 
-    case 6:
-    case 14: {
+    case ::Scaleform::GFx::AS3::Abc::MN_MultinameL:
+    case ::Scaleform::GFx::AS3::Abc::MN_MultinameLA: {
       Value name = StateRef.OpStack.Pop();
       obj.Name.Assign(name);
     }
@@ -101664,7 +101666,7 @@ CheckResult Scaleform_GFx_AS3_SetProperty(VM& vm, const Value& _this, const Mult
         return _this.GetObject()->SetProperty(prop_name, value);
 
     PropRef prop;
-    FindObjProperty(prop, vm, _this, prop_name, 1);
+    FindObjProperty(prop, vm, _this, prop_name, ::Scaleform::GFx::AS3::FindSet);
     if (prop.IsFound())
         return prop.SetSlotValue(vm, value);
 
@@ -137068,7 +137070,7 @@ void VM::exec_hasnext2(unsigned long object_reg, unsigned long index_reg) {
     OpStack.Push(next.Index > 0);
   } else {
     Traits *traits = &GetValueTraits(v);
-    if (traits->TraitsType == 6 && traits->IsInstanceTraits() && ind <= 1) {
+    if (traits->TraitsType == ::Scaleform::GFx::AS3::Traits_Namespace && traits->IsInstanceTraits() && ind <= 1) {
       RegisterFile[indexSlot] = Value(ind + 1);
       OpStack.Push(true);
     } else {

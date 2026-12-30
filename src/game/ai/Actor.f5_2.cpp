@@ -72,6 +72,7 @@
 #include "types/BGSSoundCategory.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiIntegerExtraData.h"
+#include "enums/BGSBodyPartDefs.h"
 
 // @f4 0x140d72380
 namespace ns_Actor_CanRun {
@@ -4894,7 +4895,7 @@ void lambda_7773402c7f93eb5397003fdf64fd34f3::operator()(BGSBodyPart *apBodyPart
         ActorHandle handle;
         GetHandle(handle, actor);
         BGSDismembermentManager *manager = BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
-        BGSDismembermentManager_RemoveStumpAndMeatCuff(manager, handle, Get3D(actor), -1);
+        BGSDismembermentManager_RemoveStumpAndMeatCuff(manager, handle, Get3D(actor), BGSBodyPartDefs::LIMB_NONE);
     }
 
     NiAVObject *hit = impact->spColObj ? impact->spColObj->GetSceneObject() : 0;

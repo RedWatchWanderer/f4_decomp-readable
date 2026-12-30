@@ -21,6 +21,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "BSTArray_inst.h"
 #include "shared/BSStorage.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x142572260
 namespace ns_BSPlatform_BSBethesdaPlatform_Initialize {
@@ -522,9 +523,9 @@ int BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_Login()
     if (bEnablePlatform != 0) {
         if (unknown0a0 != NULL)
             return BSPlatform_BSBNetAccountManager_Login(unknown0a0);
-        return 6;
+        return BSPlatform::BNET_NOT_INITIALIZED;
     }
-    return 5;
+    return BSPlatform::BNET_NOT_ENABLED;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_Login
 
@@ -714,10 +715,10 @@ extern "C" int32_t BSPlatform_BSBethesdaPlatform_Logout(BSBethesdaPlatform* self
             return BSPlatform_BSBNetAccountManager_Logout(self->unk0a0);
         }
 
-        return 6;
+        return BSPlatform::BNET_NOT_INITIALIZED;
     }
 
-    return 5;
+    return BSPlatform::BNET_NOT_ENABLED;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_Logout
 
@@ -2202,9 +2203,9 @@ int BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_GetCreation()
     if (unknown009 != 0) {
         if (unknown0b0 != NULL)
             return BSPlatform_BSCreationClubManager_GetCreation(unknown0b0);
-        return 6;
+        return BSPlatform::BNET_NOT_INITIALIZED;
     }
-    return 5;
+    return BSPlatform::BNET_NOT_ENABLED;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreation
 
@@ -2703,10 +2704,10 @@ extern "C" uint32_t BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListC
             return BSPlatform_BSCreationClubManager_GetCategoriesListCached(self->unk0b0);
         }
 
-        return 6;
+        return BSPlatform::BNET_NOT_INITIALIZED;
     }
 
-    return 5;
+    return BSPlatform::BNET_NOT_ENABLED;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached
 
@@ -3353,7 +3354,7 @@ struct BSBethesdaPlatform {
 
 void BSBethesdaPlatform::CancelRequest(uint64_t auiRequestId) {
     if (bInitialized) {
-        BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult(auiRequestId, 0xf, str_User_Cancelled);
+        BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult(auiRequestId, BSPlatform::BNET_CANCELLED, str_User_Cancelled);
         CSLock lock(csBuf);
         std::map<uint64_t, uint8_t*>::iterator it = reqMap.find(auiRequestId);
         if (it != reqMap.end() && it->second) {

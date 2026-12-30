@@ -68,6 +68,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/TESFaction.h"
 #include "types/TESPackage.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14123f4d0
 namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call {
@@ -1739,7 +1740,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CombatAIFormulas_Ranged_lambda_9030f98b_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_9030f98b_operator_call
 
@@ -1918,7 +1919,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* object);
 uint32_t CombatAIFormulas_Ranged_lambda_89926b15_operator_call(void*** handle)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**handle);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_89926b15_operator_call
 

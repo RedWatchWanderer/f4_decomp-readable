@@ -478,7 +478,7 @@ public:
 uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyType(uint16_t usChannel) const
 {
     if (data == NULL)
-        return 0;
+        return NiAnimationKey::NOINTERP;
     return data->interpolation;
 }
 }   // namespace ns_NiFloatInterpolator_GetKeyType

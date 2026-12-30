@@ -11,6 +11,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "enums/BSGraphics.h"
+#include "enums/UI_SCREENSHOT_TYPE.h"
 
 // @f4 0x140ce8ca0
 namespace ns_BGSSaveLoadHeader_lambda_3917b636_operator_call {
@@ -280,10 +282,10 @@ void BGSSaveLoadHeader_LoadScreenshot(TexturePointer* out, ImageReader* apFile, 
     {
         // The texture's name string only lives for the create call.
         FixedString name;
-        texture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, type == 0 ? sSaveGameScreenshotName_uValue_str : sSaveGameFaceScreenshotName_uValue_str), 0, 0);
+        texture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, type == UIST_SCENE ? sSaveGameScreenshotName_uValue_str : sSaveGameFaceScreenshotName_uValue_str), 0, 0);
         BSFixedString_dtor(&name);
     }
-    texture->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, aiWidth, aiHeight, pixels, false, false, aeUsage, 0x1c, false);
+    texture->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, aiWidth, aiHeight, pixels, false, false, aeUsage, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
     *out = texture;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

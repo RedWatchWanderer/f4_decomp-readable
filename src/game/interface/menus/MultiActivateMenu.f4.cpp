@@ -28,6 +28,7 @@
 #include "types/MenuCursor.h"
 #include "types/CompanionMenuEnabled.h"
 #include "types/BGSEntryPointFunctionDataActivateChoice.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140b7a8a0
 namespace ns_MultiActivateManager_ctor {
@@ -1671,7 +1672,7 @@ int BSTValueEventSource_CompanionMenuEnabled_ProcessEvent(ValueSource* self, Val
     } else {
         target->ProcessEvent(ValueEvent(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_CompanionMenuEnabled_ProcessEvent
 

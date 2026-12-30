@@ -27,6 +27,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/HUDPerkVaultBoyData.h"
 #include "BSFixedString.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a764d0
 namespace ns_HUDPerkVaultBoy_ctor {
@@ -3182,7 +3183,7 @@ void BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived();
 int BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent()
 {
     BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent
 
@@ -3254,7 +3255,7 @@ uint32_t BSTValueEventSource_ShowingPerkVaultBoyState_ProcessEvent(BSTValueEvent
     } else {
         ValueEventReceiver<ShowingPerkVaultBoyState>::Send(requester, BSTValueEvent<ShowingPerkVaultBoyState>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ProcessEvent
 

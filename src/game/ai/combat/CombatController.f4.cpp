@@ -66,6 +66,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BaseExtraList.h"
 #include "types/BSAnimationGraphManager.h"
+#include "enums/ACTOR_COMBAT_STATE.h"
 
 // @f4 0x14089cc70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2056,7 +2057,7 @@ void CombatController::SetTarget(Actor *apTarget) {
     if (sptarget.actor->IsDead(false) && pCombatGroup->targetCount <= 0u) {
       if (Actor_IsInActiveCombat(spattacker.actor))
         CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, this, 5, 0x46, false, -1.0f);
-      Actor_NotifyCombatStateChanged(spattacker.actor, 0);
+      Actor_NotifyCombatStateChanged(spattacker.actor, ACTOR_COMBAT_STATE_NONE);
     }
   } else if (apTarget)
     CombatGroup_IncrementAttackerCount(pCombatGroup, apTarget);

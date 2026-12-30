@@ -74,6 +74,7 @@
 #include "types/ActorPackageData.h"
 #include "types/BGSAttackData.h"
 #include "types/TESObjectCELL.h"
+#include "enums/RESET_3D_FLAGS.h"
 
 // @f4 0x1409cb1f0
 namespace ns_PowerArmor_OccupiedFurnitureIsPowerArmor {
@@ -358,7 +359,7 @@ TESObjectARMO* GetPowerArmorArmorObject(Actor& arForActor, bool abIgnoreInArmor)
     if (!abIgnoreInArmor && QActorInPowerArmor(arForActor))
     {
         BSScrapArray<TESForm*> framesA(1);
-        TESObjectREFR_GetKeywordItemCount(&arForActor, PowerArmor_GetFrameKeyword(), static_cast<ENUM_FORM_ID>(0x1d), false, &framesA);
+        TESObjectREFR_GetKeywordItemCount(&arForActor, PowerArmor_GetFrameKeyword(), ARMO_ID, false, &framesA);
         if (framesA.size > 0)
         {
             TESForm* pframe = framesA[0];
@@ -3114,7 +3115,7 @@ void PowerArmor::AddRemoveBatteryMod(Actor& arWearer, bool abAdd)
     BatteryModFinder finder;
     finder.ppBatteryObj = &pbatteryObj;
     finder.ppBatteryMod = &pbatteryMod;
-    BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_ForEachFormOfType_lambda_9b9aee67(0x8f, finder);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_ForEachFormOfType_lambda_9b9aee67(COBJ_ID, finder);
     if (pbatteryMod) {
         TESObjectARMO* parmor = GetPowerArmorArmorObject(arWearer, false);
         if (!abAdd) {
@@ -3495,7 +3496,7 @@ namespace
     BGSMod::Attachment::Mod* GetModConstructedByObject(TESBoundObject& arObject)
     {
         BGSMod::Attachment::Mod* preturnMod = 0;
-        BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(static_cast<ENUM_FORM_ID>(0x8f),   // COBJ_ID
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(COBJ_ID,   // COBJ_ID
                                      lambda_0676c622f58f1ca55dadecf387547c7f(arObject, preturnMod));
         return preturnMod;
     }
@@ -3677,7 +3678,7 @@ void LoadGame(Actor &arWearer) {
   ExtraDataList_SetPowerArmorRace(arWearer.spExtraList, PowerArmor_GetPowerArmorRace());
   if (arWearer.currentProcess) {
     int flags = 0x500;
-    if (Actor_GetProcessLevel(&arWearer) <= 1 && !AIProcess_Get3DUpdateFlag(arWearer.currentProcess, 0x400))
+    if (Actor_GetProcessLevel(&arWearer) <= 1 && !AIProcess_Get3DUpdateFlag(arWearer.currentProcess, RESET_KEEP_HEAD))
       flags = 0x520;
     AIProcess_ClearAll3DUpdateFlags(arWearer.currentProcess);
     AIProcess_Set3DUpdateFlag(arWearer.currentProcess, flags);
@@ -5617,7 +5618,7 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
                                     BGSObjectInstance targetInstance(pActor, nullptr);
                                     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_115, pSourceActor, &targetInstance, pWeapon, &fconditionPercent);
                                 }
-                                pActor->Actor_ModActorValue_Actor_ActorValueOwner_2(2, *pActorValue, -fconditionPercent, pSourceActor);
+                                pActor->Actor_ModActorValue_Actor_ActorValueOwner_2(AVM_DAMAGE, *pActorValue, -fconditionPercent, pSourceActor);
                             }
                         }
                     }
@@ -5656,7 +5657,7 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
                             BGSObjectInstance targetInstance(pActor, nullptr);
                             BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_115, pAggressorRef, &targetInstance, pWeapon, &flimbDamage);
                         }
-                        pActor->Actor_ModActorValue_Actor_ActorValueOwner_2(2, *pActorValue, -flimbDamage, spaggressor.m_pObject);
+                        pActor->Actor_ModActorValue_Actor_ActorValueOwner_2(AVM_DAMAGE, *pActorValue, -flimbDamage, spaggressor.m_pObject);
                     }
                 }
                 else if (pBodyPart && !bPreventsDamage)
@@ -6018,7 +6019,7 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 static inline BGSMod::Attachment::Mod* FindBatteryMod(TESBoundObject& arBattery) {
     BGSMod::Attachment::Mod* pBatteryMod = 0;
     FindBatteryModFunctor functor(arBattery, pBatteryMod);
-    BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(0x8f, functor);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(COBJ_ID, functor);
     return pBatteryMod;
 }
 

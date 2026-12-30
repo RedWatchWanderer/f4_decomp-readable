@@ -9,6 +9,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ef1190
 namespace ns_hkbMoveBoneAttachmentModifier_ctor {
@@ -33,7 +34,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbMoveBoneAttachmentModifier_ctor(hkbMoveBoneAttachmentModifier* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0x53);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_MOVE_BONE_ATTACHMENT_MODIFIER);
     apArg1->m_enable = 1;
     (&apArg1->m0)[0] = hkbMoveBoneAttachmentModifier_vftable;
     (&apArg1->m_activateEventId)[0] = 0xffffffff;

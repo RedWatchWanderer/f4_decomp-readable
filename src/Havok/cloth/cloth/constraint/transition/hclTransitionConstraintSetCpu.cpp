@@ -9,6 +9,7 @@
 #include "havok_base.h"
 #include "shared/hclFloatVectorAccessor.h"
 #include "types/hclSimdVectorAccessor.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f8f340
 namespace ns_hclTransitionConstraintInstanceData_ctor {
@@ -265,7 +266,7 @@ extern "C" void* hclTransitionConstraintSet_vftable;
 extern "C" hclTransitionConstraintSet* hclTransitionConstraintSet_ctor(hclTransitionConstraintSet* self)
 {
     void** vtbl = &hclTransitionConstraintSet_vftable;
-    hclConstraintSet_ctor_hclConstraintSetType(self, 8);
+    hclConstraintSet_ctor_hclConstraintSetType(self, HCL_CONSTRAINTSET_TRANSITION);
     self->vftable = vtbl;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     self->m_perParticleData_m_capacityAndFlags = 0x80000000U;

@@ -25,6 +25,7 @@
 #include "types/BSNavmeshMath.h"
 #include "types/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "types/NavmeshBoundsBuildObstacleOperation.h"
 
 // @f4 0x142548fc0
 namespace ns_MovementPlannerAgentNavmeshBounds_ctor {
@@ -1405,7 +1406,7 @@ NavmeshBoundsBuildObstacleOperation* NavmeshBoundsBuildObstacleOperation_ctor(Na
     apArg1->uiRefCount = 0;
     (&apArg1->m8)[0] = 0x80000000;
     BSTArrayBase_ctor(p);
-    apArg1->eResult = 4294967295;
+    apArg1->eResult = ::NavmeshBoundsBuildObstacleOperation::BOR_INVALID;
     BSPathingLocation_ctor(p + 0x10);
     apArg1->m2f0 = 0;
     ((&apArg1->Location_uiFlags)[0]) |= 2;

@@ -103,6 +103,14 @@
 #include "types/IMovementParameters.h"
 #include "types/PlayerCamera.h"
 #include "types/DialogueItem.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/PackageNS.h"
+#include "types/BGSHeadPart.h"
 
 // @f4 0x140e34e60
 namespace ns_AIProcess_MoveToMiddleHigh {
@@ -4843,7 +4851,7 @@ inline void UpdateEyeTrackingTarget(HighProcessData &data, Actor *actor,
 inline void FindActorEyeObject(Actor *actor, NiPointer<NiAVObject> &eye) {
   NiAVObject *object = 0;
   if (actor) {
-    BGSHeadPart *part = TESNPC_GetHeadPart_2(Actor_GetNPC(actor), 2);
+    BGSHeadPart *part = TESNPC_GetHeadPart_2(Actor_GetNPC(actor), ::BGSHeadPart::HeadPartEyes);
     if (part) {
       NiAVObject *root = actor == pPlayer_2 ? pPlayer_2->GetPlayer3D()
                                                 : actor->Get3D();
@@ -6298,8 +6306,8 @@ void AIProcess::EvaluateOrderAcquireList_High(EvaluateForAcquire_Results &arResu
               if (!spref->AsActor()) {
                 if (rItem.eState == 2) {
                   rItem.eState = 5;
-                  int eacquireItem = 0;
-                  if (!Actor_HasObjects(arResults.pRef, pLockpick, 0, 1, 0, eacquireItem) && TESObjectREFR_GetLock(spref))
+                  int eacquireItem = POTYPE_NONE;
+                  if (!Actor_HasObjects(arResults.pRef, pLockpick, POTYPE_NONE, 1, 0, eacquireItem) && TESObjectREFR_GetLock(spref))
                     badd = false;
                 } else {
                   rItem.eState = 4;
@@ -6561,7 +6569,7 @@ void AIProcess::ReactToCrime(Actor *apActor) {
   if (sptarget && sptarget->cFormType == 0x41)
     pTargetActor = static_cast<Actor *>(sptarget.m_pObject);
   bool bDone = false;
-  if (spcriminal && Actor_RequestDetectionLevel(apActor, spcriminal, 3) > 0 && pFaction &&
+  if (spcriminal && Actor_RequestDetectionLevel(apActor, spcriminal, DETECTION_PRIORITY_NORMAL) > 0 && pFaction &&
       Actor_HasFactionThatCaresAboutCrime(apActor, pFaction)) {
     bool bReact = !Actor_GetIgnoreCrime(apActor, pHigh->pCrimeToReactTo->ecrime,
                                  spcriminal, sptarget,
@@ -6573,23 +6581,23 @@ void AIProcess::ReactToCrime(Actor *apActor) {
       if (pHigh->pCrimeToReactTo->iNumberComments <
           iCrimeCommentNumber.uValue.i) {
         switch (pHigh->pCrimeToReactTo->ecrime) {
-        case 1:
+        case PackageNS::CRIME_TYPE_PICKPOCKET:
           eSubType = 0x31;
           eIgnoreSubType = 0x36;
           break;
-        case 2:
+        case PackageNS::CRIME_TYPE_TRESPASS:
           eSubType = 0x39;
           eIgnoreSubType = 0x38;
           break;
-        case 3:
+        case PackageNS::CRIME_TYPE_ATTACK:
           eSubType = 0x32;
           eIgnoreSubType = 0x34;
           break;
-        case 4:
+        case PackageNS::CRIME_TYPE_MURDER:
           eSubType = 0x33;
           eIgnoreSubType = 0x35;
           break;
-        case 5:
+        case PackageNS::CRIME_TYPE_ESCAPE:
           eSubType = 0x33;
           eIgnoreSubType = 0x35;
           break;
@@ -6628,7 +6636,7 @@ void AIProcess::ReactToCrime(Actor *apActor) {
       bDone = true;
     }
   }
-  if (!bDone && pTargetActor && Actor_RequestDetectionLevel(apActor, pTargetActor, 3) > 0) {
+  if (!bDone && pTargetActor && Actor_RequestDetectionLevel(apActor, pTargetActor, DETECTION_PRIORITY_NORMAL) > 0) {
     if (spcriminal &&
         ((pFaction && apActor->GetActorFlag(30) &&
           Actor_HasFactionThatCaresAboutCrime(apActor, pFaction)) ||
@@ -6644,12 +6652,12 @@ void AIProcess::ReactToCrime(Actor *apActor) {
         CombatGroup_AddSearchLocation(pGroup, spcriminal, spcriminal->GetWorldLocation(), 2,
                       0.0f, -3.402823466e+38f);
       }
-      if (pHigh->pCrimeToReactTo->ecrime == 4)
-        AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, 5, 0x4a, sptarget, 0, false, false, true,
+      if (pHigh->pCrimeToReactTo->ecrime == PackageNS::CRIME_TYPE_MURDER)
+        AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, DT_DETECTION, DST_DETECTION_DETECT_FRIEND_DIE, sptarget, 0, false, false, true,
                       false);
       Actor_SetCrimeSearch(apActor, true);
       return;
-    } else if (pHigh->pCrimeToReactTo->ecrime == 4 &&
+    } else if (pHigh->pCrimeToReactTo->ecrime == PackageNS::CRIME_TYPE_MURDER &&
                pHigh->pCrimeToReactTo->iNumberComments <
                    iCrimeCommentNumber.uValue.i) {
       Actor_SayCrimeDialogue(apActor, pHigh->pCrimeToReactTo->ecrime, spcriminal,
@@ -8033,7 +8041,7 @@ bool AIProcess::ProcessWanderOneHour_High(Actor* apActor)
     TESPackage* package = AIProcess_GetPackageThatIsRunning_2(this);
     if (!package)
         return false;
-    if (package->ePROCEDURE_TYPE != 1)
+    if (package->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_WANDER)
         AddToProcedureIndexRunning(apActor, -1);
     NiPoint3 pointP = package->GetLocationCoord(apActor);
     TESObjectCELL* cell = apActor->pParentCell;
@@ -8727,7 +8735,7 @@ inline void ClearHeadTrackTarget_OptionalDefaultHold(
   high.HeadTrackingTargets[type] = BSUntypedPointerHandle_21_5_hNull;
   high.HeadTrackingTargetFlags[type] = false;
   if (defaultHold && target)
-    SetHeadTrackTargetUtil(high, middle, actor, 0, target, face);
+    SetHeadTrackTargetUtil(high, middle, actor, ::AIProcess::HEAD_TRACK_TYPE_DEFAULT, target, face);
   else
     OnNewHeadTrackTarget(high, middle, actor, face);
 }
@@ -9458,7 +9466,7 @@ inline void UpdateEyeTrackingTarget(HighProcessData &data, Actor *actor,
 inline void FindActorEyeObject(Actor *actor, NiPointer<NiAVObject> &eye) {
   NiAVObject *object = 0;
   if (actor) {
-    BGSHeadPart *part = TESNPC_GetHeadPart_2(Actor_GetNPC(actor), 2);
+    BGSHeadPart *part = TESNPC_GetHeadPart_2(Actor_GetNPC(actor), ::BGSHeadPart::HeadPartEyes);
     if (part) {
       NiAVObject *root = actor == pPlayer_2 ? pPlayer_2->GetPlayer3D()
                                                 : actor->Get3D();
@@ -9972,7 +9980,7 @@ int AIProcess_High_lambda_6e130bc2_operator_call(Closure* apThis, int, const uin
     if (spref.m_pObject) {
         return AIProcess_High_lambda_ce48759b_operator_call(apThis->pOwner, spref.m_pObject);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_6e130bc2_operator_call
 

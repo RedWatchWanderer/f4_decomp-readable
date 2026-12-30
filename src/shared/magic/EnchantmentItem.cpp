@@ -13,6 +13,7 @@
 #include "shared/EffectItemData.h"
 #include "types/BGSListForm.h"
 #include "types/BGSMaterialSwap.h"
+#include "types/EffectSetting.h"
 
 // @f4 0x140073520
 namespace ns_EnchantmentItem_dtor {
@@ -228,7 +229,7 @@ bool __fastcall EnchantmentItem_CanAddEffect(EnchantmentItem* a_this, EffectSett
         {
             if (((unsigned char)((unsigned int)apEffect->data.iFlags >> 0x12)) & 1)
             {
-                return MagicItem_HasEffect_EffectFlag(a_this, 0x40000) == 0;
+                return MagicItem_HasEffect_EffectFlag(a_this, ::EffectSetting::USE_ASSOCIATED_WEAPON) == 0;
             }
         }
     }
@@ -315,7 +316,7 @@ bool EnchantmentItem_EnchantmentItemFilterValidationFunction(EffectSetting* apCh
 {
     bool result = true;
     if (apValidationItem->unk0A8 != 0 && EffectArchetypes_GetAssociatedFormType(apCheckEffect->data_eArchetype) && static_cast<bool>(apCheckEffect->data.flag40000))
-        result = !MagicItem_HasEffect_EffectFlag(apValidationItem, 0x40000);
+        result = !MagicItem_HasEffect_EffectFlag(apValidationItem, ::EffectSetting::USE_ASSOCIATED_WEAPON);
     return result;
 }
 }   // namespace ns_EnchantmentItem_EnchantmentItemFilterValidationFunction
@@ -1580,7 +1581,7 @@ class EnchantmentItem;
 
 unsigned int EnchantmentItem_GetChunkID(const EnchantmentItem*)
 {
-    return 0x54494e45u;
+    return ENIT_ID;
 }
 }   // namespace ns_EnchantmentItem_GetChunkID
 

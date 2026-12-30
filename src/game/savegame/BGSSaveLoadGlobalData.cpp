@@ -31,6 +31,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/FixedString.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140ce4470
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
@@ -1414,7 +1415,7 @@ void BGSSaveLoadGlobalData_SaveGlobals(Object* apSaveGameBuffer)
         Request func;
         func.object = apSaveGameBuffer;
         func.result = 0;
-        TESDataHandler_ForEachFormOfType_SaveGlobalsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0xb, &func);
+        TESDataHandler_ForEachFormOfType_SaveGlobalsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler, GLOB_ID, &func);
         result = func.result;
     }
     BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, result, value);
@@ -2620,7 +2621,7 @@ uint32_t RevertGlobalsFunctor_operator_call(char* arg0, void* apForm)
 {
     char* value1 = *reinterpret_cast<char**>(arg0);
     BGSConstructFormsInAllFilesMap_AddForm(value1, apForm, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RevertGlobalsFunctor_operator_call
 
@@ -2676,7 +2677,7 @@ int SaveGlobalsFunctor_operator_call(Functor* self, Object* apForm)
         buffer->pos = newpos;
         ++self->count;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SaveGlobalsFunctor_operator_call
 

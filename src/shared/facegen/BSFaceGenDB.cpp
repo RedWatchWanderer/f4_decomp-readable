@@ -43,6 +43,8 @@
 #include "types/TESModelTri.h"
 #include "types/FanFgFileDataS.h"
 #include "types/FanFgResidualS.h"
+#include "enums/BSContainer.h"
+#include "enums/BSResource.h"
 
 // @f4 0x14066b440
 // Copies the tracked counter into this cell and returns the cell.
@@ -209,7 +211,7 @@ extern EntryDB* BSTSingletonSDMBase_pinstanceS_TRI;
 int BSFaceGenDB_TRI_Request(const char* apNameText, RHandle& arResult, const ArgsType& arArgs, unsigned int auiPriority)
 {
     if (!apNameText || !*apNameText)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
     struct { char buffer[0x104]; const char* name; } ctx;
     ctx.name = BSResource_PrepareName(ctx.buffer, 0x104, apNameText, "meshes\\");
     int result = BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_Request(BSTSingletonSDMBase_pinstanceS_TRI, ctx.name, arResult, true, auiPriority, arArgs);
@@ -6309,7 +6311,7 @@ int BSFaceGenDB_OutputDataInfoFunctor_operator_call_CoordData(Object4* apArg1, v
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenDB_OutputDataInfoFunctor_operator_call_CoordData
 
@@ -6375,7 +6377,7 @@ int BSFaceGenDB_OutputDataInfoFunctor_operator_call_TRI(Object4* apArg1, void* a
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenDB_OutputDataInfoFunctor_operator_call_TRI
 
@@ -8296,7 +8298,7 @@ int Owner::BSResource_EntryDBBase_Demand_BSFaceGenDB_FG_char_ID(void* apNameText
         }
     }
     if (!entry)
-        return 1;
+        return ::BSResource::EC_NOT_EXIST;
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_CoordData(arResult, 0);
     return BSResource_EntryDBBase_DemandEntry_CoordData(apNameText, entry, arResult, arUserArgs, abCreateIfNotExist);
@@ -8380,7 +8382,7 @@ int Owner::BSResource_EntryDBBase_Demand_BSFaceGenDB_TRI_char_ID(void* apNameTex
         }
     }
     if (!entry)
-        return 1;
+        return ::BSResource::EC_NOT_EXIST;
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_BSFaceGenDB(arResult, 0);
     return BSResource_EntryDBBase_DemandEntry_TRI(apNameText, entry, arResult, arUserArgs, abCreateIfNotExist);
@@ -11009,7 +11011,7 @@ int BSResource_EntryDBBase_Request_BSFaceGenDB_FG_char_ID(Container* container, 
         }
     }
     if (!item)
-        return 1;
+        return ::BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_CoordData(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_CoordData(container, apNameText, item, arResult, aPriority, arUserArgs);
@@ -11072,7 +11074,7 @@ int BSResource_EntryDBBase_Request_BSFaceGenDB_TRI_char_ID(Container* container,
         }
     }
     if (!item)
-        return 1;
+        return ::BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_BSFaceGenDB(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_TRI(container, apNameText, item, arResult, aPriority, arUserArgs);

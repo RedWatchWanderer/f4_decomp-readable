@@ -18,6 +18,9 @@
 #include "Setting.h"
 #include "ActorValueOwner.h"
 #include "types/MagicFormulas.h"
+#include "enums/BSContainer.h"
+#include "enums/SOUL_LEVEL.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140665b30
 namespace ns_MagicFormulas_lambda_3917b636_operator_call {
@@ -117,7 +120,7 @@ uint32_t Callback::MagicFormulas_lambda_8070c6ed_operator_call(void* a_key, Item
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicFormulas_lambda_8070c6ed_operator_call
 
@@ -418,11 +421,11 @@ extern Setting iLesserSoulActorLevel;
 int32_t MagicFormulas_GetActorSoulLevel(uint32_t auiActorLevel, bool abActorIsNPC)
 {
     if (abActorIsNPC || auiActorLevel >= iGrandSoulActorLevel.GetUInt())
-        return 5;
+        return SOUL_GRAND;
     if (auiActorLevel >= iGreaterSoulActorLevel.GetUInt())
-        return 4;
+        return SOUL_GREATER;
     if (auiActorLevel >= iCommonSoulActorLevel.GetUInt())
-        return 3;
+        return SOUL_COMMON;
     return auiActorLevel < iLesserSoulActorLevel.GetUInt() ? 1 : 2;
 }
 }   // namespace ns_MagicFormulas_GetActorSoulLevel
@@ -440,7 +443,7 @@ uint32_t MagicFormulas::CalcMaxPlayerRunes()
     const uint32_t value1 = iMaxPlayerRunes_uValue_str;
     const uint64_t value2 = pPlayer_2;
     outputValue1 = value1;
-    BGSEntryPoint_HandleEntryPoint(0x13, value2, reinterpret_cast<uintptr_t>(&outputValue1));
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, value2, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value5 = outputValue1;
     return value5;
 }

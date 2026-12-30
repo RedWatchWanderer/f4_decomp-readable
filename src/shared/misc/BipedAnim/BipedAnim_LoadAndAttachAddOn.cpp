@@ -6,6 +6,7 @@
 #include "NiTransform.h"
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSObjectInstanceExtra.h"
+#include "enums/ENUM_LOD_MULT.h"
 
 class NiAVObject;
 class PlayerCharacter;
@@ -324,7 +325,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
         {
             BSFadeNode* fade = clone->AsFadeNode();
             if (fade)
-                BSFadeNode_SetLODMultType(fade, 7);
+                BSFadeNode_SetLODMultType(fade, LOD_MULT_ACTOR_BODY_PART);
             SetTransform(clone->m_kLocal, NiTransform_IDENTITY);
             BipedAnim_AttachToParent(root, clone, source, apBiped, aeAttachmentType);
             if (clone->AsNode() && !clone->m_pkParent)

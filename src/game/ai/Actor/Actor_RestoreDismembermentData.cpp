@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BGSBodyPartData.h"
+#include "enums/BGSBodyPartDefs.h"
 class TBO_InstanceData;
 class TESRace;
 class ExtraDataList;
@@ -253,7 +254,7 @@ void RestoreDismembermentData(Actor *actor) {
                 BGSObjectInstance object(0, 0);
                 data.DismemberObject = object;
             }
-            data.eDismemberCause = -1;
+            data.eDismemberCause = BGSBodyPartDefs::CAUSE_OF_DEATH_NONE;
             data.hActor = CreateHandle(actor);
             data.fCutRadius = part->GetCutRadius();
             data.uiSeg = part->Data.cGeometrySegmentIndex;

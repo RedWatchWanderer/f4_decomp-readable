@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ActorHandle.h"
 #include "types/CombatTargetMap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14123b650
 namespace ns_CombatAIFormulas_lambda_3917b636_operator_call {
@@ -344,9 +345,9 @@ uint32_t CombatAIFormulas_lambda_463b270b_operator_call(NodeRef* a_this, Node* a
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatAIFormulas_lambda_463b270b_operator_call
 
@@ -374,9 +375,9 @@ uint32_t CombatAIFormulas_lambda_5c6f8434_operator_call(NodeRef* a_this, Node* a
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatAIFormulas_lambda_5c6f8434_operator_call
 

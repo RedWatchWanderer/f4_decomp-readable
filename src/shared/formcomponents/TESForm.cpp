@@ -33,6 +33,8 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/FORM.h"
 #include "types/IFormFactory.h"
+#include "enums/BSContainer.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140151af0
 namespace ns_IFormFactory_dtor {
@@ -275,7 +277,7 @@ extern void* pFormFactoriesA[0x9f];
 void* ObjectType_FindByType(int32_t aeType)
 {
     void* result = 0;
-    if (aeType < 0x7e) {
+    if (aeType < OBJECT_TYPE_INVALID) {
         ObjectTypeFinder kfinder;
         kfinder.vtable = (ObjectTypeFinder::Vtable*)ObjectTypeFinder_vftable;
         kfinder.type = aeType;
@@ -1946,7 +1948,7 @@ uint32_t TESForm_GetFormTypeFromFormString(uint32_t aiFormString)
         ++index;
     }
     while ((int64_t)entry < end);
-    return 0;
+    return NO_FORM;
 }
 }   // namespace ns_TESForm_GetFormTypeFromFormString
 
@@ -4539,7 +4541,7 @@ extern void BGSSaveGameBuffer_SaveFormID(void* target, void* source, uint32_t op
 uint32_t DispatchObjectOperation(ObjectOperationContext* context, void* aID)
 {
     BGSSaveGameBuffer_SaveFormID(*context->target, aID, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESForm_lambda_e94a1810_operator_call
 
@@ -4553,7 +4555,7 @@ uint32_t TESForm_lambda_88284715_operator_call(void* context, uint32_t aiID)
 {
     (void)context;
     BGSSaveLoadGame_ClearFormID(pSaveLoadGame, aiID);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESForm_lambda_88284715_operator_call
 
@@ -4566,7 +4568,7 @@ extern void BGSSaveLoadGame_ClearFormID(KeyedManager* manager, uint32_t key);
 uint32_t TESForm_lambda_88284715_helper_func_cdecl(uint32_t aiID)
 {
     BGSSaveLoadGame_ClearFormID(pSaveLoadGame, aiID);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESForm_lambda_88284715_helper_func_cdecl
 
@@ -6164,7 +6166,7 @@ void BGSSaveLoadGame_ClearFormID(unsigned __int64, unsigned int);
 unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_88284715_operator_call(void*, Arg1* akKey)
 {
 	BGSSaveLoadGame_ClearFormID(pSaveLoadGame, akKey->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_88284715_operator_call
 
@@ -6200,7 +6202,7 @@ void BGSSaveGameBuffer_SaveFormID(unsigned __int64, unsigned int, unsigned int);
 unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_e94a1810_operator_call(Object* apThis, Arg1* akKey)
 {
 	BGSSaveGameBuffer_SaveFormID(apThis->p0->p0->u0, akKey->u0, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_e94a1810_operator_call
 

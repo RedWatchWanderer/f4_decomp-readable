@@ -51,7 +51,7 @@ void hkTrackerSetLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, co
     hkTrackerLayoutCalculatorLayout* calc = (hkTrackerLayoutCalculatorLayout*)layoutCalc;
     hkTrackerTypeTreeCache* cache = calc->m_typeCache;
     const hkTrackerTypeTreeNodeLayout* contains = ((const hkTrackerTypeTreeNodeLayout*)curType)->m_contains;
-    hkTrackerTypeTreeNodeLayout* node = hkTrackerTypeTreeCache_newNode(cache, 3);
+    hkTrackerTypeTreeNodeLayout* node = hkTrackerTypeTreeCache_newNode(cache, hkTrackerTypeTreeNode::TYPE_CLASS_TEMPLATE);
     node->m_contains = contains;
     hkSubString_operator_assign(&node->m_name, hkTrackerTypeTreeCache_newText(cache, str_hkArray));
     hkTrackerLayoutCalculator_getReferencesRecursive(layoutCalc, curBlock, curData, (const hkTrackerTypeTreeNode*)node, newBlocks);

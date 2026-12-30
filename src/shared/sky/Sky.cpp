@@ -3681,8 +3681,8 @@ public:
 void Sky::Sky_PreloadWorldMapSkyTextures()
 {
     void* value = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->unk738;
-    Sky_PerformWeatherStateOp(0);
-    Sky_SetMode(3);
+    Sky_PerformWeatherStateOp(::Sky::WSO_SAVE);
+    Sky_SetMode(::Sky::SM_FULL);
     Sky_ResetWeather();
     pDefaultWeather = value;
     pCurrentWeather = value;
@@ -3703,7 +3703,7 @@ void Sky::Sky_PreloadWorldMapSkyTextures()
             objects.Push(data->second);
         }
     }
-    Sky_PerformWeatherStateOp(1);
+    Sky_PerformWeatherStateOp(::Sky::WSO_RESTORE);
 }
 }   // namespace ns_Sky_PreloadWorldMapSkyTextures
 

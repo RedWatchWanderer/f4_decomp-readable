@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "shared/BSShader.h"
 #include "types/ID3D11Buffer.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428bee80
 uint64_t BSShader_ctor(uint64_t, uint64_t);
@@ -189,7 +190,7 @@ bool BSParticleShader::SetupTechnique(unsigned int auiCurrentPass) {
   unsigned int pixelShaderID = BSParticleShaderMacros_GetPixelShaderID(auiCurrentPass);
   bool result = BSShader_BeginTechnique(this, vertexShaderID, 0, 0, pixelShaderID);
   if (result) {
-    ConstantGroup *group = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 0);
+    ConstantGroup *group = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
     uiCurrentTechniqueID = auiCurrentPass;
     unsigned int width = (unsigned int)((float)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     unsigned int height = (unsigned int)((float)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);

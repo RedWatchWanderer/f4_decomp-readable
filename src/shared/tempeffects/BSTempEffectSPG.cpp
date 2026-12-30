@@ -31,6 +31,7 @@
 #include "types/BSGeometry.h"
 #include "types/NiCamera.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x140737170
 namespace ns_BSTempEffectSPG_lambda_3917b636_operator_call {
@@ -1685,7 +1686,7 @@ public:
 // Returns the constant 6 for this class.
 uint32_t BSTempEffectSPG::GetType()
 {
-    return 6;
+    return TEMP_EFFECT_SPG;
 }
 }   // namespace ns_BSTempEffectSPG_GetType
 

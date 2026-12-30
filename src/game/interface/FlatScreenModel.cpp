@@ -10,6 +10,7 @@
 #include "BSTEventSink.h"
 #include "types/UI.h"
 #include "types/NiCamera.h"
+#include "enums/Interface3D.h"
 
 // @f4 0x140a01e60
 namespace ns_FlatScreenModel_dtor {
@@ -217,12 +218,12 @@ void FlatScreenModel::FlatScreenModel_InitModel()
 
     Renderer* effect = Interface3D_Renderer_GetByName(&CustomRendererName);
     Interface3D_Renderer_MainScreen_SetScreenAttached3D(effect, node);
-    Interface3D_Renderer_Offscreen_SetDisplayMode(effect, 2, 0, sFlatModelMaterial_uValue_str);
+    Interface3D_Renderer_Offscreen_SetDisplayMode(effect, Interface3D::SM_SCREEN_ATTACHED, 0, sFlatModelMaterial_uValue_str);
     Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(effect, sFlatModelMesh_Shadow_uValue_str, sFlatModelMaterial_Shadow_uValue_str);
-    Interface3D_Renderer_Offscreen_SetPostEffect(effect, 2);
+    Interface3D_Renderer_Offscreen_SetPostEffect(effect, Interface3D::PE_HUD_GLASS);
     effect->bPostAA = true;
     Interface3D_Renderer_MainScreen_SetBackgroundMode(effect, false);
-    Interface3D_Renderer_Offscreen_SetRenderTargetSize(effect, 1);
+    Interface3D_Renderer_Offscreen_SetRenderTargetSize(effect, Interface3D::OM_FULL_FRAME);
 
     node->DecRefCount();
 }

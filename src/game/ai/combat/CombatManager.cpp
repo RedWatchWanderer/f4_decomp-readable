@@ -36,6 +36,8 @@
 #include "fields/CombatController.h"
 #include "types/CombatBlackboard.h"
 #include "types/CombatGroup.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x141083fd0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1455,9 +1457,9 @@ uint32_t CombatManager_lambda_8be06e80_operator_call(NodeRef* a_this, Node* arSh
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatManager_lambda_8be06e80_operator_call
 
@@ -1487,10 +1489,10 @@ int32_t CombatManager_lambda_21fb3a70_operator_call(const ConditionContext* cont
         const bool expected = (arShape->flags & 1) != 0;
         if (result == expected)
         {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatManager_lambda_21fb3a70_operator_call
 
@@ -1507,9 +1509,9 @@ int CombatManager_lambda_b82d9378_operator_call(unsigned char** owner, unsigned 
         unsigned char* other = *owner;
         bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
         if (result != (unsigned char)(arShape[3] & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatManager_lambda_b82d9378_operator_call
 
@@ -1565,7 +1567,7 @@ unsigned int CombatManager_lambda_0170166f_operator_call(Object* apThis, unsigne
 	Local8 kLocal8;
 	Result0* actorHandle = Actor_GetActorHandle(arCombatant, &kLocal8);
 	BSJobs_JobList_AddJob(apThis->u0, CombatUpdateJob, actorHandle->u0, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_CombatManager_lambda_0170166f_operator_call
 
@@ -1658,14 +1660,14 @@ unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigne
 	unsigned char fleeing = Actor_IsFleeing(apMember);
 	if ((unsigned char)fleeing)
 	{
-	return 1;
+	return BSContainer::Continue;
 	}
 	if (apThis->p0->u0)
 	{
-	unsigned int requestDetectionLevel = Actor_RequestDetectionLevel(pPlayer_2, apMember, 3);
+	unsigned int requestDetectionLevel = Actor_RequestDetectionLevel(pPlayer_2, apMember, DETECTION_PRIORITY_NORMAL);
 	if ((int)((unsigned int)requestDetectionLevel) <= 0)
 	{
-	return 1;
+	return BSContainer::Continue;
 	}
 	}
 	float health = TESObjectREFR_GetHealth(apMember);
@@ -1679,7 +1681,7 @@ unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigne
 	float calculateCombatStrength2 = Actor_CalculateCombatStrength(pPlayer_2, apMember);
 	float v4 = (calculateCombatStrength2 * health) + p182->f0;
 	p182->f0 = v4;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_CombatManager_lambda_f5130914_operator_call
 
@@ -1691,7 +1693,7 @@ extern "C" uint8_t pPlayer_2[];
 // src: reasoned name
 int CombatManager_lambda_92949aaf_operator_call(void* unused, void* apMember)
 {
-    return Actor_RequestDetectionLevel(*(void**)pPlayer_2, apMember, 3) <= 0;
+    return Actor_RequestDetectionLevel(*(void**)pPlayer_2, apMember, DETECTION_PRIORITY_NORMAL) <= 0;
 }
 }   // namespace ns_CombatManager_lambda_92949aaf_operator_call
 
@@ -1707,7 +1709,7 @@ extern "C" int Actor_RequestDetectionLevel(void* aPlayer, void* aArg, int aMode)
 // src: reasoned name
 int CombatManager_lambda_92949aaf_helper_func_cdecl(void* apMember)
 {
-    int result = Actor_RequestDetectionLevel(pPlayer_2, apMember, 3);
+    int result = Actor_RequestDetectionLevel(pPlayer_2, apMember, DETECTION_PRIORITY_NORMAL);
     return result <= 0;
 }
 }   // namespace ns_CombatManager_lambda_92949aaf_helper_func_cdecl
@@ -1838,7 +1840,7 @@ uint32_t CombatManager_lambda_800a92e0_operator_call(const FormTypeFilter* filte
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatManager_lambda_800a92e0_operator_call
 
@@ -1850,7 +1852,7 @@ int CombatManager_lambda_36575a21_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatManager_lambda_36575a21_operator_call
 

@@ -4,6 +4,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/NiColor.h"
 #include "types/BSTriShape.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142875340
 namespace ns_ImageSpaceEffectBokehDepthOfField_Render {
@@ -184,9 +185,9 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     ImageSpaceTexture_SetTextureRenderTarget(&psrc, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[1]));
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x54);
     ImageSpaceEffect* peffect = pEffectList.m_pBase[0];
-    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, 0);
-    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, 0);
-    ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, 0);
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     peffect->Render(apGeometry, pparam);
 
     pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[1]);
@@ -194,8 +195,8 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     ImageSpaceTexture_SetTextureRenderTarget(&psrc, 0x54);
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x55);
     peffect = pEffectList.m_pBase[1];
-    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, 0);
-    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, 0);
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     peffect->Render(apGeometry, pparam);
 
     pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[2]);
@@ -203,8 +204,8 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     ImageSpaceTexture_SetTextureRenderTarget(&psrc, 0x55);
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x54);
     peffect = pEffectList.m_pBase[2];
-    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, 0);
-    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, 0);
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     peffect->Render(apGeometry, pparam);
 
     pparam = static_cast<ImageSpaceShaderParam*>(bOverride ? pEffectParamList.m_pBase[4] : pEffectParamList.m_pBase[3]);
@@ -222,10 +223,10 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     ImageSpaceTexture_SetTextureRenderTarget(&psrc2, 0x54);
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[0]));
     peffect = bOverride ? pEffectList.m_pBase[4] : pEffectList.m_pBase[3];
-    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, 0);
-    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, 0);
-    ImageSpaceEffect_SetTexture(peffect, 2, &psrc2, 0);
-    ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, 0);
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 2, &psrc2, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     peffect->Render(apGeometry, pparam);
     ImageSpaceTexture_ClearTexture(&depthtex);
     textures.SetAt(3, 0);

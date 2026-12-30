@@ -4,6 +4,7 @@
 #include <cstring>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "types/BSThread.h"
 
 // @f4 0x141b09c40
 extern const void* const BSCompanionThread_vftable[];
@@ -34,7 +35,7 @@ void* BSCompanionThread_Start(void* thread, void* apThreadFuncCb, void* apThread
     Thread* t = static_cast<Thread*>(thread);
     t->function = apThreadFuncCb;
     t->context = apThreadFuncArg;
-    return BSThread_Initialize(thread, 0x4000, apName);
+    return BSThread_Initialize(thread, BSThread::SS_16K, apName);
 }
 
 // @f4 0x141b09ca0

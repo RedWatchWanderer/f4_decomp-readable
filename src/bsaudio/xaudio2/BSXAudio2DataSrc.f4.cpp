@@ -18,6 +18,7 @@
 #include "types/XMA2WAVEFORMATEX.h"
 #include "types/BSAudioInit.h"
 #include "types/BSAudioManager.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141af5810
 namespace ns_BSXAudio2DataSrc_ReleaseStreamPacket {
@@ -805,11 +806,11 @@ bool BSXAudio2DataSrc::DoStartAsyncOpen(const BSResource::ID& arFileID)
     bool bResult = false;
 
     finder.rName = &arFileID;
-    finder.ErrCode = 1;
+    finder.ErrCode = ::BSResource::EC_NOT_EXIST;
     finder.rspStream = &spAsyncStream;
     BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA.ForEach(finder);
 
-    if (finder.ErrCode == 0 && finder.rspStream->pPtr != 0)
+    if (finder.ErrCode == ::BSResource::EC_NONE && finder.rspStream->pPtr != 0)
     {
         BSResource::AsyncStream* pStream = spAsyncStream.pPtr;
         long iPrevious;

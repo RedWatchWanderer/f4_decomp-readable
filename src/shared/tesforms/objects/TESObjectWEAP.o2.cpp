@@ -21,6 +21,8 @@
 #include "shared/SetTable.h"
 #include "NiPoint2.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/BSContainer.h"
+#include "types/BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x1403592e0
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -197,13 +199,13 @@ struct SubGraphData {
 
 extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(CollectCalculationIdentifiers* self, SubGraphData* arg)
 {
-    if (arg->eRole <= 1) {
+    if (arg->eRole <= BGSAnimationSubGraphDataSingleton::SGR_WEAPON) {
         if (SubGraphDataUtils_GetAllKeywordsMatch(self->unk10, &arg->unk08)) {
             BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->unk08, arg, arg);
-            return 1;
+            return BSContainer::Continue;
         }
     }
-    if (arg->eRole == 1) {
+    if (arg->eRole == BGSAnimationSubGraphDataSingleton::SGR_WEAPON) {
         uint8_t flag = 0;
         void* ptr = &flag;
         BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(&arg->unk08, &ptr);
@@ -211,7 +213,7 @@ extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(Co
             BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->unk08, arg, arg);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_WeaponUtils_CollectCalculationIdentifiers_ForEachOperator
 

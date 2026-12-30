@@ -22,6 +22,7 @@
 #include "types/DetectionListener.h"
 #include "AITimeStamp.h"
 #include "types/ActorKnowledge.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140f5d120
 namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
@@ -65,7 +66,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ActorKnowledge_lambda_22f64589_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorKnowledge_lambda_22f64589_operator_call
 
@@ -78,7 +79,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ActorKnowledge_lambda_76f81561_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorKnowledge_lambda_76f81561_operator_call
 
@@ -617,7 +618,7 @@ int ActorKnowledge_lambda_1bc1e0fb_operator_call(TypeMatcher* matcher, Form** ar
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorKnowledge_lambda_1bc1e0fb_operator_call
 
@@ -629,7 +630,7 @@ int ActorKnowledge_lambda_a1a85ba5_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorKnowledge_lambda_a1a85ba5_operator_call
 

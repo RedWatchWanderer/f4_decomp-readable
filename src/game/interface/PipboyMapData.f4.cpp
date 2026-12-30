@@ -48,6 +48,7 @@
 #include "AIProcess.h"
 #include "types/BGSQuestObjective.h"
 #include "types/BSBinarySerializer.h"
+#include "enums/QUEST_OBJECTIVE_STATE.h"
 
 // @f4 0x140c23490
 namespace ns_PipboyMapData_ctor {
@@ -2852,7 +2853,7 @@ void PipboyMapData::UpdateQuestMarkers(PipboyArray& arQuestMarkers, BSTHashMap<R
         const BGSInstancedQuestObjective* pObjectives = (const BGSInstancedQuestObjective*)pPlayer->runningObjectives.data;
         const BGSInstancedQuestObjective objective = pObjectives[i];
         TESQuest* pobjectiveOwner = objective.pObjective->pOwningQuest;
-        if (pobjectiveOwner && pobjectiveOwner->GetActive() && objective.eInstanceState == 1 && objective.uiInstanceID == pobjectiveOwner->uiCurrentInstanceID)
+        if (pobjectiveOwner && pobjectiveOwner->GetActive() && objective.eInstanceState == QOS_DISPLAYED && objective.uiInstanceID == pobjectiveOwner->uiCurrentInstanceID)
         {
             QuestTargetArray* pactiveTargets = 0;
             // Q14: read through the player pointer again here

@@ -29,6 +29,8 @@
 #include "AIProcess.h"
 #include "types/CustomActorPackageData.h"
 #include "shared/IAIWorldLocation.h"
+#include "enums/BSContainer.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x1406ea100
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1349,7 +1351,7 @@ void BGSProcedureOrbitExecState::CleanUp(Actor** arCleanUpContext)
     if (Actor_DoesFly(actor) && active && actor->GetPackageData())
     {
         active = false;
-        Actor_StartFlight(actor, 2);
+        Actor_StartFlight(actor, FLY_STATE_CRUISING);
         PathingRequest* old = target;
         if (old)
         {
@@ -1370,7 +1372,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureOrbit_lambda_0a09e2c2_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureOrbit_lambda_0a09e2c2_operator_call
 
@@ -1383,7 +1385,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureOrbit_lambda_dc8feabd_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureOrbit_lambda_dc8feabd_operator_call
 
@@ -1504,7 +1506,7 @@ int BGSProcedureOrbit_lambda_4406c47f_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureOrbit_lambda_4406c47f_operator_call
 
@@ -1516,7 +1518,7 @@ int BGSProcedureOrbit_lambda_2273324e_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureOrbit_lambda_2273324e_operator_call
 
@@ -1537,7 +1539,7 @@ int BGSProcedureOrbit_lambda_627ec0b8_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureOrbit_lambda_627ec0b8_operator_call
 

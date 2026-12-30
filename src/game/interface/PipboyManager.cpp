@@ -45,6 +45,14 @@
 #include "types/MenuCursor.h"
 #include "types/IsPipboyActiveEvent.h"
 #include "types/BSShaderProperty.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/BSVisit.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/Interface3D.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140c1ecc0
 namespace ns_PipboyManager_lambda_3917b636_operator_call {
@@ -493,7 +501,7 @@ void PipboyManager_PlayPipboyOpenAnim(char* self, char* arMenuToOpen)
         BSFixedString_operator_assign((self + 0x198), strpipboyOpened);
         PipboyManager_StartAnimationGraphListening(self);
         char* value12 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueShowPipboy(value12, 0x7B);
+        TaskQueueInterface_QueueShowPipboy(value12, DO_ACTION_PIPBOY);
     }
 }
 }   // namespace ns_PipboyManager_PlayPipboyOpenAnim
@@ -647,12 +655,12 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     result14 = PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
     value17 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     result15 = InterfaceStrings_QSitWaitMenu();
-    result16 = UIMessageQueue_AddMessage(value17, result15, 0);
+    result16 = UIMessageQueue_AddMessage(value17, result15, UIMT_UPDATE);
     if (abNoAnim == 0)
     {
         result17 = BSFixedString_operator_assign(&m198, strholotapeLoaded);
         result18 = PipboyManager_StartAnimationGraphListening(this);
-        TaskQueueInterface_QueueShowPipboy(TaskQueueInterface_pInstance, 0x87);
+        TaskQueueInterface_QueueShowPipboy(TaskQueueInterface_pInstance, DO_ACTION_PIPBOY_LOAD_HOLOTAPE);
         return;
     }
     if (bPipboyOpening == 0)
@@ -799,7 +807,7 @@ void*PipboyManager::OnPipboyOpenAnim()
     Object3* sub = (Object3*)&m190;
     if (sub->m0 == result5->m0)
     {
-        return UIMessageQueue_AddMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, sub, 1);
+        return UIMessageQueue_AddMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, sub, UIMT_SHOW);
     }
     return result5->m0;
 }
@@ -1189,7 +1197,7 @@ void PipboyManager::PipboyManager_StopExamineMode()
 {
     if (!bPipboyExamineDirtyFlag) {
         if (!BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || !BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Query()) {
-            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x7d, 2);
+            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY_ZOOM, ActionInput::AP_TRY);
             PipboyManager_bPipboyZoomedIn = !PipboyManager_bPipboyZoomedIn;
         }
     }
@@ -1299,7 +1307,7 @@ void PipboyManager::LowerPipboy(int aeReason)
         bool bResult = true;
         if (eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2))
         {
-            bResult = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x88, 2);
+            bResult = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY_INSPECT, ActionInput::AP_TRY);
         }
         else
         {
@@ -1327,7 +1335,7 @@ void PipboyManager::LowerPipboy(int aeReason)
                 unsigned int inspectRequestStack = InspectRequestStack;
                 pParams->m1c = 1;
                 pParams->m18 = inspectRequestStack;
-                BSUIMessageData_SendUIPtrMessage(InterfaceStrings_QExamineMenu(), 1, pParams);
+                BSUIMessageData_SendUIPtrMessage(InterfaceStrings_QExamineMenu(), UIMT_SHOW, pParams);
             }
             else
             {
@@ -1393,7 +1401,7 @@ void PipboyManager::PipboyManager_RaisePipboy()
         MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     }
     if (eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2)) {
-        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x7b, 2);
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY, ActionInput::AP_TRY);
         return;
     }
     eLoweringReason = 0;
@@ -1699,7 +1707,7 @@ void PipboyManager_PlayItemAnimOnClose(char* self)
     if (value1 != 0) {
         char* value2 = pPlayer_2;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x300));
-        uint8_t result4 = AIProcess_FindSpecialIdletoPlay(value3, value2, 0x2B, value1, 0x0);
+        uint8_t result4 = AIProcess_FindSpecialIdletoPlay(value3, value2, DO_ACTION_ACTIVATE, value1, 0x0);
         if (result4 == 0) {
             char* value5 = *reinterpret_cast<char**>((self + 0x1B0));
             char* value6 = StimpakObject_pForm;
@@ -2498,11 +2506,11 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
     Renderer* renderer = Interface3D_Renderer_GetByName(menuName);
     if (renderer == nullptr) {
         menuName = InterfaceStrings_QPipboyMenu();
-        renderer = Interface3D_Renderer_Create(menuName, 6, 0.0, false);
+        renderer = Interface3D_Renderer_Create(menuName, UIDP_STANDARD, 0.0, false);
     }
     BSFixedString_operator_assign(&this->_3DModelManager.str3DRendererName, InterfaceStrings_QPipboyMenu());
     Interface3D_Renderer_Enable(renderer, false);
-    Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, 0);
+    Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, Interface3D::BG_LIVE);
     if (inPowerArmor) {
         PowerArmorGeometry* geometry = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
         if (geometry != nullptr) {
@@ -2521,7 +2529,7 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
             Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, attached);
         }
         renderer->bUseFullPremultAlpha = true;
-        Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, 2, BSFixedString_QString(&standardScreenGeomName), nullptr);
+        Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, Interface3D::SM_SCREEN_ATTACHED, BSFixedString_QString(&standardScreenGeomName), nullptr);
     } else {
         PipboyManager_RefreshPipboyRenderSurface(this);
         PlayerCharacter* player = pPlayer_2;
@@ -2534,8 +2542,8 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
     }
     EffectControl* effect = Interface3D_Renderer_Offscreen_QPipboyEffectControl(renderer);
     effect->bDoScanlines = !inPowerArmor;
-    Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, 0);
-    Interface3D_Renderer_Offscreen_SetPostEffect(renderer, 1);
+    Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, Interface3D::OM_PIPBOY);
+    Interface3D_Renderer_Offscreen_SetPostEffect(renderer, Interface3D::PE_PIPBOY);
     renderer->bHideScreenWhenDisabled = inPowerArmor;
     Interface3D_Renderer_Enable(renderer, false);
     if (inPowerArmor) {
@@ -2625,7 +2633,7 @@ void PipboyManager::ProcessLoweringReason()
     {
         void* manager = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* data = InterfaceStrings_QBookMenu();
-        UIMessageQueue_AddMessage(manager, data, 1);
+        UIMessageQueue_AddMessage(manager, data, UIMT_SHOW);
         break;
     }
     case 2:
@@ -2967,17 +2975,17 @@ int PipboyManager_ProcessEvent(PipboyManager* apArg1, BSAnimationGraphEvent* arE
     if (apArg1->bPipboyOpening != 0 && arEventC->TagC == apArg1->strOpenAnimEvent)
     {
         PipboyManager_OnPipboyOpened(apArg1);
-        return 0;
+        return Continue;
     }
     if (arEventC->TagC == apArg1->strCloseAnimEvent)
     {
         PipboyManager_OnPipboyClosed(apArg1);
-        return 0;
+        return Continue;
     }
     if (apArg1->eLoweringReason != 0 && arEventC->TagC == strLowerPipboy_S)
     {
         PipboyManager_ProcessLoweringReason(apArg1);
-        return 0;
+        return Continue;
     }
     if (apArg1->_PipboyRaising != 0)
     {
@@ -2988,7 +2996,7 @@ int PipboyManager_ProcessEvent(PipboyManager* apArg1, BSAnimationGraphEvent* arE
             apArg1->_PipboyRaising = 0;
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyManager_ProcessEvent
 
@@ -3001,7 +3009,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int PipboyManager_lambda_0264c12f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyManager_lambda_0264c12f_operator_call
 
@@ -3014,7 +3022,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int PipboyManager_lambda_3456f9d8_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyManager_lambda_3456f9d8_operator_call
 
@@ -3148,7 +3156,7 @@ uint32_t PipboyManager_lambda_500049ae_operator_call(Context* context, Geometry*
         if (strcmp(name, match) == 0)
             apGeometry->property->SetFlag(0x3f, true);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_PipboyManager_lambda_500049ae_operator_call
 
@@ -3408,7 +3416,7 @@ int PipboyManager_lambda_df7abedf_operator_call(TypeMatcher* matcher, Form** arE
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyManager_lambda_df7abedf_operator_call
 
@@ -3420,7 +3428,7 @@ int PipboyManager_lambda_17de37ab_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyManager_lambda_17de37ab_operator_call
 
@@ -3441,7 +3449,7 @@ int PipboyManager_lambda_aa71acff_operator_call(TypeMatcher* matcher, Form** arE
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyManager_lambda_aa71acff_operator_call
 

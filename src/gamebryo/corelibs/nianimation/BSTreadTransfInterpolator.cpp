@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "types/NiStream.h"
 #include "types/NiQuatTransform.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c49c10
 void NiKeyBasedInterpolator_LinkObject();
@@ -398,7 +399,7 @@ uint32_t BSTreadTransfInterpolator::GetKeyType(uint16_t usChannel) const
 {
     if (usChannel == 0 && data)
         return data->data.interpolation;
-    return 0;
+    return NiAnimationKey::NOINTERP;
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyType
 

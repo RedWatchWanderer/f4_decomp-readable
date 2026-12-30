@@ -8,6 +8,7 @@
 #include "types/TESObjectLAND.h"
 #include "types/TESLandTexture.h"
 #include "types/TESObjectCELL.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x140290fa0
 class TESWorldSpace;
@@ -114,6 +115,6 @@ float TESRegionGrassObject::GetGenerateChance(const NiPoint3& arWorldLoc, TESWor
             return 0.0f;
     }
     if (abRegionTest)
-        chance *= TESObjectCELL_GetScaleBasedOnLocation(cell, &locAsPt, 6, this);
+        chance *= TESObjectCELL_GetScaleBasedOnLocation(cell, &locAsPt, REGION_DATA_GRASS_ID, this);
     return chance;
 }

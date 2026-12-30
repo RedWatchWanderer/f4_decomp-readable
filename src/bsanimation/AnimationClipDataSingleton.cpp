@@ -61,6 +61,8 @@
 #include "types/ScrapHeap.h"
 #include "types/ClipGeneratorData.h"
 #include "types/BoundAnimationData.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x14160e020
 // Returns the string "Meshes\\AnimTextData\\AnimationOffsets".  src: STRING "Meshes\\AnimTextData\\AnimationOffsets"
@@ -101,7 +103,7 @@ class AnimationClipDataSingleton;
 
 int AnimationClipDataSingleton_ProcessEvent(const AnimationClipDataSingleton*)
 {
-    return 0;
+    return Continue;
 }
 }   // namespace ns_AnimationClipDataSingleton_ProcessEvent_AnimationDataCleanupEvent
 
@@ -1693,7 +1695,7 @@ uint32_t AnimationClipDataSingleton_lambda_e9eb76da_operator_call(void* context,
                 ArrayQuickSortRecursive_BSFixedString_FirstObjectSortingFunctor(array, &functor, pivot + 1, last);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationClipDataSingleton_lambda_e9eb76da_operator_call
 
@@ -2480,7 +2482,7 @@ int SortedEntryGroupOwner::SortAll()
     for (SortedEntryGroup& group : groups) {
         group.list.Sort(compare);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_ForEach_lambda_e9eb76da
 
@@ -6267,7 +6269,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_SubgraphClipData(void* context
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_SubgraphClipData
 
@@ -6292,7 +6294,7 @@ int32_t BSContainer_HashMapDeleter_BSFixedString_LoadedGraphData_operator_call(v
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_BSFixedString_LoadedGraphData_operator_call
 
@@ -6315,7 +6317,7 @@ int BSContainer_HashMapDeleter_BSFixedString_ClipGeneratorData_operator_call(voi
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_BSFixedString_ClipGeneratorData_operator_call
 

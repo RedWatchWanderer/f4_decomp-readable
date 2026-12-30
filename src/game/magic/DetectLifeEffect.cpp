@@ -7,6 +7,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c5a5d0
 namespace ns_DetectLifeEffect_lambda_3917b636_operator_call {
@@ -348,7 +349,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_DetectLifeEffect_Registrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(DetectLifeEffect_Registrar, 19, DetectLifeEffect_Instantiate, 0, DetectLifeEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(DetectLifeEffect_Registrar, EffectArchetypes::DETECT_LIFE, DetectLifeEffect_Instantiate, 0, DetectLifeEffect_CheckTarget);
 }
 }   // namespace ns_init_DetectLifeEffect_Registrar
 

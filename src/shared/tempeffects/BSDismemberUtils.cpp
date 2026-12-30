@@ -43,6 +43,8 @@
 #include "types/BSGeometrySegmentData.h"
 #include "types/PART_DATA.h"
 #include "shared/NiColorA.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1402991b0
 namespace ns_BSDismemberUtils_lambda_3917b636_operator_call {
@@ -1559,10 +1561,10 @@ int BSDismemberUtils_lambda_aae1f05c_operator_call(const TransformSearch &search
     target->transform.rotation = kbonedataxform.rotation;
     target->transform.translation = kbonedataxform.translation;
     target->transform.scale = kbonedataxform.scale;
-    return 0;
+    return BSContainer::Stop;
   }
   ++search.index;
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_aae1f05c_operator_call
 
@@ -1713,10 +1715,10 @@ int BSDismemberUtils_lambda_db6fec29_operator_call(const TransformSearch &search
     target->transform.rotation = kbonedataxform.rotation;
     target->transform.translation = kbonedataxform.translation;
     target->transform.scale = kbonedataxform.scale;
-    return 0;
+    return BSContainer::Stop;
   }
   ++search.index;
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_db6fec29_operator_call
 
@@ -2013,13 +2015,13 @@ uint32_t BSDismemberUtils_lambda_b23c6cc7_operator_call(uint64_t self, uint64_t 
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apNode + 0x100);
     if (value1 == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value2);
     BSDismemberUtils_lambda_2a0e6c0b_operator_call(value3, apNode, value4);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_b23c6cc7_operator_call
 
@@ -2066,7 +2068,7 @@ uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t 
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_7f50d6b8_operator_call
 
@@ -2111,7 +2113,7 @@ uint32_t BSDismemberUtils_lambda_c15769e4_operator_call(uint64_t self, uint64_t 
     const uint64_t value1081 = *reinterpret_cast<const uint64_t*>(arShape);
     const uint64_t value1111 = *reinterpret_cast<const uint64_t*>(value1041);
     BSDismember_CalculateValidDismembermentLocations_BSGeometry(value1111, value1081);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_c15769e4_operator_call
 
@@ -2151,7 +2153,7 @@ uint32_t BSDismemberUtils_lambda_40041bb6_operator_call(uint64_t self, uint64_t 
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult191)->value);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_40041bb6_operator_call
 
@@ -2169,7 +2171,7 @@ int32_t BSDismemberUtils_lambda_97616fed_operator_call(void* self, void* arShape
 
     BSDismember_CalculateValidDismembermentLocations_BSGeometry(param_rcx_deref_2, param_rdx_deref);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_97616fed_operator_call
 
@@ -2608,7 +2610,7 @@ uint32_t ChunkQueue::BSTObjectArena_ForEach_lambda_97616fed(void*** aFunctor) {
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_97616fed
 
@@ -2779,7 +2781,7 @@ int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* aFunctor) 
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_c15769e4
 

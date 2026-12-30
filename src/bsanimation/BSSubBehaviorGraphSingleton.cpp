@@ -32,6 +32,9 @@
 #include "types/LoadedBehavior.h"
 #include "types/BSSubBehaviorGraphSingleton.h"
 #include "types/BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask.h"
+#include "enums/BSContainer.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/ProcessResult.h"
 
 // @f4 0x141710800
 namespace ns_SharedBehaviorGraphData_ctor {
@@ -783,7 +786,7 @@ int SetTextCallback::BSSubBehaviorGraphSingleton_lambda_a86ae8b2_operator_call(c
     if (menu->field)
         BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed(menu->field, BSFixedString_QString(arFileToLoad));
     menu->needsUpdate = true;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSSubBehaviorGraphSingleton_lambda_a86ae8b2_operator_call
 
@@ -1269,7 +1272,7 @@ int NameArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_a86ae
             BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed(functor->target->spSubBehaviorHandles, BSFixedString_QString(it));
         functor->target->bFoundSubgraphFilenames = 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_a86ae8b2
 
@@ -2230,7 +2233,7 @@ struct BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask {
 
 extern "C" BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_ctor(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* self, BSSubBehaviorGraphSingletonData** aspDataToDelete)
 {
-    IOTask_ctor(self, 2, 1);
+    IOTask_ctor(self, IO_TASK_PRIORITY_HIGH, 1);
     self->vtable = &BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_vftable;
     BSSubBehaviorGraphSingletonData* p = *aspDataToDelete;
     self->spDataToDelete = p;
@@ -4852,7 +4855,7 @@ uint32_t DoNothingProcessPolicy_ProcessNow(RefPointerSlot* self, RefPointerSlot*
                 oldPointer->unknown000(1);
         }
     }
-    return 0;
+    return Success;
 }
 }   // namespace ns_DoNothingProcessPolicy_ProcessNow
 

@@ -11,6 +11,7 @@
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
 #include "types/TeleportPath.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140ec6040
 namespace ns_SetMapMarkerHelper {
@@ -136,7 +137,7 @@ unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1*
 	{
 	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->u0, arEquippedItem, 1, arEquippedItem->u10, 0xffffffff, 1, 0, 1, 0, 0);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_81847629_operator_call
 
@@ -258,7 +259,7 @@ int64_t PlayerCharacter_lambda_5584a889_operator_call(BGSSaveGameBuffer*** buffe
         *(int16_t*)((uint8_t*)saveBuffer->pBuffer + saveBuffer->iBufferPosition) = val;
         saveBuffer->iBufferPosition = newPos;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_5584a889_operator_call
 
@@ -302,7 +303,7 @@ extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t
     *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(buf3->data) + buf3->unk14) = xmm6;
     buf3->unk14 = edi2;
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_093ec977_operator_call
 
@@ -350,7 +351,7 @@ int PlayerCharacter_lambda_4ea82291_operator_call(Saver** self, const uint32_t* 
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
     *(float*)&writer->data[writer->size] = value;
     writer->size = newSize;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_4ea82291_operator_call
 
@@ -414,7 +415,7 @@ int PlayerCharacter_lambda_9c36b870_operator_call(Saver** self, const Entry* ent
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
     *(float*)&writer->data[writer->size] = value;
     writer->size = newSize;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_9c36b870_operator_call
 
@@ -669,7 +670,7 @@ int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, Object* apMuz
             value->vf1();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_e76a39da_operator_call
 

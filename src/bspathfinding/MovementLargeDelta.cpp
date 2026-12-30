@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "enums/MovementLargeDelta.h"
 
 // @f4 0x1424f3260
 namespace ns_MovementLargeDelta_CurrentState_SaveGame {
@@ -242,7 +243,7 @@ void MovementLargeDelta::GenerateIdleSelectionString(const CurrentState& arFromS
     const char* const* speedNames = (const char* const*)(&__ImageBase[0x38a4818]);
     const char* const* directionNames = (const char* const*)(&__ImageBase[0x38a4830]);
 
-    bool moving = arFromState.eFromSpeed != 0;
+    bool moving = arFromState.eFromSpeed != ::MovementLargeDelta::STANDING;
     BSsprintf(apBuffer, auiMaxBufferSize, "%s%s%s", speedNames[arFromState.eFromSpeed],
               moving ? str_empty_15 : str_empty,
               moving ? directionNames[arFromState.eFromDirection] : str_empty);

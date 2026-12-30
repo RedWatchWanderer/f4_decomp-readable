@@ -47,6 +47,7 @@
 #include "types/BGSSaveLoadFile.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 // @f4 0x140cdc280
 namespace ns_BGSSaveLoadGame_InitForms {
@@ -227,7 +228,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
   if (abLoadModels) {
     TES_QueueReferencesForAttachedCells(tes_2);
     IOManager_Resume(pIOManager_2);
-    IOManager_LoadQueuedPriority(pIOManager_2, 5);
+    IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
     TES_ActivateAllSubmergedReferencesIslands(tes_2);
   }
   BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(&QueuedSubBuffersMap);

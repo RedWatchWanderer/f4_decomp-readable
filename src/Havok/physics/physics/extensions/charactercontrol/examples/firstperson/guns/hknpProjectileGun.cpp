@@ -87,6 +87,8 @@
 #include "types/hknpWorldSignals.h"
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConstraintData.h"
+#include "types/hknpActivationMode.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x141f8c690
 namespace ns_hknpGunProjectile_dtor {
@@ -183,7 +185,7 @@ void hknpGunProjectile_removeFromWorld(char* object, hknpWorld* npWorld)
 {
     uint32_t* handle = reinterpret_cast<uint32_t*>(object + 0x14);
     if (*handle != 0x7FFFFFFF) {
-        hknpWorld_removeBodies(npWorld, handle, 1, 1);
+        hknpWorld_removeBodies(npWorld, handle, 1, hknpActivationMode::ACTIVATE);
         *handle = 0x7FFFFFFF;
     }
 }
@@ -372,7 +374,7 @@ hknpProjectileGun::hknpProjectileGun(hknpWorld* npWorld)
     m_projectiles.data = nullptr;
     (&m_projectiles.size)[0] = 0;
     m_npWorld = npWorld;
-    void* signal = hknpWorld_getEventSignal(npWorld, 3);
+    void* signal = hknpWorld_getEventSignal(npWorld, hknpEventType::CONTACT_IMPULSE);
     hkSignal2_subscribe_hknpProjectileGun(signal, this, hknpProjectileGun_onContactImpulseEvent, str_ProjectileGun);
 }
 }   // namespace ns_hknpProjectileGun_ctor_hknpWorld
@@ -446,7 +448,7 @@ void hknpProjectileGun_dtor(hknpProjectileGun* self)
     hknpProjectileGun_clearProjectiles(self);
 
     void* handle = reinterpret_cast<void*>(self->m_npWorld);
-    void* result = hknpWorld_getEventSignal(handle, 3);
+    void* result = hknpWorld_getEventSignal(handle, hknpEventType::CONTACT_IMPULSE);
     hkSignal_unsubscribeAll(result, self);
 
     int32_t count = self->m_projectiles_m_capacityAndFlags;

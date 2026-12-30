@@ -18,6 +18,7 @@
 #include "shared/BSTDataBuffer.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BGSKeyword.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140050470
 namespace ns_BGSMod_Template_Item_Data_ClearName {
@@ -1216,7 +1217,7 @@ public:
 int DeleteOwnedObjectAndContinue(Item* apItem)
 {
     delete apItem;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Template_lambda_d914c5b5_helper_func_cdecl
 
@@ -1417,7 +1418,7 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_d914c5b5()
         if (item != 0)
             item->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_d914c5b5
 

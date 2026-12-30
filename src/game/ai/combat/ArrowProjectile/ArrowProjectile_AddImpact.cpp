@@ -3,6 +3,8 @@
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "enums/ImpactResult.h"
+#include "types/BGSEntryPoint.h"
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -196,11 +198,11 @@ unsigned ArrowProjectile::AddImpact(const ImpactCreation &arCData) {
           if ((body->m_collisionFilterInfo & 0x1f00) == 0x1200) {
             uiFlags |= 0x8000000;
             float fbounceChance = 0.0f;
-            BGSEntryPoint_HandleEntryPoint(40, target, &fbounceChance);
+            BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SHIELD_DEFLECT_ARROW_CHANCE, target, &fbounceChance);
             float roll = BSRandom_Float(0, 100.0f);
             if (roll < (fbounceChance < 100.0f ? fbounceChance : 100.0f)) {
               eImpactResult = 2;
-              impact.eResultOverride = 2;
+              impact.eResultOverride = IR_BOUNCE;
             }
           }
         }

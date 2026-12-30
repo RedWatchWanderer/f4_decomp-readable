@@ -549,7 +549,7 @@ Modifiers* Actor_GetModifiers(Actor* actor, const ActorValueInfo& arInfo);
 void BSTArray_ForEach_CountActorValueEffects(ActiveEffectArray* effects, CountActorValueEffects& visitor);
 
 // src: reasoned name for the temporary actor value modifier.
-const ACTOR_VALUE_MODIFIER kTemporaryModifier = static_cast<ACTOR_VALUE_MODIFIER>(1);
+const ACTOR_VALUE_MODIFIER kTemporaryModifier = AVM_TEMPORARY;
 
 // src: PC_PDB_2019 traversal result type. This visitor continues the traversal.
 namespace BSContainer

@@ -18,6 +18,7 @@
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
 #include "types/BSMagicShaderParticles.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1401cc590
 struct BlockLinks {
@@ -1093,7 +1094,7 @@ uint32_t Unknown_Visitor::BSMagicShaderParticles_lambda_dd558914_operator_call(N
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_dd558914_operator_call
 
@@ -1294,9 +1295,9 @@ int ReleaseParticleMeshAttachments(void*, NiObject* apObj)
                 }
             }
         }
-        return 1;
+        return BSVisit::Stop;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_4d73cf71_operator_call
 

@@ -26,6 +26,7 @@
 #include "shared/AlwaysMatchFunctor.h"
 #include "NiPointer.h"
 #include "types/BGSFormChanges.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x142809160
 namespace ns_BSPreCulledObjects_UpdateIDto3DMap {
@@ -1596,7 +1597,7 @@ int BSPreCulledObjects_lambda_6278f97b_operator_call(void* unused, uint32_t auiI
     }
 
     h->fn(h->ctx, found != NULL);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPreCulledObjects_lambda_6278f97b_operator_call
 
@@ -1658,7 +1659,7 @@ int32_t BSPreCulledObjects_lambda_40a65060_operator_call(uint64_t unused, uint64
     }
 
     visitee->invoke(visitee->context, found != 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPreCulledObjects_lambda_40a65060_operator_call
 
@@ -1692,7 +1693,7 @@ int32_t BSPreCulledObjects_lambda_21e58582_operator_call(void* self, void* param
     void* param_r8_8 = *(void**)((uint8_t*)aCallback + 8);
     func(param_r8_8, 1);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPreCulledObjects_lambda_21e58582_operator_call
 

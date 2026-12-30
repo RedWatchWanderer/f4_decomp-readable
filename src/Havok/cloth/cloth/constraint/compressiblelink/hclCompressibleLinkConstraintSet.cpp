@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f81470
 namespace ns_hclCompressibleLinkConstraintSet_ctor {
@@ -24,7 +25,7 @@ struct hclCompressibleLinkConstraintSet {
 // Initialises the constraint set.  src: RTTI (hclCompressibleLinkConstraintSet)
 hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_ctor(hclCompressibleLinkConstraintSet* self)
 {
-    hclConstraintSet_ctor_hclConstraintSetType(self, 0x14);
+    hclConstraintSet_ctor_hclConstraintSetType(self, HCL_CONSTRAINTSET_COMPRESSIBLE_LINK);
     self->m_pVTable = hclCompressibleLinkConstraintSet_vftable;
     self->m_uField2c = 0x80000000;
     self->m_pField20 = 0;

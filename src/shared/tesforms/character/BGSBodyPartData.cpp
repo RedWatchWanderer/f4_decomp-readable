@@ -21,6 +21,7 @@
 #include "BSFixedString.h"
 #include "shared/TESDataHandler.h"
 #include "fields/BGSBodyPartData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14055ef40
 namespace ns_BGSBodyPartData_lambda_3917b636_operator_call {
@@ -997,7 +998,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

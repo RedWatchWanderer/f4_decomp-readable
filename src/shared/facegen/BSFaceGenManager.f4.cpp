@@ -47,6 +47,7 @@
 #include "types/ACTOR_BASE_DATA.h"
 #include "types/BSFaceGenNiNode.h"
 #include "types/NiNode.h"
+#include "types/BGSHeadPart.h"
 
 // @f4 0x1406788d0
 namespace ns_BSFaceGenManager_GetFaceGenModel {
@@ -734,7 +735,7 @@ void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
     md.bHair = false;
     md.bOverrideBaseVertexCount = false;
     md.bHasWrinkleData = false;
-    if (dispatch->GetTextureFilename(set, 5).QLength() && part->eType == 1) {
+    if (dispatch->GetTextureFilename(set, 5).QLength() && part->eType == ::BGSHeadPart::HeadPartFace) {
       md.bHasWrinkleData = true;
       TESRace *race = apNPC->race;
       if (race) {

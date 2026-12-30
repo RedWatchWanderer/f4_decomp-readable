@@ -17,6 +17,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "types/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142534ac0
 namespace ns_MovementMessageDoor_dtor {
@@ -244,7 +245,7 @@ int MovementMessageApproachingDoor_GetType()
 {
     if (icrc_MovementMessageActivateDoor == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor, "MovementMessageApproachingDoor", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor, "MovementMessageApproachingDoor", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageActivateDoor;
 }
@@ -258,7 +259,7 @@ int MovementMessageApproachingDoor_GetClassType()
 {
     if (icrc_MovementMessageActivateDoor == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor, "MovementMessageApproachingDoor", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor, "MovementMessageApproachingDoor", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageActivateDoor;
 }
@@ -332,7 +333,7 @@ int MovementMessageActivateDoor_GetType()
 {
     if (icrc_MovementMessageActivateDoor_2 == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor_2, "MovementMessageActivateDoor", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor_2, "MovementMessageActivateDoor", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageActivateDoor_2;
 }
@@ -346,7 +347,7 @@ int MovementMessageActivateDoor_GetClassType()
 {
     if (icrc_MovementMessageActivateDoor_2 == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor_2, "MovementMessageActivateDoor", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor_2, "MovementMessageActivateDoor", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageActivateDoor_2;
 }
@@ -1127,7 +1128,7 @@ void init_autoRegisterMovementMessageActivateDoor()
 {
     if (icrc_MovementMessageActivateDoor_2 == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor_2, "MovementMessageActivateDoor", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActivateDoor_2, "MovementMessageActivateDoor", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageActivateDoor(autoRegisterMovementMessageActivateDoor, icrc_MovementMessageActivateDoor_2);
     atexit_atonexit(atexit_autoRegisterMovementMessageActivateDoor);

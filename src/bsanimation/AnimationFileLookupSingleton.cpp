@@ -31,6 +31,8 @@
 #include "shared/HeldObject.h"
 #include "shared/OwnedObject.h"
 #include "shared/StringData.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1416e8770
 namespace ns_AnimationFileLookupSingleton_InitSDM {
@@ -239,7 +241,7 @@ uint32_t AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataSetupEvent
     const char* text = BSFixedString_QString(&ProjectFileInfoRootPathSC);
     StringView* key = BSResource_ID_ctor_char_BSResourceID(&registration.key, text);
     BSResource_EntryDBBase_DirectoryForEachStream_lambda_4e87f40f(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, key->length, registration.binding);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataSetupEvent
 
@@ -310,7 +312,7 @@ uint64_t AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEve
 {
     ClearA((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *)(self + 0x18));
     ClearB((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *)(self + 0x48));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent
 
@@ -1509,7 +1511,7 @@ int BSContainer_HashMapDeleter_operator_call_SubgraphIdentifier_BSFixedString(vo
     {
         BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor(apItem, 1, apItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_SubgraphIdentifier_BSFixedString
 
@@ -1523,7 +1525,7 @@ int BSContainer_HashMapDeleter_operator_call_BSFixedString_BSTArray(void* apArg1
     {
         BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor(apItem, 1, apItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSFixedString_BSTArray
 

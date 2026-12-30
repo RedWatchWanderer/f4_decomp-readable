@@ -1203,7 +1203,7 @@ bool NiControllerManager::CrossFade(NiControllerSequence* pkSourceSequence, Entr
 {
     bool flag;
 
-    if (pkSourceSequence->m_eState != 0 && pkDestSequence->unknown068 == 0)
+    if (pkSourceSequence->m_eState != ::NiControllerSequence::INACTIVE && pkDestSequence->unknown068 == 0)
     {
         pkSourceSequence->Deactivate(fDuration, 0);
         flag = NiControllerSequence_Activate(pkDestSequence, (char)iPriority, bStartOver, fWeight, fDuration, pkTimeSyncSeq, false);
@@ -3421,7 +3421,7 @@ void NiControllerManager::RemoveTempBlendSequences()
         do
         {
             NiControllerSequence* sequence = m_pBase[i];
-            if (sequence->m_eState != 0)
+            if (sequence->m_eState != ::NiControllerSequence::INACTIVE)
             {
                 sequence->Deactivate(0.0f, 0);
             }

@@ -12,6 +12,7 @@
 #include "types/BGSMessage.h"
 #include "types/BSInputEventReceiver.h"
 #include "types/ControlsRemappedEvent.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x141276800
 namespace ns_HelpMessageManager_AddHelpMessage {
@@ -332,7 +333,7 @@ void HelpMessageManager::PerformInputProcessing(InputEvent const* apQueueHead)
             }
         }
         DeactivateMessageIndex(index);
-        if (pEvent->eEventType == 5) {
+        if (pEvent->eEventType == IET_DEVICE_CONNECT) {
             QueueRefreshDescriptions = true;
         }
     }

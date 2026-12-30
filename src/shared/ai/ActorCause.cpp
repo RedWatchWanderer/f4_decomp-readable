@@ -16,6 +16,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayIterator.h"
 #include "TESForm.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140699820
 namespace ns_ActorCause_lambda_3917b636_operator_call {
@@ -991,10 +992,10 @@ unsigned int ActorCause_lambda_f3fb1d81_operator_call(void*, Arg1* apCause, Arg2
 	}
 	MemoryManager_Instance_cbuffer.Deallocate(apCause, false);
 	arbShouldDelete->u0 = 1;
-	return 1;
+	return BSContainer::Continue;
 	}
 	arbShouldDelete->u0 = 0;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ActorCause_lambda_f3fb1d81_operator_call
 

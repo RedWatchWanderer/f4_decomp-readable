@@ -18,6 +18,7 @@
 #include "types/BGSTransform.h"
 #include "types/TESModel.h"
 #include "shared/BGSLocalizedString.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404df740
 namespace ns_TESLoadScreen_lambda_3917b636_operator_call {
@@ -1044,7 +1045,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::GetObjectType() const
 {
-    return 26;
+    return OBJECT_LOADSCREEN;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLoadScreen_84_26_4_GetObjectType
 

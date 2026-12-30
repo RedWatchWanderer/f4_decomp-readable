@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140795a60
 // src: PC_PDB_2019 0x140795a60
@@ -148,7 +149,7 @@ int PathingRequestFlyOrbit_GetType()
 {
     if (icrc_PathingRequestFlyOrbit == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyOrbit, "PathingRequestFlyOrbit", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyOrbit, "PathingRequestFlyOrbit", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyOrbit;
 }
@@ -163,7 +164,7 @@ int PathingRequestFlyOrbit_GetClassType()
 {
     if (icrc_PathingRequestFlyOrbit == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyOrbit, "PathingRequestFlyOrbit", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyOrbit, "PathingRequestFlyOrbit", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyOrbit;
 }
@@ -563,7 +564,7 @@ void init_autoRegisterPathingRequestFlyOrbit()
 {
     if (icrc_PathingRequestFlyOrbit == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyOrbit, "PathingRequestFlyOrbit", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyOrbit, "PathingRequestFlyOrbit", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyOrbit(autoRegisterPathingRequestFlyOrbit, icrc_PathingRequestFlyOrbit);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlyOrbit);

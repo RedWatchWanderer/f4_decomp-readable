@@ -38,6 +38,8 @@
 #include "types/QuickContainerStateEvent.h"
 #include "types/BGSInventoryItem.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a90fb0
 namespace ns_HUDQuickContainerDataModel_ProcessInputEventQueue {
@@ -1725,7 +1727,7 @@ uint32_t Unknown_Lambda::HUDQuickContainerDataModel_lambda_1fa819fc_operator_cal
         }
     }
     ++*index;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_1fa819fc_operator_call
 
@@ -3659,7 +3661,7 @@ uint32_t QuickContainerSource::ProcessEvent(Sink** arEvent) {
         ev.bSet = false;
         sink->ReceiveEvent(&ev, nullptr);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_QuickContainerStateEvent_ProcessEvent
 

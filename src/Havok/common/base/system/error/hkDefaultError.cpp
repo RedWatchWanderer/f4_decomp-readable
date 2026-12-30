@@ -153,7 +153,7 @@ void hkMapBase_clear_uint64(void*);
 
 void hkDefaultError_enableAll(hkDefaultError* apArg1)
 {
-    apArg1->m_minimumMessageLevel = 0;
+    apArg1->m_minimumMessageLevel = hkError::MESSAGE_ALL;
     hkMapBase_clear_uint64(&apArg1->m10);
 }
 }   // namespace ns_hkDefaultError_enableAll

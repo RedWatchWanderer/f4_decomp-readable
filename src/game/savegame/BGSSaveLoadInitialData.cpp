@@ -30,6 +30,7 @@
 #include "types/BGSSaveLoadFile.h"
 #include "types/ExtraDataList.h"
 #include "types/EXTERIOR_DATA.h"
+#include "enums/INITIAL_DATA_TYPE.h"
 
 // @f4 0x140cea690
 namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call {
@@ -622,7 +623,7 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer(uint64_t
   uint64_t value1;
   uint8_t pbuffer [128];
 
-  if (aeType == 0) {
+  if (aeType == INITIAL_DATA_NONE) {
     return 0;
   }
   BGSLoadGameBuffer_LoadDataEndian((uint64_t)(apLoadGameBuffer),(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))),(uint64_t)(1));

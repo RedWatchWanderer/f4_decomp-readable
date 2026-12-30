@@ -8,6 +8,7 @@
 #include "types/CombatController.h"
 #include "types/CombatUtilities.h"
 #include "types/CombatAIFormulas.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14123f570
 namespace ns_CombatAIFormulas_CalcRangedModifiedOffensiveMult {
@@ -105,7 +106,7 @@ int Owner::CombatAIFormulas_Ranged_lambda_c794d273_operator_call(Other* arEquipp
     float r = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(root->f00, arEquippedWeapon, arEquippedWeapon->f18);
     float cur = *pval;
     *pval = (cur < r) ? cur : r;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_c794d273_operator_call
 
@@ -139,6 +140,6 @@ int32_t CombatAIFormulas_Ranged_lambda_4a42bf54_operator_call(const Functor* apF
     float fTime = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(pContext->pActorHolder->pActor, arEquippedItem, arEquippedItem.uiEquipIndex);
     float* pMinTime = pContext->pMinTime;
     *pMinTime = (*pMinTime < fTime) ? *pMinTime : fTime;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_4a42bf54_operator_call

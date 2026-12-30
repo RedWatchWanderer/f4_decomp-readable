@@ -17,6 +17,7 @@
 #include "types/TESFurnitureEvent.h"
 #include "types/QuickContainerStateEvent.h"
 #include "types/BSInputEnableManager.h"
+#include "types/PlayerControls.h"
 
 // @f4 0x140f42370
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -173,9 +174,9 @@ PlayerControls::PlayerControls() throw()
         new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent) QuickEventSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSource);
   BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent->source.RegisterSink(this);
   RegisterHandlers();
-  LoadControlGraph(2);
-  LoadControlGraph(1);
-  LoadControlGraph(0);
+  LoadControlGraph(::PlayerControls::LG_LOOKING);
+  LoadControlGraph(::PlayerControls::LG_MOVEMENT_FIRST);
+  LoadControlGraph(::PlayerControls::LG_MOVEMENT_THIRD);
   Data.bRunning = bAlwaysRunByDefault_G_uValue_str;
 }
 }   // namespace ns_PlayerControls_ctor

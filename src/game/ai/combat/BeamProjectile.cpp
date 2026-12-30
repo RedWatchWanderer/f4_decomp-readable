@@ -43,6 +43,8 @@
 #include "types/BSMagicShaderParticles.h"
 #include "TESForm.h"
 #include "types/CombatController.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140fa4180
 namespace ns_BeamProjectile_lambda_3917b636_operator_call {
@@ -100,7 +102,7 @@ extern "C" int BeamProjectile_ProcessEvent(BeamProjectile* self)
         float value = obj->fRange / f;
         ScaleBeamUtil_ScaleYRotation(result, value);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BeamProjectile_ProcessEvent
 
@@ -1735,7 +1737,7 @@ extern "C" uint32_t ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call(float* s
     if (result == nullptr) {
         ScaleBeamUtil_UpdateBound(apGeometry, *self);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call
 

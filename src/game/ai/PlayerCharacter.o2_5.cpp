@@ -82,6 +82,10 @@
 #include "types/MuzzleFlash.h"
 #include "types/SayOnceTimeStampStruct.h"
 #include "shared/Visitor.h"
+#include "enums/BSContainer.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "types/ActionInput.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140ebf760
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
@@ -1525,10 +1529,10 @@ void PlayerCharacter_SetReloadingImpl(PlayerCharacter* base, bool abReloading)
     Actor_GetCurrentWeapon(reinterpret_cast<PlayerCharacterQueryView*>(reinterpret_cast<char*>(base) - 0x128), &result, BGSEquipIndex_DEFAULT);
     if (!abReloading && result.item && result.item->type == 9) {
         if (PlayerControls_GetLeftAttackHeld(BSTSingletonSDMBase_pinstanceS_PlayerControls)) {
-            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x6e, 2);
+            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SIGHTED, ActionInput::AP_TRY);
         } else if (PlayerControls_GetRightAttackHeld(BSTSingletonSDMBase_pinstanceS_PlayerControls)) {
             PlayerTutorialManager* manager = BSTSingletonSDMBase_pinstanceS_PlayerControls;
-            PlayerControls_DoAction(manager, ActorUtils_GetAttackAction_BGSObjectInstanceT(&result), 2);
+            PlayerControls_DoAction(manager, ActorUtils_GetAttackAction_BGSObjectInstanceT(&result), ActionInput::AP_TRY);
         }
     }
 }
@@ -2392,7 +2396,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int PlayerCharacter_lambda_d835c3fd_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_d835c3fd_operator_call
 
@@ -2405,7 +2409,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int PlayerCharacter_lambda_248a6bb9_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_248a6bb9_operator_call
 
@@ -4750,7 +4754,7 @@ uint32_t PlayerCharacter_lambda_247a5d98_operator_call(uint8_t* self, uint8_t* a
     } else {
         v2 = (uint64_t)0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_247a5d98_operator_call
 
@@ -4766,7 +4770,7 @@ extern "C" int PlayerCharacter_lambda_22a6eea3_operator_call(void* self, void* a
     if (CombatGroup_ForEachMemberT_lambda_620b808c(apGroup, &local, 0)) {
         CombatGroup_RemoveTarget_Actor(apGroup, pPlayer_2);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_22a6eea3_operator_call
 
@@ -4782,7 +4786,7 @@ extern "C" int PlayerCharacter_lambda_22a6eea3_helper_func_cdecl(void* apGroup)
     if (CombatGroup_ForEachMemberT_lambda_620b808c(apGroup, &local, 0)) {
         CombatGroup_RemoveTarget_Actor(apGroup, pPlayer_2);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_22a6eea3_helper_func_cdecl
 
@@ -4923,7 +4927,7 @@ int SetStartSpellFunctor(SpellItem* apForm)
 {
     A* a = apForm->vtbl->slot400(apForm);
     if ((a->flags & 0x20000) == 0)
-        return 1;
+        return BSContainer::Continue;
 
     B* b = apForm->vtbl->slot3d0(apForm);
     if (b->field170 == 2) {
@@ -4931,11 +4935,11 @@ int SetStartSpellFunctor(SpellItem* apForm)
         Sub* sub = (Sub*)((char*)iface + 0x58);
         float value = sub->vtbl->get(sub, b);
         if ((int)value < iPCStartSpellSkillLevel_uValue_str)
-            return 1;
+            return BSContainer::Continue;
     }
 
     Actor_AddSpell(pPlayer_2, apForm);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SetStartSpellFunctor
 
@@ -5253,7 +5257,7 @@ extern "C" uint32_t PlayerCharacter_lambda_f2efa159_operator_call(Obj* self, Arg
     bool r = vtbl->fn470(inner);
     uint32_t expected = r ? 0U : 1U;
     *arbRemove = (rdata->flag18 != expected) ? 1 : 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_f2efa159_operator_call
 
@@ -5292,7 +5296,7 @@ void PlayerCharacter_Generate1stTo3rdBoneMap(unsigned __int64, unsigned __int64,
 unsigned int PlayerCharacter_lambda_3ab28a41_operator_call(Object* apThis, unsigned __int64 ap3rdChildAV)
 {
 	PlayerCharacter_Generate1stTo3rdBoneMap(apThis->u0, ap3rdChildAV, apThis->p8->u0, apThis->p10->u0, apThis->p18->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_3ab28a41_operator_call
 
@@ -5324,7 +5328,7 @@ extern "C" int PlayerCharacter_lambda_6dd04e6c_operator_call(PlayerCharacter_lam
             *counter += result;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_6dd04e6c_operator_call
 
@@ -5337,7 +5341,7 @@ int PlayerCharacter_lambda_b3adb1ec_operator_call(void* apArg1, void* arCell)
 {
     TESObjectCELL_QueueReferences(arCell, 0);
     TESObjectCELL_QueueGrassData(arCell);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_b3adb1ec_operator_call
 
@@ -5567,7 +5571,7 @@ struct LocalPerkUtilities
 void LocalPerkUtilities::PerkUtilities_GatherHighlightObjects(HighlightArena& arHighlightObjectArena)
 {
     float fcomponentRadarDistance = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(0x84, pPlayer_2, &fcomponentRadarDistance);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_COMPONENT_RADAR_DISTANCE, pPlayer_2, &fcomponentRadarDistance);
     if (fcomponentRadarDistance > 0.0f && BSTSingletonSDMBase_pinstanceS_FavoritesManager->map.size() != 0)
     {
         {
@@ -5675,7 +5679,7 @@ int PlayerCharacter_lambda_b9221fcd_operator_call(Source* source, Node* arRef)
             BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4((char*)existing + 0x58, &pair);
             if (array != 0)
                 BSReadWriteLock_UnlockRead(array);
-            return 1;
+            return BSContainer::Continue;
         }
 
         void* created = TESObjectREFR_HasContainer(arRef);
@@ -5688,7 +5692,7 @@ int PlayerCharacter_lambda_b9221fcd_operator_call(Source* source, Node* arRef)
             TESContainer_ForEachContainerObject_lambda_1027b657(created, args);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_b9221fcd_operator_call
 
@@ -5712,9 +5716,9 @@ int PlayerCharacter_lambda_f1ce30c4_operator_call(Holder* self, void** arItem) {
         void* p = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self->field0);
         if (p)
             *(void**)p = value;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_f1ce30c4_operator_call
 
@@ -5770,7 +5774,7 @@ void VatsEffectControl_AddTarget(void*, void*, void*);
 int PlayerCharacter_lambda_be787e3e_operator_call(void* apArg1, void* apArg2, void* arspTarget)
 {
     VatsEffectControl_AddTarget(arspTarget, apArg2, arspTarget);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_be787e3e_operator_call
 
@@ -5781,7 +5785,7 @@ void VatsEffectControl_AddTarget(void*, void*);
 int PlayerCharacter_lambda_be787e3e_helper_func_cdecl(void* apArg1, void* arspTarget)
 {
     VatsEffectControl_AddTarget(arspTarget, arspTarget);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_be787e3e_helper_func_cdecl
 
@@ -5802,7 +5806,7 @@ uint64_t PlayerCharacter_lambda_2dc2248e_operator_call(uint64_t self,uint32_t *a
   BSCRC32_GenerateCRC_2((uint64_t)(value1),(uint32_t)(*ahRef),(uint64_t)(0));
   BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget((uint64_t)(reinterpret_cast<uintptr_t>(PerkUtilities_HighlightedObjectMap_at_8)),(uint64_t)(PerkUtilities_HighlightedObjectMap_pTable),(uint32_t)(value1[0]),(uint64_t)(ahRef),(uint64_t)(auStackX_20));
   VatsEffectControl_RemoveTarget((uint64_t)(arspTarget));
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_2dc2248e_operator_call
 
@@ -6497,7 +6501,7 @@ int PlayerCharacter_lambda_af2fce2c_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_af2fce2c_operator_call
 
@@ -6509,7 +6513,7 @@ int PlayerCharacter_lambda_1a2c2fe9_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_1a2c2fe9_operator_call
 
@@ -6549,7 +6553,7 @@ uint32_t PlayerCharacter_lambda_12f48140_operator_call(FloatTargetFunctor* funct
         FloatTargetArguments* arguments = functor->arguments;
         MuzzleFlash_Update(target, *arguments->value, arguments->other);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_12f48140_operator_call
 
@@ -6589,7 +6593,7 @@ uint32_t PlayerCharacter_lambda_2e48f3f6_operator_call(FloatTargetFunctor* funct
         FloatTargetArguments* arguments = functor->arguments;
         MuzzleFlash_Update(target, *arguments->value, arguments->other);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_2e48f3f6_operator_call
 
@@ -6678,7 +6682,7 @@ int Visitor::PlayerCharacter_lambda_e15454ee_operator_call(void* unused, const u
         if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_e15454ee_operator_call
 
@@ -6829,7 +6833,7 @@ uint32_t PlayerCharacter_lambda_65b6c220_operator_call(FloatTargetFunctor2* func
         FloatTargetArguments* arguments = functor->capture->arguments;
         MuzzleFlash_Update(target, *arguments->value, arguments->other);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_65b6c220_operator_call
 
@@ -6874,7 +6878,7 @@ uint32_t PlayerCharacter_lambda_bb364c99_operator_call(FloatTargetFunctor2* func
         FloatTargetArguments* arguments = functor->capture->arguments;
         MuzzleFlash_Update(target, *arguments->value, arguments->other);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_bb364c99_operator_call
 
@@ -6945,7 +6949,7 @@ int PlayerCharacter_lambda_649e3229_operator_call(ObjectData* object, SourceData
             MuzzleFlash_Update(target, floatValue->value, node->unknown008);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_649e3229_operator_call
 
@@ -7016,7 +7020,7 @@ int PlayerCharacter_lambda_8f0ff677_operator_call(ObjectData* object, SourceData
             MuzzleFlash_Update(target, floatValue->value, node->unknown008);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_8f0ff677_operator_call
 
@@ -10253,7 +10257,7 @@ int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_649e3229
 
@@ -10302,7 +10306,7 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e
         if (it->item && it->item->kind == *functor->kind)
             *functor->total += BGSInventoryItem_SumStackCounts(it);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c
 
@@ -10469,7 +10473,7 @@ int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_8f0ff677
 
@@ -10590,7 +10594,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c(ElementA
         if (element.record->unknown01a == *functor->key)
             BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor->receiver, element);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c
 
@@ -11134,7 +11138,7 @@ finish:
       index = index + 1;
     } while (index < iDimension2);
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_b3adb1ec
 
@@ -11175,7 +11179,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -11217,7 +11221,7 @@ int NiNode_ForEachChild_lambda_3ab28a41(NiNode* node, Args* aFunctor)
             ++i;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_3ab28a41
 
@@ -11302,7 +11306,7 @@ uint32_t CombatManager::CombatManager_ForEachCombatGroupTargetingActor_lambda_22
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3
 
@@ -11416,7 +11420,7 @@ uint32_t TESContainer::ForEachContainerObject(ContainerFunc& arFunc) {
                 *pRef->pTotal += p2->SumStackCounts();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_1a84d0e7
 
@@ -11863,7 +11867,7 @@ int AIProcess_ForEachEquippedItem_lambda_d835c3fd(void* container, uint8_t aeFor
         }
         _InterlockedDecrement((long*)&lock->lockCount);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_d835c3fd
 

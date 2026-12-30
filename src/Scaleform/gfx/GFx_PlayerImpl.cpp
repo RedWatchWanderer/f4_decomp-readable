@@ -23,6 +23,7 @@
 #include "shared/Resource.h"
 #include "shared/TreeNode.h"
 #include "shared/Part.h"
+#include "enums/Scaleform_GFx.h"
 
 // @f4 0x1420f4800
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageResource_ctor_GFx_PlayerImpl {
@@ -17352,7 +17353,7 @@ void Scaleform_GFx_MovieImpl_SetFocusTo(void*, int, int, int);
 
 void Scaleform_GFx_MovieImpl_ResetInputFocus(void* apArg1, unsigned int controllerIdx)
 {
-    Scaleform_GFx_MovieImpl_SetFocusTo(apArg1, 0, controllerIdx, 3);
+    Scaleform_GFx_MovieImpl_SetFocusTo(apArg1, 0, controllerIdx, Scaleform::GFx::GFx_FocusMovedByAS);
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ResetInputFocus
 

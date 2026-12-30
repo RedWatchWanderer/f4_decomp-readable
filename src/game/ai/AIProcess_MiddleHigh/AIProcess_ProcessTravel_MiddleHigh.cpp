@@ -13,6 +13,7 @@
 #include "types/PackageLocation.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSEquipSlot.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 class TESWorldSpace;
 
@@ -251,7 +252,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
     if (state != 0)
       goto arrived; // An occupied marker joins the arrival path.
     if (TESObjectREFR_GetMarkerUsed(spcurrentFurniture, self->pMiddleHigh->furnitureMarker, true) && !Actor_IsPathingComplete(apActor)) {
-      AIProcess_ClearFurniture(self, *apActor, 9);
+      AIProcess_ClearFurniture(self, *apActor, SIT_SLEEP_COUNT);
       goto advance; // Clearing the marker skips the usual index test.
     }
   }
@@ -270,7 +271,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
                             TESPackage_GetLocationWorld(package, apActor)))
             return;
         } else {
-          AIProcess_ClearFurniture(self, *apActor, 9);
+          AIProcess_ClearFurniture(self, *apActor, SIT_SLEEP_COUNT);
           AIProcess_SetProcedureIndexRunning(self, Procedure_GetProcedureCount(package->procedureType) - 1);
           return;
         }
@@ -322,16 +323,16 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
           TESObjectREFR_SetMarkerUsed(pref, self->pMiddleHigh->furnitureMarker, *apActor, true, true);
           GetMethods(apActor)->SetPosition(apActor, self->pMiddleHigh->furnitureEntryPoint, true);
           if (package->packType == 4) {
-            AIProcess_SetSitSleepState(self, apActor, 5);
+            AIProcess_SetSitSleepState(self, apActor, SIT_SLEEP_WANT_TO_SLEEP);
             AIProcess_SetProcedureIndexRunning(apActor->pCurrentProcess, 1);
             AIProcess_ProcessRemoveWorn(apActor->pCurrentProcess, apActor, false);
             BSFaceGenAnimationData *face = AIProcess_GetFaceAnimationData(self, *apActor);
             if (face && !face->bDead)
               BSFaceGenAnimationData_SetDead(face, true, false);
-            AIProcess_SetSitSleepState(self, apActor, 7);
+            AIProcess_SetSitSleepState(self, apActor, SIT_SLEEP_IS_SLEEPING);
           } else {
-            AIProcess_SetSitSleepState(self, apActor, 1);
-            AIProcess_SetSitSleepState(self, apActor, 3);
+            AIProcess_SetSitSleepState(self, apActor, SIT_SLEEP_WANT_TO_SIT);
+            AIProcess_SetSitSleepState(self, apActor, SIT_SLEEP_IS_SITTING);
           }
         } else {
           AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(self, *apActor);

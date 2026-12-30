@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x1406e8a40
 namespace ns_BGSProcedureLockUnlockExecState_Process {
@@ -368,7 +369,7 @@ BSContainer::ForEachResult FindActorToWarn::operator()(unsigned, const NiPointer
             !Actor_IsKnockedOut(target) && !HasHighActorFlag(target) &&
             target->nLifeState != 3 && target->pParentCell == cell &&
             !TESObjectCELL_IsActorCellOwner(cell, target)) {
-            DetectionState* state = ActorKnowledge_RequestDetectionState(arspKnowledge.m_pObject, 3);
+            DetectionState* state = ActorKnowledge_RequestDetectionState(arspKnowledge.m_pObject, DETECTION_PRIORITY_NORMAL);
             if (state) {
                 if ((state->GetHighest() > 0 || state->Get360LOS() ||
                      (target == TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting(pPlayer_2)) ||

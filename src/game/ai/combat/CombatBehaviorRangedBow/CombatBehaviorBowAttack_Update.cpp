@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "TESObjectREFR.h"
 #include "shared/BGSEquipIndex.h"
+#include "enums/ATTACK_STATE_ENUM.h"
 
 class HandleManager;
 
@@ -452,7 +453,7 @@ void CombatBehaviorBowAttack::Update()
     const BGSEquipIndex kEquipIndex = pContext->EquipIndex;
     const ATTACK_STATE_ENUM eState = spattacker.pUnknown08->GetAttackState(kEquipIndex);
 
-    if (eState == static_cast<ATTACK_STATE_ENUM>(0) || eState == static_cast<ATTACK_STATE_ENUM>(13))
+    if (eState == ATTACK_STATE_NONE || eState == ATTACK_STATE_BOW_NEXT_ATTACK)
     {
         CombatBehaviorController_pCurrentThread->Ascend();
     }
@@ -492,7 +493,7 @@ void CombatBehaviorBowAttack::Update()
             }
         }
     }
-    else if (eState == static_cast<ATTACK_STATE_ENUM>(10))
+    else if (eState == ATTACK_STATE_BOW_DRAWN)
     {
         pContext->BowDrawn();
         CombatController* const pTargetController = CombatBehaviorController_pCurrentThread->pController->pCombatController;

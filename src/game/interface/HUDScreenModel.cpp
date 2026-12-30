@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "fields/HUDScreenModel.h"
 #include "BSFixedString.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/Interface3D.h"
 
 // @f4 0x140a02f50
 extern "C" void* HUDScreenModel_vftable;
@@ -79,15 +81,15 @@ int HUDScreenModel_ProcessEvent(HUDScreenModel* self)
     BSFixedString* data = &self->data;
     Renderer* item = Interface3D_Renderer_GetByName(data);
     if (item == nullptr)
-        return 0;
+        return Continue;
     bool state = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, data);
     if (state == item->bEnabled)
-        return 0;
+        return Continue;
     if (state)
         Interface3D_Renderer_Enable(item, false);
     else
         Interface3D_Renderer_Disable(item);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HUDScreenModel_ProcessEvent
 
@@ -188,13 +190,13 @@ void HUDScreenModel::InitModel()
     NiAVObject_Update(result, &data);
     Object5* renderer = Interface3D_Renderer_GetByName(&m10);
     Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, result);
-    Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, 2, 0, sFlatModelMaterial_uValue_str);
+    Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, Interface3D::SM_SCREEN_ATTACHED, 0, sFlatModelMaterial_uValue_str);
     Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(renderer, sFlatModelMesh_Shadow_uValue_str, sFlatModelMaterial_Shadow_uValue_str);
-    Interface3D_Renderer_Offscreen_SetPostEffect(renderer, 2);
+    Interface3D_Renderer_Offscreen_SetPostEffect(renderer, Interface3D::PE_HUD_GLASS);
     renderer->m53 = 1;
-    Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, 0);
+    Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, Interface3D::BG_LIVE);
     renderer->m48 = fHUDOpacity_uValue_str;
-    Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, 1);
+    Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, Interface3D::OM_FULL_FRAME);
     long count0 = _InterlockedDecrement((long*)&result->m8);
     if (count0 == 0)
     {

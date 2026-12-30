@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <Windows.h>
+#include "enums/BSContainer.h"
 
 // @f4 0x140f19450
 // Visitor over references: for each actor other than the player that has a process, is not disabled or deleted and
@@ -452,7 +453,7 @@ uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(
 {
 	TESObjectREFR* ref = *aspRef;
 	if (!ref)
-		return 1;
+		return BSContainer::Continue;
 	Actor* actor = ref->formType == 0x41 ? reinterpret_cast<Actor*>(ref) : 0;
 	if (actor && actor != pPlayer_2 && actor->currentProcess && !actor->IsDeleted() &&
 	    !actor->IsDisabled() && !actor->Check254() && !actor->Check192(true)) {
@@ -463,5 +464,5 @@ uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(
 		}
 		actor->actorFlags &= ~0x10000000;
 	}
-	return 1;
+	return BSContainer::Continue;
 }

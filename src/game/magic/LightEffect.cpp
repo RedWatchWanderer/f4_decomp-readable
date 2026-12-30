@@ -21,6 +21,7 @@
 #include "types/ActiveEffect.h"
 #include "Actor.h"
 #include "MagicTarget.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c61830
 namespace ns_LightEffect_lambda_3917b636_operator_call {
@@ -1514,7 +1515,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_lightRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(lightRegistrar, 12, LightEffect_Instantiate, 0, CheckLightTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(lightRegistrar, EffectArchetypes::LIGHT, LightEffect_Instantiate, 0, CheckLightTarget);
 }
 }   // namespace ns_init_lightRegistrar
 

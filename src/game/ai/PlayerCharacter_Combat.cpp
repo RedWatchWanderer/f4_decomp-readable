@@ -36,6 +36,11 @@
 #include "types/DialoguePackage.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "types/MenuModeChangeEvent.h"
+#include "enums/ACTOR_COMBAT_STATE.h"
+#include "enums/BSContainer.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/GUN_STATE.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140efaff0
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -574,7 +579,7 @@ extern "C" void PlayerCharacter_AddActorToPlayerCombatList(PlayerCharacter* self
     }
     CombatGroup_AddTarget(self->pCombatGroup, apActor);
     if (created) {
-        Actor_NotifyCombatStateChanged(self, 1);
+        Actor_NotifyCombatStateChanged(self, ACTOR_COMBAT_STATE_COMBAT);
     }
 }
 }   // namespace ns_PlayerCharacter_AddActorToPlayerCombatList
@@ -727,7 +732,7 @@ extern "C" void PlayerCharacter_StopPlayerCombat(PlayerCharacter* self)
     if (ptr != nullptr) {
         CombatGroup_RemoveMember_Actor(ptr, self);
         *reinterpret_cast<void**>(p + 0xC78) = nullptr;
-        Actor_NotifyCombatStateChanged(self, 0);
+        Actor_NotifyCombatStateChanged(self, ACTOR_COMBAT_STATE_NONE);
     }
 }
 }   // namespace ns_PlayerCharacter_StopPlayerCombat
@@ -900,7 +905,7 @@ extern "C" void PlayerCharacter_UpdateCover(PlayerCharacter* player, float afDel
     {
         if (player->CoverData.bGunBlocked)
         {
-            Actor_ChangeGunState(player, 0);
+            Actor_ChangeGunState(player, GUN_STATE_NONE);
             player->CoverData.bGunBlocked = false;
         }
         else
@@ -990,7 +995,7 @@ void PlayerCharacter::PlayerCharacter_EnterIronSights()
     if (CoverData_ePeekState == 0 && (!PlayerCharacter_CanEnterIronSights() || !CoverData_bGunBlocked))
         return;
     if (CoverData_ePeekState == 1)
-        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x30, 2);
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SNEAK, ActionInput::AP_TRY);
     else
         CoverData_fPeekTimer = 0;
     LookupResult result = pPlayer_2->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
@@ -1843,7 +1848,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int PlayerCharacter_Combat_lambda_b8c8fbad_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_Combat_lambda_b8c8fbad_operator_call
 
@@ -1856,7 +1861,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int PlayerCharacter_Combat_lambda_f9dcde78_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_Combat_lambda_f9dcde78_operator_call
 
@@ -1901,7 +1906,7 @@ unsigned int PlayerCharacter_Combat_lambda_33a1f69a_operator_call(Object2* a, Ob
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_Combat_lambda_33a1f69a_operator_call
 
@@ -2312,7 +2317,7 @@ int PlayerCharacter_Combat_lambda_356736ee_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_Combat_lambda_356736ee_operator_call
 
@@ -2324,7 +2329,7 @@ int PlayerCharacter_Combat_lambda_8db5473b_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_Combat_lambda_8db5473b_operator_call
 
@@ -2967,7 +2972,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

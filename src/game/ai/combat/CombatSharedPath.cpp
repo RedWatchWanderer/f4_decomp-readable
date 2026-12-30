@@ -16,6 +16,7 @@
 #include "shared/BSPathingLockData.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1409b3f60
 namespace ns_CombatSharedPath_lambda_3917b636_operator_call {
@@ -308,9 +309,9 @@ uint32_t CombatSharedPath_lambda_dedc3329_operator_call(NodeRef* a_this, Node* a
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatSharedPath_lambda_dedc3329_operator_call
 
@@ -342,10 +343,10 @@ int CombatSharedPath_lambda_39ded4a7_operator_call(const CombatConditionInput* i
         const size_t type = arShape->type;
         CompareCondition* comparisons = CombatMathUtilities_pCheckIntersectionFunctionArray[type];
         if (comparisons[expectedType](arShape, expected) == (arShape->flags & expectedResult))
-            return 0;
+            return BSContainer::Stop;
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatSharedPath_lambda_39ded4a7_operator_call
 
@@ -380,10 +381,10 @@ uint32_t CombatSharedPath_lambda_b55866cf_operator_call(CollisionPairQuery* quer
 {
     if (arShape->flags & 0x80) {
         if (Handle(arShape, query->other) != (arShape->flags & 1)) {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatSharedPath_lambda_b55866cf_operator_call
 
@@ -548,7 +549,7 @@ int CombatSharedPath_lambda_7592e58a_operator_call(Filter* self, const uint32_t*
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatSharedPath_lambda_7592e58a_operator_call
 
@@ -620,7 +621,7 @@ int CombatSharedPath_lambda_01ec114c_operator_call(Filter* self, const uint32_t*
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatSharedPath_lambda_01ec114c_operator_call
 

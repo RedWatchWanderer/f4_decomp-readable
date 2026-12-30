@@ -34,6 +34,8 @@
 #include "types/TESConditionItem.h"
 #include "types/BGSColorForm.h"
 #include "types/FORM.h"
+#include "enums/BGSCharacterTint.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402a44c0
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
@@ -419,7 +421,7 @@ void BGSCharacterTint_Entries_MakeContiguous(void* self, void* container)
     if (container == NULL)
         return;
 
-    void* created = BGSCharacterTint_Entries_GetFirstEntryForSlot(self, container, 0x17);
+    void* created = BGSCharacterTint_Entries_GetFirstEntryForSlot(self, container, BGSCharacterTint::Slot_Brow);
     bool flag = created != NULL;
 
     Visitor visitor;
@@ -582,7 +584,7 @@ void Entries::LoadGame(const Template::Groups* apTemplate, BGSLoadFormBuffer* ap
         }
     }
     if (aNumEntriesToLoad && apTemplate) {
-        bool bFound = BGSCharacterTint_Entries_GetFirstEntryForSlot(this, apTemplate, 0x17) != 0;
+        bool bFound = BGSCharacterTint_Entries_GetFirstEntryForSlot(this, apTemplate, ::BGSCharacterTint::Slot_Brow) != 0;
         SlotContext context = { this, &bFound };
         SlotFunctor functor = { &context };
         BSTArray_ForEach_lambda_c2be6e5a(apTemplate, &functor);
@@ -1639,9 +1641,9 @@ void* BGSCharacterTint_Template_TextureSet_ctor(void*, int, unsigned short);
 void* BGSCharacterTint_Template_Entry_Create(int aeSlot, unsigned short ausID)
 {
     int type = 0;
-    if (aeSlot >= 7)
+    if (aeSlot >= BGSCharacterTint::Slot_Palettes_Start)
     {
-        type = (aeSlot >= 0x15 ? 1 : 0) + 1;
+        type = (aeSlot >= BGSCharacterTint::Slot_Textures_Start ? 1 : 0) + 1;
     }
     switch (type)
     {
@@ -2883,7 +2885,7 @@ int TintCleanupFunctor::BGSCharacterTint_lambda_40579570_operator_call(TintEntry
 {
     void* pFound = FindTemplate(pHolder->pGroups, apEntry->usIndex);
     arbRemove = !pFound || apEntry->VFunc4(pFound);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCharacterTint_lambda_40579570_operator_call
 
@@ -2983,7 +2985,7 @@ int BGSCharacterTint_lambda_36ffe065_operator_call(Closure *self, BGSCharacterTi
     self->apBuffer->SaveData(&uiignore32);
     self->apBuffer->SaveData(&fignore);
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BGSCharacterTint_lambda_36ffe065_operator_call
 
@@ -3301,7 +3303,7 @@ int BGSCharacterTint_lambda_7848109b_operator_call(Lambda* self, TintSlot* arVal
     }
 done:
     ++*self->index;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCharacterTint_lambda_7848109b_operator_call
 
@@ -3839,7 +3841,7 @@ uint32_t ItemArray::BSTArray_ForEach_BGSCharacterTint_Entry()
         if (item != 0)
             item->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BGSCharacterTint_Entry
 
@@ -3915,7 +3917,7 @@ int EntryArray::BSTArray_ForEach_Template_Group()
         if (entry)
             delete entry;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_Template_Group
 
@@ -5355,7 +5357,7 @@ Mask* BGSCharacterTint_Template_Mask_ctor(Mask* apThis, unsigned int aeSlot, uns
 	apThis->usUniqueID = (unsigned short)((unsigned short)ausID);
 	apThis->cFlags = 0;
 	BSFixedString_ctor(&apThis->k20);
-	apThis->eBlendOp = 0;
+	apThis->eBlendOp = BGSCharacterTint::Op_Default;
 	return apThis;
 }
 }   // namespace ns_BGSCharacterTint_Template_Mask_ctor

@@ -10,6 +10,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "Actor.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c5aa80
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -581,7 +582,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_disarmRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(disarmRegistrar, 9, DisarmEffect_Instantiate, 0, DisarmEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(disarmRegistrar, EffectArchetypes::DISARM, DisarmEffect_Instantiate, 0, DisarmEffect_CheckTarget);
 }
 }   // namespace ns_init_disarmRegistrar
 

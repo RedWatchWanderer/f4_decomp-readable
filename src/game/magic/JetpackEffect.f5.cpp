@@ -11,6 +11,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSAudioManager.h"
 #include "types/BGSAction.h"
+#include "types/hknpCharacterState.h"
 extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison_JetpackEffect[64];
 
 // @f4 0x140c60aa0
@@ -171,7 +172,7 @@ void JetpackEffect::JetpackStart()
     TESActionData actionData(ActionInput::Normal, target, action, 0, ActionInput::Data(0));
     actionData.DoIt();
     controller->iFlags |= 0x8000;
-    controller->eWantState = 6;
+    controller->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_1;
     if (BSSoundHandle_IsPlaying(&JetpackThrustSound)) {
         BSSoundHandle_Stop(&JetpackThrustSound);
         JetpackThrustSound = BSSoundHandle_NullHandle;

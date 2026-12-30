@@ -99,6 +99,11 @@
 #include "types/bhkCollisionQueryResultHandle.h"
 #include "types/CombatCoverSearchData.h"
 #include "types/BSNavmeshTriHandle.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "enums/COMBAT_STANCE.h"
+#include "enums/COVER_TYPE.h"
+#include "types/CombatAnimation.h"
 
 // @f4 0x141007f70
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -157,9 +162,9 @@ uint32_t CombatCoverUtilities_lambda_162f7a33_operator_call(NodeRef* a_this, Nod
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatCoverUtilities_lambda_162f7a33_operator_call
 
@@ -187,9 +192,9 @@ uint32_t CombatCoverUtilities_lambda_e9b7368c_operator_call(NodeRef* a_this, Nod
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatCoverUtilities_lambda_e9b7368c_operator_call
 
@@ -1188,7 +1193,7 @@ bool CombatCoverSearchData::CombatCoverSearchData_CheckUseCoverType(int aeCoverT
 {
     if (CombatCoverSearchData_GetCoverHeight() < 0xff)
     {
-        if (IsHigh() ? aeCoverType >= 6 : ((Flags & 5) || aeCoverType >= 3))
+        if (IsHigh() ? aeCoverType >= COVER_HIGH : ((Flags & 5) || aeCoverType >= COVER_VERY_LOW))
             return true;
     }
     return false;
@@ -4013,7 +4018,7 @@ bool CombatCoverActorUtilities_StartAttackFromCover(Actor* self)
     if (((flags >> 11) & 7) - 2 <= 3) {
         if ((((flags >> 14) & 0xf) - 6 & 0xfffffffd) != 0) {
             float zero = 0.0f;
-            if (!CombatAnimation_Execute_Actor(self, 0x15, *(uint32_t*)&zero))
+            if (!CombatAnimation_Execute_Actor(self, CombatAnimation::ENTER_IRONSIGHTS, *(uint32_t*)&zero))
                 return false;
         }
         self->uiFlags &= 0xffefffff;
@@ -4047,7 +4052,7 @@ void CombatCoverActorUtilities_StopAttackFromCover(Actor* self)
             Actor_StopAttack(self, BGSEquipIndex_INVALID);
             union { float f; uint32_t u; } zero;
             zero.f = 0.0f;
-            CombatAnimation_Execute_Actor(self, 0x16, zero.u);
+            CombatAnimation_Execute_Actor(self, CombatAnimation::EXIT_IRONSIGHTS, zero.u);
         }
     }
 }
@@ -4095,7 +4100,7 @@ bool Actor::CombatCoverActorUtilities_DodgeBehindCover()
         {
             Actor_StopAttack(BGSEquipIndex_INVALID);
             CombatCoverActorUtilities_DodgeBehindCover_Value zero = { 0.0f };
-            return CombatAnimation_Execute_Actor(0x1f, zero);
+            return CombatAnimation_Execute_Actor(CombatAnimation::DODGE, zero);
         }
     }
     return false;
@@ -4293,7 +4298,7 @@ namespace CombatCoverActorUtilities
 			const float fHeight = apCoverLocation ? apCoverLocation->GetCoverWorldHeight() - arActor.fLocationZ : 0.0f;
 			arActor.animGraphHolder.SetGraphVariable(FixedStrings_strMantleHeight, fHeight);
 			arActor.animGraphHolder.SetGraphVariable(FixedStrings_strMantleDistance, 0.0f);
-			if (arActor.currentProcess->CombatController_ChangeStance(1))
+			if (arActor.currentProcess->CombatController_ChangeStance(COMBAT_STANCE_NORMAL))
 				arActor.SetStance(kStance_Normal);
 			return true;
 		}
@@ -5995,7 +6000,7 @@ int CombatCoverUtilities_lambda_1807c3b3_operator_call(Filter* self, const uint3
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatCoverUtilities_lambda_1807c3b3_operator_call
 
@@ -6067,7 +6072,7 @@ int CombatCoverUtilities_lambda_a9fc9d72_operator_call(Filter* self, const uint3
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatCoverUtilities_lambda_a9fc9d72_operator_call
 
@@ -6783,9 +6788,9 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
     uint8_t mode = static_cast<uint8_t>(Flags >> 11);
     unsigned int valid = 1u;
     if ((mode & 1) != 0) {
-        valid = (unsigned int)((int)aeCoverType >= 6);
+        valid = (unsigned int)((int)aeCoverType >= COVER_HIGH);
     } else if ((Flags & 5) == 0) {
-        if ((int)aeCoverType < 3) return;
+        if ((int)aeCoverType < COVER_VERY_LOW) return;
     }
     if (valid == 0) return;
 
@@ -7679,7 +7684,7 @@ __forceinline uint32_t GetStandardBuilderTypeId()
     if (!(CombatPathBuilderStandard_GetClassType_local_static_guard & 1)) {
         CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
         uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, str_CombatPathBuilderStandard, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, str_CombatPathBuilderStandard, BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderStandard_GetClassType_uiclassType = hash;
     }
     return CombatPathBuilderStandard_GetClassType_uiclassType;
@@ -7690,7 +7695,7 @@ __forceinline uint32_t GetOpenBuilderTypeId()
     if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1)) {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
         uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderOpen", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = hash;
     }
     return CombatPathBuilderOpen_GetClassType_uiclassType;
@@ -7721,7 +7726,7 @@ unsigned int GetTypeCRC_CombatPathBuilderOpen()
     {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = crc;
     }
     return CombatPathBuilderOpen_GetClassType_uiclassType;
@@ -7739,7 +7744,7 @@ int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyStandard()
     {
         CombatPathBuilderStandard_GetClassType_local_static_guard = CombatPathBuilderStandard_GetClassType_local_static_guard | 1;
         int result;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderStandard", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderStandard_GetClassType_uiclassType = result;
     }
     return CombatPathBuilderStandard_GetClassType_uiclassType;
@@ -19751,14 +19756,14 @@ uint32_t GetCombatPathRequestGenericTypeId()
         if (!(CombatPathingGoalPolicyFindCover_GetClassType_local_static_guard & 1)) {
             CombatPathingGoalPolicyFindCover_GetClassType_local_static_guard |= 1;
             goalHash = 0;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&goalHash, "CombatPathingGoalPolicyFindCover", 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&goalHash, "CombatPathingGoalPolicyFindCover", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingGoalPolicyFindCover_GetClassType_uiclassType = goalHash;
         }
         uint32_t goalPolicy = CombatPathingGoalPolicyFindCover_GetClassType_uiclassType;
         if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
             CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
             searchHash = 0;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&searchHash, "CombatPathingSearchPolicyStandard", 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&searchHash, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingSearchPolicyStandard_GetClassType_uiclassType = searchHash;
         }
         uint32_t searchPolicy = CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
@@ -19926,7 +19931,7 @@ extern "C" const char str_CombatPathingRequestGeneric[];
 inline uint32_t StringHash(const char* text)
 {
     uint32_t hash = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, text, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, text, BSCRC32::FORCE_CASE_NONE, 0);
     return hash;
 }
 
@@ -20073,7 +20078,7 @@ unsigned int GetTypeCRC_CombatPathingGoalPolicyFindCover()
     {
         CombatPathingGoalPolicyFindCover_GetClassType_local_static_guard |= 1;
         unsigned int crc = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathingGoalPolicyFindCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathingGoalPolicyFindCover", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingGoalPolicyFindCover_GetClassType_uiclassType = crc;
     }
     return CombatPathingGoalPolicyFindCover_GetClassType_uiclassType;
@@ -20167,7 +20172,7 @@ CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t type
     if (!(CombatPathingGoalPolicyFindCover_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyFindCover_GetClassType_local_static_guard |= 1;
         uint32_t hash = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathingGoalPolicyFindCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathingGoalPolicyFindCover", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingGoalPolicyFindCover_GetClassType_uiclassType = hash;
     }
     CombatPathingGoalPolicy* policy = 0;

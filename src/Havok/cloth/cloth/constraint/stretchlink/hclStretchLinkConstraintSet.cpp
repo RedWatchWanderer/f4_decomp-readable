@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "shared/Vector4.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f8c380
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
@@ -37,7 +38,7 @@ struct hclStretchLinkConstraintSet {
 // Initialises the constraint set.  src: RTTI (hclStretchLinkConstraintSet)
 hclStretchLinkConstraintSet* hclStretchLinkConstraintSet_ctor(hclStretchLinkConstraintSet* self)
 {
-    hclConstraintSet_ctor_hclConstraintSetType(self, 2);
+    hclConstraintSet_ctor_hclConstraintSetType(self, HCL_CONSTRAINTSET_STRETCH_LINK);
     self->m_pVTable = hclStretchLinkConstraintSet_vftable;
     self->m_uField2c = 0x80000000;
     self->m_pField20 = 0;

@@ -24,6 +24,7 @@
 #include "shared/RefCounted.h"
 #include "types/CombatController.h"
 #include "types/UI.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405516e0
 namespace ns_BSTArrayInternal_SwapItems_Swap_BSPointerHandle {
@@ -2720,7 +2721,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_13e98d26
 
@@ -2764,7 +2765,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_48efb91e
 
@@ -2825,7 +2826,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_8011a55e
 
@@ -2843,7 +2844,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_80b87164
 
@@ -2879,7 +2880,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_9ef11ac1
 
@@ -2897,7 +2898,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a268fc89
 
@@ -2915,7 +2916,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_b0b33eca
 
@@ -2966,7 +2967,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_beab7441
 
@@ -3016,7 +3017,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_eea0087e
 

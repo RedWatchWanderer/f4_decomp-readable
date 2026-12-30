@@ -538,7 +538,7 @@ public:
 uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyType(uint16_t usChannel) const
 {
     if (data == NULL)
-        return 0;
+        return NiAnimationKey::NOINTERP;
     return data->interpolation;
 }
 }   // namespace ns_NiColorInterpolator_GetKeyType

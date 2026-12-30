@@ -64,6 +64,9 @@
 #include "fields/Projectile.h"
 #include "shared/Output.h"
 #include "types/Projectile.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140fc80e0
 namespace ns_Projectile_lambda_3917b636_operator_call {
@@ -266,10 +269,10 @@ Projectile::ImpactCreation::ImpactCreation(TESObjectREFR* apCollidee, hknpCollis
     bTrigger = bTriggerHit;
 
     if (pWorld != nullptr) {
-        if (arResult.m_queryType == 1)
+        if (arResult.m_queryType == hknpCollisionQueryType::RAY_CAST)
             bBackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(
                 reinterpret_cast<hknpRayCastQueryResult const&>(arResult), *pWorld);
-        else if (arResult.m_queryType == 2)
+        else if (arResult.m_queryType == hknpCollisionQueryType::SHAPE_CAST)
             bBackface = bhkUtilFunctions::IsShapecastResultBackfaceHit(
                 reinterpret_cast<hknpShapeCastQueryResult const&>(arResult), *pWorld);
     }
@@ -1026,7 +1029,7 @@ int32_t Projectile_KillAllFunctor_operator_call(void* unused, const void** aspPr
 {
     if (*aspProjectile != nullptr)
         Projectile_Kill(const_cast<void*>(*aspProjectile));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_KillAllFunctor_operator_call
 
@@ -6315,7 +6318,7 @@ extern "C" int32_t HealthDamageFunctor_operator_call(DamageVisitor* self, Effect
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HealthDamageFunctor_operator_call
 
@@ -6328,7 +6331,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Projectile_lambda_32d8f282_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_32d8f282_operator_call
 
@@ -6341,7 +6344,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int Projectile_lambda_2837d0a9_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_2837d0a9_operator_call
 
@@ -8177,7 +8180,7 @@ int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** arPro
     } else {
         *arRemove = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_8640bcf2_operator_call
 
@@ -8191,7 +8194,7 @@ bool Projectile_WobbleControl_Update(NegatedResultSource* source);   // the chec
 uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, NegatedResultSource* arWobble, bool* abRemove)
 {
     *abRemove = !Projectile_WobbleControl_Update(arWobble);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_e7cf0c67_operator_call
 
@@ -8204,7 +8207,7 @@ bool Projectile_WobbleControl_Update(NegatedResultSource* source, bool* result);
 uint32_t Projectile_lambda_e7cf0c67_helper_func_cdecl(NegatedResultSource* arWobble, bool* abRemove)
 {
     *abRemove = !Projectile_WobbleControl_Update(arWobble, abRemove);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_e7cf0c67_helper_func_cdecl
 
@@ -8332,7 +8335,7 @@ extern "C" int Projectile_lambda_e1a4d50e_operator_call(Projectile_lambda_e1a4d5
         }
     }
     ++*reinterpret_cast<uint32_t*>(self->unk10);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_e1a4d50e_operator_call
 
@@ -8618,7 +8621,7 @@ int Projectile_lambda_f0055337_operator_call(Object2* apArg1, Object* apEnch)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_f0055337_operator_call
 
@@ -8759,7 +8762,7 @@ int Projectile_lambda_00d81bc3_operator_call(Pair* self, Object* apEnch)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_00d81bc3_operator_call
 
@@ -8928,7 +8931,7 @@ extern "C" uint32_t Projectile_lambda_198dabe5_operator_call(Cls* self, RefCount
         }
     }
     ++*self->unk08;
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_Projectile_lambda_198dabe5_operator_call
 
@@ -9107,7 +9110,7 @@ int Projectile_lambda_cf24051f_operator_call(TypeMatcher* matcher, Form** arEqui
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_cf24051f_operator_call
 
@@ -9119,7 +9122,7 @@ int Projectile_lambda_f60ee4b5_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_f60ee4b5_operator_call
 
@@ -9181,7 +9184,7 @@ uint32_t StackVisitorVisit(StackVisitor* visitor, StackVisitEntry* apContObj)
         }
         ++*output->index;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_b4aa06fd_operator_call
 
@@ -11287,7 +11290,7 @@ extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, Cls_arg* apItem)
             TESObjectREFR_DamageObject_BGSDamageType(self->f10, rbx, f, 0);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ApplyTypedDamageFunctor_operator_call
 

@@ -19,6 +19,7 @@
 #include "types/BGSTransform.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BSPerformanceTimer.h"
+#include "enums/EXTRA_FLAGS_ENUM.h"
 extern const float real_3e5ce076;
 extern const float real_3eac8b44;
 extern const float real_3f6e147b;
@@ -2117,7 +2118,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
       edl->ForEachPowerLink(PowerLinkVisitor(hsplineAttachPoint1.iBits, linkType1, hsplineAttachPoint2.iBits, linkType2));
       if (!TESForm_IsCreated(spref) &&
          (hsplineAttachPoint1.iBits == BSUntypedPointerHandle_21_5_hNull || hsplineAttachPoint2.iBits == BSUntypedPointerHandle_21_5_hNull) &&
-         !workshopQExtra(spref).GetExtraFlag(0x40)) {
+         !workshopQExtra(spref).GetExtraFlag(EXTRA_FLAG_POWER_CONNECTOR_FIXED)) {
         Workshop_FixSpline(arExtra, spref, (void*)(&hsplineAttachPoint1), (void*)(&hsplineAttachPoint2));
       }
       NiPointer<TESObjectREFR> spendPoint1;
@@ -2156,7 +2157,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
       }
     } else {
       if (PowerUtils_ItemIsPowerConnection(spref) && !TESForm_IsCreated(spref) &&
-         !workshopQExtra(spref).GetExtraFlag(0x40)) {
+         !workshopQExtra(spref).GetExtraFlag(EXTRA_FLAG_POWER_CONNECTOR_FIXED)) {
         Workshop_CheckPowerConnection(arExtra, spref);
       }
     }

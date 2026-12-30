@@ -27,6 +27,11 @@
 #include "Setting.h"
 #include "types/Main.h"
 #include "types/TextureUpdateStage.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/BSResource.h"
+#include "enums/BSVisit.h"
+#include "types/CellAttachDetachEvent.h"
 
 // @f4 0x140d69770
 namespace ns_TextureManager_lambda_3917b636_operator_call {
@@ -780,7 +785,7 @@ void ResetToggle(void*, void*);
 int TextureManager_lambda_16a078ab_operator_call(void* apArg1, void* apChild)
 {
     ResetToggle(apChild, apChild);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TextureManager_lambda_16a078ab_operator_call
 
@@ -791,7 +796,7 @@ void ResetToggle();
 int TextureManager_lambda_16a078ab_helper_func_cdecl()
 {
     ResetToggle();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TextureManager_lambda_16a078ab_helper_func_cdecl
 
@@ -1109,7 +1114,7 @@ void ProcessObjectsLocal_UpdateRec(Target* target);
 int TextureManager_lambda_a5847fce_operator_call(Target** slot)
 {
     ProcessObjectsLocal_UpdateRec(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TextureManager_lambda_a5847fce_operator_call
 
@@ -1342,7 +1347,7 @@ int NiNode::NiNode_ForEachChild_lambda_16a078ab()
             ++i;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_16a078ab
 
@@ -2659,7 +2664,7 @@ BSEventNotifyControl ArchiveCacheEvent::ProcessEvent(const BSResource::CacheEven
 {
 	BSEventNotifyControl result = kContinue;
 	switch (arEvt.eType) {
-	case 1:
+	case ::BSResource::COPIED:
 		if (100.0f > arEvt.fProgress)
 			return result;
 		if (!(anonymous_namespace_ArchiveCacheEvent_ProcessEvent_local_static_guard & 1)) {
@@ -2674,7 +2679,7 @@ BSEventNotifyControl ArchiveCacheEvent::ProcessEvent(const BSResource::CacheEven
 			TextureUpdateStage_bEnabledS = found;
 		}
 		return result;
-	case 4:
+	case ::BSResource::ALLDONE:
 		TextureUpdateStage_bRestrictedS = (unsigned char)result;
 		return result;
 	default:
@@ -2729,11 +2734,11 @@ public:
 
 int CellDetachWatcher::ProcessEvent(const CellAttachDetachEvent& event, void* source)
 {
-    if (event.eType == 3 && event.rCell->TESObjectCELL_Get3D()) {
+    if (event.eType == ::CellAttachDetachEvent::POST_CELL_DETACH && event.rCell->TESObjectCELL_Get3D()) {
         uint32_t formID = event.rCell->formID;
         DetachedCellIDA[!event.rCell->TESObjectCELL_Get3D()->IsBit43Set()].AddUnique_unsigned_int_BSTArrayHeapAllocator(formID);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_CellDetachWatcher_ProcessEvent
 
@@ -3279,7 +3284,7 @@ uint32_t Run(ProcessObjectsGrass* process)
             ProcessObjects_UpdateRec(process, child);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_ProcessObjectsGrass_Run
 

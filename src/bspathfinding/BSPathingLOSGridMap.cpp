@@ -27,6 +27,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/BSPathingLOSGridMap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14251b2f0
 namespace ns_BSPathingLOSGridMap_ctor {
@@ -1180,7 +1181,7 @@ int GridOwner::BSPathingLOSGridMap_lambda_21c00a25_operator_call(uint32_t auiNav
     bool inserted;
     while (!grids->BSTScatterTableKernel_SetAt_BSPathingLOSGrid_NoOpPreviousValueFunctor(grids->entries, hash, &auiNavmeshID, &pnewLOSGrid, &inserted))
         grids->BSTScatterTableBase_Rehash_BSPathingLOSGrid();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPathingLOSGridMap_lambda_21c00a25_operator_call
 

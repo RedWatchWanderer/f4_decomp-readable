@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/hclBuffer.h"
+#include "types/hclBufferUsage.h"
 
 // @f4 0x141eb87c0
 extern "C" {
@@ -143,9 +144,9 @@ public:
 void hclObjectSpaceMeshMeshDeformPNOperator::getBufferUsage(void* tracker)
 {
     hclBufferUsageTracker_flagTrianglesRead(tracker, inputBuffer);
-    hclBufferUsageTracker_flagAllVerticesRead(tracker, inputBuffer, 0);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, tracker, outputBuffer, 0);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, tracker, outputBuffer, 1);
+    hclBufferUsageTracker_flagAllVerticesRead(tracker, inputBuffer, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, tracker, outputBuffer, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, tracker, outputBuffer, hclBufferUsage::COMPONENT_NORMAL);
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_getBufferUsage
 

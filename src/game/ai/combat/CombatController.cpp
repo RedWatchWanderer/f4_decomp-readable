@@ -95,6 +95,7 @@
 #include "types/CombatController.h"
 #include "types/BSPathingNode.h"
 #include "types/CombatPathStateChangeEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14089c520
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4463,9 +4464,9 @@ uint32_t CombatController_lambda_1fe96049_operator_call(NodeRef* a_this, Node* a
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatController_lambda_1fe96049_operator_call
 
@@ -4493,9 +4494,9 @@ uint32_t CombatController_lambda_564fd037_operator_call(NodeRef* a_this, Node* a
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatController_lambda_564fd037_operator_call
 
@@ -4530,10 +4531,10 @@ uint32_t CombatController_lambda_91941412_operator_call(CollisionPairQuery* quer
 {
     if (arShape->flags & 0x80) {
         if (Handle(arShape, query->other) != (arShape->flags & 1)) {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatController_lambda_91941412_operator_call
 
@@ -4547,7 +4548,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t CombatController_lambda_81c3ab0f_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatController_lambda_81c3ab0f_operator_call
 
@@ -4561,7 +4562,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t CombatController_lambda_96fd68e5_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatController_lambda_96fd68e5_operator_call
 
@@ -4710,7 +4711,7 @@ void CombatPathingRequest_AddAlternatePathStart(VisitedItem* item);  // handles 
 uint32_t CombatController_lambda_7425715b_operator_call(VisitedItem* const* const& holder)
 {
     CombatPathingRequest_AddAlternatePathStart(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatController_lambda_7425715b_operator_call
 
@@ -4772,7 +4773,7 @@ int CombatController_lambda_af896bd3_operator_call(Object2* apArg1, Object* arAv
         tmp.m1c = value6;
         CombatPathingRequest_AddAvoidNode(value3->m0, &tmp);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatController_lambda_af896bd3_operator_call
 
@@ -4811,7 +4812,7 @@ uint32_t CombatController_lambda_9d2c03ea_operator_call(Visitor* visitor, const 
 
     const char* name = BSFixedString_QString(&ptree->entry->name);
     BGSSaveGameBuffer_SaveString(visitor->destination->sink, name, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatController_lambda_9d2c03ea_operator_call
 
@@ -5001,7 +5002,7 @@ int CombatController_lambda_38d04cf3_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatController_lambda_38d04cf3_operator_call
 
@@ -5094,7 +5095,7 @@ int CombatController_lambda_67d7e98f_operator_call(Owner* self, Input* arAvoidNo
 		m.extra = fCombatPathingObstacleAvoidNodeCost_uValue_str;
 		CombatPathingRequest_AddAvoidNode(t->inner, &m);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_CombatController_lambda_67d7e98f_operator_call
 
@@ -5115,7 +5116,7 @@ int CombatController_lambda_8c019724_operator_call(TypeMatcher* matcher, Form** 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatController_lambda_8c019724_operator_call
 
@@ -6015,7 +6016,7 @@ int BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ForEach_lambda_67d7e98f(BSTAr
         (*functor)(*begin);
         ++begin;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ForEach_lambda_67d7e98f
 
@@ -6058,7 +6059,7 @@ uint32_t BSTArray_BSPathingStart_BSScrapArrayAllocator_ForEach_lambda_7425715b(E
     }
     for (Element* element = first; element != last; ++element)
         CombatPathingRequest_AddAlternatePathStart(functor->callback->function, element);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_ForEach_lambda_7425715b
 
@@ -6122,7 +6123,7 @@ int BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb(Pathing
         } while (begin != end);
         return accepted;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb
 
@@ -6180,7 +6181,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eef5db3b_lambda_64be11b9(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -6623,7 +6624,7 @@ extern "C" int BSTArray_ForEachReverse_CombatViewController(Cls* self)
             --i;
         } while (i >= 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEachReverse_CombatViewController
 
@@ -8613,7 +8614,7 @@ int BSContainer_HashMapDeleter_operator_call_BSTSmallArray(void* unused, void* u
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSTSmallArray
 

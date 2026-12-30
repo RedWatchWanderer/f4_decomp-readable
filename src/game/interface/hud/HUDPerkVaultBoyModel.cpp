@@ -24,6 +24,7 @@
 #include "BSTEventSource.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/HUDPerkVaultBoyData.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a7ac80
 namespace ns_HUDPerkVaultBoyModel_ctor {
@@ -4741,7 +4742,7 @@ void BSTValueEventSink_ShowingDialogueSpeechChallengeAnim_OnEventReceived();
 int BSTValueEventSink_ShowingDialogueSpeechChallengeAnim_ProcessEvent()
 {
     BSTValueEventSink_ShowingDialogueSpeechChallengeAnim_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_ShowingDialogueSpeechChallengeAnim_ProcessEvent
 
@@ -4752,7 +4753,7 @@ void BSTValueEventSink_ShowingPerkVaultBoyState_OnEventReceived();
 int BSTValueEventSink_ShowingPerkVaultBoyState_ProcessEvent()
 {
     BSTValueEventSink_ShowingPerkVaultBoyState_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_ShowingPerkVaultBoyState_ProcessEvent
 
@@ -4763,7 +4764,7 @@ void BSTValueEventSink_ShowingVATSCritAnim_OnEventReceived();
 int BSTValueEventSink_ShowingVATSCritAnim_ProcessEvent()
 {
     BSTValueEventSink_ShowingVATSCritAnim_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_ShowingVATSCritAnim_ProcessEvent
 

@@ -59,6 +59,9 @@
 #include "types/ScrapHeap.h"
 #include "types/TOPIC_INFO_SCENEDATA.h"
 #include "types/TOPIC_INFO_DATA.h"
+#include "enums/BSContainer.h"
+#include "enums/CHARISMA_CHALLENGE_DIFFICULTY.h"
+#include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
 
 // @f4 0x14061ef80
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
@@ -2639,7 +2642,7 @@ public:
 void TESTopicInfo::SetChallengeLevel(CHARISMA_CHALLENGE_DIFFICULTY aueLevel)
 {
     InfoMapLock.LockForWrite();
-    if (aueLevel == 0)
+    if (aueLevel == CC_CHALLENGE_NONE)
         AllSpeechChallengeMap_at_8.Remove(this);
     else
         AllSpeechChallengeMap_at_8.SetAt(this, aueLevel);
@@ -2886,7 +2889,7 @@ public:
 void TESTopicInfo::SetSuccessLevel(CHARISMA_CHALLENGE_SUCCESS aueLevel)
 {
     InfoMapLock.LockForWrite();
-    if (aueLevel == -1) {
+    if (aueLevel == CC_SUCCESS_NONE) {
         AllSuccessChallengeMap_at_8.Remove(this);
     } else {
         switch (GetChallengeLevel()) {
@@ -9699,7 +9702,7 @@ int BSContainer_HashMapDeleter_operator_call_TESTopicInfo(void*, void*, ArrayObj
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_TESTopicInfo
 
@@ -14699,7 +14702,7 @@ int PAFinder::PAFinder_VisitStringsImpl(const uint64_t* arPlayerName, void* arDi
             BestMatch = i;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PAFinder_VisitStringsImpl
 

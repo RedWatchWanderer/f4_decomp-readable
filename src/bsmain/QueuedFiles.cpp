@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 #include "fields/QueuedFile.h"
+#include "enums/BS_TASK_STATE.h"
 
 // @f4 0x141ca7d00
 namespace ns_QueuedFile_GetChildCount {
@@ -361,7 +362,7 @@ void QueuedFile::Cancel(BS_TASK_STATE aePreviousState, void* apTaskOwner)
     }
     if (spParent)
     {
-        if (aePreviousState == 1)
+        if (aePreviousState == BS_TASK_STATE_QUEUED)
             pIOManager_2->AddTask(this);
         else
             _InterlockedCompareExchange(&eState, aePreviousState, eState);

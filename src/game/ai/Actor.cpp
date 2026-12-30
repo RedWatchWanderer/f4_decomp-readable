@@ -146,6 +146,21 @@
 #include "types/BSFaceGenNiNode.h"
 #include "types/NiRTTI.h"
 #include "types/Crime.h"
+#include "enums/ACTOR_ACTION_TYPE.h"
+#include "enums/ACTOR_INTELLIGENCE_LEVEL.h"
+#include "enums/ACTOR_SOUND_HANDLE.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/FALLOUT_BEHAVIORS.h"
+#include "enums/GUN_STATE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PTYPE.h"
+#include "enums/PackageNS.h"
+#include "enums/SIT_SLEEP_STATE.h"
+#include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
+#include "types/BGSEntryPoint.h"
+#include "types/BSShaderProperty.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x140d6d930
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -2896,7 +2911,7 @@ NiAVObject* Actor_Load3D(Actor* actor, bool abBackgroundLoading)
 
     if (!TESObjectREFR_GetEditorDead(actor)) {
         void* target = actor->vtable->unk458(actor, false);
-        BSShaderProperty_SetFlagRecurse(target, 0x1c, true, 0, 0x36);
+        BSShaderProperty_SetFlagRecurse(target, BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, 0, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
     }
     return object;
 }
@@ -2912,7 +2927,7 @@ struct ExtraHolder
 
 void ExtraHolder::Actor_GetRoot3D()
 {
-    if (!ActorUtils_GetBodyPart3D_Actor(0x12, false, false))
+    if (!ActorUtils_GetBodyPart3D_Actor(BGSBodyPartDefs::LIMB_ROOT, false, false))
         TESObjectREFR_Get3D();
 }
 
@@ -7217,44 +7232,44 @@ bool Actor::ShouldSkipFallOutBehavior(int aeFalloutType) {
             package = AIProcess_GetActorPackageThatIsRunning(process);
         if (package) {
             switch (aeFalloutType) {
-            case 0:
+            case FALLOUT_BEHAVIORS_HELLOS_TO_PLAYER:
                 if (!package->blocked(0))
                     allowed = true;
                 break;
-            case 1:
+            case FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS:
                 if (!package->blocked(1))
                     allowed = true;
                 break;
-            case 2:
+            case FALLOUT_BEHAVIORS_OBSERVE_COMBAT_BEHAVIOR:
                 if (!package->blocked(2))
                     allowed = true;
                 break;
-            case 3:
+            case FALLOUT_BEHAVIORS_REACT_TO_DEAD_BODY:
                 if (!package->blocked(3))
                     allowed = true;
                 break;
-            case 4:
+            case FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS:
                 if (!package->blocked(4))
                     allowed = true;
                 break;
-            case 5:
+            case FALLOUT_BEHAVIORS_FRIENDLY_FIRE_COMMENTS:
                 if (!package->blocked(5))
                     allowed = true;
                 break;
-            case 6:
+            case FALLOUT_BEHAVIORS_AGGRO_RADIUS_BEHAVIOR:
                 if (!package->blocked(6))
                     allowed = true;
                 break;
-            case 7:
+            case FALLOUT_BEHAVIORS_IDLE_CHATTER:
                 if (!package->blocked(7) || (!package->blocked(10) && pPlayer_2->methods->getTarget(pPlayer_2)) ||
                     (Actor_IsFollowing_2(this, pPlayer_2) && (pPlayer_2->playerFlags & 0x80)))
                     allowed = true;
                 break;
-            case 8:
+            case FALLOUT_BEHAVIORS_AVOID_RADIATION:
                 if (!package->blocked(8))
                     allowed = true;
                 break;
-            case 9:
+            case FALLOUT_BEHAVIORS_WORLD_INTERACTIONS:
                 if (!package->blocked(9))
                     allowed = true;
                 break;
@@ -7733,7 +7748,7 @@ void Actor_StartFloating(char* self)
     if (value1 != 0) {
         char* result2 = AIProcess_GetCharController(value1);
         if (result2 != 0) {
-            bhkCharacterController_SetTrueState(result2, 6);
+            bhkCharacterController_SetTrueState(result2, hknpCharacterState::HK_CHARACTER_USER_STATE_1);
         }
         return;
     }
@@ -11590,7 +11605,7 @@ void Actor::ResetInventory(bool abLeveledOnly)
     }
     if ((*(int64_t *)(self + 0xe0) != 0) && (*(int64_t *)(*(int64_t *)(self + 0xe0) + 0x2a8) != 0)) {
         v5 = (uint8_t *)PowerArmor_GetFrameKeyword();
-        keywordItemCount = TESObjectREFR_GetKeywordItemCount((uint8_t *)self,v5,0x1d,true, (uint8_t *)0x0);
+        keywordItemCount = TESObjectREFR_GetKeywordItemCount((uint8_t *)self,v5,ARMO_ID,true, (uint8_t *)0x0);
         if (keywordItemCount == 0) {
             this_01 = *(uint8_t **)(self + 0x100);
             v5 = (uint8_t *)PowerArmor_GetLinkedFurnitureKeyword();
@@ -12118,7 +12133,7 @@ void Actor_ClearFurniture(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
-        AIProcess_ClearFurniture(value1, self, 9);
+        AIProcess_ClearFurniture(value1, self, SIT_SLEEP_COUNT);
     }
 }
 
@@ -12758,7 +12773,7 @@ int AiFormulas_GetIntelligenceLevel(int64_t value);
 int Actor::GetIntelligenceLevel()
 {
     if (this == TESObjectREFR_pPlayerRefr) {
-        return 3;
+        return ACTOR_INTELLIGENCE_HIGH;
     }
     Engine* engine = BSTSingletonImplicit_ActorValue_QInstance();
     return AiFormulas_GetIntelligenceLevel((int64_t)callable.unk08(engine->context));
@@ -13876,7 +13891,7 @@ void Actor::ClearAnimationStates()
 {
     ActorStateStub* state = &actorState;
     state->meleeAttackState &= 0xf1ffffffu;
-    Actor_SetGunState(this, 0, true);
+    Actor_SetGunState(this, GUN_STATE_NONE, true);
     state->SetWeaponMagicDrawn(false);
     uiFlags &= ~0x4000u;
     m_uFlags &= ~0x10u;
@@ -13940,7 +13955,7 @@ void Actor::ClearAttackStates()
 		AIProcess_ForEachEquippedItem_lambda_78a1ec2e(pCurrentProcess, 0x2B, &wrapper);
 	}
 	nMeleeAttackState = 0;
-	Actor_SetGunState(this, 0, true);
+	Actor_SetGunState(this, GUN_STATE_NONE, true);
 }
 }   // namespace ns_Actor_ClearAttackStates
 
@@ -14270,7 +14285,7 @@ void Actor::SayCrimeDialogue(PackageNS::CRIME_TYPE aeType, Actor* apCriminal, TE
             Script_pCrimeVictim = ptarget->pObjectReference;
         else
             Script_pCrimeVictim = apTarget->GetOwner();
-        if (aeType == 3 || aeType == 4) {
+        if (aeType == ::PackageNS::CRIME_TYPE_ATTACK || aeType == ::PackageNS::CRIME_TYPE_MURDER) {
             if (ptarget) {
                 Script_pCrimeVictim = ptarget->pObjectReference;
                 hDialogueItemTarget = ActorManager::GetHandle(ptarget);
@@ -15084,7 +15099,7 @@ bool Actor::GetAnimationMoveDelta(NiPoint3 &aMoveDelta) {
       NiAVObject *nonAccum = 0;
       BGSBodyPartData *parts = Actor_GetBodyPartData(this);
       if (parts) {
-        const BSFixedString &node = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, 0)->partNode;
+        const BSFixedString &node = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, BGSBodyPartDefs::LIMB_TORSO)->partNode;
         if (BSFixedString_QString(&node))
           nonAccum = BSUtilities_GetObjectByName(TESObjectREFR_Get3D(this), node, true, true);
       }
@@ -16202,7 +16217,7 @@ void Actor::InitiateDoNothingPackage()
     ContextSave save(0x6d);
     AIProcess* info = pCurrentProcess;
     if (info && info->ucProcessLevel < 2) {
-        Message* message = TESPackage_CreatePackage(0x1b);
+        Message* message = TESPackage_CreatePackage(PTYPE_DO_NOTHING);
         message->flags |= 4;
         TESPackage_CalculateProcedureType(message, 0);
         Send(message, 0, true, 0);
@@ -16551,7 +16566,7 @@ void Actor::InitiateWaitForDialoguePackage()
     AIProcess* process = GetProcess();
     if (process && process->GetProcessLevel() <= 1) {
     TESForm* form = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->FormAtF8();
-    TESPackage* package = TESPackage_CreatePackage(0x12);
+    TESPackage* package = TESPackage_CreatePackage(PTYPE_CUSTOM);
     ActorHandle htargetRef = GetPackageTarget();
     if (form && package) {
         TESCustomPackageData_BuildWaitForDialogueProcedureTree(package->GetData());
@@ -17765,7 +17780,7 @@ float TESObjectREFR::GetCarryWeight()
 {
     ActorValueInfo* info = BSTSingletonImplicit_ActorValue_QInstance()->carryWeight;
     float fresult = actorValues.GetValue(info);
-    BGSEntryPoint_HandleEntryPoint(10, this, &fresult);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_MAX_CARRY_WEIGHT, this, &fresult);
     return fresult;
 }
 }   // namespace ns_Actor_GetMaxCarryWeight
@@ -22689,7 +22704,7 @@ extern "C" void Actor_CombatStateActiveChange(void* self, uint8_t flag)
         typedef void* (*GetFn)(void*);
         void* result = reinterpret_cast<GetFn>(vtable[0x2E0 / 8])(self);
         if (result != nullptr) {
-            BGSScene_EvaluateOutsideActorAction(result, self, 1, 0);
+            BGSScene_EvaluateOutsideActorAction(result, self, ACTOR_ACTION_COMBAT, 0);
         }
     }
 }
@@ -23489,7 +23504,7 @@ void Actor::VoiceSoundFunctionEx(BSSoundHandle& arOutHandle, TESTopic* apTopic, 
     TESTopicInfo* info = item->pInfo;
     TESObjectREFR_SetSayToTopicInfo(this, item, apOutputModel, false);
     if (info) {
-        TESTopicInfo_RunResult(info, 0, GetHandle(), false);
+        TESTopicInfo_RunResult(info, TIRS_BEGIN, GetHandle(), false);
         if (!apOutputModel) {
             if (info->HasFlag(13) || (info->pDataInfo && info->pDataInfo->HasFlag(13)))
                 apOutputModel = TESTopicInfo_GetSoundOutputModel(info);
@@ -23521,7 +23536,7 @@ void Actor::VoiceSoundFunctionEx(BSSoundHandle& arOutHandle, TESTopic* apTopic, 
                 TESAudio_CategorizeVoice(*this, arOutHandle, MethodsOf().GetCurrentScene(this), topic, apOutputModel);
                 BSSoundHandle_Play(&arOutHandle);
                 m_uFlags &= ~0x100u;
-                AIProcess_SetSoundHandle((&pCurrentProcess)[0], 0, arOutHandle);
+                AIProcess_SetSoundHandle((&pCurrentProcess)[0], ACTOR_SOUND_HANDLE_VOICE, arOutHandle);
                 fVoiceLengthTotal = fVoiceTimer = static_cast<float>(BSSoundHandle_GetDuration(&arOutHandle)) * 0.001f;
             } else if (info && abSayTo)
                 SayToCallBack(reinterpret_cast<void*>(static_cast<size_t>(iFormID)), true);
@@ -23756,7 +23771,7 @@ void Actor::HeavyBreath(uint32_t aeSubType, bool abInterrupt)
     if (pCurrentProcess != 0)
     {
         if (!IsTalking() || abInterrupt)
-            AIProcess_QueueDialogueToSay(pCurrentProcess, this, 7, aeSubType, 0, 0);
+            AIProcess_QueueDialogueToSay(pCurrentProcess, this, DT_MISCELLANEOUS, aeSubType, 0, 0);
     }
 }
 }   // namespace ns_Actor_HeavyBreath
@@ -24937,9 +24952,9 @@ void Actor::InitiateFindWeaponorArrow(bool baArrow, int aiNumber) throw()
     PackageTarget_SetTargType(*(PackageTarget**)((char*)package + 0x40), (PACK_TARG_TYPE)2);
     PackageTarget_SetTargValue(*(PackageTarget**)((char*)package + 0x40), aiNumber);
     if (!baArrow)
-        PackageTarget_SetTargObjectType(*(PackageTarget**)((char*)package + 0x40), 0xb);
+        PackageTarget_SetTargObjectType(*(PackageTarget**)((char*)package + 0x40), POTYPE_WEAP);
     else
-        PackageTarget_SetTargObjectType(*(PackageTarget**)((char*)package + 0x40), 0xc);
+        PackageTarget_SetTargObjectType(*(PackageTarget**)((char*)package + 0x40), POTYPE_AMMO);
 
     AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
 
@@ -27797,7 +27812,7 @@ void Actor_HideDismemberedLimb(__int64 obj, int aeLimbIndex, __int64 apDismember
                 brefreshClothExtraDataCache.item17 = (__int64)&brefreshClothExtraDataCache;
                 NiNode_ForEachChild_lambda_b643950f(sixth2, ninth2);
                 if (value7 != 0) {
-                    if (aeLimbIndex == 1) {
+                    if (aeLimbIndex == BGSBodyPartDefs::LIMB_HEAD_1) {
                         BGSBodyPart_HideShowMeatcap(value7, (unsigned int)*(unsigned char*)((char*)(__int64)brefreshClothExtraDataCache.seventh + 0x120), 101, 1, 0);
                     }
                 }

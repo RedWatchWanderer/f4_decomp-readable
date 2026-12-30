@@ -11,6 +11,7 @@
 #include "types/CXAPOBase.h"
 #include "types/XAPO_REGISTRATION_PROPERTIES.h"
 #include "types/XMA2WAVEFORMATEX.h"
+#include "enums/OAPIPELINE.h"
 
 // @f4 0x141b00e8c
 namespace ns_CXAPOBase_ProcessThru {
@@ -1826,17 +1827,17 @@ long CXAPOBase::LockForProcess(UINT32 InputLockedParameterCount, const XAPO_LOCK
                     {
                         if (wValidBitsPerSample == 32)
                         {
-                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(6, nInputChannels, nOutputChannels, uMatrixFlags);
+                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(OAPIPELINE::PCM_INT32, nInputChannels, nOutputChannels, uMatrixFlags);
                             m_nSrcFormatType = 6;
                         }
                         else if (wValidBitsPerSample == 24)
                         {
-                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(5, nInputChannels, nOutputChannels, uMatrixFlags);
+                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(OAPIPELINE::PCM_INT24IN32, nInputChannels, nOutputChannels, uMatrixFlags);
                             m_nSrcFormatType = 5;
                         }
                         else
                         {
-                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(3, nInputChannels, nOutputChannels, uMatrixFlags);
+                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(OAPIPELINE::PCM_INT20IN32, nInputChannels, nOutputChannels, uMatrixFlags);
                             m_nSrcFormatType = 3;
                         }
                     }
@@ -1844,29 +1845,29 @@ long CXAPOBase::LockForProcess(UINT32 InputLockedParameterCount, const XAPO_LOCK
                     {
                         if (wValidBitsPerSample == 24)
                         {
-                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(4, nInputChannels, nOutputChannels, uMatrixFlags);
+                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(OAPIPELINE::PCM_INT24IN24, nInputChannels, nOutputChannels, uMatrixFlags);
                             m_nSrcFormatType = 4;
                         }
                         else
                         {
-                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(2, nInputChannels, nOutputChannels, uMatrixFlags);
+                            m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(OAPIPELINE::PCM_INT20IN24, nInputChannels, nOutputChannels, uMatrixFlags);
                             m_nSrcFormatType = 2;
                         }
                     }
                     else if (wBitsPerSample == 16)
                     {
-                        m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(1, nInputChannels, nOutputChannels, uMatrixFlags);
+                        m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(OAPIPELINE::PCM_INT16, nInputChannels, nOutputChannels, uMatrixFlags);
                         m_nSrcFormatType = 1;
                     }
                     else
                     {
-                        m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(0, nInputChannels, nOutputChannels, uMatrixFlags);
+                        m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(OAPIPELINE::PCM_INT8, nInputChannels, nOutputChannels, uMatrixFlags);
                         m_nSrcFormatType = 0;
                     }
                 }
                 else
                 {
-                    m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(7, nInputChannels, nOutputChannels, uMatrixFlags);
+                    m_pfnMatrixMixFunction = OAPIPELINE_GetOptimalMatrixMixFunction(OAPIPELINE::PCM_FLOAT32, nInputChannels, nOutputChannels, uMatrixFlags);
                     m_nSrcFormatType = 7;
                 }
             }

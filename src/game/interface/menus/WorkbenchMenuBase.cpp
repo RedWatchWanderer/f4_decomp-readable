@@ -21,6 +21,12 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ExtraDataList.h"
 #include "types/GameMenuBase.h"
+#include "enums/BSContainer.h"
+#include "enums/ITEM_REMOVE_REASON.h"
+#include "enums/Interface3D.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140be9ff0
 namespace ns_WorkbenchMenuBase_lambda_3917b636_operator_call {
@@ -246,14 +252,14 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
         value6 = value2;
     }
     UIUtils_PlayMenuSound_char("UIModsMenuExit");
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 2);
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_BASIC_MENU_NAV);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
     void* result9 = HUDMode_QInspectMode();
     SendHUDMessage_PopHudMode(result9);
     void* value13 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* result11 = InterfaceStrings_QVignetteMenu();
-    UIMessageQueue_AddMessage(value13, result11, 3);
+    UIMessageQueue_AddMessage(value13, result11, UIMT_HIDE);
     void* result13 = BSFixedString_QString(&apThis->m50);
     void* result14 = TESImageSpaceModifier_GetInspectIMod(result13);
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(result14);
@@ -991,12 +997,12 @@ void WorkbenchMenuBase::UpdateMenu()
 			}
 		}
 
-		Interface3D::Renderer* renderer = Interface3D_Renderer_Create(&strWorkbenchItem3D, 7, 0.0f, false);
-		Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, 0);
+		Interface3D::Renderer* renderer = Interface3D_Renderer_Create(&strWorkbenchItem3D, UIDP_STANDARD_3D_MODEL, 0.0f, false);
+		Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, ::Interface3D::BG_LIVE);
 		Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, this->spdbItem3DGeometry.m_pObject);
 		Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(renderer, this->spdbItem3DGeometry.m_pObject);
-		Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, 1);
-		Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, 2, str_ModMenuRenderMesh_0, 0);
+		Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, ::Interface3D::OM_FULL_FRAME);
+		Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, ::Interface3D::SM_SCREEN_ATTACHED, str_ModMenuRenderMesh_0, 0);
 
 		unsigned int postEffect = 0;
 		renderer->bUseFullPremultAlpha = true;
@@ -1305,7 +1311,7 @@ void WorkbenchMenuBase::RemoveItemFromWorkshopContainers(TESBoundObject* apObj, 
                     BSTArrayBase_ctor(&remdata.stackData.base);
                     remdata.pObject = apObj;
                     remdata.iNumber = uiNumber;
-                    remdata.eReason = 0;
+                    remdata.eReason = IRR_NONE;
                     remdata.pOtherContainer = 0;
                     remdata.pDropLoc = 0;
                     remdata.pRotate = 0;
@@ -1356,7 +1362,7 @@ uint32_t WorkbenchMenuBase_lambda_7a9d09f8_operator_call(char* self, char* arIte
     char* value4 = *reinterpret_cast<char**>((value1 + 0x300));
     char* value5 = *reinterpret_cast<char**>(self);
     BGSInventoryList_AddItem_ExtraDataList(value5, value3, value2, value4, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_WorkbenchMenuBase_lambda_7a9d09f8_operator_call
 
@@ -2064,7 +2070,7 @@ int BSTArray_ForEach_lambda_7a9d09f8(Array* arr, Ctx* functor)
         uint32_t second = it->second;
         BGSInventoryList_AddItem_ExtraDataList(functor->a, first, second, functor->b->spRecipeExtraDataList, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_7a9d09f8
 

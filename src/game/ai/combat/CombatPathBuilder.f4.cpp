@@ -20,6 +20,7 @@
 #include "types/CombatPathingRequest.h"
 #include "types/BSNavmesh.h"
 #include "types/BSPathingSolution.h"
+#include "enums/RAYCAST_REQUEST_TYPE.h"
 
 // @f4 0x1411e2f40
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -257,7 +258,7 @@ bool CombatRayCastPath::BuildPath(const BSScrapArray<BSNavmeshEdgeLocation>& arE
     {
         BSRayCastPathRequest rayCastRequest;
         rayCastRequest.EndLocation = arEnd;
-        rayCastRequest.eType = 1;
+        rayCastRequest.eType = RCRT_GOAL;
         rayCastRequest.spRequest = spRequest;
         arEdgeArray.CopyTo(rayCastRequest.EdgeArray);
         BuildPath(rayCastRequest);

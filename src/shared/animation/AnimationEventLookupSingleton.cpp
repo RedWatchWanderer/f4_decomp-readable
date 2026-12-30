@@ -27,6 +27,8 @@
 #include "fields/ImportantEventData.h"
 #include "types/ImportantEventData.h"
 #include "types/IAnimationEventDataForEachFunctor.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x14002acc0
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton {
@@ -476,7 +478,7 @@ int RegisterAnimEventInfo(void* self)
     request.value = value;
     const uint32_t* path = BSResource_ID_ctor_char_BSResourceID(request.pathStorage, AnimationEventDataRootPathSC);
     BSResource_EntryDBBase_DirectoryForEachStream_lambda_cffafe94(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x100, path[2], &request.value);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_ProcessEvent_AnimationDataSetupEvent
 
@@ -1012,7 +1014,7 @@ int Lambda::AnimationEventLookupSingleton_lambda_cffafe94_operator_call(IDPair* 
     uint64_t key2 = ((uint64_t)idp->ext << 0x20) | idp->file;
     if (key1 == key2)
     {
-        return 1;
+        return BSContainer::Continue;
     }
     bool readAll = true;
 
@@ -1085,7 +1087,7 @@ int Lambda::AnimationEventLookupSingleton_lambda_cffafe94_operator_call(IDPair* 
     BSTArrayBase_dtor(graphData.base);
     BSTArrayHeapAllocator_dtor(graphData.alloc);
     BSResourceNiBinaryStream_dtor(SetStream);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationEventLookupSingleton_lambda_cffafe94_operator_call
 
@@ -4139,7 +4141,7 @@ int BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ProcessEvent(void* dest
         service->unknown000(false);
         BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent = NULL;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ProcessEvent
 

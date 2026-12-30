@@ -4,6 +4,7 @@
 #include <math.h>
 #include "types/NiPlane.h"
 #include "types/NiFrustumPlanes.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141cc7430
 namespace ns_BSMultiBoundSphere_IsEqual {
@@ -68,7 +69,7 @@ uint32_t BSMultiBoundSphere::BSMultiBoundSphere_CheckBound_NiBound(const Sphere&
     float distance = sqrtf(dx * dx + dy * dy + dz * dz);
     if (distance - (sphere.radius - aTargetBound.radius) <= 0.0f)
     {
-        return 2;
+        return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
     }
     return distance - (aTargetBound.radius + sphere.radius) <= 0.0f ? 1 : 0;
 }
@@ -126,10 +127,10 @@ struct BSMultiBound {virtual void slot0();unsigned int field8,fieldc,field10,fie
 struct Sphere:Shape {BoundPoint center;float radius;int BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound*);};
 int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound* aTargetBound){
  int type=aTargetBound->GetShape()->GetShapeType();
- if(type==2){OBB* box=static_cast<OBB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundOBB_GetVertices(kboxpoints);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>squared)return 0;}return 2;}
- else if(type==1){AABB* box=static_cast<AABB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundAABB_GetVertices(kboxpoints);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>squared)return 0;}return 2;}
- else if(type==3){Sphere* sphere=static_cast<Sphere*>(aTargetBound->GetShape());BoundPoint diff=center.Subtract(sphere->center);float distance=diff.Length();if(distance+sphere->radius-radius<=0.0f)return 2;}
- return 0;
+ if(type==2){OBB* box=static_cast<OBB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundOBB_GetVertices(kboxpoints);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>squared)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
+ else if(type==1){AABB* box=static_cast<AABB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundAABB_GetVertices(kboxpoints);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>squared)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
+ else if(type==3){Sphere* sphere=static_cast<Sphere*>(aTargetBound->GetShape());BoundPoint diff=center.Subtract(sphere->center);float distance=diff.Length();if(distance+sphere->radius-radius<=0.0f)return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
+ return BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 }   // namespace ns_BSMultiBoundSphere_CheckBound_BSMultiBound
 

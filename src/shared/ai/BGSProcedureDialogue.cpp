@@ -39,6 +39,7 @@
 #include "types/MenuTopicManager.h"
 #include "types/BGSTopicSubtypeUnion.h"
 #include "types/TESTopicInfo.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406c81b0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -819,7 +820,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureDialogue_lambda_9b5fd980_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureDialogue_lambda_9b5fd980_operator_call
 
@@ -832,7 +833,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureDialogue_lambda_c55c6dc3_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureDialogue_lambda_c55c6dc3_operator_call
 
@@ -1040,7 +1041,7 @@ int BGSProcedureDialogue_lambda_66ede129_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureDialogue_lambda_66ede129_operator_call
 
@@ -1061,7 +1062,7 @@ int BGSProcedureDialogue_lambda_4cebe8e3_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureDialogue_lambda_4cebe8e3_operator_call
 

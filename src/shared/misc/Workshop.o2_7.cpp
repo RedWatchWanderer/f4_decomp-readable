@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "havok_base.h"
 #include "types/ImageSpaceEffectVatsTarget.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x1401ef130
 struct HandleRefCount
@@ -96,8 +97,8 @@ void BSInputEnableManager_EnableUserEvent(void* target, uint32_t value, int mode
 void Workshop_SetWorkshopAdjustInputMode(uint8_t enable)
 {
     uint8_t disabled = (enable == 0);
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *Workshop_spInputLayer, 1, disabled, 2);
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *Workshop_spInputLayer, 2, disabled, 2);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *Workshop_spInputLayer, 1, disabled, UserEvents::SENDER_MENU);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *Workshop_spInputLayer, 2, disabled, UserEvents::SENDER_MENU);
 }
 
 // @f4 0x1401ef270

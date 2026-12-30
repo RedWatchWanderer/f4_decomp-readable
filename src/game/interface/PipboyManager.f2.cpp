@@ -26,6 +26,8 @@
 #include "types/DeviceConnectEvent.h"
 #include "types/KinectEvent.h"
 #include "types/PipboyRadioController.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x140c20210
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -341,13 +343,13 @@ void match(Target0C20420* self) {
         }
     } else {
         if (self->m1e1) {
-            BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 1);
+            BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, BGSSaveLoadManager::QUEUED_AUTO_SAVE);
             uiAutoSaveTime = appTimer_uiLastTime;
             self->m1e1 = 0;
         }
     }
     if (self->m1e2) {
-        BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QPipboyMenu(), 3, 1);
+        BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QPipboyMenu(), UIMT_HIDE, 1);
         self->m1e2 = 0;
     }
     PipboyRadioController_UpdateStationChase(self->m1ac);

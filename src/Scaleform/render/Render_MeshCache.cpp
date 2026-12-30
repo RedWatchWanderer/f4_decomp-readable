@@ -8,6 +8,7 @@
 #include "shared/AllocInfo.h"
 #include "shared/Matrix3x4.h"
 #include "shared/TableEntry.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x14243bc70
 namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem {
@@ -2601,15 +2602,15 @@ uint32_t Scaleform_Render_MeshCache_GetItemUseStatus(void* object, const MeshCac
     switch (item->unknown018)
     {
     case 1:
-        return 4;
+        return Scaleform::Render::MUS_InUse;
     case 2:
-        return 3;
+        return Scaleform::Render::MUS_ThisFrame;
     case 3:
-        return 2;
+        return Scaleform::Render::MUS_PrevFrame;
     case 4:
-        return 1;
+        return Scaleform::Render::MUS_LRUTail;
     }
-    return 0;
+    return Scaleform::Render::MUS_Uncached;
 }
 }   // namespace ns_Scaleform_Render_MeshCache_GetItemUseStatus
 

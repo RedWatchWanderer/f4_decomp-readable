@@ -13,6 +13,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "hkbContext.h"
 #include "types/hkbNodeInfo.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ef26b0
 namespace ns_hkbRotateCharacterModifier_ctor {
@@ -37,7 +38,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbRotateCharacterModifier_ctor(hkbRotateCharacterModifier* __restrict apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0x57);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_ROTATE_CHARACTER_MODIFIER);
     apArg1->m50 = 1;
     apArg1->m0 = hkbRotateCharacterModifier_vftable;
     (&apArg1->m58)[0] = 0x42b40000;

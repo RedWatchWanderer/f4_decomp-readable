@@ -76,6 +76,13 @@
 #include "shared/NiColorA.h"
 #include "types/DestructibleObjectData.h"
 #include "types/BGSDestructibleObjectForm.h"
+#include "enums/BSContainer.h"
+#include "enums/ContainerMenuMode.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/MagicSystem.h"
+#include "enums/QUEST_OBJECTIVE_STATE.h"
+#include "enums/Rumble.h"
+#include "types/TESActorBaseData.h"
 
 // @f4 0x140502f30
 namespace ns_Script_IsActorsAIOff {
@@ -1178,12 +1185,12 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* apParameters, const
             }
             const char* state;
             switch (it->eInstanceState) {
-            case 2:
-            case 3:
+            case QOS_COMPLETED:
+            case QOS_COMPLETED_DISPLAYED:
                 state = "COMPLETED";
                 break;
             default:
-                state = it->eInstanceState == 1 || it->eInstanceState == 5 ? "DISPLAYED" : "DORMANT";
+                state = it->eInstanceState == QOS_DISPLAYED || it->eInstanceState == QOS_FAILED_DISPLAYED ? "DISPLAYED" : "DORMANT";
                 break;
             }
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", it->pObjective->usIndex, displayText.data ? displayText.data : "", state);
@@ -3411,9 +3418,9 @@ bool Cmd_SetObjectiveDisplayed_Execute(const SCRIPT_PARAMETER* apParameters, con
         if (objective && !pquest->IsStopping()) {
             if (ival) {
                 if (!objective->IsDisplayed())
-                    objective->SetState(1);
+                    objective->SetState(QOS_DISPLAYED);
             } else {
-                objective->SetState(0);
+                objective->SetState(QOS_DORMANT);
             }
         }
     }
@@ -4363,7 +4370,7 @@ unsigned char Script_OpenActorContainerFunction(unsigned __int64 apParameters, u
 	{
 	if (((unsigned char)(apArg2->u2d0 >> 0x1a) & 1) || kLocal18.u0)
 	{
-	ContainerMenu_OpenContainerMenu(apArg2, 3, 0);
+	ContainerMenu_OpenContainerMenu(apArg2, TEAMMATE, 0);
 	}
 	}
 	}
@@ -4557,8 +4564,8 @@ bool Cmd_SetRumble_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fLeftMotor, &fRightMotor, &fDuration)) {
         return false;
     }
-    Rumble_AddDiscreteRumble(0, fLeftMotor, fDuration);
-    Rumble_AddDiscreteRumble(1, fRightMotor, fDuration);
+    Rumble_AddDiscreteRumble(Rumble::BIG_MOTOR, fLeftMotor, fDuration);
+    Rumble_AddDiscreteRumble(Rumble::SMALL_MOTOR, fRightMotor, fDuration);
     return true;
 }
 }   // namespace ns_Script_SetRumbleFunction
@@ -4613,7 +4620,7 @@ extern "C" bool Script_GetIsAlignmentConditionFunction(void*, int64_t, int, void
 bool Script_GetIsAlignmentFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer,
                    void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
-    int32_t echeck = 1;
+    int32_t echeck = TESActorBaseData::ALIGNMENT_NEUTRAL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &echeck))
         return false;
 
@@ -5610,7 +5617,7 @@ bool Script_ResetInventoryFunction(void* apParameters, void* apCompiledParams, T
     void* matched = (apRefObject->cFormType == 0x41) ? apRefObject : nullptr;
     if (!matched) return true;
     if (!TES_IsCellLoaded(tes_2, apRefObject->pParentCell, 0)) return true;
-    ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apRefObject, 2, nullptr);
+    ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apRefObject, IO_TASK_PRIORITY_HIGH, nullptr);
     return true;
 }
 }   // namespace ns_Script_ResetInventoryFunction
@@ -6638,7 +6645,7 @@ bool Cmd_SetCriticalStage_Execute(const SCRIPT_PARAMETER* apParameters, const ch
                                   ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     Actor* actor = NULL;
-    uint32_t estage = 0;
+    uint32_t estage = ACS_NONE;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &estage)) {
         return false;
     }
@@ -6676,7 +6683,7 @@ bool Cmd_IsInCriticalStage_Execute(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                    ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t estage = 0;
+    int32_t estage = ACS_NONE;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &estage)) {
         return false;
     }
@@ -9650,8 +9657,8 @@ bool Cmd_DualCast_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
         if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, thisObj, apContainer, apScript, apScriptLocals, &pspell,
                 &unused, &ptargetRef)) {
             actor->InterruptCast(0);
-            actor->SetSelectedSpell(0, pspell);
-            actor->SetSelectedSpell(1, pspell);
+            actor->SetSelectedSpell(MagicSystem::LEFT_HAND, pspell);
+            actor->SetSelectedSpell(MagicSystem::RIGHT_HAND, pspell);
             actor->DualCastSpell(ptargetRef);
             return true;
         }
@@ -13990,7 +13997,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESScriptFunctions_lambda_6dff213f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_6dff213f_operator_call
 
@@ -14003,7 +14010,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESScriptFunctions_lambda_3dd84184_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_3dd84184_operator_call
 
@@ -14189,7 +14196,7 @@ int TESScriptFunctions_lambda_37e87303_operator_call(Context* ctx, Param aSlotIn
     } else {
         strcat_s(ctx->buf, 0x104, " - Worn");
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_37e87303_operator_call
 
@@ -14272,7 +14279,7 @@ int Lambda::TESScriptFunctions_lambda_be15c2ae_operator_call(TESQuestStage* apSt
         ++index;
     } while (TESQuestStage_GetStageItemAt(apStage, index) != nullptr);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_be15c2ae_operator_call
 
@@ -14452,7 +14459,7 @@ uint32_t PrintObjectiveVisitor::TESScriptFunctions_lambda_93f22c74_operator_call
         stateName = apObj->IsDisplayed() ? "DISPLAYED" : "DORMANT";
     }
     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", apObj->index, apObj->BGSLocalizedString_QString(), stateName);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_93f22c74_operator_call
 
@@ -14486,7 +14493,7 @@ uint32_t TESScriptFunctions_lambda_93f22c74_helper_func_cdecl(BGSQuestObjective*
     }
     const char* text = apObj->BGSLocalizedString_QString();
     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", apObj->index, text, stateName);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_93f22c74_helper_func_cdecl
 
@@ -14746,7 +14753,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_3a5e9bba_operator_call
 
@@ -14758,6 +14765,6 @@ int TESScriptFunctions_lambda_3682948c_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_3682948c_operator_call

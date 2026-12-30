@@ -16,6 +16,7 @@
 #include "shared/QueueNode.h"
 #include "shared/ScatterEntry.h"
 #include "shared/BSTMessageQueue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1413838c0
 namespace ns_BSTObjectArena_RemoveHeadPage_Object {
@@ -691,7 +692,7 @@ uint32_t std_Func_impl_Do_call_lambda_f3f42e8e(char* self, char* _V0)
             BSScript_Object_IncRef(value2);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_f3f42e8e
 

@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4c730
 namespace ns_NiBezRotKey_CreateFromStream {
@@ -180,7 +181,7 @@ bool NiBezRotKey::Insert(float fTime, NiAnimationKey *&pkKeys,
                tailSize);
     }
     NiQuaternion kQ =
-        NiRotKey_GenInterpDefault(fTime, keys, 2, uiNumKeys, sizeof(NiBezRotKey));
+        NiRotKey_GenInterpDefault(fTime, keys, ::NiAnimationKey::BEZKEY, uiNumKeys, sizeof(NiBezRotKey));
     auto &key = newKeys[uiInsertAt];
     key.m_fTime = fTime;
     key.m_kQuat = kQ;

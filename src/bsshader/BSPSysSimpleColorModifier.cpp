@@ -9,6 +9,7 @@
 #include "types/BSTriShape.h"
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderProperty.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1428c6c10
 namespace ns_BSPSysSimpleColorModifier_CopyMembers {
@@ -778,7 +779,7 @@ uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, Source* apGeome
     if (inner) {
         BSShaderProperty_SetMaterial(inner, inner->value, true);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_CreateUniqueMaterialFunctor_operator_call
 

@@ -256,7 +256,7 @@ void DamageExternalLimb(Actor& arHitActor, const HitData& arHitData, BGSBodyPart
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rhitActor, sphitActor);
             TESObjectREFR_Events::SendLimbCrippleEvent(*pActorValue, true, sphitActor, false);
         }
-        arHitActor.ModActorValue(static_cast<ACTOR_VALUE_MODIFIER>(2), *pActorValue, -flimbDamage, spaggressor);
+        arHitActor.ModActorValue(AVM_DAMAGE, *pActorValue, -flimbDamage, spaggressor);
     }
 }
 }

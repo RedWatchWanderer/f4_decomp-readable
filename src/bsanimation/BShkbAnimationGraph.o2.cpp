@@ -47,6 +47,7 @@
 #include "types/hkbEventPayload.h"
 #include "shared/hkbEvent.h"
 #include "hkbGeneratorOutput.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141636e10
 namespace ns_BSTScatterTableBase_dtor_SavedDirectAtModifierData {
@@ -4303,10 +4304,10 @@ uint32_t BShkbAnimationGraphInternal_PublishChannelsFunctor_operator_call(uint64
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t callResult1 = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(value1);
     if (callResult1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     BSFixedString_ctor_2(callResult1, arKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BShkbAnimationGraphInternal_PublishChannelsFunctor_operator_call
 

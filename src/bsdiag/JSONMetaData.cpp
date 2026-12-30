@@ -14,6 +14,7 @@
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
 #include "shared/TreeBlock.h"
+#include "enums/Json.h"
 
 // @f4 0x14296ecf0
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData {
@@ -36,7 +37,7 @@ extern "C" Value* BGSJSONUtil_CreateRangedType_JSONMetaData(Value* arParent, flo
     void* t = Json_Value_ctor_char_jsoncpp_2(token, static_cast<const char*>(TYPE_FLOAT_JSON_VALUE));
     void* a = Json_Value_operator_index_char_jsoncpp(arParent, static_cast<const char*>(BGSJSONUtil_TYPE_JSON_NAME));
     Json_Value_operator_assign(a, t);
-    Json_Value_ctor_ValueType(token, 0);
+    Json_Value_ctor_ValueType(token, Json::nullValue);
     CreateRangeT_float_JSONMetaData(arParent, token, afMin, auiFlags);
     Json_Value_dtor(token);
     return arParent;
@@ -105,7 +106,7 @@ Table* BGSJSONUtil_CreateRangedByteType_JSONMetaData(Table* arParent, uint8_t au
     StringToken token;
     StringToken* name = token.InitFromString(TYPE_BYTE_JSON_VALUE);
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arParent, BGSJSONUtil_TYPE_JSON_NAME), name);
-    Json_Value_ctor_ValueType(&token, 0);
+    Json_Value_ctor_ValueType(&token, Json::nullValue);
     CreateRangeT_unsigned_int_JSONMetaData(arParent, &token, auiMin, auiFlags);
     Json_Value_dtor(&token);
     return arParent;
@@ -136,7 +137,7 @@ extern "C" void* BGSJSONUtil_CreateRangedByteType_JSONMetaData_2(void* arParent,
     void* rbx = Json_Value_ctor_char_jsoncpp_2(&token, TYPE_BYTE_JSON_VALUE);
     void* r = Json_Value_operator_index_char_jsoncpp(arParent, BGSJSONUtil_TYPE_JSON_NAME);
     void* assign = Json_Value_operator_assign(r, rbx);
-    Json_Value_ctor_ValueType(&token, 0);
+    Json_Value_ctor_ValueType(&token, Json::nullValue);
     CreateRangeT_unsigned_int_JSONMetaData_2(arParent, &token, (uint32_t)esi, (uint32_t)edi, ebp);
     Json_Value_dtor(&token);
     return arParent;
@@ -193,7 +194,7 @@ void* BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2(void* arParent, unsign
     LocalStringToken* result = Json_Value_ctor_char_jsoncpp_2(&token, TYPE_UNSIGNED_JSON_VALUE);
     void* a = Json_Value_operator_index_char_jsoncpp(arParent, BGSJSONUtil_TYPE_JSON_NAME);
     Json_Value_operator_assign(a, result);
-    Json_Value_ctor_ValueType(&token, 0);
+    Json_Value_ctor_ValueType(&token, Json::nullValue);
     CreateRangeT_unsigned_int_JSONMetaData_2(arParent, &token, auiMin, auiMax, auiFlags);
     Json_Value_dtor(&token);
     return arParent;
@@ -795,7 +796,7 @@ void* BGSJSONUtil_AddSpinnerData(void* arValue, float afMin, float afMax, float 
 {
     JsonValue wip;
     JsonTemp temp;
-    Json_Value_ctor_ValueType(&wip, 0);
+    Json_Value_ctor_ValueType(&wip, Json::nullValue);
     void* result2 = Json_Value_ctor_double(&temp, (double)afMin);
     void* result3 = Json_Value_operator_index_char_jsoncpp(&wip, MIN_JSON_NAME);
     Json_Value_operator_assign(result3, result2);
@@ -1430,7 +1431,7 @@ void Json_Value_dtor(void*);
 unsigned __int64 CreateRangedTypeT_unsigned_int_JSONMetaData_2(unsigned __int64 arParent, unsigned int avMin, unsigned int avMax, unsigned int auiFlags)
 {
 	Localm38 range;
-	Json_Value_ctor_ValueType(&range, 0);
+	Json_Value_ctor_ValueType(&range, Json::nullValue);
 	CreateRangeT_unsigned_int_JSONMetaData_2(arParent, &range, (unsigned int)avMin, (unsigned int)avMax, (unsigned int)auiFlags);
 	Json_Value_dtor(&range);
 	return arParent;
@@ -1453,7 +1454,7 @@ void Json_Value_dtor(void*);
 unsigned __int64 CreateRangedTypeT_float_JSONMetaData(unsigned __int64 arParent, float avMin, unsigned int auiFlags)
 {
 	Localm48 range;
-	Json_Value_ctor_ValueType(&range, 0);
+	Json_Value_ctor_ValueType(&range, Json::nullValue);
 	CreateRangeT_float_JSONMetaData(arParent, &range, avMin, (unsigned int)auiFlags);
 	Json_Value_dtor(&range);
 	return arParent;

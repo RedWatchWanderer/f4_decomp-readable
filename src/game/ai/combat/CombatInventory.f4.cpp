@@ -38,6 +38,7 @@
 #include "shared/RefObj.h"
 #include "types/BaseExtraList.h"
 #include "types/TESRace.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14103e0a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3215,7 +3216,7 @@ int32_t FilterFunctor::CombatInventory_lambda_ed1b64a1_operator_call(InventoryEn
     TESForm* pBase = ((pEntry->uiFlags & 0xf0u) == 0x20u) ? pEntry->pBaseForm : 0;
     *arbRemove = pSet->BSTSetBase_GetIsElement_BGSObjectInstance(BGSObjectInstance(pEntry->kInstance)) ||
                    (pBase != 0 && pSet->BSTSetBase_GetIsElement_BGSObjectInstance(pBase));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_ed1b64a1_operator_call
 

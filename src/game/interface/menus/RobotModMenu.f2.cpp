@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/RobotModMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140bb0960
 namespace ns_RobotModMenu_lambda_544ecaf4_operator_call {
@@ -60,7 +61,7 @@ uint32_t RobotModMenu_lambda_544ecaf4_operator_call(AccumulateContext* context, 
             totals->data[index].amount += amount;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_544ecaf4_operator_call
 
@@ -114,6 +115,6 @@ int RobotModMenu_lambda_5d7d6ba5_operator_call(__int64* ctx, __int64 arInfo)
         }
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_5d7d6ba5_operator_call

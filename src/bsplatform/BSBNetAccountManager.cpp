@@ -34,6 +34,7 @@
 #include "shared/SortedRange.h"
 #include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
 #include "shared/BSStringT.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x1425b3760
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1173,7 +1174,7 @@ void BSBNetAccountManager_lambda_fb41d256_operator_call(void *object, uint32_t a
                    void *apEmailAddress, void *apCountryCode) {
   uint32_t *stored = *static_cast<uint32_t **>(object);
   *stored = aeResult;
-  if (aeResult == 0) {
+  if (aeResult == BSPlatform::BNET_SUCCESS) {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(*reinterpret_cast<void **>(static_cast<char *>(object) + 8),
                   apEmailAddress, 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(

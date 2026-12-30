@@ -43,6 +43,8 @@
 #include "types/BGSLoadFormData.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/SCRIPT_HEADER.h"
+#include "enums/BSContainer.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404e05e0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4159,7 +4161,7 @@ struct Object
 int ClearProfilerTimersFunctor(Object* apForm)
 {
 	apForm->u48 = 0;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ClearProfilerTimersFunctor
 
@@ -5458,7 +5460,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<Script, 22, 66, 9>::GetObjectType() const
 {
-    return 66;
+    return OBJECT_SCRIPT;
 }
 }   // namespace ns_ConcreteObjectFormFactory_Script_22_66_9_GetObjectType
 

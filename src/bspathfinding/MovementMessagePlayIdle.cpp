@@ -11,6 +11,7 @@
 #include "types/MovementCorrection.h"
 #include "BSFixedString.h"
 #include "shared/IMovementPlayIdleResult.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142537e30
 namespace ns_MovementMessagePlayIdle_ctor {
@@ -146,7 +147,7 @@ int MovementMessagePlayIdle_GetType()
 {
     if (icrc_MovementMessagePlayIdle == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessagePlayIdle, "MovementMessagePlayIdle", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessagePlayIdle, "MovementMessagePlayIdle", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessagePlayIdle;
 }
@@ -159,7 +160,7 @@ int MovementMessagePlayIdle_GetClassType()
 {
     if (icrc_MovementMessagePlayIdle == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessagePlayIdle, "MovementMessagePlayIdle", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessagePlayIdle, "MovementMessagePlayIdle", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessagePlayIdle;
 }
@@ -654,7 +655,7 @@ void atexit_autoRegisterMovementMessagePlayIdle();
 void init_autoRegisterMovementMessagePlayIdle()
 {
     if (!icrc_MovementMessagePlayIdle)
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessagePlayIdle, "MovementMessagePlayIdle", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessagePlayIdle, "MovementMessagePlayIdle", BSCRC32::FORCE_CASE_NONE, 0);
     AutoRegisterPathing_ctor_MovementMessagePlayIdle(&autoRegisterMovementMessagePlayIdle, icrc_MovementMessagePlayIdle);
     atexit_atonexit(atexit_autoRegisterMovementMessagePlayIdle);
 }

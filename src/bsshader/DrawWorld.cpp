@@ -56,6 +56,10 @@
 #include "types/BSDFLightShader.h"
 #include "types/BSLight.h"
 #include "types/BSRenderPass.h"
+#include "enums/BSContainer.h"
+#include "enums/BSGraphics.h"
+#include "enums/GFSDK_SSAO_DepthTextureType.h"
+#include "types/ImageSpaceManager.h"
 
 // @f4 0x14284d120
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -839,7 +843,7 @@ int NodeVisitor::DrawWorld_lambda_3fba9338_operator_call(ListNode* apChild)
         else if (!*skipSecondary)
             BSCullingGroup_Add(&DrawWorld_kNonShadowCullingGroup, apChild, &apChild->links, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DrawWorld_lambda_3fba9338_operator_call
 
@@ -1402,14 +1406,14 @@ void DrawWorld_OpaqueWireframe()
     for (uint32_t i = 0; i < 16; ++i)
         SetTexture(i, 0);
 
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0x1A, 0);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 0x1B, 0);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, 0x1D, 0);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, 0x1E, 0);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0x1A, BSGraphics::SRTM_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 0x1B, BSGraphics::SRTM_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, 0x1D, BSGraphics::SRTM_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, 0x1E, BSGraphics::SRTM_CLEAR);
     if (BSShaderManager_St_bDeferredRGBEmit)
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, 0x1F, 0);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, 0x20, 0);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 3, 0, false);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, 0x1F, BSGraphics::SRTM_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, 0x20, BSGraphics::SRTM_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
     BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, true, DrawWorld_fFullNear, DrawWorld_fFullFar);
     BSShaderManager_spCamera = DrawWorld_pCamera;
@@ -1679,8 +1683,8 @@ void DrawWorld_UpdateMotionBlur()
     if (DrawWorld_bClearMotionBlurTexture == 0)
         return;
 
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0x20, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0x20, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
     BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -1824,7 +1828,7 @@ void DrawWorld::NvidiaHBAO() {
 
     GFSDK_SSAO_InputData_D3D11 Input;
     Input.NormalData.WorldToViewMatrixLayout = 0;
-    Input.DepthData.DepthTextureType = 0;
+    Input.DepthData.DepthTextureType = GFSDK_SSAO_HARDWARE_DEPTHS;
     _mm_storeu_ps(&Input.DepthData.ProjectionMatrix.Data[0], kProj.r0);
     _mm_storeu_ps(&Input.DepthData.ProjectionMatrix.Data[4], kProj.r1);
     _mm_storeu_ps(&Input.DepthData.ProjectionMatrix.Data[8], kProj.r2);
@@ -1900,12 +1904,12 @@ void ImagespaceAO()
 {
     if (ImageSpaceManager_pInstance->m18->m228->vf8() != 0)
     {
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 - 2, -1, 3);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 - 1, -1, 3);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3, -1, 3);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 + 1, -1, 3);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 + 2, -1, 3);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 - 2, -1, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 - 1, -1, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3, -1, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 + 1, -1, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 + 2, -1, BSGraphics::SRTM_NO_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 0, 0 + 3, 0, 0);
         BSGraphics_RenderTargetManager_SetCurrentViewportDefault(BSGraphics_gRenderTargetManager);
         ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 0x25 + 0x20, 0, 0x25, 0);
@@ -1955,28 +1959,28 @@ void DrawWorld_ImagespaceSAO()
 	RenderPass* pass = ImageSpaceManager_pInstance->context->pass230;
 	if (pass->vtbl->IsEnabled(pass))
 	{
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, 3, 0, false);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, BSGraphics::SRTM_NO_CLEAR, 0, false);
 		BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
-		ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 0x46, 0, 0x25, 0);
+		ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_SAO, 0, 0x25, 0);
 	}
 	pass = ImageSpaceManager_pInstance->context->pass238;
 	if (pass->vtbl->IsEnabled(pass))
 	{
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, 3);
-		BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, 3, 0, false);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, BSGraphics::SRTM_NO_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, BSGraphics::SRTM_NO_CLEAR, 0, false);
 		BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
-		ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 0x47, 0, 0x25, 0);
+		ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_SAO_CS, 0, 0x25, 0);
 	}
 }
 }   // namespace ns_DrawWorld_ImagespaceSAO
@@ -2358,13 +2362,13 @@ void ConfigureRenderPassCameras()
 {
     BSShaderManager_spCamera = DrawWorld_pCamera;
     // Keep target 1 in the first slot and unbind the other five.
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, -1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, -1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, -1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, 3);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 3, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSShaderAccumulator_SortAlphaPasses(DrawWorld_spDrawWorldAccum);
     DrawWorld_spDraw1stPersonAccum->camera = DrawWorld_sp1stPersonCamera;
 
@@ -2560,10 +2564,10 @@ void DrawWorld_Forward()
     BSShaderAccumulator_RenderBatches(DrawWorld_spDraw1stPersonAccum, 8, false, -1);
     BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, true, DrawWorld_fFullNear, DrawWorld_fFullFar);
 
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 32, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 32, BSGraphics::SRTM_NO_CLEAR);
     BSShaderAccumulator_RenderBatchesInOrder(DrawWorld_spDrawWorldAccum, 7, true);
     BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, 14, 0);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, BSGraphics::SRTM_NO_CLEAR);
     DrawWorld_ForwardAlphaImpl();
     DrawWorld_LensFlareRenderFn(DrawWorld_pCamera);
 
@@ -2573,9 +2577,9 @@ void DrawWorld_Forward()
 
     if (DrawWorld_spDrawWorldAccum->surface->unk1c > 0)
     {
-        ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 0x48, 1, 2, NULL);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, 3);
-        BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 3, 0, false);
+        ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_NIGHTVISION, 1, 2, NULL);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, BSGraphics::SRTM_NO_CLEAR);
+        BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_NO_CLEAR, 0, false);
         BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
         BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, 15, 0);
     }

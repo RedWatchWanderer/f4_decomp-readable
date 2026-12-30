@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/PLAYER_ACTION.h"
 
 // @f4 0x140f6cc10
 namespace ns_BowZoomStartHandler_executeHandler {
@@ -90,10 +92,10 @@ bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& ar
         if (fbowZoom != 0.0f)
         {
             BSTSingletonSDMBase_pinstanceS_PlayerCamera->m1A5 = 1;
-            Actor_HeavyBreath(&arActor, 0x6A, 0);
+            Actor_HeavyBreath(&arActor, DST_MISC_BREATH_ENTER_BOW_ZOOM_SOUND, 0);
             if (&arActor == TESObjectREFR_pPlayerRefr)
             {
-                PlayerCharacter_AddPlayerAction(pPlayer_2, 8, 0);
+                PlayerCharacter_AddPlayerAction(pPlayer_2, PLAYER_ACTION_IRON_SIGHTS, 0);
             }
         }
         RefObj* ref = inst.mRef;
@@ -151,10 +153,10 @@ bool ExecuteHandler(BowZoomStopHandler* handler, Actor& arActor, const BSFixedSt
         BSTimer_SetGlobalTimeMultiplier(&appTimer, real_3f800000, 0);
     }
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5) {
-        Actor_HeavyBreath(&arActor, 0x6b, 0);
+        Actor_HeavyBreath(&arActor, DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND, 0);
     }
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5 = false;
-    PlayerCharacter_RemovePlayerAction(pPlayer_2, 8, 0);
+    PlayerCharacter_RemovePlayerAction(pPlayer_2, PLAYER_ACTION_IRON_SIGHTS, 0);
     return true;
 }
 }   // namespace ns_BowZoomStopHandler_executeHandler

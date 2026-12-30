@@ -4,6 +4,7 @@
 #include "AIProcess.h"
 #include "types/TESPackage.h"
 #include "types/AlarmPackage.h"
+#include "enums/PackageNS.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -146,7 +147,7 @@ void ProcessAlarm_Low(AIProcess *process, Actor *apActor) {
           NiPointer<Actor> criminal;
           BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(actorHandle, criminal);
           // The two crime paths each call GetShouldAttackActor.
-          if (pcrimeRef->ecrime > 2) {
+          if (pcrimeRef->ecrime > PackageNS::CRIME_TYPE_TRESPASS) {
             if (criminal.m_pObject && Actor_GetShouldAttackActor(apActor, criminal.m_pObject, -1))
               attack = true;
           } else if (criminal.m_pObject && Actor_GetShouldAttackActor(apActor, criminal.m_pObject, -1))

@@ -3321,7 +3321,7 @@ void CombatBehaviorPrepareDualCast::Update() {
       MagicCaster *caster = spattacker->GetMagicCaster(MagicSystem::RIGHT_HAND);
       if (caster->pCurrentSpell) {
         if (context->pSpell->GetCastingType() == MagicSystem::CONCENTRATION &&
-            caster->eState == 6 && !(fCombatMagicDualCastInterruptTime_uValue_str >= caster->fCastingTimer))
+            caster->eState == ::MagicCaster::FIND_TARGETS && !(fCombatMagicDualCastInterruptTime_uValue_str >= caster->fCastingTimer))
           caster->InterruptCast(false);
       } else if (spattacker->CanCast(MagicSystem::RIGHT_HAND)) {
         CombatBehaviorController_pCurrentThread->Descend(0);

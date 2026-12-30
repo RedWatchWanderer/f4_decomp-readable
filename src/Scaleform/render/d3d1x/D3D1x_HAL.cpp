@@ -14,6 +14,9 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/Interface.h"
 #include "shared/RefCounted.h"
+#include "enums/Scaleform_Render.h"
+#include "enums/Scaleform_Render_D3D1x_ShaderDesc.h"
+#include "enums/Scaleform_Render_RBGenericImpl.h"
 
 // @f4 0x142145990
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL {
@@ -7154,7 +7157,7 @@ public:
 };
 
 int BGSActionData::Scaleform_Render_ProfileViews_GetProfileMode() {
-    return 0;
+    return Scaleform::Render::Profile_None;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetProfileMode
 
@@ -7646,7 +7649,7 @@ public:
 };
 
 int BGSActionData::Scaleform_Render_StaticShaderManager_GetShaderVersion() {
-    return 0;
+    return Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion_D3D1xFL91;
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_GetShaderVersion
 
@@ -8575,7 +8578,7 @@ bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
     } else {
         allocFlags = 0x48;
         void* memory = (*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap))->vtable->unk70((*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap)), hal, 0xb8, &allocFlags);
-        cache = memory ? Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(memory, 1, (uint64_t)-1, 0) : 0;
+        cache = memory ? Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(memory, Scaleform::Render::RBGenericImpl::DSSM_Exact, (uint64_t)-1, 0) : 0;
         if (hal->unkA0)
             Scaleform_RefCountImpl_Release((Interface*)hal->unkA0);
         hal->unkA0 = cache;
@@ -8590,7 +8593,7 @@ bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
     if (!hal->unkA0)
         goto cleanup;
     hal->flags |= 1;
-    Scaleform_Render_HAL_notifyHandlers(hal, 0);
+    Scaleform_Render_HAL_notifyHandlers(hal, Scaleform::Render::HAL_Initialize);
     return true;
 
 cleanup:
@@ -13733,10 +13736,10 @@ void Scaleform_Render_ShaderHAL_profilerApplyUniform(Owner* owner, int uniform, 
     void* data = &owner->unk38618;
     switch (uniform)
     {
-    case 0:
+    case Scaleform::Render::ProfileUniform_TextureSize:
         Scaleform_Render_ShaderInterfaceBase_SetUniform(&owner->unk374c8, data, 22, values, components, 0, 0);
         break;
-    case 1:
+    case Scaleform::Render::ProfileUniform_TextureMips:
         Scaleform_Render_ShaderInterfaceBase_SetUniform(&owner->unk374c8, data, 11, values, components, 0, 0);
         break;
     }

@@ -37,6 +37,8 @@
 #include "types/TESOpenCloseEvent.h"
 #include "types/TESTriggerEnterEvent.h"
 #include "types/TESTriggerLeaveEvent.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x141457220
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1300,7 +1302,7 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoa
             result = BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call(&visitor, item);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoadedEvent
 
@@ -1501,7 +1503,7 @@ uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCommand
     arguments.Tidy();
     filter.Tidy();
     etMemContextS = saved.value;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeGiveCommandEvent
 
@@ -1774,7 +1776,7 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESObjectLoaded
         updater->GameScript_HandlePolicy_UpdatePersistence();
     }
     etMemContextS = saved.value;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent
 
@@ -3149,7 +3151,7 @@ int BGSGameScriptBasicEventHandler_lambda_f84effd3_operator_call(Object* object,
     void* allocated = allocator->unknown038(0xa0, apAlias);
     Target* target = object->inner->target;
     target->unknown108(allocated);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_f84effd3_operator_call
 
@@ -5470,7 +5472,7 @@ uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_f84effd3(con
     {
         functor->Visit(*begin);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_f84effd3
 

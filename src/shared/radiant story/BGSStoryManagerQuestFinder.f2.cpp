@@ -6,6 +6,7 @@
 #include "types/BGSStoryEvent.h"
 #include "Actor.h"
 #include "shared/BGSPackageDataList.h"
+#include "types/BGSStoryManager.h"
 
 // @f4 0x1407f2680
 namespace ns_BGSStoryManagerQuestFinder_VisitQuestNode {
@@ -400,13 +401,13 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                           bool ok = true;
                           ok &= !BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, child);
                           if (!ok) {
-                              BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 6, pEvent, child, node, false, 0.0f, 0.0f);
+                              BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_QUESTISRUNNING, pEvent, child, node, false, 0.0f, 0.0f);
                               continue;
                           }
                           if ((bool)((node->nodeFlags >> 16) & 1)) {
                               ok &= node->ChildrenLastRunA[i] == 0.0f;
                               if (!ok) {
-                                  BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 9, pEvent, child, node, false, 0.0f, 0.0f);
+                                  BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_ALREADYRANQUEST_DOALLNODE, pEvent, child, node, false, 0.0f, 0.0f);
                                   continue;
                               }
                           }
@@ -420,7 +421,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                                       float fH = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(node, child) * hoursToDays;
                                       void* calendarLog = BSTSingletonSDMBase_pinstanceS_Calendar;
                                       void* storyManager = BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
-                                      BGSStoryManager_AddLogEntry(storyManager, 7, pEvent, child, node, false, Calendar_GetDaysPassedExact(calendarLog) - last, fH);
+                                      BGSStoryManager_AddLogEntry(storyManager, BGSStoryManager::LOG_ENTRY_WAITINGTORESETQUEST, pEvent, child, node, false, Calendar_GetDaysPassedExact(calendarLog) - last, fH);
                                       continue;
                                   }
                               }
@@ -428,7 +429,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                           if (!ok)
                               continue;
                           if ((child->questFlags & 1) && node->ChildrenLastRunA[i] > 0.0f) {
-                              BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 8, pEvent, child, node, false, 0.0f, 0.0f);
+                              BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_ALREADYRANQUEST_DOONCE, pEvent, child, node, false, 0.0f, 0.0f);
                               continue;
                           }
                           result = node->children[i]->AcceptVisitor(*this);
@@ -464,7 +465,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
               }
             if (!done && (bool)((node->nodeFlags >> 16) & 1) && abCanReset) {
                 void* owner = node->owner;
-                BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 10, pEvent, node, owner, false, 0.0f, 0.0f);
+                BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_RESETTING_DOALLNODE, pEvent, node, owner, false, 0.0f, 0.0f);
                 if (BGSStoryManagerQuestNode_ResetRunStateForAllChildren(node, visitorID))
                     result = VisitQuestNode(*node, false);
             }

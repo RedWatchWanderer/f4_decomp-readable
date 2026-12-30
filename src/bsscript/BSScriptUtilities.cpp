@@ -48,6 +48,7 @@
 #include "shared/StreamBuffer.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14270deb0
 struct TargetStruct
@@ -4050,7 +4051,7 @@ int BSScriptUtilities_lambda_7c11f344_operator_call(void* self, const void* asNa
     BSScript_TypeAsString(type, &tmp);
     BSScript_Internal_WritableStringTable_AddToStringTable(table, &tmp);
     BSFixedString_dtor(&tmp);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptUtilities_lambda_7c11f344_operator_call
 
@@ -4079,7 +4080,7 @@ int CollectScriptTypeStrings(BSScript::StringTable* const& table, const BSFixedS
     BSScript_Internal_WritableStringTable_AddToStringTable(strings, typeName);
     BSFixedString_dtor(&typeName);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptUtilities_lambda_8e604b27_operator_call
 
@@ -4497,7 +4498,7 @@ uint32_t WriteVariableFunctor::BSScriptUtilities_lambda_eda8ee28_operator_call(c
         BSScript_TypeAsString(&variables[auiIndex].type, &typeName);
         BSScript_Internal_WritableStringTable_AddToStringTable(output, &typeName);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptUtilities_lambda_eda8ee28_operator_call
 

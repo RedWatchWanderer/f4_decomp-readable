@@ -9,6 +9,7 @@
 #include "shared/BSShader.h"
 #include "shared/RenderTargetManager.h"
 #include "types/BSTriShape.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142876370
 namespace ns_BSDFCompositeShader_dtor {
@@ -379,11 +380,11 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t auiCurrentPass)
             }
             if (fog && !(pixelShader & 0x800)) {
                 BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0xc, 0x24, 0);
-                BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0xc, 0, 0);
+                BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0xc, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
             }
         }
 
-        ShaderBufferSlot* slot = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
+        ShaderBufferSlot* slot = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         if ((auiCurrentPass & 0x800) || (auiCurrentPass & 0x100)) {
             BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0xa, 2, 0);
             {
@@ -763,11 +764,11 @@ static __forceinline void SetTexture(Texture *texture,
 void BSDFCompositeShader::SetupGeometry(BSRenderPass *apCurrentPass) {
   ShaderLayout *layout = BSShader_pCurrentVertexShader;
   BSGraphics_CheckCurrentThread();
-  ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 2);
+  ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   mapGroup(vertex);
   layout = BSShader_pCurrentPixelShader;
   BSGraphics_CheckCurrentThread();
-  ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+  ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   mapGroup(pixel);
 
   unsigned char offset = BSShader_pCurrentPixelShader->slots[0x58];
@@ -1161,8 +1162,8 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
         if (!BSShader_BeginTechnique(vertexShader, 0, 0, BSDFCompositeShaderMacros_GetPixelShaderID(technique)))
             return;
     }
-    ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 2);
-    ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 2);
+    ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
+    ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     uint8_t index = BSShader_pCurrentPixelShader->constantIndex[0];
     if (index != 0xff) {
         size_t slot = index;

@@ -9,6 +9,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/VtableObject.h"
 #include "shared/BSPathingRequest.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1407960a0
 namespace ns_PathingRequestFlyTakeOff_ctor {
@@ -71,7 +72,7 @@ int PathingRequestFlyTakeOff_GetType()
 {
     if (icrc_PathingRequestFlyTakeOff == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyTakeOff, "PathingRequestFlyTakeOff", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyTakeOff, "PathingRequestFlyTakeOff", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyTakeOff;
 }
@@ -85,7 +86,7 @@ int PathingRequestFlyTakeOff_GetClassType()
 {
     if (icrc_PathingRequestFlyTakeOff == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyTakeOff, "PathingRequestFlyTakeOff", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyTakeOff, "PathingRequestFlyTakeOff", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlyTakeOff;
 }
@@ -491,7 +492,7 @@ void init_autoRegisterPathingRequestFlyTakeOff()
 {
     if (icrc_PathingRequestFlyTakeOff == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyTakeOff, "PathingRequestFlyTakeOff", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyTakeOff, "PathingRequestFlyTakeOff", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyTakeOff(autoRegisterPathingRequestFlyTakeOff, icrc_PathingRequestFlyTakeOff);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlyTakeOff);

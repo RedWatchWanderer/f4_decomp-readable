@@ -139,7 +139,7 @@ uint32_t BGSSaveLoadFormInfo_GetFormType(char* self)
         uint32_t value4 = *reinterpret_cast<uint32_t*>((cSaveGameFormTypes + value2 * 4));
         return value4;
     }
-    return 0;
+    return NO_FORM;
 }
 }   // namespace ns_BGSSaveLoadFormInfo_GetFormType
 
@@ -159,7 +159,7 @@ void BGSSaveLoadFormInfo_SetFormType(uint8_t* object, int32_t aeFormType)
     if (value >= iSaveGameFormTypeCount)
     {
         const char* text;
-        if (aeFormType < 0x9f)
+        if (aeFormType < FORM_ID_COUNT)
         {
             text = *(const char**)&lambda_1472f570_operator_call_helper[0x36d67d8 + (uint64_t)aeFormType * 24];
         }

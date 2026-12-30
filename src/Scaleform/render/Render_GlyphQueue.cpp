@@ -8,6 +8,7 @@
 #include "shared/TwoPointers.h"
 #include "shared/Resource.h"
 #include "shared/AllocInfo.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x1424728b0
 namespace ns_Scaleform_HashSetBase_GetAlt_GlyphParamHash {
@@ -2875,7 +2876,7 @@ void Scaleform_Render_GlyphQueue_UnpinAllSlots(uint64_t self)
                 if (!(value441 == static_cast<uint8_t>(0))) {
                     const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value321);
                     if (!(value501 == 0)) {
-                        Scaleform_Render_FenceImpl_WaitFence(value501, 1);
+                        Scaleform_Render_FenceImpl_WaitFence(value501, ::Scaleform::Render::FenceType_Fragment);
                     }
                 }
             }

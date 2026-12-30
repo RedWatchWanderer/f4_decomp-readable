@@ -35,6 +35,7 @@
 #include "types/BGSBodyPartData.h"
 #include "types/TESObject.h"
 #include "types/ExtraDataList.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140fbdd80
 namespace ns_HitData_lambda_3917b636_operator_call {
@@ -1646,7 +1647,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int HitData_lambda_31dc6531_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HitData_lambda_31dc6531_operator_call
 
@@ -1658,7 +1659,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* array, const void* 
 int WrapperArrayAppend(void** owner, const void* arEquippedWeapon)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner, arEquippedWeapon);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HitData_lambda_52b39d6e_operator_call
 
@@ -1747,13 +1748,13 @@ uint32_t HitData_lambda_591cfa57_operator_call(uint64_t self, uint64_t apwForm, 
                 const float value6 = *reinterpret_cast<const float*>(value2);
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apwForm + 0x20);
                 TaskQueueInterface_QueueUpdateDestructibleObject(value4, value5, (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(auiValue)))) * value6), value7, 0);
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HitData_lambda_591cfa57_operator_call
 
@@ -1927,7 +1928,7 @@ int HitData_lambda_6e2fd0db_operator_call(TypeMatcher* matcher, Form** arEquippe
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HitData_lambda_6e2fd0db_operator_call
 
@@ -1939,7 +1940,7 @@ int HitData_lambda_697a13eb_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HitData_lambda_697a13eb_operator_call
 

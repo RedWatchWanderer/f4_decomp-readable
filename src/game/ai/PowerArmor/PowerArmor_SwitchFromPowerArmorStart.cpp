@@ -9,6 +9,8 @@
 #include <new>
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "enums/INPUT_DEVICE_LIGHT_STATE.h"
+#include "enums/PROCESS_TYPE.h"
 
 class Actor;
 class BGSKeyword;
@@ -311,7 +313,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
         return;
 
     if (&arWearer == TESObjectREFR_pPlayerRefr) {
-        BSInputDeviceManager_SetInputDeviceLightState(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager, 1, false);
+        BSInputDeviceManager_SetInputDeviceLightState(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager, DEVICE_LIGHT_STATE_POWER_ARMOR, false);
         ImageSpaceEffectModMenu_UsePowerArmorColor = false;
         PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, nullptr);
     }
@@ -392,7 +394,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
             TESObjectREFR_DisableInputForPlayer(furniture, str_SwitchFromPowerArmor, 1509);
         ExtraDataList_SetPowerArmorState(arWearer.spExtraList, 3);
         if (Actor_GetProcessLevel(&arWearer) > 1)
-            PowerArmor_SwitchFromPowerArmorFurnitureLoaded(arWearer, 4);
+            PowerArmor_SwitchFromPowerArmorFurnitureLoaded(arWearer, PROCESS_TYPE_COUNT);
     }
 }
 }

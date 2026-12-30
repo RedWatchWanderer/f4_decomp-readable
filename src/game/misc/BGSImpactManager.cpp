@@ -25,6 +25,7 @@
 #include "types/CombatTargetArc.h"
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/ModelReferenceEffect.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140d19080
 namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
@@ -573,7 +574,7 @@ void* BSFixedString_QString(void*);
 uint32_t GetDefaultWaterMaterialID()
 {
     if (uicrc_BGSImpactManager == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc_BGSImpactManager, BSFixedString_QString(DefaultWaterName), 1, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc_BGSImpactManager, BSFixedString_QString(DefaultWaterName), BSCRC32::FORCE_CASE_LOWER, 0);
     }
     return uicrc_BGSImpactManager;
 }
@@ -712,7 +713,7 @@ static inline uint32_t GetWaterMaterial(Actor* actor)
     if (uicrc_BGSImpactManager == 0)
     {
         const char* name = BSFixedString_QString(&DefaultWaterName);
-        BSCRC32_GenerateCRC_char_ForceCaseMode(uicrc_BGSImpactManager, name, 1u, 0u);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(uicrc_BGSImpactManager, name, BSCRC32::FORCE_CASE_LOWER, 0u);
     }
     return uicrc_BGSImpactManager;
 }

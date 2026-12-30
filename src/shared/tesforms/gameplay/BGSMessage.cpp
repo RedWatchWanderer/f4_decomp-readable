@@ -19,6 +19,8 @@
 #include "types/BGSMenuIcon.h"
 #include "types/TESFullName.h"
 #include "types/TESDescription.h"
+#include "enums/BSContainer.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404b4d30
 namespace ns_BGSMessage_lambda_b4f61d57_ctor {
@@ -822,7 +824,7 @@ int BGSMessage_lambda_8117d819_operator_call(void* self, Closable21e* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMessage_lambda_8117d819_operator_call
 
@@ -1344,7 +1346,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<BGSMessage, 108, 62, 4>::GetObjectType() const
 {
-    return 62;
+    return OBJECT_MESSAGE;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectType
 

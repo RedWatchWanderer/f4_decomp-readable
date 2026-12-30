@@ -2296,7 +2296,7 @@ public:
 void ShadowSceneNode::UpdateMultiboundVisibility(BSMultiBoundShape* apMultiboundShape, NiPoint3 const& akViewPoint, BSCullingProcess& akCuller)
 {
     int eResult = apMultiboundShape->kCullResult;
-    bool bForceVisible = akCuller.kCullMode == 1 || akCuller.kCullMode == 3;
+    bool bForceVisible = akCuller.kCullMode == ::BSCullingProcess::BSCP_CULL_ALLPASS || akCuller.kCullMode == ::BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS;
     if (bForceVisible)
     {
         eResult = 1;

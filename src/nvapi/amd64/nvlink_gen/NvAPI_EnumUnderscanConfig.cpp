@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "enums/_NVAPI_MODULE_ID.h"
+#include "enums/_NvAPI_Status.h"
 
 typedef int (*NvFunc)(uint64_t, uint32_t, uint32_t, uint64_t);
 
@@ -12,10 +14,10 @@ int ValidateModuleHandle(int);
 
 int NvAPI_EnumUnderscanConfig(uint64_t hNvDisplay, unsigned long displayOutputId, unsigned long index, uint64_t config)
 {
-    int nvapiModuleId = 0;
+    int nvapiModuleId = NVAPI_MODULE_GPU;
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
     int retCode = ValidateModuleHandle(nvapiModuleId);
-    if (retCode != 0) {
+    if (retCode != NVAPI_OK) {
         g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
         return retCode;
     }
@@ -24,7 +26,7 @@ int NvAPI_EnumUnderscanConfig(uint64_t hNvDisplay, unsigned long displayOutputId
     }
     if (nvapi_vtbl_226 == 0) {
         g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
-        return -3;
+        return NVAPI_NO_IMPLEMENTATION;
     }
     NvFunc cast = nvapi_vtbl_226;
     uint64_t callStart = 0;

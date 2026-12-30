@@ -9,6 +9,7 @@
 #include "shared/ItemList.h"
 #include "types/IMenu.h"
 #include "types/ButtonHintBar.h"
+#include "enums/HUDColorTypes.h"
 
 // @f4 0x140b325a0
 namespace ns_GameMenuBase_dtor {
@@ -105,7 +106,7 @@ void GameMenuBase::SetUpButtonBar(BSGFxShaderFXTarget& arParentObject, const cha
 {
     uiMenuFlags |= 0x40000;
     BSGFxObject_make_unique_ptr_ButtonHintBar_BSGFxShaderFXTarget_char(pButtonHintBar_mc, arParentObject, apButtonBarPath);
-    if (aeColorType != 0) {
+    if (aeColorType != NO_COLOR_MULTIPLIER) {
         BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pButtonHintBar_mc, aeColorType, real_3f800000);
     }
     BSGFxShaderFXTarget* target = reinterpret_cast<BSGFxShaderFXTarget*>(pButtonHintBar_mc);

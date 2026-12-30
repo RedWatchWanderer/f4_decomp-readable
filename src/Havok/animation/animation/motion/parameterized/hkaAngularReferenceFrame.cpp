@@ -233,7 +233,7 @@ void hkaDefaultAnimatedReferenceFrame_ctor_MotionExtractionOptions(void*, void*,
 
 void* hkaParameterizedReferenceFrame_ctor(hkaParameterizedReferenceFrame* apArg1, void* options)
 {
-    hkaDefaultAnimatedReferenceFrame_ctor_MotionExtractionOptions(apArg1, options, 2);
+    hkaDefaultAnimatedReferenceFrame_ctor_MotionExtractionOptions(apArg1, options, hkaAnimatedReferenceFrame::REFERENCE_FRAME_PARAMETRIC);
     apArg1->m0 = hkaParameterizedReferenceFrame_vftable;
     return apArg1;
 }

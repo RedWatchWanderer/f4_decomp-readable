@@ -22,6 +22,9 @@
 #include "types/ShadowSceneNode.h"
 #include "types/BSCullingProcess.h"
 #include "types/NiVisibleArray.h"
+#include "enums/BSGraphics.h"
+#include "types/BSShaderManager.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1401e8040
 namespace ns_VatsEffectControl_InitSDM {
@@ -413,8 +416,8 @@ static __forceinline void SetVatsFlags(VatsEffectTarget &arTarget) {
     for (unsigned i = 0; i < arTarget.Geometry.size(); ++i) {
         NiPointer<BSGeometry> &spGeometry = arTarget.Geometry[i];
         if (spGeometry) {
-            BSShaderProperty_SetFlagRecurse(spGeometry, 0x34, true, false, 0x40);
-            BSShaderProperty_SetFlagRecurse(spGeometry, 0x3b, !arTarget.bHighlighted, false, 0x40);
+            BSShaderProperty_SetFlagRecurse(spGeometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET, true, false, BSShaderProperty::BSSP_FLAG_COUNT);
+            BSShaderProperty_SetFlagRecurse(spGeometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, !arTarget.bHighlighted, false, BSShaderProperty::BSSP_FLAG_COUNT);
             spGeometry->UpdateShaderProperty();
             VatsEffectControl_EnableVatsSegments(arTarget, *spGeometry);
         }
@@ -425,8 +428,8 @@ static __forceinline void ClearVatsFlags(VatsEffectTarget &arTarget) {
     for (unsigned i = 0; i < arTarget.Geometry.size(); ++i) {
         NiPointer<BSGeometry> &spGeometry = arTarget.Geometry[i];
         if (spGeometry) {
-            BSShaderProperty_SetFlagRecurse(spGeometry, 0x34, false, false, 0x40);
-            BSShaderProperty_SetFlagRecurse(spGeometry, 0x3b, false, false, 0x40);
+            BSShaderProperty_SetFlagRecurse(spGeometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET, false, false, BSShaderProperty::BSSP_FLAG_COUNT);
+            BSShaderProperty_SetFlagRecurse(spGeometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, false, false, BSShaderProperty::BSSP_FLAG_COUNT);
             spGeometry->UpdateShaderProperty();
             VatsEffectControl_RestoreOriginalSegments(arTarget);
         }
@@ -473,9 +476,9 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
 
     if (VatsEffectControl_OcclusionQueryTargets.size > 0) {
         BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 1.0f);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0xf, 3);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0xf, ::BSGraphics::SRTM_NO_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
-        spAccumulator->eRenderMode = 0x24;
+        spAccumulator->eRenderMode = BSShaderManager::BSSM_RENDER_VATS_QUERY;
         spAccumulator->pActiveShadowSceneNode = BSShaderManager_St;
 
         bool bDepthSet = false;
@@ -484,7 +487,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
             BSGraphics::OcclusionQuery *query = target->pQueries[1];
             if (query) {
                 if (!bDepthSet) {
-                    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 3, 0, false);
+                    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, ::BSGraphics::SRTM_NO_CLEAR, 0, false);
                     bDepthSet = true;
                 }
                 BSCullingProcess culler(0);
@@ -501,7 +504,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
             VatsEffectTarget *target = VatsEffectControl_OcclusionQueryTargets[i];
             BSGraphics::OcclusionQuery *query = target->pQueries[0];
             if (query) {
-                BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 4, 0, 0, false);
+                BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 4, ::BSGraphics::SRTM_CLEAR, 0, false);
                 BSCullingProcess culler(0);
                 BSCullingProcess_SetAccumulator(&culler, spAccumulator);
                 CurrentRenderState().SetDepthMode(3);

@@ -7,6 +7,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "NiPoint3A.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410315b0
 // src: PC_PDB_2019 0x1410315b0
@@ -54,5 +55,5 @@ int lambda(Ctx* ctx, const Actor* arMember) {
     __m128 aimv = _mm_load_ps((const float*)&arMember->m_aimPoint);
     ((BSTArray<NiPoint3, BSScrapArrayAllocator>*)ctx->m_arr)->Add(*(NiPoint3A*)&aimv);
     *ctx->m_floatOut += scale;
-    return 1;
+    return BSContainer::Continue;
 }

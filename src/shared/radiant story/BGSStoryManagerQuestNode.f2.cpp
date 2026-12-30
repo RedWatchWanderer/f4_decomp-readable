@@ -6,6 +6,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/Calendar.h"
+#include "types/BGSStoryManager.h"
 
 // @f4 0x1407f51b0
 namespace ns_BGSStoryManagerQuestNode_GetQuestHoursUntilReset {
@@ -466,14 +467,14 @@ bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t auiQueryID, uint32_t auiIn
                 UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_Calendar;
                 UnkEventQueue* queue = BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
                 float duration = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry);
-                BGSStoryManager_AddLogEntry(queue, 7, 0, entry, this, false, Calendar_GetDaysPassedExact(clock) - startTime, duration);
+                BGSStoryManager_AddLogEntry(queue, BGSStoryManager::LOG_ENTRY_WAITINGTORESETQUEST, 0, entry, this, false, Calendar_GetDaysPassedExact(clock) - startTime, duration);
                 return false;
             }
         }
     }
     else if ((entry->unkF5 & 1) != 0 && ChildrenLastRunA_pBuffer[auiIndex] > 0.0f)
     {
-        BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 8, 0, entry, this, false, 0.0f, 0.0f);
+        BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_ALREADYRANQUEST_DOONCE, 0, entry, this, false, 0.0f, 0.0f);
         return false;
     }
 
@@ -485,7 +486,7 @@ bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t auiQueryID, uint32_t auiIn
             UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_Calendar;
             UnkEventQueue* queue = BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
             float duration = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry);
-            BGSStoryManager_AddLogEntry(queue, 9, 0, entry, this, false, Calendar_GetDaysPassedExact(clock) - startTime, duration);
+            BGSStoryManager_AddLogEntry(queue, BGSStoryManager::LOG_ENTRY_ALREADYRANQUEST_DOALLNODE, 0, entry, this, false, Calendar_GetDaysPassedExact(clock) - startTime, duration);
             return false;
         }
     }

@@ -16,6 +16,8 @@
 #include "NiAVObject.h"
 #include "types/NiNode.h"
 #include "types/TaskQueueInterface.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140265b30
 namespace ns_NVFlex_DebrisNode_CreateClone {
@@ -177,7 +179,7 @@ void NVFlex_DebrisInstanceManager_RemoveDebrisInstance(unsigned __int64);
 unsigned int DebrisNode_lambda_e306b361_operator_call(Object* apThis)
 {
 	NVFlex_DebrisInstanceManager_RemoveDebrisInstance(apThis->p0->u140);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_DebrisNode_lambda_e306b361_operator_call
 
@@ -217,7 +219,7 @@ int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* geom)
             object->flags = 1;
     }
 
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DebrisNode_lambda_16cc9d12_operator_call
 
@@ -236,14 +238,14 @@ uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(uint64_t geom)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(geom + 0x138);
     if (value1 == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_18*>(value1)->Invoke();
     if (callResult1 != reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
-        return 0;
+        return BSVisit::Continue;
     }
     *reinterpret_cast<uint16_t*>(value1 + 0xe2) = static_cast<uint16_t>(1);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DebrisNode_lambda_16cc9d12_helper_func_cdecl
 
@@ -273,7 +275,7 @@ int NiNode_ForEachChild_lambda_e306b361(__int64 self, __int64 aFunctor)
         }
         ++index;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_e306b361
 

@@ -17,6 +17,11 @@
 #include "types/GridCellArray.h"
 #include "types/DoorTeleportData.h"
 #include "types/BSIdleInputWatcher.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/BSGraphics.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/JobListManager.h"
+#include "enums/PluginsFile.h"
 
 // @f4 0x140d360a0
 namespace ns_Main_StartUp {
@@ -453,8 +458,8 @@ bool Main_StartUp()
     SettingT_INIPrefSettingCollection_pCollection->LoadFrom(piniPath);
 
     if (PluginsFile_SupportsBackup()) {
-        PluginsFile_Backup(1);
-        PluginsFile_Restore(1);
+        PluginsFile_Backup(PluginsFile::OnlyIfDestinationMissing);
+        PluginsFile_Restore(PluginsFile::OnlyIfDestinationMissing);
     }
     LoadINIsFromPluginFile();
     BSSystemUtility_QInstance();
@@ -650,7 +655,7 @@ bool Main_StartUp()
     bool startGame = true;
     if (HasText(sStartingCell_uValue_str) || (HasText(sStartingWorld_uValue_str) && HasText(sStartingCellX_uValue_str) && HasText(sStartingCellY_uValue_str))) {
         Main_InitGameData();
-        IOManager_LoadQueuedPriority(pIOManager_2, 5);
+        IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
         SendState(2);
 
         if (HasText(sStartingCell_uValue_str) || (HasText(sStartingWorld_uValue_str) && HasText(sStartingCellX_uValue_str) && HasText(sStartingCellY_uValue_str))) {
@@ -896,7 +901,7 @@ void Main::Swap()
     }
     BSDFCompositeShaderEnvmapAccumulator_CopyPendingTexturesToArray();
     BSGraphics_Renderer_ResetState(&BSGraphics_gRenderer);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
     uint32_t surface = 0;
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, surface + 3, surface, false);
 
@@ -938,7 +943,7 @@ void Main::Swap()
         BSThreadStagesManager_SetThreadStage(5);
         BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
         BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, real_3f800000);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0, 0);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0, BSGraphics::SRTM_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(&BSGraphics_gRenderTargetManager);
         BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
         UI_BeginRender(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
@@ -1336,7 +1341,7 @@ void Main::OnIdle()
                 {
                     LoadingMenu_bSetToSpinnerOnly_S = true;
                     TES_ShowLoadingMenu(tes_2, 0, true, true);
-                    IOManager_LoadQueuedPriority(pIOManager_2, 4);
+                    IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_LOW);
                     TES_HideLoadingMenu(tes_2, 0, 0, -1.0f, true);
                     bwaitingonfreezeframe = false;
                     bFreezeFrameForced = false;
@@ -1480,7 +1485,7 @@ void Main::OnIdle()
         }
     }
 
-    if (JobListManager_CheckState(1))
+    if (JobListManager_CheckState(JobListManager::RS_JOBS))
     {
         if (Workshop_QEnabled())
             BSThreadStagesManager_WaitOnThreadStage(0, 3);
@@ -1494,7 +1499,7 @@ void Main::OnIdle()
     Main_OnIdle_UpdateHighActorsArraySorted(this, fMaxFocusShadowMapDistance_uValue_str > fMaxActorVegetationCollisionDistance_uValue_str ? fMaxFocusShadowMapDistance_uValue_str : fMaxActorVegetationCollisionDistance_uValue_str);
     Main_Swap(this);
 
-    bool busy = JobListManager_CheckState(0);
+    bool busy = JobListManager_CheckState(JobListManager::RS_NONE);
     JobListManager_WaitForThreads();
     ScrapHeap_SetKeepPages(GetMemoryManager()->GetThreadScrapHeap());
 
@@ -2749,7 +2754,7 @@ class Main;
 
 int Main_ProcessEvent(const Main*)
 {
-    return 0;
+    return Continue;
 }
 }   // namespace ns_Main_ProcessEvent
 
@@ -3133,7 +3138,7 @@ interior:
 
     TES_LoadInterior(tes_2, startloc, &pos);
     TESObjectCELL_AddReference_TESObjectCELL_Reference(startloc, pPlayer_2, false);
-    IOManager_LoadQueuedPriority(pIOManager_2, 5);
+    IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
 
 finish:
     TESObjectREFR_InitScripts(pPlayer_2);

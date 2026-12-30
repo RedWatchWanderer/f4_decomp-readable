@@ -17,6 +17,7 @@
 #include "types/LipSynchAnim.h"
 #include "types/DialogueItem.h"
 #include "types/DialogueResponse.h"
+#include "enums/BGSBodyPartDefs.h"
 
 class PlayerCharacter;
 class TESIdleForm;
@@ -280,7 +281,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
     bool skip = false;
     if (Actor_IsEating(actor))
         AIProcess_StopCurrentIdle(actor->pCurrentProcess, *actor, false, true);
-    if (!apSoundFile || TESObjectREFR_GetDismembered(actor, 1))
+    if (!apSoundFile || TESObjectREFR_GetDismembered(actor, BGSBodyPartDefs::LIMB_HEAD_1))
     {
         skip = true;
         if (actor->pCurrentProcess)

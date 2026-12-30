@@ -70,6 +70,7 @@
 #include "types/BSPathingRestrictions.h"
 #include "types/MeanderSettingsData.h"
 #include "types/CombatObjectSharedSaveLoadManager.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1411d00a0
 namespace ns_CombatPathT_CreateRequest_CombatBehaviorUseCover {
@@ -2524,14 +2525,14 @@ uint32_t GetCombatPathRequestGenericTypeId()
         if (!(CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard & 1)) {
             CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard |= 1;
             goalHash = 0;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&goalHash, "CombatPathingGoalPolicyFindFlankCover", 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&goalHash, "CombatPathingGoalPolicyFindFlankCover", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType = goalHash;
         }
         uint32_t goalPolicy = CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType;
         if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
             CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
             searchHash = 0;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&searchHash, "CombatPathingSearchPolicyStandard", 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&searchHash, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingSearchPolicyStandard_GetClassType_uiclassType = searchHash;
         }
         uint32_t searchPolicy = CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
@@ -2680,7 +2681,7 @@ extern "C" const char str_CombatPathingRequestGeneric[];
 inline uint32_t StringHash(const char* text)
 {
     uint32_t hash = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, text, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, text, BSCRC32::FORCE_CASE_NONE, 0);
     return hash;
 }
 
@@ -2765,7 +2766,7 @@ unsigned int GetTypeCRC_CombatPathingGoalPolicyFindFlankCover()
     {
         CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard |= 1;
         unsigned int crc = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathingGoalPolicyFindFlankCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathingGoalPolicyFindFlankCover", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType = crc;
     }
     return CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType;
@@ -2846,7 +2847,7 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindFlankCover(u
     if (!(CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard |= 1;
         uint32_t tmp = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingGoalPolicyFindFlankCover, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingGoalPolicyFindFlankCover, BSCRC32::FORCE_CASE_NONE, 0);
         val = tmp;
         CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType = val;
     } else {
@@ -2870,7 +2871,7 @@ void* QueryFindFlankCoverPolicy(void* object, unsigned int requestedType)
     if (!(CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard |= 1;
         unsigned int resolved = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&resolved, "CombatPathingGoalPolicyFindFlankCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&resolved, "CombatPathingGoalPolicyFindFlankCover", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType = resolved;
         identifier = resolved;
     } else {
@@ -3464,7 +3465,7 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindFlankCover
     if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
         uint32_t tmp = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingSearchPolicyStandard, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingSearchPolicyStandard, BSCRC32::FORCE_CASE_NONE, 0);
         val = tmp;
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = val;
     } else {
@@ -3490,7 +3491,7 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindFlankCover
     if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
         uint32_t tmp = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingSearchPolicyStandard, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingSearchPolicyStandard, BSCRC32::FORCE_CASE_NONE, 0);
         val = tmp;
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = val;
     } else {

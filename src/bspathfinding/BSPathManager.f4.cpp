@@ -41,6 +41,8 @@
 #include "types/NiCamera.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/PathingTaskData.h"
+#include "enums/PATHING_MESSAGE_TYPE.h"
+#include "enums/RAYCAST_REQUEST_TYPE.h"
 
 // @f4 0x1424a4660
 namespace ns_BSActorPathingMessageQueue_Pop {
@@ -1228,7 +1230,7 @@ PathingTaskData::GetRayCastPath(const BSPathingLocation &aStartLocation,
   }
   req->StartLocation = aStartLocation;
   req->GoalLocation = aGoalLocation;
-  req->eType = 2;
+  req->eType = RCRT_NOMESH;
   BSRayCastPath *path = allocatePathObject<BSRayCastPath>();
   path->eType = req->eType;
   path->eResult = Pending;
@@ -3443,7 +3445,7 @@ void PathManagerImpl::ProcessTaskletMessages()
         for (unsigned int i = 0; i < this->TaskletsCompleteQueue.size; ++i)
         {
             PathManagerMessage* pMessage = &((PathManagerMessage*)this->TaskletsCompleteQueue.data)[i];
-            if (pMessage->msgType <= 1 && pMessage->spTaskData.pPtr)
+            if (pMessage->msgType <= PMT_ERROR && pMessage->spTaskData.pPtr)
                 removesA.Add(pMessage->spTaskData);
         }
 

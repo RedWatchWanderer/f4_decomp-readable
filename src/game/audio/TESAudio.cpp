@@ -89,6 +89,7 @@
 #include "types/TESTopic.h"
 #include "types/BGSSoundKeywordMapping.h"
 #include "types/BGSActorCellEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c8bdf0
 namespace ns_TESAudio_lambda_3917b636_operator_call {
@@ -2685,7 +2686,7 @@ uint32_t CollectForm(void* pSelf, Form* apForm) {
             BSTScatterTableBase_Rehash_BGSSoundCategory_BSTSetKeyValuePolicy(&MenuModeHandler_PausableUICats_at_8);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_7d06f4ab_operator_call
 
@@ -2727,7 +2728,7 @@ uint32_t Sink::TESAudio_lambda_ea1aad2f_operator_call(const BSFixedString& aMenu
         MenuModeHandler_MenuModeCounterListener_ProcessEvent(&MenuModeHandler_MenuListener, &evt, NULL);
         BSFixedString_dtor(&evt.name);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_ea1aad2f_operator_call
 
@@ -2756,7 +2757,7 @@ uint32_t TESAudio_lambda_ea1aad2f_helper_func_cdecl(char* aMenuName)
         MenuModeHandler_MenuModeCounterListener_ProcessEvent(MenuModeHandler_MenuListener, &out1, 0);
         BSFixedString_dtor(&out1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_ea1aad2f_helper_func_cdecl
 
@@ -2880,7 +2881,7 @@ void PauseUnpauseSFXCategories(bool aPause, unsigned short aFadeMS)
     PauseSFXFunctor kFunctor;
     kFunctor.pFadeMS = &aFadeMS;
     kFunctor.pPause = &aPause;
-    TESDataHandler_ForEachFormOfType_lambda_4fc26ab7(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x86, &kFunctor);
+    TESDataHandler_ForEachFormOfType_lambda_4fc26ab7(BSTSingletonSDMBase_pinstanceS_TESDataHandler, SNCT_ID, &kFunctor);
 
     SoundCategoryConfig* pConfig = BGSAudio_QNonDialogVoiceSoundCategory();
     if (pConfig) {
@@ -2924,7 +2925,7 @@ uint64_t TESAudio_lambda_4fc26ab7_operator_call(uint64_t *self,int64_t apForm)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_4fc26ab7_operator_call
 
@@ -2950,7 +2951,7 @@ uint32_t ApplyCapturedSceneOperation(const bool *enabled, void *apCat) {
     else
       BSSoundCategoryHandle_Unpause(&handle, true, 0);
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_2eb0e3dc_operator_call
 
@@ -2976,7 +2977,7 @@ void PlayerOPMMgr_InitOPMArray()
         __int64 cell;
         cellAddr = (__int64)&cell;
     }
-    return TESDataHandler_ForEachFormOfType_lambda_4d886659(manager, 135, cellAddr);
+    return TESDataHandler_ForEachFormOfType_lambda_4d886659(manager, SOPM_ID, cellAddr);
 }
 }   // namespace ns_PlayerOPMMgr_InitOPMArray
 
@@ -2989,18 +2990,18 @@ extern unsigned char PlayerOPMMgr_OPMArray[];
 uint32_t TESAudio_lambda_4d886659_operator_call(uint64_t self, uint64_t apForm)
 {
     if (apForm == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
     if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apForm + 0x40);
     if ((static_cast<uint8_t>((value2 >> 4)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Add_BGSSoundOutput(reinterpret_cast<uintptr_t>(PlayerOPMMgr_OPMArray));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_4d886659_operator_call
 
@@ -3013,18 +3014,18 @@ extern unsigned char PlayerOPMMgr_OPMArray[];
 uint32_t TESAudio_lambda_4d886659_helper_func_cdecl(uint64_t apForm)
 {
     if (apForm == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
     if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apForm + 0x40);
     if ((static_cast<uint8_t>((value2 >> 4)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Add_BGSSoundOutput(reinterpret_cast<uintptr_t>(PlayerOPMMgr_OPMArray), apForm);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_4d886659_helper_func_cdecl
 
@@ -3239,12 +3240,12 @@ int TESAudio_lambda_cb8c165d_operator_call(void* unused, BGSSoundCategory* obj)
         if (!InsertEntry(obj->iFormID, &entry))
         {
             obj->notifier.SetValue((float)obj->usDefaultMenuValue * real_37800080);
-            return 1;
+            return BSContainer::Continue;
         }
         if (entry)
             BGSSoundCategory_LoadVolumeFromSettings(obj, entry->weight);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_cb8c165d_operator_call
 
@@ -3489,7 +3490,7 @@ extern "C" int TESAudio_lambda_34daa4db_operator_call(Cls* self, void* aMarkerHn
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_34daa4db_operator_call
 
@@ -3615,7 +3616,7 @@ uint32_t TESAudio_lambda_f0a1b286_operator_call(void* context, void* source, Tar
     Flag flag = {};
     Flag* flagPtr = &flag;
     BSTScatterTableBase_ForEachImpl_lambda_5856d309(&target->unknown010, &flagPtr);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_f0a1b286_operator_call
 
@@ -3646,7 +3647,7 @@ int TESAudio_lambda_f0a1b286_helper_func_cdecl(Argument argument, Holder* holder
     memset(&argument.unknown000, 0, 1);
     context = &argument;
     BSTScatterTableBase_ForEachImpl_lambda_5856d309(&holder->value->unknown010, &context);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_f0a1b286_helper_func_cdecl
 
@@ -3675,7 +3676,7 @@ int TESAudio_lambda_5856d309_operator_call(void* self, void* aMarkerRef) {
             ((VFn*)(*sub))[1](sub);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_5856d309_operator_call
 
@@ -3704,7 +3705,7 @@ extern "C" int TESAudio_lambda_5856d309_helper_func_cdecl(Cls* self)
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_5856d309_helper_func_cdecl
 
@@ -4069,7 +4070,7 @@ int TESAudio_lambda_c2931b7d_operator_call(WriterRef* ctx, FloatField* arEntry)
         BGSSaveGameBuffer_ExpandBuffer(buf, newUsed);
     *(float*)(buf->data + buf->used) = value;
     buf->used = newUsed;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_c2931b7d_operator_call
 
@@ -5185,20 +5186,20 @@ int TESAudio_lambda_1472f570_operator_call(UnkMinimumTargets* targets, int aSetT
         RaiseTo(targets->second, TESAudio_DuckingMgmt_DialogueAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(targets->third, TESAudio_DuckingMgmt_DialogueAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(targets->fourth, TESAudio_DuckingMgmt_DialogueAttenSettings_HLVAttenII_CachedVal);
-        return 1;
+        return BSContainer::Continue;
     case 5:
         RaiseTo(targets->first, TESAudio_DuckingMgmt_InterestingAttenSettings_BGFXAttenII_CachedVal);
         RaiseTo(targets->second, TESAudio_DuckingMgmt_InterestingAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(targets->third, TESAudio_DuckingMgmt_InterestingAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(targets->fourth, TESAudio_DuckingMgmt_InterestingAttenSettings_HLVAttenII_CachedVal);
-        return 1;
+        return BSContainer::Continue;
     case 0:
     case 1:
         RaiseTo(targets->first, TESAudio_DuckingMgmt_HolotapeAttenSettings_BGFXAttenII_CachedVal);
         RaiseTo(targets->second, TESAudio_DuckingMgmt_HolotapeAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(targets->third, TESAudio_DuckingMgmt_HolotapeAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(targets->fourth, TESAudio_DuckingMgmt_HolotapeAttenSettings_HLVAttenII_CachedVal);
-        return 1;
+        return BSContainer::Continue;
     case 6:
         RaiseTo(targets->first, TESAudio_DuckingMgmt_HighlightAttenSettings_BGFXAttenII_CachedVal);
         RaiseTo(targets->second, TESAudio_DuckingMgmt_HighlightAttenSettings_HoloAttenII_CachedVal);
@@ -5206,7 +5207,7 @@ int TESAudio_lambda_1472f570_operator_call(UnkMinimumTargets* targets, int aSetT
         RaiseTo(targets->fourth, TESAudio_DuckingMgmt_HighlightAttenSettings_HLVAttenII_CachedVal);
         break;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_1472f570_operator_call
 
@@ -6501,7 +6502,7 @@ int SnapshotEntryArray::BSTArray_ForEach_TESAudio(SaveFormFunctor& functor)
         BGSSaveGameBuffer_SaveFormID_TESForm(functor.ppBuffer[0], iter->pForm, 0);
         functor.ppBuffer[0]->Put(iter->fValue, sizeof(float));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_TESAudio
 
@@ -10118,7 +10119,7 @@ SpeechEntry::SpeechEntry(TESObjectREFR& arSpeakerRef, BSSoundHandle aVoiceSound,
     : refs(0), SpeakerRef(arSpeakerRef.GetHandle()), VoiceSound(aVoiceSound), GraceEndTime(GetTickCount64() + 1000),
       TreatAsDialogue(false), SceneInteresting(false), DoNotHighlight(false), AvoidsDucking(apOutputModel && apOutputModel->AvoidsDucking()), AtListener(false) {
     if (&arSpeakerRef == TESObjectREFR_pPlayerRefr) DoNotHighlight = !TESTopic::PlayerTopicInteresting(apTopic);
-    else if ((apOutputModel && ((apOutputModel->eMode == 1 && !(apOutputModel->uiFlags & 1)) || apOutputModel->Dialogue())) || (apTopic && (apTopic->dialogueFlags & 6) == 4)) TreatAsDialogue = true;
+    else if ((apOutputModel && ((apOutputModel->eMode == ::BGSSoundOutput::USES_SPEAKER_BIAS && !(apOutputModel->uiFlags & 1)) || apOutputModel->Dialogue())) || (apTopic && (apTopic->dialogueFlags & 6) == 4)) TreatAsDialogue = true;
     else if (IsInterestingScene(apVoiceScene) || (apTopic && (apTopic->dialogueFlags & 6) == 6)) SceneInteresting = true;
     else DoNotHighlight = TopicIsNotInteresting(apTopic);
 }
@@ -11596,7 +11597,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_34daa4db_operator_call(Mod
         RefrAudioUtils_ControlParentedMarkers(ref, **mode, 0);
         ref->DecRefHandle();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_34daa4db_operator_call
 
@@ -11649,11 +11650,11 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_2eb0e3dc_operator_call
 	if ((unsigned char)v3)
 	{
 	BSSoundCategoryHandle_Pause(&kLocal8, 1, 0);
-	return 1;
+	return BSContainer::Continue;
 	}
 	BSSoundCategoryHandle_Unpause(&kLocal8, 1, 0);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_2eb0e3dc_operator_call
 
@@ -15381,7 +15382,7 @@ int PlayerOPMMgr_HotloadRefresher_ProcessEvent(void* self, void* a2, void* a3)
     }
 
     void* context;
-    TESDataHandler_ForEachFormOfType_lambda_4d886659(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x87, &context);
+    TESDataHandler_ForEachFormOfType_lambda_4d886659(BSTSingletonSDMBase_pinstanceS_TESDataHandler, SOPM_ID, &context);
     return 0;
 }
 }   // namespace ns_PlayerOPMMgr_HotloadRefresher_ProcessEvent

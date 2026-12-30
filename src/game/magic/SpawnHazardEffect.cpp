@@ -26,6 +26,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "types/EffectItem.h"
 #include "types/ActiveEffect.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140d57540
 namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call {
@@ -865,7 +866,7 @@ void SpawnHazardEffect_Instantiate();
 
 void init_spawnHazardRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(spawnHazardRegistrar, 40, SpawnHazardEffect_Instantiate, 0, 0);
+    ActiveEffectFactory_AutoAERegistrar_ctor(spawnHazardRegistrar, EffectArchetypes::SPAWN_HAZARD, SpawnHazardEffect_Instantiate, 0, 0);
 }
 
 // @f4 0x142aa3d10

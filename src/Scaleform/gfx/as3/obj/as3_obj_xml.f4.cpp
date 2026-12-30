@@ -12,6 +12,7 @@
 #include "shared/TableType.h"
 #include "shared/ThunkInfo.h"
 #include "shared/RefObj.h"
+#include "enums/Scaleform_GFx_AS3_Abc.h"
 
 // @f4 0x142155c10
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Math_0 {
@@ -44279,7 +44280,7 @@ void XML::AS3setNamespace(const Value& result, const Value& ns) {
 
     VM* vm = pTraits->pVM;
     PickableNamespace pick = vm->MakeNamespace(
-        0,
+        ::Scaleform::GFx::AS3::Abc::NS_Public,
         ASString(&vm->StringManagerRef->pManager->EmptyStringNode),
         Scaleform_GFx_AS3_Value_GetUndefined());
     SPtr<Namespace> qns(pick);

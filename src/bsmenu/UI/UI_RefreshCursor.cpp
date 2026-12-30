@@ -7,6 +7,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSInputEventUser.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& ruiCRC, unsigned __int64 uiValue, unsigned int uiStart);
@@ -315,23 +316,23 @@ void UI::RefreshCursor()
     IMenu* pCursorMenu = cursorEntry.spUnknown00.pObject;
     if (pTopMenu && (pTopMenu->uiMenuFlags & 4u) > 0
         && (!pCursorMenu || !((pCursorMenu->uiMenuFlags & 0x40u) > 0))) {
-        BSUIMessageData::SendUIStringUIntMessage(InterfaceStrings::QCursorMenu(), static_cast<UI_MESSAGE_TYPE>(1),
+        BSUIMessageData::SendUIStringUIntMessage(InterfaceStrings::QCursorMenu(), UIMT_SHOW,
                                                  pTopMenu->CustomRendererName, pTopMenu->uiMenuFlags);
     } else {
         bool bCursorOpen = GetMenuOpen(InterfaceStrings::QCursorMenu());
         if (!bCursorOpen) {
             UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            bCursorOpen = pQueue->HasMessage(InterfaceStrings::QCursorMenu(), static_cast<UI_MESSAGE_TYPE>(1));
+            bCursorOpen = pQueue->HasMessage(InterfaceStrings::QCursorMenu(), UIMT_SHOW);
         }
         if (!bCursorOpen)
             return;
         if (!pTopMenu || pTopMenu != pCursorMenu) {
             if (pTopMenu && (pTopMenu->uiMenuFlags & 4u) > 0) {
-                BSUIMessageData::SendUIStringUIntMessage(InterfaceStrings::QCursorMenu(), static_cast<UI_MESSAGE_TYPE>(0),
+                BSUIMessageData::SendUIStringUIntMessage(InterfaceStrings::QCursorMenu(), UIMT_UPDATE,
                                                          pTopMenu->CustomRendererName, pTopMenu->uiMenuFlags);
             } else {
                 UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                pQueue->AddMessage(InterfaceStrings::QCursorMenu(), static_cast<UI_MESSAGE_TYPE>(3));
+                pQueue->AddMessage(InterfaceStrings::QCursorMenu(), UIMT_HIDE);
             }
         }
     }

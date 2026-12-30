@@ -72,7 +72,7 @@ float UIUtils::GetEffectHPGain(MagicItem* apEffectSource, EffectItem* apEffectIn
             if (ActorValue::QInstance().pHEALTH == pAV && bRestoresOverTime)
             {
                 const float healthBeforeDamage = QPlayer()->GetActorValue(QHealth())
-                    - QPlayer()->GetModifier(static_cast<ACTOR_VALUE_MODIFIER>(2), QHealth());   // 2: damage
+                    - QPlayer()->GetModifier(AVM_DAMAGE, QHealth());   // 2: damage
                 if (healthBeforeDamage != 0.0f)
                     fResult = magnitude / healthBeforeDamage;
             }

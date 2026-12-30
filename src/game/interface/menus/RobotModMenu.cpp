@@ -54,6 +54,8 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSDamageType.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140ba9f90
 namespace ns_RobotModMenu_lambda_3917b636_operator_call {
@@ -105,7 +107,7 @@ int RobotModMenu_ProcessEvent(Context* context, const uint32_t* value)
 {
     uint32_t copy = *value;
     BuildABot_HandleActorCastPermanentMagicEvent(&copy);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_RobotModMenu_ProcessEvent
 
@@ -1271,7 +1273,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int RobotModMenu_lambda_157759e6_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_157759e6_operator_call
 
@@ -1284,7 +1286,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int RobotModMenu_lambda_e5e00417_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_e5e00417_operator_call
 
@@ -2031,7 +2033,7 @@ uint32_t RobotModMenu_lambda_fcd8abc5_operator_call(BindContext* context, Script
 
     ObjectHandle* handle = context->manager->GetHandle();
     if (!handle)
-        return 1;
+        return BSContainer::Continue;
     _InterlockedIncrement(&handle->refCount);
 
     if (suffix && *suffix)
@@ -2112,7 +2114,7 @@ uint32_t RobotModMenu_lambda_fcd8abc5_operator_call(BindContext* context, Script
 
     if (!_InterlockedDecrement(&handle->refCount))
         handle->DeleteThis();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_fcd8abc5_operator_call
 
@@ -2185,7 +2187,7 @@ int RobotModMenu_lambda_6230ca1a_operator_call(Outer* aThis, void* apForm)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_6230ca1a_operator_call
 
@@ -2239,7 +2241,7 @@ int RobotModMenu_lambda_dc889d73_operator_call(Ctx* ctx, Obj* apModTreeNode)
                 *slot = target;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_dc889d73_operator_call
 
@@ -2256,7 +2258,7 @@ uint32_t RobotModMenu_lambda_8ec9fe3a_operator_call(char* self, char* apModNode)
     char* value3 = *reinterpret_cast<char**>((self + 0x8));
     char* value4 = *reinterpret_cast<char**>(value2);
     RobotModMenu_lambda_fcd8abc5_operator_call(value3, value4);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_8ec9fe3a_operator_call
 
@@ -2276,7 +2278,7 @@ extern "C" int RobotModMenu_lambda_e93a25ee_operator_call(Cls* self, Cls* other)
 {
     if (other != nullptr) {
         uint16_t v = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(other) + 0xc0);
-        void* rax = BGSKeyword_GetTypedKeywordByIndex(2, v);
+        void* rax = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, v);
         void** rdx = *reinterpret_cast<void***>(self);
         if (rax == *rdx) {
             void* rdi = self->unk10;
@@ -2290,7 +2292,7 @@ extern "C" int RobotModMenu_lambda_e93a25ee_operator_call(Cls* self, Cls* other)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_e93a25ee_operator_call
 
@@ -2380,7 +2382,7 @@ uint32_t RobotModMenu_lambda_fec4ffef_operator_call(char* self, char* RequiredIt
         char* value5 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
         FavoritesManager_ToggleComponentFavorite(value5, value4);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_fec4ffef_operator_call
 
@@ -2400,7 +2402,7 @@ uint32_t RobotModMenu_lambda_fec4ffef_helper_func_cdecl(char* RequiredItem)
         char* value4 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
         FavoritesManager_ToggleComponentFavorite(value4, value1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_fec4ffef_helper_func_cdecl
 
@@ -2415,7 +2417,7 @@ uint32_t RobotModMenu_lambda_573cf02c_operator_call(char* self, char* arMod, uin
     char* result1 = BGSConstructibleObject_FindRecipe(arMod);
     char* value2 = *reinterpret_cast<char**>(self);
     BSTArray_Add_ExamineMenu(value2, result1, arMod, ucIdx);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_573cf02c_operator_call
 
@@ -2430,7 +2432,7 @@ uint32_t RobotModMenu_lambda_797c9c56_operator_call(char* self, char* pObject)
     char* value2 = *reinterpret_cast<char**>(self);
     char* value3 = *reinterpret_cast<char**>(pObject);
     WorkbenchMenuBase_RemoveItemFromWorkshopContainers(value2, value3, value1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_797c9c56_operator_call
 
@@ -2443,7 +2445,7 @@ void WorkbenchMenuBase_QueueCraftingComponent(Target* target);
 int RobotModMenu_lambda_20e1d13f_operator_call(Target** slot)
 {
     WorkbenchMenuBase_QueueCraftingComponent(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_20e1d13f_operator_call
 
@@ -2793,7 +2795,7 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
         if (_InterlockedDecrement(&ref->refCount) == 0)
             ref->Release(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_8f600430_operator_call
 
@@ -2878,7 +2880,7 @@ int SumValuesFunctor::RobotModMenu_lambda_d99ea263_operator_call(ItemEntry& entr
                 static_cast<ValuePair*>(pairs.data)[index].value += value;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_d99ea263_operator_call
 
@@ -2891,7 +2893,7 @@ extern "C" int RobotModMenu_lambda_d1db0db0_operator_call(void** self, void* arM
 {
     void* result = BGSConstructibleObject_FindRecipe(arMod);
     BSTArray_Add_ExamineMenu(*self, result, arMod, ucIdx);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_d1db0db0_operator_call
 
@@ -3202,7 +3204,7 @@ int RobotModMenu_lambda_cbb9c49b_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_cbb9c49b_operator_call
 
@@ -3214,7 +3216,7 @@ int RobotModMenu_lambda_7cbc54c5_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_7cbc54c5_operator_call
 
@@ -3256,7 +3258,7 @@ int StandIn::RobotModMenu_lambda_9291efe4_operator_call(void* apAvailableMod) {
     if (apAvailableMod) {
         RobotModMenu_lambda_7a8aad27_operator_call(target, apAvailableMod);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_9291efe4_operator_call
 
@@ -3329,7 +3331,7 @@ int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, Arg2* arMod, Arg3* arDa
         void* r = BGSConstructibleObject_FindRecipe(arMod);
         BSTArray_Add_ExamineMenu(*p08, r, arMod, b);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_8c5fcc8b_operator_call
 
@@ -3366,7 +3368,7 @@ int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, Arg2* arMod, Arg3* arDa
         void* r = BGSConstructibleObject_FindRecipe(arMod);
         BSTArray_Add_ExamineMenu(*p08, r, arMod, b);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_19891e11_operator_call
 
@@ -3387,7 +3389,7 @@ int RobotModMenu_lambda_9df4f32c_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_9df4f32c_operator_call
 
@@ -3459,7 +3461,7 @@ int RobotModMenu_lambda_3a1663c6_operator_call(void** object, uint32_t* arData)
     void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
     if (found != NULL)
         return RobotModMenu_lambda_8c5fcc8b_operator_call(*object, found, arData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_3a1663c6_operator_call
 
@@ -4098,7 +4100,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_39a87ef5(ObjectArray* functor)
         if (item)
             RobotModMenu_lambda_6541e57d_operator_call(*(void**)functor, item);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_39a87ef5
 
@@ -4213,7 +4215,7 @@ uint32_t BSTArray_ForEach_lambda_fec4ffef(EntryList* list)
         if (!FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, item))
             FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, item);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_fec4ffef
 
@@ -4247,7 +4249,7 @@ uint32_t BSTArray_ForEach_lambda_797c9c56(const EntryArray* array, const uint64_
     }
     for (Entry* entry = first; entry != last; ++entry)
         WorkbenchMenuBase_RemoveItemFromWorkshopContainers(*functor, entry->first, entry->second);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_797c9c56
 
@@ -4373,7 +4375,7 @@ int BSTObjectArena_ForEach_BuildABot(ChunkedQueue* queue, Context* aFunctor)
         }
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_BuildABot
 
@@ -4465,7 +4467,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_9291efe4(ObjectArray* functor)
         if (item)
             RobotModMenu_lambda_7a8aad27_operator_call(*(void**)functor, item);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9291efe4
 
@@ -4660,7 +4662,7 @@ int BSTArray_ForEach_lambda_e93a25ee(const ModArray* mods, const Functor* functo
         if (node != 0)
             node->value = list->first;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e93a25ee
 

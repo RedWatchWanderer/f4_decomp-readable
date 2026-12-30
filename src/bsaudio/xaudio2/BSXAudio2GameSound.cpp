@@ -43,6 +43,7 @@
 #include "types/BSGameSound.h"
 #include "types/ScrapHeap.h"
 #include "types/_D3DVECTOR.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141afab40
 namespace ns_BSXAudio2GameSound_ctor {
@@ -2002,7 +2003,7 @@ extern "C" int BSXAudio2GameSound_lambda_f37815d3_operator_call(Cls* self, void*
             *reinterpret_cast<void**>(slot) = obj;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSXAudio2GameSound_lambda_f37815d3_operator_call
 

@@ -22,6 +22,8 @@
 #include "types/NiCamera.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSTerrainNode.h"
+#include "enums/BSContainer.h"
+#include "types/BGSTerrainChunk.h"
 
 // @f4 0x1407c0e20
 namespace ns_BGSTerrainManager_lambda_3917b636_operator_call {
@@ -247,7 +249,7 @@ unsigned int BGSTerrainManager::GetNormalTextureForPoint(unsigned __int64 aPoint
 	unsigned __int64 v1 = chunkForPoint;
 	if (v1)
 	{
-	return BGSTerrainChunk_GetTexture(v1, 1);
+	return BGSTerrainChunk_GetTexture(v1, BGSTerrainChunk::CHUNK_TEXTURE_NORMAL);
 
 	}
 	}
@@ -1650,7 +1652,7 @@ uint32_t BGSTerrainManager_lambda_03b557a2_helper_func_cdecl(uint64_t apNode, ui
     BGSTerrainNode_UpdateFade();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apNode + 0x40);
     *reinterpret_cast<uint8_t*>(arRemove) = static_cast<uint8_t>((value2 & 0x38000) == 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerrainManager_lambda_03b557a2_helper_func_cdecl
 

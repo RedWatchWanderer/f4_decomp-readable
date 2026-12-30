@@ -13,6 +13,7 @@
 #include "shared/Shader.h"
 #include "Setting.h"
 #include "types/BSDynamicTriShape.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428d65d0
 // Does nothing (an empty override or callback).
@@ -309,9 +310,9 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
 
     if (auiInputTarget1 != 0xffffffffu) {
         if (auiInputTarget2 == 0xffffffffu)
-            ImageSpaceEffect_SetEffectInputs(this, auiIndex, auiInputTarget1, 1u);
+            ImageSpaceEffect_SetEffectInputs(this, auiIndex, auiInputTarget1, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
         else
-            ImageSpaceEffect_SetEffectInputs_2(this, auiIndex, auiInputTarget1, auiInputTarget2, 1u, 1u);
+            ImageSpaceEffect_SetEffectInputs_2(this, auiIndex, auiInputTarget1, auiInputTarget2, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     }
     return param;
 }
@@ -869,7 +870,7 @@ void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
 {
     ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->buffer) {
         MappedResource mapped;
         BSGraphics_pContext->Map(slot->buffer, mapped);
@@ -887,7 +888,7 @@ void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
     color[1] *= tint.y;
     color[2] *= tint.z;
     color[3] *= tint.w;
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 2, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_CLEAR_STENCIL, 0, false);
     GetTextureStage().SetDepthStencilMode(0x1e, 0);
 
     BSGraphics_CheckCurrentThread();
@@ -951,7 +952,7 @@ public:
 // src: RTTI
 void BSImagespaceShaderHUDGlassCopy::RestoreGeometry() {
     BSImagespaceShader_RestoreGeometry();
-    BSGraphics_gRenderTargetManager.BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(0, 3, 0, false);
+    BSGraphics_gRenderTargetManager.BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(0, BSGraphics::SRTM_NO_CLEAR, 0, false);
     GetRenderStateBlock()->SetDepthBias(0, 0);
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassCopy_RestoreGeometry

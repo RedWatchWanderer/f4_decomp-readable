@@ -15,6 +15,7 @@
 #include "shared/OptionalSourceValue.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a5d100
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent {
@@ -2567,7 +2568,7 @@ void BSTValueEventSink_FaderMenuDisplayState_OnEventReceived();
 int BSTValueEventSink_FaderMenuDisplayState_ProcessEvent()
 {
     BSTValueEventSink_FaderMenuDisplayState_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_FaderMenuDisplayState_ProcessEvent
 
@@ -2578,7 +2579,7 @@ void BSTValueEventSink_PlayerActivatePickRefEvent_OnEventReceived();
 int BSTValueEventSink_PlayerActivatePickRefEvent_ProcessEvent()
 {
     BSTValueEventSink_PlayerActivatePickRefEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_PlayerActivatePickRefEvent_ProcessEvent
 
@@ -2589,7 +2590,7 @@ void BSTValueEventSink_PlayerAutoAimActorEvent_OnEventReceived();
 int BSTValueEventSink_PlayerAutoAimActorEvent_ProcessEvent()
 {
     BSTValueEventSink_PlayerAutoAimActorEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_PlayerAutoAimActorEvent_ProcessEvent
 
@@ -2600,7 +2601,7 @@ void BSTValueEventSink_VATSCommandTargetEvent_OnEventReceived();
 int BSTValueEventSink_VATSCommandTargetEvent_ProcessEvent()
 {
     BSTValueEventSink_VATSCommandTargetEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_VATSCommandTargetEvent_ProcessEvent
 
@@ -2697,7 +2698,7 @@ uint32_t BSTValueEventSource_ConditionBoyEvent_ProcessEvent(PackedValueSourceFie
     } else {
         ValueEventReceiver<ConditionBoyEvent>::Send(requester, BSTValueEvent<ConditionBoyEvent>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ConditionBoyEvent_ProcessEvent
 
@@ -2785,7 +2786,7 @@ uint32_t BSTValueEventSource_PlayerAmmoCountEvent_ProcessEvent(PackedValueSource
     } else {
         ValueEventReceiver<PlayerAmmoCountEvent>::Send(requester, BSTValueEvent<PlayerAmmoCountEvent>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_ProcessEvent
 

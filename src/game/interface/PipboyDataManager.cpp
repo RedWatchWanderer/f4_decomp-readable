@@ -514,7 +514,7 @@ void BSTEventSource_PipboyValueChangedEvent_RegisterSink(uint8_t* field);
 
 void PipboyDataManager::RegisterSink(uint64_t rSink, int aeGroup)
 {
-    if (aeGroup < 0xb)
+    if (aeGroup < ::PipboyDataManager::DATA_GROUP_COUNT)
         BSTEventSource_PipboyValueChangedEvent_RegisterSink(&unknowncc0[aeGroup]->unknown008);
 }
 }   // namespace ns_PipboyDataManager_RegisterSink
@@ -538,7 +538,7 @@ void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(uint8_t* field);
 
 void PipboyDataManager::UnregisterSink(uint64_t rSink, int aeGroup)
 {
-    if (aeGroup < 0xb)
+    if (aeGroup < ::PipboyDataManager::DATA_GROUP_COUNT)
         BSTEventSource_PipboyValueChangedEvent_UnregisterSink(&unknowncc0[aeGroup]->unknown008);
 }
 }   // namespace ns_PipboyDataManager_UnregisterSink

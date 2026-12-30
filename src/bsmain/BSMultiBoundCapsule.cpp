@@ -229,7 +229,7 @@ class BSMultiBoundCapsule;
 
 int BSMultiBoundCapsule_CheckBound_NiBound(const BSMultiBoundCapsule*)
 {
-    return 0;
+    return BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 }   // namespace ns_BSMultiBoundCapsule_CheckBound_NiBound
 

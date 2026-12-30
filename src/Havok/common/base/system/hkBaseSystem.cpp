@@ -200,7 +200,7 @@ hkResult* hkBaseSystem_quit(hkResult* __restrict result)  // src: PC_PDB_2019 0x
 {
     result->m_enum = 0;
     if (hkBaseSystemIsInitialized) {
-        hkReferencedObject_setLockMode(0);
+        hkReferencedObject_setLockMode(hkReferencedObject::LOCK_MODE_NONE);
         hkBaseSystem_quitSingletons();
         if (hkSocket_s_platformNetInitialized) {
             void (*quitFunc)(void) = hkSocket_s_platformNetQuit;

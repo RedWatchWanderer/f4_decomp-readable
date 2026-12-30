@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c59fc0
 namespace ns_DarknessEffect_lambda_3917b636_operator_call {
@@ -388,7 +389,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_darknessRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(darknessRegistrar, 13, DarknessEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(darknessRegistrar, EffectArchetypes::DARKNESS, DarknessEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 
 // @f4 0x142a953b0

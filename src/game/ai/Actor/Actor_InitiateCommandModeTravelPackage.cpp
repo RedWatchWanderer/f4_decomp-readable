@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "shared/BGSPackageDataList.h"
 #include "types/ActorMover.h"
+#include "enums/PACK_INTERRUPT_LOCATION.h"
+#include "enums/PACK_INTERRUPT_TARGET.h"
 
 typedef int COMMAND_TYPE;
 
@@ -144,7 +146,7 @@ void Actor_InitiateCommandModeTravelPackage(Actor* self, TESObjectREFR* apRef, C
                 hRemap.iBits = BSUntypedPointerHandle_21_5_hNull;
             else
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&hRemap, apRef);
-            BGSPackageDataList_RemapInterruptData(pEntry, 5, 5, &hRemap);
+            BGSPackageDataList_RemapInterruptData(pEntry, PIT_COMMAND_TRAVEL_DESTINATION, PIL_COMMAND_TRAVEL_DESTINATION, &hRemap);
         }
 
         {

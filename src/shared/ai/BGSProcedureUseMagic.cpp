@@ -38,6 +38,8 @@
 #include "types/CustomActorPackageData.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "AIProcess.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x14070b820
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -749,7 +751,7 @@ int BGSProcedureUseMagicExecState::ProcessEvent(const TESSpellCastEvent& arEvt, 
             state = 5;
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BGSProcedureUseMagicExecState_ProcessEvent
 
@@ -1594,7 +1596,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* object);
 
 int BGSProcedureUseMagic_lambda_17cffbbd_operator_call(void** object) {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*object);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureUseMagic_lambda_17cffbbd_operator_call
 
@@ -1607,7 +1609,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureUseMagic_lambda_150b65a1_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureUseMagic_lambda_150b65a1_operator_call
 
@@ -1898,7 +1900,7 @@ int BGSProcedureUseMagic_lambda_51d412c5_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureUseMagic_lambda_51d412c5_operator_call
 
@@ -1910,7 +1912,7 @@ int BGSProcedureUseMagic_lambda_e9235cfd_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureUseMagic_lambda_e9235cfd_operator_call
 
@@ -1931,7 +1933,7 @@ int BGSProcedureUseMagic_lambda_2d018915_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureUseMagic_lambda_2d018915_operator_call
 
@@ -2094,7 +2096,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

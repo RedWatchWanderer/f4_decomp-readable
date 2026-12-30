@@ -1,4 +1,5 @@
 #include "Setting.h"
+#include "enums/WARNING_TYPES.h"
 
 class BSTimer;
 class IMessageBoxCallback;
@@ -71,7 +72,7 @@ int MessageBoxA(const char *apText, const char *apCaption, unsigned int aiType)
             pBtn2 = pNoText.uValue.str;
         }
         if (cType != 0 && cType != 2) {
-            MessageMenuManager_Create(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, apText, NewMessageMenuCallback(), 0, pBtn1, pBtn2, pBtn3, 0, false);
+            MessageMenuManager_Create(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, apText, NewMessageMenuCallback(), WARN_DEFAULT, pBtn1, pBtn2, pBtn3, 0, false);
         } else if (BSGraphics_gRenderer_Data_bInitialized && BSGraphics_gRenderer_Data_bAppFullScreen) {
             switch (cType) {
             case 2:

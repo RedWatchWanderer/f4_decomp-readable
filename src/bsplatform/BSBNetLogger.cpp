@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "shared/SettingLifetime.h"
 #include "types/BSLog.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x1425c3190
 namespace ns_BSPlatform_BSBNetLogger_GetCurrentTimestamp {
@@ -371,7 +372,7 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, BNetR
 {
 	if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->loggingEnabled)
 		return;
-	if (reinterpret_cast<const BSBNetEnvironment*>(BSTSingletonSDMBase_pinstanceS_BSPlatform->envStorage)->QMinHttpResonseStatusToLog() >= 0 && (aeResult == 0x6b || aeResult == 0xf || aeResult == 0x78))
+	if (reinterpret_cast<const BSBNetEnvironment*>(BSTSingletonSDMBase_pinstanceS_BSPlatform->envStorage)->QMinHttpResonseStatusToLog() >= 0 && (aeResult == ::BSPlatform::BNET_ACCOUNT_NOT_LINKED || aeResult == ::BSPlatform::BNET_CANCELLED || aeResult == ::BSPlatform::BNET_BEAM_EMAIL_ADDRESS_ALREADY_TAKEN))
 		return;
 	int requestType = 0;
 	const char* url = 0;
@@ -407,7 +408,7 @@ extern "C" bool BSPlatform_BSBNetLogger_ShouldLogBNetResult(uint32_t aeResult)
 {
     int32_t result = BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSPlatform) + 0x10);
     if (result >= 0) {
-        if (aeResult == 0xF || aeResult == 0x6B || aeResult == 0x78) {
+        if (aeResult == BSPlatform::BNET_CANCELLED || aeResult == BSPlatform::BNET_ACCOUNT_NOT_LINKED || aeResult == BSPlatform::BNET_BEAM_EMAIL_ADDRESS_ALREADY_TAKEN) {
             return false;
         }
     }
@@ -457,15 +458,15 @@ void BSPlatform_LogErrorToBNet(const BSErrorLogInfo &aErrorInfo, const char *apL
   __int64 timestamp =
       aErrorInfo.iOperationTimestamp ? aErrorInfo.iOperationTimestamp : _Xtime_get_ticks() / 10000;
   switch (aErrorInfo.eErrorType) {
-  case 1:
-  case 2:
-  case 3:
+  case BSPlatform::BdkInternal:
+  case BSPlatform::BdkAuth:
+  case BSPlatform::BdkStandardHttp:
     BSsprintf_char_uint64(szBuffer, sizeof(szBuffer),
                   "%u.%u.%I64i.%u.%d.%d.%u.%u.%I64u.%I64i", 1u, aErrorInfo.eErrorType,
                   aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.result, aErrorInfo.detail,
                   aErrorInfo.service, aErrorInfo.eBdkResult, aErrorInfo.uBdkOperationId, timestamp);
     break;
-  case 99:
+  case BSPlatform::ClientSpecific:
     BSsprintf_char_uint64(szBuffer, sizeof(szBuffer),
                   "%u.%u.%I64i.%u.%I64u.%I64u.%I64u.%I64u.%I64u.%I64i", 1u,
                   aErrorInfo.eErrorType, aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.parameters[0],

@@ -29,6 +29,7 @@
 #include "types/BSLightingShaderProperty.h"
 #include "NiPoint2.h"
 #include "types/BSLightingShaderMaterialBase.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x14289ccf0
 namespace ns_BSLightingShader_ctor {
@@ -339,8 +340,8 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
     bool ready = BSShader_BeginTechnique(pass, vertexShader, 0, 0, pixelShader);
     if (ready) {
         pass->uiCurrentTechniqueID = technique;
-        ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 0);
-        ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
+        ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+        ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         WITH_STATE(SetFilterMode(0, 3))
         WITH_STATE(SetFilterMode(1, 3))
         WITH_STATE(SetFilterMode(2, 3))
@@ -380,8 +381,8 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
         }
         case 9:
         case 18:
-            BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0, 3, 1);
-            BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, 3, 1);
+            BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
+            BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
             BSLightingShader_TechniqueSetupConstantHighDetailRange(vertexGroup);
             break;
         }
@@ -660,11 +661,11 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* apMaterial)
 {
     ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup* vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, vertexLayout, 1);
+    ConstantGroup* vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, vertexLayout, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     MapSlot(vertex);
     ShaderBufferLayout* pixelLayout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup* pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, pixelLayout, 1);
+    ConstantGroup* pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, pixelLayout, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     MapSlot(pixel);
 
     bool bindBaseTextures = true;
@@ -726,7 +727,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* apMaterial)
         if ((GetFlags() & 0x3f00) == 0x1200) {
             if (NiTexture* texture = apMaterial->GetTexture(0xd0))
                 BSLightingShader_MaterialSetupTexture(15, texture, apMaterial, false);
-            BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 15, 3, 1);
+            BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 15, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
         }
         break;
     }

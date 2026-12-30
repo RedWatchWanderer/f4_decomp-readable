@@ -74,6 +74,8 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/bhkWorld.h"
 #include "types/BSLight.h"
+#include "enums/BIPED_OBJECT.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1401bd700
 namespace ns_BIPOBJECT_dtor {
@@ -3110,7 +3112,7 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority,
         BSModelDB_QueuedHandles_AddRequest(queued.operator->().ptr, path, &args);
     }
     InventoryHandle hitem(reference->GetHandle(),
-                          reference->GetEquippedObject(i, 0).object);
+                          reference->GetEquippedObject(i, NO_FORM).object);
     const BGSInventoryItem *item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id);
     if (item) {
       FindEquippedExtraDataFunctor findExtra = {0, 0, 0x35};
@@ -5793,8 +5795,8 @@ void BipedAnim::InitHavok(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRef
         bool bWeapon = false;
         switch (aeBipedObject)
         {
-        case 32: case 33: case 34: case 35: case 36: case 37: case 38: case 39:
-        case 41: case 42: case 43:
+        case BO_WEAPON_HAND: case BO_WEAPON_SWORD: case BO_WEAPON_DAGGER: case BO_WEAPON_AXE: case BO_WEAPON_MACE: case BO_WEAPON_TWO_HAND_MELEE: case BO_WEAPON_BOW: case BO_WEAPON_STAFF:
+        case BO_WEAPON_GUN: case BO_WEAPON_GRENADE: case BO_WEAPON_MINE:
             bWeapon = true;
             break;
         default:
@@ -6680,7 +6682,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
     apNode->m_kChildren.UpdateSize();
 
     Actor* pActor = spactorRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
-    if (aeBipedObject != -1 && object[aeBipedObject].pPartModel && (object[aeBipedObject].pPartModel->ucFlags & 1) && pActor)
+    if (aeBipedObject != BO_NONE && object[aeBipedObject].pPartModel && (object[aeBipedObject].pPartModel->ucFlags & 1) && pActor)
     {
         NiPointer<NiNode> spfaceBones;
         LoadFaceBonesModel(aeBipedObject, spfaceBones);
@@ -6706,7 +6708,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
     }
 
     NiNode* pSkeleton = pRoot;
-    const char* pName = (aeBipedObject != -1 && object[aeBipedObject].pPartModel) ? object[aeBipedObject].pPartModel->GetModel() : str_empty;
+    const char* pName = (aeBipedObject != BO_NONE && object[aeBipedObject].pPartModel) ? object[aeBipedObject].pPartModel->GetModel() : str_empty;
     NiTransform actorTransf;
     actorTransf.m_fScale = real_3f800000;
     spactorRef->GetTransform(actorTransf);
@@ -6813,7 +6815,7 @@ int Object::BipedAnim_lambda_46f8217d_operator_call(Ref* apGeom)
     {
         NiObjectNET_SetName_2(apGeom, StripFaceBonesName(apGeom->name));
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_46f8217d_operator_call
 
@@ -6836,7 +6838,7 @@ int BipedAnim_lambda_46f8217d_helper_func_cdecl(BSGeometry* apGeom)
     {
         NiObjectNET_SetName_2(apGeom, StripFaceBonesName(apGeom->name));
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_46f8217d_helper_func_cdecl
 

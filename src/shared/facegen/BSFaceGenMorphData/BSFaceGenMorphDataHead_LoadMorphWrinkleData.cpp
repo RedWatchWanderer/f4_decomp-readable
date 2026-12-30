@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "shared/NiTObjectArray.h"
+#include "enums/ENUM_LOD_MULT.h"
 
 class ScrapHeap {
 public:
@@ -235,7 +236,7 @@ void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char
         if (BSTSingletonSDMBase_pinstanceS_BSModelDB->ExistsIn(id)) {
             NiPointer<NiNode> pn;
             BSModelDB::DBTraits::ArgsType args;
-            args.eLODFadeMult = 0;
+            args.eLODFadeMult = LOD_MULT_NONE;
             args.uiLoadLevel = 3;
             args.bPrepareAfterLoad = false;
             args.bFaceGenModel = false;

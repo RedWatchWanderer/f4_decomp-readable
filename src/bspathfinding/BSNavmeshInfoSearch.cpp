@@ -16,6 +16,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingDoor.h"
 #include "types/ScrapHeap.h"
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x1424fba90
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -910,7 +911,7 @@ bool AStarSearch_Search_BSNavmeshInfo(WaitContext* self, void* aReturnArray, voi
     AStarSearch_BuildPathStart_BSNavmeshInfo(self);
     for (;;)
     {
-        if (self->active == 0)
+        if (self->active == NVAPI_INACTIVE)
             break;
         if (self->timeout != 0 && BSPrecisionTimer_GetTimer() - self->startTime > self->timeout)
             break;
@@ -927,7 +928,7 @@ bool AStarSearch_Search_BSNavmeshInfo(WaitContext* self, void* aReturnArray, voi
         item = self->pending;
         flag = false;
 common:
-        if (item != nullptr && self->active == 0)
+        if (item != nullptr && self->active == NVAPI_INACTIVE)
             AStarSearch_GetPathToNode_BSNavmeshInfo(self, item, aReturnArray, aReturnLinkArray);
         return flag;
     }

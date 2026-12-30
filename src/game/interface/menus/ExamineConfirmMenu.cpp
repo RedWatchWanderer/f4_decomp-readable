@@ -23,6 +23,8 @@
 #include "types/IUIMessageData.h"
 #include "types/HUDModeType.h"
 #include "types/ExamineConfirmMenu.h"
+#include "enums/BSContainer.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b14ba0
 namespace ns_ExamineConfirmMenu_InitData_ctor {
@@ -323,7 +325,7 @@ void ExamineConfirmMenu_Call(ExamineConfirmMenu* unused, Params* params)
 
     BSFixedString* manager = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     BSFixedString* name = InterfaceStrings_QExamineConfirmMenu();
-    UIMessageQueue_AddMessage(manager, name, 3);
+    UIMessageQueue_AddMessage(manager, name, UIMT_HIDE);
 }
 }   // namespace ns_ExamineConfirmMenu_Call
 
@@ -887,7 +889,7 @@ extern "C" __int64 ExamineConfirmMenu_lambda_880ec738_operator_call(ExamineForm*
         std::atomic_signal_fence(std::memory_order_seq_cst);
         cur = t3 + 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_880ec738_operator_call
 

@@ -13,6 +13,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "shared/NiColorA.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x14288bc50
 namespace ns_BSWaterShader_ctor {
@@ -580,7 +581,7 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial *apMaterial) {
         vertexOnly = true;
     WaterLayout *layout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup &vertex = *BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 1);
+    ConstantGroup &vertex = *BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     if (vertex.buffer) {
         MappedResource mapped;
         BSGraphics_pContext->methods->Map(BSGraphics_pContext, vertex.buffer, 0, 4, 0, &mapped);
@@ -588,7 +589,7 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial *apMaterial) {
     }
     ConstantGroup *pixel = 0;
     if (usePixel)
-        pixel = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 1);
+        pixel = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     if (!vertexOnly) {
         if (mode != 12) {
             copyConstant(vertex, BSShader_pCurrentVertexShader->offsets[20], water.textureParameters[0]);

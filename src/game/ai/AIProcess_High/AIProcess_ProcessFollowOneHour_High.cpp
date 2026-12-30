@@ -6,6 +6,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "types/ActorPackageData.h"
+#include "enums/DETECTION_PRIORITY.h"
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
 
 class TESObjectCELL;
@@ -198,7 +199,7 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) 
             if (running) {
                 TESObjectCELL* cell = apActor->pParentCell;
                 if (running->TestFlag(9) && running->TestFlag(0) && cell &&
-                    TESObjectCELL_IsActorCellOwner(cell, apActor) && targetActor && Actor_RequestLOS(apActor, targetActor, 3))
+                    TESObjectCELL_IsActorCellOwner(cell, apActor) && targetActor && Actor_RequestLOS(apActor, targetActor, DETECTION_PRIORITY_NORMAL))
                     return false;
             }
         }

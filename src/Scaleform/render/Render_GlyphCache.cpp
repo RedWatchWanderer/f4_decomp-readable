@@ -15,6 +15,7 @@
 #include "shared/TargetStruct.h"
 #include "shared/HandleManager.h"
 #include "shared/VirtualObject.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x14242ff30
 namespace ns_Scaleform_HashSetBase_GetAlt_VectorGlyphShape {
@@ -3942,20 +3943,20 @@ void* GlyphCache::GetFill(int type, uint32_t textureId)
 {
     switch (type)
     {
-    case 0: return unk12a0;
-    case 1: return unk12a0;
-    case 2: return items[textureId].unk00;
-    case 3: return items[textureId].unk00;
-    case 4: return items[textureId].unk00;
-    case 5: return 0;
-    case 6: return 0;
-    case 7: return 0;
-    case 8: return unk12a0;
-    case 9: return unk12a0;
-    case 10: return unk12a0;
-    case 11: return unk12a8;
-    case 12: return unk12a0;
-    case 13: return unk12a0;
+    case Scaleform::Render::TextLayer_Background: return unk12a0;
+    case Scaleform::Render::TextLayer_Selection: return unk12a0;
+    case Scaleform::Render::TextLayer_Shadow: return items[textureId].unk00;
+    case Scaleform::Render::TextLayer_ShadowText: return items[textureId].unk00;
+    case Scaleform::Render::TextLayer_RasterText: return items[textureId].unk00;
+    case Scaleform::Render::TextLayer_PackedText: return 0;
+    case Scaleform::Render::TextLayer_PackedDFAText: return 0;
+    case Scaleform::Render::TextLayer_Images: return 0;
+    case Scaleform::Render::TextLayer_Shapes: return unk12a0;
+    case Scaleform::Render::TextLayer_Underline: return unk12a0;
+    case Scaleform::Render::TextLayer_Cursor: return unk12a0;
+    case Scaleform::Render::TextLayer_Mask: return unk12a8;
+    case Scaleform::Render::TextLayer_Shapes_Masked: return unk12a0;
+    case Scaleform::Render::TextLayer_Underline_Masked: return unk12a0;
     default: return 0;
     }
 }

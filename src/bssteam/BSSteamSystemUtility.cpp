@@ -6,6 +6,7 @@
 #include "types/GameOverlayActivated_t.h"
 #include "types/ISteamApps.h"
 #include "types/BSSystemUtility.h"
+#include "enums/EResult.h"
 
 // @f4 0x1414816b0
 namespace ns_BSSteamSystemUtility_ctor {
@@ -200,7 +201,7 @@ void BSSteamSystemUtility::OnUserAuthenticated(EncryptedAppTicketResponse_t* pPa
 {
     if (bSteamInitialized && SteamUser())
     {
-        if (!aIOFailure && pParam && pParam->m_eResult == 1)
+        if (!aIOFailure && pParam && pParam->m_eResult == k_EResultOK)
             SteamUser()->GetEncryptedAppTicket(UserAuthID, 0x104, &UserAuthIDSize);
         if (pAuthCallback)
             pAuthCallback(0);

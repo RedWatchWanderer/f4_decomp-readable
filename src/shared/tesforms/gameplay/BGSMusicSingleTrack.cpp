@@ -19,6 +19,7 @@
 #include "shared/Less.h"
 #include "Setting.h"
 #include "BSSoundHandle.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1404b8df0
 extern int uiSingleClassKey;
@@ -28,7 +29,7 @@ int BGSMusicSingleTrack_GetTrackTypeS()
 {
     if (uiSingleClassKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSingleClassKey, "BGSMusicSingleTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSingleClassKey, "BGSMusicSingleTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiSingleClassKey;
 }
@@ -1117,7 +1118,7 @@ int BGSMusicSingleTrack_GetType()
 {
     if (uiSingleClassKey == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSingleClassKey, "BGSMusicSingleTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSingleClassKey, "BGSMusicSingleTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return uiSingleClassKey;
 }
@@ -1328,7 +1329,7 @@ int atexit_atonexit(void* function);
 // Registers a creator with the factory manager during static initialisation.
 int init_registerBGSMusicSingleTrackTrack() {
     if (uiSingleClassKey == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSingleClassKey, "BGSMusicSingleTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSingleClassKey, "BGSMusicSingleTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     {
         uint8_t result;

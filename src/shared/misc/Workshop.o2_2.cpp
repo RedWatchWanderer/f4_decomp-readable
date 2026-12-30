@@ -70,6 +70,9 @@
 #include "types/hkGeometry.h"
 #include "types/hknpClosestPointsQuery.h"
 #include "types/hkRefCountedProperties.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1402451d0
 namespace ns_BSTArray_BSTEventSink_PickRefUpdateEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2106,7 +2109,7 @@ void Workshop::RequestScrapCallback::OnAccept() {
   }
   BSFixedString strItemScrapped;
   BSFixedString_ctor_char(&strItemScrapped, "ItemScrapped");
-  BSUIMessageData_SendUIStringMessage(InterfaceStrings_QWorkshopMenu(), 6, strItemScrapped);
+  BSUIMessageData_SendUIStringMessage(InterfaceStrings_QWorkshopMenu(), UIMT_USER_EVENT, strItemScrapped);
   UIUtils_PlayMenuSound_char("UIWorkshopModeItemScrapGeneric");
   if (Workshop_bActiveEdit) {
     Workshop_CurrentPlacementItemData.Clear();
@@ -2142,7 +2145,7 @@ extern "C" int Workshop_MainStatusHandler_ProcessEvent(void* self, uint32_t* arE
         Workshop_ppAssignmentCategoryActorValueFormsA_2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x368);
         Workshop_InitItemRecipeMaps();
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_Workshop_MainStatusHandler_ProcessEvent
 
@@ -2244,20 +2247,20 @@ uint32_t Workshop_WorkshopReferenceEventSink_ProcessEvent_TESHarvestEvent(uint64
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arEvt + 0x8);
     if (value1 == 0) {
-        return 0;
+        return Continue;
     }
     const uint64_t value2 = Workshop_WorkshopItemKeyword_pForm;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x100);
     const uint64_t callResult1 = ExtraDataList_GetLinkedRef(value3, value2, 1);
     if (callResult1 == 0) {
-        return 0;
+        return Continue;
     }
     const uint8_t value5 = Workshop_bEnabled;
     if (value5 == 0) {
-        return 0;
+        return Continue;
     }
     VatsEffectControl_Disable(1);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_Workshop_WorkshopReferenceEventSink_ProcessEvent_TESHarvestEvent
 
@@ -9093,7 +9096,7 @@ extern "C" int32_t std_Func_impl_Do_call_lambda_e0e04721(void* self, uint32_t* _
                 real_bf800000);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_e0e04721
 

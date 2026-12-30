@@ -18,6 +18,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSSoundOutput.h"
 #include "types/TESTopic.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402c0c20
 namespace ns_BGSSceneActionConversationBase_lambda_3917b636_operator_call {
@@ -652,7 +653,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSSceneActionConversationBase_lambda_87720bd8_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_87720bd8_operator_call
 
@@ -783,7 +784,7 @@ int CollectMatchingFormType_1402c1850(FormTypeCollector1402c1850* collector, con
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_85403fa4_operator_call
 
@@ -795,7 +796,7 @@ int BGSSceneActionConversationBase_lambda_b6757e35_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_b6757e35_operator_call
 
@@ -816,7 +817,7 @@ int BGSSceneActionConversationBase_lambda_e518e282_operator_call(TypeMatcher* ma
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_e518e282_operator_call
 

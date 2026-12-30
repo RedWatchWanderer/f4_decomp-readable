@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "MemoryManager.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142895fe0
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -146,21 +147,21 @@ void ImageSpaceEffectPipboyScreen::Setup(ImageSpaceManager *apManager,
                                          ImageSpaceEffectParam *) {
   SetEffectCount(1);
   NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&pTextures, 4);
-  ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, 0);
+  ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ImageSpaceTexture *ptex = pTextures.data[2];
   NiPointer<NiTexture> texture;
   BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyScan.dds", true, texture,
                 false, false, false);
   spScanlineTexture = texture;
   ImageSpaceTexture_SetTexture(ptex, spScanlineTexture.ptr);
-  ImageSpaceTexture_SetClampMode(ptex, 3);
-  ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, 0);
+  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
+  ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ptex = pTextures.data[3];
   BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyVScan.dds", true, texture,
                 false, false, false);
   spVScanTexture = texture;
   ImageSpaceTexture_SetTexture(ptex, spVScanTexture.ptr);
-  ImageSpaceTexture_SetClampMode(ptex, 0);
+  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 
   ImageSpaceShaderParam *param = new ImageSpaceShaderParam;
   ImageSpaceShader *shader =
@@ -169,7 +170,7 @@ void ImageSpaceEffectPipboyScreen::Setup(ImageSpaceManager *apManager,
   shader->bEffectFlag = false;
   ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
   pEffectParamList.SetAt(0, param);
-  ImageSpaceEffect_SetEffectInputs_3(this, 0, 1, 2, 3, 1, 2, 2);
+  ImageSpaceEffect_SetEffectInputs_3(this, 0, 1, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_TRILERP);
   ImageSpaceEffect_SetEffect(this, 0, shader, param, 0);
 }
 

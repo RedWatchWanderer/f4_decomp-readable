@@ -67,6 +67,8 @@
 #include "types/AutoSetCurrentCombatBehaviorThread.h"
 #include "types/CombatBehaviorContextGun.h"
 #include "types/CombatState.h"
+#include "enums/BSContainer.h"
+#include "enums/GUN_STATE.h"
 
 // @f4 0x14088e2e0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -317,7 +319,7 @@ void CombatBehaviorContextGun::Exit()
 
     if (current != nullptr && (unsigned)(((current->actorState.actionFlags >> 11) & 7) - 2) > 3 &&
         ((((current->actorState.actionFlags >> 14) & 0xF) - 6) & 0xFFFFFFFDu) == 0)
-        Actor_ChangeGunState(current, 0);
+        Actor_ChangeGunState(current, GUN_STATE_NONE);
 
     if (heldActor != nullptr)
     {
@@ -2907,9 +2909,9 @@ int32_t ConditionInput::CombatBehaviorRangedGun_lambda_f4ba842c_operator_call(co
         const size_t argumentType = argument->type;
         const bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[conditionType][argumentType](arShape, argument);
         if (result == (arShape->flags & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_f4ba842c_operator_call
 
@@ -2937,9 +2939,9 @@ uint32_t CombatBehaviorRangedGun_lambda_1e35682c_operator_call(NodeRef* a_this, 
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_1e35682c_operator_call
 
@@ -2974,10 +2976,10 @@ uint32_t CombatBehaviorRangedGun_lambda_7324678f_operator_call(CollisionPairQuer
 {
     if (arShape->flags & 0x80) {
         if (Handle(arShape, query->other) != (arShape->flags & 1)) {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_7324678f_operator_call
 
@@ -7011,7 +7013,7 @@ void CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextGun(Context
         ? static_cast<uint64_t>(pcontextPtr.uiPosition) + *reinterpret_cast<const uint64_t*>(pcontextPtr.pStack)
         : 0);
 
-    if (apThread->eStatus != 1)
+    if (apThread->eStatus != ::CombatBehaviorThread::FAILED)
         CombatBehaviorThread_Descend_uint(apThread, 0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextGun

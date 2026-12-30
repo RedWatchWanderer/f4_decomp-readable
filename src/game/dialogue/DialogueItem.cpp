@@ -18,6 +18,7 @@
 #include "types/TESTopic.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/DialogueResponse.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140ca07d0
 namespace ns_DialogueItem_ctor {
@@ -1084,7 +1085,7 @@ uint32_t BSContainer_ArrayElementDeleter_DialogueResponse_operator_call(char* se
         }
         MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_DialogueResponse_operator_call
 

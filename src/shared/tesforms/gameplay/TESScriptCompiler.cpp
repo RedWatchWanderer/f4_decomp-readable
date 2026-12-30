@@ -48,6 +48,11 @@
 #include "SCRIPT_PARAMETER.h"
 #include "types/SCRIPT_FUNCTION.h"
 #include "types/ScriptCompiler.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "enums/COMPILER_NAME.h"
+#include "enums/SCRIPT_ERROR.h"
+#include "enums/SCRIPT_OUTPUT.h"
 
 // @f4 0x1404e7250
 namespace ns_TESScriptCompiler_lambda_3917b636_operator_call {
@@ -530,7 +535,7 @@ uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t
     compileData.eCompilerIndex = index;
     compileData.bIsPartialScript = 1;
     compileData.pCurrentScript = saved;
-    if (index != 1)
+    if (index != SYSTEM_WINDOW_COMPILER)
     {
         uint64_t vtable = *(uint64_t*)saved;
         if ((((int(*)(void*))((void**)vtable)[0x1c8 / 8])(saved)) != 0)
@@ -1860,7 +1865,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     return false;
                 }
                 uint32_t statHash = 0;
-                BSCRC32_GenerateCRC_char_ForceCaseMode(&statHash, BSFixedString_QString(&currFixedString), 0, 0);
+                BSCRC32_GenerateCRC_char_ForceCaseMode(&statHash, BSFixedString_QString(&currFixedString), BSCRC32::FORCE_CASE_NONE, 0);
                 *reinterpret_cast<uint32_t*>(&line->output[line->uiOutputSize]) = statHash;
                 line->uiOutputSize += 4;
                 BSFixedString_dtor(&currFixedString);
@@ -2177,7 +2182,7 @@ void ScriptCompiler::ScriptError(ScriptCompileData* apCompileData, const char* t
     const char* name = scriptName ? scriptName : str_empty;
     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&cErrorMessage, str_SCRIPTS_Script_s_line_u_s, name, apCompileData->uiLastLineNumber, buffer);
 
-    if (apCompileData->eCompilerIndex == 1)
+    if (apCompileData->eCompilerIndex == SYSTEM_WINDOW_COMPILER)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, buffer);
 
     char* data = cErrorMessage.data;
@@ -2259,7 +2264,7 @@ bool ScriptCompiler_Compile(Context* context, Script* apScript, ScriptCompileDat
     if (apCompileData->input) {
         while (ScriptCompiler_GetNextExpression(context, apCompileData) != 0xffff) {
         }
-        if (apCompileData->eLastError > 0)
+        if (apCompileData->eLastError > ERROR_SCRIPT_NOERROR)
             return false;
         apCompileData->uiLastLineNumber = 0;
         if (!apCompileData->bIsPartialScript) {
@@ -2481,7 +2486,7 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
 
     line->uiRefObjectIndex = currentWord.uiRefObjectIndex;
     bool bIsFunctionCode = currentWord.cVariableType == 0x58; // tested again for the not-found branch below
-    if (bIsFunctionCode && (uint32_t)currentWord.eFunctionCode - 0x100 <= 0x208 && apCompileData->eCompilerIndex != 1)
+    if (bIsFunctionCode && (uint32_t)currentWord.eFunctionCode - 0x100 <= 0x208 && apCompileData->eCompilerIndex != SYSTEM_WINDOW_COMPILER)
     {
         char cleanedLine[512];
         CleanText(cleanedLine, currentWord.pText);
@@ -2505,7 +2510,7 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
     memmove_s(pLine, 0x200, line->pLine + line->uiOffset, line->uiSize + 1);
     apCompileData->uiLastLineNumber = line->uiLineNumber;
 
-    if (line->sExpression == 0x1d)
+    if (line->sExpression == FLOW_SCRIPTNAME)
     {
         uint32_t uiOffset = 0;
         SCRIPT_WORD scriptWord;
@@ -2523,7 +2528,7 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
         }
     }
 
-    if ((line->sExpression == 0x16 || line->sExpression == 0x18) && pLine[0] == 0)
+    if ((line->sExpression == FLOW_IF || line->sExpression == FLOW_ELSEIF) && pLine[0] == 0)
     {
         ScriptError(apCompileData, str_Syntax_Error_No_condition_specified_for);
         apCompileData->eLastError = (SCRIPT_ERROR)6;
@@ -3705,7 +3710,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -3810,9 +3815,9 @@ unsigned int FindMovementIdleEnumHelper_operator_call_CurrentState(Object* apThi
 	apThis->u8 = arFromState->u0;
 	unsigned int v1 = arFromState->u4;
 	apThis->uc = v1;
-	return 0;
+	return BSContainer::Stop;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_FindMovementIdleEnumHelper_operator_call_CurrentState
 
@@ -3857,9 +3862,9 @@ unsigned int FindMovementIdleEnumHelper_operator_call_DesiredState(Object* apThi
 	apThis->u10 = arToState->u0;
 	unsigned int v1 = arToState->u4;
 	apThis->u14 = v1;
-	return 0;
+	return BSContainer::Stop;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_FindMovementIdleEnumHelper_operator_call_DesiredState
 

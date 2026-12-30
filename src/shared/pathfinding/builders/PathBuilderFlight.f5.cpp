@@ -27,6 +27,7 @@
 #include "BSPointerHandle.h"
 #include "OBJ_REFR.h"
 #include <DirectXMath.h>
+#include "enums/DEFAULT_OBJECT.h"
 
 // @f4 0x14079b500
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -679,7 +680,7 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
         aspRequest->Goal.fNormalizedSpeedAtGoal = 0.0f;
 
         BSScrapArray<ActionInfo> actionInfoA(8);
-        PathBuilderFlight_CollectActionInfo(0x4e, spref, actionInfoA, sptarget);
+        PathBuilderFlight_CollectActionInfo(DO_ACTION_FLY_STOP, spref, actionInfoA, sptarget);
 
         ScopedLocation destination(aspRequest->Goal.Location);
         if (aspRequest->SearchRadius == 0.0f || PathBuilderFlight_FindNavMeshLandingLocation(aspRequest, spref, fRadius, destination)) {

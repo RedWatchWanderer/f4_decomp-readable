@@ -30,6 +30,8 @@
 #include "types/BSCullingProcess.h"
 #include "types/MenuLight.h"
 #include "NiPoint2.h"
+#include "enums/INTERFACE_LIGHT_SCHEME.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1412b6090
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -154,7 +156,7 @@ void UI3DSceneManager_AttachChild(UI3DSceneManager* pManager, NiAVObject* apNewC
 
     if (foundChild != nullptr)
     {
-        BSShaderProperty_SetFlagRecurse(foundChild, 0x37, true, false, 0x40);
+        BSShaderProperty_SetFlagRecurse(foundChild, BSShaderProperty::BSSP_FLAG_MENU_SCREEN, true, false, BSShaderProperty::BSSP_FLAG_COUNT);
         BSShaderUtil_ClearRenderPasses(foundChild);
     }
 }
@@ -257,7 +259,7 @@ void UI3DSceneManager::DetachChild(BSGeometry* apDetachChild, int aeLightScheme)
 
     apDetachChild->UpdateShaderProperty();
 
-    if (aeLightScheme >= 1 && aeLightScheme <= 7) {
+    if (aeLightScheme >= ILS_INV_ITEMS && aeLightScheme <= ILS_LOCKPICK_MENU) {
         NiNode* object = objects[aeLightScheme];
         object->ApplyGeometry(apDetachChild);
     }

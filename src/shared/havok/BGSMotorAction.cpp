@@ -26,6 +26,7 @@
 #include "types/hknpActionManager.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "enums/BGSMotorAction.h"
 
 // @f4 0x1400599c0
 namespace ns_BGSMotorAction_Add {
@@ -215,7 +216,7 @@ int32_t BGSMotorAction_Remove(TESObjectREFR& arReference)
             return result;
         }
     }
-    return 5;
+    return BGSMotorAction::ERR_NOT_FOUND;
 }
 }   // namespace ns_BGSMotorAction_Remove
 

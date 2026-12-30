@@ -45,6 +45,7 @@
 #include "types/TESContainerChangedEvent.h"
 #include "types/TBO_InstanceData.h"
 #include "types/HolotapePlayEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141326980
 namespace ns_GameScript_InventoryEventHandler_ctor {
@@ -1970,7 +1971,7 @@ int BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(Context* co
     BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(&aspFilter->target->unk10, &indirect);
 
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call
 

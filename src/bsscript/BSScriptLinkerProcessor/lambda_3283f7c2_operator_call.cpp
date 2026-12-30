@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "enums/BSContainer.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
@@ -193,5 +194,5 @@ int BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(PropertyCheck *check, 
         check->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_d33580e7_vftable>(asName);
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }

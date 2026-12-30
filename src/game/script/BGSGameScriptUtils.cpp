@@ -38,6 +38,7 @@
 #include "types/BGSKeyword.h"
 #include "BSTArray_inst.h"
 #include "types/BGSLocation.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x141358bb0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -949,7 +950,7 @@ bool GameScript_DetectionLOSToTarget(Actor* apActorViewer, TESObjectREFR* apTarg
         if (targetActor)
         {
             arbPickPerformed = true;
-            return Actor_RequestLOS(apActorViewer, targetActor, 3);
+            return Actor_RequestLOS(apActorViewer, targetActor, DETECTION_PRIORITY_NORMAL);
         }
     }
     return false;

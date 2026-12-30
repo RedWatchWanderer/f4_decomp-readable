@@ -1841,11 +1841,11 @@ bool BSNavmesh::RemoveObstacle(unsigned aiUndoDataIndex, bool abUpdateState) {
   if (aiUndoDataIndex == Obstacles.size - 1) {
     BSNavmeshObstacleCutter cutter;
     switch (undo->eState) {
-    case 1:
+    case ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_ACTIVE:
       cutter.UndoNavmeshCut(*this, *undo, abUpdateState);
-    case 2:
+    case ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_UNDONE:
       cutter.ResetNavmesh(*this, *undo, abUpdateState);
-    case 3:
+    case ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_RESET:
       RemoveObstacleUndoData(aiUndoDataIndex);
     }
     return true;

@@ -29,6 +29,7 @@
 #include "types/ControlMap.h"
 #include "types/BSSystemFileStorage.h"
 #include "types/FileFinder.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b46840
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -6145,7 +6146,7 @@ int ManifestVisitor::CreationClubMenu_lambda_102b55c0_operator_call(const char* 
             *requested = true;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CreationClubMenu_lambda_102b55c0_operator_call
 

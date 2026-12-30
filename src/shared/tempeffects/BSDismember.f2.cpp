@@ -11,6 +11,7 @@
 #include "types/BSCloningProcess.h"
 #include "types/BSGeometrySegmentData.h"
 #include "types/DISMEMBERMENT_CREATION_DATA.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402af2d0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -317,7 +318,7 @@ int BSDismember_lambda_49bfad98_operator_call(ResultData* apArg1, SourceObj** ar
             *changed = 1;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_49bfad98_operator_call
 
@@ -392,6 +393,6 @@ int BSTArray_ForEach_lambda_49bfad98(Array* self, const Functor* functor)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_49bfad98

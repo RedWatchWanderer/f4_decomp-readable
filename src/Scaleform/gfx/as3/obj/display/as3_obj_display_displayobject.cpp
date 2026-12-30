@@ -13,6 +13,7 @@
 #include "shared/Container.h"
 #include "shared/RefCounted.h"
 #include "shared/ASStringNode.h"
+#include "enums/Scaleform_GFx_AS3.h"
 
 // @f4 0x14222d770
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_MakeClassTraits {
@@ -20826,7 +20827,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_AVM1Movie_ctor(AVM1Movie* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_AVM1Movie_vftable;
-    apArg1->TraitsType = 0x15;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_AVM1Movie;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_AVM1Movie_ctor
@@ -20849,7 +20850,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_ctor(AVM1Movie* apAr
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_vftable;
-    apArg1->TraitsType = 0x15;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_AVM1Movie;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_ctor
@@ -20931,7 +20932,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_Bitmap_ctor(Bitmap* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_Bitmap_vftable;
-    apArg1->TraitsType = 0x16;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Bitmap;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Bitmap_ctor
@@ -20954,7 +20955,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Bitmap_ctor(Bitmap* apArg1)
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_Bitmap_vftable;
-    apArg1->TraitsType = 0x16;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Bitmap;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_Bitmap_ctor
@@ -21274,7 +21275,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_DisplayObject_ctor(DisplayObject*
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_DisplayObject_vftable;
-    apArg1->TraitsType = 0x11;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_DisplayObject;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_DisplayObject_ctor
@@ -21478,7 +21479,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_DisplayObjectContainer_ctor(Displ
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_DisplayObjectContainer_vftable;
-    apArg1->TraitsType = 0x18;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_DisplayObjectContainer;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_DisplayObjectContainer_ctor
@@ -21501,7 +21502,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_DisplayObjectContainer_ctor(Di
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_DisplayObjectContainer_vftable;
-    apArg1->TraitsType = 0x18;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_DisplayObjectContainer;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_DisplayObjectContainer_ctor
@@ -22196,7 +22197,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_InteractiveObject_ctor(Interactiv
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_InteractiveObject_vftable;
-    apArg1->TraitsType = 0x12;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_InteractiveObject;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_InteractiveObject_ctor
@@ -22219,7 +22220,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_InteractiveObject_ctor(Interac
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_InteractiveObject_vftable;
-    apArg1->TraitsType = 0x12;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_InteractiveObject;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_InteractiveObject_ctor
@@ -22358,7 +22359,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_Loader_ctor(Loader* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_Loader_vftable;
-    apArg1->TraitsType = 0x1c;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Loader;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Loader_ctor
@@ -22381,7 +22382,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Loader_ctor(Loader* apArg1)
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_Loader_vftable;
-    apArg1->TraitsType = 0x1c;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Loader;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_Loader_ctor
@@ -22546,7 +22547,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_MorphShape_ctor(MorphShape* apArg
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_MorphShape_vftable;
-    apArg1->TraitsType = 0x14;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_MorphShape;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_MorphShape_ctor
@@ -22569,7 +22570,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_MorphShape_ctor(MorphShape* ap
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_MorphShape_vftable;
-    apArg1->TraitsType = 0x14;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_MorphShape;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_MorphShape_ctor
@@ -22612,7 +22613,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_MovieClip_ctor(MovieClip* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_MovieClip_vftable;
-    apArg1->TraitsType = 0x1a;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_MovieClip;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_MovieClip_ctor
@@ -22887,7 +22888,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_Shape_ctor(Shape* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_Shape_vftable;
-    apArg1->TraitsType = 0x11;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_DisplayObject;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Shape_ctor
@@ -22910,7 +22911,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Shape_ctor(Shape* apArg1)
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_Shape_vftable;
-    apArg1->TraitsType = 0x11;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_DisplayObject;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_Shape_ctor
@@ -22945,7 +22946,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_SimpleButton_ctor(SimpleButton* a
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_SimpleButton_vftable;
-    apArg1->TraitsType = 0x17;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_SimpleButton;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_SimpleButton_ctor
@@ -22968,7 +22969,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_SimpleButton_ctor(SimpleButton
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_SimpleButton_vftable;
-    apArg1->TraitsType = 0x17;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_SimpleButton;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_SimpleButton_ctor
@@ -23057,7 +23058,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_Sprite_ctor(Sprite* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_Sprite_vftable;
-    apArg1->TraitsType = 0x19;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Sprite;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Sprite_ctor
@@ -23080,7 +23081,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Sprite_ctor(Sprite* apArg1)
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_Sprite_vftable;
-    apArg1->TraitsType = 0x19;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Sprite;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_Sprite_ctor
@@ -23135,7 +23136,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_Stage_ctor(Stage* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_display_Stage_vftable;
-    apArg1->TraitsType = 0x1b;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Stage;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Stage_ctor
@@ -23178,7 +23179,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Stage_ctor(Stage* apArg1)
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_display_Stage_vftable;
-    apArg1->TraitsType = 0x1b;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Stage;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_Stage_ctor

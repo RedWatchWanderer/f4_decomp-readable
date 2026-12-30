@@ -25,6 +25,7 @@
 #include "types/TESDescription.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/BSFixedStringCS.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405583c0
 struct MaskResponder14b5 {
@@ -1124,7 +1125,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

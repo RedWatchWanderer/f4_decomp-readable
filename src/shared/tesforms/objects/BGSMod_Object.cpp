@@ -62,6 +62,7 @@
 #include "types/NiNode.h"
 #include "types/TESModel.h"
 #include "types/TESObjectCELL.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402f1550
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -200,7 +201,7 @@ uint32_t Callback::BGSMod_Object_lambda_8070c6ed_operator_call(void* a_key, Item
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Object_lambda_8070c6ed_operator_call
 
@@ -2203,7 +2204,7 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     localState1.value1 = apLooseMod;
     const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     localState1.value2 = arModA;
-    TESDataHandler_ForEachFormOfType_lambda_6a926313(value4, 0x90, reinterpret_cast<uintptr_t>(&localState1));
+    TESDataHandler_ForEachFormOfType_lambda_6a926313(value4, OMOD_ID, reinterpret_cast<uintptr_t>(&localState1));
     return;
 }
 
@@ -3464,7 +3465,7 @@ int BGSMod_Object_lambda_8f9b1b20_operator_call(Holder* holder, void* aspParent)
     context[1] = &result;
     result = 0;
     BSVisit_TraverseScenegraphNodes_lambda_81b9bb63(holder->value, context);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Object_lambda_8f9b1b20_operator_call
 
@@ -3617,7 +3618,7 @@ int BGSMod_Object_lambda_4f955614_operator_call(Holder* holder, void* apParent)
     context[1] = &result;
     result = 0;
     BSVisit_TraverseScenegraphNodes_lambda_81b9bb63(holder->value, context);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMod_Object_lambda_4f955614_operator_call
 
@@ -3839,7 +3840,7 @@ int BSTArray_ForEach_lambda_4f955614(ItemArray* list, void** functor)
         VisitArgs args = { it, &stop };
         BSVisit_TraverseScenegraphNodes_lambda_81b9bb63(*functor, &args);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_4f955614
 
@@ -4110,7 +4111,7 @@ void Array::BGSTypedKeywordValueArray_4_ForEachKeyword_lambda_5b313343(Ctx* aFun
 {
     for (uint32_t i = 0; i < size; ++i)
     {
-        Form* form = BGSKeyword_GetTypedKeywordByIndex(4, data[i]);
+        Form* form = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::InstantiationFilter, data[i]);
         if (form && form->IsBit15())
         {
             if (INSTANCE_FILTER_GetKeywordChance(aFunc->actor, form) == 0)
@@ -5728,7 +5729,7 @@ extern "C" uint32_t BGSTypedKeywordValueArray_2_FindKeyword(Cls* self, void* apK
     if (self->size > i) {
         do {
             uint16_t id = self->data[i];
-            if (BGSKeyword_GetTypedKeywordByIndex(2, id) == apKeyword) {
+            if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, id) == apKeyword) {
                 idx = i;
                 i = self->size;
             }
@@ -5755,7 +5756,7 @@ extern "C" uint32_t BGSTypedKeywordValueArray_4_FindKeyword(Cls* self, void* apK
     if (self->unk08 > 0) {
         do {
             uint16_t v = self->data[i];
-            void* r = BGSKeyword_GetTypedKeywordByIndex(4, v);
+            void* r = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::InstantiationFilter, v);
             if (r == apKeyword) {
                 idx = i;
                 i = self->unk08;
@@ -6157,7 +6158,7 @@ extern "C" bool BGSTypedKeywordValueArray_2_HasKeyword(Cls* self, void* apKeywor
     if (self->unk08 > i) {
         do {
             uint16_t value = self->data[i];
-            if (BGSKeyword_GetTypedKeywordByIndex(2, value) == apKeyword) {
+            if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, value) == apKeyword) {
                 idx = i;
                 i = self->unk08;
             }
@@ -6184,7 +6185,7 @@ struct FormIDList {
 bool FormIDList::BGSTypedKeywordValueArray_4_HasKeyword(TESForm* apKeyword) {
     uint32_t index = 0xffffffff;
     for (uint32_t i = 0; i < count; ++i) {
-        if (BGSKeyword_GetTypedKeywordByIndex(4, ids[i]) == apKeyword) {
+        if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::InstantiationFilter, ids[i]) == apKeyword) {
             index = i;
             i = count;
         }
@@ -6314,7 +6315,7 @@ void LoadKeywordSlot(uint16_t* out, uint32_t formID, KeywordSlotArray* apOwner)
         form = dynamic_cast<BGSKeyword*>((TESForm*)TESForm_GetFormByNumericID(id));
     }
     if (form)
-        *out = BGSKeyword_GetIndexForTypedKeyword(form, 4);
+        *out = BGSKeyword_GetIndexForTypedKeyword(form, BGSKeyword::InstantiationFilter);
 }
 }   // namespace ns_BGSTypedKeywordValue_4_Load
 

@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "types/ScrapHeap.h"
 #include "types/EffectItem.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c57080
 namespace ns_CloakEffect_lambda_3917b636_operator_call {
@@ -741,7 +742,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_cloakRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(cloakRegistrar, 35, CloakEffect_Instantiate, 0, 0);
+    ActiveEffectFactory_AutoAERegistrar_ctor(cloakRegistrar, EffectArchetypes::CLOAK, CloakEffect_Instantiate, 0, 0);
 }
 }   // namespace ns_init_cloakRegistrar
 

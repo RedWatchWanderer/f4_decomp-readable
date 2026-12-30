@@ -10,6 +10,7 @@
 #include "shared/FixedString.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140791ee0
 namespace ns_PathingRequestFlee_ctor {
@@ -113,7 +114,7 @@ int PathingRequestFlee_GetType()
 {
     if (icrc_PathingRequestFlee == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlee, "PathingRequestFlee", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlee, "PathingRequestFlee", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlee;
 }
@@ -128,7 +129,7 @@ int PathingRequestFlee_GetClassType()
 {
     if (icrc_PathingRequestFlee == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlee, "PathingRequestFlee", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlee, "PathingRequestFlee", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestFlee;
 }
@@ -524,7 +525,7 @@ void init_autoRegisterPathingRequestFlee()
 {
     if (icrc_PathingRequestFlee == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlee, "PathingRequestFlee", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlee, "PathingRequestFlee", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(autoRegisterPathingRequestFlee, icrc_PathingRequestFlee);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlee);

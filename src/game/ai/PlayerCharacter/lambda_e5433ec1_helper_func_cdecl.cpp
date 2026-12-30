@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "enums/BSContainer.h"
 typedef uint64_t vfunc_t(...);
 
 class Actor;
@@ -40,5 +41,5 @@ LAB:
             (*(vfunc_t *)**(uint64_t **)self)(self,1);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }

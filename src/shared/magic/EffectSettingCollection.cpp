@@ -13,6 +13,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/EffectSetting.h"
 #include "types/TESFullName.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140072120
 namespace ns_EffectSettingCollection_GetEffectSettings_uint {
@@ -568,7 +569,7 @@ void EffectSettingCollection_CreateDefaultEffects(void)
     effect->unkCC = 0;
     effect->unk80 = 0;
     effect->unk88 = 0;
-    EffectSetting_SetEffectArchetype(effect, 1);
+    EffectSetting_SetEffectArchetype(effect, EffectArchetypes::SCRIPT);
     effect->unkF0 = 1;
     TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, effect);
     pUsageMonitorEffectSetting = effect;

@@ -1060,7 +1060,7 @@ extern "C" void* ActorUtils_GetKeywordForType(void* self, int aeType)
     Cls local;
     local.ptr = self;
     local.out = &result;
-    if (aeType < 0x13) {
+    if (aeType < BGSKeyword::TYPE_COUNT) {
         uint8_t* table = &BGSKeyword_pTypedKeywordsA + static_cast<int64_t>(aeType) * 0x18;
         BSTArray_BGSKeyword_BSTArrayHeapAllocator_ForEach_lambda_006c0694(table, &local);
         return result;

@@ -11,6 +11,7 @@
 #include "types/hknpCollisionDetector.h"
 #include "types/hknpConstraintSolver.h"
 #include "types/hknpIdxRange.h"
+#include "enums/hknpConstraintSolverType.h"
 
 // @f4 0x1416a4b90
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -150,7 +151,7 @@ void hknpModifierManager::addModifier(hknpCollisionFlags enablingFlags, hknpModi
             if (8 == idx)
                 __debugbreak();
             (&e->m_numModifiers)[0] = 1 + idx;
-            if (priority == 0)
+            if (priority == ::hknpModifierManager::PRIORITY_HIGHER)
             {
                 for (; 0 < idx; idx--)
                     e->m_entries[idx] = e->m_entries[idx - 1];
@@ -231,7 +232,7 @@ struct hknpModifierManager {
 // src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
 void hknpModifierManager::setSolver(int solverType, hknpConstraintSolver* solver)
 {
-    if (solverType >= 8) {
+    if (solverType >= hknpConstraintSolverType::NUM_TYPES) {
         __debugbreak();
     }
     slots[solverType] = solver;
@@ -250,7 +251,7 @@ struct hknpModifierManager {
 // src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
 void hknpModifierManager::setCollisionDetector(int collisionType, hknpCollisionDetector* detector)
 {
-    if (collisionType >= 8) {
+    if (collisionType >= hknpCollisionCacheType::NUM_TYPES) {
         __debugbreak();
     }
     slots[collisionType] = detector;

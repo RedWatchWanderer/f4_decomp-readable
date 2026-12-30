@@ -3844,7 +3844,7 @@ BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(Bu
               if (result == Success && bytes) {
                 file = stream->file;
                 result = recordStatus(
-                    file, BSSystemFile_DoSeek(file, -static_cast<__int64>(bytes), 1,
+                    file, BSSystemFile_DoSeek(file, -static_cast<__int64>(bytes), ::BSSystemFile::SM_CUR,
                                         aligned));
               }
             }
@@ -3878,7 +3878,7 @@ uint32_t BSSystemFile_DoSeek(BSSystemFile* object, void* source, uint32_t flag, 
 
 uint32_t BSResource_LooseFileSBTraits_MovePosition(BSSystemFile& arStream, void* aiOffset, void* auiPos)
 {
-    uint32_t result = BSSystemFile_DoSeek(&arStream, aiOffset, 1, auiPos);
+    uint32_t result = BSSystemFile_DoSeek(&arStream, aiOffset, BSSystemFile::SM_CUR, auiPos);
     arStream.uiFlags &= 0x80000000;
     arStream.uiFlags |= result;
     switch (result)

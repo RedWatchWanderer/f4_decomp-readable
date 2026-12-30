@@ -8,6 +8,8 @@
 #include "types/BSInputEnableManager.h"
 #include "types/BGSKeyword.h"
 #include "types/BSInputEnableLayer.h"
+#include "enums/bnet_EventLogType.h"
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x1412aa4c0
 namespace ns_GFxConvertHandler_GetGFxKeyboardEvent {
@@ -439,7 +441,7 @@ extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 // src: PC_PDB_2019 0x1412ab480
 void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
   bool openingDisabled = false;
-  if (apEvent->Released() && apEvent->eventType == 0 &&
+  if (apEvent->Released() && apEvent->eventType == bnet::EventLogType::GameStart &&
       IsValidPipboyOpenEvent(apEvent->strUserEvent) &&
       !BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x100)) {
     UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -560,8 +562,8 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                         t8 = pPlayer_2;
                         difficultyLevel = PlayerCharacter_GetDifficultyLevel((uint8_t*)t8);
                         if (((uint32_t)difficultyLevel != 6)) {
-                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 8);
-                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 0x2000);
+                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_QUICK_SAVE);
+                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_REFRESH_SCREENSHOT);
                             v0 = quicksave;
                         } else {
                             quickload = UserEvents_QQuickload();
@@ -571,7 +573,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                                 t13 = pSaveLoadManager;
                                 loadingAllowed = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t13);
                                 if (((uint8_t)loadingAllowed != (uint8_t)0x0)) {
-                                    BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 0x10);
+                                    BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_QUICK_LOAD);
                                 }
                             }
                             v0 = quickload;
@@ -585,7 +587,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                             t18 = pSaveLoadManager;
                             loadingAllowed2 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t18);
                             if (((uint8_t)loadingAllowed2 != (uint8_t)0x0)) {
-                                BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 0x10);
+                                BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_QUICK_LOAD);
                             }
                         }
                         v1 = quickload2;
@@ -599,7 +601,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                         t23 = pSaveLoadManager;
                         loadingAllowed3 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t23);
                         if (((uint8_t)loadingAllowed3 != (uint8_t)0x0)) {
-                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 0x10);
+                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_QUICK_LOAD);
                         }
                     }
                     v2 = quickload3;

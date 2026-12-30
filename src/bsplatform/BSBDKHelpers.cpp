@@ -25,6 +25,7 @@
 #include "shared/OwnedObject.h"
 #include "shared/ScatterEntry.h"
 #include "shared/TableEntry.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x14259bba0
 namespace ns_FormatWideStringV {
@@ -59,11 +60,11 @@ namespace ns_BSPlatform_GetBDKPlatform {
 int ReverseThreeWayIndex(int aePlatform)
 {
     switch (aePlatform) {
-    case 0:
+    case BSPlatform::BNET_WINDOWS:
         return 3;
-    case 1:
+    case BSPlatform::BNET_PS4:
         return 2;
-    case 2:
+    case BSPlatform::BNET_XB1:
         return 1;
     default:
         return 3;
@@ -544,7 +545,7 @@ uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
             BSTHashMapBase_SetAt_bnet(&mapBNetResultMapping_BSBDKHelpers, &entry.serviceCode, &entry.result);
         }
     }
-    eresult = 4;
+    eresult = BSPlatform::BNET_UNKNOWN_ERROR;
     BSTHashMapBase_GetAt_bnet(&mapBNetResultMapping_BSBDKHelpers, &aeErrorCode, &eresult);
     return eresult;
 }

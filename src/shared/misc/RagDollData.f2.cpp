@@ -10,6 +10,7 @@
 #include "types/NiCamera.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/RagDollBone.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1401e33b0
 struct Rag { unsigned char kind; char pad[7]; void* data; float a, b, c; };
@@ -214,7 +215,7 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
       }
     }
     if (!bUpdated)
-      bhkWorld_SetMotion((NiAVObject *)node, 1, true, false, true);
+      bhkWorld_SetMotion((NiAVObject *)node, hknpMotionPropertiesId::PRESET_DYNAMIC, true, false, true);
     if (apRef->animationHolder.HasAnimationGraphManager()) {
       RagdollFlag syncTransfFunc = {false};
       {

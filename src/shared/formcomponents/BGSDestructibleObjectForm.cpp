@@ -33,6 +33,7 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "shared/QueuedFile.h"
 #include "types/BGSDestructibleObjectForm.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
@@ -1868,7 +1869,7 @@ unsigned int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Object* apT
 	apThis->p0->u0 = 1;
 	apColObj->p10->V45(1, v0);
 	}
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_f9d1a160_operator_call
 

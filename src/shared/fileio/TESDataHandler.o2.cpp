@@ -32,6 +32,7 @@
 #include "BSTEventSink.h"
 #include "types/PlayerRegionState.h"
 #include "TESObjectREFR.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x140128760
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BShkbHkxDB {
@@ -1105,7 +1106,7 @@ void BSSystemFile_dtor(void*);
 unsigned int BSSystemFile_GetSizeOfFile(unsigned __int64 apcPath, Arg1* auiSize)
 {
 	Localm18 File;
-	BSSystemFile_ctor_char(&File, apcPath, 0, 0, 0, 0, 0);
+	BSSystemFile_ctor_char(&File, apcPath, BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE, 0, 0, 0);
 	unsigned int v3;
 	if (!(File.u0 & 0x3fffffff))
 	{

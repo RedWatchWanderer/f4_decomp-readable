@@ -14,6 +14,10 @@
 #include "types/UIMessage.h"
 #include "types/MemoryManager.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/HUDColorTypes.h"
+#include "enums/UI_MESSAGE_RESULTS.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b04c70
 namespace ns_nsButtonBarMenu_ShowMenu {
@@ -25,7 +29,7 @@ void UIMessageQueue_AddMessage(void*, void*, int);
 void nsButtonBarMenu_ShowMenu()
 {
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QButtonBarMenu(), 1);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QButtonBarMenu(), UIMT_SHOW);
 }
 }   // namespace ns_nsButtonBarMenu_ShowMenu
 
@@ -39,7 +43,7 @@ void UIMessageQueue_AddMessage(void*, void*, int);
 void nsButtonBarMenu_HideMenu()
 {
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QButtonBarMenu(), 3);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QButtonBarMenu(), UIMT_HIDE);
 }
 }   // namespace ns_nsButtonBarMenu_HideMenu
 
@@ -712,13 +716,13 @@ ButtonBarMenu::ButtonBarMenu()
     BSGFxObject_make_unique_ptr_ButtonHintDataVector_Scaleform_GFx_Movie(&codeObject, uiMovie);
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&filterHolder, menuObj);
     BSGFxShaderFXTarget* holder = filterHolder;
-    GameMenuBase_SetUpButtonBar(this, holder, "ButtonBarHolder_mc.ButtonHintBar_mc", 2);
+    GameMenuBase_SetUpButtonBar(this, holder, "ButtonBarHolder_mc.ButtonHintBar_mc", GAMEPLAY_HUD_COLOR);
     BSGFxObject_make_unique_ptr_char_36(&messageHolder, holder, "PromptMenuPanel_mc.MessageHolder_mc");
 
     BSGFxShaderFXTarget* msgHolder = messageHolder;
     shaderFXObjects.PushBack(msgHolder);
 
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(msgHolder, 2, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(msgHolder, GAMEPLAY_HUD_COLOR, 1.0f);
 
 #ifdef __clang__
     // ScopedUpdate constructs two DisplayInfo objects with aligned matrices.
@@ -945,19 +949,19 @@ int ButtonBarMenu::ButtonBarMenu_ProcessMessage(UIMessage& arMessage)
 {
     switch (arMessage.eType)
     {
-    case 1:
-    case 3:
-        return 0;
-    case 5:
+    case UIMT_SHOW:
+    case UIMT_HIDE:
+        return UIMR_HANDLED;
+    case UIMT_SCALEFORM_EVENT:
         if ((flags & 4) > 0)
         {
             IMenu_ProcessMessage(this, &arMessage);
         }
         break;
-    case 11:
+    case UIMT_UPDATE_CONTROLLER:
         return IMenu_ProcessMessage(this, &arMessage);
     }
-    return 2;
+    return UIMR_PASS_ON;
 }
 }   // namespace ns_ButtonBarMenu_ProcessMessage
 
@@ -994,7 +998,7 @@ int ButtonBarMenu::ButtonBarMenu_ProcessEvent(const ButtonBarMenuUpdateEvent* ar
         ButtonBarMenu_HideButtons(Owner(), arEvent->pSourceButtonBar);
         break;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_ButtonBarMenu_ProcessEvent
 

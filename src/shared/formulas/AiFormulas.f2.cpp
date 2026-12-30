@@ -6,6 +6,8 @@
 #include <math.h>
 #include "shared/DetectionFormulaData.h"
 #include "Actor.h"
+#include "enums/BSContainer.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x14065c080
 extern "C" float BSRandom_Float(float, float);
@@ -533,7 +535,7 @@ static inline void ForEachActorValue(Functor const& functor, int aeType)
         void* tmp[2];
         tmp[0] = &aeType;
         tmp[1] = (void*)&functor;
-        TESDataHandler_ForEachFormOfType_lambda_cebdbe90(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, tmp);
+        TESDataHandler_ForEachFormOfType_lambda_cebdbe90(BSTSingletonSDMBase_pinstanceS_TESDataHandler, AVIF_ID, tmp);
     }
 }
 
@@ -566,7 +568,7 @@ extern "C" float AiFormulas_AVDeriveRadHealthMax(void* self)
     float v = reinterpret_cast<float(*)(void*, void*)>(vtbl[1])(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 0x1d0));
 
     float local = v;
-    BGSEntryPoint_HandleEntryPoint(0x6a, reinterpret_cast<uint8_t*>(self) - 0x58, &local);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_RADS_FOR_RAD_HEALTH_MAX, reinterpret_cast<uint8_t*>(self) - 0x58, &local);
 
     float hundred = fLethalRads_uValue_str;
     float t = (hundred - local) / hundred;
@@ -598,7 +600,7 @@ extern "C" int AiFormulas_lambda_785c366e_operator_call(AiFormulas_lambda_785c36
         void** slot = self->unk10;
         *slot = arInfo;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AiFormulas_lambda_785c366e_operator_call
 
@@ -652,7 +654,7 @@ uint32_t ClosestVisitor::AiFormulas_lambda_cebdbe90_operator_call(Candidate* apF
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AiFormulas_lambda_cebdbe90_operator_call
 
@@ -763,6 +765,6 @@ void ActorValue_ForEachActorValue_lambda_785c366e(GetMaxFunctor* arFunctor, int 
     LambdaTmp tmp;
     tmp.m8 = arFunctor;
     tmp.m0 = (void*)&aeType;
-    TESDataHandler_ForEachFormOfType_lambda_cebdbe90(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, &tmp);
+    TESDataHandler_ForEachFormOfType_lambda_cebdbe90(BSTSingletonSDMBase_pinstanceS_TESDataHandler, AVIF_ID, &tmp);
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_785c366e

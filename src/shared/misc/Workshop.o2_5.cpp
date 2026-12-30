@@ -50,6 +50,8 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/ExtraDataList.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1401edcb0
 namespace ns_hkMath_quadAsin_Workshop {
@@ -2172,7 +2174,7 @@ extern "C" uint32_t Workshop_lambda_1f28c847_operator_call(Cls* self, void* arg)
     typedef void (*Fn)(void*);
     Fn fn = reinterpret_cast<Fn>(vtbl[0x580 / 8]);
     fn(arg);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_1f28c847_operator_call
 
@@ -2192,7 +2194,7 @@ extern "C" uint32_t Workshop_lambda_1f28c847_helper_func_cdecl(TESObjectREFR* se
     typedef void (*Fn)(void*);
     Fn fn = reinterpret_cast<Fn>(vtable[0xB0]);
     fn(self);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_1f28c847_helper_func_cdecl
 
@@ -2297,7 +2299,7 @@ bool Workshop_lambda_251a9a04_operator_call(LambdaClosure* self, TESFormLike* ap
                 RetValFunctor functor;
                 functor.retVal = reinterpret_cast<unsigned char*>(&apForm);
                 functor.context = self->retVal;
-                TESDataHandler_ForEachFormOfType_lambda_cc0c30fc((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x8f, &functor);
+                TESDataHandler_ForEachFormOfType_lambda_cc0c30fc((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, COBJ_ID, &functor);
             }
             break;
         }
@@ -2357,7 +2359,7 @@ int32_t Search::Workshop_lambda_cc0c30fc_operator_call(void* apCObjForm)
         if (Workshop_WorkshopCanShowRecipe(apCObjForm, player->current == *form ? NULL : *form))
             *found = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_cc0c30fc_operator_call
 
@@ -2742,13 +2744,13 @@ int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apArg2)
             int value4 = tmp2;
             if ((BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(Workshop_ScrappableItemsMap_at_8, Workshop_ScrappableItemsMap_pTable, tmp2, &tmp, &tmp3, &tmp4)) != 0)
             {
-                return 1;
+                return BSContainer::Continue;
             }
             do
             {
                 BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(Workshop_ScrappableItemsMap_at_8);
             } while ((BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(Workshop_ScrappableItemsMap_at_8, Workshop_ScrappableItemsMap_pTable, value4, &tmp, &tmp3, &tmp4)) == 0);
-            return 1;
+            return BSContainer::Continue;
         }
         unsigned __int64 value9 = (unsigned __int64)apArg2;
         if (TESContainer_ContainerCanHoldForm(apArg2) == 0)
@@ -2770,7 +2772,7 @@ int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apArg2)
         }
         value10 = value9;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_2d05d3c4_operator_call
 
@@ -2892,7 +2894,7 @@ uint32_t Collector::Workshop_lambda_1ffa9604_operator_call(Item* apRef)
             *slot = apRef;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_1ffa9604_operator_call
 
@@ -3000,7 +3002,7 @@ int ClosestReferenceSearch::Workshop_lambda_3f2169cc_operator_call(TESObjectREFR
             *closest = apTestWorkshopRef;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_3f2169cc_operator_call
 
@@ -3044,7 +3046,7 @@ int Workshop_lambda_36dd993d_operator_call(Holder* holder, Arg* arItem, int aCou
 {
     if (aCount)
         Workshop_AggregateItemAndCount_TESBoundObject(holder->target);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_36dd993d_operator_call
 
@@ -3157,7 +3159,7 @@ void Workshop_HandleUnsupportedItem(Target* target);
 int Workshop_lambda_e8f54d4d_operator_call(Target** slot)
 {
     Workshop_HandleUnsupportedItem(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_e8f54d4d_operator_call
 
@@ -3177,7 +3179,7 @@ extern "C" int32_t Workshop_lambda_d513ff40_operator_call(void** self, void* apC
     Bounds* target = reinterpret_cast<Bounds*>(*self);
     target->min = _mm_min_ps(target->min, bodyAabb.min);
     target->max = _mm_max_ps(target->max, bodyAabb.max);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_Workshop_lambda_d513ff40_operator_call
 
@@ -3242,7 +3244,7 @@ int Workshop_lambda_f78f5459_operator_call(Holder* object, void* arChild)
 {
     float* value = object->second;
     Workshop_PrepareToMoveStackedItem(arChild, object->first, *value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_f78f5459_operator_call
 
@@ -3271,7 +3273,7 @@ int Visitor::Workshop_lambda_df449300_operator_call(void* apColObj)
     bhkNPCollisionObject_GetAabb(apColObj, &bodyAabb);
     Workshop_EditItemAABB.min = _mm_min_ps(Workshop_EditItemAABB.min, bodyAabb.min);
     Workshop_EditItemAABB.max = _mm_max_ps(Workshop_EditItemAABB.max, bodyAabb.max);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_Workshop_lambda_df449300_operator_call
 
@@ -3316,7 +3318,7 @@ uint32_t Workshop_lambda_fa8d5452_operator_call(void*, EventTarget* arChild)
 {
     if (arChild->NeedsReset())
         TESObjectREFR_Enable(arChild, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_fa8d5452_operator_call
 
@@ -3328,10 +3330,10 @@ uint32_t Workshop_lambda_fa8d5452_helper_func_cdecl(uint64_t arChild)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arChild + 0x10);
     if ((static_cast<uint8_t>((value1 >> 11)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESObjectREFR_Enable(arChild, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_fa8d5452_helper_func_cdecl
 
@@ -3376,7 +3378,7 @@ int32_t Workshop_lambda_77b646b0_operator_call_Functor::Workshop_lambda_77b646b0
 {
     if (arChild->IsFlagged())
         TESObjectREFR_Enable(arChild, NULL);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_77b646b0_operator_call
 
@@ -3388,10 +3390,10 @@ uint32_t Workshop_lambda_77b646b0_helper_func_cdecl(uint64_t arChild)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arChild + 0x10);
     if ((static_cast<uint8_t>((value1 >> 11)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESObjectREFR_Enable(arChild, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_77b646b0_helper_func_cdecl
 

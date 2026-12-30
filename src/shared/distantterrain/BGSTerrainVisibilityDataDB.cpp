@@ -22,6 +22,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "types/BGSTerrainVisibilityData.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407cbca0
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
@@ -2788,7 +2789,7 @@ int BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibi
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
 found:
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, 0);
@@ -4056,7 +4057,7 @@ int BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisib
         }
     }
     if (!item)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
     if (*arResult == item)
         BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, 0);
     return BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB(container, apNameText, item, arResult, aPriority, arUserArgs);

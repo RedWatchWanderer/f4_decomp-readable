@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f89e30
 extern "C" {
@@ -46,7 +47,7 @@ public:
     hclStandardLinkConstraintSet* hclStandardLinkConstraintSet_ctor();
 };
 hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConstraintSet_ctor() {
-    hclConstraintSet_ctor_hclConstraintSetType(this, 1);
+    hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_STANDARD_LINK);
     this->hclStandardLinkConstraintSet::~hclStandardLinkConstraintSet();
     links.Init();
     return this;

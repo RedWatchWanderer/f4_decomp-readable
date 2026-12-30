@@ -13,6 +13,7 @@
 #include "Actor.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "types/Calendar.h"
+#include "types/VATS.h"
 
 // @f4 0x140f04b50
 namespace ns_ProcessLists_UpdateMiddleLowList {
@@ -403,7 +404,7 @@ ActorAndProcess::ActorAndProcess(const BSPointerHandleSmartPointer<BSPointerHand
     {
         fDelta = appTimer_fDelta;
         VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
-        if (pVATS->eMode == 1 && spActor.m_pObject == pVATS->pTarget)
+        if (pVATS->eMode == ::VATS::VATS_PLAYBACK && spActor.m_pObject == pVATS->pTarget)
             fDelta *= pVATS->GetUpdateMult(spActor.m_pObject);
     }
 }

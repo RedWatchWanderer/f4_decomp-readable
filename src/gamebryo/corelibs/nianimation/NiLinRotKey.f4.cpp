@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4f8b0
 namespace ns_NiLinRotKey_CreateFromStream {
@@ -182,7 +183,7 @@ bool NiLinRotKey::Insert(float fTime, NiAnimationKey *&pkKeys,
                tailSize);
     }
     NiQuaternion kQ =
-        NiRotKey_GenInterpDefault(fTime, keys, 1, uiNumKeys, sizeof(NiLinRotKey));
+        NiRotKey_GenInterpDefault(fTime, keys, ::NiAnimationKey::LINKEY, uiNumKeys, sizeof(NiLinRotKey));
     auto &key = newKeys[uiInsertAt];
     key.m_fTime = fTime;
     key.m_kQuat = kQ;

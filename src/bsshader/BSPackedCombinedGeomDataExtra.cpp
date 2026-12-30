@@ -33,6 +33,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSPackedCombinedGeomDataExtra.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x142843080
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -724,7 +725,7 @@ extern "C" int BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(Cls* 
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call
 
@@ -753,7 +754,7 @@ uint32_t BSPackedCombinedGeomDataExtra_lambda_ac2aa2e0_operator_call(Object** ho
     if ((*holder)->active) {
         IRendererResourceManager_pInstance->Notify();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_ac2aa2e0_operator_call
 
@@ -971,7 +972,7 @@ unsigned BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(const MeshO
       base += static_cast<unsigned short>(n);
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call
 
@@ -1466,7 +1467,7 @@ unsigned BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(GeometryWri
       view->indexData(),
       static_cast<unsigned>(indexBytes / sizeof(unsigned short)));
   BSGraphics_gRenderer.BSGraphics_Renderer_ReleaseTriShapeDataAccess(view);
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call
 
@@ -1613,7 +1614,7 @@ int SaveCombinedGeomRecord(Owner* owner, uint64_t* apData, Record* arData) {
     }
     uint64_t* h = apData;
     owner->context->Write(h, 8);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call
 

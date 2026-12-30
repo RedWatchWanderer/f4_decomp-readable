@@ -28,6 +28,7 @@
 #include "types/TESPackage.h"
 #include "types/TESFaction.h"
 #include "types/CastPowerItem.h"
+#include "enums/PROCESS_TYPE.h"
 
 class TESNPC;
 class MovementControllerNPC;
@@ -560,7 +561,7 @@ void Actor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 
   pRace = reinterpret_cast<TESNPC *>(data.pObjectReference)->pFormRace;
   unsigned lifeState = GetLifeState();
-  int eprocessLevel = -1;
+  int eprocessLevel = PROCESS_TYPE_NONE;
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &eprocessLevel, 4, 4);
   Actor_ChangeProcessLevel_PROCESS_TYPE(this, eprocessLevel);
   unsigned uflags = 0;
@@ -581,7 +582,7 @@ void Actor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &eCriticalStage, 4, 4);
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iThiefCrimeStamp, 4, 4);
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iLastSeenTime, 4, 4);
-  if (iLastSeenTime == 0 && eprocessLevel == 1 && Actor_GetDesiredProcessLevel(this) > 1)
+  if (iLastSeenTime == 0 && eprocessLevel == PROCESS_TYPE_MIDDLE_HIGH && Actor_GetDesiredProcessLevel(this) > 1)
     Actor_SetLastSeenTime(this, GetDetachTime());
 
   TESNPC *npc = reinterpret_cast<TESNPC *>(data.pObjectReference);
@@ -628,7 +629,7 @@ void Actor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   }
 
   if (!IsDead(false) && eCriticalStage != 0)
-    eCriticalStage = static_cast<ACTOR_CRITICAL_STAGE>(0);
+    eCriticalStage = ACS_NONE;
 
   bool bhasMovementControllerSaved = false;
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasMovementControllerSaved, 1, 1);

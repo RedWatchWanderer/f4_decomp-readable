@@ -2,6 +2,7 @@
 #include "ActorPackage.h"
 #include "types/PackageLocation.h"
 #include "types/PACKAGE_DATA.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 template <class T> class NiPointer {
 public:
     T *m_pObject;
@@ -139,7 +140,7 @@ TESObjectREFR *AIProcess::GetCurrentDestinationReference(Actor *apActor, bool ab
         ReferenceHandle extraTarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(*ExtraDataList_GetPackageExtraTarget(apActor->spExtraList.pPtr, &extraTarget), sptarget);
     }
-    if (!package || package->ePROCEDURE_TYPE == -1)
+    if (!package || package->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_NONE)
         return 0;
     NiPointer<TESObjectREFR> spdest(sptarget);
     NiPointer<TESObjectREFR> spgenicloc;

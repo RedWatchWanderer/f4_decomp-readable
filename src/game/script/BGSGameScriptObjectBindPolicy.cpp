@@ -38,6 +38,8 @@
 #include "types/ScrapHeap.h"
 #include "types/ExtraDataList.h"
 #include "TESForm.h"
+#include "enums/BSContainer.h"
+#include "types/TESActorBaseData.h"
 
 // @f4 0x14131be20
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1398,7 +1400,7 @@ void GameScript_ObjectBindPolicy_InitScripts(Target* target);
 int GameScript_ObjectBindPolicy_InitQueuedObjects_operator_call(Target** slot)
 {
     GameScript_ObjectBindPolicy_InitScripts(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_InitQueuedObjects_operator_call
 
@@ -1922,7 +1924,7 @@ TESForm* GameScript_GetScriptedNPCBase(TESForm* apNPC)
     TESForm* result = apNPC;
     for (TESForm* current = apNPC; current;) {
         SlotComponent* slots = &current->slots;
-        current = slots->TESActorBaseData_GetTemplateUseFlag(9) ? slots->TESActorBaseData_GetTemplateForm(9) : 0;
+        current = slots->TESActorBaseData_GetTemplateUseFlag(TESActorBaseData::TU_SCRIPT) ? slots->TESActorBaseData_GetTemplateForm(TESActorBaseData::TU_SCRIPT) : 0;
         if (current && current->formType == 0x2D) {
             result = current;
         } else {
@@ -2431,7 +2433,7 @@ uint32_t NodeArray::BSTArray_ForEach_uint64(NodeArray* functor)
     Node** end = count == 0 ? 0 : items + count;
     for (; current != end; ++current)
         GameScript_ObjectBindPolicy_InitScripts(*(void**)functor, *current);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_uint64
 
@@ -2528,7 +2530,7 @@ int32_t AliasArray::BSTArray_ForEach_RemoveDiskLoadedAliasFunctor(RemoveDiskLoad
             BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(functor.pBindPolicy, uiHandle);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_RemoveDiskLoadedAliasFunctor
 
@@ -2588,7 +2590,7 @@ int BSTSmallSharedArray_ForEach_ResolveQueuedObjectFunctor(ItemList* list, Resol
                 arFunctor->unk08->invoke(arFunctor->unk00, item, values, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_ResolveQueuedObjectFunctor
 
@@ -6150,7 +6152,7 @@ uint32_t BSTSetBase_SetForEachShimFunctor_operator_call_uint64(char* self, char*
     char* v2 = *reinterpret_cast<char**>(akKey);
     char* v3 = *reinterpret_cast<char**>(v1);
     GameScript_ObjectBindPolicy_InitScripts(v3, v2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachShimFunctor_operator_call_uint64
 
@@ -6179,7 +6181,7 @@ uint32_t GameScript_RemoveDiskLoadedAliasFunctor_operator_call(char* arg0, char*
         char* value4 = *reinterpret_cast<char**>(arg0);
         BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(value4, result3);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_RemoveDiskLoadedAliasFunctor_operator_call
 

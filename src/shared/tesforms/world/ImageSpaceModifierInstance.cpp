@@ -19,6 +19,7 @@
 #include "types/ImageSpaceModData.h"
 #include "NiPointer.h"
 #include "types/ImageSpaceModifierInstance.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140396300
 extern float appTimer_fDelta;
@@ -1502,10 +1503,10 @@ extern "C" int ImageSpaceModifierFinder_operator_call(Cls* self, void* apModifie
         void* result = reinterpret_cast<void* (__fastcall*)(void*)>(vtable[0x1d0 / 8])(apModifierToCompare);
         if (operator_eq_BSFixedString_char(self->unk08, result)) {
             self->unk00 = apModifierToCompare;
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ImageSpaceModifierFinder_operator_call
 

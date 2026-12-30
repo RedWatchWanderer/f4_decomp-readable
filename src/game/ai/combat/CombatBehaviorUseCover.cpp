@@ -104,6 +104,10 @@
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
 #include "types/CombatConnectedCoverLocation.h"
 #include "types/CombatPathingRequestBuilder.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x1411b9b50
 namespace ns_CombatBehaviorUseCover_lambda_3763db3e_ctor {
@@ -1728,7 +1732,7 @@ public:
 void CombatBehaviorFindCover::Exit()
 {
     CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
-    if (thread->eState == 0)
+    if (thread->eState == ::CombatBehaviorThread::ASCENDING)
     {
         CombatCoverLocation* pCover = spCoverLocation;
         CombatBehaviorContextCover* context = thread->ContextPtr.Get<CombatBehaviorContextCover>();
@@ -3437,9 +3441,9 @@ uint32_t CombatBehaviorUseCover_lambda_c899123f_operator_call(NodeRef* a_this, N
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_c899123f_operator_call
 
@@ -3467,9 +3471,9 @@ uint32_t CombatBehaviorUseCover_lambda_0d7a2012_operator_call(NodeRef* a_this, N
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_0d7a2012_operator_call
 
@@ -3500,9 +3504,9 @@ uint32_t CombatBehaviorUseCover_lambda_5e06a287_operator_call(Subject** subject,
         Subject* target = *subject;
         bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][target->type](arShape, target);
         if (result != (arShape->flags & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_5e06a287_operator_call
 
@@ -4081,7 +4085,7 @@ uint64_t CombatPathingGoalPolicyFindFlankCover_IsGoal(uint64_t self,int64_t arNo
   if (*(char *)(arNode + 0x26) != '\x01') {
     checkAngle = (char)(CombatPathingGoalPolicyFindFlankCover_CheckAngle((uint64_t)(self), (uint64_t)(arNode + 0x10)));
     if (checkAngle == '\0') {
-      return 0;
+      return CombatPathingGoalPolicy::NONE;
     }
   }
   goal = CombatPathingGoalPolicyFindCover_IsGoal((uint64_t)(self), (uint64_t)(arNode));
@@ -4168,7 +4172,7 @@ unsigned int RangeCountVisitor::CombatBehaviorUseCover_lambda_8843e561_operator_
     {
         ++*count;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_8843e561_operator_call
 
@@ -4347,7 +4351,7 @@ uint32_t CombatBehaviorUseCover_lambda_75ca4eea_operator_call(const FormTypeFilt
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_75ca4eea_operator_call
 
@@ -4359,7 +4363,7 @@ int CombatBehaviorUseCover_lambda_bdea5f77_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_bdea5f77_operator_call
 
@@ -4510,7 +4514,7 @@ int CombatBehaviorUseCover_lambda_e359574c_operator_call(Filter* self, const uin
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_e359574c_operator_call
 
@@ -4582,7 +4586,7 @@ int CombatBehaviorUseCover_lambda_4259d04d_operator_call(Filter* self, const uin
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_4259d04d_operator_call
 
@@ -8621,7 +8625,7 @@ int CombatGroup_ForEachActiveMemberT_lambda_8843e561(CombatGroup* arFunctor, Act
             ++i;
         } while (i < arFunctor->MemberArray_iSize);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_ForEachActiveMemberT_lambda_8843e561
 
@@ -8865,7 +8869,7 @@ __forceinline uint32_t GetStandardBuilderTypeId()
     if (!(CombatPathBuilderStandard_GetClassType_local_static_guard & 1)) {
         CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
         uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, str_CombatPathBuilderStandard, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, str_CombatPathBuilderStandard, BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderStandard_GetClassType_uiclassType = hash;
     }
     return CombatPathBuilderStandard_GetClassType_uiclassType;
@@ -8876,7 +8880,7 @@ __forceinline uint32_t GetOpenBuilderTypeId()
     if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1)) {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
         uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderOpen", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = hash;
     }
     return CombatPathBuilderOpen_GetClassType_uiclassType;
@@ -8907,7 +8911,7 @@ unsigned int GetTypeCRC_CombatPathBuilderOpen()
     {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = crc;
     }
     return CombatPathBuilderOpen_GetClassType_uiclassType;

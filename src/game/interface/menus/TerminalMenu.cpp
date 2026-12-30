@@ -53,6 +53,12 @@
 #include "shared/TESCondition.h"
 #include "types/TerminalMenu.h"
 #include "types/TerminalMenuButtons.h"
+#include "enums/BSContainer.h"
+#include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
+#include "enums/WARNING_TYPES.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140bc6cd0
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
@@ -110,7 +116,7 @@ struct Owner6 {
 int TerminalMenu_lambda_c8d06e01_operator_call(void* self, Owner6* apAlias)
 {
     if (apAlias) apAlias->Notify();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_c8d06e01_operator_call
 
@@ -276,7 +282,7 @@ TerminalMenu::~TerminalMenu()
             handle->release((int)(negativeOne + 2));
     }
 
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
     SendHUDMessage_PopHudMode(HUDMode_QTerminalMode());
 
     GlobalHolder* holder = TerminalMenuUtils_spTerminalRef;
@@ -297,7 +303,7 @@ TerminalMenu::~TerminalMenu()
     } else {
         const BSFixedString& overrideName = InterfaceStrings_QTerminalRenderOverride();
         const BSFixedString& pipboyName = InterfaceStrings_QPipboyMenu();
-        BSUIMessageData_SendUIStringBoolMessage(pipboyName, 0, overrideName, false);
+        BSUIMessageData_SendUIStringBoolMessage(pipboyName, UIMT_UPDATE, overrideName, false);
     }
 
     uint8_t globalBit = (uint8_t)(HackingGame_TerminalMenuObj_Type >> 6);
@@ -315,7 +321,7 @@ TerminalMenu::~TerminalMenu()
     void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     BSFixedString buttons;
     BSFixedString* result = BSFixedString_ctor_char(&buttons, "TerminalMenuButtons");
-    UIMessageQueue_AddMessage(queue, *result, 3);
+    UIMessageQueue_AddMessage(queue, *result, UIMT_HIDE);
     BSFixedString_dtor(&buttons);
 
     BSScaleformExternalTexture_dtor((void*)((char*)this + 0x220));
@@ -780,7 +786,7 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
     if (value.IsStringManaged())
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.pString);
 
-    TerminalMenu_SetElementVisibility(this, 1, true);
+    TerminalMenu_SetElementVisibility(this, ::TerminalMenu::TME_WELCOME_TEXT, true);
 
     char* oldString = strwelcomeText.pString;
     if (oldString != nullptr)
@@ -1206,7 +1212,7 @@ bool TerminalMenu_ShouldHandleEvent(TerminalMenu* menu, InputEvent* apEvent)
     if (ui->GetMenuOpen(InterfaceStrings_QTerminalHolotapeMenu())) {
         return false;
     }
-    if (!IMenu_ShouldHandleEvent(menu, apEvent) && (apEvent->eEventType != 0 || !TerminalMenuUtils_IsCloseMenuButtonEvent(apEvent))) {
+    if (!IMenu_ShouldHandleEvent(menu, apEvent) && (apEvent->eEventType != IET_BUTTON || !TerminalMenuUtils_IsCloseMenuButtonEvent(apEvent))) {
         return false;
     }
     return true;
@@ -1405,7 +1411,7 @@ bool TerminalMenu::OnHolotapeActivate()
     if (!ButtonA.base.size)
         SendHUDMessage::ShowHUDMessage(sTerminalNoHolotapes_uValue_str, 0, true, true);
     else
-        MessageMenuManager_Create_VariableButtons(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sTerminalChooseHolotape_uValue_str, pholotapeSelectionPostProcessor, 0x1a, ButtonA, false, false);
+        MessageMenuManager_Create_VariableButtons(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sTerminalChooseHolotape_uValue_str, pholotapeSelectionPostProcessor, WARN_INGAME_MESSAGE, ButtonA, false, false);
     return true;
 }
 }   // namespace ns_TerminalMenu_OnHolotapeActivate
@@ -1478,12 +1484,12 @@ void TerminalMenuButtons_Call(char* self, char* params)
     if (value1 != 0xA) {
         if (value1 == 0xD) {
             char* result3 = InterfaceStrings_QTerminalMenu();
-            BSUIMessageData_SendUIStringMessage(result3, 6, TerminalMenuUtils_strHolotapeActivate);
+            BSUIMessageData_SendUIStringMessage(result3, UIMT_USER_EVENT, TerminalMenuUtils_strHolotapeActivate);
         }
         return;
     }
     char* result2 = InterfaceStrings_QTerminalMenu();
-    BSUIMessageData_SendUIStringMessage(result2, 6, TerminalMenuUtils_strBackLevel);
+    BSUIMessageData_SendUIStringMessage(result2, UIMT_USER_EVENT, TerminalMenuUtils_strBackLevel);
 }
 }   // namespace ns_TerminalMenuButtons_Call
 
@@ -1496,7 +1502,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TerminalMenu_lambda_d6076be8_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_d6076be8_operator_call
 
@@ -1509,7 +1515,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TerminalMenu_lambda_7c64538a_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_7c64538a_operator_call
 
@@ -1805,7 +1811,7 @@ void TerminalMenuUtils_PlayHolotapeMovie(void* arMovie)
     }
     TerminalMenuUtils_pHolotapeMovie = arMovie;
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QTerminalMenu(), 3);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QTerminalMenu(), UIMT_HIDE);
 }
 }   // namespace ns_TerminalMenuUtils_PlayHolotapeMovie
 
@@ -1821,7 +1827,7 @@ extern "C" void TerminalMenuUtils_StopHolotapeMovie(void* arMovie)
     if (TerminalMenuUtils_pHolotapeMovie == arMovie) {
         void* rbx = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* rax = InterfaceStrings_QTerminalMenu();
-        UIMessageQueue_AddMessage(rbx, rax, 1);
+        UIMessageQueue_AddMessage(rbx, rax, UIMT_SHOW);
     }
 }
 }   // namespace ns_TerminalMenuUtils_StopHolotapeMovie
@@ -1873,7 +1879,7 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, Actor* perkOwner, float
 void UpdateCount()
 {
     float fnumguesses = real_40800000;
-    BGSEntryPoint_HandleEntryPoint(0x7e, pPlayer_2, &fnumguesses);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_HACKING_GUESSES, pPlayer_2, &fnumguesses);
     uint32_t count = (uint32_t)fnumguesses;
     count = count > 5 ? 5 : count;
     HackingGame_uiNumGuesses = count < 1 ? 1 : count;
@@ -2337,10 +2343,10 @@ extern "C" int32_t TerminalMenu_lambda_bab6dcab_operator_call(Obj** self, Param*
     if (p != nullptr && *(reinterpret_cast<uint8_t*>(p) + 0x1A) == 0x32) {
         if (BGSInventoryItem_IsQuestObject(arItem, 0)) {
             (*self)->unk260 = 1;
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_bab6dcab_operator_call
 
@@ -2697,7 +2703,7 @@ int TerminalMenu_lambda_8a3e806b_operator_call(LambdaClosure* self, void* unused
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_8a3e806b_operator_call
 
@@ -3092,7 +3098,7 @@ int TerminalMenu_lambda_b5de0529_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_b5de0529_operator_call
 
@@ -3104,7 +3110,7 @@ int TerminalMenu_lambda_515cab96_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_515cab96_operator_call
 
@@ -3329,7 +3335,7 @@ int TerminalMenu_lambda_e902a6b3_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_e902a6b3_operator_call
 
@@ -5539,7 +5545,7 @@ void TerminalMenuUtils::HolotapeSelectionCallback::HandleHolotapeSelection(signe
     if (slot >= this->count)
         return;
     int32_t* selections = this->selections;
-    BSUIMessageData_SendUIMessage(InterfaceStrings_QTerminalMenu(), 6, selections[slot]);
+    BSUIMessageData_SendUIMessage(InterfaceStrings_QTerminalMenu(), UIMT_USER_EVENT, selections[slot]);
 }
 }   // namespace ns_TerminalMenuUtils_HolotapeSelectionCallback_operator_call
 

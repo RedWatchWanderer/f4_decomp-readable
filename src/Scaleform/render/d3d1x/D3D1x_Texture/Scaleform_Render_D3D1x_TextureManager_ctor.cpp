@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "enums/D3D11_COMPARISON_FUNC.h"
+#include "enums/D3D11_TEXTURE_ADDRESS_MODE.h"
 
 // Render::D3D1x::TextureManager vftables (RefCountBase part, ImageUpdateSync part)
 extern const void* const Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase[];
@@ -190,11 +192,11 @@ namespace Scaleform
                         memset(&samplerDesc, 0, sizeof(samplerDesc));
                         samplerDesc.Filter = ((sampleMode & 0x7FFFFFFF) != 1) ? 0 : 0x15;
                         if (wrapMode)
-                            samplerDesc.AddressU = samplerDesc.AddressV = 3;
+                            samplerDesc.AddressU = samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_CLAMP;
                         else
-                            samplerDesc.AddressU = samplerDesc.AddressV = 1;
-                        samplerDesc.AddressW = 3;
-                        samplerDesc.ComparisonFunc = 8;
+                            samplerDesc.AddressU = samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+                        samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
+                        samplerDesc.ComparisonFunc = D3D11_COMPARISON_ALWAYS;
                         samplerDesc.MaxLOD = 3.402823466e+38F;
                         samplerDesc.MipLODBias = -0.75f;
                         samplerDesc.MaxAnisotropy = 1;

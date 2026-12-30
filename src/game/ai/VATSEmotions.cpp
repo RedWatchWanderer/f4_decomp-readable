@@ -14,6 +14,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "MemoryManager.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1409dd170
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -119,7 +120,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t VATSEmotions_lambda_f2983797_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSEmotions_lambda_f2983797_operator_call
 
@@ -133,7 +134,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t VATSEmotions_lambda_c41512d4_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSEmotions_lambda_c41512d4_operator_call
 
@@ -288,7 +289,7 @@ int VATSEmotions_lambda_5d33b360_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSEmotions_lambda_5d33b360_operator_call
 
@@ -303,7 +304,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t VATSEmotions_lambda_40d54f6f_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSEmotions_lambda_40d54f6f_operator_call
 
@@ -324,7 +325,7 @@ int VATSEmotions_lambda_1f952b89_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSEmotions_lambda_1f952b89_operator_call
 

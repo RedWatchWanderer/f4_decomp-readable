@@ -46,6 +46,9 @@
 #include "types/BSShaderUtil.h"
 #include "types/BSMultiBound.h"
 #include "types/BSGeometry.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x14281a880
 namespace ns_BSShaderUtil_SetMaterialAlpha {
@@ -84,7 +87,7 @@ uint64_t BSShaderProperty_SetFlagRecurse(uint64_t, uint32_t, uint32_t, uint32_t,
 
 uint64_t BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t apObject, uint64_t abWireframe)
 {
-    const uint64_t callResult1 = BSShaderProperty_SetFlagRecurse(apObject, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(abWireframe)), 0, 0x40);
+    const uint64_t callResult1 = BSShaderProperty_SetFlagRecurse(apObject, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(abWireframe)), 0, BSShaderProperty::BSSP_FLAG_COUNT);
     return callResult1;
 }
 
@@ -2570,7 +2573,7 @@ uint32_t SetGeometryAlphaFunctor::BSShaderUtil_lambda_053cdb09_operator_call(BSG
 			pProperty->SetMaterial(pProperty->pMaterial, true);
 		pProperty->SetAlpha(fAlpha);
 	}
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_BSShaderUtil_lambda_053cdb09_operator_call
 
@@ -2820,7 +2823,7 @@ int BSShaderUtil_lambda_d171ebc8_operator_call(Holder* holder, Container* apGeom
     {
         object->unknown1a8(holder->value);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BSShaderUtil_lambda_d171ebc8_operator_call
 
@@ -2854,7 +2857,7 @@ int SetModelSpaceProjectionFlag(ShaderOwner* apAVObject)
         if (shader != 0)
             shader->SetFlag(0x17, true);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_SetModelSpaceProjectionFlag
 
@@ -2906,7 +2909,7 @@ uint32_t DoClearRenderPasses(Object* apAVObject)
     if (target) {
         BSShaderProperty_ClearRenderPasses(target);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoClearRenderPasses
 
@@ -3125,7 +3128,7 @@ uint32_t BSShaderUtil_lambda_e5d2ff3f_operator_call(Context* context, Buffer* ar
     if (used) {
         BSShaderUtil_CombineSortedObjects(*context->target, arBucket, used, *context->flag);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSShaderUtil_lambda_e5d2ff3f_operator_call
 
@@ -4660,7 +4663,7 @@ int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* a
                 visitor->bShadowCasterFound |= (flags & 0x200) > 0;
             }
             if (visitor->bShadowReceiverFound != 0 && visitor->bShadowCasterFound != 0)
-                return 1;
+                return BSVisit::Stop;
         } else if (Node* node = apAVObject->unk20()) {
             uint32_t count = node->count;
             uint32_t index = 0;
@@ -5153,7 +5156,7 @@ uint32_t DoSetProjectedUVColor_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
     if (value1 == 0) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1f*>(value1)->Invoke();
     if (callResult1 == reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
@@ -5166,12 +5169,12 @@ uint32_t DoSetProjectedUVColor_operator_call(uint64_t arg1, uint64_t apAVObject)
         *reinterpret_cast<uint32_t*>(value1 + 0x88) = value9;
         const uint32_t value11 = *reinterpret_cast<const uint32_t*>(value4 + 0xc);
         *reinterpret_cast<uint32_t*>(value1 + 0x8c) = value11;
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(value1)->Invoke();
     if (callResult2 != reinterpret_cast<uintptr_t>(BSGrassShaderProperty_ms_RTTI)) {
-        return 0;
+        return BSVisit::Continue;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6);
@@ -5182,7 +5185,7 @@ uint32_t DoSetProjectedUVColor_operator_call(uint64_t arg1, uint64_t apAVObject)
     *reinterpret_cast<uint32_t*>(value1 + 0x88) = value11;
     const uint32_t value13 = *reinterpret_cast<const uint32_t*>(value6 + 0xc);
     *reinterpret_cast<uint32_t*>(value1 + 0x8c) = value13;
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoSetProjectedUVColor_operator_call
 
@@ -5275,7 +5278,7 @@ int DoSetProjectedUVData_operator_call(DoSetProjectedUVData* apThis, NiUpdateDat
         property->projectedUVColor[3] = color->a;
         property->Update(apAVObject);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoSetProjectedUVData_operator_call
 
@@ -5321,7 +5324,7 @@ int32_t ColorVisitor::DoSetProjectedUVParams_operator_call(Geometry* apAVObject)
     {
         property->color = *color;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoSetProjectedUVParams_operator_call
 

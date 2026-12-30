@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "ActorValue.h"
 #include "types/BSBinarySerializer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140c3f7f0
 namespace ns_PipboySpecialData_lambda_3917b636_operator_call {
@@ -294,7 +295,7 @@ unsigned PipboySpecialData_ProcessEvent(PipboySpecialData *sink, ActorValue *con
       PipboyDataGroup_UnlockDataGroup(group);
     }
   }
-  return 0;
+  return Continue;
 }
 }   // namespace ns_PipboySpecialData_ProcessEvent
 
@@ -690,7 +691,7 @@ int MainStatusHandler_ProcessEvent_PipboySpecialData(void* object, const uint32_
 {
     if (arEvt == 2)
         InitSpecialActorValuePointers_PipboySpecialData(object, arEvt);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MainStatusHandler_ProcessEvent_PipboySpecialData
 

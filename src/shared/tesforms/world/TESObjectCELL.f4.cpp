@@ -115,6 +115,8 @@
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/TESObjectCELL.h"
 #include "shared/QueuedFile.h"
+#include "enums/BSContainer.h"
+#include "enums/ENUM_LOD_MULT.h"
 
 // @f4 0x1403ac3c0
 namespace ns_CELLJobs_BuildParticleUpdateJobList {
@@ -3815,7 +3817,7 @@ void TESObjectCELL::UpdateTrees() {
         if (rRef) {
             NiPointer<TESObjectREFR> spRef(rRef);
             if (!spRef->HasTemp3D() &&
-                spRef->pObjectReference->cFormType == static_cast<ENUM_FORM_ID>(0x28)) {
+                spRef->pObjectReference->cFormType == TREE_ID) {
                 if (spRef->Get3D()) {
                     NiAVObject* p3D = spRef->Get3D();
                     NiUpdateData updatedata(0, 0, 0x200, 0);
@@ -10444,7 +10446,7 @@ int AnimationCapture::TESObjectCELL_lambda_1aedf1d0_operator_call(BSPointerHandl
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_1aedf1d0_operator_call
 
@@ -12178,7 +12180,7 @@ __forceinline BSContainer::ForEachResult CreateFadeNode::operator()(NiAVObject *
     NiUpdateData kUpdate;
     NiAVObject_Update(pFade, kUpdate);
     if (!(real_45000000 >= pFade->m_kWorldBound.m_fRadius))
-        BSFadeNode_SetLODMultType(pFade, 6);
+        BSFadeNode_SetLODMultType(pFade, LOD_MULT_DISTANTLOD);
     ConfigureFadeNodeRange(*pFade, (float)uGridsToLoad_uValue_str, false);
     if (*ppParent) {
         (*ppParent)->AttachChild(pFade, true);

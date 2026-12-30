@@ -26,6 +26,7 @@
 #include "types/BSArchive.h"
 #include "types/internal_state.h"
 #include "types/z_stream_s.h"
+#include "enums/ARCHIVE_TYPE.h"
 
 // @f4 0x141b5a370
 namespace ns_ArchiveManager_OpenMasterArchives {
@@ -961,7 +962,7 @@ bool ArchiveManager::GetFileNameForSmallestFileInDirectory(const char* apDirecto
     unsigned __int64 uidirectoryIndex = 0;
     bool bResult = false;
     const char* pDirectoryName = TrimFileName(apDirectory);
-    if (aeArchiveType == 0xffff && pDirectoryName[strlen(pDirectoryName) - 1] != '\\')
+    if (aeArchiveType == ARCHIVE_TYPE_ALL && pDirectoryName[strlen(pDirectoryName) - 1] != '\\')
         aeArchiveType = GetArchiveTypeFromFileExtension(pDirectoryName + strlen(pDirectoryName) - 3);
 
     BSHash directoryHash(pDirectoryName, static_cast<BSHash::HASHPROCESS>(1));

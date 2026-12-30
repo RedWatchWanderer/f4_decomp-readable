@@ -5,6 +5,7 @@
 #include <new>
 #include "types/ControlMap.h"
 #include "types/IUIMessageData.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x14126ab10
 namespace ns_CursorMenu_ctor {
@@ -358,7 +359,7 @@ void CursorMenu_RefreshInputContext()
 {
     for (;;) {
         char* value1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-        uint8_t result2 = ControlMap_PopInputContext(value1, 4);
+        uint8_t result2 = ControlMap_PopInputContext(value1, ::UserEvents::ICI_CURSOR);
         if (result2 == 0) {
             break;
         }
@@ -375,7 +376,7 @@ void CursorMenu_RefreshInputContext()
     uint8_t result9 = ControlMap_IsEventDefined(value8, UserEvents_QCursor_CursorStr);
     if (result9 == 0) {
         char* value10 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-        ControlMap_PushInputContext(value10, 4);
+        ControlMap_PushInputContext(value10, ::UserEvents::ICI_CURSOR);
     }
 }
 

@@ -308,7 +308,7 @@ extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
 
 extern void BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_dtor(void*);
 
-const ENUM_FORM_ID kAmmoForm = static_cast<ENUM_FORM_ID>(0x2C);
+const ENUM_FORM_ID kAmmoForm = AMMO_ID;
 
 class FindObjectIterator
 {

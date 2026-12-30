@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "NiAVObject.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401fe310
 // addr: 0x1401fe310
@@ -82,7 +83,7 @@ int Workshop_lambda_2bee5597_operator_call(WorkshopEntryArray** capture, int rem
         for (int n = 0; n < 16; ++n)
             dst[n] = src[n];
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1401fe920

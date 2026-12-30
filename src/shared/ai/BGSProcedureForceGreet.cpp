@@ -23,6 +23,7 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "shared/HandleTarget.h"
 #include "Actor.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406e0c10
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -644,7 +645,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureForceGreet_lambda_d1445dc6_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureForceGreet_lambda_d1445dc6_operator_call
 
@@ -850,7 +851,7 @@ int BGSProcedureForceGreet_lambda_9e5c0428_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureForceGreet_lambda_9e5c0428_operator_call
 
@@ -881,7 +882,7 @@ int BGSProcedureForceGreet_lambda_37d78912_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureForceGreet_lambda_37d78912_operator_call
 

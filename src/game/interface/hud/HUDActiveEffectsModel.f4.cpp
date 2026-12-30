@@ -23,6 +23,8 @@
 #include "types/ActiveEffect.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a0a030
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -630,7 +632,7 @@ uint32_t RecordVisitor::HUDActiveEffectsModel_lambda_7136aa7d_operator_call(cons
 		if (effectData.nsPipboyStatsData_ShouldDisplayEffect(total))
 			sink->HUDActiveEffectsModel_AddActiveEffect(effectData);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_7136aa7d_operator_call
 
@@ -817,6 +819,6 @@ int ValueEventSource::BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEv
     BSAutoLock guard(&lock);
     EventSink* sink = *arEvent;
     sink->Receive(value.hasValue ? OptionalEvent(value) : OptionalEvent(), 0);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEvent

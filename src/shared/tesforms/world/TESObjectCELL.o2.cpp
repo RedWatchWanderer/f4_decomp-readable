@@ -79,6 +79,7 @@
 #include "types/LOADED_CELL_DATA.h"
 #include "types/BSShaderManager.h"
 #include "types/NiCamera.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1403cefd0
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -151,7 +152,7 @@ int32_t NiNode::ForEachChild(const RunAnimationsParams* const& aFunctor)
         }
         ++uiIndex;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_756b4062
 
@@ -7171,7 +7172,7 @@ struct BSTSetBase_SetForEachConstShimFunctor_lambda_2057632d_operator_call_Funct
 int32_t BSTSetBase_SetForEachConstShimFunctor_lambda_2057632d_operator_call_Functor::BSTSetBase_SetForEachConstShimFunctor_lambda_2057632d_operator_call(BSTSetBase_SetForEachConstShimFunctor_lambda_2057632d_operator_call_Target** akKey)
 {
     BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(*akKey, *value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_2057632d_operator_call
 
@@ -7192,7 +7193,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_27a055d1_operator_call
 	unsigned __int64 v0 = akKey->u0;
 	unsigned __int64 instance = BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 	BGSObjectVisibilityManager_RemoveReference(instance, v0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_27a055d1_operator_call
 
@@ -7233,7 +7234,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_b592087f_operator_call(uin
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value91)->value);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_b592087f_operator_call
 
@@ -7254,7 +7255,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_bb39035f_operator_call
 	unsigned __int64 v0 = akKey->u0;
 	unsigned __int64 instance = BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 	BGSObjectVisibilityManager_AddReference(instance, v0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_bb39035f_operator_call
 
@@ -7267,11 +7268,11 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_e6907606_operator_call(uin
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(akKey);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
     if ((static_cast<uint8_t>((value2 >> 3)) & 1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESForm_InitItem(value1);
     *reinterpret_cast<uint32_t*>(value1 + 0x10) = (*reinterpret_cast<const uint32_t*>(value1 + 0x10) & 0xffdfffffu);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_e6907606_operator_call
 
@@ -7337,7 +7338,7 @@ int PickRandomTeleportDoorInSpaceFunctor_operator_call(Context* ctx, TESObjectRE
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PickRandomTeleportDoorInSpaceFunctor_operator_call
 

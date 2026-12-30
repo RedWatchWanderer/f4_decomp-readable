@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "enums/BSContainer.h"
 typedef uint64_t vfunc_t(...);
 
 int BSsprintf(char *, unsigned __int64, char const *, ...);
@@ -33,7 +34,7 @@ uint64_t Main_lambda_18b5f3b7_operator_call(uint64_t self,uint8_t *arFilename)
     strcpy_s(ppluginname,0x104,v4);
     v4 = ::BSstristr(ppluginname, (char const *)(".ESP"));
     if (((v4 == (char *)0x0) && (v4 = ::BSstristr(ppluginname, (char const *)(".ESL")), v4 == (char *)0x0)) && (v4 = ::BSstristr(ppluginname, (char const *)(".ESM")), v4 == (char *)0x0)) {
-        return 1;
+        return BSContainer::Continue;
     }
     *v4 = '\0';
     ::BSsprintf((char *)piniPath, 0x104, (char const *)("data\\%s.ini"), ppluginname);
@@ -49,5 +50,5 @@ uint64_t Main_lambda_18b5f3b7_operator_call(uint64_t self,uint8_t *arFilename)
         (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v2 + 0x48)))(v2);
         (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v2 + 0x30)))(v2);
     }
-    return 1;
+    return BSContainer::Continue;
 }

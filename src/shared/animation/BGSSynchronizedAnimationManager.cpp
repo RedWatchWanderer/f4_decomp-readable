@@ -64,6 +64,9 @@
 #include "shared/HashTable.h"
 #include "types/NiNode.h"
 #include "types/BGSSynchronizedAnimationManager.h"
+#include "enums/ATTACK_STATE_ENUM.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x14080bea0
 namespace ns_BGSSynchronizedAnimationManager_lambda_3917b636_operator_call {
@@ -996,7 +999,7 @@ void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_characte
     {
         if (it->key == hPlayer_2 && BSTSingletonSDMBase_pinstanceS_VATS->flag != 0)
         {
-            Actor_SetAttackState(pPlayer_2, BGSEquipIndex_DEFAULT, 0);
+            Actor_SetAttackState(pPlayer_2, BGSEquipIndex_DEFAULT, ATTACK_STATE_NONE);
             VATS_QuitVATSPlayback(BSTSingletonSDMBase_pinstanceS_VATS, 0, 0, 0);
             break;
         }
@@ -1605,7 +1608,7 @@ int BGSSynchronizedAnimationManager_ProcessEvent_AnimationDataSetupEvent(BGSSync
     manager->AtomicSyncLock = 0;
     AnimationKey* entry = &ignoreFile;
     BSResource_EntryDBBase_DirectoryForEachStream_lambda_7be37b06(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->animationMap, baseDir.hash, &entry);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_ProcessEvent_AnimationDataSetupEvent
 
@@ -1623,7 +1626,7 @@ void BGSSynchronizedAnimationManager_ClearAllSyncAnimData(BGSSynchronizedAnimati
 int BGSSynchronizedAnimationManager_ProcessEvent_AnimationDataCleanupEvent(BGSSynchronizedAnimationManager* object)
 {
     BGSSynchronizedAnimationManager_ClearAllSyncAnimData(reinterpret_cast<BGSSynchronizedAnimationManager*>(reinterpret_cast<char*>(object) - 8));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_ProcessEvent_AnimationDataCleanupEvent
 
@@ -1685,7 +1688,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t BGSSynchronizedAnimationManager_lambda_501a4118_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_501a4118_operator_call
 
@@ -1699,7 +1702,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t BGSSynchronizedAnimationManager_lambda_f6b294cd_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_f6b294cd_operator_call
 
@@ -1713,7 +1716,7 @@ void BSTObjectArena_Add_BGSSynchronizedAnimationManager(VisitedItem* item);  // 
 uint32_t BGSSynchronizedAnimationManager_lambda_8caff1fb_operator_call(VisitedItem* const& item)
 {
     BSTObjectArena_Add_BGSSynchronizedAnimationManager(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_8caff1fb_operator_call
 
@@ -1740,7 +1743,7 @@ void BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager_2(Member* mem
 int BGSSynchronizedAnimationManager_lambda_47fb4189_operator_call(Owner* const* owner, Item* arEventAndScene)
 {
     BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager_2(&(*owner)->member, arEventAndScene, arEventAndScene->data);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_47fb4189_operator_call
 
@@ -2243,7 +2246,7 @@ int BGSSynchronizedAnimationManager_lambda_78923bfc_operator_call(void* unused, 
     if (!*abRemove)
     {
         BGSSynchronizedAnimationInstance_MoveActorsPostPhysics(*arIt);
-        return 1;
+        return BSContainer::Continue;
     }
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&DeferredSceneRemovalA);
     uint32_t capacity = DeferredSceneRemovalA.capacity;
@@ -2258,7 +2261,7 @@ int BGSSynchronizedAnimationManager_lambda_78923bfc_operator_call(void* unused, 
                 _InterlockedIncrement(&(*arIt)->refCount);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_78923bfc_operator_call
 
@@ -2321,7 +2324,7 @@ int ObjectVisitor::BGSSynchronizedAnimationManager_lambda_418f8121_operator_call
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_418f8121_operator_call
 
@@ -2375,7 +2378,7 @@ unsigned int BGSSynchronizedAnimationManager_lambda_f37ef498_operator_call(Objec
 	Type4_0* v0 = &apThis->p0->p0[apThis->p8->u0];
 	apThis->p8->u0 = (unsigned int)apThis->p8->u0 + 1;
 	BSCRC32_GenerateCRC(v0, &arEventAndSceneData->k10, 0x40, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_f37ef498_operator_call
 
@@ -2445,7 +2448,7 @@ int BGSSynchronizedAnimationManager_lambda_7be37b06_operator_call(Holder* holder
         syncData->vtable->release(syncData);
         BSResourceNiBinaryStream_dtor(&lframe);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_7be37b06_operator_call
 
@@ -2579,7 +2582,7 @@ int BGSSynchronizedAnimationManager_lambda_977fa0c9_operator_call(TypeMatcher* m
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_977fa0c9_operator_call
 
@@ -2594,7 +2597,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t BGSSynchronizedAnimationManager_lambda_8736ed3c_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_8736ed3c_operator_call
 
@@ -2615,7 +2618,7 @@ int BGSSynchronizedAnimationManager_lambda_17f6302a_operator_call(TypeMatcher* m
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_lambda_17f6302a_operator_call
 
@@ -5702,7 +5705,7 @@ extern "C" int BSContainer_HashMapDeleter_unsigned_int_SyncData_operator_call(vo
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_unsigned_int_SyncData_operator_call
 
@@ -5821,7 +5824,7 @@ int LinkRequest::ChangeRegistrationForTransformDelta_operator_call(TargetObject*
         arhkbGraph->BSTEventSource_BSTransformDeltaEvent_UnregisterSink(endpoint);
         arhkbGraph->BSTEventSource_BSTransformDeltaEvent_RegisterSink(source);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ChangeRegistrationForTransformDelta_operator_call
 
@@ -5886,7 +5889,7 @@ unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, Arg1* arGraph)
 	BShkbAnimationGraph_VisitGraph(arGraph, &visitor);
 	BSAnimGraphVisit_BShkbVisitor_dtor(&visitor);
 	hkbContext_dtor(&context);
-	return 0;
+	return BSContainer::Stop;
 }
 }   // namespace ns_GetAnimTimeFunctor_operator_call
 

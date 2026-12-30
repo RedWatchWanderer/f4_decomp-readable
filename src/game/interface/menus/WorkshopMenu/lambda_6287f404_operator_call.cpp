@@ -111,7 +111,7 @@ BSContainer::ForEachResult lambda_6287f40486250958315c197f118f8b01::operator()(T
             if (shouldDisplay || category->ChildA.size > 0)
             {
                 const unsigned char listFormType = 0x5e;
-                const ENUM_FORM_ID artObjectFormType = static_cast<ENUM_FORM_ID>(0x81);
+                const ENUM_FORM_ID artObjectFormType = ARTO_ID;
                 if (pobj->createdItem->cFormType == listFormType)
                 {
                     TESForm* firstItem = static_cast<BGSListForm*>(pobj->createdItem)->GetItemAtIndex(0);

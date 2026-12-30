@@ -15,6 +15,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BSFurnitureMarker.h"
 #include "types/BSActorPathingMessageQueue.h"
+#include "types/BGSAnimationSubGraphDataSingleton.h"
 
 class BGSProcedureSandboxExecState;
 class TESIdleForm;
@@ -546,7 +547,7 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* apRef,
             return false;
         EVENT_COLLECT_FILTER filter;
         BSScrapArray<InteractionUtils::InteractionData> interactionTempA(9);
-        if (InteractionUtils_CollectInteractionData(*prace, Actor_GetAnimationSex(pactor), false, 2, 0x8a, pactor, *apRef, &filter, interactionTempA)) {
+        if (InteractionUtils_CollectInteractionData(*prace, Actor_GetAnimationSex(pactor), false, BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, 0x8a, pactor, *apRef, &filter, interactionTempA)) {
             if (pfurniture->CanSleepOn()) {
                 if (pstate->GetAllowSleep()) {
                     pstate->AddPotentialTarget(SandBoxTarget(href, 1, 1, pstate->GetNumPotentialFurnitures()));

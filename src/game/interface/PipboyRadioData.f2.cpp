@@ -6,6 +6,7 @@
 #include "shared/FixedString.h"
 #include "shared/PipboyDataGroup.h"
 #include "BSTEventSource.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140c4bb20
 namespace ns_PipboyRadioData_ProcessEvent_PipboyFrequencyDetectionEvent {
@@ -344,7 +345,7 @@ int32_t PipboyRadioData::ProcessEvent(const PipboyRadioTuningEvent& evt, void*)
         }
     }
     PipboyDataGroup_UnlockDataGroup(this);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioTuningEvent
 

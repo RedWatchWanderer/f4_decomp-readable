@@ -21,6 +21,7 @@
 #include "types/TESConditionItem.h"
 #include "types/ConditionItemIsTrue.h"
 #include "shared/TESCondition.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14072a680
 namespace ns_TESCondition_lambda_3917b636_operator_call {
@@ -1163,7 +1164,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESCondition_lambda_2296c50c_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESCondition_lambda_2296c50c_operator_call
 
@@ -1176,7 +1177,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESCondition_lambda_f0c80d73_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESCondition_lambda_f0c80d73_operator_call
 
@@ -1356,7 +1357,7 @@ int TESCondition_lambda_d8b929e0_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESCondition_lambda_d8b929e0_operator_call
 
@@ -1368,7 +1369,7 @@ int TESCondition_lambda_6c3ac024_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESCondition_lambda_6c3ac024_operator_call
 
@@ -1389,7 +1390,7 @@ int TESCondition_lambda_0c7fb8cc_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESCondition_lambda_0c7fb8cc_operator_call
 

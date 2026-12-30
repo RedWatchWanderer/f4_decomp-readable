@@ -33,6 +33,8 @@
 #include "types/TESActorBaseData.h"
 #include "types/ContainerObject.h"
 #include "types/TESContainer.h"
+#include "enums/BSAnimGraphVisit.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140513be0
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -131,7 +133,7 @@ int TESScriptFunctions_lambda_5e49adf0_operator_call(TypeMatcher* matcher, Form*
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_5e49adf0_operator_call
 
@@ -681,7 +683,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -2284,7 +2286,7 @@ uint32_t CollectFormsVisitor::AddToRemoveAFunctor_operator_call(TESForm* apForm)
             new (&static_cast<TESForm**>(array->data)[index]) TESForm*(apForm);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AddToRemoveAFunctor_operator_call
 
@@ -2416,9 +2418,9 @@ uint32_t FindKeyedEntryVisitor::GatherDataFunctor_operator_call(KeyedNodeEntry* 
         found = true;
         firstByte = arItem->BGSInventoryItem_IsEquipped_uint(0);
         total = static_cast<uint16_t>(arItem->BGSInventoryItem_SumStackCounts());
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GatherDataFunctor_operator_call
 
@@ -2965,14 +2967,14 @@ int GraphVarTypeQuery_Visit(__int64 obj, __int64 apNode)
                         index += 6;
                         if ((int)cursor < *(int*)(ptr2 + 0x38)) goto again;
                     }
-                    return 1;
+                    return BSAnimGraphVisit::Stop;
                 }
-                return 1;
+                return BSAnimGraphVisit::Stop;
             }
         }
-        return 1;
+        return BSAnimGraphVisit::Stop;
     }
-    return 1;
+    return BSAnimGraphVisit::Stop;
 }
 }   // namespace ns_GraphVarTypeQuery_Visit
 

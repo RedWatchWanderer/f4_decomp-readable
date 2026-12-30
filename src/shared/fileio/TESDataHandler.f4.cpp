@@ -1120,7 +1120,7 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                                 else if (pForm->uiFormType == formEnumString_63_iFormString)
                                 {
                                     CHUNK_ID eChunk = pFile->GetTESChunk();
-                                    if (eChunk == static_cast<CHUNK_ID>(0x44494445)) // EDID
+                                    if (eChunk == EDID_ID) // EDID
                                     {
                                         int iSize = static_cast<int>(pFile->m_actualChunkSize) + 1;
                                         MemoryManager::AutoScrapBuffer fileIDB(iSize, 8);
@@ -1130,9 +1130,9 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                                         if (_stricmp(pcBuffer, apCellID) == 0)
                                         {
                                             bFound = true;
-                                            while (eChunk != static_cast<CHUNK_ID>(0))
+                                            while (eChunk != NO_CHUNK)
                                             {
-                                                if (eChunk == static_cast<CHUNK_ID>(0x434c4358)) // XCLC
+                                                if (eChunk == XCLC_ID) // XCLC
                                                 {
                                                     EXTERIOR_DATA_PERSIST data;
                                                     memset(&data, 0, sizeof(data));

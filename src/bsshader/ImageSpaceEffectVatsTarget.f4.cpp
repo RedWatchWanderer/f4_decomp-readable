@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "MemoryManager.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142833b20
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -148,25 +149,25 @@ void ImageSpaceEffectVatsTarget::Setup(ImageSpaceManager *apManager,
   ImageSpaceEffectVatsTarget_UseOverrideColor = false;
   SetEffectCount(1);
   NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&pTextures, 5);
-  ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, 0);
+  ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ImageSpaceTexture *ptex = pTextures.data[2];
   ImageSpaceTexture_SetTextureRenderTarget(ptex, 15);
-  ImageSpaceTexture_SetClampMode(ptex, 0);
-  ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, 0);
+  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+  ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ptex = pTextures.data[3];
   NiPointer<NiTexture> texture;
   BSShaderManager_GetTexture("Textures\\VatsFX\\VatsFX.dds", true, texture, false, false,
                 false);
   spEffectsTexture = texture;
   ImageSpaceTexture_SetTexture(ptex, spEffectsTexture.ptr);
-  ImageSpaceTexture_SetClampMode(ptex, 3);
-  ImageSpaceEffect_SetTexture(this, 4, new ImageSpaceTexture, 0);
+  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
+  ImageSpaceEffect_SetTexture(this, 4, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ptex = pTextures.data[4];
   BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyVScan.dds", true, texture,
                 false, false, false);
   spVScanTexture = texture;
   ImageSpaceTexture_SetTexture(ptex, spVScanTexture.ptr);
-  ImageSpaceTexture_SetClampMode(ptex, 0);
+  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 
   ImageSpaceShaderParam *param = new ImageSpaceShaderParam;
   ImageSpaceShader *shader =
@@ -174,7 +175,7 @@ void ImageSpaceEffectVatsTarget::Setup(ImageSpaceManager *apManager,
   shader->bIsActive = true;
   ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
   pEffectParamList.SetAt(0, param);
-  ImageSpaceEffect_SetEffectInputs_4(this, 0, 1, 2, 3, 4, 0, 0, 0, 0);
+  ImageSpaceEffect_SetEffectInputs_4(this, 0, 1, 2, 3, 4, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ImageSpaceEffect_SetEffect(this, 0, shader, param, 0);
 }
 

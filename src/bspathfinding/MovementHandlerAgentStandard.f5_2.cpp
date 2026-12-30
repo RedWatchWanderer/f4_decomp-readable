@@ -13,6 +13,7 @@
 #include <math.h>
 #include <DirectXMath.h>
 #include "types/MovementMessage.h"
+#include "enums/MovementLargeDelta.h"
 
 // @f4 0x142551650
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -931,7 +932,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
                 if (!bidleSelected
                     && !(idleEnums.FromState.eFromSpeed == State.Idle.FromState.eFromSpeed && idleEnums.FromState.eFromDirection == State.Idle.FromState.eFromDirection
                          && idleEnums.ToState.eToSpeed == State.Idle.ToState.eToSpeed && idleEnums.ToState.eToDirection == State.Idle.ToState.eToDirection)
-                    && idleEnums.FromState.eFromSpeed == 0 && idleEnums.ToState.eToSpeed != 0
+                    && idleEnums.FromState.eFromSpeed == MovementLargeDelta::STANDING && idleEnums.ToState.eToSpeed != MovementLargeDelta::STANDING
                     && fabsf(desiredOrientation_lastFrameOrientationBS.z) > fMaxAngleToConsiderForwardC_MovementHandlerAgentStandard)
                 {
                     MovementLargeDelta::IdleSelectionData tempEnums;

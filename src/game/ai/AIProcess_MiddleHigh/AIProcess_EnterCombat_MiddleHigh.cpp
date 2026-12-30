@@ -11,6 +11,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "enums/DETECTION_PRIORITY.h"
 
 class RefrInteraction
 {
@@ -277,7 +278,7 @@ bool AIProcess::EnterCombat_MiddleHigh(Actor* apActor, Actor* apTarget, Actor* a
                     ProcessCustom(apActor, true, false, 0.0f);
             }
 
-            if (apTarget == pPlayer_2 && IsInCombat(apActor) && Actor_RequestDetectionLevel(pPlayer_2, apActor, 3) > 0)
+            if (apTarget == pPlayer_2 && IsInCombat(apActor) && Actor_RequestDetectionLevel(pPlayer_2, apActor, DETECTION_PRIORITY_NORMAL) > 0)
                 PlayerCharacter_AddActorToPlayerCombatList(pPlayer_2, apActor);
         }
     }

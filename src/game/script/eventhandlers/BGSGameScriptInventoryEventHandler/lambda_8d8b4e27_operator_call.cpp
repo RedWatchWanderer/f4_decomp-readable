@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "enums/BSContainer.h"
 
 class TESForm
 {
@@ -79,5 +80,5 @@ int InventoryErrorFunctor::BGSGameScriptInventoryEventHandler_lambda_8d8b4e27_op
 
     CachedErrorMessageImpl message(&capture);
     log->PostCachedError(*reinterpret_cast<const BSScript::ICachedErrorMessage*>(&message), BSScript::ErrorLogger::kInfo);
-    return 1;
+    return BSContainer::Continue;
 }

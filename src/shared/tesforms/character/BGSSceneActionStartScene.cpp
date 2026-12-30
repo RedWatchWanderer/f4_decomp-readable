@@ -15,6 +15,8 @@
 #include "types/STARTSCENEACTIONDATA.h"
 #include "types/BGSSceneActionStartScene.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "enums/BSContainer.h"
+#include "enums/SCENE_ACTION_TYPE.h"
 
 // @f4 0x1402c8390
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -186,7 +188,7 @@ class BGSSceneActionStartScene;
 
 unsigned int BGSSceneActionStartScene_GetActionType(const BGSSceneActionStartScene*)
 {
-    return 0x4u;
+    return SAT_START_SCENE;
 }
 }   // namespace ns_BGSSceneActionStartScene_GetActionType
 
@@ -738,7 +740,7 @@ extern "C" int BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_cal
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apThing, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_call
 

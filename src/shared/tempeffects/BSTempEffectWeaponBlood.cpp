@@ -20,6 +20,8 @@
 #include "shared/NiRefObj.h"
 #include "types/BSTempEffect.h"
 #include "shared/ProcessLists.h"
+#include "enums/BSContainer.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x140738da0
 namespace ns_BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call {
@@ -428,7 +430,7 @@ public:
 // Returns the constant 1 for this class.
 uint32_t BSTempEffectWeaponBlood::GetType()
 {
-    return 1;
+    return TEMP_EFFECT_WEAPON_BLOOD;
 }
 }   // namespace ns_BSTempEffectWeaponBlood_GetType
 
@@ -440,7 +442,7 @@ void ProcessLists_RemoveTempEffect(void*);
 int RemoveEffectAt()
 {
     ProcessLists_RemoveTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RemoveEffectAt
 

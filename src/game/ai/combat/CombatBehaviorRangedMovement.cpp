@@ -50,6 +50,7 @@
 #include "types/CombatBehaviorContextRangedMovement.h"
 #include "types/CombatBehaviorMovementIdle.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14118b020
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1137,9 +1138,9 @@ uint32_t CombatBehaviorRangedMovement_lambda_d2b1512f_operator_call(NodeRef* a_t
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_d2b1512f_operator_call
 
@@ -1167,9 +1168,9 @@ uint32_t CombatBehaviorRangedMovement_lambda_e522cdb2_operator_call(NodeRef* a_t
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_e522cdb2_operator_call
 
@@ -1187,9 +1188,9 @@ int CombatBehaviorRangedMovement_lambda_3290223c_operator_call(unsigned char** o
         unsigned char* other = *owner;
         bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
         if (result != (unsigned char)(arShape[3] & 1))
-            return 0;
+            return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_3290223c_operator_call
 
@@ -1360,7 +1361,7 @@ int CombatBehaviorRangedMovement_lambda_07bf5ba0_operator_call(Filter* self, con
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_07bf5ba0_operator_call
 
@@ -1424,7 +1425,7 @@ int CombatBehaviorRangedMovement_lambda_2614a4ee_operator_call(Filter* self, con
 
     if (reference)
         reference->handleRef.Release();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_2614a4ee_operator_call
 

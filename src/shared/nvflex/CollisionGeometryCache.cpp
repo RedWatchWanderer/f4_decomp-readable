@@ -32,6 +32,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140256b70
 namespace ns_NVFlex_CollisionGeometryCache_PushToDevice {
@@ -254,7 +255,7 @@ extern "C" {
 int32_t CollisionGeometryCache_lambda_a6001c0d_operator_call(void* self, void* m)
 {
     flexDestroyTriangleMesh_2(m);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CollisionGeometryCache_lambda_a6001c0d_operator_call
 
@@ -266,7 +267,7 @@ uint32_t flexDestroyTriangleMesh_2(void* first, void* second, void* third, void*
 uint32_t CollisionGeometryCache_lambda_a6001c0d_helper_func_cdecl(void* m, void* c, void* third, void* fourth)
 {
     flexDestroyTriangleMesh_2(m, c, third, fourth);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CollisionGeometryCache_lambda_a6001c0d_helper_func_cdecl
 
@@ -365,7 +366,7 @@ int CollisionGeometryCache_lambda_cefb9f69_operator_call(const MarkUsedBodiesClo
         arClosure.pThis->pBodies[uiIndex].bUsed = true;
         ++arClosure.ruiUsedCount;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CollisionGeometryCache_lambda_cefb9f69_operator_call
 
@@ -564,7 +565,7 @@ int32_t ReleaseFlexTriangles(GenerationManager* manager, void* m, TriangleOwner*
     } else {
         *remove = false;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CollisionGeometryCache_lambda_8e153a2e_operator_call
 

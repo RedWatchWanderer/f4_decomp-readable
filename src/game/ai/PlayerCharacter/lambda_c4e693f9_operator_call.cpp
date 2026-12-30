@@ -3,6 +3,7 @@
 #include "types/DoorTeleportData.h"
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
 
 class TES;
 class TESWorldSpace;
@@ -55,5 +56,5 @@ uint64_t PlayerCharacter_lambda_c4e693f9_operator_call(uint64_t *self,uint8_t *a
     v1 = ((uint8_t *)(((::TESObjectREFR *)(apRef))->GetTeleport()));
     v5 = ((uint8_t *)(((::DoorTeleportData *)(v1))->GetTeleportCell()));
     PlayerCharacter_lambda_419f76bc_operator_call(self[1],v5);
-    return 1;
+    return BSContainer::Continue;
 }

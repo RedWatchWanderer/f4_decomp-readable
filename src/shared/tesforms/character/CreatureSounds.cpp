@@ -14,6 +14,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/CREATURE_SOUND.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405a1880
 namespace ns_CreatureSounds_LoadCreatureSoundV2 {
@@ -526,7 +527,7 @@ uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEac
             it->keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(id));
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e
 

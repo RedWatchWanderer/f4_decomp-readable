@@ -55,6 +55,8 @@
 #include "types/PositionPlayerEvent.h"
 #include "shared/StreamBuffer.h"
 #include "types/GridCellArray.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x141370c60
 namespace ns_BGSGameVM_lambda_3917b636_operator_call {
@@ -117,7 +119,7 @@ int BGSGameVM_lambda_f2f156f7_operator_call(void* self, Closable21e* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameVM_lambda_f2f156f7_operator_call
 
@@ -140,7 +142,7 @@ int BGSGameVM_lambda_f2f156f7_helper_func_cdecl(BGSBaseAlias* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameVM_lambda_f2f156f7_helper_func_cdecl
 
@@ -1146,7 +1148,7 @@ int GameVM_ProcessEvent_BSScript(void* a_this, const StatsEvent* arEvt)
         *flags |= 4u;
     else
         *flags &= ~4u;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameVM_ProcessEvent_BSScript
 
@@ -1179,14 +1181,14 @@ struct GameVM {
 
 // Shows or hides the cursor for open/close events.
 uint32_t GameVM::GameVM_ProcessEvent_PositionPlayerEvent(PositionPlayerEvent* aEvt) {
-    if (aEvt->eType == 0) {
+    if (aEvt->eType == PositionPlayerEvent::PRE_POSITION_PLAYER) {
         if (bVMEnableProfiling_uValue_str) {
             MenuCursor* cursor = GetCursor();
             if (cursor) {
                 cursor->GameScript_Profiler_VMPaused(true);
             }
         }
-    } else if (aEvt->eType == 4) {
+    } else if (aEvt->eType == PositionPlayerEvent::FINISH_POSITION_PLAYER) {
         if (bVMEnableProfiling_uValue_str) {
             MenuCursor* cursor = GetCursor();
             if (cursor) {
@@ -1198,7 +1200,7 @@ uint32_t GameVM::GameVM_ProcessEvent_PositionPlayerEvent(PositionPlayerEvent* aE
             GameVM_ForceFullUpdate(GetRoot(), fVMPostLoadUpdateTimeMS_uValue_str);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameVM_ProcessEvent_PositionPlayerEvent
 
@@ -1215,7 +1217,7 @@ uint32_t GameVM_ProcessEvent_InputEnableLayerDestroyedEvent(char* self, char* ar
         char* result2 = GameScript_HandlePolicy_GetHandleForInputEnableLayerID(value1);
         GameVM_ForceReleaseObject((self - 0x18), result2);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameVM_ProcessEvent_InputEnableLayerDestroyedEvent
 
@@ -1278,10 +1280,10 @@ uint32_t Owner::Handle(const Pair& arEvt)
     if (!redirect)
     {
         GameVM_HandleIDRemap(arEvt.first, arEvt.second);
-        return 0;
+        return Continue;
     }
     target.GameScript_HandlePolicy_HandleSaveLoadRemap(arEvt.first, arEvt.second);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameVM_ProcessEvent_TESFormIDRemapEvent
 
@@ -1384,7 +1386,7 @@ uint64_t GameVM_ProcessEvent_TESResolveNPCTemplatesEvent(int64_t self,uint32_t *
 
   }
 
-  return 0;
+  return Continue;
 
 }
 }   // namespace ns_GameVM_ProcessEvent_TESResolveNPCTemplatesEvent
@@ -4987,7 +4989,7 @@ uint32_t BGSGameVM_lambda_f3f42e8e_operator_call(char* self, char* apObj)
             BSScript_Object_IncRef(apObj);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameVM_lambda_f3f42e8e_operator_call
 
@@ -5012,7 +5014,7 @@ extern "C" int BGSGameVM_lambda_d9281a0a_operator_call(BGSGameVM_lambda_d9281a0a
         void* result = (*reinterpret_cast<void*(**)(void*, int, void*)>(reinterpret_cast<uint8_t*>(vtable) + 0x38))(reinterpret_cast<uint8_t*>(inner) + 0x1e0, 0x40, apRef);
         GameScript_ObjectBindPolicy_InitScripts(reinterpret_cast<uint8_t*>(self->inner) + 0x288, result);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameVM_lambda_d9281a0a_operator_call
 
@@ -6373,7 +6375,7 @@ int BSTArray_ForEach_EffectEventRelayFunctor(List* list, EffectEventRelayFunctor
             functor->rVM->Apply(r, functor, functor->ArgsGenerator, functor->EventFilter, functor->p20);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_EffectEventRelayFunctor
 
@@ -11529,7 +11531,7 @@ uint32_t ScriptVisitor::EffectEventRelayFunctor_operator_call(NativeObject* cons
         ScriptVm* runtime = vm;
         runtime->dispatch->DispatchEvent(runtime, handle, this, event, arguments, &state);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EffectEventRelayFunctor_operator_call
 
@@ -11687,7 +11689,7 @@ uint32_t ScriptEventSender::EventRelayFunctor_operator_call(ScriptObject* arRefA
         handle = policy->GetHandle(0xA1, arRefAlias);
         if (handle != policy->EmptyHandle()) vm->DispatchMethodCall(handle, objectName, *arguments, functionName, callback);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EventRelayFunctor_operator_call
 
@@ -11881,7 +11883,7 @@ int UserLogDeleteFunctor_operator_call(void* a, void* b, Obj* apLogger)
 {
     if (apLogger)
         apLogger->Destroy(1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UserLogDeleteFunctor_operator_call
 

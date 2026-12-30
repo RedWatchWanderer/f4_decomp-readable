@@ -36,6 +36,7 @@
 #include "types/TESContainer.h"
 #include "types/VatsEffectControl.h"
 #include "types/BSInputDeviceManager.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b178e0
 namespace ns_ExamineMenu_ctor_WorkbenchMenuBase {
@@ -1855,6 +1856,6 @@ uint32_t Unknown_Lambda::ExamineMenu_lambda_14f0d974_operator_call(const Unknown
         }
     }
     ++*index;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_14f0d974_operator_call

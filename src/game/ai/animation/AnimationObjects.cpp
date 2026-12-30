@@ -22,6 +22,7 @@
 #include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140f8c6f0
 namespace ns_AnimationObjects_lambda_3917b636_operator_call {
@@ -1067,7 +1068,7 @@ uint32_t AnimationObjects_lambda_29f7c148_helper_func_cdecl(NiObject* object) {
             BSVisit_TraverseScenegraphAVObjects_lambda_9220d0f5(object, flags);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_AnimationObjects_lambda_29f7c148_helper_func_cdecl
 
@@ -1128,7 +1129,7 @@ uint32_t AnimationObjects_lambda_9220d0f5_operator_call(void* unused, TESObjectR
     if (apChild && apChild->Get3D()) {
         apChild->Update3D(true);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_AnimationObjects_lambda_9220d0f5_operator_call
 

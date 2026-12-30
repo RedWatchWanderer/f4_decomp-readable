@@ -3,18 +3,19 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141b8ce70
 uint32_t BSResource_Archive2_ReaderStream_CreatePlatformContext()
 {
-    return 8;
+    return BSResource::EC_UNSUPPORTED;
 }
 
 // @f4 0x141b8ce80
 // src: REASONED clears the output field and returns the constant result.
 uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* arRead) {
     arRead[0] = 0;
-    return 0x8;
+    return BSResource::EC_UNSUPPORTED;
 }
 
 // @f4 0x141b8cea0
@@ -28,7 +29,7 @@ struct Arg2
 unsigned int BSResource_Archive2_ReaderStream_PlatformSeek(void*, void*, Arg2* arPos)
 {
 	arPos->u0 = 0;
-	return 8;
+	return BSResource::EC_UNSUPPORTED;
 }
 
 // @f4 0x141b8cec0

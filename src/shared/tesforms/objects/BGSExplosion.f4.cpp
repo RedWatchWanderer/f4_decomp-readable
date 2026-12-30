@@ -11,6 +11,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/TESModel.h"
 #include "types/TESFullName.h"
+#include "enums/ENUM_LOD_MULT.h"
 
 // @f4 0x1402ed140
 namespace ns_BGSExplosion_ctor {
@@ -320,7 +321,7 @@ void BGSExplosion::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& ar
         NiPointer<NiNode> sploadedArt;
 
         ModelArgs arArgs;
-        arArgs.eLODFadeMult = 0;
+        arArgs.eLODFadeMult = LOD_MULT_NONE;
         arArgs.uiLoadLevel = 0;
         arArgs.bPrepareAfterLoad = 1;
         arArgs.bFaceGenModel = 0;

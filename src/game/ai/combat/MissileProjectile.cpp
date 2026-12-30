@@ -29,6 +29,9 @@
 #include "fields/MissileProjectile.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "enums/ImpactResult.h"
 
 // @f4 0x140fc3090
 namespace ns_MissileProjectile_lambda_3917b636_operator_call {
@@ -598,7 +601,7 @@ struct MissileProjectile
 
 unsigned char MissileProjectile_GetKillOnCollision(const MissileProjectile* apThis)
 {
-	if (apThis->eImpactResult == 1)
+	if (apThis->eImpactResult == IR_DESTROY)
 	{
 	unsigned __int64 v0 = apThis->uiFlags >> 0x26;
 	if (!((unsigned char)(v0) & 1) || apThis->ImpactsA_iSize >= 3)
@@ -627,7 +630,7 @@ unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis
 	unsigned char allowMovement = Projectile_GetAllowMovement();
 	if (!(unsigned char)allowMovement)
 	{
-	if (apThis->eImpactResult != 3)
+	if (apThis->eImpactResult != IR_IMPALE)
 	{
 	return (unsigned char)allowMovement;
 	}
@@ -1118,7 +1121,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int MissileProjectile_lambda_1b581aab_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MissileProjectile_lambda_1b581aab_operator_call
 
@@ -1207,7 +1210,7 @@ int32_t Record::MissileProjectile_lambda_818033a2_operator_call(Stream* apColObj
     bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, reinterpret_cast<uint16_t*>(&filter));
     filter = (uint16_t)filter | (id << 16);
     apColObj->WriteUInt32(filter);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_MissileProjectile_lambda_818033a2_operator_call
 
@@ -1322,7 +1325,7 @@ int MissileProjectile_lambda_1bb93d4b_operator_call(TypeMatcher* matcher, Form**
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MissileProjectile_lambda_1bb93d4b_operator_call
 

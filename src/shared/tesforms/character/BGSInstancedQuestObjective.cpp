@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "shared/BGSSaveLoadBuffer.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140568460
 struct BGSInstancedQuestObjective_ctor_Form
@@ -250,7 +251,7 @@ int BGSInstancedQuestObjective_lambda_2a618bcc_operator_call(void* self, Closabl
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1405686f0
@@ -271,5 +272,5 @@ int BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl(BGSBaseAlias* a
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }

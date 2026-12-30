@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "types/ImageSpaceEffectFullScreenColor.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428a0de0
 namespace ns_ImageSpaceEffectFullScreenColor_ctor {
@@ -103,7 +104,7 @@ struct Cls {
 extern "C" bool ImageSpaceEffectFullScreenColor_UpdateParams(Cls* self)
 {
     void* p = *reinterpret_cast<void**>(static_cast<uint8_t*>(self->ptr48) + 8);
-    ImageSpaceTexture_SetFilterMode(p, 1);
+    ImageSpaceTexture_SetFilterMode(p, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     void* q = *reinterpret_cast<void**>(self->ptr30);
     ImageSpaceShaderParam_SetPixelConstant_2(q, 0, ImageSpaceEffectFullScreenColor_FullScreenColorA, ImageSpaceEffectFullScreenColor_FullScreenColorA_1, ImageSpaceEffectFullScreenColor_FullScreenColorA_2, ImageSpaceEffectFullScreenColor_FullScreenColorA_3);
     return true;

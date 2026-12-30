@@ -19,6 +19,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BGSKeyword.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402d25a0
 namespace ns_BGSInstanceNamingRules_lambda_3917b636_operator_call {
@@ -1100,7 +1101,7 @@ uint32_t Processor::BGSInstanceNamingRules_lambda_bc039cda_operator_call(ItemArr
     {
         entry->element.unknown020(source);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_bc039cda_operator_call
 
@@ -1138,7 +1139,7 @@ struct Source
 extern "C" int32_t BGSInstanceNamingRules_lambda_76c3c6ee_operator_call(Source* source, Holder* arRuleData)
 {
     arRuleData->handler.slot4(source->node->value);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_76c3c6ee_operator_call
 
@@ -1168,7 +1169,7 @@ uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t self,int6
     BSTArrayHeapAllocator_Deallocate((uint64_t)(arRuleSet));
     *(uint32_t *)(arRuleSet + 2) = 0;
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_d40a7e52_operator_call
 
@@ -1220,7 +1221,7 @@ int RuleSet::BGSInstanceNamingRules_lambda_d40a7e52_helper_func_cdecl()
         Deallocate();
         size = 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_d40a7e52_helper_func_cdecl
 
@@ -1330,7 +1331,7 @@ int BGSInstanceNamingRules_lambda_586ec1f8_operator_call(Owner* owner, Entry* ar
         Table* last = &owner->container->tables[*owner->tableIndex];
         ((Entry*)last->data)[index].flag = 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_586ec1f8_operator_call
 
@@ -1542,7 +1543,7 @@ int BGSInstanceNamingRules_lambda_24a47a5a_operator_call(TESForm* apForm, BGSIns
             }
         } while (++uiCurrentPiece != 10);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_24a47a5a_operator_call
 
@@ -1767,7 +1768,7 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
         stream->Write(str_empty_20, 2, &uibytesWritten);
 
     MemoryManager_AutoScrapBuffer_dtor(&buff);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_eec7ad35_operator_call
 
@@ -1805,7 +1806,7 @@ int BGSInstanceNamingRules_lambda_58078e5e_operator_call(SerializedValue*, Strin
     }
     memcpy_s(BGSInstanceNamingRulesUtils_pCurrentTarget, length, text, length);
     BGSInstanceNamingRulesUtils_pCurrentTarget += length;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_58078e5e_operator_call
 
@@ -2233,7 +2234,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_aa119120(ObjectArray* functor)
         if (item)
             BGSInstanceNamingRules_MergeWith(*(void**)functor, item);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_aa119120
 

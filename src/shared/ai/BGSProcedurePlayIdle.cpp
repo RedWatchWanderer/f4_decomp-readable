@@ -24,6 +24,8 @@
 #include "types/ActionInput.h"
 #include "types/BGSProcedurePlayIdleExecState.h"
 #include "types/BGSAction.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140012980
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -408,7 +410,7 @@ __int64 BGSProcedurePlayIdleExecState::ProcessEvent(const TESPickNewIdleEvent* a
         if ((_InterlockedDecrement(&refObject->m_uiRefCount) & 0x3FF) == 0)
             refObject->DeleteThis();
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BGSProcedurePlayIdleExecState_ProcessEvent
 
@@ -467,7 +469,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void*);
 int BGSProcedurePlayIdle_lambda_45e52a22_operator_call(void** p)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*p);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedurePlayIdle_lambda_45e52a22_operator_call
 
@@ -478,7 +480,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*);
 int BGSProcedurePlayIdle_lambda_89704493_operator_call(void** p)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*p);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedurePlayIdle_lambda_89704493_operator_call
 
@@ -671,7 +673,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedurePlayIdle_lambda_f2020ac5_operator_call
 
@@ -683,7 +685,7 @@ int BGSProcedurePlayIdle_lambda_40ae34ec_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedurePlayIdle_lambda_40ae34ec_operator_call
 
@@ -699,7 +701,7 @@ int BGSProcedurePlayIdle_lambda_11361579_operator_call(C* self, void** arEquippe
         void* p = **(void***)self->f8;
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(p, arEquippedItem, x, b);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedurePlayIdle_lambda_11361579_operator_call
 

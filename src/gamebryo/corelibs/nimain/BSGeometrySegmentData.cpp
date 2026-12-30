@@ -23,6 +23,8 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSGeometrySegmentSharedData.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141b9a610
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
@@ -1144,7 +1146,7 @@ void BSGeometrySegmentData::GetSubSegmentIndicesForBone(uint32_t index, void* ar
 {
     const void* name = BSFixedString_QString(arBoneName);
     uint32_t hash;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, name, 1, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, name, BSCRC32::FORCE_CASE_LOWER, 0);
 
     if (index == uiSegToZeroMap)
         index = 0;
@@ -3253,19 +3255,19 @@ uint32_t BSGeometrySegmentData_lambda_ca1f0a0e_operator_call(ChannelHandle* hand
             if (channel != 0xff)
             {
                 if (registry->pSegments[index].uiChildCount <= channel)
-                    return 1;
+                    return BSContainer::Continue;
                 index += 1 + channel;
             }
         }
         else if (channel != 0xff)
         {
-            return 1;
+            return BSContainer::Continue;
         }
 
         if (index != UINT32_MAX && !registry->pSegments[index].ucDisabledCount)
             BSGeometrySegmentData_DisableSegment(registry, bank, channel, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSGeometrySegmentData_lambda_ca1f0a0e_operator_call
 
@@ -3340,7 +3342,7 @@ int32_t RecordCursor::BSGeometrySegmentData_lambda_19397571_operator_call(uint32
     {
         BSGeometrySegmentData_EnableSegment(recordSet, group, sub, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSGeometrySegmentData_lambda_19397571_operator_call
 

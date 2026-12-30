@@ -40,6 +40,7 @@
 #include "types/PACK_TARG_FILE.h"
 #include "types/PackageTarget.h"
 #include "types/PackageLocation.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406a93d0
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
@@ -92,7 +93,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSPackageData_lambda_799b7a45_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageData_lambda_799b7a45_operator_call
 
@@ -105,7 +106,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSPackageData_lambda_83efdad9_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageData_lambda_83efdad9_operator_call
 
@@ -1903,7 +1904,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageData_lambda_e0539b55_operator_call
 
@@ -1927,7 +1928,7 @@ struct Visitor
 uint32_t Visitor::BGSPackageData_lambda_8502e2d7_operator_call()
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(holder->object);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageData_lambda_8502e2d7_operator_call
 
@@ -1948,7 +1949,7 @@ int BGSPackageData_lambda_79b180f1_operator_call(TypeMatcher* matcher, Form** ar
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageData_lambda_79b180f1_operator_call
 

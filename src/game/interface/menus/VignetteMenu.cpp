@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140be9cb0
 class __declspec(novtable) SWFToCodeFunctionHandler {
@@ -219,7 +220,7 @@ void VignetteMenu_Call(char* self, char* arParams)
     if (value1 == 0) {
         char* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         char* result3 = InterfaceStrings_QVignetteMenu();
-        UIMessageQueue_AddMessage(value2, result3, 3);
+        UIMessageQueue_AddMessage(value2, result3, UIMT_HIDE);
     }
 }
 

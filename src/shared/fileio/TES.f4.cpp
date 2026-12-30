@@ -43,6 +43,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSShaderData.h"
 #include "types/BSGeometry.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1400f4420
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
@@ -3818,7 +3819,7 @@ uint32_t TESObjectCELL::ForEachReference(const SetCullMarkersMultiBoundFunctor& 
             ref.object->AsActor()->SetFlag(aFunc.bCull);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor
 
@@ -3855,7 +3856,7 @@ uint32_t TESObjectCELL::ForEachReference()
             TESObjectREFR_Events::SendInitScript(ReferencesA_pBuffer[i]);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_563a471e
 

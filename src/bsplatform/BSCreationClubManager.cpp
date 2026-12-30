@@ -37,6 +37,7 @@
 #include "shared/SortedRange.h"
 #include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x1425c3fb0
 namespace ns_BSPlatform_BSCreationClubManager_dtor {
@@ -1950,7 +1951,7 @@ void LambdaCapture::BSCreationClubManager_lambda_0fb5607c_operator_call(
 {
     BSTArray<BSPlatform::BSCreation> creations;
 
-    if (aeResult == 0)
+    if (aeResult == ::BSPlatform::BNET_SUCCESS)
     {
         BSCreationConstIter startIt = arCreations.begin();
         BSCreationConstIter endBuf;

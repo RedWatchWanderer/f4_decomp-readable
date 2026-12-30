@@ -4,6 +4,7 @@
 #include <cstring>
 #include "MemoryManager.h"
 #include "shared/MemberValue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b9dbc0
 namespace ns_PipboySpecialMenu_UpdateData {
@@ -347,6 +348,6 @@ int PipboySpecialMenu_lambda_6d65ffce_operator_call(ElementContext* ctx, PipboyO
     ctx->element->SetMember("modifier", FindMember<int32_t>(arSpecial, PipboySpecialData_SpecialModifierKeySC)->value);
     ctx->element->SetMember("description", OwnedText(FindMember<TextBuffer>(arSpecial, PipboySpecialData_SpecialDescriptionKeySC)->value).c_str());
     ++*ctx->index;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboySpecialMenu_lambda_6d65ffce_operator_call

@@ -11,6 +11,8 @@
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
 #include "types/DialogueItem.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -259,7 +261,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
           const GuardPackageData *settings = package ? TESPackage_GetGuardPackageData(package) : 0;
           int limit = settings ? settings->maxWarnings : 3;
           bool shouldWarn = apData->fGuardTimer >= fWarningTimer.Float() && !inImmediate &&
-                            Actor_RequestDetectionLevel(apActor, warned, 3) > 0;
+                            Actor_RequestDetectionLevel(apActor, warned, DETECTION_PRIORITY_NORMAL) > 0;
           bool shouldAttack = apData->iWarningCount > limit || inImmediate;
           apData->fGuardTimer += appTimer_fDelta;
           if (shouldWarn) {
@@ -283,7 +285,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
               else
                 apData->fGuardTimer = -fWarningWarnTimer.Float();
               AIProcess_AimAtTarget(process, apActor, warned, false,
-                            fAIUseWeaponToleranceDegrees.Float() * DEG_TO_RAD_AIProcess_High, 3);
+                            fAIUseWeaponToleranceDegrees.Float() * DEG_TO_RAD_AIProcess_High, ACTOR_LOS_LOCATION_TORSO);
             }
           }
           if (shouldAttack) {

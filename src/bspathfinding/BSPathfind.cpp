@@ -45,6 +45,7 @@
 #include "types/BSPathingNode.h"
 #include "types/BSTAlignedScrapArrayAllocatorBase.h"
 #include "types/ExpiredNavmeshesReadLock.h"
+#include "enums/EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x14248c370
 namespace ns_BSScrapNavmeshInfoPath_ctor {
@@ -4259,7 +4260,7 @@ bool Holder::Test(void* arSourceEdge, void* arDestEdge, int aEdgeType)
         result = o->Check();
     }
     if (result) {
-        result = (aEdgeType != 1);
+        result = (aEdgeType != EIT_LEDGE_UP);
     }
     return result;
 }

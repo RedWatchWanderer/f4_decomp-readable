@@ -8,6 +8,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c78850
 namespace ns_OpenEffect_lambda_3917b636_operator_call {
@@ -159,7 +161,7 @@ extern "C" bool CheckOpenEffectTarget(Owner* arArgs)
     return arArgs->service
         && arArgs->service->GetActive()
         && !arArgs->service->IsBlocked()
-        && (TESObjectREFR_IsReferenceFormType(0x20) || TESObjectREFR_IsReferenceFormType(0x1f));
+        && (TESObjectREFR_IsReferenceFormType(DOOR_ID) || TESObjectREFR_IsReferenceFormType(CONT_ID));
 }
 }   // namespace ns_CheckOpenEffectTarget
 
@@ -526,7 +528,7 @@ void CheckOpenEffectTarget();
 
 void init_openRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(openRegistrar, 16, OpenEffect_Instantiate, 0, CheckOpenEffectTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(openRegistrar, EffectArchetypes::OPEN, OpenEffect_Instantiate, 0, CheckOpenEffectTarget);
 }
 }   // namespace ns_init_openRegistrar
 

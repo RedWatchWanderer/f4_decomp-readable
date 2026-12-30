@@ -3,13 +3,14 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "types/hknpCharacterState.h"
 
 // @f4 0x141e14db0
 class bhkCharacterStateFlying;
 
 unsigned int bhkCharacterStateFlying_getType(const bhkCharacterStateFlying*)
 {
-    return 0x4u;
+    return hknpCharacterState::HK_CHARACTER_FLYING;
 }
 
 // @f4 0x141e14dc0

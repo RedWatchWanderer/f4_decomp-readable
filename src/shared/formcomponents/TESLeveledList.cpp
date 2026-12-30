@@ -35,6 +35,7 @@
 #include "types/ContainerItemExtra.h"
 #include "types/BGSKeyword.h"
 #include "types/TESLeveledList.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14015b170
 namespace ns_TESLeveledList_lambda_3917b636_operator_call {
@@ -119,7 +120,7 @@ int TESLeveledList_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESLeveledList_lambda_8070c6ed_operator_call
 

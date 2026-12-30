@@ -12,6 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c5f790
 namespace ns_ImmunityEffect_lambda_3763db3e_ctor {
@@ -520,7 +521,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_immunityRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(immunityRegistrar, 46, ImmunityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(immunityRegistrar, EffectArchetypes::IMMUNITY, ImmunityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 }   // namespace ns_init_immunityRegistrar
 

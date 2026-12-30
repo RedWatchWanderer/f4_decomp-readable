@@ -11,6 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
+#include "enums/BGSConveyorBelt.h"
 
 // @f4 0x140057080
 namespace ns_BGSConveyorBelt_Remove {
@@ -69,7 +70,7 @@ uint32_t TESObjectREFR::BGSConveyorBelt_Remove() {
             return result;
         }
     }
-    return 5;
+    return BGSConveyorBelt::ERR_NOT_FOUND;
 }
 }   // namespace ns_BGSConveyorBelt_Remove
 

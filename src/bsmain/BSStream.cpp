@@ -19,6 +19,7 @@
 #include "NiObjectNET.h"
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x141cdfb40
 namespace ns_BSStream_ObjectRefRec {
@@ -1177,7 +1178,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStre
 {
     uint32_t count;
     uint32_t* out = &count;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(out, *(void**)aKey, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(out, *(void**)aKey, BSCRC32::FORCE_CASE_NONE, 0);
 
     const uint32_t total = count;
     void* unk = owner->unk20;
@@ -1763,7 +1764,7 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, uint64_t key, uint32
 bool BSTScatterTableBase_GetAtImpl_NiObjectNET(HashTable* table, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, *aKey, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, *aKey, BSCRC32::FORCE_CASE_NONE, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -1883,7 +1884,7 @@ void* BSStream::BSStream_GetObjectReference(const char* apString)
     if (t && apString)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, apString, 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, apString, BSCRC32::FORCE_CASE_NONE, 0);
         Entry* found = Find(t, hash, apString);
         if (found)
             result = found->value;
@@ -1924,7 +1925,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_char_Hash(uint64_t self, uint64_t aKey
 {
     uint32_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, BSCRC32::FORCE_CASE_NONE, 0);
     const uint32_t value3 = outputValue1;
     return value3;
 }
@@ -2033,7 +2034,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries,
 inline unsigned int HashKey(const char* key)
 {
     unsigned int hash;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, key, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, key, BSCRC32::FORCE_CASE_NONE, 0);
     return hash;
 }
 
@@ -2086,7 +2087,7 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_char(uint64_t self, uint64_t aKey, uin
     uint32_t outputValue1;
     uint64_t outputValue2;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, BSCRC32::FORCE_CASE_NONE, 0);
     const uint32_t value3 = outputValue1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     outputValue2 = aValue;

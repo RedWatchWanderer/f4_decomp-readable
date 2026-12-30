@@ -5,6 +5,7 @@
 #include "shared/BSShader.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "MemoryManager.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142870f10
 extern char MemoryManager_Instance_cbuffer[];
@@ -96,21 +97,21 @@ public:
 void ImageSpaceEffectSunbeams::Setup(ImageSpaceManager* apManager, ImageSpaceEffectParam*) {
     ImageSpaceEffect_SetEffectCount(this, 2);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&pTextures, 4);
-    ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, 0);
+    ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceTexture* depth = pTextures.data[2];
     ImageSpaceTexture_SetTextureDepthBuffer(depth, 1);
-    ImageSpaceTexture_SetClampMode(depth, 0);
-    ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, 0);
+    ImageSpaceTexture_SetClampMode(depth, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+    ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceTexture* renderTarget = pTextures.data[3];
     ImageSpaceTexture_SetTextureRenderTarget(renderTarget, 19);
-    ImageSpaceTexture_SetClampMode(renderTarget, 0);
+    ImageSpaceTexture_SetClampMode(renderTarget, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 
     ImageSpaceShaderParam* param = new ImageSpaceShaderParam;
     BSImagespaceShader* shader = static_cast<BSImagespaceShader*>(apManager->pEffectList.data[72]);
     shader->bIsActive = true;
     param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
     pEffectParamList.SetAt(0, param);
-    ImageSpaceEffect_SetEffectInputs(this, 0, 2, 0);
+    ImageSpaceEffect_SetEffectInputs(this, 0, 2, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(this, 0, shader, param, 3);
 
     param = new ImageSpaceShaderParam;
@@ -118,6 +119,6 @@ void ImageSpaceEffectSunbeams::Setup(ImageSpaceManager* apManager, ImageSpaceEff
     shader->bIsActive = true;
     param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
     pEffectParamList.SetAt(1, param);
-    ImageSpaceEffect_SetEffectInputs_2(this, 1, 1, 3, 0, 0);
+    ImageSpaceEffect_SetEffectInputs_2(this, 1, 1, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(this, 1, shader, param, 0);
 }

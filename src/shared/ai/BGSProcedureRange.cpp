@@ -70,6 +70,10 @@
 #include "types/MovementParameters.h"
 #include "types/BSActorPathingMessageQueue.h"
 #include "types/BSPathingSolution.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "types/BGSProcedureRangeExecState.h"
 
 // @f4 0x140014a00
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -222,7 +226,7 @@ uint32_t AllCheck::BGSProcedureRange_lambda_b4f61d57_operator_call(uint32_t inde
 {
     if (apSetting)
         *allPassed &= checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureRange_lambda_b4f61d57_operator_call
 
@@ -1161,7 +1165,7 @@ void BGSProcedureRangeExecState_RecycleChildren(BGSProcedureRangeExecState* self
     self->spRequest = 0;
     self->spParameters = 0;
     self->spMessageQueue = 0;
-    self->eState = 0;
+    self->eState = ::BGSProcedureRangeExecState::RANGE_STATE_RANGING;
 }
 }   // namespace ns_BGSProcedureRangeExecState_RecycleChildren
 
@@ -1778,7 +1782,7 @@ extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecStat
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BGSProcedureRangeExecState_ProcessEvent
 
@@ -2342,7 +2346,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void*);
 int BGSProcedureRange_lambda_86af4137_operator_call(void** self)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureRange_lambda_86af4137_operator_call
 
@@ -2353,7 +2357,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*);
 int BGSProcedureRange_lambda_78ddb681_operator_call(void** self)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*self);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureRange_lambda_78ddb681_operator_call
 
@@ -2616,7 +2620,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureRange_lambda_4f851cc7_operator_call
 
@@ -2629,7 +2633,7 @@ int BGSProcedureRange_lambda_ab1a202e_operator_call(void** self)
     void* p = *self;
     void* q = *(void**)p;
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(q);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureRange_lambda_ab1a202e_operator_call
 
@@ -3780,7 +3784,7 @@ uint32_t TreeNode::BSTBTreePolicy_IterateNode_lambda_b4f61d57(AllKeysPass& arFun
         } while (--remaining != 0);
         return *child ? (*child)->BSTBTreePolicy_IterateNode_lambda_b4f61d57(arFunctor) : 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_b4f61d57
 
@@ -6484,7 +6488,7 @@ int ReleaseHeapEntry(void*, void*, void* apItem)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_RangeFollowerInfo
 
@@ -8789,7 +8793,7 @@ uint32_t MovementParameters::GetClassType()
 {
     if (MovementParameters_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParameters_GetClassType_icrc, "MovementParameters", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParameters_GetClassType_icrc, "MovementParameters", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementParameters_GetClassType_icrc;
 }
@@ -9434,7 +9438,7 @@ int MovementParameters_GetType()
 {
     if (MovementParameters_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParameters_GetClassType_icrc, "MovementParameters", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParameters_GetClassType_icrc, "MovementParameters", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementParameters_GetClassType_icrc;
 }

@@ -27,6 +27,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiSwitchNode.h"
 #include "types/NiNode.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141bdc230
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
@@ -3487,9 +3488,9 @@ uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindA
                 delete previous;
             }
         }
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call
 

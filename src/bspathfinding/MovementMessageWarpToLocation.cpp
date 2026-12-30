@@ -9,6 +9,7 @@
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
 #include "BSPathingLocation.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142535720
 namespace ns_MovementMessageWarpToLocation_ctor {
@@ -117,7 +118,7 @@ uint32_t MovementMessageWarpToLocation_GetType()
 {
     uint32_t typeId = icrc_MovementMessageWarpToLocation;
     if (typeId == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", BSCRC32::FORCE_CASE_NONE, 0);
         typeId = icrc_MovementMessageWarpToLocation;
     }
     return typeId;
@@ -132,7 +133,7 @@ int MovementMessageWarpToLocation_GetClassType()
 {
     if (icrc_MovementMessageWarpToLocation == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageWarpToLocation;
 }
@@ -589,7 +590,7 @@ void init_autoRegisterMovementMessageWarpToLocation()
 {
     if (icrc_MovementMessageWarpToLocation == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageWarpToLocation(autoRegisterMovementMessageWarpToLocation, icrc_MovementMessageWarpToLocation);
     atexit_atonexit(atexit_autoRegisterMovementMessageWarpToLocation);

@@ -3,6 +3,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b96c0
 struct Object2;
@@ -130,5 +131,5 @@ void SendUIMessage_StartLoadingScreenFade(bool abFadeOut, float afFadeDuration,
 
     UIMessageQueue* __restrict queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& menu = InterfaceStrings_QFaderMenu();
-    UIMessageQueue_AddMessage_FaderData(queue, menu, 1, pdata);
+    UIMessageQueue_AddMessage_FaderData(queue, menu, UIMT_SHOW, pdata);
 }

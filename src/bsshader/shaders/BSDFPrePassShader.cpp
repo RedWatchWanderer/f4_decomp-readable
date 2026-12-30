@@ -12,6 +12,7 @@
 #include <windows.h>
 #include "shared/BSShader.h"
 #include "types/BSDFPrePassShader.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142861d60
 
@@ -411,7 +412,7 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     bool procedural =
         (auiCurrentPass & (1u << 28)) && (auiCurrentPass & (1u << 27));
     setIndexBuffer(!procedural);
-    ConstantGroup *pixel = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
+    ConstantGroup *pixel = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
     if (auiCurrentPass & (1u << 15))
       setWriteMode(1);
     else
@@ -419,9 +420,9 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     unsigned mask = 0x234806a4 | (procedural ? 0u : (1u << 28));
     if (!(auiCurrentPass & mask) && !ForceZWrites) {
       RendererShadowState &s = currentState();
-      if (s.eDepthStencilDepthMode != 1) {
+      if (s.eDepthStencilDepthMode != ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST) {
         s.uiDirty |= 4;
-        s.eDepthStencilDepthMode = 1;
+        s.eDepthStencilDepthMode = ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST;
       }
     }
     if (auiCurrentPass & (1u << 12)) {
@@ -432,7 +433,7 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     }
     ConstantGroup *vertex = 0;
     if ((auiCurrentPass & (1u << 9)) && !(auiCurrentPass & (1u << 29))) {
-      vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 0);
+      vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
       unsigned char slot = BSShader_pCurrentVertexShader->offset[22];
       Vec4 &out = slot != 255 ? vertex->at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp[0];
       const NiPoint3 &pos = currentState().PosAdjust;
@@ -443,7 +444,7 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     }
     if (auiCurrentPass & (1u << 29)) {
       if (!vertex)
-        vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 0);
+        vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
       const NiPoint3 &pos = currentState().PosAdjust;
       unsigned char slot = BSShader_pCurrentVertexShader->offset[41];
       Vec4 *out = slot != 255 ? &vertex->at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
@@ -480,7 +481,7 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     if ((auiCurrentPass & (1u << 16)) && !(auiCurrentPass & (1u << 11)))
       BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 4, BSShaderManager_St_uiPipboyScreenTarget, false);
     if (BSShader_pCurrentVertexShader->offset[21] != 255) {
-      ConstantGroup *material = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 1);
+      ConstantGroup *material = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
       unsigned char offset = BSShader_pCurrentVertexShader->offset[21];
       Vec4 &out = offset != 255 ? material->at(offset) : BSGraphics_Renderer_GetShaderConstantPointer_tmp[0];
       out.x = 0;

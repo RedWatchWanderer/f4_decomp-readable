@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "shared/DispatchObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14292ca40
 namespace ns_BSGameDataSystemUtility_QInstance {
@@ -154,7 +155,7 @@ int BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(ArchiveSearchCon
         } while (FindNextFileA(handle, context->findData));
     }
     FindClose(handle);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call
 

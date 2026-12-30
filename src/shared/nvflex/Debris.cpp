@@ -28,6 +28,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x14025dfc0
 int NVFlex_StringToDebrisType(const char* name)
@@ -1490,7 +1491,7 @@ uint32_t PointerArray_140261300::NVFlex_CollectMeshes_operator_call(Source_14026
                 *item = clone;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_NVFlex_CollectMeshes_operator_call
 

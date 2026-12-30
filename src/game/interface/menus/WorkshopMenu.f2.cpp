@@ -13,6 +13,7 @@
 #include "types/MouseMoveEvent.h"
 #include "types/WorkshopMenuGeometry.h"
 #include "types/EaseOutInterpolator.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140bf18c0
 namespace ns_WorkshopMenu_HandleEvent_MouseMoveEvent {
@@ -601,7 +602,7 @@ int WorkshopMenu_lambda_1292e8de_operator_call(DisplayVisitor *visit, const Disp
       WorkshopMenu_SetPositionRotationAndStoredItemCount(visit->display, aItem.model, aItem.scene, aItem.row,
                     aItem.column, aItem.rotation);
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_1292e8de_operator_call
 

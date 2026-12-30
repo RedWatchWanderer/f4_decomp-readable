@@ -26,6 +26,7 @@
 #include "types/CellHfCollision.h"
 #include "types/ExtraDataList.h"
 #include "types/hknpEventSignal.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x1406372c0
 namespace ns_LoadedAreaBound_KillSDM {
@@ -354,7 +355,7 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
             if (!hkSignal2_hasSubscription(&contactSignal, 0, &LoadedAreaBound::ContactEvent))
                 hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(&contactSignal, &LoadedAreaBound::ContactEvent, "BoundListener");
 
-            hknpEventSignal& exitSignal = hknpWorld_getEventSignal(pWorld, 0xc);
+            hknpEventSignal& exitSignal = hknpWorld_getEventSignal(pWorld, hknpEventType::BODY_EXITED_BROAD_PHASE);
             if (!hkSignal2_hasSubscription(&exitSignal, 0, &LoadedAreaBound_BroadphaseExit))
                 hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(&exitSignal, &LoadedAreaBound_BroadphaseExit, "LoadedAreaBound::BroadphaseExit");
         }

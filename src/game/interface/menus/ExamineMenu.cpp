@@ -51,6 +51,10 @@
 #include "types/ExtraDataList.h"
 #include "types/INSTANCE_FILTER.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
+#include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "types/InputEvent.h"
 
 // @f4 0x140b17620
 namespace ns_ExamineMenu_lambda_3917b636_operator_call {
@@ -1891,7 +1895,7 @@ void ExamineMenu::ShowConfirmMenu(void* apData, void* apCallback)
     }
 
     void* target = InterfaceStrings_QExamineConfirmMenu();
-    BSUIMessageData_SendUIPtrMessage(target, 1, apData);
+    BSUIMessageData_SendUIPtrMessage(target, UIMT_SHOW, apData);
     ExamineConfirmMenu_SetConfirmCallback(apCallback);
 }
 }   // namespace ns_ExamineMenu_ShowConfirmMenu
@@ -2284,7 +2288,7 @@ int ExamineMenu_lambda_f03d3a35_operator_call(Capture* self, TESForm* apForm)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_f03d3a35_operator_call
 
@@ -2452,7 +2456,7 @@ extern "C" int ExamineMenu_lambda_101bb33b_operator_call(void** self, void* arMo
     if (ptr != nullptr) {
         BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae(reinterpret_cast<uint8_t*>(ptr) + 8, self[1]);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_101bb33b_operator_call
 
@@ -2770,7 +2774,7 @@ BSContainer::ForEachResult lambda_26b7e685bc4f0e64598357e284cdff9f::operator()(B
     {
         bool showRank = true;
         CheckConstructible checker = { &arMod, &showRank };
-        BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(0x8f, checker);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(COBJ_ID, checker);
 
         char str[260];
         memset(str, 0, sizeof(str));
@@ -3253,9 +3257,9 @@ int FindItemFunctor::ExamineMenu_lambda_581455a5_operator_call(Item* arMod, void
     if (pKeyword == pOwner->pEntries[pOwner->uiCurrent].pKeyword && !arMod->GetFlag7() && strlen(arMod->kName.GetFullName()) != 0) {
         *ppItemOut = arMod;
         *pbValueOut = acRank;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_581455a5_operator_call
 
@@ -3306,7 +3310,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, Mo
 int ExamineMenu_lambda_d9ec4a83_operator_call(Closure* closure, Candidate* apObj)
 {
     if (apObj->key != *closure->key || apObj->kind != *closure->kind)
-        return 1;
+        return BSContainer::Continue;
 
     bool hasRequired = BGSConstructibleObject_ListHasRequiredItems(apObj->item, &closure->owner->requirements, false, false);
     MenuState* menu = closure->menu;
@@ -3318,7 +3322,7 @@ int ExamineMenu_lambda_d9ec4a83_operator_call(Closure* closure, Candidate* apObj
     if ((uint8_t)(value.type >> 6) & 1)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.data.string);
     *closure->found = 1;
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_ExamineMenu_lambda_d9ec4a83_operator_call
 
@@ -4226,7 +4230,7 @@ int Owner::ExamineMenu_lambda_549ee000_operator_call(Obj** Object)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_549ee000_operator_call
 
@@ -4274,14 +4278,14 @@ int ExamineMenu_lambda_5b5cf832_operator_call(Object3* apArg1, Object* apArg2)
     {
         if (apArg2->m0 == 0)
         {
-            return 1;
+            return BSContainer::Continue;
         }
         value4 = apArg2->m0;
     }
     void* value3 = apArg1->m0;
     tmp = 0;
     TESObjectREFR_AddInventoryItem(value3, value4, &tmp, apArg2->m8, 0, 0, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_5b5cf832_operator_call
 
@@ -4460,7 +4464,7 @@ uint32_t ExamineMenu_lambda_4606700b_operator_call(char* self, char* pObject)
     char* v2 = *reinterpret_cast<char**>(self);
     char* v3 = *reinterpret_cast<char**>(pObject);
     WorkbenchMenuBase_RemoveItemFromWorkshopContainers(v2, v3, v1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_4606700b_operator_call
 
@@ -4473,7 +4477,7 @@ void WorkbenchMenuBase_QueueCraftingComponent(Target* target);
 int ExamineMenu_lambda_3b70e8c3_operator_call(Target** slot)
 {
     WorkbenchMenuBase_QueueCraftingComponent(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_3b70e8c3_operator_call
 
@@ -4484,7 +4488,7 @@ uint64_t BGSKeyword_GetTypedKeywordByIndex(uint32_t, uint32_t);
 uint32_t ExamineMenu_lambda_8ca1d11d_operator_call(uint64_t self, uint64_t arMod)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arMod + 0xc0);
-    const uint64_t callResult1 = BGSKeyword_GetTypedKeywordByIndex(2, static_cast<uint32_t>(value1));
+    const uint64_t callResult1 = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, static_cast<uint32_t>(value1));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x460);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x440);
@@ -4494,11 +4498,11 @@ uint32_t ExamineMenu_lambda_8ca1d11d_operator_call(uint64_t self, uint64_t arMod
         if (!((static_cast<uint8_t>((value7 >> 7)) & 1) != 0)) {
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             *reinterpret_cast<uint64_t*>(value8) = arMod;
-            return 0;
+            return BSContainer::Stop;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_8ca1d11d_operator_call
 
@@ -4581,16 +4585,16 @@ struct FormatBuffer {
 int ExamineMenu_lambda_f287a051_operator_call(Menu* menu, ComparedObject* apMod, PropertyModInfo* arppropMod)
 {
     if (menu->selectionHolder->selected != 0 && apMod != menu->selectionHolder->selected)
-        return 1;
+        return BSContainer::Continue;
     if (apMod == 0)
-        return 1;
+        return BSContainer::Continue;
     uint8_t deletedFlag = apMod->flags >> 7;
     if (deletedFlag & 1)
-        return 1;
+        return BSContainer::Continue;
     if ((arppropMod->flags & 0xe000) == 0) {
         if (arppropMod->value.asUInt >= 0xffffffffu) {
             if (arppropMod->unk04 >= 0xffffffffu)
-                return 1;
+                return BSContainer::Continue;
         }
     }
 
@@ -4631,7 +4635,7 @@ finish:
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocated, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_f287a051_operator_call
 
@@ -4814,7 +4818,7 @@ uint32_t ExamineMenu_lambda_e1ec67da_operator_call(void* self, char* aItem)
     char* v3 = *reinterpret_cast<char**>(aItem);
     l58 = 0;
     TESObjectREFR_AddInventoryItem(v2, v3, &l58, v1, 0, 0, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_e1ec67da_operator_call
 
@@ -4832,7 +4836,7 @@ uint32_t ExamineMenu_lambda_e1ec67da_helper_func_cdecl(char* aItem)
     char* v3 = pPlayer_2;
     l50 = 0;
     TESObjectREFR_AddInventoryItem(v3, v2, &l50, v1, 0, 0, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_e1ec67da_helper_func_cdecl
 
@@ -4857,7 +4861,7 @@ int ExamineMenu_lambda_f5a114ca_operator_call(Self* self, void* arMod)
         tmp.a = self->m_uField0;
         BGSTypedFormValuePair_ForEachPair_lambda_e475e2b7(&tmp, *(void**)((char*)r + 0x50));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_f5a114ca_operator_call
 
@@ -4985,7 +4989,7 @@ uint32_t CountVisitor::ExamineMenu_lambda_c6aa9396_operator_call(TESForm* apForm
             BSTArray_Add_TESForm_uint(target->list, apForm, auiCount);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_c6aa9396_operator_call
 
@@ -5042,7 +5046,7 @@ uint32_t ExamineMenu_lambda_e475e2b7_operator_call(Closure* self, TESForm* apFor
         if (notFound)
             BSTArray_Add_TESForm_uint(items, apForm, aCount);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_e475e2b7_operator_call
 
@@ -5467,7 +5471,7 @@ int ExamineMenu_lambda_6d6d9cbf_operator_call(ExamineModLambda* apThis, ExamineM
             BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae((char*)pObject + 8, pRef->pTarget);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_6d6d9cbf_operator_call
 
@@ -5718,7 +5722,7 @@ extern "C" int32_t ExamineMenu_lambda_4b558d91_operator_call(TESObjectARMO_lambd
         uint8_t val = *self->unk08;
         if (arMod[0xc5] != val)
         {
-            return 1;
+            return BSContainer::Continue;
         }
     }
 
@@ -5727,7 +5731,7 @@ extern "C" int32_t ExamineMenu_lambda_4b558d91_operator_call(TESObjectARMO_lambd
     BGSMod_Container_ForEachPropertyMod_lambda_220f705a(arMod + 0x88, self->unk20);
     *self->unk10 = nullptr;
     *self->unk18 = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_4b558d91_operator_call
 
@@ -5779,7 +5783,7 @@ int ExamineMenu_lambda_069e705c_operator_call(LocalVisitor* visitor, Form* arMod
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_069e705c_operator_call
 
@@ -5811,11 +5815,11 @@ uint32_t ExamineMenu_lambda_7d93f1b6_operator_call(uint64_t self, uint64_t arDat
                     if (!(value13 == 0)) {
                         const uint64_t value14 = *reinterpret_cast<const uint64_t*>(value8 + 0x8);
                         const uint64_t callResult3 = BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae((value13 + 8), value14);
-                        return 1;
+                        return BSContainer::Continue;
                     }
-                    return 1;
+                    return BSContainer::Continue;
                 }
-                return 1;
+                return BSContainer::Continue;
             }
             const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
             const uint64_t callResult2 = TESForm_GetFormComponent_2(callResult1, 0x41505041, value4);
@@ -5826,13 +5830,13 @@ uint32_t ExamineMenu_lambda_7d93f1b6_operator_call(uint64_t self, uint64_t arDat
             if (!(value12 == 0)) {
                 const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value7 + 0x8);
                 const uint64_t callResult3 = BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae((value12 + 8), value13);
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_7d93f1b6_operator_call
 
@@ -6044,7 +6048,7 @@ uint32_t ExamineMenu_lambda_ba38413a_operator_call(uint64_t self, const Observed
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_ba38413a_operator_call
 
@@ -6104,20 +6108,20 @@ int32_t ExamineMenu_lambda_1107c60e_operator_call(ChainOwner* self, LookupParam*
             bool bit = ((object->state >> 7) & 1) != 0;
             if (head->flag->value != 0) {
                 if (bit)
-                    return 1;
+                    return BSContainer::Continue;
             }
 
             ChainTail* tail = (ChainTail*)head->tail;
             if (object != (LookupObject*)*tail->object)
-                return 1;
+                return BSContainer::Continue;
             if (arData->field5 != *tail->tag)
-                return 1;
+                return BSContainer::Continue;
 
             *tail->out = *tail->value;
             *tail->result = 1;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_1107c60e_operator_call
 
@@ -6267,7 +6271,7 @@ int ExamineMenu_lambda_20f599ac_operator_call(void** object, uint32_t* arData)
     void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
     if (found != NULL)
         return ExamineMenu_lambda_3ee71ab6_operator_call(*object, found, arData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_20f599ac_operator_call
 
@@ -6320,26 +6324,26 @@ extern void BGSMod_Container_ForEachPropertyMod_lambda_220f705a(WorkSection* sec
 int ExamineMenu_lambda_7d3cd080_operator_call(WorkerContext* context, WorkItem* arMod, WorkRequest* arData)
 {
     if (arData->skip)
-        return 1;
+        return BSContainer::Continue;
 
     if (*context->active)
     {
         const bool selected = ((arMod->flags >> 7) & 1) != 0;
         if (selected)
-            return 1;
+            return BSContainer::Continue;
     }
 
     uint8_t priority = arData->priority;
     WorkState* state = context->state;
     if (*state->inUse && arMod->ownerId != *state->ownerId)
-        return 1;
+        return BSContainer::Continue;
 
     *state->current = arMod;
     *state->state = priority;
     BGSMod_Container_ForEachPropertyMod_lambda_220f705a(&arMod->section, state->context);
     *state->current = 0;
     *state->state = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_7d3cd080_operator_call
 
@@ -6497,7 +6501,7 @@ int Handler::ExamineMenu_lambda_dd739411_operator_call(Event* arData)
     Form* form = BGSObjectInstanceExtra_GetModFromID(arData->formId);
     if (form)
         return target->ExamineMenu_lambda_7d3cd080_operator_call(form, arData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_dd739411_operator_call
 
@@ -7578,7 +7582,7 @@ uint32_t BSTArray_ForEach_lambda_4606700b(const EntryArray* array, const uint64_
     }
     for (Entry* entry = first; entry != last; ++entry)
         WorkbenchMenuBase_RemoveItemFromWorkshopContainers(*functor, entry->first, entry->second);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_4606700b
 
@@ -7801,7 +7805,7 @@ uint32_t EntryList::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lamb
             VisitCounts(it->counts, f);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62
 
@@ -8324,7 +8328,7 @@ int BSTArray_ForEach_lambda_e1ec67da(LocalArr* self)
         LocalBSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> sp;
         pPlayer_2->AddInventoryItem(p->obj, sp, p->count, 0, 0, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e1ec67da
 #pragma pop_macro("LocalArr")
@@ -13340,7 +13344,7 @@ int ExamineMenu_ComponentBuilderFunctor_operator_call(Handler* self, Event* apFo
         if (!self->field20)
             self->field20 = 1;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_ComponentBuilderFunctor_operator_call
 
@@ -14737,7 +14741,7 @@ void atexit_UserEvents_QLTrigger_LTriggerStr();
 
 bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
 {
-    if (apEvent->eHandled != 2 && apEvent->eEventType == 0)
+    if (apEvent->eHandled != ::InputEvent::HR_HANDLED_STOP && apEvent->eEventType == IET_BUTTON)
     {
         Object2* result = apEvent->QUserEvent();
         if ((UserEvents_QLTrigger_local_static_guard & 1) == 0)

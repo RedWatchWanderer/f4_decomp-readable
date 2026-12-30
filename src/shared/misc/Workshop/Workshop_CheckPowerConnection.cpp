@@ -15,6 +15,7 @@
 #include "NiTransform.h"
 #include "Workshop_ExtraData.h"
 #include "types/hkRefCountedProperties.h"
+#include "enums/EXTRA_FLAGS_ENUM.h"
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -381,7 +382,7 @@ void CheckPowerConnection(ExtraData &arExtra, TESObjectREFR &arConnection) {
     else if (first && first->iFormID != arConnection.iFormID)
       arExtra.AddConnection(arConnection, *first, pwire);
   }
-  ExtraDataList_SetExtraFlag(arConnection.spExtraList.pPtr, 0x40, true);
+  ExtraDataList_SetExtraFlag(arConnection.spExtraList.pPtr, EXTRA_FLAG_POWER_CONNECTOR_FIXED, true);
   arConnection.AddChange(static_cast<int>(0x80000000u));
 }
 }

@@ -11,6 +11,7 @@
 #include <locale.h>
 #include <windows.h>
 #include "havok_base.h"
+#include "types/hkgpConvexHull.h"
 
 // @f4 0x14169e4a0
 namespace ns_hkGeometryUtility_createConvexGeometry {
@@ -37,7 +38,7 @@ void hkGeometryUtility_createConvexGeometry(void* stridedVertsIn, void* geometry
     hkgpConvexHull_BuildConfig_ctor(&config);
     config.flag = 1;
     if (hkgpConvexHull_build_hkStridedVertices(&hull, stridedVertsIn, &config) != -1)
-        hkgpConvexHull_generateGeometry(&hull, 1, geometryOut, -1, true);
+        hkgpConvexHull_generateGeometry(&hull, hkgpConvexHull::INTERNAL_VERTICES, geometryOut, -1, true);
     hkgpConvexHull_dtor(&hull);
 }
 }   // namespace ns_hkGeometryUtility_createConvexGeometry
@@ -102,7 +103,7 @@ void hkGeometryUtility_createConvexGeometry_hkArray(HullPointList* stridedVertsI
     hkgpConvexHull_BuildConfig_ctor(&config);
     config.flag = 1;
     if (hkgpConvexHull_build_hkStridedVertices(&hull, stridedVertsIn, &config) != -1) {
-        hkgpConvexHull_generateGeometry(&hull, 1, &geometryOut, -1, true);
+        hkgpConvexHull_generateGeometry(&hull, ::hkgpConvexHull::INTERNAL_VERTICES, &geometryOut, -1, true);
         hkgpConvexHull_buildIndices(&hull, 0.99998999f, false);
         hkgpConvexHull_fetchPlanes(&hull, planeEquationsOut);
     }

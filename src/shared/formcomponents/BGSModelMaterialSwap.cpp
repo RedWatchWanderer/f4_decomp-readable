@@ -15,6 +15,8 @@
 #include "types/TESModel.h"
 #include "types/BSShaderMaterial.h"
 #include "types/BGSModelMaterialSwap.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140052c50
 namespace ns_BGSModelMaterialSwap_ctor {
@@ -406,7 +408,7 @@ int32_t KindCounter::BGSModelMaterialSwap_lambda_1124bcae_operator_call(CountTar
 		if (BSFixedString_QLength(object->state))
 			++*count;
 	}
-	return 0;
+	return BSVisit::Continue;
 }
 }   // namespace ns_BGSModelMaterialSwap_lambda_1124bcae_operator_call
 
@@ -561,7 +563,7 @@ uint32_t BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ForEach_lambda_56e6984b(
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ForEach_lambda_56e6984b
 

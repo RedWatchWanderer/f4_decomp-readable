@@ -25,6 +25,7 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "types/BGSSoundCategory.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402d8df0
 namespace ns_BGSSoundCategorySnapshot_ctor {
@@ -460,7 +461,7 @@ int Binding::BGSSoundCategorySnapshot_lambda_98ab8720_operator_call(uint64_t apC
             TESForm_GetFormByNumericID(*id), 0, &TESForm_RTTI_Type_Descriptor, &BGSSoundCategory_RTTI_Type_Descriptor, 0);
         apCategory = (uint64_t)category;
         if (!category)
-            return 1;
+            return BSContainer::Continue;
     }
     Table* table = &context->table;
     uint16_t result;
@@ -474,7 +475,7 @@ int Binding::BGSSoundCategorySnapshot_lambda_98ab8720_operator_call(uint64_t apC
             BSTScatterTableBase_Rehash_BGSSoundCategory_float(table);
         } while (!BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(table, table->entries, hash, &apCategory, &afMultiplier, &result));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSoundCategorySnapshot_lambda_98ab8720_operator_call
 

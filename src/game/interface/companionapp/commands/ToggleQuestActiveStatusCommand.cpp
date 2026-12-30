@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "types/BGSBaseAlias.h"
 #include "types/ToggleQuestActiveStatusCommand.h"
+#include "enums/QUEST_TYPE.h"
 
 // @f4 0x1409fb690
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
@@ -60,7 +61,7 @@ ToggleQuestActiveStatusCommand* ToggleQuestActiveStatusCommand_ctor(ToggleQuestA
 	PipboyCommand_ctor(apThis);
 	apThis->pVtable = ToggleQuestActiveStatusCommand_vftable;
 	apThis->u28 = 0;
-	apThis->eQuestType = 0;
+	apThis->eQuestType = QTYPE_NONE;
 	return apThis;
 }
 }   // namespace ns_ToggleQuestActiveStatusCommand_ctor

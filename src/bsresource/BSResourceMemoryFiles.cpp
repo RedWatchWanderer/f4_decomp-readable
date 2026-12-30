@@ -12,6 +12,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/OwnedObject.h"
 #include "shared/BGSObjectInstance.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141b8ced0
 namespace ns_BSResource_MemoryFileLocation_ctor {
@@ -1343,7 +1344,7 @@ public:
 int32_t BSResource::MemoryFileStream::DoOpen()
 {
     data = NULL;
-    return 0;
+    return ::BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_MemoryFileStream_DoOpen
 
@@ -1376,7 +1377,7 @@ int BSResource_MemoryFileStream_DoRead(MemoryFileStream* object, void* apBuffer,
         memcpy_s(apBuffer, copied, &buffer->unknown018[position], copied);
     object->position = end;
     *auiRead = copied;
-    return 0;
+    return BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_MemoryFileStream_DoRead
 
@@ -1405,7 +1406,7 @@ extern "C" int BSResource_MemoryFileStream_DoReadAt(MemoryFileStream* self, void
         memcpy_s(destPtr, size, base + auiPos, size);
     }
     *auiRead = size;
-    return 0;
+    return BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_MemoryFileStream_DoReadAt
 
@@ -1448,13 +1449,13 @@ uint32_t MemoryFileStream::DoSeek(int64_t aiOffset, uint32_t aeWhence, uint64_t*
     int64_t target = position;
     int64_t size = block->size;
     switch (aeWhence) {
-    case 0:
+    case ::BSResource::SM_SET:
         target = aiOffset;
         break;
-    case 1:
+    case ::BSResource::SM_CUR:
         target += aiOffset;
         break;
-    case 2:
+    case ::BSResource::SM_END:
         target = size + aiOffset;
         break;
     }
@@ -1464,7 +1465,7 @@ uint32_t MemoryFileStream::DoSeek(int64_t aiOffset, uint32_t aeWhence, uint64_t*
         target = size;
     position = target;
     *auiPos = target;
-    return 0;
+    return ::BSResource::EC_NONE;
 }
 
 }   // BSResource

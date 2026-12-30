@@ -11,6 +11,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BSByteBuffer.h"
 #include "shared/PipboyValue.h"
+#include "enums/Json.h"
 
 // @f4 0x140c04260
 struct ObjectWithValue28 {
@@ -151,7 +152,7 @@ void PipboyArray_Serialize(Source* source, void* output)
 
     for (uint32_t i = 0; i < source->count; ++i)
     {
-        Json_Value_ctor_ValueType(parsed, 0);
+        Json_Value_ctor_ValueType(parsed, Json::nullValue);
 
         Unknown* item = (Unknown*)source->items[i];
         item->unk10(parsed);

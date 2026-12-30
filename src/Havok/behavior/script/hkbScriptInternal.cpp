@@ -18,6 +18,8 @@
 #include <new>
 #include <atomic>
 #include "shared/LuaState.h"
+#include "enums/hkbInternal.h"
+#include "enums/hkbInternal_hks.h"
 
 // @f4 0x141a02b20
 namespace ns_hkbLuaBase_openLua {
@@ -951,7 +953,7 @@ void hkbInternal_hksi_hks_dump(void*, void*, void*, int);
 
 void hkbInternal_lua_dump(void* apArg1, void* apArg2, void* apArg3)
 {
-    hkbInternal_hksi_hks_dump(apArg1, apArg2, apArg3, 0);
+    hkbInternal_hksi_hks_dump(apArg1, apArg2, apArg3, ::hkbInternal::HKS_BYTECODE_STRIPPING_NONE);
 }
 
 // @f4 0x141a03320
@@ -1818,7 +1820,7 @@ void hkbInternal_hksi_hks_dump(void*, void*, void*, int);
 
 void hkbInternal_hksi_lua_dump(void* apArg1, void* apArg2, void* apArg3)
 {
-    hkbInternal_hksi_hks_dump(apArg1, apArg2, apArg3, 0);
+    hkbInternal_hksi_hks_dump(apArg1, apArg2, apArg3, ::hkbInternal::HKS_BYTECODE_STRIPPING_NONE);
 }
 
 // @f4 0x141a038d0
@@ -1827,7 +1829,7 @@ void hkbInternal_hksi_hks_error(void*, unsigned int);
 
 void hkbInternal_hksi_lua_error(void* s)
 {
-    hkbInternal_hksi_hks_error(s, 0xffffff9c);
+    hkbInternal_hksi_hks_error(s, hkbInternal::LUA_ERRRUN);
 }
 }   // namespace ns_hkbInternal_hksi_lua_error
 
@@ -7239,7 +7241,7 @@ public:
 // src: PC_PDB_2019 0x141a06cf0
 StringPinner* StringTable::pushPinnedStack(lua_State* s)
 {
-    StringPinner* pinner = (StringPinner*)tryGetMemoryNoHeader(s, sizeof(StringPinner), 0x1e);
+    StringPinner* pinner = (StringPinner*)tryGetMemoryNoHeader(s, sizeof(StringPinner), ::hkbInternal::hks::Alloc_String_Pinner);
     if (pinner)
     {
         StringPinner* prev = m_pinnedStrings;
@@ -7315,7 +7317,7 @@ void hkbInternal_hks_StringTable_shutdown(__int64 obj, __int64 s)
             if (ptr != 0) {
                 value3 = *(__int64*)(ptr + 8);
                 if ((value2 & value3) == 0) {
-                    hkbInternal_hks_MemoryManager_release(*(__int64*)(s + 0x10), ptr, (value3 & 4611686018427387903) + 27, 28);
+                    hkbInternal_hks_MemoryManager_release(*(__int64*)(s + 0x10), ptr, (value3 & 4611686018427387903) + 27, hkbInternal::hks::Alloc_String);
                 }
             }
             cursor += 8;
@@ -8716,7 +8718,7 @@ struct CallStack {
 void* hkbInternal_hks_getMemoryNoHeader(lua_State* L, unsigned long long size, int type);
 void CallStack::init(lua_State* callingState)
 {
-  void* mem = hkbInternal_hks_getMemoryNoHeader(callingState, 0xc0, 16);
+  void* mem = hkbInternal_hks_getMemoryNoHeader(callingState, 0xc0, hkbInternal::hks::Alloc_State_CallStack);
   m_y28 = -2;
   m_records = (ActivationRecord*)mem;
   m_lastrecord = m_records + 8;
@@ -8750,7 +8752,7 @@ void memset_2(Object*, unsigned int, int);
 void hkbInternal_hks_CallStack_initApiStack(void* apArg1, void* __restrict callingState, lua_State* newState)
 {
     Object* result;
-    result = (Object*)(hkbInternal_hks_getMemoryNoHeader(callingState, 0x370, 0xf));
+    result = (Object*)(hkbInternal_hks_getMemoryNoHeader(callingState, 0x370, hkbInternal::hks::Alloc_State_APIStack));
     memset_2(result, 0, 0x370);
     newState->m50 = result;
     newState->m48 = result;
@@ -9363,7 +9365,7 @@ namespace hkbInternal
 	{
 		UserData* UserData::Create(lua_State* s, unsigned long long size_bytes)
 		{
-			UserData* pData = (UserData*)hkbInternal_hks_getMemoryNoSweep(s, size_bytes + 0x20, 0x1b);
+			UserData* pData = (UserData*)hkbInternal_hks_getMemoryNoSweep(s, size_bytes + 0x20, ::hkbInternal::hks::Alloc_UserData);
 			pData->m_pUnk018 = 0;
 			pData->m_pEnv = GetCurrentCallingEvironment(s);
 			UserData** ppHead = (UserData**)(*(char**)((char*)s + 0x10) + 0x1f8);
@@ -12294,7 +12296,7 @@ void hkbInternal::hks::GarbageCollector::finalizeALLUserdataWorker(hkbInternal::
         void* memory = *(void**)((uint8_t*)this + 0x48);
         void* manager = *(void**)((uint8_t*)memory + 0x10);
         uint64_t size = (uint64_t)current->field0 >> 10;
-        hkbInternal_hks_MemoryManager_release(manager, current, size, 0x1b);
+        hkbInternal_hks_MemoryManager_release(manager, current, size, ::hkbInternal::hks::Alloc_UserData);
         current = next;
     }
     m_finalizing = 0;
@@ -12331,7 +12333,7 @@ void GarbageCollector::initVisitStack()
     void* buffer;
     for (;;)
     {
-        buffer = hkbInternal_hks_MemoryManager_allocateNoHeader(unk58, 0x400, 0x17);
+        buffer = hkbInternal_hks_MemoryManager_allocateNoHeader(unk58, 0x400, hkbInternal::hks::Alloc_GC_VisitStack);
         this->buffer = buffer;
         if (buffer != 0)
             break;
@@ -12719,7 +12721,7 @@ void GarbageCollector::checkStep(void* callingState, uint32_t numAllocs)
                 if (callback == 0 || callback(unk48) == 0)
                 {
                     unk04 = unk114 * unk3c * 0x13d;
-                    hkbInternal_hks_GarbageCollector_increment((LocalObject*)this, callingState, 0, 0);
+                    hkbInternal_hks_GarbageCollector_increment((LocalObject*)this, callingState, hkbInternal::hks::GC_CALL_AUTOMATED, 0);
                 }
             }
         }
@@ -15736,7 +15738,7 @@ void hkbInternal_hks_StructProto_addSlotImpl(void*, void*, int, int);
 
 void hkbInternal_hks_StructProto_addSlot_hkbScriptInternal(void* apArg1, void* apArg2)
 {
-    hkbInternal_hks_StructProto_addSlotImpl(apArg1, apArg2, 0, 0xffff);
+    hkbInternal_hks_StructProto_addSlotImpl(apArg1, apArg2, hkbInternal::TNIL, 0xffff);
 }
 
 // @f4 0x141a0c200
@@ -16423,7 +16425,7 @@ uint8_t hkbInternal_hks_StructProto_addSlotImpl(StructProto* self, const void* t
 
 void StructProto::addBacking()
 {
-    uint8_t index = hkbInternal_hks_StructProto_addSlotImpl(this, &hkbInternal_hks_StaticStringCache_s_strings_24_m_flags, 5, 0xffff);
+    uint8_t index = hkbInternal_hks_StructProto_addSlotImpl(this, &hkbInternal_hks_StaticStringCache_s_strings_24_m_flags, hkbInternal::TTABLE, 0xffff);
     entries[index * 6] = 2;
     state = 1;
 }
@@ -17029,7 +17031,7 @@ void* hkbInternal_hks_StructUtil_newInstance_uint(lua_State* s, StructProto* pro
     uint64_t index = proto->m_slotsSize;
     uint32_t code = proto->elements[index].unk01;
     uint64_t size = (uint64_t)code * 8 + 0x18;
-    Result* result = hkbInternal_hks_getMemory(s, size, 20);
+    Result* result = hkbInternal_hks_getMemory(s, size, hkbInternal::hks::Alloc_Struct_Instance);
     if (result != 0)
     {
         result->unk10 = 0;
@@ -17070,7 +17072,7 @@ StructInst* hkbInternal_hks_StructUtil_newInstance_hkbScriptInternal(void* s, St
     uint8_t field = *(uint8_t*)((uint8_t*)proto + extra * 8 + 0x19);
     uint64_t size = (uint64_t)field * 8 + 0x18;
 
-    StructInst* result = (StructInst*)hkbInternal_hks_getMemory(s, size, 0x14);
+    StructInst* result = (StructInst*)hkbInternal_hks_getMemory(s, size, hkbInternal::hks::Alloc_Struct_Instance);
     if (result)
     {
         result->unk10 = 0;

@@ -8,6 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "types/hclClothInstance.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f7b190
 void hclConstraintSet_ctor_hclConstraintSetType(void* object, int flags);
@@ -33,7 +34,7 @@ static inline void ClearWord(uint32_t* word, uint32_t value)
 
 ConstraintSetObject* hclBendStiffnessConstraintSet_ctor(ConstraintSetObject* object)
 {
-    hclConstraintSet_ctor_hclConstraintSetType(object, 4);
+    hclConstraintSet_ctor_hclConstraintSetType(object, HCL_CONSTRAINTSET_BEND_STIFFNESS);
     const void** vtableSlot = &object->vtable;
     *vtableSlot = (const void*)&hclBendStiffnessConstraintSet_vftable;
     ClearWord(&object->words[1], 0x80000000u);

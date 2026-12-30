@@ -49,6 +49,7 @@
 #include "types/NiObjectGarbage.h"
 #include "types/BSAudio.h"
 #include "types/BSNullImplAudio.h"
+#include "enums/SOUND_MSG.h"
 
 // @f4 0x141ac96b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -1436,7 +1437,7 @@ struct BSAudioManager {
 void BSAudioManager::BSAudioManager_SetAtListener(uint32_t auiSoundID, bool abSetAtListener) {
     if (uiStateFlags & 1) {
         LockGuard guard(&MessageSpinLock);
-        void* message = BSAudioManager_AcquireMessage(0x26, auiSoundID, abSetAtListener, 0, 0, NiPoint3_ZERO);
+        void* message = BSAudioManager_AcquireMessage(MSET_AT_LISTENER, auiSoundID, abSetAtListener, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(queues[iMessageListIndex], message);
     }
 }
@@ -3834,7 +3835,7 @@ void AudioLoadToCacheTask::Cancel() {
     AudioManager* manager = tManagerInstanceS;
     if (manager->flags & 1) {
         BSAutoLock lock(&MessageSpinLock);
-        void* message = BSAudioManager_AcquireMessage(manager, 0x1b, 0, 0, current, 0, &NiPoint3_ZERO);
+        void* message = BSAudioManager_AcquireMessage(manager, MRELEASE_GAMESOUND, 0, 0, current, 0, &NiPoint3_ZERO);
         SoundMessageList_AddTail(manager->lists[manager->current], message);
     }
 }

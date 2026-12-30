@@ -22,6 +22,8 @@
 #include "types/BGSKeyword.h"
 #include "types/ActiveEffect.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSEventNotifyControl.h"
+#include "types/HUDInventoryChangeMessageEvent.h"
 
 // @f4 0x140a09c70
 namespace ns_HUDActiveEffectsModel_lambda_3917b636_operator_call {
@@ -505,11 +507,11 @@ BSEventNotifyControl HUDActiveEffectsModel::ProcessEvent(const PlayerActiveEffec
     PlayerActiveEffectData effectData = { arEvent.spEffect, nsPipboyStatsData::GetEffectIconID(effectData.spEffect), nsHUDActiveEffects::CalculateIconColor(arEvent.spEffect) };
     if (nsPipboyStatsData::ShouldStoreEffectData(effectData.spEffect, effectData.eEffectID)) {
         switch (arEvent.eChangeType) {
-        case 0:
+        case HUDInventoryChangeMessageEvent::ICT_ADDED:
             if (nsPipboyStatsData::ShouldDisplayEffect(effectData.spEffect, GetTotalDuration(effectData.spEffect)))
                 AddActiveEffect(effectData);
             break;
-        case 1:
+        case HUDInventoryChangeMessageEvent::ICT_REMOVED:
             if (nsPipboyStatsData::ShouldDisplayEffect(effectData.spEffect, GetTotalDuration(effectData.spEffect)))
                 RemoveActiveEffect(effectData);
             break;
@@ -539,7 +541,7 @@ void HUDActiveEffectsModel_PopulateActiveEffects(HUDActiveEffectsModel* object);
 int HUDActiveEffectsModel_ProcessEvent(HUDActiveEffectsModel* object)
 {
     HUDActiveEffectsModel_PopulateActiveEffects(reinterpret_cast<HUDActiveEffectsModel*>(reinterpret_cast<char*>(object) - 8));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HUDActiveEffectsModel_ProcessEvent_EndLoadGameEvent
 

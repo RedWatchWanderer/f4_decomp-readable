@@ -32,6 +32,7 @@
 #include "types/ObjectListItem.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/BGSPackageDataValidationContext.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406ae3c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -131,7 +132,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSPackageDataObjectList_lambda_2e8a726a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_2e8a726a_operator_call
 
@@ -144,7 +145,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSPackageDataObjectList_lambda_dfde4147_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_dfde4147_operator_call
 
@@ -1678,7 +1679,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_50f0fde8_operator_call
 
@@ -1690,7 +1691,7 @@ int BGSPackageDataObjectList_lambda_6a6cf6f3_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_6a6cf6f3_operator_call
 
@@ -1711,7 +1712,7 @@ int BGSPackageDataObjectList_lambda_83c66faa_operator_call(TypeMatcher* matcher,
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_83c66faa_operator_call
 

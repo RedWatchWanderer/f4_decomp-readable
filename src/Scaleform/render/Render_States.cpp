@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ConstructedObject.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x142326220
 namespace ns_Scaleform_Render_FilterState_ctor {
@@ -43,7 +44,7 @@ void Scaleform_Render_StateData_Interface_ctor(Interface*, unsigned int);
 
 Interface* Scaleform_Render_MaskNodeState_Interface_ctor(Interface* apThis)
 {
-	Scaleform_Render_StateData_Interface_ctor(apThis, 4);
+	Scaleform_Render_StateData_Interface_ctor(apThis, Scaleform::Render::State_MaskNode);
 	apThis->p0 = Scaleform_Render_MaskNodeState_Interface_vftable;
 	return apThis;
 }
@@ -63,7 +64,7 @@ void Scaleform_Render_StateData_Interface_ctor(Interface*, unsigned int);
 
 Interface* Scaleform_Render_OrigScale9ParentState_Interface_ctor(Interface* apThis)
 {
-	Scaleform_Render_StateData_Interface_ctor(apThis, 8);
+	Scaleform_Render_StateData_Interface_ctor(apThis, Scaleform::Render::State_OrigScale9Parent);
 	apThis->p0 = Scaleform_Render_OrigScale9ParentState_Interface_vftable;
 	return apThis;
 }
@@ -352,7 +353,7 @@ void atexit_Scaleform_Render_BlendState_InterfaceImpl();
 
 void init_Scaleform_Render_BlendState_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_BlendState_InterfaceImpl, 1);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_BlendState_InterfaceImpl, Scaleform::Render::State_BlendMode);
     Scaleform_Render_BlendState_InterfaceImpl = Scaleform_Render_StateData_Interface_Value_vftable;
     atexit_atonexit(atexit_Scaleform_Render_BlendState_InterfaceImpl);
 }
@@ -368,7 +369,7 @@ void atexit_Scaleform_Render_FilterState_InterfaceImpl();
 
 void init_Scaleform_Render_FilterState_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_FilterState_InterfaceImpl, 3);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_FilterState_InterfaceImpl, Scaleform::Render::State_Filter);
     Scaleform_Render_FilterState_InterfaceImpl = Scaleform_Render_StateData_Interface_RefCountImpl_vftable;
     atexit_atonexit(atexit_Scaleform_Render_FilterState_InterfaceImpl);
 }
@@ -383,7 +384,7 @@ void atexit_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl();
 
 void init_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl, 9);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl, Scaleform::Render::State_Internal_MaskOwner);
     Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl = Scaleform_Render_StateData_Interface_Value_vftable;
     atexit_atonexit(atexit_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl);
 }
@@ -398,7 +399,7 @@ void atexit_Scaleform_Render_MaskNodeState_InterfaceImpl();
 
 void init_Scaleform_Render_MaskNodeState_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_MaskNodeState_InterfaceImpl, 4);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_MaskNodeState_InterfaceImpl, Scaleform::Render::State_MaskNode);
     Scaleform_Render_MaskNodeState_InterfaceImpl = Scaleform_Render_MaskNodeState_Interface_vftable;
     atexit_atonexit(atexit_Scaleform_Render_MaskNodeState_InterfaceImpl);
 }
@@ -414,7 +415,7 @@ void atexit_Scaleform_Render_OrigNodeBoundsState_InterfaceImpl();
 
 void init_Scaleform_Render_OrigNodeBoundsState_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_OrigNodeBoundsState_InterfaceImpl, 0xa);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_OrigNodeBoundsState_InterfaceImpl, Scaleform::Render::State_OrigNodeBounds);
     Scaleform_Render_OrigNodeBoundsState_InterfaceImpl = Scaleform_Render_StateData_Interface_RefCountImpl_vftable;
     atexit_atonexit(atexit_Scaleform_Render_OrigNodeBoundsState_InterfaceImpl);
 }
@@ -430,7 +431,7 @@ void atexit_Scaleform_Render_OrigScale9ParentState_InterfaceImpl();
 
 void init_Scaleform_Render_OrigScale9ParentState_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_OrigScale9ParentState_InterfaceImpl, 8);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_OrigScale9ParentState_InterfaceImpl, Scaleform::Render::State_OrigScale9Parent);
     Scaleform_Render_OrigScale9ParentState_InterfaceImpl = Scaleform_Render_OrigScale9ParentState_Interface_vftable;
     atexit_atonexit(atexit_Scaleform_Render_OrigScale9ParentState_InterfaceImpl);
 }
@@ -446,7 +447,7 @@ void atexit_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl();
 
 void init_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl, 6);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl, Scaleform::Render::State_ProjectionMatrix3D);
     Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl = Scaleform_Render_StateData_Interface_RefCountImpl_vftable;
     atexit_atonexit(atexit_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl);
 }
@@ -462,7 +463,7 @@ void atexit_Scaleform_Render_Scale9State_InterfaceImpl();
 
 void init_Scaleform_Render_Scale9State_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_Scale9State_InterfaceImpl, 2);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_Scale9State_InterfaceImpl, Scaleform::Render::State_Scale9);
     Scaleform_Render_Scale9State_InterfaceImpl = Scaleform_Render_StateData_Interface_RefCountImpl_vftable;
     atexit_atonexit(atexit_Scaleform_Render_Scale9State_InterfaceImpl);
 }
@@ -478,7 +479,7 @@ void atexit_Scaleform_Render_UserDataState_InterfaceImpl();
 
 void init_Scaleform_Render_UserDataState_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_UserDataState_InterfaceImpl, 7);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_UserDataState_InterfaceImpl, Scaleform::Render::State_UserData);
     Scaleform_Render_UserDataState_InterfaceImpl = Scaleform_Render_StateData_Interface_RefCountImpl_vftable;
     atexit_atonexit(atexit_Scaleform_Render_UserDataState_InterfaceImpl);
 }
@@ -494,7 +495,7 @@ void atexit_Scaleform_Render_ViewMatrix3DState_InterfaceImpl();
 
 void init_Scaleform_Render_ViewMatrix3DState_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_ViewMatrix3DState_InterfaceImpl, 5);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_ViewMatrix3DState_InterfaceImpl, Scaleform::Render::State_ViewMatrix3D);
     Scaleform_Render_ViewMatrix3DState_InterfaceImpl = Scaleform_Render_StateData_Interface_RefCountImpl_vftable;
     atexit_atonexit(atexit_Scaleform_Render_ViewMatrix3DState_InterfaceImpl);
 }
@@ -509,7 +510,7 @@ void atexit_Scaleform_Render_StateNone_InterfaceImpl();
 
 void init_Scaleform_Render_StateNone_InterfaceImpl()
 {
-    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_StateNone_InterfaceImpl, 0);
+    Scaleform_Render_StateData_Interface_ctor(&Scaleform_Render_StateNone_InterfaceImpl, Scaleform::Render::State_None);
     Scaleform_Render_StateNone_InterfaceImpl = Scaleform_Render_StateData_Interface_Value_vftable;
     atexit_atonexit(atexit_Scaleform_Render_StateNone_InterfaceImpl);
 }

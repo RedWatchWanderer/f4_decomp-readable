@@ -13,6 +13,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "types/NiCamera.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x140efc210
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1190,7 +1191,7 @@ void PlayerEvaluateCombatFunctor::operator()(Actor* apCombatant)
                     ++iCount;
             }
 
-            if (Actor_RequestDetectionLevel(pPlayer_2, apCombatant, 3) > 0)
+            if (Actor_RequestDetectionLevel(pPlayer_2, apCombatant, DETECTION_PRIORITY_NORMAL) > 0)
                 PlayerCharacter_AddActorToPlayerCombatList(pPlayer_2, apCombatant);
         }
     }

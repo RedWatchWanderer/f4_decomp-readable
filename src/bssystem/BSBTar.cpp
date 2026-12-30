@@ -12,6 +12,7 @@
 #include "BSScrapArray.h"
 #include <cstdint>
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141b616d0
 namespace ns_BTar_SourceFile_ctor_BSBTar {
@@ -219,7 +220,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
     struct { uint8_t* p; } buffer;
     uint64_t chunk;
 
-    BSSystemFileStorage_ctor(&fileToTar, BSFixedString_QString(&aFile.FileOnDisk), 0, 0);
+    BSSystemFileStorage_ctor(&fileToTar, BSFixedString_QString(&aFile.FileOnDisk), BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
     fileSize = BSSystemFileStorage_IsGood(&fileToTar) ? BSSystemFileStorage_GetSize(&fileToTar) : 0;
     error = BSStorage_WriteString(&aBTarFile, BSFixedString_QString(&aFile.TarName), true) != 0 ? 6 : 0;
 

@@ -15,6 +15,7 @@
 #include "types/hkVisualDebuggerClient.h"
 #include "types/hkProcessHandler.h"
 #include "types/hkProcessContext.h"
+#include "types/hkMemoryTrackStreamReader.h"
 
 // @f4 0x1419c5450
 namespace ns_hkVisualDebugger_capture_hkMemoryTrack {
@@ -68,7 +69,7 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
     v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     this_01 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x28);
     if (this_01 != (uint8_t *)0x0) {
-        this_02 = (uint8_t *)hkMemoryTrackStreamReader_ctor(this_01,incommingMemory,2,true);
+        this_02 = (uint8_t *)hkMemoryTrackStreamReader_ctor(this_01,incommingMemory,hkMemoryTrackStreamReader::MEMORY_INPLACE,true);
     }
     else {
         this_02 = (uint8_t *)0x0;

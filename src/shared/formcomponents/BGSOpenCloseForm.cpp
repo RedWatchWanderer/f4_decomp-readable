@@ -46,6 +46,8 @@
 #include "types/NiTextKeyExtraData.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "shared/BGSOpenCloseForm.h"
+#include "enums/BIPED_PART.h"
+#include "enums/OBJECT_ACTION.h"
 
 // @f4 0x140142a40
 namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call {
@@ -335,7 +337,7 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
         NiControllerSequence* nodeA = NiControllerManager_GetSequenceByName(root, &FixedStrings_strOpenString);
         NiControllerSequence* nodeB = NiControllerManager_GetSequenceByName(root, &FixedStrings_strCloseString);
         if (nodeA && nodeB) {
-            if (nodeA->m_eState == 1 || nodeB->m_eState == 1)
+            if (nodeA->m_eState == NiControllerSequence::ANIMATING || nodeB->m_eState == NiControllerSequence::ANIMATING)
                 return;
             bool instant = !(race && race->type == 8);
             NiControllerSequence* first;
@@ -343,13 +345,13 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
             if (draw) {
                 first = nodeA;
                 second = nodeB;
-                TESObjectREFR_SetAction(this, 4);
+                TESObjectREFR_SetAction(this, OBJECT_ACTION_OPEN);
                 if (handler)
                     handler->OnDraw(this, apActionRef, instant);
             } else {
                 first = nodeB;
                 second = nodeA;
-                TESObjectREFR_ClearAction(this, 4);
+                TESObjectREFR_ClearAction(this, OBJECT_ACTION_OPEN);
                 if (handler)
                     handler->OnSheathe(this, apActionRef, instant);
             }
@@ -386,11 +388,11 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
         }
         if (AttemptOpenCloseAnimation(this, draw)) {
             if (draw) {
-                TESObjectREFR_SetAction(this, 4);
+                TESObjectREFR_SetAction(this, OBJECT_ACTION_OPEN);
                 if (handler)
                     handler->OnDraw(this, apActionRef, false);
             } else {
-                TESObjectREFR_ClearAction(this, 4);
+                TESObjectREFR_ClearAction(this, OBJECT_ACTION_OPEN);
                 if (handler)
                     handler->OnSheathe(this, apActionRef, false);
             }
@@ -400,9 +402,9 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
         ExtraDataList_SetOpenCloseActivateRef(spExtraList, &none);
     }
     if (draw)
-        TESObjectREFR_SetAction(this, 4);
+        TESObjectREFR_SetAction(this, OBJECT_ACTION_OPEN);
     else
-        TESObjectREFR_ClearAction(this, 4);
+        TESObjectREFR_ClearAction(this, OBJECT_ACTION_OPEN);
     if (Workshop_IsWorkshopItem(this)) {
         uint32_t hcloserref;
         ExtraDataList_GetOpenCloseActivateRef(spExtraList, &hcloserref);
@@ -647,7 +649,7 @@ bool BGSOpenCloseForm::HandleAnimEndHavok(TESObjectREFR* apAnimRef, NiController
     if (!bAnimateDoorPhysics.uValue.b && bResult) {
       NiAVObject* p3D = apAnimRef->Get3D();
       if (p3D && apAnimRef->HasLoadedHavok()) {
-        TaskQueueInterface_pInstance->QueueHavokAdd(p3D, 0, 0, static_cast<BIPED_PART>(0x20));
+        TaskQueueInterface_pInstance->QueueHavokAdd(p3D, 0, 0, NUMFILTERPARTS);
       }
     }
   }
@@ -950,7 +952,7 @@ extern "C" uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* self)
             return local;
         }
     }
-    return 0;
+    return BGSOpenCloseForm::OBJECT_NONE;
 }
 }   // namespace ns_BGSOpenCloseForm_GetOpenState
 
@@ -1326,7 +1328,7 @@ bool BGSOpenCloseForm::IsAnimating(const TESObjectREFR& aRef) {
             NiControllerSequence* pOpen = pMgr->GetSequenceByName(FixedStrings_strOpenString);
             NiControllerSequence* pClose = pMgr->GetSequenceByName(FixedStrings_strCloseString);
             if (pOpen && pClose) {
-                bAnimating = (pOpen->m_eState == 1 || pClose->m_eState == 1);
+                bAnimating = (pOpen->m_eState == ::NiControllerSequence::ANIMATING || pClose->m_eState == ::NiControllerSequence::ANIMATING);
             }
         }
     }
@@ -1486,7 +1488,7 @@ void PlayOpenCloseAnimHelper(Reference* arRef, Flags* arManager,
 
         node = arRef->unk460();
         if (bAnimateDoorPhysics_uValue_str == 0 && arRef->HasFlag0())
-            TaskQueueInterface_QueueHavokAdd(TaskQueueInterface_pInstance, node, 0, 0, 0x20);
+            TaskQueueInterface_QueueHavokAdd(TaskQueueInterface_pInstance, node, 0, 0, NUMFILTERPARTS);
 
         bhkNPCollisionObject_ResetSim(node, true);
     }

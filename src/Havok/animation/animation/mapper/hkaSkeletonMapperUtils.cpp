@@ -11,6 +11,7 @@
 #include "shared/ValueBuffer.h"
 #include "types/hkaSkeletonMapperUtils.h"
 #include "types/Match.h"
+#include "enums/BoneMapValidityResult.h"
 
 // @f4 0x1419a47e0
 #pragma push_macro("g_vectorfConstants")
@@ -497,23 +498,23 @@ int _isBoneMapValid(hkInt16 boneA, hkInt16 boneB, const hkaSkeleton& skeletonA, 
 {
     if (boneA == -1 || boneB == -1)
     {
-        return 1;
+        return BONE_INDEX_IS_INVALID;
     }
     if (params.iCheckPartitions == 0 || skeletonA.m_partitions.getSize() == 0)
     {
-        return 0;
+        return BONE_MAP_IS_VALID;
     }
     int partitionA = skeletonA.getPartitionIndexForBone(boneA);
     int partitionB = skeletonB.getPartitionIndexForBone(boneB);
     if (partitionA == -1 || partitionB == -1)
     {
-        return 2;
+        return PARTITION_INDEX_IS_INVALID;
     }
     if (aToBPartitionMap[partitionA] != partitionB)
     {
-        return 3;
+        return BONE_MAP_IS_INVALID;
     }
-    return 0;
+    return BONE_MAP_IS_VALID;
 }
 }   // namespace ns_isBoneMapValid
 

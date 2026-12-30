@@ -55,6 +55,7 @@
 #include "types/BGSConstructedForms.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140cdb8f0
 namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call {
@@ -3116,7 +3117,7 @@ uint32_t BSTArray_ForEach_LoadReconstructedFormFunctor(MemberList* list, LoadRec
         }
         BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, it->target, functor->rBuffer);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_LoadReconstructedFormFunctor
 
@@ -4629,7 +4630,7 @@ uint32_t GatherSaveFormsFunctor_operator_call(char* arg0, char* aiFormID, char* 
     char* value2 = *reinterpret_cast<char**>((arChanges + 0x8));
     out1.f8 = value2;
     BSTArray_SaveForm_BSScrapArrayAllocator_Add_unsigned_int_BGSFormChanges(arg0, aiFormID, &out1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GatherSaveFormsFunctor_operator_call
 
@@ -4671,7 +4672,7 @@ extern "C" int BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(voi
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call
 
@@ -4761,7 +4762,7 @@ int LoadReconstructedFormFunctor_operator_call(Handler* self, Arg* arFormData)
             TESObjectCELL_AddReference_TESObjectCELL_Reference(self->a, arFormData->obj, 0);
     }
     BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, arFormData->obj, self->b);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LoadReconstructedFormFunctor_operator_call
 

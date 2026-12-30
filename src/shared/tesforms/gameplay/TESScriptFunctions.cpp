@@ -86,6 +86,13 @@
 #include "types/DoorTeleportData.h"
 #include "types/BSPathingSolution.h"
 #include "types/DialoguePackage.h"
+#include "enums/ANIM_GROUP_ENUM.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/OBJECT_ACTION.h"
+#include "enums/RESET_3D_FLAGS.h"
+#include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x1404ee9c0
 namespace ns_TESScriptFunctions_lambda_3917b636_operator_call {
@@ -818,10 +825,10 @@ bool Script_OnActivateFunction(const SCRIPT_PARAMETER* apParameters, const void*
         return false;
     if (apRefObject)
     {
-        if (apRefObject->GetAction(2))
+        if (apRefObject->GetAction(OBJECT_ACTION_ACTIVATE))
             result = 1.0f;
-        apRefObject->ClearAction(1);
-        apRefObject->ClearAction(2);
+        apRefObject->ClearAction(OBJECT_ACTION_USE_DEFAULT);
+        apRefObject->ClearAction(OBJECT_ACTION_ACTIVATE);
     }
     return true;
 }
@@ -989,14 +996,14 @@ bool Cmd_Activate_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
         pTargRef = thisObj->GetActionRef();
     if (pTargRef && !pTargRef->IsDisabled()) {
         if (runOnActivate == 0) {
-            const bool wasSet = thisObj->GetAction(1);
+            const bool wasSet = thisObj->GetAction(OBJECT_ACTION_USE_DEFAULT);
             if (!wasSet)
-                thisObj->SetAction(1);
-            thisObj->SetAction(2);
+                thisObj->SetAction(OBJECT_ACTION_USE_DEFAULT);
+            thisObj->SetAction(OBJECT_ACTION_ACTIVATE);
             thisObj->ActivateRef(pTargRef, 0, 1, false, false, false);
-            thisObj->ClearAction(2);
+            thisObj->ClearAction(OBJECT_ACTION_ACTIVATE);
             if (!wasSet)
-                thisObj->ClearAction(1);
+                thisObj->ClearAction(OBJECT_ACTION_USE_DEFAULT);
         } else {
             thisObj->ActivateRef(pTargRef, 0, 1, false, false, false);
         }
@@ -2332,7 +2339,7 @@ bool Cmd_KillActor_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
         actor->Kill(pKiller, 0.0f, true, false);
         ActorKillData* data = actor->GetBodyPartData();
         if (data) {
-            EffectSetting* effect = data->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(0);
+            EffectSetting* effect = data->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(BGSBodyPartDefs::LIMB_TORSO);
             if (effect && (effect->m_flags & 8) && (effect->m_flags & 0x40) && !actor->IsDeferredKill()) {
                 ActorValueInfo* value = effect->m_primaryValue;
                 BGSObjectInstance source;
@@ -2342,7 +2349,7 @@ bool Cmd_KillActor_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
                 actor->m_actorValueOwner.ModActorValue(2, value, actor->m_actorValueOwner.GetActorValue(value));
                 hitData.m_flags |= 0x80;
                 hitData.m_dealtDamage = 0;
-                actor->DismemberLimbs(hitData, source, 0, false, false, false);
+                actor->DismemberLimbs(hitData, source, BGSBodyPartDefs::CAUSE_OF_DEATH_EXPLOSION, false, false, false);
                 hitData.HitData_dtor();
                 TBO_InstanceData* instanceData = source.m_instanceData;
                 if (instanceData && _InterlockedDecrement(&instanceData->m_refCount) == 0)
@@ -4144,7 +4151,7 @@ bool Script::PlayGroupFunction(const SCRIPT_PARAMETER *apParameters,
     return false;
   if (apRefObject) {
     apRefObject->AddChange(0x10000000);
-    if (eAnimGroup != 0xff) {
+    if (eAnimGroup != ANIM_GROUP_NONE) {
       NiAVObject *p3D = apRefObject->Get3D();
       if (p3D) {
         NiControllerManager *pManager = NiControllerManager::GetNiControllerManager(
@@ -6556,7 +6563,7 @@ extern Script_Autosave_Target* pSaveLoadManager;
 bool Script_Autosave()
 {
     if (bAllowScriptedAutosave_uValue_str) {
-        BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 1);
+        BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, BGSSaveLoadManager::QUEUED_AUTO_SAVE);
     }
     return true;
 }
@@ -6574,7 +6581,7 @@ bool Script_ForceSave(void*, uint32_t apCompiledParams)
 {
     if (bAllowScriptedForceSave_uValue_str != 0) {
         if (BGSSaveLoadManager_CanSave(pSaveLoadManager, apCompiledParams | 0xffffffff) != 0) {
-            BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 2);
+            BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, BGSSaveLoadManager::QUEUED_FORCE_SAVE);
         }
     }
     return true;
@@ -6916,7 +6923,7 @@ bool Cmd_SexChange_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
         npc->FreeTintingData(false);
         npc->ReplaceInvalidFacePresets(false);
         if (actor->m_currentProcess)
-            actor->m_currentProcess->Set3DUpdateFlag(0x20);
+            actor->m_currentProcess->Set3DUpdateFlag(RESET_SKELETON);
         actor->Reset3D(0, 0, true, 0);
     }
     return true;
@@ -10788,8 +10795,8 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
           DialogueItem voice;
           if (TESTopic_InitDialogueItem(ptopic, voice, actor, 0, 0, 0, 0)) {
             DialogueItem_FirstResponse(&voice);
-            DialogueItem_RunResult(&voice, 0, false);
-            DialogueItem_RunResult(&voice, 1, false);
+            DialogueItem_RunResult(&voice, TIRS_BEGIN, false);
+            DialogueItem_RunResult(&voice, TIRS_END, false);
           }
         }
       } else if (actor->currentProcess)
@@ -12253,7 +12260,7 @@ bool Script_PlayIdleFunction(void* apParameters, void* apCompiledParams, Actor* 
             TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByEditorID_char(pidleFormName));
             if (idle) {
                 IdleManager* manager = actor->idleManager;
-                return AIProcess_SetupSpecialIdle(manager, actor, 0x35, idle, true, extra);
+                return AIProcess_SetupSpecialIdle(manager, actor, DO_ACTION_IDLE, idle, true, extra);
             }
         }
     }
@@ -12652,7 +12659,7 @@ bool Cmd_Lock_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, thisObj, apContainer, apScript, apScriptLocals, &level,
             &iLockAsOwner))
         return false;
-    if (thisObj->GetAction(4))
+    if (thisObj->GetAction(OBJECT_ACTION_OPEN))
         thisObj->BGSOpenCloseForm_SetOpenState(0, true);
     REFR_LOCK* lock = thisObj->GetLock();
     if (!lock)
@@ -15007,13 +15014,13 @@ bool Cmd_SetDefaultOpen_Execute(const SCRIPT_PARAMETER* apParameters, const char
         return false;
     }
     if (apRefObject) {
-        const bool wasOpen = TESObjectREFR_GetAction(apRefObject, 8);
+        const bool wasOpen = TESObjectREFR_GetAction(apRefObject, OBJECT_ACTION_OPEN_BY_DEFAULT);
         if (ivalue) {
-            TESObjectREFR_SetAction(apRefObject, 8);
+            TESObjectREFR_SetAction(apRefObject, OBJECT_ACTION_OPEN_BY_DEFAULT);
         } else {
-            TESObjectREFR_ClearAction(apRefObject, 8);
+            TESObjectREFR_ClearAction(apRefObject, OBJECT_ACTION_OPEN_BY_DEFAULT);
         }
-        const bool isOpen = TESObjectREFR_GetAction(apRefObject, 8);
+        const bool isOpen = TESObjectREFR_GetAction(apRefObject, OBJECT_ACTION_OPEN_BY_DEFAULT);
         ExtraDataList_RemoveSavedAnimation(*reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(apRefObject) + 0x100));
         ExtraDataList_RemoveLastFinishedSequence(*reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(apRefObject) + 0x100));
         if (wasOpen != isOpen) {
@@ -18651,7 +18658,7 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t eAnimGroup = 0xFF;
+    int32_t eAnimGroup = ANIM_GROUP_NONE;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &eAnimGroup)) {
         return false;
     }
@@ -18660,7 +18667,7 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char*
         NiAVObject* root = reinterpret_cast<TESObjectREFRVirtuals140*>(apRefObject)->Get3D();
         NiControllerManager* manager = NiControllerManager_GetNiControllerManager(root ? reinterpret_cast<NiObjectVirtuals4*>(root)->AsNode() : NULL);
         if (manager) {
-            if (eAnimGroup == 0xFF) {
+            if (eAnimGroup == ANIM_GROUP_NONE) {
                 for (uint32_t i = 0; i < manager->m_kSequenceArray_m_usSize; ++i) {
                     NiControllerSequenceState* sequence = manager->m_kSequenceArray_m_pBase[i];
                     if (sequence && sequence->state != 0) {

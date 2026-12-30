@@ -33,6 +33,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/bhkAutoWorldMark.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140056dc0
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
@@ -574,10 +575,10 @@ int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, Arg* apColObj)
             r->Release();
         h->ref = 0;
         *ctx->status = 0;
-        return 0;
+        return BSVisit::Continue;
     }
     *ctx->status = 3;
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_9ecf11c3_operator_call
 
@@ -1200,7 +1201,7 @@ uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(bhkAutoWorldMark* self, uint64_t apWo
         }
     } else {
         self->pWorld = 0;
-        self->eMark = 2;
+        self->eMark = bhkAutoWorldMark::Empty;
     }
     return reinterpret_cast<uint64_t>(self);
 }

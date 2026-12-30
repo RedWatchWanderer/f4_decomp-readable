@@ -16,6 +16,8 @@
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
 #include "types/EffectItem.h"
+#include "enums/BSContainer.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c846c0
 namespace ns_StimpakEffect_lambda_3917b636_operator_call {
@@ -71,7 +73,7 @@ struct Capture
 int StimpakEffect_lambda_f5375c30_operator_call(Capture* self, void* arInfo)
 {
     ValueModifierEffect_ModifyActorValue(self->first, *self->second, *self->value, arInfo);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_StimpakEffect_lambda_f5375c30_operator_call
 
@@ -191,11 +193,11 @@ uint32_t StimpakEffect_lambda_f958ac1b_operator_call(uint64_t self, uint64_t apF
                     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value6);
                     const float value10 = *reinterpret_cast<const float*>(value7);
                     const uint64_t callResult1 = ValueModifierEffect_ModifyActorValue(value8, value9, value10, apForm);
-                    return 1;
+                    return BSContainer::Continue;
                 }
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apForm + 0x16c);
         if (!((static_cast<uint8_t>((value3 >> 1)) & 1) != 0)) {
@@ -206,11 +208,11 @@ uint32_t StimpakEffect_lambda_f958ac1b_operator_call(uint64_t self, uint64_t apF
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
             const float value9 = *reinterpret_cast<const float*>(value6);
             const uint64_t callResult1 = ValueModifierEffect_ModifyActorValue(value7, value8, value9, apForm);
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_StimpakEffect_lambda_f958ac1b_operator_call
 
@@ -750,7 +752,7 @@ void ValueModifierEffect_CheckTarget();
 
 void init_StimpakEffect_stimpakRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(StimpakEffect_stimpakRegistrar, 31, StimpakEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(StimpakEffect_stimpakRegistrar, EffectArchetypes::STIMPAK, StimpakEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
 }   // namespace ns_init_StimpakEffect_stimpakRegistrar
 

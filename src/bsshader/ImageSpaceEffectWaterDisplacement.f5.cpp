@@ -11,6 +11,7 @@
 #include "shared/NiColorA.h"
 #include "NiObjectNET.h"
 #include "types/BSTriShape.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x14288f6f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -120,15 +121,15 @@ void ImageSpaceEffectWaterDisplacement::Render(BSTriShape* apGeometry, ImageSpac
         ImageSpaceShaderParam_SetPixelConstant_2(param, 2, ImageSpaceEffectWaterDisplacement_fTextureOffset.x, ImageSpaceEffectWaterDisplacement_fTextureOffset.y, 0, 0);
         ImageSpaceShaderParam_SetPixelConstant_2(param, 4, ImageSpaceEffectWaterDisplacement_RainVariables.r, ImageSpaceEffectWaterDisplacement_RainVariables.g, ImageSpaceEffectWaterDisplacement_RainVariables.b, ImageSpaceEffectWaterDisplacement_RainVariables.a);
         ImageSpaceShaderParam_SetPixelConstant_2(param, 5, ImageSpaceEffectWaterDisplacement_WadingVariables.r, ImageSpaceEffectWaterDisplacement_WadingVariables.g, ImageSpaceEffectWaterDisplacement_WadingVariables.b, ImageSpaceEffectWaterDisplacement_WadingVariables.a);
-        ImageSpaceEffect_SetTexture(effect, 0, &pdst, 0);
-        ImageSpaceEffect_SetTexture(effect, 1, &psrc, 0);
+        ImageSpaceEffect_SetTexture(effect, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceEffect_SetTexture(effect, 1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         effect->Render(apGeometry, param);
     }
     if (ImageSpaceEffectWaterDisplacement_bWadingWater) {
         ImageSpaceEffectWaterDisplacement_iNumRipplesThisFrame = 0;
         ImageSpaceEffect* effect = pEffectList.data[2];
         ImageSpaceShaderParam* param = static_cast<ImageSpaceShaderParam*>(pEffectParamList.data[2]);
-        ImageSpaceEffect_SetTexture(effect, 0, &pdst, 0);
+        ImageSpaceEffect_SetTexture(effect, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         if (ImageSpaceEffectWaterDisplacement_fDisplaceOffset_iSize) {
             if (!spPartialScreenTriShape) {
                 NiPoint3 pos[4] = {{0, 0.01f, 0}, {0, 0, 0}, {1, 0, 0}, {1, 0.01f, 0}};
@@ -186,8 +187,8 @@ void ImageSpaceEffectWaterDisplacement::Render(BSTriShape* apGeometry, ImageSpac
             ImageSpaceShaderParam_SetPixelConstant_2(param, 2, ImageSpaceEffectWaterDisplacement_fTextureOffset.x, ImageSpaceEffectWaterDisplacement_fTextureOffset.y, 0, 0);
             ImageSpaceShaderParam_SetPixelConstant_2(param, 4, ImageSpaceEffectWaterDisplacement_RainVariables.r, ImageSpaceEffectWaterDisplacement_RainVariables.g, ImageSpaceEffectWaterDisplacement_RainVariables.b, ImageSpaceEffectWaterDisplacement_RainVariables.a);
             ImageSpaceShaderParam_SetPixelConstant_2(param, 5, ImageSpaceEffectWaterDisplacement_WadingVariables.r, ImageSpaceEffectWaterDisplacement_WadingVariables.g, ImageSpaceEffectWaterDisplacement_WadingVariables.b, ImageSpaceEffectWaterDisplacement_WadingVariables.a);
-            ImageSpaceEffect_SetTexture(effect, 0, &pdst, 0);
-            ImageSpaceEffect_SetTexture(effect, 1, &psrc, 1);
+            ImageSpaceEffect_SetTexture(effect, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+            ImageSpaceEffect_SetTexture(effect, 1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
             effect->Render(apGeometry, param);
             ImageSpaceEffectWaterDisplacement_bRanSimulationThisFrame = true;
             ImageSpaceTexture_operator_assign(&pswap, psrc);

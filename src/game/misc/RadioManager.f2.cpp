@@ -18,6 +18,7 @@
 #include "types/BGSSoundCategory.h"
 #include "types/BGSSoundOutput.h"
 #include "types/BSActorPathingMessageQueue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140cc0ed0
 namespace ns_RadioManager_LoadGame {
@@ -718,7 +719,7 @@ int RadioManager_lambda_5df70e84_operator_call(RadioRegisterContext* context, Re
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_5df70e84_operator_call
 

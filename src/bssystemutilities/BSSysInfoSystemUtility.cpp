@@ -9,6 +9,7 @@
 #include <string>
 #include <sstream>
 #include <stdlib.h>
+#include "types/BSSysInfoSystemUtility.h"
 
 // @f4 0x14292cf70
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -95,7 +96,7 @@ extern void* BSSysInfoSystemUtility_vftable[];
 
 BSSysInfoSystemUtility* BSSysInfoSystemUtility_ctor(BSSysInfoSystemUtility* apThis)
 {
-	apThis->eLanguage = 0x14;
+	apThis->eLanguage = ::BSSysInfoSystemUtility::LANGUAGE_UNKNOWN;
 	apThis->pVtable = BSSysInfoSystemUtility_vftable;
 	return apThis;
 }

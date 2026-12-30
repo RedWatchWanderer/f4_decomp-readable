@@ -9,6 +9,7 @@
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
 #include "shared/BSTDerivedCreator.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140f3b140
 namespace ns_MovementMessageActorCollision_ctor {
@@ -72,7 +73,7 @@ uint32_t MovementMessageActorCollision_GetType()
 {
     if ((S2_MovementMessageActorCollision & 1) == 0) {
         S2_MovementMessageActorCollision |= 1;
-        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", 0, 0);
+        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageActorCollision;
 }
@@ -89,7 +90,7 @@ uint32_t MovementMessageActorCollision_GetClassType()
 {
     if ((S2_MovementMessageActorCollision & 1) == 0) {
         S2_MovementMessageActorCollision |= 1;
-        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", 0, 0);
+        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageActorCollision;
 }
@@ -985,7 +986,7 @@ void init_autoRegisterMovementMessageActorCollision()
 {
     if ((S2_MovementMessageActorCollision & 1) == 0) {
         S2_MovementMessageActorCollision |= 1;
-        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", 0, 0);
+        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageActorCollision(autoRegisterMovementMessageActorCollision, icrc_MovementMessageActorCollision);
     atexit_atonexit(atexit_autoRegisterMovementMessageActorCollision);

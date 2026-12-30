@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "types/hclTransformSetUsageTracker.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f7e920
 namespace ns_hclBonePlanesConstraintSet_ctor_hclBonePlanesConstraintSetCpu {
@@ -23,7 +24,7 @@ void* hclBonePlanesConstraintSet_ctor(hclBonePlanesConstraintSet* self)
 {
     hclBonePlanesConstraintSet* obj = self;
     int* tail = &obj->m_bonePlanes_capacityAndFlags;
-    hclConstraintSet_ctor_hclConstraintSetType(obj, 0xA);
+    hclConstraintSet_ctor_hclConstraintSetType(obj, HCL_CONSTRAINTSET_BONE_PLANES);
     obj->vtable = (void*)&hclBonePlanesConstraintSet_vftable;
     uint64_t zero = 0;
     *tail = 0x80000000;

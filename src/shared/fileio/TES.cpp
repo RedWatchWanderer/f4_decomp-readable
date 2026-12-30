@@ -32,6 +32,10 @@
 #include "shared/TreeNode.h"
 #include "fields/TES.h"
 #include "fields/BSCullingProcess.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/ENUM_LOD_MULT.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 // @f4 0x1400f52e0
 namespace ns_TES_InitVars {
@@ -2062,7 +2066,7 @@ void TES_TestCell(void*, unsigned __int64 apCell)
 	{
 	GetTickCount64();
 	PlayerCharacter_CenterOnCell(pPlayer_2, 0, apCell);
-	IOManager_LoadQueuedPriority(pIOManager_2, 5);
+	IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
 	GetTickCount64();
 	GetTickCount64();
 	Calendar_Update(BSTSingletonSDMBase_pinstanceS_Calendar, 120.0f);
@@ -3979,7 +3983,7 @@ void TES_PreloadInterior(uint64_t self, uint64_t apCell)
         return;
     }
     const uint64_t value1 = pExteriorCellLoader;
-    ExteriorCellLoader_QueueCellLoad(value1, apCell, 0, 0, static_cast<uint16_t>(0), 1, 5, static_cast<uint8_t>(0));
+    ExteriorCellLoader_QueueCellLoad(value1, apCell, 0, 0, static_cast<uint16_t>(0), 1, IO_TASK_PRIORITY_VERY_LOW, static_cast<uint8_t>(0));
     return;
 }
 }   // namespace ns_TES_PreloadInterior
@@ -5565,7 +5569,7 @@ int TES_GetLODMult(Form* apObj)
     switch (apObj->type)
     {
     case 0x2d:
-        return 3;
+        return LOD_MULT_ACTORS;
     case 0x1a:
     case 0x1d:
     case 0x1e:
@@ -5577,11 +5581,11 @@ int TES_GetLODMult(Form* apObj)
     case 0x30:
     case 0x34:
     case 0x36:
-        return 2;
+        return LOD_MULT_ITEMS;
     case 0x22:
         return apObj->IsBit1() ? 2 : 1;
     default:
-        return 1;
+        return LOD_MULT_OBJECTS;
     }
 }
 }   // namespace ns_TES_GetLODMult
@@ -5799,7 +5803,7 @@ uint32_t TES::ProcessEvent(const PositionPlayerEvent& arEvent)
         break;
     }
 
-    return 0;
+    return Continue;
 }
 }   // namespace ns_TES_ProcessEvent_PositionPlayerEvent
 
@@ -6354,7 +6358,7 @@ namespace ns_TES_ProcessEvent_BSResource {
 // Returns zero.
 int TES_ProcessEvent_BSResource()
 {
-    return 0;
+    return Continue;
 }
 }   // namespace ns_TES_ProcessEvent_BSResource
 
@@ -7716,7 +7720,7 @@ int TES_lambda_e4dbd311_operator_call(void* self, Closable21e* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_e4dbd311_operator_call
 
@@ -7739,7 +7743,7 @@ int TES_lambda_e4dbd311_helper_func_cdecl(BGSBaseAlias* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_e4dbd311_helper_func_cdecl
 
@@ -7792,7 +7796,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TES_lambda_8e888b0d_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_8e888b0d_operator_call
 
@@ -7805,7 +7809,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TES_lambda_4537b2bd_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_4537b2bd_operator_call
 
@@ -8147,7 +8151,7 @@ uint32_t TES_lambda_91663e76_operator_call(void* callbackContext, Cell* apCell)
 
         scope.Leave();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_91663e76_operator_call
 
@@ -8158,7 +8162,7 @@ void TESObjectCELL_SetAllRefsLoaded(void*, void*);
 int TES_lambda_1476e22c_operator_call(void* apArg1, void* arCell)
 {
     TESObjectCELL_SetAllRefsLoaded(arCell, arCell);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_1476e22c_operator_call
 
@@ -8169,7 +8173,7 @@ void TESObjectCELL_SetAllRefsLoaded();
 int TES_lambda_1476e22c_helper_func_cdecl()
 {
     TESObjectCELL_SetAllRefsLoaded();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_1476e22c_helper_func_cdecl
 
@@ -8184,7 +8188,7 @@ int TES_lambda_563a471e_operator_call(Context* context, Item** aspRef)
 {
     if (*aspRef)
         TESObjectREFR_Events_SendInitScript(aspRef);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_563a471e_operator_call
 
@@ -8211,7 +8215,7 @@ void TESObjectCELL_QueueReferences(void*, int);
 int TES_lambda_9f930c2e_operator_call(void* apArg1, void* apCell)
 {
     TESObjectCELL_QueueReferences(apCell, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_9f930c2e_operator_call
 
@@ -8232,7 +8236,7 @@ uint32_t TES_lambda_48b4e6ef_operator_call(uint64_t self, uint64_t apDecal)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apDecal + 0x68);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
     *reinterpret_cast<uint32_t*>(value2 + 0x10) = 0;
@@ -8244,7 +8248,7 @@ uint32_t TES_lambda_48b4e6ef_operator_call(uint64_t self, uint64_t apDecal)
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value4);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value6 + 0x18);
     ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(value8, value10, value7, value9);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_48b4e6ef_operator_call
 
@@ -8608,7 +8612,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_d53b3133_operator_call
 
@@ -8639,7 +8643,7 @@ int TES_lambda_df65ca84_operator_call(TypeMatcher* matcher, Form** arEquippedIte
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TES_lambda_df65ca84_operator_call
 
@@ -9513,7 +9517,7 @@ uint32_t GridCellArray_ForEachAttachedCell_lambda_1476e22c(GridCellArray* grid, 
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_1476e22c
 
@@ -10857,7 +10861,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_Colle
     Pair p = { x, fcellY };
     Pair q = { c + x, c + fcellY };
     if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
-        return 1;
+        return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(arCell, *a->out);
 }
 }   // namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences
@@ -10882,7 +10886,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_FindC
     Pair p = { x, fcellY };
     Pair q = { c + x, c + fcellY };
     if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
-        return 1;
+        return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(arCell, *a->out);
 }
 }   // namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference
@@ -10907,7 +10911,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_Coll
     Pair p = { x, fcellY };
     Pair q = { c + x, c + fcellY };
     if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
-        return 1;
+        return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(arCell, *a->out);
 }
 }   // namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences
@@ -10932,7 +10936,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_Find
     Pair p = { x, fcellY };
     Pair q = { c + x, c + fcellY };
     if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
-        return 1;
+        return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(arCell, *a->out);
 }
 }   // namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference
@@ -10957,7 +10961,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_CollectRefer
     Pair p = { x, fcellY };
     Pair q = { c + x, c + fcellY };
     if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
-        return 1;
+        return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(arCell, *a->out);
 }
 }   // namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_CollectReferences
@@ -10982,7 +10986,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_FindClosestR
     Pair p = { x, fcellY };
     Pair q = { c + x, c + fcellY };
     if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
-        return 1;
+        return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_FindClosestReference(arCell, *a->out);
 }
 }   // namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_FindClosestReference

@@ -55,6 +55,8 @@
 #include "types/BSAudioCallbacks.h"
 #include "types/BSFadeNode.h"
 #include "types/PlayerSleepWaitMovementControllerAdapter.h"
+#include "enums/BSEventNotifyControl.h"
+#include "types/MovementAvoidBoxResultSignal.h"
 
 // @f4 0x140d4aed0
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -7874,9 +7876,9 @@ public:
 uint32_t MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPlayerEvent* arEvent)
 {
     ScopedMemoryContext scope(0x47);
-    if (arEvent->eType == 3)
-        MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, 1);
-    return 0;
+    if (arEvent->eType == ::PositionPlayerEvent::POST_POSITION_PLAYER)
+        MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, MovementAvoidBoxResultSignal::RESULT_PASS);
+    return Continue;
 }
 }   // namespace ns_MovementAvoidBoxEventAdapter_ProcessEvent
 
@@ -8037,7 +8039,7 @@ int32_t PathManagerPositionPlayerAdapter_ProcessEvent()
     }
     context.Leave();
     BSPathManager_QInstance_instance.ready = true;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESWaitStartEvent
 
@@ -8154,7 +8156,7 @@ int PlayerSleepWaitMovementControllerAdapter::ProcessEvent(Message* msg)
     {
         PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet((char*)this - 0x20);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_PositionPlayerEvent
 
@@ -8174,7 +8176,7 @@ __int64 PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStartEvent
     ProcessLists_ForEachMovementController(BSTSingletonSDMBase_pinstanceS_ProcessLists, &functor);
     functor = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
     IMovementControllerNPCFunctor_dtor(&functor);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStartEvent
 
@@ -8212,7 +8214,7 @@ int32_t PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStopEvent(
         uint32_t handle = manager->handles[i];
         keepGoing = functor(handle);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStopEvent
 
@@ -8247,7 +8249,7 @@ uint32_t PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStartEvent
 
     functor.m_pVTable = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
     IMovementControllerNPCFunctor_dtor(&functor);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStartEvent
 

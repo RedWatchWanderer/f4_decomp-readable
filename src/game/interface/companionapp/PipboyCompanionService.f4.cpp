@@ -450,7 +450,7 @@ char BSCompanionService_PipboyCompanionService_ProcessConnection(CompanionServic
     }
 
     if (thisPtr->pConnection != nullptr) {
-        BSCompanionConnection_SyncSendMessage(apConnection, nullptr, 0, 2);
+        BSCompanionConnection_SyncSendMessage(apConnection, nullptr, 0, ::BSCompanionConnection::CONNECTION_REFUSED);
         return 0;
     }
 

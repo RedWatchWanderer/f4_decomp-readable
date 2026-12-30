@@ -10,6 +10,8 @@
 #include "OBJ_REFR.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "SEX.h"
+#include "enums/ITEM_REMOVE_REASON.h"
 
 class Actor;
 class ActorEquipManager;
@@ -435,7 +437,7 @@ static __forceinline bool IsFemaleWithDistinctModel(TESObjectREFR* apOwner, TESO
     TESBoundObject* pbase = apOwner->data.pObjectReference;
     if (pbase->cFormType == 0x2d && TESActorBase_GetSex(static_cast<TESNPC*>(pbase)) == 1) {
         TESBipedModelForm* pbiped = dynamic_cast<TESBipedModelForm*>(apDroppedRef->data.pObjectReference);
-        if (pbiped && TESBipedModelForm_GetWorldTESModel_SEX(pbiped, 1) != TESBipedModelForm_GetWorldTESModel_SEX(pbiped, 0))
+        if (pbiped && TESBipedModelForm_GetWorldTESModel_SEX(pbiped, SEX_FEMALE) != TESBipedModelForm_GetWorldTESModel_SEX(pbiped, SEX_MALE))
             return true;
     }
     return false;
@@ -584,7 +586,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                             }
                         }
                     }
-                    if (arData.eReason == 3) {
+                    if (arData.eReason == IRR_DROPPING) {
                         ObjectRefHandle hstoredRef = spextra->GetOriginalReferenceHandle();
                         NiPointer<TESObjectREFR> spstoredRef = GetSmartPointer(hstoredRef);
                         if (spstoredRef) {
@@ -618,7 +620,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                         if (arData.pOtherContainer == TESObjectREFR_pPlayerRefr)
                             ExtraDataList_RemoveLevelItemExtra(spextra);
                         spextra->RemoveExtra(0x95);
-                        if (arData.eReason == 1 && !TESContainer_IsGold(arData.pObject)) {
+                        if (arData.eReason == IRR_STEALING && !TESContainer_IsGold(arData.pObject)) {
                             TESForm* powner;
                             Actor* pactor = cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
                             if (pactor) {
@@ -629,9 +631,9 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                                 powner = TESObjectREFR_GetOwner(this);
                             }
                             ExtraDataList_SetOwnership(spextra, powner, false);
-                        } else if (bplayer && arData.eReason == 5 && !ExtraDataList_GetOwner(spextra)) {
+                        } else if (bplayer && arData.eReason == IRR_STORE_IN_TEAMMATE && !ExtraDataList_GetOwner(spextra)) {
                             ExtraDataList_SetOwnership(spextra, Actor_GetNPC(pPlayer_2), false);
-                        } else if (arData.eReason == 2) {
+                        } else if (arData.eReason == IRR_SELLING) {
                             ExtraDataList_RemoveOwnership(spextra);
                             unsigned int uicontainerID = 0;
                             unsigned short usuniqueID = 0;

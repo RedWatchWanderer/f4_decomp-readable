@@ -56,6 +56,10 @@
 #include "types/QueuedPromoteQuestTask.h"
 #include "types/DialogueItem.h"
 #include "types/BGSDialogueBranch.h"
+#include "enums/BSContainer.h"
+#include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x140618860
 namespace ns_TESTopic_lambda_3917b636_operator_call {
@@ -155,7 +159,7 @@ uint32_t Callback::TESTopic_lambda_8070c6ed_operator_call(void* a_key, Item* apS
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESTopic_lambda_8070c6ed_operator_call
 
@@ -350,7 +354,7 @@ void TESTopic::InitItemImpl()
         AddCompileIndex(tempID, GetFile(-1));
         pSubtypeKeyword = dynamic_cast<BGSKeyword*>(GetFormByNumericID(tempID));
     }
-    if (pSubtypeKeyword && m_Data.eSubtype != 0)
+    if (pSubtypeKeyword && m_Data.eSubtype != DST_PLAYERDIALOGUE_CUSTOM)
         pSubtypeKeyword = 0;
 }
 }   // namespace ns_TESTopic_InitItemImpl
@@ -1254,7 +1258,7 @@ void TESTopic::TESTopic_ResetChallengeInfos() {
     for (uint32_t i = 0; i < uiNumTopicInfos; ++i) {
         void* element = pTopicInfosA[i];
         if (element) {
-            TESTopicInfo_SetSuccessLevel(element, -1);
+            TESTopicInfo_SetSuccessLevel(element, CC_SUCCESS_NONE);
             TESTopicInfo_SetHasPlayerHeardAlready(element, 0);
         }
     }
@@ -1610,7 +1614,7 @@ int TESTopic_lambda_8de6e4b6_helper_func_cdecl(BGSBaseAlias* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESTopic_lambda_8de6e4b6_helper_func_cdecl
 
@@ -3050,7 +3054,7 @@ void ConcreteFormFactory_TESTopic_78_Create()
     }
     void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 120, 0, 0);
     if (result != 0) {
-        TESTopic_ctor(result, 0);
+        TESTopic_ctor(result, DT_PLAYERDIALOGUE);
     }
 }
 }   // namespace ns_ConcreteFormFactory_TESTopic_78_Create

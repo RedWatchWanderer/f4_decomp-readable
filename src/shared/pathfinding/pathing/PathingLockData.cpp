@@ -21,6 +21,7 @@
 #include "TESForm.h"
 #include "shared/ScatterEntry.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140779c10
 namespace ns_PathingLockData_lambda_3917b636_operator_call {
@@ -192,7 +193,7 @@ extern unsigned char str_PathingLockData[];
 uint32_t PathingLockData_GetClassType()
 {
     uint32_t outputValue1;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(str_PathingLockData), 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(str_PathingLockData), BSCRC32::FORCE_CASE_NONE, 0);
     const uint32_t value2 = outputValue1;
     return value2;
 }
@@ -1476,7 +1477,7 @@ void init_registerPathingLockData()
         int tmp2;
         void* tmp3;
         int tmp4;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "PathingLockData", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "PathingLockData", BSCRC32::FORCE_CASE_NONE, 0);
         tmp2 = tmp;
         registerPathingLockData = AutoRegisterFactory_vftable_PathingLockData;
         tmp3 = &registerPathingLockData;

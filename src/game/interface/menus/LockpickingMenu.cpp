@@ -24,6 +24,8 @@
 #include "types/UIMessage.h"
 #include "types/LockpickingMenu.h"
 #include "types/NiControllerManager.h"
+#include "enums/UI_MESSAGE_RESULTS.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x14129bef0
 namespace ns_LockpickingMenu_lambda_3917b636_operator_call {
@@ -224,7 +226,7 @@ LockpickingMenu::~LockpickingMenu()
 
     void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const char* vignette = InterfaceStrings_QVignetteMenu();
-    UIMessageQueue_AddMessage(queue, vignette, 3);
+    UIMessageQueue_AddMessage(queue, vignette, UIMT_HIDE);
 
     --ImageSpaceManager_pInstance->ForceNoBokehDepthOfField;
 
@@ -297,9 +299,9 @@ int LockpickingMenu::ProcessMessage(UIMessage& arMessage)
 {
     ScopedLockMenuMemory memory;
     switch (arMessage.eType) {
-    case 1:
+    case UIMT_SHOW:
         LockpickingMenu_CreateSweetSpot(this);
-        return 0;
+        return UIMR_HANDLED;
     default:
         return IMenu_ProcessMessage(this, &arMessage);
     }
@@ -525,7 +527,7 @@ bool LockpickingMenu_OnButtonEventRelease(char* self, char* arEventName)
         if (value8 == 0) {
             char* value9 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             char* result10 = InterfaceStrings_QLockpickingMenu(value6);
-            UIMessageQueue_AddMessage(value9, result10, 3);
+            UIMessageQueue_AddMessage(value9, result10, UIMT_HIDE);
             return true;
         }
         return false;
@@ -710,7 +712,7 @@ void LockpickingMenu::LockpickingMenu_PlayPickIntroAnimation()
     }
     SendHUDMessage_ShowHUDMessage(sOutOfLockpicks_uValue_str, 0, true, true);
     MenuQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    queue->UIMessageQueue_AddMessage(InterfaceStrings_QLockpickingMenu(), 3);
+    queue->UIMessageQueue_AddMessage(InterfaceStrings_QLockpickingMenu(), UIMT_HIDE);
 }
 }   // namespace ns_LockpickingMenu_PlayPickIntroAnimation
 

@@ -150,6 +150,15 @@
 #include "types/FORM.h"
 #include "BSPathingLocation.h"
 #include "types/RagDollData.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/BGSInventoryListEvent.h"
+#include "enums/BIPED_OBJECT.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/EXTRA_FLAGS_ENUM.h"
+#include "enums/OBJECT_ACTION.h"
+#include "enums/SCENE_ACTION_TYPE.h"
+#include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 
 // @f4 0x1403eb0c0
 namespace ns_TESObjectREFR_lambda_3917b636_operator_call {
@@ -2541,8 +2550,8 @@ void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool apGree
             {
                 AIProcess_ProcessGreet_TESTopic(actor->aiProcess, actor, topic, voice.pInfo, apGreetTopic, true, true, false);
                 DialogueItem_FirstResponse(&voice);
-                DialogueItem_RunResult(&voice, 0, false);
-                DialogueItem_RunResult(&voice, 1, false);
+                DialogueItem_RunResult(&voice, TIRS_BEGIN, false);
+                DialogueItem_RunResult(&voice, TIRS_END, false);
             }
             if (AIProcess_GetGreetingFlag(actor->aiProcess))
             {
@@ -3450,8 +3459,8 @@ bool TESObjectREFR_IsReferenceFormType(int aeFormType)
 {
 	switch (aeFormType)
 	{
-	case 0x40: case 0x41: case 0x42: case 0x43: case 0x44:
-	case 0x45: case 0x46: case 0x47: case 0x48: case 0x49:
+	case REFR_ID: case ACHR_ID: case PMIS_ID: case PARW_ID: case PGRE_ID:
+	case PBEA_ID: case PFLA_ID: case PCON_ID: case PBAR_ID: case PHZD_ID:
 		return true;
 	default:
 		return false;
@@ -7848,7 +7857,7 @@ extern "C" int32_t TESObjectREFR_GetBodyObject(TESObjectREFR* self)
             return static_cast<int32_t>(result->unk1c4);
         }
     }
-    return -1;
+    return BO_NONE;
 }
 }   // namespace ns_TESObjectREFR_GetBodyObject
 
@@ -9843,22 +9852,22 @@ void TESObjectREFR::SetSceneDialogueActionsComplete()
 	unsigned __int64 r0 = V92();
 	if (r0)
 	{
-	BGSScene_SetCurrentActionComplete(r0, this, 0);
+	BGSScene_SetCurrentActionComplete(r0, this, SAT_DIALOGUE);
 	}
 	unsigned __int64 r2 = V92();
 	if (r2)
 	{
-	BGSScene_SetCurrentActionComplete(r2, this, 5);
+	BGSScene_SetCurrentActionComplete(r2, this, SAT_NPC_RESPONSE_DIALOGUE);
 	}
 	unsigned __int64 r4 = V92();
 	if (r4)
 	{
-	BGSScene_SetCurrentActionComplete(r4, this, 6);
+	BGSScene_SetCurrentActionComplete(r4, this, SAT_RADIO);
 	}
 	unsigned __int64 r6 = V92();
 	if (r6)
 	{
-	BGSScene_SetCurrentActionComplete(r6, this, 3);
+	BGSScene_SetCurrentActionComplete(r6, this, SAT_PLAYER_DIALOGUE);
 	return;
 	}
 }
@@ -11692,7 +11701,7 @@ public:
 
 void TESObjectREFR::TESObjectREFR_SetAction(int type)
 {
-    if (type == 4) {
+    if (type == OBJECT_ACTION_OPEN) {
         bool flag = BGSSaveLoadGame_GetChange(pSaveLoadGame, this, 0x400000);
         bool r;
         if (flag)
@@ -11741,7 +11750,7 @@ void ExtraDataList_ClearAction(void* field, uint32_t value);
 
 void TESObjectREFR::ClearAction(uint32_t type)
 {
-    if (type == 4)
+    if (type == OBJECT_ACTION_OPEN)
     {
         bool valid = BGSSaveLoadGame_GetChange(pSaveLoadGame, this, 0x400000);
         bool apply;
@@ -11805,7 +11814,7 @@ public:
 
 void TESObjectREFR::TESObjectREFR_SetActionAndRef(unsigned int aeType, TESObjectREFR* apRefIn)
 {
-    if (aeType == 4) {
+    if (aeType == OBJECT_ACTION_OPEN) {
         bool set;
         if (BGSSaveLoadGame_GetChange(pSaveLoadGame, this, 0x400000)) {
             set = !ExtraDataList_GetAction(spExtraList, aeType + 4);
@@ -12044,10 +12053,10 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
             void* memory = AllocateDefaultAlignedBytes(0x28);
             ExtraDataPointer copy(memory ? ExtraDataList_ctor(memory) : 0);
             ExtraDataList_DuplicateExtraListForContainer(copy.list, extra.list);
-            if (ExtraDataList_GetExtraFlag(extra.list, 0x20))
-                ExtraDataList_SetExtraFlag(copy.list, 0x20, true);
+            if (ExtraDataList_GetExtraFlag(extra.list, EXTRA_FLAG_PLAYER_HAS_TAKEN))
+                ExtraDataList_SetExtraFlag(copy.list, EXTRA_FLAG_PLAYER_HAS_TAKEN, true);
             extra = copy;
-            ExtraDataList_ClearListFor(extra.list, 0);
+            ExtraDataList_ClearListFor(extra.list, ::ExtraDataList::CF_CONTAINER);
             copy.Release();
         }
         if (apObject->data_pObjectReference->formType != 0x2c && !(npc && (npc->category == 10 || npc->category == 11)))
@@ -14083,7 +14092,7 @@ void TESObjectREFR_AddCalcedObjectsToInventory(TESObjectREFR* data, const Object
     }
     for (CALCED_OBJECT* object = beginning; object != ending; ++object)
     {
-        if (addCalcedToInventory(*object) != (BSContainer::ForEachResult)1)
+        if (addCalcedToInventory(*object) != ::BSContainer::Continue)
             break;
     }
 }
@@ -15394,7 +15403,7 @@ uint64_t TESObjectREFR_GetKeywordItemCount(uint64_t, uint64_t, uint32_t, uint8_t
 
 bool TESObjectREFR_WornHasKeyword(uint64_t self, uint64_t apKeyword)
 {
-    const uint64_t callResult1 = TESObjectREFR_GetKeywordItemCount(self, apKeyword, 0, 1, static_cast<uint64_t>(0));
+    const uint64_t callResult1 = TESObjectREFR_GetKeywordItemCount(self, apKeyword, NO_FORM, 1, static_cast<uint64_t>(0));
     return static_cast<uint32_t>(callResult1) != 0;
 }
 
@@ -15857,9 +15866,9 @@ extern void BGSInventoryItem_ForEachExtraList_TESObjectREFR_FindRefFunctor(void 
 uint32_t VisitMatchingCallback(CallbackTableOwner *owner, const void **arItem) {
   if (*arItem == owner->vtable[28]) {
     BGSInventoryItem_ForEachExtraList_TESObjectREFR_FindRefFunctor(arItem, owner);
-    return 0;
+    return BSContainer::Stop;
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_FindRefFunctor_operator_call_BGSInventoryItem
 
@@ -15886,7 +15895,7 @@ int TESObjectREFR_HandleOutfitItemsFunctor_operator_call(Entry* entry, Entry* ar
 
     BGSInventoryItem_ForEachExtraList_TESObjectREFR_HandleOutfitItemsFunctor(arItem, entry);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_HandleOutfitItemsFunctor_operator_call_BGSInventoryItem
 
@@ -16038,7 +16047,7 @@ int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(Holder* a_holder, E
         do
         {
             if (!node)
-                return 0;
+                return BSContainer::Stop;
             int count = a_holder->count;
             bool atEnd = (count == -1);
             keep = 1;
@@ -16055,9 +16064,9 @@ int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(Holder* a_holder, E
             }
             node = node->next;
         } while (keep == 1);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_IsObjectStackEquippedFunctor_operator_call
 
@@ -16087,12 +16096,12 @@ extern "C" int TESObjectREFR_FindLeveledItemObjectFunctor_operator_call_Stack(Cl
         void** p = static_cast<void**>(self->unk10);
         self->unk08 = *p;
         self->unk1c = arStack->unk20;
-        return 0;
+        return BSContainer::Stop;
     }
     self->unk08 = nullptr;
     self->unk18++;
     self->unk1c = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_FindLeveledItemObjectFunctor_operator_call_Stack
 
@@ -18262,7 +18271,7 @@ bool TESObjectREFR::TESObjectREFR_TracksLoadEvents()
 {
     if (((static_cast<unsigned char>(formFlags >> 22) & 1) ||
          (static_cast<unsigned char>(data_pObjectReference->formFlags >> 22) & 1) || HasFlag88(spExtraList)) &&
-        !ExtraDataList_GetExtraFlag(spExtraList, 4)) {
+        !ExtraDataList_GetExtraFlag(spExtraList, EXTRA_FLAG_BLOCK_LOAD_EVENTS)) {
         return true;
     }
     return false;
@@ -20707,12 +20716,12 @@ public:
 // src: modding community (BSTEventSink virtual function 1, ProcessEvent)
 uint32_t TESObjectREFR::ProcessEvent(const Event& arEvtC, void* source)
 {
-    if (arEvtC.ChangeType == 2) {
+    if (arEvtC.ChangeType == BGSInventoryListEvent::AddNewItem) {
         OnObjectChange2(arEvtC.pObjAffected);
-    } else if (arEvtC.ChangeType == 3) {
+    } else if (arEvtC.ChangeType == BGSInventoryListEvent::RemoveItem) {
         OnObjectChange3(arEvtC.pObjAffected);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_TESObjectREFR_ProcessEvent_BGSInventoryListEvent
 
@@ -20992,7 +21001,7 @@ void TESObjectREFR::TalkingSequenceUpdate()
 {
     ExtraDataList* pList = spExtraList;
     ExtraSayToTopicInfo* pSayTo = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(pList);
-    if (pSayTo && pSayTo->pSequence && pSayTo->pSequence->m_eState != 0)
+    if (pSayTo && pSayTo->pSequence && pSayTo->pSequence->m_eState != NiControllerSequence::INACTIVE)
     {
         float fDelta = appTimer_fDelta;
         float fTime = 0.0f;
@@ -21479,7 +21488,7 @@ extern "C" bool TESObjectREFR_GetDismembered(TESObjectREFR* self, uint32_t aeLim
     if (data == nullptr) {
         return false;
     }
-    if (aeLimb == 0x1A) {
+    if (aeLimb == BGSBodyPartDefs::LIMB_COUNT) {
         return data->unk30 != 0;
     }
     return (data->flags & (1U << aeLimb)) != 0;
@@ -21512,7 +21521,7 @@ struct TESObjectREFR
 void TESObjectREFR::TESObjectREFR_SetDismembermentAppliedTo3D(int32_t aeLimb)
 {
     ExtraDismemberedLimbs* data = static_cast<ExtraDismemberedLimbs*>(GetDismemberedLimbsExtraData(spExtraList));
-    if (data && aeLimb != -1)
+    if (data && aeLimb != BGSBodyPartDefs::LIMB_NONE)
     {
         data->limbs |= static_cast<uint16_t>(1 << aeLimb);
     }
@@ -21532,7 +21541,7 @@ bool TESObjectREFR::GetDismembermentAppliedTo3D(int32_t aeLimb)
     if (data == NULL)
         return false;
 
-    if (aeLimb == 0x1a)
+    if (aeLimb == BGSBodyPartDefs::LIMB_COUNT)
         return data->field30 != 0;
 
     return (data->bits & (1u << aeLimb)) != 0;
@@ -27276,7 +27285,7 @@ int TESObjectREFR_lambda_12ff0d54_helper_func_cdecl(BGSBaseAlias* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_12ff0d54_helper_func_cdecl
 

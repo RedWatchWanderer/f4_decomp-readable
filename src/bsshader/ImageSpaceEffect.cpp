@@ -6,6 +6,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/NiTMallocInterface.h"
 #include "fields/ImageSpaceEffect.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428ce190
 namespace ns_ImageSpaceEffect_dtor {
@@ -416,7 +417,7 @@ void ImageSpaceEffect::ApplyEffectTextures(uint32_t aiEffectIndex)
         void* object = pTextures.base[indices[i]];
         node->children.SetAt(i, object);
         if (object)
-            ImageSpaceTexture_SetFilterMode(object, 0);
+            ImageSpaceTexture_SetFilterMode(object, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
 }
 }   // namespace ns_ImageSpaceEffect_ApplyEffectTextures
@@ -1373,7 +1374,7 @@ void ImageSpaceEffectOption::Render(BSTriShape* apGeometry, ImageSpaceEffectPara
             ImageSpaceTexture* texture = pTextures.data[static_cast<unsigned>(outputs[j])];
             effect->pTextures.SetAt(j, texture);
             if (texture)
-                ImageSpaceTexture_SetFilterMode(texture, 0);
+                ImageSpaceTexture_SetFilterMode(texture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         }
         UpdateParams(apParam);
         ImageSpaceEffectParam* pass = pEffectParamList.data[i];

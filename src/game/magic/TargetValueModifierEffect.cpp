@@ -22,6 +22,8 @@
 #include "AIProcess.h"
 #include "types/CombatController.h"
 #include "types/FrenzyEffect.h"
+#include "enums/BSContainer.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c87da0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1186,7 +1188,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TargetValueModifierEffect_lambda_22b7a708_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TargetValueModifierEffect_lambda_22b7a708_operator_call
 
@@ -1199,7 +1201,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TargetValueModifierEffect_lambda_2c975393_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TargetValueModifierEffect_lambda_2c975393_operator_call
 
@@ -1371,7 +1373,7 @@ int TargetValueModifierEffect_lambda_97e3bcfe_operator_call(TypeMatcher* matcher
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TargetValueModifierEffect_lambda_97e3bcfe_operator_call
 
@@ -1383,7 +1385,7 @@ int TargetValueModifierEffect_lambda_db47aaa1_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TargetValueModifierEffect_lambda_db47aaa1_operator_call
 
@@ -1863,7 +1865,7 @@ void TargetValueModifierEffect_CheckTarget();
 
 void init_banishRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(banishRegistrar, 42, TargetValueModifierEffect_Instantiate, 0, TargetValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(banishRegistrar, EffectArchetypes::BANISH, TargetValueModifierEffect_Instantiate, 0, TargetValueModifierEffect_CheckTarget);
 }
 }   // namespace ns_init_banishRegistrar
 
@@ -1880,7 +1882,7 @@ extern unsigned char calmRegistrar[];
 // Dynamic initializer for the calm active-effect registrar. // src: PDB 1.10.155
 void* init_calmRegistrar()
 {
-    return ActiveEffectFactory_AutoAERegistrar_ctor(calmRegistrar, 6, TargetValueModifierEffect_Instantiate, nullptr, TargetValueModifierEffect_CheckTarget);
+    return ActiveEffectFactory_AutoAERegistrar_ctor(calmRegistrar, EffectArchetypes::CALM, TargetValueModifierEffect_Instantiate, nullptr, TargetValueModifierEffect_CheckTarget);
 }
 
 // @f4 0x142a99040
@@ -1893,7 +1895,7 @@ void TargetValueModifierEffect_CheckTarget();
 
 void init_demoralizeRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(demoralizeRegistrar, 7, TargetValueModifierEffect_Instantiate, 0, TargetValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(demoralizeRegistrar, EffectArchetypes::DEMORALIZE, TargetValueModifierEffect_Instantiate, 0, TargetValueModifierEffect_CheckTarget);
 }
 }   // namespace ns_init_demoralizeRegistrar
 
@@ -1961,7 +1963,7 @@ void TargetValueModifierEffect_CheckTarget();
 
 void init_frenzyRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(frenzyRegistrar, 8, TargetValueModifierEffect_Instantiate, 0, TargetValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(frenzyRegistrar, EffectArchetypes::FRENZY, TargetValueModifierEffect_Instantiate, 0, TargetValueModifierEffect_CheckTarget);
 }
 }   // namespace ns_init_frenzyRegistrar
 
@@ -1975,7 +1977,7 @@ void TargetValueModifierEffect_CheckTarget();
 
 void init_rallyRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(rallyRegistrar, 38, TargetValueModifierEffect_Instantiate, 0, TargetValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(rallyRegistrar, EffectArchetypes::RALLY, TargetValueModifierEffect_Instantiate, 0, TargetValueModifierEffect_CheckTarget);
 }
 }   // namespace ns_init_rallyRegistrar
 
@@ -1989,7 +1991,7 @@ void TurnUndeadEffect_CheckTarget();
 
 void init_turnUndeadRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(turnUndeadRegistrar, 24, TargetValueModifierEffect_Instantiate, 0, TurnUndeadEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(turnUndeadRegistrar, EffectArchetypes::TURN_UNDEAD, TargetValueModifierEffect_Instantiate, 0, TurnUndeadEffect_CheckTarget);
 }
 }   // namespace ns_init_turnUndeadRegistrar
 

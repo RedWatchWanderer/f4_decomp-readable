@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "shared/ManagedObject.h"
 #include "shared/Member8_Object.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1401e10c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -365,7 +366,7 @@ unsigned int MiscStatManager_FindStatByCRC_Visit(FindStatByCRC* apThis, unsigned
 	Local8 kLocal8;
 	kLocal8.u0 = 0;
 	unsigned __int64 string = BSFixedString_QString(auiArg1);
-	BSCRC32_GenerateCRC_char_ForceCaseMode(&kLocal8, string, 0, 0);
+	BSCRC32_GenerateCRC_char_ForceCaseMode(&kLocal8, string, BSCRC32::FORCE_CASE_NONE, 0);
 	if (kLocal8.u0 == apThis->uiTargetCRC)
 	{
 	BSFixedString_operator_assign(&apThis->k8, auiArg1);

@@ -286,7 +286,7 @@ bool MovementPlannerAgentWarp::BuildBackwardRequest(BSTSmartPointer<BSPathingReq
                 for (unsigned i=0; i<count; ++i) {
                     const NiPoint3& position = avoidActorsA[i].Location;
                     float radius = avoidActorsA[i].ActorRadius;
-                    BSTArray_Add_AVOID_NODE_TYPE(nodes.ptr,position,radius,radius,2);
+                    BSTArray_Add_AVOID_NODE_TYPE(nodes.ptr,position,radius,radius,BSPathingAvoidNode::AVOID_NODE_SPHERE_ACTOR);
                 }
                 aspOutRequest->Restrictions.spAvoidNodeArray.Assign(nodes);
             }

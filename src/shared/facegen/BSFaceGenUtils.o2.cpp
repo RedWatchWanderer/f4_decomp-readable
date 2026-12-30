@@ -14,6 +14,7 @@
 #include "BSSpinLock.h"
 #include "NiExtraData.h"
 #include <stdexcept>
+#include "enums/BSContainer.h"
 
 // @f4 0x140691190
 namespace ns_AllocateSufficient_BGSHeadPart_BSScrapArrayAllocator {
@@ -113,7 +114,7 @@ struct PointerCollector {
 uint32_t PointerCollector::BSFaceGenUtils_CopyOutHeadParts_operator_call(void* apThing)
 {
     m_array->Push(apThing);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call
 

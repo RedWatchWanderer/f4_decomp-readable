@@ -1,6 +1,7 @@
 // Functions of bsdevices/pc/BSPCGamepadDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "enums/PC_GAMEPAD_TYPE.h"
 
 // @f4 0x141b32510
 struct Object;
@@ -25,7 +26,7 @@ void ControlMap_SwitchGamepadBindings(unsigned __int64, unsigned int);
 
 void BSPCGamepadDevice_Initialize(Object* apThis)
 {
-	ControlMap_SwitchGamepadBindings(BSTSingletonSDMBase_pinstanceS_ControlMap, 0);
+	ControlMap_SwitchGamepadBindings(BSTSingletonSDMBase_pinstanceS_ControlMap, PCPAD_DIRECTX);
 	apThis->ub8 = 0;
 	apThis->uc0 = 0;
 	apThis->uc8 = 0;

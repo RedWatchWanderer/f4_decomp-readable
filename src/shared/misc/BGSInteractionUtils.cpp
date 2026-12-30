@@ -40,6 +40,8 @@
 #include "types/CollectQualifyingIdlesHelperData.h"
 #include "IKeywordFormBase.h"
 #include "types/BGSBehaviorRootData.h"
+#include "enums/BSContainer.h"
+#include "types/BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x140198cb0
 namespace ns_BGSInteractionUtils_lambda_3917b636_operator_call {
@@ -131,7 +133,7 @@ uint32_t Callback::BGSInteractionUtils_lambda_8070c6ed_operator_call(void* a_key
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInteractionUtils_lambda_8070c6ed_operator_call
 
@@ -556,7 +558,7 @@ bool GetFurnitureExitTranslation(const TESObjectREFR& arInteractingRef, const TE
     if (furniture) {
         EVENT_COLLECT_FILTER filter;
         InteractionUtils_CollectInteractionData(arInteractingRace, aInteractingSex, abForPlayer && furniture && TESFurniture_IsFirstOnly(arInteractionRef),
-                      2, 0x8b, &arInteractingRef, arInteractionRef, &filter, exitData);
+                      BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, 0x8b, &arInteractingRef, arInteractionRef, &filter, exitData);
         if (exitData.size) {
             NiPoint3 endRotation(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
             NiPoint3 startVelocity(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
@@ -1299,7 +1301,7 @@ void BSTArray_Add_CollectQualifyingIdlesHelperData(unsigned __int64, unsigned __
 unsigned int BGSInteractionUtils_lambda_13c96be8_operator_call(Object* apThis, Arg1* arRootData)
 {
 	BSTArray_Add_CollectQualifyingIdlesHelperData(apThis->u0, apThis->u8, &arRootData->k8, apThis->u10, &arRootData->k10);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSInteractionUtils_lambda_13c96be8_operator_call
 
@@ -2559,7 +2561,7 @@ int BSTArray_ForEach_lambda_13c96be8(EntryList* list, Visitor* functor)
     Entry* last = list->end();
     for (; it != last; ++it)
         BSTArray_Add_CollectQualifyingIdlesHelperData(functor->a, functor->b, &it->field08, functor->c, &it->field10);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_13c96be8
 
@@ -6195,7 +6197,7 @@ struct hknpSphereShape
 
 int hknpSphereShape::hknpSphereShape_getType()
 {
-    return 2;
+    return hknpShapeType::SPHERE;
 }
 }   // namespace ns_hknpSphereShape_getType
 

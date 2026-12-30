@@ -79,6 +79,7 @@
 #include "shared/BSISoundDescriptor.h"
 #include "BSSoundHandle.h"
 #include "types/BGSKeyword.h"
+#include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 
 // @f4 0x1403eebb0
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
@@ -234,7 +235,7 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
         if (abEndSceneAction)
           TESObjectREFR_SetSceneDialogueActionsComplete(this);
         if (item) {
-          DialogueItem_RunResult(item, 1, false);
+          DialogueItem_RunResult(item, TIRS_END, false);
           if (item->pInfo && item->pInfo->TestFlag(6) && GetCurrentScene()) {
             TESTopic *topic = item->pTopic;
             BGSScene *scene = GetCurrentScene();
@@ -3037,7 +3038,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                 bReset = false;
                 bool bFell = false;
                 if (pCell->IsInterior()) {
-                    NiNode* pNode = pCell->GetChildNode(3);
+                    NiNode* pNode = pCell->GetChildNode(::TESObjectCELL::CN_STATIC);
                     if (pNode) {
                         NiBound bound = pNode->worldBound;
                         if (bound.center != NiPoint3_ZERO &&

@@ -19,6 +19,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
 #include "shared/BSPathingRequest.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1425329c0
 namespace ns_BSPathEventManager_ctor {
@@ -781,7 +782,7 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_BSPathingRequest(Alloc* 
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSPathingRequest
 

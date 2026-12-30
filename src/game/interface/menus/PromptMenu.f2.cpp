@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "BSFixedString.h"
 #include "types/ButtonEvent.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140ba90c0
 struct LockGuard {
@@ -63,7 +64,7 @@ void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
         if (!spRequestObj_pPtr->v10() || (DisplayTimer_IsActive && DisplayTimer_TimeRemaining == 0.0f)) {
             DisplayTimer_IsActive = 0;
             void* q = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            UIMessageQueue_AddMessage(q, InterfaceStrings_QPromptMenu(), 3);
+            UIMessageQueue_AddMessage(q, InterfaceStrings_QPromptMenu(), UIMT_HIDE);
         }
     }
 }
@@ -119,7 +120,7 @@ void PromptMenu_HandleEvent(PromptMenu* menu, ButtonEvent* apEvent)
     }
     callback->v01();
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    queue->UIMessageQueue_AddMessage(InterfaceStrings_QPromptMenu(), 3);
-    apEvent->eHandled = 2;
+    queue->UIMessageQueue_AddMessage(InterfaceStrings_QPromptMenu(), UIMT_HIDE);
+    apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
 }
 }   // namespace ns_PromptMenu_HandleEvent

@@ -69,6 +69,8 @@
 #include "AIProcess.h"
 #include "types/BGSListForm.h"
 #include "types/BGSChargenUtils.h"
+#include "enums/BGSCharacterMorph.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140caaed0
 namespace ns_ChargenUtils_lambda_3917b636_operator_call {
@@ -194,7 +196,7 @@ AppearanceEditor::AppearanceEditor(void *arTargetActor, bool abPlayableOnly)
       details(&BSTScatterTableKernel_deadbeef_LooksMenuEvent), choicesById(&BSTScatterTableKernel_deadbeef_Preset), currentSelection(0),
       activeIndex(-1), edits(&BSTScatterTableKernel_deadbeef_BSFixedString_float), currentEdit(0), dirty(false),
       editable(abPlayableOnly), undo(0), redo(0), editing(0), saved(0), pending(0) {
-  preview = TESDataHandler_CreateFormOfType(45);
+  preview = TESDataHandler_CreateFormOfType(NPC__ID);
   TESForm_SetTemporary(preview);
 }
 }   // namespace ns_BGSChargenUtils_ctor
@@ -1460,7 +1462,7 @@ uint32_t BGSChargenUtils_GetHeadPartTypeFromFacialRegion(char* self)
         uint32_t value4 = *reinterpret_cast<uint32_t*>((result3 + 0x3C));
         return value4;
     }
-    return 0xA;
+    return BGSHeadPart::HeadPartCount;
 }
 }   // namespace ns_BGSChargenUtils_GetHeadPartTypeFromFacialRegion
 
@@ -1973,7 +1975,7 @@ float BGSChargenUtils::BGSChargenUtils_GetFacialBoneRegionValue(uint32_t auiID, 
         ChannelOverrides kaxisMap;
         if (this->Overrides().Lookup(auiID, hash, kaxisMap))
         {
-            if (aeAxis <= 5)
+            if (aeAxis <= BGSCharacterMorph::Axis_RotZ)
             {
                 const int32_t selection = kaxisMap.channel[aeAxis];
                 aeAxis = abs(selection) - 1;
@@ -1991,15 +1993,15 @@ float BGSChargenUtils::BGSChargenUtils_GetFacialBoneRegionValue(uint32_t auiID, 
         TESNPC_GetFacialBoneRegionTransform(this->Graph(), auiID, &ktransform);
         switch (aeAxis)
         {
-        case 0: result = ktransform.translation.x; break;
-        case 1: result = ktransform.translation.y; break;
-        case 2: result = ktransform.translation.z; break;
-        case 3: result = ktransform.rotation.x; break;
-        case 4: result = ktransform.rotation.y; break;
-        case 5: result = ktransform.rotation.z; break;
-        case 6: result = ktransform.scale.x; break;
-        case 7: result = ktransform.scale.y; break;
-        case 8: result = ktransform.scale.z; break;
+        case BGSCharacterMorph::Axis_PosX: result = ktransform.translation.x; break;
+        case BGSCharacterMorph::Axis_PosY: result = ktransform.translation.y; break;
+        case BGSCharacterMorph::Axis_PosZ: result = ktransform.translation.z; break;
+        case BGSCharacterMorph::Axis_RotX: result = ktransform.rotation.x; break;
+        case BGSCharacterMorph::Axis_RotY: result = ktransform.rotation.y; break;
+        case BGSCharacterMorph::Axis_RotZ: result = ktransform.rotation.z; break;
+        case BGSCharacterMorph::Axis_ScaleX: result = ktransform.scale.x; break;
+        case BGSCharacterMorph::Axis_ScaleY: result = ktransform.scale.y; break;
+        case BGSCharacterMorph::Axis_ScaleZ: result = ktransform.scale.z; break;
         }
         if (negate)
             result *= -1.0f;
@@ -2112,7 +2114,7 @@ void BGSChargenUtils::SetFacialBoneRegionValue(unsigned auiID, Axis aeAxis,
   FacialBoneRegion *region = pTargetNPC->GetRace()->GetFacialBoneRegion(auiID);
   if (region) {
     AxisRemappingData kaxisMap;
-    if (FacialBoneRegionAxisRemapping.Get(auiID, kaxisMap) && aeAxis <= 5) {
+    if (FacialBoneRegionAxisRemapping.Get(auiID, kaxisMap) && aeAxis <= ::BGSCharacterMorph::Axis_RotZ) {
       int mapped = kaxisMap.axes[aeAxis];
       aeAxis = static_cast<Axis>((mapped < 0 ? -mapped : mapped) - 1);
       if (mapped < 0)
@@ -6439,10 +6441,10 @@ void BGSChargenUtils::CreatePoint(UndoData &arData, UndoType aeType, unsigned au
     arData.uiFeatureIndex = BGSChargenUtils_GetHairColorIndex(this);
     break;
   case Hair:
-    arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, 3);
+    arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, BGSHeadPart::HeadPartHair);
     break;
   case FacialHair:
-    arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, 4);
+    arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, BGSHeadPart::HeadPartFacialHair);
     break;
   case Tint: {
     void *entries = &rTargetActor == TESObjectREFR_pPlayerRefr ? pPlayer_2->tintEntries : pTargetNPC->tintEntries;
@@ -6453,9 +6455,9 @@ void BGSChargenUtils::CreatePoint(UndoData &arData, UndoType aeType, unsigned au
     break;
   }
   case SkinTone: {
-    const unsigned region = BGSChargenUtils_GetFacialRegionFromHeadPartType(this, 2);
+    const unsigned region = BGSChargenUtils_GetFacialRegionFromHeadPartType(this, BGSHeadPart::HeadPartEyes);
     if (arData.uiTargetID == region)
-      arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, 2);
+      arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, BGSHeadPart::HeadPartEyes);
     else
       arData.uiFeatureIndex = BGSChargenUtils_GetSkinToneColorIndex(this);
     break;
@@ -6658,10 +6660,10 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
         BGSChargenUtils_SetHairColor(this, arData.uiFeatureIndex);
         break;
     case kHeadPart3:
-        BGSChargenUtils_SetHeadPart(this, 3, arData.uiFeatureIndex);
+        BGSChargenUtils_SetHeadPart(this, BGSHeadPart::HeadPartHair, arData.uiFeatureIndex);
         break;
     case kHeadPart4:
-        BGSChargenUtils_SetHeadPart(this, 4, arData.uiFeatureIndex);
+        BGSChargenUtils_SetHeadPart(this, BGSHeadPart::HeadPartFacialHair, arData.uiFeatureIndex);
         break;
     case kTintType: {
         BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->lock.Lock();
@@ -6685,8 +6687,8 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
         break;
     }
     case kSkinToneType:
-        if (arData.uiTargetID == BGSChargenUtils_GetFacialRegionFromHeadPartType(this, 2)) {
-            BGSChargenUtils_SetHeadPart(this, 2, arData.uiFeatureIndex);
+        if (arData.uiTargetID == BGSChargenUtils_GetFacialRegionFromHeadPartType(this, BGSHeadPart::HeadPartEyes)) {
+            BGSChargenUtils_SetHeadPart(this, BGSHeadPart::HeadPartEyes, arData.uiFeatureIndex);
         } else {
             BGSChargenUtils_SetSkinToneColorIndex(this, arData.uiFeatureIndex);
         }
@@ -6708,7 +6710,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ChargenUtils_lambda_4e3f47fa_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ChargenUtils_lambda_4e3f47fa_operator_call
 
@@ -6721,7 +6723,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ChargenUtils_lambda_ee98ac1f_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ChargenUtils_lambda_ee98ac1f_operator_call
 
@@ -6870,7 +6872,7 @@ __int64 ChargenUtils_lambda_c78a9c10_operator_call(const FacialBoneRegion* apReg
 {
     const RegionOwner* owner = (const RegionOwner*)apRegion->pOwner;
     TESNPC_SetFacialBoneRegionTransform(owner->pNpc, a2->regionIndex, apRegion->pTransform);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ChargenUtils_lambda_c78a9c10_operator_call
 
@@ -6934,7 +6936,7 @@ unsigned int ChargenUtils_lambda_3a03efb2_operator_call(Object* apThis, Arg1* ap
 	apThis->p0->f1c = floatNeg1To7;
 	apThis->p0->f18 = floatNeg1To7;
 	TESNPC_SetFacialBoneRegionTransform(apThis->p8->u60, apRegion->u88, apThis->p0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ChargenUtils_lambda_3a03efb2_operator_call
 
@@ -7301,13 +7303,13 @@ extern "C" int ChargenUtils_lambda_8c000339_operator_call(RegionVisitor* visitor
 
     {
         const int etype = apRegion->headPartType;
-        if (etype != 10)
+        if (etype != BGSHeadPart::HeadPartCount)
         {
             unsigned int formID = apRegion->formID;
             SetAtHeadPart(&visitor->state->headPartMap, etype, formID);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ChargenUtils_lambda_8c000339_operator_call
 
@@ -7435,9 +7437,9 @@ int ChargenUtils_lambda_00ea0c62_operator_call(Params* params, Ctx* apGroup)
     while (!BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(set, set->table, hash, &value, &apGroup, &inserted))
         BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Group(set);
 
-    return 0;
+    return BSContainer::Stop;
 fail:
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ChargenUtils_lambda_00ea0c62_operator_call
 
@@ -7453,7 +7455,7 @@ extern "C" int ChargenUtils_lambda_ff875f0b_operator_call(void* self, void* arNa
     rdx = *reinterpret_cast<void**>(rdx);
     r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r8) + 0x60);
     BSFaceGenManager_ApplyCharGenMorphToHead(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, rdx, r8, arName, afDelta);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ChargenUtils_lambda_ff875f0b_operator_call
 
@@ -7617,7 +7619,7 @@ int ChargenUtils_lambda_c9d60f97_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ChargenUtils_lambda_c9d60f97_operator_call
 
@@ -8802,7 +8804,7 @@ uint32_t ItemArray::BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtil
         if (item != 0)
             item->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils
 
@@ -9068,7 +9070,7 @@ uint32_t BSTArray_ForEach_lambda_c78a9c10(BoneRegionArray* regionArray, FacialDa
     {
         functor->holder->pTargetNPC->SetFacialBoneRegionTransform((*current)->unknown088, *functor->transform);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_c78a9c10
 
@@ -11659,7 +11661,7 @@ struct GuardedArray {
 int ClearAndNotifyGuardedArray(void*, GuardedArray* apThing)
 {
     if (!apThing)
-        return 1;
+        return BSContainer::Continue;
 
     if (apThing->allocator.data) {
         apThing->allocator.Deallocate();
@@ -11674,7 +11676,7 @@ int ClearAndNotifyGuardedArray(void*, GuardedArray* apThing)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apThing, 0);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSTArray_Entry
 
@@ -11697,7 +11699,7 @@ int BSContainer_HashMapDeleter_operator_call_Group(void* apArg1, void* apArg2, v
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_Group
 

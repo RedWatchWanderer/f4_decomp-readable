@@ -23,6 +23,7 @@
 #include "BSTEventSink.h"
 #include "types/HUDEnemyHealthDisplayData.h"
 #include "BSFixedString.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a2bbc0
 namespace ns_HUDEnemyHealthMeter_lambda_a4ba6ccc_operator_call {
@@ -1800,7 +1801,7 @@ void BSTValueEventSink_HUDEnemyHealthDisplayEvent_OnEventReceived();
 int BSTValueEventSink_HUDEnemyHealthDisplayEvent_ProcessEvent()
 {
     BSTValueEventSink_HUDEnemyHealthDisplayEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_HUDEnemyHealthDisplayEvent_ProcessEvent
 
@@ -1820,7 +1821,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_HUDEnemyHealthDisplayEvent(void* sou
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDEnemyHealthDisplayEvent
 

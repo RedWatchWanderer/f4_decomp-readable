@@ -36,6 +36,7 @@
 #include "types/UIMessage.h"
 #include "types/TutorialEvent.h"
 #include "types/MenuModeChangeEvent.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x142041d60
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1010,8 +1011,8 @@ void UI::ProcessMessages() // src: PC_PDB_2019 0x142042430
                             if (menuEntry.spMenu->Flags.IsSet(0x8000000))
                                 ++MovementToDirectionalCount;
                             if (menuEntry.spMenu->Flags.IsSet(8)) {
-                                BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(1));
-                                BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(2));
+                                BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(::UserEvents::ICI_BASIC_MENU_NAV);
+                                BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(::UserEvents::ICI_THUMB_NAV);
                             }
                             if (menuEntry.spMenu->eInputContext != UserEvents::CONTEXT_NONE)
                                 BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(menuEntry.spMenu->eInputContext);
@@ -1073,8 +1074,8 @@ void UI::ProcessMessages() // src: PC_PDB_2019 0x142042430
                         if (spcurrMenu->eInputContext != UserEvents::CONTEXT_NONE)
                             BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(spcurrMenu->eInputContext);
                         if (flags.IsSet(8)) {
-                            BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(1));
-                            BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(2));
+                            BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(::UserEvents::ICI_BASIC_MENU_NAV);
+                            BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(::UserEvents::ICI_THUMB_NAV);
                         }
                     }
                     if (!spcurrMenu->Flags.IsSet(2) || message.QType() == UIM_FORCE_HIDE) {

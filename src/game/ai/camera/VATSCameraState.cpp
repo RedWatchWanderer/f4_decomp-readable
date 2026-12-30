@@ -17,6 +17,7 @@
 #include "shared/Form.h"
 #include "Setting.h"
 #include "types/CameraCollisionRig.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141256350
 namespace ns_VATSCameraState_lambda_3917b636_operator_call {
@@ -213,7 +214,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int VATSCameraState_lambda_41e5d599_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSCameraState_lambda_41e5d599_operator_call
 
@@ -329,7 +330,7 @@ int VATSCameraState_lambda_05b15e94_operator_call(const EntryFilter* self, const
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSCameraState_lambda_05b15e94_operator_call
 
@@ -355,7 +356,7 @@ struct AppendEntryVisitor
 int32_t AppendEntryVisitor::VATSCameraState_lambda_9c27e995_operator_call(const ArrayEntry& arEquippedItem)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(destination->array, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSCameraState_lambda_9c27e995_operator_call
 

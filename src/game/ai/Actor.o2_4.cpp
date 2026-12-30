@@ -30,6 +30,8 @@
 #include "types/bhkCharacterStateChangeEvent.h"
 #include "types/Calendar.h"
 #include "types/TESFaction.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140deabc0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
@@ -247,7 +249,7 @@ int MovementMessageNewPath_GetClassType()
 {
     if (MovementMessageNewPath_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementMessageNewPath_GetClassType_icrc;
 }
@@ -262,7 +264,7 @@ int MovementMessagePathComplete_GetClassType()
 {
     if (MovementMessagePathComplete_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementMessagePathComplete_GetClassType_icrc;
 }
@@ -277,7 +279,7 @@ int MovementMessagePathFailed_GetClassType()
 {
     if (MovementMessagePathFailed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementMessagePathFailed_GetClassType_icrc;
 }
@@ -292,7 +294,7 @@ int MovementMessageUpdateRequestImmediate_GetClassType()
 {
     if (MovementMessageUpdateRequestImmediate_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, "MovementMessageNewPathImmediate", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, "MovementMessageNewPathImmediate", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return MovementMessageUpdateRequestImmediate_GetClassType_icrc;
 }
@@ -10708,9 +10710,9 @@ extern "C" int32_t QualifyAsCurrentPackage_VisitPackage(QualifyAsCurrentPackage*
 {
     if (apPack != nullptr && TESPackage_QualifyAsCurrentPackage(apPack, self->pActor)) {
         self->pResult = apPack;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_QualifyAsCurrentPackage_VisitPackage
 

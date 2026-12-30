@@ -42,6 +42,7 @@
 #include "types/BSInputEnableLayer.h"
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1412e1cc0
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -111,7 +112,7 @@ int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, Closable
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call
 
@@ -134,7 +135,7 @@ int BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl(BGSBaseAlias* ap
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl
 
@@ -3767,11 +3768,11 @@ uint32_t GameScript_HandlePromoteFunctor_operator_call(char* arg0, char* akHandl
     if (abWantPersist != 0) {
         uint8_t result2 = GameScript_PersistObject(akHandle);
         *arbShouldDelete = result2;
-        return 1;
+        return BSContainer::Continue;
     }
     uint8_t result1 = GameScript_ReleaseObject(akHandle);
     *arbShouldDelete = result1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_HandlePromoteFunctor_operator_call
 

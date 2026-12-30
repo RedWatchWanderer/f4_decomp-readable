@@ -21,6 +21,7 @@
 #include "types/BSByteBuffer.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/PipboyValue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c312d0
 namespace ns_PipboyObject_ctor {
@@ -1795,7 +1796,7 @@ void BSByteBuffer_Write(Owner* owner, Item* item, uint32_t kind);
 int PipboyObject_lambda_7c121ccf_operator_call(Owner*** capture, Item* removedMemberId)
 {
     BSByteBuffer_Write(**capture, removedMemberId, 4);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyObject_lambda_7c121ccf_operator_call
 
@@ -1889,7 +1890,7 @@ uint32_t BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_7c121ccf(con
     for (const uint32_t* item = begin; item != end; ++item) {
         BSByteBuffer_Write(functor->archive->stream, item, sizeof(*item));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_7c121ccf
 

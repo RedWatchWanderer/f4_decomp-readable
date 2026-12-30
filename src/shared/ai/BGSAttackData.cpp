@@ -27,6 +27,7 @@
 #include "types/AttackData.h"
 #include "types/BoundAnimationData.h"
 #include "types/BGSAttackDataMap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406a3670
 namespace ns_BGSAttackData_lambda_3917b636_operator_call {
@@ -712,7 +713,7 @@ extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* s1, const cha
 extern "C" int BGSAttackDataMap_CheckAttackEvent(const char* apEvent)
 {
     if (_strnicmp(apEvent, "melee", 5) == 0) {
-        return 1;
+        return BGSAttackDataMap::ATTACK;
     }
     return _strnicmp(apEvent, "syncAttack", 10) == 0 ? 5 : 0;
 }
@@ -949,7 +950,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_631a9d5b_lambda_3f56885d(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

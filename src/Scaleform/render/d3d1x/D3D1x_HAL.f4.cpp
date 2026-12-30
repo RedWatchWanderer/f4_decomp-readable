@@ -3,6 +3,7 @@
 #include <string.h>
 #include <d3d11.h>
 #include <intrin.h>
+#include "enums/Scaleform_Render_D3D1x_ShaderDesc.h"
 
 // @f4 0x142146430
 namespace ns_Scaleform_Render_D3D1x_FenceWrapper_ctor {
@@ -4867,7 +4868,7 @@ void ShaderHAL::drawMaskClearRectangles(const Matrix2F* matrices, UPInt count)
     ScopedRenderEvent GPUEvent(GetEvent(8), "HAL::drawMaskClearRectangles");
 
     ShaderInterface* psi = &ShaderData;
-    psi->SetStaticShader(0x20002, MappedXY16iAlphaSolid[1]);
+    psi->SetStaticShader(::Scaleform::Render::D3D1x::ShaderDesc::ST_BatchSolid, MappedXY16iAlphaSolid[1]);
     psi->BeginPrimitive();
     const ShaderPair& pso = psi->CurShaders;
     unsigned drawRangeCount = 0;

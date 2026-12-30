@@ -23,6 +23,7 @@
 #include "types/NPC_DATA.h"
 #include "types/TESRace.h"
 #include "types/BGSAttackDataMap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405b4500
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
@@ -817,7 +818,7 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
     }
     if (apLoadGameBuffer->iChangeFlags & 0x1004800) {
         TESNPC* sent = object;
-        TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x2D, &sent);
+        TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(BSTSingletonSDMBase_pinstanceS_TESDataHandler, NPC__ID, &sent);
     }
 }
 }   // namespace ns_TESNPC_Revert
@@ -1087,7 +1088,7 @@ uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *self,uint32_t auiID,floa
         }
         BSFixedString_dtor((uint8_t *)(&home_8));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_7372973e_operator_call
 

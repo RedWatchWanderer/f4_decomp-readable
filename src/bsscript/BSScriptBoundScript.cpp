@@ -23,6 +23,7 @@
 #include "TESForm.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1426fd2f0
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo {
@@ -1378,7 +1379,7 @@ int BSScriptBoundScript_lambda_ed52ef63_operator_call(Object* apArg1, void* asNa
     BSScript_BoundScript_SimpleValue_DestructValue(entry.value);
     BSFixedString_dtor(&entry.name);
     ++apArg1->m8->m0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptBoundScript_lambda_ed52ef63_operator_call
 

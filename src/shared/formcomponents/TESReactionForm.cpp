@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "types/TESFaction.h"
 #include "types/GROUP_REACTION.h"
+#include "enums/FIGHT_REACTION.h"
 
 // @f4 0x140165180
 struct ByteStream {
@@ -570,18 +571,18 @@ struct TESReactionForm
 uint32_t TESReactionForm::GetFactionCombatRelation(TESForm* apForm)
 {
     if (apForm == nullptr)
-        return 0;
+        return FIGHT_REACTION_NEUTRAL;
     Node* node = &m_reactionList;
     while (node != nullptr)
     {
         GROUP_REACTION* entry = node->unknown000;
         if (entry == nullptr)
-            return 0;
+            return FIGHT_REACTION_NEUTRAL;
         if (entry->pForm == apForm)
             return entry->iFightReaction;
         node = node->unknown008;
     }
-    return 0;
+    return FIGHT_REACTION_NEUTRAL;
 }
 }   // namespace ns_TESReactionForm_GetFactionCombatRelation
 

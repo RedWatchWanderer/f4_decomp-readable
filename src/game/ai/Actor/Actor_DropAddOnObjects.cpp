@@ -338,7 +338,7 @@ void Actor::DropAddOnObjects()
         BGSObjectInstance addonObj(nullptr, nullptr);
         if (shieldSlot != BO_NONE)
         {
-            addonObj = GetEquippedObject(shieldSlot, static_cast<ENUM_FORM_ID>(0));
+            addonObj = GetEquippedObject(shieldSlot, NO_FORM);
             if (addonObj.object && TESObjectREFR_CanUnequipObject(this, &addonObj, BGSEquipType_GetEquipSlot_BGSObjectInstance(&addonObj))
                 && addonObj.object && (addonObj.object->cFormType != 0x1d
                     || addonObj.object->GetPlayable(addonObj.instanceData.object)))

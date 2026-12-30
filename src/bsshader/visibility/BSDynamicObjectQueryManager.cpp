@@ -17,6 +17,7 @@
 #include "types/BSFadeNode.h"
 #include "types/BSLight.h"
 #include "types/BSShaderPropertyLightData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14286e550
 // mov byte ptr [rip -> BSDynamicObjectQueryManager_Enabled], cl. // src: reasoned name
@@ -548,7 +549,7 @@ void BSLight_AddFadeNode(void* first, void* second);
 uint32_t BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call(void* unused, Pair* arAddFadeNodeToLightTask)
 {
     BSLight_AddFadeNode(arAddFadeNodeToLightTask->first, arAddFadeNodeToLightTask->second);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call
 
@@ -565,7 +566,7 @@ void BSLight_AddFadeNode(void* a, void* b);
 int BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl(AddFadeNodeToLightTask* arAddFadeNodeToLightTask)
 {
     BSLight_AddFadeNode(arAddFadeNodeToLightTask->first, arAddFadeNodeToLightTask->second);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl
 
@@ -635,7 +636,7 @@ uint32_t BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call(void* unused,
 {
     Inner* inner = *arRemoveFencedLightsTask;
     BSShaderPropertyLightData_RemoveFencedLights(inner->member, inner);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call
 
@@ -655,7 +656,7 @@ void BSShaderPropertyLightData_RemoveFencedLights(void*, BSFadeNode*);
 unsigned int BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl(RemoveFencedLightsTask* arRemoveFencedLightsTask)
 {
 	BSShaderPropertyLightData_RemoveFencedLights(&arRemoveFencedLightsTask->p0->kLightData, arRemoveFencedLightsTask->p0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl
 
@@ -1520,7 +1521,7 @@ int BSTObjectArena_ForEach_AddFadeNodeToLightTask(ChunkedQueue* queue)
         }
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_AddFadeNodeToLightTask
 

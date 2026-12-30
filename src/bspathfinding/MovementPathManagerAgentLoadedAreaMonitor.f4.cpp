@@ -155,7 +155,7 @@ public:
 
 // src: PC_PDB_2019 0x14253f360
 void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(const MovementPathManagerUpdateData &, MovementPathManagerAgentReturnData &arReturnData) {
-  arReturnData.eResult = 0;
+  arReturnData.eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
   if (!spRequest || !spPath || pMovementState->GetCharacterState() == 4)
     return;
   BSPathingLocation actorLoc;
@@ -179,21 +179,21 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(const Movement
     const BSTSmartPointer<BSPathingCell> &next = spPath->GetVirtualNode(inextNodeIndex).Location.GetCell();
     if (!actorCell.pObject || !prev.pObject || !next.pObject ||
         !actorCell->IsInSameSpace(prev) || !actorCell->IsInSameSpace(next)) {
-      arReturnData.eResult = 3;
+      arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
     } else {
       switch (state) {
         case kBoundary: {
           BSTSmartPointer<BSPathingCell> cell = spPath->GetVirtualNodeCount() > unsigned(inextNodeIndex + 1) ?
               spPath->GetVirtualNode(inextNodeIndex + 1).Location.GetCell() : BSTSmartPointer<BSPathingCell>();
           if (cell.pObject && !actorCell->IsEqual(cell) && cell->QLoaded())
-            arReturnData.eResult = 3;
+            arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
           break;
         }
         case kOutside:
           if (actorCell.pObject && actorCell->QLoaded()) {
             spRequest->ActorAttributes.fRadius = pMovementState->GetPathingRadius();
             spRequest->ActorAttributes.fHeight = pMovementState->GetMovementHeight();
-            arReturnData.eResult = 3;
+            arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
           }
           break;
       }

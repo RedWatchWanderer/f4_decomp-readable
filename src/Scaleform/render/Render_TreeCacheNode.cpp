@@ -16,6 +16,7 @@
 #include "shared/ListNode.h"
 #include "shared/Part.h"
 #include "stddef.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x14235ee10
 void free_2();
@@ -2968,7 +2969,7 @@ void Scaleform_Render_TransformArgs_SetViewProj(uint8_t* self, uint8_t* data, ui
             v1 = 0;
         }
         if (((uint8_t)((uint8_t)(uint16_t)((uint16_t)*(uint16_t*)(data + 0xa) >> (uint8_t)0xc) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            state2 = Scaleform_Render_StateBag_GetState((data + 0x40), 6);
+            state2 = Scaleform_Render_StateBag_GetState((data + 0x40), Scaleform::Render::State_ProjectionMatrix3D);
             v2 = state2;
             v3 = state2;
         } else {
@@ -4933,7 +4934,7 @@ void Scaleform_Render_TreeCacheNode_propagateScale9Flag(TreeCacheNode* state, ui
     int64_t index = offset / 56;
     uintptr_t slot = region->table->slots[(uint32_t)index];
     uintptr_t ptr = (slot & ~(uintptr_t)1) + 0x40;
-    if (Scaleform_Render_StateBag_GetState(ptr, 2) != 0)
+    if (Scaleform_Render_StateBag_GetState(ptr, Scaleform::Render::State_Scale9) != 0)
         partOfScale9 |= 0x80;
     state->flags &= 0xff7f;
     state->flags |= partOfScale9;

@@ -142,7 +142,7 @@ void ValueModifierEffect::ModifyActorValue(
         apActor->RestoreActorValue(health, 1.0f - after);
       }
     }
-    apActor->ModActorValue(static_cast<ACTOR_VALUE_MODIFIER>(0), *apOverrideActorValue, afModifier);
+    apActor->ModActorValue(AVM_PERMANENT, *apOverrideActorValue, afModifier);
   } else {
     NiPointer<Actor> spcasterActor;
     ActorHandle caster = hCaster;
@@ -150,7 +150,7 @@ void ValueModifierEffect::ModifyActorValue(
     if (!EffectItem_IsHostile(pEffect))
       spcasterActor = 0;
     if (ActiveEffect_QEffectSetting(this)->Recovers()) {
-      Actor_ModActorValue_Actor_ActorValueOwner_2(apActor, 1, *apOverrideActorValue, afModifier,
+      Actor_ModActorValue_Actor_ActorValueOwner_2(apActor, AVM_TEMPORARY, *apOverrideActorValue, afModifier,
                     spcasterActor);
     } else if (ActorValue::QInstance().pHEALTH == apOverrideActorValue &&
                afModifier < 0) {
@@ -171,7 +171,7 @@ void ValueModifierEffect::ModifyActorValue(
                         eCastingSource);
       }
     } else if (apActor != TESObjectREFR_pPlayerRefr || !PlayerCharacter_IsGodMode()) {
-      Actor_ModActorValue_Actor_ActorValueOwner_2(apActor, 2, *apOverrideActorValue, afModifier,
+      Actor_ModActorValue_Actor_ActorValueOwner_2(apActor, AVM_DAMAGE, *apOverrideActorValue, afModifier,
                     spcasterActor);
     }
   }

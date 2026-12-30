@@ -24,6 +24,8 @@
 #include "types/BGSListForm.h"
 #include "types/CachedValues.h"
 #include "types/BSCloneReserver.h"
+#include "enums/ACQUIRE_TYPE.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 // @f4 0x140e6eaf0
 namespace ns_EquippedWeaponData_ctor_Actor {
@@ -558,7 +560,7 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
                     if (pSeller && bAllowBuy && Actor_CalculateSellsBuysObject(pSeller, pObj, false, false, false, false)
                         && static_cast<int>(TESObjectREFR_GetGoldAmount(arResults.pActor)) >= iValue) {
                         if (!IsPlayerTeammate(arResults.pActor)) {
-                            rEntry.eType = 3;
+                            rEntry.eType = ACQUIRE_TYPE_BUY_NPC;
                             rEntry.iWantValue = static_cast<int>(TESObjectREFR_GetDistanceFromReference(arResults.pActor, spref, false, false));
                             bReady = true;
                         } else {
@@ -571,22 +573,22 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
                         bAdd = true;
                     if (bAllowSteal || bAllowKill) {
                         if (!AsActor(spref)) {
-                            if (rEntry.eType == 2) {
-                                rEntry.eType = 5;
+                            if (rEntry.eType == ACQUIRE_TYPE_NOOWNED_CONTAINER) {
+                                rEntry.eType = ACQUIRE_TYPE_PICKPOCKET;
                                 PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
                                 if (!Actor_HasObjects(arResults.pActor, pLockpick, POT_NONE, 1, 0, eUseItem) && TESObjectREFR_GetLock(spref))
                                     bAdd = false;
                             } else {
-                                rEntry.eType = 4;
+                                rEntry.eType = ACQUIRE_TYPE_STEALGROUND;
                             }
                         } else if (bAllowSteal) {
                             if (!IsPlayerTeammate(arResults.pActor))
-                                rEntry.eType = 5;
+                                rEntry.eType = ACQUIRE_TYPE_PICKPOCKET;
                             else
                                 bAdd = false;
                         } else if (bAllowKill) {
                             if (!IsPlayerTeammate(arResults.pActor))
-                                rEntry.eType = 6;
+                                rEntry.eType = ACQUIRE_TYPE_KILL;
                             else
                                 bAdd = false;
                         }
@@ -842,7 +844,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
             MiddleHighProcessData* pMiddleHigh = this->pMiddleHigh;
             if (pMiddleHigh != nullptr && pMiddleHigh->RunOncePackage.pPackage != nullptr)
             {
-                if (pPackage->ePROCEDURE_TYPE == 0x18)
+                if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                     AddToProcedureIndexRunning(apActor, 2);
                 else
                     AddToProcedureIndexRunning(apActor, 1);
@@ -850,7 +852,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
             else if (pPackage->IsActorAtLocation(apActor, false, real_bf800000, false)
                 || pPackage->PackData.cPackType == 2)
             {
-                if (pPackage->ePROCEDURE_TYPE == 0x18)
+                if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                     AddToProcedureIndexRunning(apActor, 2);
                 else
                     AddToProcedureIndexRunning(apActor, 1);
@@ -911,7 +913,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
                 MiddleHighProcessData* pMiddleHigh = this->pMiddleHigh;
                 if (pMiddleHigh != nullptr && pMiddleHigh->RunOncePackage.pPackage != nullptr)
                 {
-                    if (pPackage->ePROCEDURE_TYPE == 0x18)
+                    if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                         AddToProcedureIndexRunning(apActor, 2);
                     else
                         AddToProcedureIndexRunning(apActor, 1);
@@ -919,7 +921,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
                 else if (pPackage->IsActorAtLocation(apActor, false, real_bf800000, false)
                     || pPackage->PackData.cPackType == 2)
                 {
-                    if (pPackage->ePROCEDURE_TYPE == 0x18)
+                    if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                         AddToProcedureIndexRunning(apActor, 2);
                     else
                         AddToProcedureIndexRunning(apActor, 1);

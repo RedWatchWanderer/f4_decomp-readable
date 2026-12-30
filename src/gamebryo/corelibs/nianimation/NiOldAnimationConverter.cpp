@@ -288,7 +288,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int apArg3, int e
     }
     if (m_spFloatData != 0)
     {
-        NiFloatData_SetAnim(m_spFloatData, 0, 0, 0);
+        NiFloatData_SetAnim(m_spFloatData, 0, 0, NiAnimationKey::NOINTERP);
     }
 }
 }   // namespace ns_NiFloatInterpolator_SetKeys
@@ -387,7 +387,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int apArg3, int eT
     }
     if (m_spPoint3Data != 0)
     {
-        NiPosData_SetAnim(m_spPoint3Data, 0, 0, 0);
+        NiPosData_SetAnim(m_spPoint3Data, 0, 0, NiAnimationKey::NOINTERP);
     }
 }
 }   // namespace ns_NiPoint3Interpolator_SetKeys

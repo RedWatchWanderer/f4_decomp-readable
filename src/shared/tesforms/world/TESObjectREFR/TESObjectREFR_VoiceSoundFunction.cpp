@@ -8,6 +8,7 @@
 #include "types/BGSScene.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 extern const char str_sound[];
 #include "Setting.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
@@ -366,7 +367,7 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
           (info->UsesOutput() ||
            (info->pDataInfo && info->pDataInfo->UsesOutput())))
         apOutputModel = TESTopicInfo_GetSoundOutputModel(info);
-      TESTopicInfo_RunResult(info, 0, HandleFor(this), false);
+      TESTopicInfo_RunResult(info, TIRS_BEGIN, HandleFor(this), false);
       if (response) {
         const char *voice = BSFixedString_QString(&response->strVoice);
         if (voice && *voice) {

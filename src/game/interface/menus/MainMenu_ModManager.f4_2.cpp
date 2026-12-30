@@ -12,6 +12,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b65b70
 namespace ns_ModManager_PopulateModData {
@@ -1630,7 +1631,7 @@ int MainMenu_ModManager_lambda_9a1c741b_operator_call(void* self, const char* ap
         }
         ModManager_LibraryPluginArray.PushBack(newTitleObj);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_9a1c741b_operator_call
 
@@ -1819,7 +1820,7 @@ uint32_t MainMenu_ModManager_lambda_aab07fd1_operator_call(ManifestScan* scan, c
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_aab07fd1_operator_call
 

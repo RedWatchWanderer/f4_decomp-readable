@@ -20,6 +20,8 @@
 #include "types/ScrapHeap.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESValueForm.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x14030c560
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
@@ -1508,7 +1510,7 @@ uint32_t Unknown::TESAmmo_lambda_2f1ad5b4_operator_call(const Unknown_Event* apC
         Unknown_Entry& data = entries->Data()[index];
         data.values.Push(apColObj->value);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESAmmo_lambda_2f1ad5b4_operator_call
 
@@ -1692,7 +1694,7 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
             } while (v1028 != v1029);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAmmo_lambda_ac199c06_operator_call
 
@@ -1846,7 +1848,7 @@ int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apColObj)
         }
         ++apArg1->m8->m0;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESAmmo_lambda_ad6e5855_operator_call
 

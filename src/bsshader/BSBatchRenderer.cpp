@@ -19,6 +19,7 @@
 #include "types/BSShaderMaterial.h"
 #include "types/PersistentPassList.h"
 #include "shared/BSShader.h"
+#include "enums/BATCHRENDERER_CREATION_MODE.h"
 
 // @f4 0x14287daf0
 namespace ns_BSBatchRenderer_ctor {
@@ -152,7 +153,7 @@ BSBatchRenderer::BSBatchRenderer(unsigned aeBatchRendererCreationType)
         }
     }
     switch (aeBatchRendererCreationType) {
-    case 99:
+    case BRCM_NORMAL:
         groups[0] = new GeometryGroup(0);
         groups[0]->flags |= 1;
         groups[1] = new GeometryGroup(1);
@@ -185,7 +186,7 @@ BSBatchRenderer::BSBatchRenderer(unsigned aeBatchRendererCreationType)
             alphaGroups = pool ? pool->groups : 0;
         }
         break;
-    case 100:
+    case BRCM_NO_GROUPS:
         groups[0] = 0;
         groups[1] = 0;
         groups[2] = 0;
@@ -211,7 +212,7 @@ BSBatchRenderer::BSBatchRenderer(unsigned aeBatchRendererCreationType)
         groups[22] = 0;
         groups[23] = 0;
         break;
-    case 101:
+    case BRCM_ALPHA_GROUP:
         groups[0] = 0;
         groups[1] = 0;
         groups[2] = 0;

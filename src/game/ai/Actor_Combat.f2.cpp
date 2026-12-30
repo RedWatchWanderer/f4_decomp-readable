@@ -17,6 +17,7 @@
 #include "types/ScrapHeap.h"
 #include "types/ActorKnowledge.h"
 #include "TESForm.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140dfe680
 namespace ns_Actor_GetDamagePerSecond {
@@ -541,7 +542,7 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex aEquipIndex, bool abInComba
 
         if (target != nullptr) {
             Actor_CombatHit(actor, target, aEquipIndex, nullptr);
-            Actor_DispelAlteredStates(actor, -1);
+            Actor_DispelAlteredStates(actor, EffectArchetypes::ARCHETYPE_NONE);
         } else {
             Actor_PerformAction_BGSAction(actor, ActionAttackMissed_pForm, nullptr);
             if (*attackData != nullptr && (*attackData)->attackSpell != nullptr)

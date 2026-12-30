@@ -9,6 +9,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "types/hkStreamReader.h"
+#include "types/hkMemoryTrackStreamReader.h"
 
 // @f4 0x1417c9410
 namespace ns_hkIstream_ctor_hkStreamReader {
@@ -187,7 +188,7 @@ hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* track)
     void* value4 = 0;
     if (result2 != 0)
     {
-        void* result3 = hkMemoryTrackStreamReader_ctor(result2, track, 2, 0);
+        void* result3 = hkMemoryTrackStreamReader_ctor(result2, track, hkMemoryTrackStreamReader::MEMORY_INPLACE, 0);
         value4 = result3;
     }
     if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)

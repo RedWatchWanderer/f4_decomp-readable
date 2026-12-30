@@ -8,6 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x14126a380
 namespace ns_CreditsMenu_dtor {
@@ -33,7 +34,7 @@ uint64_t CreditsMenu_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_SWFToCodeFunctionHandler);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_BSInputEventUser);
     const uint64_t callResult1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIBoolMessage(callResult1, 0, 1);
+    BSUIMessageData_SendUIBoolMessage(callResult1, UIMT_UPDATE, 1);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
     if (value5 == 0) {
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
@@ -166,7 +167,7 @@ void CreditsMenu_Call(CreditsMenu* object, Params* params)
         {
             void* target = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             void* result = InterfaceStrings_QCreditsMenu(object, params);
-            UIMessageQueue_AddMessage(target, result, 3);
+            UIMessageQueue_AddMessage(target, result, UIMT_HIDE);
         }
         return;
     }

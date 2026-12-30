@@ -37,6 +37,7 @@
 #include "types/BGSLocation.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "enums/PLAYER_ACTION.h"
 
 // Private copies of NiPoint3A, OBJ_REFR, TESObjectREFR and Actor (include/NiPoint3A.h has no 16-byte alignment; the
 // PDB layouts align it: OBJ_REFR is 16-aligned and PlayerCharacter pads before each NiPoint3A member).
@@ -1209,7 +1210,7 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         --uiactions;
         int eaction;
         apLoadGameBuffer->LoadDataEndian(&eaction, 4, 4);
-        if (eaction >= 0 && eaction <= 14) {
+        if (eaction >= PLAYER_ACTION_NONE && eaction <= PLAYER_ACTION_ACTOR_COLLISION) {
             PlayerActionObject& actionObject = PlayerActionObjectsA[eaction];
             apLoadGameBuffer->LoadDataEndian(&actionObject.fTimer, 4, 4);
             actionObject.hRef = GetRefHandle(LoadFormPointer<TESObjectREFR>(apLoadGameBuffer));

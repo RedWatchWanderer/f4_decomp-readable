@@ -6,6 +6,7 @@
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
 #include "types/BGSAIOperationsMeter.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x1406ea6d0
 namespace ns_BGSProcedureOrbit_ProcessHigh {
@@ -184,7 +185,7 @@ void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
     return;
   if (state->startFlight && actor->methods->Get3D(actor)) {
     state->startFlight = false;
-    actor->StartFlight(2);
+    actor->StartFlight(FLY_STATE_CRUISING);
     state->request.clear();
   }
   if ((actor->state & 0x1c000) == 0x8000) {

@@ -17,6 +17,7 @@
 #include "BSTSingletonImplicit.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/ScatterEntry.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x141aeb9b0
 // src: RTTI
@@ -81,7 +82,7 @@ unsigned int GetTypeCRC_BSOverdrive()
     {
         S2_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSOverdrive", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSOverdrive", BSCRC32::FORCE_CASE_NONE, 0);
         uiid_BSIAudioEffect = crc;
     }
     return uiid_BSIAudioEffect;
@@ -106,7 +107,7 @@ unsigned int LocalBSOverdrive::GetTypeCRC() const
     {
         S2_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSOverdrive", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSOverdrive", BSCRC32::FORCE_CASE_NONE, 0);
         uiid_BSIAudioEffect = crc;
     }
     return uiid_BSIAudioEffect;
@@ -476,7 +477,7 @@ unsigned int GetTypeCRC_BSStateVariableFilter()
     {
         S3_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSStateVariableFilter", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSStateVariableFilter", BSCRC32::FORCE_CASE_NONE, 0);
         uiid_BSIAudioEffect_2 = crc;
     }
     return uiid_BSIAudioEffect_2;
@@ -501,7 +502,7 @@ unsigned int LocalBSStateVariableFilter::GetTypeCRC() const
     {
         S3_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSStateVariableFilter", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSStateVariableFilter", BSCRC32::FORCE_CASE_NONE, 0);
         uiid_BSIAudioEffect_2 = crc;
     }
     return uiid_BSIAudioEffect_2;
@@ -918,7 +919,7 @@ uint32_t BSAudioEffects_BSDelayEffectParams_GetKeyS()
     {
         S4_BSIAudioEffect |= 1;
         uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "BSDelayEffect", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "BSDelayEffect", BSCRC32::FORCE_CASE_NONE, 0);
         uiid_BSIAudioEffect_3 = hash;
     }
     return uiid_BSIAudioEffect_3;
@@ -942,7 +943,7 @@ unsigned int LocalBSDelayEffect::GetTypeCRC() const
     {
         S4_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSDelayEffect", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSDelayEffect", BSCRC32::FORCE_CASE_NONE, 0);
         uiid_BSIAudioEffect_3 = crc;
     }
     return uiid_BSIAudioEffect_3;
@@ -2918,7 +2919,7 @@ void init_BSAudioEffects_BSDelayEffectParamsEffectIDData()
     if (!(S4_BSIAudioEffect & 1)) {
         S4_BSIAudioEffect |= 1;
         uint32_t identifier;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&identifier, "BSDelayEffect", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&identifier, "BSDelayEffect", BSCRC32::FORCE_CASE_NONE, 0);
         uiid_BSIAudioEffect_3 = identifier;
     }
     BSAudioEffects_BSDelayEffectParamsEffectIDData.unk00 = BSAudioEffects_sBSDelayEffectParamsNameC;
@@ -2962,7 +2963,7 @@ void init_BSAudioEffects_BSOverdriveParamsEffectIDData()
     if (!(S2_BSIAudioEffect & 1)) {
         S2_BSIAudioEffect |= 1;
         uint32_t identifier;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&identifier, "BSOverdrive", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&identifier, "BSOverdrive", BSCRC32::FORCE_CASE_NONE, 0);
         uiid_BSIAudioEffect = identifier;
     }
     EntryArrayView& entries = (EntryArrayView&)EffectIDA;
@@ -3007,7 +3008,7 @@ void init_BSAudioEffects_BSStateVariableFilterParamsEffectIDData()
     if (!(S3_BSIAudioEffect & 1)) {
         S3_BSIAudioEffect |= 1;
         uint32_t identifier;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&identifier, "BSStateVariableFilter", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&identifier, "BSStateVariableFilter", BSCRC32::FORCE_CASE_NONE, 0);
         uiid_BSIAudioEffect_2 = identifier;
     }
     EntryArrayView& entries = (EntryArrayView&)EffectIDA;
@@ -3133,7 +3134,7 @@ inline uint32_t GetDelayEffectKey(uint32_t& result)
 {
     if ((S4_BSIAudioEffect & 1) == 0) {
         S4_BSIAudioEffect |= 1;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "BSDelayEffect", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "BSDelayEffect", BSCRC32::FORCE_CASE_NONE, 0);
         return uiid_BSIAudioEffect_3 = result;
     }
     return uiid_BSIAudioEffect_3;
@@ -3260,7 +3261,7 @@ inline uint32_t GetDelayEffectKey(uint32_t& result)
 {
     if ((S2_BSIAudioEffect & 1) == 0) {
         S2_BSIAudioEffect |= 1;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "BSOverdrive", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "BSOverdrive", BSCRC32::FORCE_CASE_NONE, 0);
         return uiid_BSIAudioEffect = result;
     }
     return uiid_BSIAudioEffect;
@@ -3385,7 +3386,7 @@ inline uint32_t GetDelayEffectKey(uint32_t& result)
 {
     if ((S3_BSIAudioEffect & 1) == 0) {
         S3_BSIAudioEffect |= 1;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "BSStateVariableFilter", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "BSStateVariableFilter", BSCRC32::FORCE_CASE_NONE, 0);
         return uiid_BSIAudioEffect_2 = result;
     }
     return uiid_BSIAudioEffect_2;

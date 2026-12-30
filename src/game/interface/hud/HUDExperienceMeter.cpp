@@ -19,6 +19,7 @@
 #include "shared/SinkLock.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a2e2e0
 namespace ns_HUDExperienceMeter_lambda_3917b636_operator_call {
@@ -1562,7 +1563,7 @@ void BSTValueEventSink_ExperienceMeterDisplayEvent_OnEventReceived();
 int BSTValueEventSink_ExperienceMeterDisplayEvent_ProcessEvent()
 {
     BSTValueEventSink_ExperienceMeterDisplayEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_ProcessEvent
 
@@ -1582,7 +1583,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_ExperienceMeterDisplayEvent(void* so
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExperienceMeterDisplayEvent
 

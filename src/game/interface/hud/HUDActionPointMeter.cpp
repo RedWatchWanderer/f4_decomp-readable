@@ -24,6 +24,8 @@
 #include "shared/FixedString.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "fields/HUDActionPointMeter.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/HUDColorTypes.h"
 
 // @f4 0x140a03350
 namespace ns_HUDActionPointMeter_lambda_3917b636_operator_call {
@@ -235,11 +237,11 @@ struct FaceAnimation {
 // Resets every face channel to the default value.
 void FaceAnimation::HUDActionPointMeter_SetColor() {
     float value = real_3f800000;
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(eyes, 2, value);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(brows, 2, value);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(mouth, 2, value);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(phonemes, 5, value);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(jaw, 5, value);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(eyes, GAMEPLAY_HUD_COLOR, value);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(brows, GAMEPLAY_HUD_COLOR, value);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(mouth, GAMEPLAY_HUD_COLOR, value);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(phonemes, WARNING_COLOR, value);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(jaw, WARNING_COLOR, value);
 }
 
 // @f4 0x140a03990
@@ -2617,7 +2619,7 @@ void BSTValueEventSink_ShowingWideSubtitleEvent_OnEventReceived();
 int BSTValueEventSink_ShowingWideSubtitleEvent_ProcessEvent()
 {
     BSTValueEventSink_ShowingWideSubtitleEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_ProcessEvent
 
@@ -2637,7 +2639,7 @@ int BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ProcessEvent(void* s
         BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ProcessEvent
 

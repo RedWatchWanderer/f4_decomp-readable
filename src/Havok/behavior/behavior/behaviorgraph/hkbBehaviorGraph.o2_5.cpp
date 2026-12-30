@@ -20,6 +20,7 @@
 #include "types/hkbCharacterSetup.h"
 #include "types/hkbVariableValueSet.h"
 #include "types/hkClass.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x1417415d0
 namespace ns_hkbBehaviorGraph_copyVariablesToMembersRoot {
@@ -605,7 +606,7 @@ bool hkbBehaviorGraph::startEchoOnSubgraphInternal(float echoDuration, hkbNode *
         nodeInfo->m_flags.orWith(0x20);
         touched.pushBack(nodeInfo);
         bool shouldEcho = !abStateMachinesOnly;
-        bool isStateMachine = nodeClone->m_type == (hkbNodeType)8;
+        bool isStateMachine = nodeClone->m_type == HKB_NODE_TYPE_STATE_MACHINE;
         if (!shouldEcho && isStateMachine)
         {
             shouldEcho = ((hkbStateMachine*)nodeClone)->m_startStateMode != (hkbStateMachine::StartStateMode)2;

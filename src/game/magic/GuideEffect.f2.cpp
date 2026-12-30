@@ -10,6 +10,7 @@
 #include "types/TeleportPath.h"
 #include "types/TESConditionItem.h"
 #include "types/ActorCause.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c5da70
 namespace ns_GuideEffect_lambda_536608b6_operator_call {
@@ -49,7 +50,7 @@ unsigned ShortestPathVisitor::GuideEffect_lambda_536608b6_operator_call(Teleport
         best.tracking = apData.GetTrackingRef();
         best.length = length;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GuideEffect_lambda_536608b6_operator_call
 

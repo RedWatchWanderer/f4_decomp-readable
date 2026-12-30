@@ -23,6 +23,9 @@
 #include "BSFixedString.h"
 #include "types/NiNode.h"
 #include "types/NiCullingProcess.h"
+#include "enums/BATCHRENDERER_CREATION_MODE.h"
+#include "enums/BSContainer.h"
+#include "types/BSShaderManager.h"
 
 // @f4 0x140648cd0
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -135,7 +138,7 @@ int Precipitation_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused,
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Precipitation_lambda_8070c6ed_operator_call
 
@@ -603,7 +606,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     Object4* value15 = 0;
     if (result9 != 0)
     {
-        Object4* result10 = (Object4*)(BSShaderAccumulator_ctor(result9, 0x63));
+        Object4* result10 = (Object4*)(BSShaderAccumulator_ctor(result9, BRCM_NORMAL));
         value15 = result10;
     }
     if ((void*)apThis->m48 != value15)
@@ -624,7 +627,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
             }
         }
     }
-    apThis->m48->eRenderMode = 0xe;
+    apThis->m48->eRenderMode = BSShaderManager::BSSM_RENDER_OCCLUSION_MAP;
     return apThis;
 }
 }   // namespace ns_Precipitation_OcclusionMapData_ctor

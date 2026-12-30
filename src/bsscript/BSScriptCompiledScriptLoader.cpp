@@ -36,6 +36,8 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
+#include "enums/BSScript_Internal.h"
 
 // @f4 0x14271d990
 namespace ns_BSScript_CompiledScriptLoader_ctor {
@@ -230,7 +232,7 @@ int CompiledScriptLoader::ReadStringTable()
 {
     StackObj20 tmp;
     unsigned char tmp2[16];
-    unsigned char result = BSScript_Internal_ReadableStringTable_Init(&m18, pScriptStore, 0);
+    unsigned char result = BSScript_Internal_ReadableStringTable_Init(&m18, pScriptStore, BSScript::Internal::Small);
     void* value10 = this;
     if (result == 0)
     {
@@ -6814,7 +6816,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_Function(void* a, void* b, cha
         void** block = reinterpret_cast<void**>(apItem - 8);
         ScrapHeap_Deallocate(*block, block);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_Function
 

@@ -57,6 +57,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSKeywordForm.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c6ab60
 namespace ns_MagicTarget_lambda_3917b636_operator_call {
@@ -4417,18 +4418,18 @@ uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t 
     v1 = *(int64_t *)a1;
     if (((((v1 != 0) && (!bit_18(*(uint32_t *)(v1 + 0x84)))) && (*(int64_t *)(v1 + 0x48) == *(int64_t *)self)) && ((*(int *)(self + 8) == BSUntypedPointerHandle_21_5_hNull || (*(int *)(v1 + 0x38) == *(int *)(self + 8))))) && ((*(int64_t *)(self + 0x10) == 0 || (*(int64_t *)(self + 0x10) == *(int64_t *)(v1 + 0x60))))) {
         if ((*(uint8_t **)(self + 0x18) != (uint8_t *)0x0) && (v2 = ((EffectItem *)(*(uint8_t **)(self + 0x18)))->Compare((EffectItem const *)(*(uint8_t **)(v1 + 0x50))), v2)) {
-            return 1;
+            return BSContainer::Continue;
         }
         if ((*(int *)(self + 0x28) == 4) || (*(int *)(*(int64_t *)a1 + 0x90) == *(int *)(self + 0x28))) {
             if (((uint8_t)(*(uint8_t **)(self + 0x20))[0x10] & 1) != 0) {
                 home_10 = *(uint32_t *)(self + 8);
                 MagicTarget_QueueSpellDispel(*(uint8_t **)(self + 0x20),(uint8_t *)(*(uint64_t *)self),(uint8_t)(&home_10),a1);
-                return 1;
+                return BSContainer::Continue;
             }
             ((ActiveEffect *)(*(uint8_t **)a1))->Dispel(true);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_DispelFromBoundObject_operator_call
 
@@ -4911,10 +4912,10 @@ extern "C" int MagicTarget_lambda_46f3ff28_operator_call(Cls* self, void** arspA
         if (r == *table) {
             float v = ActiveEffect_GetMagnitude(*arspActiveEffect);
             *self->unk08 = v;
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_46f3ff28_operator_call
 
@@ -4926,19 +4927,19 @@ uint32_t MagicTarget_lambda_0269be6f_operator_call(uint64_t self, uint64_t arspA
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspActiveEffect);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x50);
     if (value4 != value3) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const float callResult1 = ActiveEffect_GetMagnitude(value1, value3);
     const float value7 = *reinterpret_cast<const float*>(value5);
     *reinterpret_cast<float*>(value5) = (callResult1 + value7);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_0269be6f_operator_call
 
@@ -5513,12 +5514,12 @@ int MagicTarget_lambda_592734d0_operator_call(Filter* filter, Entry** arspActive
             if (entry->categoryKey == *filter->categoryKey) {
                 ActiveEffect_Dispel(entry, true);
                 if (*filter->keepGoing) {
-                    return 0;
+                    return BSContainer::Stop;
                 }
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_592734d0_operator_call
 
@@ -5760,7 +5761,7 @@ int CollectMatchingItems::MagicTarget_lambda_aeb720c5_operator_call(Item* const&
         item->ActiveEffect_Dispel(true);
         results->MagicTarget_QueueRemoveEffect(item);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_aeb720c5_operator_call
 
@@ -5774,28 +5775,28 @@ uint32_t MagicTarget_lambda_cadb6cdd_operator_call(uint64_t self, uint64_t arspA
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspActiveEffect);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
     if ((static_cast<uint8_t>((value2 >> 0x12)) & 1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = ActiveEffect_QEffectSetting(value1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
     if (callResult1 != value5) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x48);
     if (value8 == value7) {
-        return 1;
+        return BSContainer::Continue;
     }
     ActiveEffect_Dispel(value1, 1);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     MagicTarget_QueueRemoveEffect(value10, value1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_cadb6cdd_operator_call
 
@@ -5845,7 +5846,7 @@ int MagicTarget_lambda_f184e560_operator_call(DispelContext* ctx, ActiveEffect**
             MagicTarget_QueueRemoveEffect(ctx->pTarget, *pEffect);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_f184e560_operator_call
 
@@ -5866,13 +5867,13 @@ uint32_t MagicTarget_lambda_3cfa351a_operator_call(uint64_t self, uint64_t arspA
                 const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
                 ActiveEffect_Dispel(value1, static_cast<uint32_t>(value7), self);
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_3cfa351a_operator_call
 
@@ -5890,7 +5891,7 @@ extern "C" int MagicTarget_lambda_eaaee81e_operator_call(void** self, void** ars
         }
         ActiveEffect_Dispel(obj, 1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_eaaee81e_operator_call
 
@@ -6125,7 +6126,7 @@ int Visitor::MagicTarget_lambda_d76a7a8e_operator_call(Target** arspActiveEffect
         t->value = *value;
         t->Update(0.0f, true);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_d76a7a8e_operator_call
 
@@ -6155,7 +6156,7 @@ int Owner::MagicTarget_lambda_7d23c849_operator_call(Handle* arspActiveEffect)
     Target* target = arspActiveEffect->target;
     if (target)
         target->Slot7(0.0f, true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_7d23c849_operator_call
 
@@ -6176,7 +6177,7 @@ unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(Object* arspActiveEff
 	{
 	v0->EvaluateActiveStatus(0.0f, 1);
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_7d23c849_helper_func_cdecl
 
@@ -6337,7 +6338,7 @@ uint32_t EffectRefresher::MagicTarget_lambda_4204faf8_operator_call(ActiveEffect
             ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(active, source->Evaluate(active->a, active->b, active->c), 0, 0);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_4204faf8_operator_call
 
@@ -8618,7 +8619,7 @@ int BSTArray_ForEach_lambda_eaaee81e(NodeList* list, const char** functor)
             ActiveEffect_Dispel(node, 1);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_eaaee81e
 
@@ -8963,7 +8964,7 @@ int BSTArray_ForEach_DispelEffectFunctor(EffectArray* array, DispelEffectFunctor
         if (spell && GetEffectsDispel(spell))
             ActiveEffect_Dispel(*it, functor.remove);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_DispelEffectFunctor
 
@@ -9906,7 +9907,7 @@ int BSTArray_ForEach_SpellEffectGatherFunctor(ScanEntryArray* entries, SpellEffe
         if (entry && entry->owner == functor->owner && !(entry->flags & 1))
             functor->BSTArray_Add_ActiveEffect(&entry);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_SpellEffectGatherFunctor
 
@@ -11261,7 +11262,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordFor
     if (self->uiNumKeywords > 0) {
         do {
             void* item = self->pKeywordsA[i];
-            if (item != nullptr && BGSKeyword_IsType(item, 0x12)) {
+            if (item != nullptr && BGSKeyword_IsType(item, ::BGSKeyword::DispelEffect)) {
                 void* p = arFunc->spThisEffect;
                 if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
                     arFunc->pCurrentKeyword = item;
@@ -11281,7 +11282,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordFor
 
     void** vtbl = *reinterpret_cast<void***>(self);
     void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(self);
-    if (r != nullptr && BGSKeyword_IsType(r, 0x12)) {
+    if (r != nullptr && BGSKeyword_IsType(r, ::BGSKeyword::DispelEffect)) {
         void* p = arFunc->spThisEffect;
         if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
             arFunc->pCurrentKeyword = r;
@@ -11677,7 +11678,7 @@ int DispelEffectFunctor_operator_call(DispelEffectFunctor* apThis, Object* arspE
     {
         ActiveEffect_Dispel(arspEffect->m0, apThis->m0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DispelEffectFunctor_operator_call
 
@@ -11689,14 +11690,14 @@ uint32_t StartSpellHelpers_DoneEffectGatherFunctor_operator_call(uint64_t arg1, 
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspEffect);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
     if ((static_cast<uint8_t>((value2 >> 0x12)) & 1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     BSTArray_Add_ActiveEffect();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_StartSpellHelpers_DoneEffectGatherFunctor_operator_call
 
@@ -12041,7 +12042,7 @@ extern "C" int KeywordDispelFunctor_operator_call_BSTSmartPointer(Cls* self, voi
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_KeywordDispelFunctor_operator_call_BSTSmartPointer
 
@@ -12054,7 +12055,7 @@ void BSTArray_ForEach_KeywordDispelFunctor(char*, char*);
 uint32_t KeywordDispelFunctor_operator_call_BGSKeyword(char* arg0, char* apKeyword)
 {
     if (apKeyword != 0) {
-        uint8_t result1 = BGSKeyword_IsType(apKeyword, 0x12);
+        uint8_t result1 = BGSKeyword_IsType(apKeyword, BGSKeyword::DispelEffect);
         if (result1 != 0) {
             char* value2 = *reinterpret_cast<char**>(arg0);
             char* value3 = *reinterpret_cast<char**>((value2 + 0x58));
@@ -12071,7 +12072,7 @@ uint32_t KeywordDispelFunctor_operator_call_BGSKeyword(char* arg0, char* apKeywo
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_KeywordDispelFunctor_operator_call_BGSKeyword
 
@@ -12161,10 +12162,10 @@ int ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects_operator_ca
         if (arspEffect->CheckSlot20())
         {
             if (pContext->field40 != arspEffect->eCastingSource || pContext->field18 != arspEffect->pSource)
-                return 1;
+                return BSContainer::Continue;
         }
         if (pContext->pCaster && !arspEffect->IsCaster(pContext->pCaster))
-            return 1;
+            return BSContainer::Continue;
         if (!pContext->pItem->Compare(arspEffect->GetEffect()))
         {
             arspEffect->Restart();
@@ -12173,7 +12174,7 @@ int ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects_operator_ca
                 arspEffect->ResetMagnitude(fElapsed, pContext->pCaster, pContext->pMod);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ResetElapsedTimeMatchingEffects_operator_call
 
@@ -12195,7 +12196,7 @@ uint32_t StartSpellHelpers_SpellEffectGatherFunctor_operator_call(char* arg0, ch
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_StartSpellHelpers_SpellEffectGatherFunctor_operator_call
 

@@ -11,6 +11,7 @@
 #include "types/NiCamera.h"
 #include "types/VatsEffectControl.h"
 #include "types/BSCullingProcess.h"
+#include "types/BSShaderManager.h"
 
 // @f4 0x1412b6330
 namespace ns_UI3DSceneManager_CreateUICamera {
@@ -177,7 +178,7 @@ void UI3DSceneManager::CreateUICamera() {
   sp3dInterfaceAccum = new BSShaderAccumulator(BCM_DEFAULT);
   BSCullingProcess_SetAccumulator(p3dInterfaceCullingProcess, sp3dInterfaceAccum.ptr);
   p3dInterfaceCullingProcess->pCamera = spUICamera.ptr;
-  sp3dInterfaceAccum->eRenderMode = 0x18;
+  sp3dInterfaceAccum->eRenderMode = BSShaderManager::BSSM_RENDER_DEFERRED_GBUFFER;
   ShadowSceneNode *shadow = new ShadowSceneNode(8, 8);
   pShadowNode = shadow;
   shadow->cSceneGraphIndex = 1;

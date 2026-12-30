@@ -33,6 +33,9 @@
 #include "types/TESConditionItem.h"
 #include "types/FORM.h"
 #include "types/BSFixedStringCS.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/PERK_ENTRY_TYPE.h"
 
 // @f4 0x14056f1c0
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
@@ -2604,9 +2607,9 @@ uint32_t BGSPerk_AddPerkVisitor_operator_call(Source* source, Record* apPerkRank
         TaskQueueInterface_QueueApplyPerk(TaskQueueInterface_pInstance, source->target, source->owner, apPerkRankData->level, source->level);
         apPerkRankData->level = source->level;
         source->changed = true;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPerk_AddPerkVisitor_operator_call
 
@@ -2619,17 +2622,17 @@ extern uint64_t TaskQueueInterface_pInstance;
 uint32_t BGSPerk_ApplyPerksVisitor_operator_call(uint64_t arg1, uint64_t apPerkRankData)
 {
     if (apPerkRankData == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apPerkRankData);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(apPerkRankData + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value4 = TaskQueueInterface_pInstance;
     TaskQueueInterface_QueueApplyPerk(value4, value3, value1, 0, static_cast<uint8_t>(static_cast<uint32_t>(value2)));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPerk_ApplyPerksVisitor_operator_call
 
@@ -2673,7 +2676,7 @@ int BGSPerk_lambda_750c1e7b_helper_func_cdecl(BGSBaseAlias* apAlias)
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSPerk_lambda_750c1e7b_helper_func_cdecl
 
@@ -3232,7 +3235,7 @@ int PerkEntryArray::BSTArray_ForEach_BGSPerkEntry_ArrayElementDeleter(void* func
         if (*it)
             (*it)->DeleteThis(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BGSPerkEntry_ArrayElementDeleter
 
@@ -3398,7 +3401,7 @@ int Dispatcher::Dispatch(Event* functor)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_ApplyPerkVisitor
 
@@ -3480,7 +3483,7 @@ int BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor(Target
         if (target)
             target->Unk0C(functor);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor
 
@@ -4419,7 +4422,7 @@ uint32_t InitItemsPerkVisitor_operator_call(Source* source, Object* apPerkEntry)
     {
         apPerkEntry->unknown030(source->unknown000);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InitItemsPerkVisitor_operator_call
 
@@ -4453,7 +4456,7 @@ int RemovePerkVisitor_operator_call(Owner* owner, Object* apPerkEntry)
     {
         apPerkEntry->unknown060(owner->unknown000);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RemovePerkVisitor_operator_call
 
@@ -5294,7 +5297,7 @@ class BGSQuestPerkEntry;
 
 int BGSQuestPerkEntry_GetType(const BGSQuestPerkEntry*)
 {
-    return 0;
+    return PERK_ENTRY_TYPE_QUEST;
 }
 }   // namespace ns_BGSQuestPerkEntry_GetType
 
@@ -5717,7 +5720,7 @@ int MainStatusHandler_ProcessEvent_BGSPerk(void* object, const uint32_t& arEvt)
 {
     if (arEvt == 2)
         BGSPerk_ValidatePerkChains(object, arEvt);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MainStatusHandler_ProcessEvent_BGSPerk
 

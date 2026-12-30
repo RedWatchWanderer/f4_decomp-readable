@@ -18,6 +18,7 @@
 #include "shared/Member18_Object.h"
 #include "types/BSSocketError.h"
 #include "types/BSUDPSocket.h"
+#include "enums/Json.h"
 
 // @f4 0x141b09d40
 namespace ns_BSCompanionAutodiscover_ctor {
@@ -351,7 +352,7 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
     JsonStyledWriter writer;
     BSSocketError error;
 
-    Json_Value_ctor_ValueType(&jsonReply, 0);
+    Json_Value_ctor_ValueType(&jsonReply, Json::nullValue);
     bool isBusy = bIsBusy;
     const char* busyKey = BSFixedString_QString(&BSCompanionAutodiscover_IS_BUSY_KEY);
     void* busy = Json_Value_ctor_bool(&busyValue, isBusy);

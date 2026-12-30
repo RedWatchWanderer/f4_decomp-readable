@@ -13,6 +13,7 @@
 #include "shared/PointerEntry.h"
 #include "shared/BSSemaphore.h"
 #include "shared/BSTAtomicValue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141b50290
 namespace ns_BSJobs_JobList_ctor {
@@ -931,7 +932,7 @@ int32_t BSJobs_lambda_20c53c2e_operator_call(void* unused, const void** apJobLis
 {
     if (*apJobList != nullptr)
         BSJobs_JobListLocal_Wait(const_cast<void*>(*apJobList));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSJobs_lambda_20c53c2e_operator_call
 
@@ -950,7 +951,7 @@ int BSJobs_lambda_20c53c2e_helper_func_cdecl(const JobList* apJobList)
     if (state) {
         BSJobs_JobListLocal_Wait(state);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSJobs_lambda_20c53c2e_helper_func_cdecl
 
@@ -1248,7 +1249,7 @@ uint32_t BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ForEach_lambda_20c53c2e(O
         if (nested)
             BSJobs_JobListLocal_Wait(nested);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ForEach_lambda_20c53c2e
 

@@ -13,6 +13,7 @@
 #include "shared/Matrix.h"
 #include "shared/ObjectSlot.h"
 #include "shared/PointerPair.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x14232fd40
 namespace ns_Scaleform_Render_operator_mul_Matrix4x4 {
@@ -7175,7 +7176,7 @@ uint32_t HAL::getLastBlendModeOrDefault()
     const uint64_t* __restrict countPtr = &count;
     if (*countPtr >= 1)
         return ((Object*)((uint8_t*)(count << 5) + (uintptr_t)entries - 0x20))->object->value;
-    return 1;
+    return Scaleform::Render::Blend_Normal;
 }
 }   // namespace ns_Scaleform_Render_HAL_getLastBlendModeOrDefault
 

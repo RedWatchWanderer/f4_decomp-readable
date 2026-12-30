@@ -16,6 +16,7 @@
 #include "types/BaseExtraList.h"
 #include "types/TESObjectCELL.h"
 #include "types/hkAabb.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140207eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -644,6 +645,6 @@ uint32_t WorkshopData::ProcessRefs(RefHolder** aFunc) {
         }
         DoSomething(ref->GetBaseObject());
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_d1f6400f

@@ -23,6 +23,8 @@
 #include "types/BGSColorForm.h"
 #include "types/BGSHeadPart.h"
 #include "types/BGSPropertySheet.h"
+#include "enums/ACTOR_STANCE.h"
+#include "enums/ACTOR_STANCE_MODIFIER.h"
 
 // @f4 0x1405fe110
 namespace ns_TESRace_dtor {
@@ -531,36 +533,36 @@ void TESRace_InitItemImpl(TESRace* race) {
         FixedString cgroupName;
         BSFixedString_ctor(&cgroupName);
         BSFixedString_operator_shl(&cgroupName,"Eyes");
-        MorphGroup* maleEyes=TESRace_GetMorphGroup(race,0,&cgroupName,true);
+        MorphGroup* maleEyes=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
         maleEyes->indices.Add(17);
         maleEyes->indices.Add(7);
         maleEyes->indices.Add(8);
         maleEyes->indices.Add(5);
         maleEyes->indices.Add(6);
-        MorphGroup* femaleEyes=TESRace_GetMorphGroup(race,1,&cgroupName,true);
+        MorphGroup* femaleEyes=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
         femaleEyes->indices.Add(17);
         femaleEyes->indices.Add(7);
         femaleEyes->indices.Add(8);
         femaleEyes->indices.Add(5);
         femaleEyes->indices.Add(6);
         BSFixedString_operator_shl(&cgroupName,"Nose");
-        MorphGroup* maleNose=TESRace_GetMorphGroup(race,0,&cgroupName,true);
+        MorphGroup* maleNose=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
         maleNose->indices.Add(1);
         maleNose->indices.Add(0);
-        MorphGroup* femaleNose=TESRace_GetMorphGroup(race,1,&cgroupName,true);
+        MorphGroup* femaleNose=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
         femaleNose->indices.Add(1);
         femaleNose->indices.Add(0);
         BSFixedString_operator_shl(&cgroupName,"Brow");
-        MorphGroup* maleBrow=TESRace_GetMorphGroup(race,0,&cgroupName,true);
+        MorphGroup* maleBrow=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
         maleBrow->indices.Add(11);
         maleBrow->indices.Add(9);
         maleBrow->indices.Add(10);
-        MorphGroup* femaleBrow=TESRace_GetMorphGroup(race,1,&cgroupName,true);
+        MorphGroup* femaleBrow=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
         femaleBrow->indices.Add(11);
         femaleBrow->indices.Add(9);
         femaleBrow->indices.Add(10);
         BSFixedString_operator_shl(&cgroupName,"Lip");
-        MorphGroup* maleLip=TESRace_GetMorphGroup(race,0,&cgroupName,true);
+        MorphGroup* maleLip=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
         maleLip->indices.Add(16);
         maleLip->indices.Add(15);
         maleLip->indices.Add(14);
@@ -569,7 +571,7 @@ void TESRace_InitItemImpl(TESRace* race) {
         maleLip->indices.Add(3);
         maleLip->indices.Add(13);
         maleLip->indices.Add(12);
-        MorphGroup* femaleLip=TESRace_GetMorphGroup(race,1,&cgroupName,true);
+        MorphGroup* femaleLip=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
         femaleLip->indices.Add(16);
         femaleLip->indices.Add(15);
         femaleLip->indices.Add(14);
@@ -607,7 +609,7 @@ void TESRace_InitItemImpl(TESRace* race) {
             BSTArrayHeapAllocator_ctor(&nodeLocationArray);
             BSTArrayBase_ctor(&nodeLocationArray);
             spstanceData->methods->Properties(spstanceData,0,&nodeLocationArray);
-            unsigned key=GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(0,0);
+            unsigned key=GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(STANCE_NORMAL,STANCE_MODIFIER_NONE);
             unsigned count=nodeLocationArray.size;
             GraphProperty* items=nodeLocationArray.Items();
             unsigned index=uint32_t(-1);
@@ -630,8 +632,8 @@ void TESRace_InitItemImpl(TESRace* race) {
         }
     }
     if ((bool)((race->raceFlags >> 1) & 1) && (bool)((race->raceFlags2 >> 18) & 1)) {
-        TESRace_ReadFacialBoneRegions(race,0);
-        TESRace_ReadFacialBoneRegions(race,1);
+        TESRace_ReadFacialBoneRegions(race,SEX_MALE);
+        TESRace_ReadFacialBoneRegions(race,SEX_FEMALE);
     }
     Link(race,race->quest,formID);
     race->component.methods->Link(&race->component,race);

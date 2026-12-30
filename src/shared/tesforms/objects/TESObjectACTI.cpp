@@ -78,6 +78,7 @@
 #include "types/TESObject.h"
 #include "types/TESFullName.h"
 #include "types/TESModel.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1403278f0
 namespace ns_TESObjectACTI_lambda_3917b636_operator_call {
@@ -169,7 +170,7 @@ uint32_t Callback::TESObjectACTI_lambda_8070c6ed_operator_call(void* a_key, Item
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectACTI_lambda_8070c6ed_operator_call
 
@@ -2391,7 +2392,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESObjectACTI_lambda_4eb2ea2a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectACTI_lambda_4eb2ea2a_operator_call
 
@@ -2404,7 +2405,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESObjectACTI_lambda_5cb74844_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectACTI_lambda_5cb74844_operator_call
 
@@ -2781,7 +2782,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectACTI_lambda_afa4033b_operator_call
 
@@ -2793,7 +2794,7 @@ int TESObjectACTI_lambda_bb5420f3_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectACTI_lambda_bb5420f3_operator_call
 
@@ -4279,7 +4280,7 @@ int BSContainer_HashMapDeleter_operator_call_TESObjectACTIDefs(void* apArg1, voi
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apItem);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_TESObjectACTIDefs
 
@@ -4302,7 +4303,7 @@ int BSContainer_HashMapDeleter_unsigned_int_TESCondition_operator_call(void* apA
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_unsigned_int_TESCondition_operator_call
 

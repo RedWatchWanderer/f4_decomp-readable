@@ -14,6 +14,9 @@
 #include "types/BGSObjectVisibilityManager.h"
 #include "types/PACKAGE_DATA.h"
 #include "types/PlayerCoverData.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
+#include "enums/DETECTION_FORMULA_TYPE.h"
+#include "types/BGSEntryPoint.h"
 
 enum RACE_SIZE : int;
 enum ACTOR_LOS_LOCATION : int;
@@ -343,7 +346,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
     fPerception = GetValue(actor, ActorValue::QInstance().pPERCEPTION);
     arDetectionData.fBlindness = GetValue(actor, ActorValue::QInstance().pBLINDNESS);
     arDetectionData.fDeafness =
-        aeFormulaType == 1 || aeFormulaType == 2 ? 100.0f : GetValue(actor, ActorValue::QInstance().pDEAFNESS);
+        aeFormulaType == DETECTION_RANGE || aeFormulaType == DETECTION_VISUAL_RANGE ? 100.0f : GetValue(actor, ActorValue::QInstance().pDEAFNESS);
     const ActorState *state = &actor;
     arDetectionData.bSleeping =
         (*reinterpret_cast<const SitStateView *const *>(state))->GetSitSleepState(state) == 7;
@@ -403,7 +406,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
             if (arDetectionData.fVisualDetectionDistance * mult >= arDetectionData.fTargetDistance)
             {
                 arDetectionData.eLOSLocation = Actor_CalculateLOS(&actor, &target, DEG_360_Actor);
-                arDetectionData.b360LOS = arDetectionData.eLOSLocation != 0;
+                arDetectionData.b360LOS = arDetectionData.eLOSLocation != ACTOR_LOS_LOCATION_NONE;
                 arDetectionData.bLOS =
                     arDetectionData.b360LOS &&
                     arDetectionData.fTargetAngle < fDetectionViewCone.Float() * DEG_1_Actor * 0.5f;
@@ -419,7 +422,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
             arDetectionData.fTargetMovementNoiseMult =
                 GetValue(target, ActorValue::QInstance().pMOVEMENT_NOISE_MULT);
         }
-        if (aeFormulaType != 1)
+        if (aeFormulaType != DETECTION_RANGE)
         {
             arDetectionData.bTargetMoving = IsMoving(*targetMount);
             arDetectionData.bTargetRunning = Actor_IsRunning(targetMount);
@@ -441,7 +444,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
         arDetectionData.fTargetAgility = GetValue(target, ActorValue::QInstance().pAGILITY);
         BGSEntryPoint_HandleEntryPoint(0x39, &target, &actorInstance, &arDetectionData.fTargetSneakSkill);
         float fresult = 0;
-        BGSEntryPoint_HandleEntryPoint(0xf, &target, &fresult);
+        BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::IGNORE_RUNNING_DURING_DETECTION, &target, &fresult);
         if (fresult != 0)
         {
             arDetectionData.bTargetRunning = false;
@@ -461,7 +464,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
         arDetectionData.fTargetVisibility *= Sky::GetInstance()->GetVisibilityMult();
         if (!Actor_IsInActiveCombat(&actor) || (HasCombatFlag(actor) && !suspectedLocation))
         {
-            if (arDetectionData.bLOS && &target == TESObjectREFR_pPlayerRefr && (aeFormulaType == 0 || aeFormulaType == 2))
+            if (arDetectionData.bLOS && &target == TESObjectREFR_pPlayerRefr && (aeFormulaType == DETECTION_FORMULA || aeFormulaType == DETECTION_VISUAL_RANGE))
             {
                 NiPoint3 actorEyeLocation = actor.CalculateLOSLocation(1);
 
@@ -511,7 +514,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
             }
             arDetectionData.fTargetVisibility *=
                 arDetectionData.bTargetInCover ? fSneakVisualCoverMod.Float() : 1.0f;
-            if (aeFormulaType != 1)
+            if (aeFormulaType != DETECTION_RANGE)
             {
                 float radiansPerDegree;
                 float angle = fDetectionVisualDistanceAngle.Float() * DEG_1_Actor;
@@ -558,7 +561,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
     else if (suspected)
     {
         arDetectionData.eLOSLocation = Actor_CalculateLOS(&actor, &target, DEG_360_Actor);
-        arDetectionData.b360LOS = arDetectionData.eLOSLocation != 0;
+        arDetectionData.b360LOS = arDetectionData.eLOSLocation != ACTOR_LOS_LOCATION_NONE;
         arDetectionData.bLOS = arDetectionData.b360LOS && IsInCone(actor, target.data.Location,
                                                                    fDetectionViewCone.Float() * DEG_1_Actor);
         result = false;

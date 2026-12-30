@@ -21,6 +21,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/CombatGroup.h"
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x14089d760
 namespace ns_CombatController_ChangeProcessLevel {
@@ -789,7 +790,7 @@ bool CombatController::SetupPathingRequest(
     }
     if (pCurrentCombatStyle->avoidThreatChance > 0)
       BSTSingletonSDMBase_pinstanceS_CombatThreatMap->SetupPathingRequest(apRequest);
-    BSPathingRequest_RemoveAvoidNodes(apRequest, 5);
+    BSPathingRequest_RemoveAvoidNodes(apRequest, BSPathingAvoidNode::AVOID_NODE_SPHERE_OBSTACLE);
     AddStaticAvoidNode visitor = {&apRequest};
     StaticAvoidNodeManager_ForEachAvoidNode_lambda_af896bd3(BSTSingletonSDMBase_pinstanceS_StaticAvoidNodeManager, visitor);
     const CombatCluster *cluster =

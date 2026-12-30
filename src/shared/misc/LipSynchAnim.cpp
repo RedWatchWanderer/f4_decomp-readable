@@ -29,6 +29,7 @@
 #include "Setting.h"
 #include "types/BSIOStreamTraits.h"
 #include "types/LipSynchAnim.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1401d5180
 namespace ns_LipSynchUtility_UpdateOldPhoneme {
@@ -3552,7 +3553,7 @@ int BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(BSResource
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
-        return 1;
+        return BSResource::EC_NOT_EXIST;
 found:
     if (*arResult == entry)
         BSResource_RHandleType_operator_assign_LipSynchAnim(arResult, 0);
@@ -4694,7 +4695,7 @@ int Owner::BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(vo
 		}
 	}
 	if (!node)
-		return 1;
+		return BSResource::EC_NOT_EXIST;
 	if (arResult->node == node)
 		arResult->BSResource_RHandleType_operator_assign_LipSynchAnim(0);
 	return BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB(apNameText, node, arResult, aPriority, arUserArgs);

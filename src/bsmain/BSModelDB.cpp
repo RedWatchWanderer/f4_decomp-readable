@@ -20,6 +20,8 @@
 #include "shared/VolInt.h"
 #include "NiPointer.h"
 #include "types/NiNode.h"
+#include "enums/BSContainer.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141c8d6b0
 namespace ns_BSModelDB_NameContext_ctor {
@@ -1226,7 +1228,7 @@ void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassM
 uint32_t BSModelDB_lambda_cdbd77e4_operator_call(void* self, void* aKey, void* apEntry)
 {
     BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(*(void**)((uint8_t*)self + 8), apEntry);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSModelDB_lambda_cdbd77e4_operator_call
 
@@ -2543,7 +2545,7 @@ int Reporter::BSModelDB_OutputModelInfoFunctor_operator_call(void* unused, Owner
     }
     if (AtomicDecrement((long*)&node->refCount) == 0)
         node->DeleteThis();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSModelDB_OutputModelInfoFunctor_operator_call
 
@@ -3308,7 +3310,7 @@ int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, 
         }
     }
     BSResource_EntryDBBaseUtil_PostDemandEntryAction(result);
-    return 0;
+    return ::BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_EntryDBBase_RegisterAt_BSModelDB
 

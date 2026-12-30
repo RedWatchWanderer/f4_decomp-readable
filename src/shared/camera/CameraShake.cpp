@@ -8,6 +8,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14082dae0
 namespace ns_CameraShake_lambda_b4f61d57_operator_call {
@@ -35,7 +36,7 @@ uint32_t CameraShake_lambda_b4f61d57_operator_call(AllTestVisitor* visitor, void
     if (apSetting) {
         *visitor->result &= visitor->tester->Test(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CameraShake_lambda_b4f61d57_operator_call
 
@@ -66,7 +67,7 @@ uint32_t CameraShake_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, vo
     if (apSetting) {
         *visitor->result &= visitor->tester->Test(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CameraShake_lambda_8070c6ed_operator_call
 

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "ENUM_FORM_ID.h"
 
 class BGSLocation;
 class BGSStoryTeller;
@@ -34,7 +35,7 @@ void BGSStoryTeller::RunStartUpQuests()
     if (self[0xd0] == (uint8_t)0x0) {
         ((::TES *)(tes_2))->ShowLoadingMenu((::BGSLocation *)((uint8_t *)0x0), false, false);
         func = self;
-        TESDataHandler_ForEachFormOfType_RunQuestsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler,0x50,&func);
+        TESDataHandler_ForEachFormOfType_RunQuestsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler,QUST_ID,&func);
         self[0xd0] = (uint8_t)0x1;
     }
     return;

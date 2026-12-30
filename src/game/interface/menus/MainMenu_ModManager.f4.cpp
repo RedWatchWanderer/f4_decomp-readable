@@ -24,6 +24,7 @@
 #include "types/FileFinder.h"
 #include "shared/BSSystemFile.h"
 #include "types/ControlMap.h"
+#include "enums/ModManager.h"
 
 // @f4 0x140b64670
 namespace ns_ModManagerPluginUtility_GetPluginFilesFromManifest {
@@ -3252,7 +3253,7 @@ void ModManager_StartModDownload(Value* arModEntry) {
                 branchIdVal.Type() == Value::Int && branchIdVal.data.signedInteger > -1 && size) {
                 FixedStringBuffer260 strPath;
                 FormatFixedString260(&strPath, "%s%s-%d.ckm", ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.data.signedInteger);
-                ModManager_AddAsyncRequest(11, BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.data.signedInteger,
+                ModManager_AddAsyncRequest(ModManager::ART_DOWNLOAD, BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.data.signedInteger,
                     branchIdVal.data.signedInteger, strPath.Get(), size, ModManager_DownloadCallbackFn), contentIdVal.String());
             }
             fileSizeLowerVal.Clear();

@@ -11,6 +11,7 @@
 #include "shared/BSFastNavmeshTriHandle.h"
 #include "types/BSNavmesh.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14251a590
 namespace ns_BSNavmeshSearch_ctor {
@@ -176,7 +177,7 @@ uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apA
             sub->m8 = value3;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSNavmeshSearch_lambda_e835a7fe_operator_call
 

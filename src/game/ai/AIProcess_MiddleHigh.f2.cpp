@@ -9,6 +9,7 @@
 #include "fields/AIProcess.h"
 #include "types/MiddleLowProcessData.h"
 #include "BSFaceGenAnimationData.h"
+#include "enums/BGSBodyPartDefs.h"
 
 // @f4 0x140e725c0
 namespace ns_AIProcess_GenerateStanceData {
@@ -559,7 +560,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
             AnimationData* animation = Actor_GetBodyPartData(&arActor);
             if (animation)
             {
-                const FixedString* name = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(animation, 0);
+                const FixedString* name = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(animation, BGSBodyPartDefs::LIMB_TORSO);
                 if (name && BSFixedString_QString(name))
                 {
                     void* root = arActor.operations->getAnimationRoot(&arActor);

@@ -27,6 +27,7 @@
 #include "TESObjectREFR.h"
 #include "types/OwnedCameraEffectController.h"
 #include "types/ActiveEffectReferenceEffectController.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c7ce20
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2492,7 +2493,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ReferenceEffectControllers_lambda_4378a6d9_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_4378a6d9_operator_call
 
@@ -2505,7 +2506,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ReferenceEffectControllers_lambda_c95dfff9_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_c95dfff9_operator_call
 
@@ -2679,7 +2680,7 @@ int ReferenceEffectControllers_lambda_292abc07_operator_call(TypeMatcher* matche
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_292abc07_operator_call
 
@@ -2691,7 +2692,7 @@ int ReferenceEffectControllers_lambda_90a6dff4_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_90a6dff4_operator_call
 

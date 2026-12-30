@@ -15,6 +15,7 @@
 #include "types/hclTransformSet.h"
 #include "shared/hclOperator.h"
 #include "types/hclClothInstance.h"
+#include "enums/hkJobType.h"
 
 // @f4 0x141dced60
 // A small object whose first byte is a flag.
@@ -79,7 +80,7 @@ void hclWorld_registerWithJobQueue(hkJobQueue* jobQueue)
         s_clothProcessFuncs = hclFullClothJobCpu;
         s_clothProcessFuncs_1 = hclOperatorSequenceJobCpu;
 
-        hkJobQueue_registerJobHandler(jobQueue, 8, storage.state);
+        hkJobQueue_registerJobHandler(jobQueue, HK_JOB_TYPE_CLOTH, storage.state);
     }
 }
 }   // namespace ns_hclWorld_registerWithJobQueue

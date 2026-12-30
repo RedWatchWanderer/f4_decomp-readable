@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "enums/_NVAPI_MODULE_ID.h"
+#include "enums/_NvAPI_Status.h"
 
 typedef int (*fn_api)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 typedef fn_api (*fn_getproc)(int);
@@ -20,10 +22,10 @@ int NvAPI_D3D11_CreateFastGeometryShader(uint64_t pDevice, uint64_t pShaderBytec
   int retCode;
   int nvapiModuleId;
 
-  nvapiModuleId = 0;
+  nvapiModuleId = NVAPI_MODULE_GPU;
   g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
   retCode = ValidateModuleHandle(nvapiModuleId);
-  if (retCode != 0) {
+  if (retCode != NVAPI_OK) {
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
     return retCode;
   }
@@ -32,7 +34,7 @@ int NvAPI_D3D11_CreateFastGeometryShader(uint64_t pDevice, uint64_t pShaderBytec
   }
   if (nvapi_vtbl_419 == 0) {
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
-    return -3;
+    return NVAPI_NO_IMPLEMENTATION;
   }
   cast = nvapi_vtbl_419;
   callStart = 0;

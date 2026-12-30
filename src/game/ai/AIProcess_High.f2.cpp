@@ -37,6 +37,7 @@
 #include "types/HighProcessData.h"
 #include "types/CombatGroup.h"
 #include "types/LOADED_REF_DATA.h"
+#include "enums/BUMP_TYPE.h"
 
 // @f4 0x140e3bf70
 struct Node
@@ -102,7 +103,7 @@ void AIProcess::RespondToSmallBump(Actor* apActor, Actor* apBumper)
 {
     HighProcessData* inner = pHigh;
     if (inner) {
-        if (inner->eBumped != -1) {
+        if (inner->eBumped != BUMP_TYPE_NONE) {
             float last = inner->lastTime;
             float now = AITimer_fTimer;
             if (last == real_ff7fffff) {

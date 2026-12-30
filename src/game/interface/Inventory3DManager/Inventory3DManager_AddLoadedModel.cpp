@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "hknpCollisionTypes.h"
 
 class Inventory3DManager;
 class NiNode;
@@ -183,7 +184,7 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
     spItemModel->Update(updateData);
     spItemModel->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
   }
-  bhkWorld_SetMotion(spItemModel, 2, true, false, true);
+  bhkWorld_SetMotion(spItemModel, hknpMotionPropertiesId::PRESET_KEYFRAMED, true, false, true);
   if (LoadedModelsA.size == 7) {
     UnloadModel(*static_cast<LoadedInventoryModel *>(LoadedModelsA.data));
     BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Remove(&LoadedModelsA, 0, 1);

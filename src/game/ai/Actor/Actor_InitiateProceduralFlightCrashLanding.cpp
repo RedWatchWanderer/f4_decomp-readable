@@ -15,6 +15,8 @@
 #include "NiAVObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/ActorMover.h"
+#include "enums/COL_LAYER.h"
+#include "enums/PTYPE.h"
 
 inline void* __cdecl operator new(size_t, void* p) { return p; }
 inline void __cdecl operator delete(void*, void*) {}
@@ -260,7 +262,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
         AIProcess_Access* p = reinterpret_cast<AIProcess_Access*>(pCurrentProcess);
         if (p) {
             if (p->processLevel <= 1) {
-                TESPackage_Access* package = TESPackage_CreatePackage(0x27);
+                TESPackage_Access* package = TESPackage_CreatePackage(PTYPE_LAND);
                 package->f2_11 = 4; package->f2_15 = 0;
                 package->flags1 |= 0x102004; package->flags1 &= 0xfffffffd;
                 TESPackage_SetMaxSpeed(package, iFlyLandingPreferredSpeed_uValue_str);
@@ -358,7 +360,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
     } else {
         mode = 2;
     }
-    bhkUtilFunctions_SetLayer(Actor_GetRoot3D(this), 8);
+    bhkUtilFunctions_SetLayer(Actor_GetRoot3D(this), L_BIPED);
     if (character) {
         if (mode == 0)
             hknpBSWorld_unmarkForRead(character);

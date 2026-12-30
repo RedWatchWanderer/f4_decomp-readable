@@ -24,6 +24,7 @@
 #include "types/MenuOpenCloseEvent.h"
 #include "types/LooksMenuEvent.h"
 #include "types/TutorialEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x141336910
 namespace ns_GameScript_MenuEventHandler_DropAllRunningData {
@@ -905,7 +906,7 @@ int MenuEventHandler::GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Un
     BSAutoLock guard(lock);
     Unknown_Visitor visitor = { this, arEvent };
     VisitObjects(Unknown_Iterator(objects.begin()), objects, visitor);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent
 

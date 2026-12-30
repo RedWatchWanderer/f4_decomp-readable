@@ -25,6 +25,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/FORM.h"
 #include "types/BSNavmeshCoverEdge.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140749cb0
 // src: RTTI .?AVNavMesh@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
@@ -351,7 +352,7 @@ extern "C" int NavMesh_LoadSave_lambda_fef6a1d2_operator_call(Alloc* self, void*
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apTrisA, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_fef6a1d2_operator_call
 
@@ -397,7 +398,7 @@ struct HeapArray
 int NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl(void* context, HeapArray* apTrisA)
 {
     delete apTrisA;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl
 

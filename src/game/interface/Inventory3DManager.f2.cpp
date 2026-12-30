@@ -18,6 +18,7 @@
 #include "types/NiCamera.h"
 #include "types/ScrapHeap.h"
 #include "types/LoadedInventoryModel.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x14128ba20
 namespace ns_Inventory3DManager_HandleEvent_MouseMoveEvent {
@@ -855,7 +856,7 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
     GetMemoryManager().GetThreadScrapHeap()->Deallocate(verts);
     GetMemoryManager().GetThreadScrapHeap()->Deallocate(world);
   }
-  return 0;
+  return BSVisit::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_cf545824_operator_call
 

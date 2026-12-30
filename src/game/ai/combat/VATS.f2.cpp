@@ -38,6 +38,9 @@
 #include "types/ImageSpaceModifierInstanceRB.h"
 #include "types/BGSCameraShot.h"
 #include "types/VATSCameraContext.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "types/BGSEntryPoint.h"
+#include "types/bhkCharacterController.h"
 
 // @f4 0x140fe3670
 namespace ns_VATS_GetTargetPos {
@@ -621,7 +624,7 @@ VATS::ProcessEvent(const TESDeathEvent &arEvent,
                                       owner.GetActorValue(*current));
 
           float ffillCriticalCharge = 0;
-          HandleEntryPoint(139, pPlayer_2, &ffillCriticalCharge);
+          HandleEntryPoint(BGSEntryPoint::SET_VATS_CRIT_FILL_ON_AP_REWARD, pPlayer_2, &ffillCriticalCharge);
           if (ffillCriticalCharge > 0)
             IncreaseCriticalCharge_float(0, true);
         }
@@ -702,12 +705,12 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
   if (distance < fVATSRangedLongDistance_uValue_str && !Actor_ShouldAttackKillActor(apTarget, apAttacker) &&
       Actor_GetLevel(apAttacker) >= Actor_GetLevel(apTarget) &&
       Healthy(apAttacker, fVATSRangedLowHealthPercent_uValue_str) &&
-      !(apTarget->pRace && apTarget->pRace->eSize >= 2 &&
+      !(apTarget->pRace && apTarget->pRace->eSize >= bhkCharacterController::CS_SIZING &&
         apTarget->pRace->eSize <= 3) &&
       !BGSLocation_IsBoss(*apTarget)) {
     int type = apWeapon ? apWeapon->eType : 0;
     bool sneak = Actor_IsSneaking(apAttacker) && type == 7 &&
-                 Actor_RequestDetectionLevel(apTarget, apAttacker, 3) <= 0;
+                 Actor_RequestDetectionLevel(apTarget, apAttacker, DETECTION_PRIORITY_NORMAL) <= 0;
     bool attacking = Actor_IsInCombatWithActor(apTarget, apAttacker) &&
                      Actor_IsAttacking(apTarget, BGSEquipIndex_INVALID);
     float bonus = sneak ? fVATSRangedPercentSneakKill_uValue_str : (!attacking ? fVATSRangedPercentTargetNoThreat_uValue_str : 0.f);
@@ -1042,7 +1045,7 @@ void SpendCriticalCharge()
     }
 
     float fextraCritChance = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(0x8a, pPlayer_2, &fextraCritChance);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRIT_FILL_CHANCE_ON_USE, pPlayer_2, &fextraCritChance);
     float value = fextraCritChance;
     if (BSRandom_Float0To1() > value)
         return;
@@ -1061,7 +1064,7 @@ void SpendCriticalCharge()
                 ++index;
                 acc -= fVATSCriticalChargeLimit_uValue_str;
                 float sampleSlot = 0.0f;
-                BGSEntryPoint_HandleEntryPoint(0x89, pPlayer_2, &sampleSlot);
+                BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRIT_FILL_CHANCE_ON_BANK, pPlayer_2, &sampleSlot);
                 float sample = sampleSlot;
                 if (BSRandom_Float0To1() > sample)
                 {

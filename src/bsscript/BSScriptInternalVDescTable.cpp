@@ -8,6 +8,7 @@
 #include <memory>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142793f90
 void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(void** apThis)
@@ -366,7 +367,7 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, void* text, uint32
 uint32_t BSScript_Internal_HashToSlot(void* name, uint32_t mask)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, BSFixedString_QString(name), 2, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, BSFixedString_QString(name), BSCRC32::FORCE_CASE_UPPER, 0);
     return hash & mask;
 }
 

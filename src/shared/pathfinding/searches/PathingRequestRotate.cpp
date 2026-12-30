@@ -8,6 +8,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/VtableObject.h"
 #include "shared/BSPathingRequest.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140798090
 namespace ns_PathingRequestRotate_ctor {
@@ -77,7 +78,7 @@ int PathingRequestRotate_GetType()
 {
     if (icrc_PathingRequestRotate == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestRotate, "PathingRequestRotate", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestRotate, "PathingRequestRotate", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestRotate;
 }
@@ -91,7 +92,7 @@ int PathingRequestRotate_GetClassType()
 {
     if (icrc_PathingRequestRotate == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestRotate, "PathingRequestRotate", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestRotate, "PathingRequestRotate", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestRotate;
 }
@@ -474,7 +475,7 @@ void init_autoRegisterPathingRequestRotate()
 {
     if (icrc_PathingRequestRotate == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestRotate, "PathingRequestRotate", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestRotate, "PathingRequestRotate", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate(autoRegisterPathingRequestRotate, icrc_PathingRequestRotate);
     atexit_atonexit(atexit_autoRegisterPathingRequestRotate);

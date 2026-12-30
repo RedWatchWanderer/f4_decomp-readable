@@ -34,6 +34,7 @@
 #include "shared/RefCounted.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x142799190
 namespace ns_BSScript_Internal_LinkedType_dtor {
@@ -1118,7 +1119,7 @@ uint32_t BSScriptLinkerProcessor_lambda_5e79cd67_operator_call(Context* context,
     if (!BSScript_LinkerProcessor_ConvertState(context->a, context->b, asName, context->target)) {
         context->target->flag = false;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_5e79cd67_operator_call
 
@@ -1579,7 +1580,7 @@ __int64 BSScriptLinkerProcessor_lambda_0ab67797_operator_call(LambdaCapture* pCa
             pDestructor(pFunction, 1);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_0ab67797_operator_call
 
@@ -1621,7 +1622,7 @@ void BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(unsigned __int64, unsign
 unsigned int BSScriptLinkerProcessor_lambda_3b524572_operator_call(Object* apThis, unsigned __int64 asName)
 {
 	BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(apThis->u0, asName, asName);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_3b524572_operator_call
 
@@ -1670,7 +1671,7 @@ int BSScriptLinkerProcessor_lambda_3798780a_operator_call(ScriptCallContext* con
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(receiver, &frame.message, 1);
     BSFixedString_dtor(&frame.guard);
     BSScript_ICachedErrorMessage_dtor(&frame.message);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_3798780a_operator_call
 
@@ -2034,7 +2035,7 @@ int BSScriptLinkerProcessor_lambda_1ce07dc8_operator_call(Context* context, Key*
     }
 
     BSFixedString_dtor((RefSlot*)&var.name);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_1ce07dc8_operator_call
 
@@ -2061,10 +2062,10 @@ int BSScriptLinkerProcessor_lambda_0683644a_operator_call(Owner* owner, const vo
     if (owner->node->lookupTable) {
         void* foundValue;
         if (BSTBTreePolicy_Search_BSFixedString_BSTScrapSet(owner->node->lookupTable, asVarName, &foundValue))
-            return 1;
+            return BSContainer::Continue;
     }
     BSScriptLinkerProcessor_lambda_084677c3_operator_call(owner->handler, asVarName, aVar);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_0683644a_operator_call
 
@@ -2364,11 +2365,11 @@ extern "C" void BSScript_ICachedErrorMessage_dtor(ErrorMessage* message);
 int BSScriptLinkerProcessor_lambda_16150e0f_operator_call(Context* ctx, void* apFunction)
 {
     if (apFunction == 0)
-        return 1;
+        return BSContainer::Continue;
 
     void* sourceData = *ctx->source;
     if (BSScript_LinkerProcessor_InheritedFunctionMatch(ctx->handler, apFunction, sourceData, 0))
-        return 1;
+        return BSContainer::Continue;
 
     ErrorMessage message;
     message.lambda.flagAddress = &apFunction;
@@ -2385,7 +2386,7 @@ int BSScriptLinkerProcessor_lambda_16150e0f_operator_call(Context* ctx, void* ap
     BSFixedString_dtor(&message.text);
     BSScript_ICachedErrorMessage_dtor(&message);
     *ctx->status = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_16150e0f_operator_call
 
@@ -2515,7 +2516,7 @@ int BSScriptLinkerProcessor_lambda_38be3886_operator_call(Capture* self, const I
         BSScript_ICachedErrorMessage_dtor(&error);
         *self->result = false;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_38be3886_operator_call
 
@@ -4013,7 +4014,7 @@ int BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(Node* apThis, Source* a
 
         return reenter::BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(apThis->pParentTypeInfo, arFunctor, result + 1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb
 
@@ -4568,7 +4569,7 @@ int Node::BSTBTreePolicy_IterateNode_lambda_3798780a(Visitor* arFunctor)
             result = (*it)->BSTBTreePolicy_IterateNode_lambda_3798780a(arFunctor);
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_3798780a
 
@@ -9852,7 +9853,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_BSTScrapHashMap(void* a, void*
         void** block = reinterpret_cast<void**>(apItem - 8);
         ScrapHeap_Deallocate(*block, block);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSTScrapHashMap
 

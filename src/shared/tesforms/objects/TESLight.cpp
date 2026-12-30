@@ -36,6 +36,7 @@
 #include "types/BGSPropertySheet.h"
 #include "types/BGSKeywordForm.h"
 #include "TESObjectREFR.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14031f9d0
 namespace ns_TESLight_lambda_3917b636_operator_call {
@@ -1063,7 +1064,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

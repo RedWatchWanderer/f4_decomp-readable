@@ -1,5 +1,6 @@
 #include <intrin.h>
 #include <stddef.h>
+#include "enums/Scaleform_GFx_AS3.h"
 
 namespace Scaleform {
 struct MemoryHeap {
@@ -281,7 +282,7 @@ void DataWriter::Visit(const String &name, const Value &val) {
       ObjectMap::NodeRef pair = {pobj, pobj};
       Scaleform_HashSetBase_add_Object_IdentityHash(&VisitedObjects, &VisitedObjects, pair,
                     reinterpret_cast<size_t>(pobj));
-      if (pobj->pTraits->TraitsType == 7 &&
+      if (pobj->pTraits->TraitsType == Scaleform::GFx::AS3::Traits_Array &&
           (static_cast<unsigned char>(
                ~(static_cast<unsigned char>(pobj->pTraits->Flags) >> 5)) &
            1)) {

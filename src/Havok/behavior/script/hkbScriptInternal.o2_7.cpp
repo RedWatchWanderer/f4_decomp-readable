@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <ctype.h>
 #include <string.h>
+#include "enums/hkbInternal_hks.h"
 
 // @f4 0x141a1e050
 namespace ns_hkbInternal_hks_endianSwap {
@@ -834,7 +835,7 @@ HksCharacterBuffer* hkbInternal_hks_HksCharacterBuffer_ctor(HksCharacterBuffer* 
     self->begin = s;
     self->unk18 = 0;
     self->end = initSize;
-    self->current = hkbInternal_hks_getMemoryNoHeader(s, initSize, 0xd);
+    self->current = hkbInternal_hks_getMemoryNoHeader(s, initSize, hkbInternal::hks::Alloc_CharacterBuffer);
     return self;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_ctor
@@ -905,12 +906,12 @@ int HksCharacterBuffer::push(char c)
     if (size >= capacity)
     {
         uint64_t newCapacity = capacity + capacity;
-        char* newData = (char*)hkbInternal_hks_getMemoryNoHeader(luaState, newCapacity, 13);
+        char* newData = (char*)hkbInternal_hks_getMemoryNoHeader(luaState, newCapacity, hkbInternal::hks::Alloc_CharacterBuffer);
         if (!newData)
             return 0;
         memcpy(newData, data, capacity);
         void** luaWords = (void**)luaState;
-        hkbInternal_hks_MemoryManager_release(luaWords[2], data, capacity, 13);
+        hkbInternal_hks_MemoryManager_release(luaWords[2], data, capacity, hkbInternal::hks::Alloc_CharacterBuffer);
         data = newData;
         capacity = newCapacity;
     }

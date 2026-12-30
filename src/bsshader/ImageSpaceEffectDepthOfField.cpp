@@ -7,6 +7,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "MemoryManager.h"
 #include "types/ImageSpaceTexture.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428d0750
 namespace ns_ImageSpaceEffectDepthOfField_ctor {
@@ -204,21 +205,21 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager *apManager,
   ImageSpaceShaderParam_SetPixelConstant_3(param, 2, fDownSample1024, 64);
   ImageSpaceEffect_SetEffect(this, 0, shader, param, 2);
   pEffectParamList.SetAt(0, param);
-  ImageSpaceEffect_SetEffectInputs(this, 0, 1, 1);
+  ImageSpaceEffect_SetEffectInputs(this, 0, 1, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
   pEffectParamList.SetAt(1, 0);
-  ImageSpaceEffect_SetEffectInputs_2(this, 1, 2, 3, 0, 0);
+  ImageSpaceEffect_SetEffectInputs_2(this, 1, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ImageSpaceEffect_SetEffect(this, 1, apManager->pEffectList.data[25], 0, 2);
   param = new ImageSpaceShaderParam;
   shader = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[86]);
   ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
   pEffectParamList.SetAt(2, param);
-  ImageSpaceEffect_SetEffectInputs_3(this, 2, 1, 2, 4, 0, 1, 0);
+  ImageSpaceEffect_SetEffectInputs_3(this, 2, 1, 2, 4, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ImageSpaceEffect_SetEffect(this, 2, shader, param, 0);
   param = new ImageSpaceShaderParam;
   shader = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[87]);
   ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
   pEffectParamList.SetAt(4, param);
-  ImageSpaceEffect_SetEffectInputs_3(this, 4, 1, 2, 4, 3, 1, 0);
+  ImageSpaceEffect_SetEffectInputs_3(this, 4, 1, 2, 4, BSGraphics::TEXTURE_FILTER_MODE_ANISO, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ImageSpaceEffect_SetEffect(this, 4, shader, param, 0);
 }
 }   // namespace ns_ImageSpaceEffectDepthOfField_Setup

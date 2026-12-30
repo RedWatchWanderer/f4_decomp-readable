@@ -19,6 +19,8 @@
 #include "types/NiRTTI.h"
 #include "types/ButtonEvent.h"
 #include "NiPointer.h"
+#include "enums/HUDColorTypes.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
 
 // @f4 0x140bb6df0
 namespace ns_ScopeMenu_ctor {
@@ -201,12 +203,12 @@ ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
   SetMenuCanBeVisible(false);
   BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&pFilterHolder, &menuObj);
   ShaderFXObjectsA.Append(pFilterHolder);
-  GameMenuBase_SetUpButtonBar(this, *pFilterHolder, "ButtonHintInstance", 2);
+  GameMenuBase_SetUpButtonBar(this, *pFilterHolder, "ButtonHintInstance", GAMEPLAY_HUD_COLOR);
   BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer.ptr, "Scope Menu Input Layer");
   BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer->layerID, 0x120, false, 2);
   BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableOtherEvent(spInputLayer->layerID, 0x20, false, 2);
   Interface3D::Renderer *renderer = static_cast<Interface3D::Renderer *>(
-      Interface3D_Renderer_Create(CustomRendererName, 3, 0.0f, false));
+      Interface3D_Renderer_Create(CustomRendererName, UIDP_SCOPE, 0.0f, false));
   if (renderer) {
     NiTexture::SetAllowDegrade(false);
     ModelEntry *hModel = 0;

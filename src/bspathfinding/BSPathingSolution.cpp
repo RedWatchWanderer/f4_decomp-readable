@@ -31,6 +31,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "types/BSVirtualPathingNode.h"
 #include "types/BSPathingNode.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x14249c410
 namespace ns_BSPathingSolution_ctor {
@@ -330,7 +331,7 @@ int BSPathingSolution_GetType()
 {
     if (icrc_BSPathingSolution == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingSolution, "BSPathingSolution", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingSolution, "BSPathingSolution", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_BSPathingSolution;
 }
@@ -344,7 +345,7 @@ int BSPathingSolution_GetClassType()
 {
     if (icrc_BSPathingSolution == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingSolution, "BSPathingSolution", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingSolution, "BSPathingSolution", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_BSPathingSolution;
 }
@@ -3495,7 +3496,7 @@ void init_autoRegisterBSPathingSolution()
 {
     if (icrc_BSPathingSolution == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingSolution, "BSPathingSolution", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingSolution, "BSPathingSolution", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_BSPathingSolution(autoRegisterBSPathingSolution, icrc_BSPathingSolution);
     atexit_atonexit(atexit_autoRegisterBSPathingSolution);

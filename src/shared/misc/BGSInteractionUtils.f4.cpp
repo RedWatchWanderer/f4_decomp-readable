@@ -29,6 +29,7 @@
 #include "types/BoundAnimationData.h"
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSModelMaterialSwap.h"
+#include "types/BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x140198e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -516,7 +517,7 @@ bool GetFurnitureExitTranslation(const TESObjectREFR& arInteractingRef, const TE
         usePlayerKeyword = arFurniture.HasKeyword(static_cast<BGSKeyword*>(manager.pObjectArray[222]), 0);
     }
     CollectInteractionData(arInteractingRace, aInteractingSex, usePlayerKeyword,
-                           static_cast<BGSAnimationSubGraphDataSingleton::Role>(2), 0x8b,
+                           static_cast<BGSAnimationSubGraphDataSingleton::Role>(::BGSAnimationSubGraphDataSingleton::SGR_FURNITURE), 0x8b,
                            &arInteractingRef, &arFurniture, &filter, exitData);
     if (exitData.size) {
         NiPoint3 endRotation(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);

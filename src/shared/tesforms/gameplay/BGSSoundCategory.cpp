@@ -16,6 +16,7 @@
 #include "shared/TESModel.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/TESFullName.h"
+#include "enums/BSISoundCategoryUtils.h"
 
 // @f4 0x1404bd050
 namespace ns_BGSSoundCategory_dtor {
@@ -651,9 +652,9 @@ static inline bool TestBitByte(const unsigned char& value, unsigned char bit)
 unsigned short BGSSoundCategory::GetCategoryAttenuation(FadeType aeType) const
 {
 	unsigned total = 0;
-	if (aeType < 6) {
+	if (aeType < ::BSISoundCategoryUtils::EnumCount) {
 		total = usAttenuation[(unsigned)aeType];
-	} else if (aeType == 6) {
+	} else if (aeType == ::BSISoundCategoryUtils::EnumCount) {
 		if (TestBit(usStateFlags.all, 3) || TestBit(usStateFlags.all, 1) || TestBit(usStateFlags.all, 2) || usStateFlags.bits.muted) {
 			total = 4000;
 		} else {

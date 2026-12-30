@@ -71,6 +71,8 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "types/BSInputEnableLayer.h"
+#include "enums/ACTOR_ACTION_TYPE.h"
+#include "enums/SCENE_ACTOR_FLAG.h"
 
 // @f4 0x14058a560
 namespace ns_BGSScene_ctor {
@@ -3295,7 +3297,7 @@ public:
         BGSBaseAlias* alias = TESQuest_GetAlias_uint(pParentQuest, id);
         bool protectedAlias = alias ? alias->hasFlag(24) : false;
         if (protectedAlias) return true;
-        return BGSScene_GetSceneActorFlagValue(this, id, 1);
+        return BGSScene_GetSceneActorFlagValue(this, id, SAF_OPTIONAL);
     }
     struct AddorRemoveSceneOnActorsFunctor {
         BGSScene* pScene;
@@ -3315,9 +3317,9 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
                     BGSScene* playerScene = pPlayer_2->Dispatch()->GetCurrentScene(pPlayer_2);
                     if (playerScene && playerScene->dialogueScene() &&
                         (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) && !pScene->ignoresAction(spref.ptr))
-                        BGSScene_EvaluateOutsideActorAction(pScene, spref.ptr, 2, false);
+                        BGSScene_EvaluateOutsideActorAction(pScene, spref.ptr, ACTOR_ACTION_PLAYER_DIALOGUE, false);
                     if (actor && Actor_GetCurrentProcessType(actor) == 0 && actor->Dispatch()->IsInCombat(actor) && !pScene->ignoresAction(spref.ptr))
-                        BGSScene_EvaluateOutsideActorAction(pScene, spref.ptr, 1, false);
+                        BGSScene_EvaluateOutsideActorAction(pScene, spref.ptr, ACTOR_ACTION_COMBAT, false);
                     if (pScene->flag(0) && !pScene->flag(2)) {
                         if (ExtraDataList_HasExtra(spref.ptr->spExtraList, 100))
                             pScene->uiFlags |= 0x100;
@@ -3833,21 +3835,21 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                     } else if (GroupFlag5(request->owner)) {
                         int index = BGSScene_GetReferencesSceneID(group, ref);
                         if (index != -1)
-                            BGSScene_EvaluateProgressionFlag(group, BGSScene_GetSceneProgressionType(group, index, 2), 0, 2);
+                            BGSScene_EvaluateProgressionFlag(group, BGSScene_GetSceneProgressionType(group, index, ACTOR_ACTION_PLAYER_DIALOGUE), 0, ACTOR_ACTION_PLAYER_DIALOGUE);
                     }
                 }
                 if (actor && (actor->IsInCombatState(true) || (actor->actorFlags & 0x1e0000) == 0x80000)) {
                     BGSScene* owner = request->owner;
                     int index = BGSScene_GetReferencesSceneID(owner, actor);
                     if (index != -1)
-                        BGSScene_EvaluateProgressionFlag(owner, BGSScene_GetSceneProgressionType(owner, index, 0), 0, 0);
+                        BGSScene_EvaluateProgressionFlag(owner, BGSScene_GetSceneProgressionType(owner, index, ACTOR_ACTION_DEATH), 0, ACTOR_ACTION_DEATH);
                 }
                 if (!(request->owner->m_uFlags & 1)) {
                     request->result = false;
                 } else if (group) {
                     int index = BGSScene_GetReferencesSceneID(group, actor);
                     GroupMember* member = TESQuest_GetAlias_uint(group->pParentQuest, index);
-                    if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(group, index, 1)
+                    if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(group, index, SAF_OPTIONAL)
                         || GroupFlag5(group) || !(bool)((group->uiFlags >> 4) & 1)) {
                         request->result = false;
                     } else {
@@ -3871,14 +3873,14 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                     if (group) {
                         int index = BGSScene_GetReferencesSceneID(group, ref);
                         GroupMember* member = TESQuest_GetAlias_uint(group->pParentQuest, index);
-                        if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(group, index, 1))
+                        if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(group, index, SAF_OPTIONAL))
                             join = true;
                     }
                     if (!join) {
                         BGSScene* owner = request->owner;
                         int index = BGSScene_GetReferencesSceneID(owner, ref);
                         GroupMember* member = TESQuest_GetAlias_uint(owner->pParentQuest, index);
-                        if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(owner, index, 1))
+                        if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(owner, index, SAF_OPTIONAL))
                             join = true;
                     }
                 }
@@ -3899,7 +3901,7 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                     BGSScene* owner = request->owner;
                     int index = BGSScene_GetReferencesSceneID(owner, ref);
                     GroupMember* member = TESQuest_GetAlias_uint(owner->pParentQuest, index);
-                    if (!IsLocked(member) && !BGSScene_GetSceneActorFlagValue(owner, index, 1))
+                    if (!IsLocked(member) && !BGSScene_GetSceneActorFlagValue(owner, index, SAF_OPTIONAL))
                         request->result = false;
                 }
             }

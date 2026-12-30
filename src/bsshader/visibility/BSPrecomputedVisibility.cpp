@@ -36,6 +36,7 @@
 #include "types/NiTimeController.h"
 #include "types/ScrapHeap.h"
 #include "shared/Vector3.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1427acf10
 namespace ns_BSPrecomputedVisibility_InitSDM {
@@ -1011,7 +1012,7 @@ int BSPrecomputedVisibility_lambda_bc86ad17_operator_call(Closure* self, Object*
     }
     if (result)
         BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPrecomputedVisibility_lambda_bc86ad17_operator_call
 
@@ -1037,12 +1038,12 @@ int BSPrecomputedVisibility_lambda_e62ec2e0_operator_call(Lam* self, NiAVObject*
             ap3D->flags |= 0x40000000000ULL;
         } else {
             ap3D->flags &= 0xfffffbffffffffffULL;
-            return 1;
+            return BSContainer::Continue;
         }
     }
     if (r)
         BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSPrecomputedVisibility_lambda_e62ec2e0_operator_call
 

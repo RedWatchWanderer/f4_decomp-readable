@@ -29,6 +29,7 @@
 #include "types/SpawnData.h"
 #include "BSSoundHandle.h"
 #include "types/ActorCause.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140fba9c0
 namespace ns_Hazard_lambda_3917b636_operator_call {
@@ -3136,7 +3137,7 @@ int CheckHazardLimitVisitor_operator_call(CheckHazardLimitVisitor* self,
         }
         releaseHazard(hazard);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CheckHazardLimitVisitor_operator_call
 

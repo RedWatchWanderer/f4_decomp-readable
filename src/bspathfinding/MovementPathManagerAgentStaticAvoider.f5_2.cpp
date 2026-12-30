@@ -166,7 +166,7 @@ class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent,
 void MovementPathManagerAgentStaticAvoider::PathManagerUpdate(
     const MovementPathManagerUpdateData &arUpdateData,
     MovementPathManagerAgentReturnData &arReturnData) {
-    arReturnData.eResult = 0;
+    arReturnData.eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
     if (arUpdateData.eState != 0)
         return;
     NiPoint3 currentLocation;
@@ -185,7 +185,7 @@ void MovementPathManagerAgentStaticAvoider::PathManagerUpdate(
         ErrorTracker.fTotalError > ErrorTracker.fTotalPredictedDisplacement * fAcceptableErrorRatioC.uValue.f) {
         if (ErrorTracker.fTotalPredictedDisplacement > fErrorDistanceThreshold ||
             ErrorTracker.IsActorStuck()) {
-            arReturnData.eResult = 4;
+            arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_FAIL;
             NiPoint3 nodeLocation(lastPredictedLocation);
             NiPoint3 delta = lastPredictedLocation - currentLocation;
             delta.Unitize();
@@ -212,7 +212,7 @@ void MovementPathManagerAgentStaticAvoider::PathManagerUpdate(
             arReturnData.fFailureRadius = fDefaultStaticAvoidNodeRadiusSC.uValue.f;
             BSPathingLocation_dtor(&actorLoc);
         } else {
-            arReturnData.eResult = 1;
+            arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_STOP;
         }
     }
 }

@@ -28,6 +28,7 @@
 #include "types/BSPathingSolution.h"
 #include "types/BSPathingNode.h"
 #include "types/BSPathBuilder.h"
+#include "enums/RAYCASTPATH_RESULT.h"
 
 // @f4 0x1425203f0
 namespace ns_CheckLineOfSightFilterMisc_CanCrossEdge {
@@ -866,7 +867,7 @@ int FindStartTriangle(StartNodeSearch& search, int aiFirstVirtualNodeIndex, Sear
         if (BSPathBuilder_FindEntryPoint(&search, previous, point, entryLoc)) {
             AppendLocation(aRetPath, entryLoc);
             BSPathingLocation_dtor(&entryLoc);
-            return 1;
+            return RCP_SUCCESS;
         }
         BSPathingLocation_dtor(&entryLoc);
     }
@@ -880,16 +881,16 @@ checkCurrent:
                 switch (BSPathing_FindClosestEdges_BSPathfind(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, point, search.request->traversalFlags, 10, aRetEdges)) {
                 case 1: break;
                 case 2: return BSPathBuilder_BuildPathToValidNavMeshTriangle(&search, point, aRetPath, true, aRetEdges);
-                default: return 2;
+                default: return RCP_FAILED;
                 }
             }
             AppendLocation(aRetPath, point);
-            return 1;
+            return RCP_SUCCESS;
         }
     } else {
         IPathBuilderTracker_Error(search.Log(), "Could not find a valid start triangle for the search");
     }
-    return 2;
+    return RCP_FAILED;
 }
 }   // namespace ns_BSPathBuilder_BuildPathToNavMeshSearchStart
 

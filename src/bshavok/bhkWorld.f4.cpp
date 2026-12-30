@@ -37,6 +37,8 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hknpBackfaceCollisionModifier.h"
 #include "types/hknpBSShapeCodec.h"
+#include "enums/BSClothUtils.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141d6c590
 namespace ns_hclBSWorld_AddClothInstances {
@@ -2651,7 +2653,7 @@ void SolveClothJob(void *apData) {
       static_cast<BSClothUtils::BSTransformSet *>(
           data.executionData.m_clothInstance->m_transformSets[0]);
   if (transformSet->bSettleOnTransitionToSim &&
-      transformSet->eTargetLodLevel == 1 &&
+      transformSet->eTargetLodLevel == ::BSClothUtils::LOD_SIMULATED &&
       transformSet->TransitionToSimulateStage != 0 &&
       transformSet->bFirstFrame && transformSet->bFirstStep) {
     uiNumSteps = BSClothJobs_uNumSimSettleSteps_uValue_str;
@@ -3071,7 +3073,7 @@ int bhkWorld_lambda_298d2b16_operator_call(Closure *self, bhkNPCollisionObject *
     }
     self->bRootColObj = false;
   }
-  return 0;
+  return BSVisit::Continue;
 }
 }   // namespace ns_bhkWorld_lambda_298d2b16_operator_call
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

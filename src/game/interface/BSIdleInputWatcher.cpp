@@ -13,6 +13,7 @@
 #include "types/BSInputEnableManager.h"
 #include "types/BSInputEventReceiver.h"
 #include "types/MenuOpenCloseEvent.h"
+#include "enums/INPUT_DEVICE.h"
 
 // @f4 0x1409e6010
 void* InterfaceStrings_QLoadingMenu();
@@ -180,7 +181,7 @@ void BSIdleInputWatcher::PerformInputProcessing(const InputEvent* apQueueHead) {
 
     for (const InputEvent* pEvent = apQueueHead; pEvent != 0; pEvent = pEvent->pNext) {
         if (pEvent->QUserEvent().QLength() != 0) {
-            if (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || pEvent->eDevice > 1) {
+            if (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || pEvent->eDevice > ID_MOUSE) {
                 uiLastInputTime = GetTickCount64();
                 if (bIsInputIdle) {
                     bIsInputIdle = false;

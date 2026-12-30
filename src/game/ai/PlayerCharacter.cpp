@@ -107,6 +107,20 @@
 #include "types/MenuModeChangeEvent.h"
 #include "types/TESFaction.h"
 #include "types/ExteriorCellLoader.h"
+#include "enums/BGSInventoryListEvent.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
+#include "enums/COMMAND_TYPE.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/DifficultyLevel.h"
+#include "enums/INPUT_DEVICE_LIGHT_STATE.h"
+#include "enums/MagicSystem.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PLAYER_ACTION.h"
+#include "enums/PTYPE.h"
+#include "enums/WARNING_TYPES.h"
+#include "types/BGSEntryPoint.h"
+#include "types/BGSRelationship.h"
 
 // @f4 0x140e958a0
 // The linker folds every out-of-line copy of the VC++ 2012 CRT inline
@@ -2814,10 +2828,10 @@ void PlayerCharacter::InitiateWalkThroughDoor(TESObjectREFR* apDoor)
         BGSOpenCloseForm_SetOpenState(pWalkThroughDoor, 1, 0);
         AIProcess_SetRunOncePackage(pCurrentProcess, 0, this);
         AIProcess_ClearActionHeadTrackTarget(pCurrentProcess, this, 0);
-        Object4* result8 = TESPackage_CreatePackage(6);
+        Object4* result8 = TESPackage_CreatePackage(PTYPE_TRAVEL);
         result8->m20 |= 6;
         PackageLocation_ctor(loc);
-        PackageLocation_SetLocType(loc, 0);
+        PackageLocation_SetLocType(loc, PLT_REFERENCE);
         PackageLocation_SetLocReference(loc, apDoor);
         TESPackage_SetPackageLocation(result8, loc);
         PackageTarget_ctor(newPTarget);
@@ -3186,10 +3200,10 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             Actor_SetRotation(this, &tmp2);
             AIProcess_SetRunOncePackage(this->m300, 0, this);
             AIProcess_ClearActionHeadTrackTarget(this->m300, this, 0);
-            Object5* result11 = TESPackage_CreatePackage(0x26);
+            Object5* result11 = TESPackage_CreatePackage(PTYPE_CANNIBAL);
             result11->m20 |= 6;
             PackageLocation_ctor(loc);
-            PackageLocation_SetLocType(loc, 0);
+            PackageLocation_SetLocType(loc, PLT_REFERENCE);
             PackageLocation_SetLocReference(loc, this);
             TESPackage_SetPackageLocation(result11, loc);
             PackageTarget_ctor(newtarget);
@@ -6627,11 +6641,11 @@ void PlayerCharacter::CheckPoisonWeapon(AlchemyItem* apPoison)
             callback->unk10 = PlayerCharacter_PoisonWeapon;
         }
 
-        MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, locals.formatBuffer, callback, 0x1a, 0, 0);
+        MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, locals.formatBuffer, callback, WARN_INGAME_MESSAGE, 0, 0);
         return;
     }
 
-    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, message, 0, 0x1a, 0);
+    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, message, 0, WARN_INGAME_MESSAGE, 0);
 }
 }   // namespace ns_PlayerCharacter_CheckPoisonWeapon
 
@@ -11537,7 +11551,7 @@ void Actor::PlayerCharacter_SetTelekinesis(float afTelekinesisValue)
     if (afTelekinesisValue > 0.0f)
     {
         timer = fMagicTelekinesisBaseDistance_uValue_str;
-        BGSEntryPoint_HandleEntryPoint(0x17, this, &timer);
+        BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_TELEKINESIS_DISTANCE, this, &timer);
         timer = fMagicUnitsPerFoot_uValue_str * timer;
     }
     else
@@ -12159,11 +12173,11 @@ extern "C" uint8_t bStroud_uValue_str;
 
 extern "C" int PlayerCharacter_ConstrainDifficultyLevel(int unused, int aDifficulty)
 {
-    if (aDifficulty <= 6) {
-        if (aDifficulty < 0) {
-            return 0;
+    if (aDifficulty <= DIFFICULTY_TRUE_SURVIVAL) {
+        if (aDifficulty < DIFFICULTY_VERY_EASY) {
+            return DIFFICULTY_VERY_EASY;
         }
-        if (aDifficulty < 5) {
+        if (aDifficulty < DIFFICULTY_SURVIVAL) {
             return aDifficulty;
         }
     }
@@ -13617,9 +13631,9 @@ void PlayerCharacter::ShowInsufficientChargeMessage(BGSEquipIndex)
         flags |= 0x80;
     }
     this->flags = flags;
-    void* result = MagicSystem_GetCannotCastString(5);
+    void* result = MagicSystem_GetCannotCastString(MagicSystem::NOCAST_ITEM_CHARGE);
     SendHUDMessage_ShowHUDMessage(result, 0, 1, 1);
-    TutorialMenu_OpenTutorialMenu(0x12c);
+    TutorialMenu_OpenTutorialMenu(DO_HELP_WEAPON_CHARGE);
 }
 }   // namespace ns_PlayerCharacter_ShowInsufficientChargeMessage
 
@@ -14902,7 +14916,7 @@ public:
 // True when slot index exists and is not of type 0x10.
 bool PlayerCharacter::PlayerCharacter_IsActionInList(int32_t aeAction) const {
     const Slot* slots = reinterpret_cast<const Slot*>(reinterpret_cast<const char*>(this) + 0xA6C);
-    if (aeAction < 15 && slots[aeAction].type != 0x10) {
+    if (aeAction < PLAYER_ACTION_TOTAL && slots[aeAction].type != 0x10) {
         return true;
     }
     return false;
@@ -15719,7 +15733,7 @@ uint32_t ResolvePayloadCategory(PayloadOwner* owner, PayloadOwner* apActor)
     Payload* payload = (Payload*)Actor_GetActorBase(apActor);
 
     if (Actor_GetIntimidatedbyPlayer(apActor))
-        return BGSRelationship_GetRelationshipValue(3);
+        return BGSRelationship_GetRelationshipValue(BGSRelationship::FRIEND);
 
     if (payload != NULL && (uint8_t)((payload->m_uiFlags >> 5) & 1) != 0)
         return BGSRelationship_GetRelationshipLevelValue(Actor_GetActorBase(owner), payload);
@@ -19679,7 +19693,7 @@ bool PlayerCharacter::ObjectCloseEnoughToPickUp(TESObjectREFR const* apRef) cons
 
     // Reachable when the actor is carrying out a pick-up command, or when the
     // target is a character reference.
-    if (apRef && ((this->hActorDoingPlayerCommand != BSUntypedPointerHandle_21_5_hNull && this->eCommandType == 6)
+    if (apRef && ((this->hActorDoingPlayerCommand != BSUntypedPointerHandle_21_5_hNull && this->eCommandType == COMMAND_RETRIEVE)
                   || (apRef->formType == kFormType_ACHR ? apRef : (TESObjectREFR const*)0)))
     {
         // Offset of the target from the player, as a whole 16-byte vector.
@@ -20774,7 +20788,7 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
         instance = BSTSingletonImplicit_ActorValue_QInstance();
         if (((uint64_t)arInfo == *(uint64_t*)(instance + 0xd8))) {
             if (((uint8_t)(*(uint8_t*)(self + 0xdff) & (uint8_t)0x40) == (uint8_t)0x0)) {
-                r1 = HandleShowTutorialMenu(arInfo, afPercentage, fLowHealthTutorialPercentage_uValue_str, 0x127);
+                r1 = HandleShowTutorialMenu(arInfo, afPercentage, fLowHealthTutorialPercentage_uValue_str, DO_HELP_LOW_HEALTH);
                 *(uint8_t*)(self + 0xdff) = (uint8_t)(*(uint8_t*)(self + 0xdff) & (uint8_t)0xbf);
                 *(uint8_t*)(self + 0xdff) = (uint8_t)(*(uint8_t*)(self + 0xdff) | (uint8_t)((uint8_t)((uint8_t)r1 & (uint8_t)0x1) << (uint8_t)0x6));
                 return;
@@ -20782,7 +20796,7 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
                 instance2 = BSTSingletonImplicit_ActorValue_QInstance();
                 if (((uint64_t)arInfo == *(uint64_t*)(instance2 + 0x240))) {
                     if (((uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0)) {
-                        r3 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, 0x129);
+                        r3 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, DO_HELP_LOW_STAMINA);
                         *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0xfe);
                         *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) | (uint8_t)((uint8_t)r3 & (uint8_t)0x1));
                         v0 = (uint8_t*)(uint8_t)((uint8_t)r3 & (uint8_t)0x1);
@@ -20799,7 +20813,7 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
             instance3 = BSTSingletonImplicit_ActorValue_QInstance();
             if (((uint64_t)arInfo == *(uint64_t*)(instance3 + 0x240))) {
                 if (((uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0)) {
-                    r5 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, 0x129);
+                    r5 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, DO_HELP_LOW_STAMINA);
                     *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0xfe);
                     *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) | (uint8_t)((uint8_t)r5 & (uint8_t)0x1));
                     v2 = (uint8_t*)(uint8_t)((uint8_t)r5 & (uint8_t)0x1);
@@ -21795,7 +21809,7 @@ void PlayerCharacter::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
                     continue;
                 }
             }
-            form->TESTopicInfo_SetSuccessLevel(-1);
+            form->TESTopicInfo_SetSuccessLevel(CC_SUCCESS_NONE);
             form->TESTopicInfo_SetHasPlayerHeardAlready(false);
         }
         if (entry)
@@ -23261,7 +23275,7 @@ uint64_t PlayerCharacter_TogglePipboyLight(uint64_t self)
     PlayerCharacter_ShowPipboyLight(self, value3 == 0, 0);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
     const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-    return BSInputDeviceManager_SetInputDeviceLightState(value6, 2, value5 != 0);
+    return BSInputDeviceManager_SetInputDeviceLightState(value6, DEVICE_LIGHT_STATE_PIPBOY_LIGHT, value5 != 0);
 }
 
 // @f4 0x140eb93f0
@@ -25921,16 +25935,16 @@ int PlayerCharacter_ProcessEvent_MenuOpenCloseEvent(PlayerCharacter* self, MenuO
     void* found = InterfaceStrings_QLoadingMenu();
     if (ref->MenuName == *(void**)found) {
         AIProcess_SetAllowForceReadyWeapon(*(void**)((char*)self - 0x190), !ref->bOpening);
-        return 0;
+        return Continue;
     }
 
     void* candidate = InterfaceStrings_QTweenMenu();
     if (ref->MenuName != *(void**)candidate) {
         if (ref->MenuName != *(void**)InterfaceStrings_QContainerMenu(*(void**)candidate))
-            return 0;
+            return Continue;
     }
     if (ref->bOpening)
-        return 0;
+        return Continue;
 
     void* service = BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
     QueryFlags flags = { true, true };
@@ -25939,7 +25953,7 @@ int PlayerCharacter_ProcessEvent_MenuOpenCloseEvent(PlayerCharacter* self, MenuO
         BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = service;
     }
     BSTEventSource_PickRefStateChangedEvent_Notify((char*)service + 0x10, &flags);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_MenuOpenCloseEvent
 
@@ -25961,7 +25975,7 @@ extern "C" int32_t PlayerCharacter_ProcessEvent_MenuModeChangeEvent(void* self, 
     } else {
         iDeferredHitEffectCount = 0xFFFFFFFF;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_MenuModeChangeEvent
 
@@ -25991,10 +26005,10 @@ extern "C" void PerkUtilities_PreloadGrenadeTrajectory();
 extern "C" int32_t PlayerCharacter_ProcessEvent_PerkValueEvents(uint8_t* self)
 {
     float value = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(0x6E, pPlayer_2, &value);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRITICAL_COUNT, pPlayer_2, &value);
     *reinterpret_cast<int32_t*>(self + 0x898) = static_cast<int32_t>(value);
     PerkUtilities_PreloadGrenadeTrajectory();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_PerkValueEvents
 
@@ -26048,7 +26062,7 @@ int32_t Actor_ProcessEvent_BGSInventoryListEvent(PlayerCharacter* sink, Event* e
 // passes the event to the base handler.
 int32_t PlayerCharacter_ProcessEvent_BGSInventoryListEvent(PlayerCharacter* sink, Event* arEvtC, void* apSrc)
 {
-    if (sink->target && arEvtC->ChangeType == 2 && arEvtC->pObjAffected == sink->target) {
+    if (sink->target && arEvtC->ChangeType == BGSInventoryListEvent::AddNewItem && arEvtC->pObjAffected == sink->target) {
         {
             PlayerTargetValue value;
             BGSObjectInstance_ctor_TESForm(&value, sink->target, 0);

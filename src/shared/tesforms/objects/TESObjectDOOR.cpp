@@ -55,6 +55,8 @@
 #include "types/TESFullName.h"
 #include "types/ExtraDataList.h"
 #include "types/BSGeometry.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x14033ac40
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -203,7 +205,7 @@ int AllItemsPassVisitor::TESObjectDOOR_lambda_8070c6ed_operator_call(void* unuse
     {
         *result &= check->Passes(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_8070c6ed_operator_call
 
@@ -1560,8 +1562,8 @@ namespace ns_TESObjectDOOR_RandomlyTeleportsTo {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 // The form types used here (values from the game's code; the names are reasoned: ENUM_FORM_ID.h has no enumerators yet).
-const ENUM_FORM_ID FORM_TYPE_CELL = static_cast<ENUM_FORM_ID>(0x3F);
-const ENUM_FORM_ID FORM_TYPE_WORLDSPACE = static_cast<ENUM_FORM_ID>(0x4A);
+const ENUM_FORM_ID FORM_TYPE_CELL = CELL_ID;
+const ENUM_FORM_ID FORM_TYPE_WORLDSPACE = WRLD_ID;
 
 // Only the cell flags are modelled (bit 0: interior; the offset is from the game's code, the names are reasoned).
 class TESObjectCELL : public TESForm
@@ -1998,7 +2000,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESObjectDOOR_lambda_4635e7ac_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_4635e7ac_operator_call
 
@@ -2011,7 +2013,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESObjectDOOR_lambda_30743647_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_30743647_operator_call
 
@@ -2206,13 +2208,13 @@ uint32_t TESObjectDOOR_lambda_2be1e6d6_operator_call(uint64_t self, uint64_t pfo
             *reinterpret_cast<uint64_t*>(pform) = callResult3;
             if (!(callResult3 != 0)) {
                 *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(1);
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_2be1e6d6_operator_call
 
@@ -2739,16 +2741,16 @@ struct Capture
 int TESObjectDOOR_lambda_967a3103_operator_call(Capture* cap, RefObj* ref)
 {
     if ((unsigned __int64)ref == TESObjectREFR_pPlayerRefr)
-        return 1;
+        return BSContainer::Continue;
     if (ShouldRefMoveWithTransCell(ref))
     {
         MoveRefToLinkedCell(cap->field0, *cap->field8, cap->field10, ref);
-        return 1;
+        return BSContainer::Continue;
     }
     if (*cap->field18 == 0 || ref == *cap->field8)
-        return 1;
+        return BSContainer::Continue;
     if (ref->vtbl->Get3D(ref) == nullptr)
-        return 1;
+        return BSContainer::Continue;
     void* model = ref->vtbl->Get3D(ref);
     ref = (RefObj*)NiObject_Clone(model);
     if (ref != nullptr)
@@ -2762,7 +2764,7 @@ int TESObjectDOOR_lambda_967a3103_operator_call(Capture* cap, RefObj* ref)
     bhkWorld_AddObjects(world, ref, true, true, 0, true, nullptr);
     if (ref != nullptr && _InterlockedDecrement(&ref->refCount) == 0)
         ref->vtbl->DeleteThis(ref);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_967a3103_operator_call
 
@@ -2831,7 +2833,7 @@ int TESObjectDOOR_lambda_fe9cd563_operator_call(void* context, Object* apGeom)
     {
         apGeom->unknown1a0(0);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_fe9cd563_operator_call
 
@@ -2909,7 +2911,7 @@ int TESObjectDOOR_lambda_701ccec3_operator_call(void* context, Object* apGeom)
     {
         apGeom->unknown1a0(0);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_701ccec3_operator_call
 
@@ -2944,7 +2946,7 @@ extern "C" int TESObjectDOOR_lambda_789b5c97_operator_call(Cls* self, void* apRe
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_789b5c97_operator_call
 
@@ -3127,7 +3129,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_fb76ba1d_operator_call
 
@@ -3139,7 +3141,7 @@ int TESObjectDOOR_lambda_4c9845c0_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_4c9845c0_operator_call
 
@@ -3216,7 +3218,7 @@ int TESObjectDOOR_lambda_f36e3ac5_operator_call(TypeMatcher* matcher, Form** arE
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectDOOR_lambda_f36e3ac5_operator_call
 

@@ -11,6 +11,7 @@
 #include "shared/MessageObject.h"
 #include "shared/StringHandle.h"
 #include "BSFixedString.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1412e8940
 namespace ns_GameScript_Internal_BroadcastEventManager_ctor {
@@ -532,15 +533,15 @@ struct ErrorBuilder
 int32_t BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call(ErrorObject* self, ErrorArgument* aspEventTarget)
 {
     if (!aspEventTarget->m_pField00)
-        return 1;
+        return BSContainer::Continue;
 
     if (BSScript_Object_GetHandle(aspEventTarget->m_pField00) != self->m_pField10)
-        return 1;
+        return BSContainer::Continue;
 
     if (BSFixedString_QLength(self->m_pField18))
     {
         if (!BSScript_IsTypeOrParentType(self->m_pField18, aspEventTarget->m_pField00))
-            return 1;
+            return BSContainer::Continue;
     }
 
     ErrorBuilder builder;
@@ -558,7 +559,7 @@ int32_t BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call(ErrorObject
 
     BSFixedString_dtor(&builder.m_kMessage);
     BSScript_ICachedErrorMessage_dtor(&builder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call
 

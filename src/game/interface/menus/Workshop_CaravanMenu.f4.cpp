@@ -28,6 +28,8 @@
 #include "types/IUIMessageData.h"
 #include "types/HUDModeType.h"
 #include "BSTArray_inst.h"
+#include "enums/BackgroundColorTypes.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140c00ab0
 namespace ns_Workshop_CaravanMenu_ctor {
@@ -402,7 +404,7 @@ UI_MESSAGE_RESULTS Workshop_CaravanMenu::ProcessMessage(UIMessage& arMessage)
     UI_MESSAGE_RESULTS result = UI_MESSAGE_RESULTS_0;
     switch (arMessage.eType)
     {
-    case 1:
+    case UIMT_SHOW:
     {
         CurrData.CopyData(arMessage.GetData());
         menuObj.Invoke("onShowMenu");
@@ -799,7 +801,7 @@ FXWorkshopCaravanMenu::FXWorkshopCaravanMenu(const GFxValue& arMenuObj)
       secondDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_CaravanList_mc)),
       thirdDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_ConfirmMessage_tf)),
       fourthDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_Header_tf)) {
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&firstDisplay, 1, real_3f800000);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&firstDisplay, GAMEPLAY_HUD_COLOR, real_3f800000);
     children.Add(&firstDisplay);
     children.Add(&secondDisplay);
     children.Add(&thirdDisplay);

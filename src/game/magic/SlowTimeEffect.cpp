@@ -15,6 +15,8 @@
 #include "types/ActiveEffect.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "MagicTarget.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c82f70
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -279,7 +281,7 @@ int SlowTimeEffect::SlowTimeEffect_ProcessEvent(const MenuOpenCloseEvent* arEven
         flag = f;
         _InterlockedExchange(&state, f ? 1 : 2);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_SlowTimeEffect_ProcessEvent
 
@@ -835,7 +837,7 @@ void TargetIsPlayer();
 
 void init_slowtimeRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(slowtimeRegistrar, 37, SlowTimeEffect_Instantiate, TimeNotAlreadySlowed, TargetIsPlayer);
+    ActiveEffectFactory_AutoAERegistrar_ctor(slowtimeRegistrar, EffectArchetypes::SLOW_TIME, SlowTimeEffect_Instantiate, TimeNotAlreadySlowed, TargetIsPlayer);
 }
 }   // namespace ns_init_slowtimeRegistrar
 

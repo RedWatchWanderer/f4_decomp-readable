@@ -14,6 +14,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSLocation.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140574be0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -457,7 +458,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,u
         }
         ((BGSQuestInstanceText *)(*(uint8_t **)(self + 0x10)))->AddAlias((BGSBaseAlias const *)(apAlias), (TESQuest const *)(*(uint8_t **)self));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias
 
@@ -507,7 +508,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint
         }
         ((BGSQuestInstanceText *)(*(uint8_t **)(self + 0x10)))->AddGlobal((TESGlobal const *)(apGlobal));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_QuestInstanceDataCollectFunc_operator_call_TESGlobal
 

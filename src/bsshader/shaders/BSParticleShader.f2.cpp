@@ -4,6 +4,7 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "shared/BSShader.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428bf180
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -245,11 +246,11 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     ShaderLayout *layout = BSShader_pCurrentVertexShader;
     BSGeometry *geometry = apCurrentPass->geometry;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 2);
+    ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     MapGroup(vertex);
     layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+    ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     MapGroup(pixel);
     BSParticleShader_GeometrySetupConstantWorldViewProj(this, technique, vertex, geometry->world);
     CubeEmitter *emitter;

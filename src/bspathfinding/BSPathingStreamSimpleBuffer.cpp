@@ -1,6 +1,7 @@
 // Functions of bspathfinding/BSPathingStreamSimpleBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x1424f9300
 class BSPathingStreamRead;
@@ -58,7 +59,7 @@ int BSPathingStreamSimpleBufferRead_GetType()
 {
     if (BSPathingStreamSimpleBufferRead_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferRead_GetClassType_icrc, "BSPathingStreamSimpleBufferRead", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferRead_GetClassType_icrc, "BSPathingStreamSimpleBufferRead", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 }
@@ -462,7 +463,7 @@ int BSPathingStreamSimpleBufferWrite_GetType()
 {
     if (BSPathingStreamSimpleBufferWrite_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferWrite_GetClassType_icrc, "BSPathingStreamSimpleBufferWrite", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferWrite_GetClassType_icrc, "BSPathingStreamSimpleBufferWrite", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 }
@@ -809,7 +810,7 @@ int BSPathingStreamSimpleBufferRead_GetClassType()
 {
     if (BSPathingStreamSimpleBufferRead_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferRead_GetClassType_icrc, "BSPathingStreamSimpleBufferRead", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferRead_GetClassType_icrc, "BSPathingStreamSimpleBufferRead", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 }
@@ -822,7 +823,7 @@ int BSPathingStreamSimpleBufferWrite_GetClassType()
 {
     if (BSPathingStreamSimpleBufferWrite_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferWrite_GetClassType_icrc, "BSPathingStreamSimpleBufferWrite", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferWrite_GetClassType_icrc, "BSPathingStreamSimpleBufferWrite", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 }

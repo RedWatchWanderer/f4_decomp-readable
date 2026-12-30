@@ -11,6 +11,7 @@
 #include "shared/OwnerStandIn.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x1406639d0
 namespace ns_GamePlayFormulas_lambda_3917b636_operator_call {
@@ -541,7 +542,7 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, float* value);
 bool GamePlayFormulas_CanPickLockGateCheck(uint32_t threshold)
 {
     float value = real_bf800000;
-    BGSEntryPoint_HandleEntryPoint(0x3e, pPlayer_2, &value);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_LOCKPICK, pPlayer_2, &value);
     return value >= (float)(int)threshold;
 }
 }   // namespace ns_GamePlayFormulas_CanPickLockGateCheck
@@ -563,7 +564,7 @@ extern "C" void* pPlayer_2;
 extern "C" bool GamePlayFormulas_CanHackGateCheck(int value)
 {
     float result = real_bf800000;
-    BGSEntryPoint_HandleEntryPoint(0x62, pPlayer_2, &result);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_HACKING, pPlayer_2, &result);
     return result >= static_cast<float>(value);
 }
 }   // namespace ns_GamePlayFormulas_CanHackGateCheck
@@ -922,7 +923,7 @@ float GamePlayFormulas_CalculateVATSCriticalChargeReward(ActorValueOwner* owner,
     {
         value += (arWeapon->extra ? arWeapon->extra->weight : arWeapon->base->weight) * fVATSCriticalChargeBonusMult_uValue_str;
     }
-    BGSEntryPoint_HandleEntryPoint(0x77, pPlayer_2, &value);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRITICAL_CHARGE, pPlayer_2, &value);
     return value;
 }
 }   // namespace ns_GamePlayFormulas_CalculateVATSCriticalChargeReward

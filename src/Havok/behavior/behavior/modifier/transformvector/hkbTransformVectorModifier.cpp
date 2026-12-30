@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ef63f0
 namespace ns_hkbTransformVectorModifier_ctor {
@@ -35,7 +36,7 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbTransformVectorModifier_ctor(hkbTransformVectorModifier* apArg1)
 {
-    hkbNode_ctor_hkbNodeType(apArg1, 0x5a);
+    hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_TRANSFORM_VECTOR_MODIFIER);
     apArg1->m50 = 1;
     apArg1->m0 = hkbTransformVectorModifier_vftable;
     apArg1->m60 = g_vectorfConstants_32_m128_f32_0;

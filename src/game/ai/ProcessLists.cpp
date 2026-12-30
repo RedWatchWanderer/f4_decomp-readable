@@ -74,6 +74,11 @@
 #include "types/PlayerCamera.h"
 #include "NiAVObject.h"
 #include "types/MuzzleFlash.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/FALLOUT_BEHAVIORS.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PackageNS.h"
 
 // @f4 0x140f02ca0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -811,7 +816,7 @@ void ProcessLists::RemoveReference(const int32_t* ahActor, int aWhichList)
 {
     BSSpinLock_Lock(&ProcessArraysLock, 0);
 
-    if (aWhichList < 4 && aWhichList != -1) {
+    if (aWhichList < PROCESS_TYPE_COUNT && aWhichList != PROCESS_TYPE_NONE) {
         IntArray* array = arrays[aWhichList];
 
         int found = -1;
@@ -3037,7 +3042,7 @@ bool ProcessLists::IsCrimeinGlobalCrimeList(Actor *apTarget, Actor *apCriminal,
                                             PackageNS::CRIME_TYPE aeType,
                                             TESForm *,
                                             unsigned int aiCrimeNumber) {
-  if (aeType < 0 || aeType > 7)
+  if (aeType < ::PackageNS::CRIME_TYPE_STEAL || aeType > ::PackageNS::CRIME_TYPE_COUNT)
     return false;
   BSSimpleList<Crime *> *node = GlobalCrimeListArray[aeType];
   while (node) {
@@ -3201,7 +3206,7 @@ public:
 
 Crime* ProcessLists::ProcessLists_GetCrimeinGlobalCrimeList(int32_t aeType, unsigned int aiCrime)
 {
-    if ((uint32_t)aeType <= 7)
+    if ((uint32_t)aeType <= PackageNS::CRIME_TYPE_COUNT)
     {
         Node* node = lists[aeType];
         Crime* result = 0;
@@ -4751,7 +4756,7 @@ void ProcessLists::ProcessLists_AlertGuardsToPlayerResistingArrest(TESFaction* a
         {
             if (refr->IsFlagged() && Actor_GetCrimeTrackingFaction(refr) == apFaction)
             {
-                if (Actor_RequestDetectionLevel(refr, pPlayer_2, 3) > 0)
+                if (Actor_RequestDetectionLevel(refr, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0)
                     Actor_StartCombat(refr, pPlayer_2, 0);
             }
             RefHolder* h = &refr->holder;
@@ -6233,7 +6238,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ProcessLists_lambda_f5655330_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_f5655330_operator_call
 
@@ -6246,7 +6251,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int ProcessLists_lambda_f2daada6_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_f2daada6_operator_call
 
@@ -6941,7 +6946,7 @@ uint32_t ProcessLists_lambda_8375d86d_operator_call(ActorCollector* collector, T
         actor->GetProcessData() && actor->GetProcessData()->target) {
         collector->Collect(actor);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_8375d86d_operator_call
 
@@ -7198,7 +7203,7 @@ int ProcessLists_lambda_918b3694_operator_call(ActorRangeContext* apContext, TES
 		}
 	}
 
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_918b3694_operator_call
 
@@ -7245,7 +7250,7 @@ uint32_t AliveCheckFunctor::ProcessLists_lambda_2cd66446_operator_call(const uin
     if (ref) {
         ref->handleRef.DecRefHandle();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_2cd66446_operator_call
 
@@ -7335,7 +7340,7 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
     } else {
         v1 = peffect;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_298eee52_operator_call
 
@@ -7362,7 +7367,7 @@ uint32_t ProcessLists_lambda_3d53259c_operator_call(uint64_t self, uint64_t aspT
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_3d53259c_operator_call
 
@@ -7827,9 +7832,9 @@ bool CheckCanComment(void* ahHandle)
     Actor* object = spact;
     bool result;
     if (object && object->pCurrentProcess && !object->CheckB(0) && !object->CheckC() && !Actor_GetCommandState(object)
-        && object->kind.GetKind() != 7 && Actor_RequestDetectionLevel(object, pPlayer_2, 3) > 0
+        && object->kind.GetKind() != 7 && Actor_RequestDetectionLevel(object, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0
         && !(bool)((object->m_uFlags >> 26) & 1) && !object->CheckA() && !HasOptionalByteAt10Offset570(object->pCurrentProcess)
-        && !Actor_ShouldSkipFallOutBehavior(object, 4) && (bool)((object->uiFlags >> 13) & 1))
+        && !Actor_ShouldSkipFallOutBehavior(object, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) && (bool)((object->uiFlags >> 13) & 1))
         result = true;
     else
         result = false;
@@ -7984,7 +7989,7 @@ int ProcessLists_lambda_68461e95_operator_call(TypeMatcher* matcher, Form** arEq
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_68461e95_operator_call
 
@@ -7996,7 +8001,7 @@ int ProcessLists_lambda_17872bff_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_17872bff_operator_call
 
@@ -8089,7 +8094,7 @@ int ProcessLists_lambda_d8d3e44b_operator_call(ReferralContext* context, Referra
     *abRemove = result;
     if (result && *peffect)
         DeferredDeleter_Add_BSTempEffect((void**)peffect);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_d8d3e44b_operator_call
 
@@ -8105,14 +8110,14 @@ uint32_t ProcessLists_lambda_c12dc436_operator_call(uint64_t self, uint64_t peff
     const uint64_t callResult1 = UpdateAndRemoveFunctor_operator_call(value1, value2);
     *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(callResult1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(peffect);
     if (value5 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     DeferredDeleter_Add_BSTempEffect(peffect);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_c12dc436_operator_call
 
@@ -9382,7 +9387,7 @@ uint32_t BSTArray_ForEach_DetachTempEffectFunctor(ItemArray_BSTArray_ForEach_Det
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_DetachTempEffectFunctor
 
@@ -9901,7 +9906,7 @@ __int64 BSTArray_ForEach_PushMatchingEffectsFunctor(BSTArray<BSTempEffect*, BSTA
             ((PushFn)rPushedEffect->vtable[0x1b8 / 8])(rPushedEffect);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_PushMatchingEffectsFunctor
 
@@ -10013,7 +10018,7 @@ int BSTArray_ForEach_SuspendReferenceTempEffectFunctor(BSTArray<Unknown_Object*,
             object->Stop();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_SuspendReferenceTempEffectFunctor
 
@@ -10369,7 +10374,7 @@ uint32_t BSTArray_ForEach_CountSavedTempEffectsVisitor(Object* object, uint32_t*
         if ((*current)->unknown168())
             ++*functor;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_CountSavedTempEffectsVisitor
 
@@ -10470,7 +10475,7 @@ int BSTArray_ForEach_FinishLoadTempEffectVisitor(Array* apArg1, FinishLoadTempEf
             begin = (Slot*)((uint8_t*)begin + 8);
         } while (begin != end);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_FinishLoadTempEffectVisitor
 
@@ -12321,7 +12326,7 @@ unsigned int CountSavedTempEffectsVisitor_operator_call(Object* apThis, Arg1* ar
 	{
 	++apThis->u0;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_CountSavedTempEffectsVisitor_operator_call
 
@@ -12344,11 +12349,11 @@ extern "C" int DetachTempEffectFunctor_operator_call(uint8_t* self, Obj* apEffec
     if (apEffect != nullptr) {
         if (*self != 0) {
             apEffect->vtable->fn150(apEffect);
-            return 1;
+            return BSContainer::Continue;
         }
         TaskQueueInterface_QueueDetachTempEffect(TaskQueueInterface_pInstance);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DetachTempEffectFunctor_operator_call
 
@@ -12473,7 +12478,7 @@ uint32_t PushMatchingEffectsFunctor_operator_call(uint64_t arg1, uint64_t apEffe
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PushMatchingEffectsFunctor_operator_call
 
@@ -12502,7 +12507,7 @@ uint32_t SaveTempEffectVisitor_operator_call(uint64_t arg1, uint64_t arg2)
         const uint64_t value841 = *reinterpret_cast<const uint64_t*>(arg1);
         (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(value781, value841);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SaveTempEffectVisitor_operator_call
 
@@ -12540,7 +12545,7 @@ int SuspendReferenceTempEffectFunctor_operator_call(Closure* c, Obj* apEffect)
 {
     if (apEffect && (apEffect->GetType() == 9 || apEffect->GetType() == 10) && apEffect->id == c->target)
         apEffect->Action();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SuspendReferenceTempEffectFunctor_operator_call
 

@@ -37,6 +37,8 @@
 #include "shared/BSAnimationDBData.h"
 #include "types/ScrapHeap.h"
 #include "types/ImageSpaceEffectScalableAmbientObscuranceCS.h"
+#include "enums/BSContainer.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -2082,7 +2084,7 @@ uint32_t AddSpellFunctor_operator_call(CountingVisitor* visitor, SpellItem* apFo
             ++visitor->count;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AddSpellFunctor_operator_call
 
@@ -2321,7 +2323,7 @@ uint32_t ShowGlobalHelp_operator_call(const SettingFilter* filter, Setting* apFo
         const char* name = apForm->dispatch->GetName(apForm);
         ConsoleLog_PrintLine(console, "%s = %0.2f", name, value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ShowGlobalHelp_operator_call
 
@@ -8590,7 +8592,7 @@ struct OutputInfoStream
 void OutputInfoStream::Seek(int64_t aiNumBytes)
 {
     int64_t ulscratch;
-    int result = BSSystemFile_DoSeek(&File_uiFlags, aiNumBytes, 1, &ulscratch);
+    int result = BSSystemFile_DoSeek(&File_uiFlags, aiNumBytes, BSSystemFile::SM_CUR, &ulscratch);
     File_uiFlags = (File_uiFlags & 0x80000000) | result;
 }
 }   // namespace ns_OutputInfoStream_Seek

@@ -9,6 +9,7 @@
 #include "shared/Member28_Object.h"
 #include "BSReadWriteLock.h"
 #include "types/BSInputEventQueue.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x141b2cfe0
 namespace ns_ButtonEvent_ctor_BSInputEvent {
@@ -57,7 +58,7 @@ void BSFixedString_operator_assign(void*, void*);
 ButtonEvent* ButtonEvent_ctor_BSInputEvent(ButtonEvent* apThis, Arg1* arCopyEvent)
 {
 	IDEvent_ctor();
-	apThis->eEventType = 0;
+	apThis->eEventType = IET_BUTTON;
 	apThis->pVtable = ButtonEvent_vftable;
 	apThis->eDevice = arCopyEvent->u8;
 	apThis->eHandled = arCopyEvent->u24;
@@ -344,7 +345,7 @@ struct BSInputEventQueue {
     void BSInputEventQueue_AddButtonEvent(unsigned int a, int b, int c, float d, float e);
 };
 void BSInputEventQueue::BSInputEventQueue_AddButtonEvent(unsigned int aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs) {
-    Cmd* cmd = BSInputEventQueue_GetCachedEvent_ButtonEvent(0, pool, 0x1e);
+    Cmd* cmd = BSInputEventQueue_GetCachedEvent_ButtonEvent(IET_BUTTON, pool, 0x1e);
     if (cmd) {
         cmd->ButtonEvent_Init(aeDevice, aDeviceID, aiButtonID, afValue, afHeldDownSecs);
         BSInputEventQueue_PushOntoInputQueue(cmd);
@@ -391,7 +392,7 @@ extern "C" void BSInputEventQueue_PushOntoInputQueue(void* self, void* a2);
 
 extern "C" void BSInputEventQueue_AddMouseMoveEvent(BSInputEventQueue* self, int aDeviceID, int aiInputX, int aiInputY)
 {
-    void* result = BSInputEventQueue_GetCachedEvent_MouseMoveEvent(self, 1, (uint8_t*)self + 0xa58, 3);
+    void* result = BSInputEventQueue_GetCachedEvent_MouseMoveEvent(self, IET_MOUSE_MOVE, (uint8_t*)self + 0xa58, 3);
     if (result != nullptr) {
         MouseMoveEvent_Init(result, aDeviceID, aiInputX, aiInputY);
         BSInputEventQueue_PushOntoInputQueue(self, result);
@@ -418,7 +419,7 @@ struct BSInputEventQueue_AddCursorMoveEvent_Queue
 
 void BSInputEventQueue_AddCursorMoveEvent_Queue::BSInputEventQueue_AddCursorMoveEvent(int32_t a, int32_t b, int32_t c)
 {
-    BSInputEventQueue_AddCursorMoveEvent_Entry* entry = BSInputEventQueue_GetCachedEvent_CursorMoveEvent(2, pool, 3);
+    BSInputEventQueue_AddCursorMoveEvent_Entry* entry = BSInputEventQueue_GetCachedEvent_CursorMoveEvent(IET_CURSOR_MOVE, pool, 3);
     if (entry)
     {
         entry->CursorMoveEvent_Init(a, b, c);
@@ -442,7 +443,7 @@ void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue* owner, Item* item);
 
 void BSInputEventQueue::AddThumbstickEvent(int aDeviceID, int aeID, float afXValue, float afYValue, int aePrevDir, int aeCurrDir)
 {
-    Item* item = BSInputEventQueue_GetCachedEvent_ThumbstickEvent(this, 4, unkBD8, 6);
+    Item* item = BSInputEventQueue_GetCachedEvent_ThumbstickEvent(this, IET_THUMBSTICK, unkBD8, 6);
     if (item)
     {
         ThumbstickEvent_Init(item, aDeviceID, aeID, afXValue, afYValue, aePrevDir, aeCurrDir);
@@ -484,7 +485,7 @@ struct BSInputEventQueue {
 // Takes a free device-connect event (type 5) from the three-entry pool, fills it and queues it.
 void BSInputEventQueue::AddConnectEvent(uint32_t aeDevice, int32_t aDeviceID, bool abConnected)  // src: reasoned name
 {
-    DeviceConnectEvent* event = GetCachedEvent(5, GetConnectEvents(), 3);
+    DeviceConnectEvent* event = GetCachedEvent(IET_DEVICE_CONNECT, GetConnectEvents(), 3);
     if (event) {
         event->device = aeDevice;
         event->deviceID = aDeviceID;
@@ -538,7 +539,7 @@ void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue*, Result0*);
 
 void BSInputEventQueue::AddKinectEvent(unsigned __int64 astrEventName, unsigned __int64 astrHeard)
 {
-	Result0* kinectEvent = BSInputEventQueue_GetCachedEvent_KinectEvent(this, 6, &ke18, 3);
+	Result0* kinectEvent = BSInputEventQueue_GetCachedEvent_KinectEvent(this, IET_KINECT, &ke18, 3);
 	if (kinectEvent)
 	{
 	kinectEvent->u24 = 0;

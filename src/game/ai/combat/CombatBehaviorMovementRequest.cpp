@@ -58,6 +58,7 @@
 #include "types/CombatDelegateBase.h"
 #include "types/AutoSetCurrentCombatBehaviorThread.h"
 #include "types/CombatBehaviorAccessors.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140882380
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -1130,9 +1131,9 @@ uint32_t CombatBehaviorMovementRequest_lambda_86ccd29d_operator_call(NodeRef* a_
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_86ccd29d_operator_call
 
@@ -1160,9 +1161,9 @@ uint32_t CombatBehaviorMovementRequest_lambda_e1edc553_operator_call(NodeRef* a_
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_e1edc553_operator_call
 
@@ -1197,10 +1198,10 @@ uint32_t CombatBehaviorMovementRequest_lambda_845e2f59_operator_call(CollisionPa
 {
     if (arShape->flags & 0x80) {
         if (Handle(arShape, query->other) != (arShape->flags & 1)) {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_845e2f59_operator_call
 

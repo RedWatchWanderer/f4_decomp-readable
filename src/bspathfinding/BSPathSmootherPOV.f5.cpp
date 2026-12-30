@@ -17,6 +17,7 @@
 #include "types/Sphere.h"
 #include "types/Segment.h"
 #include "types/BSNavmesh.h"
+#include "types/BSPathSmootherPOV.h"
 
 // @f4 0x1424cf7a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -334,8 +335,8 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
     const BSPathSmootherPOVNode &parent = apNode->NodeData;
     const BSPathSmootherPOVLink &parentLink = apNode->LinkData;
     const BSPathSmootherPOV *pParentPOV = parent.pPOV;
-    bool bStartNode = pParentPOV->eType == 2;
-    bool bGoalNode = arPOV.eType == 3;
+    bool bStartNode = pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_START;
+    bool bGoalNode = arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL;
     bool bIgnoreValidator = rRequest.IgnoreValidator();
     bool bRet = true;
     if (&arPOV != pParentPOV && (bIgnoreValidator || rRayValidator.IsValidConnection(*pParentPOV, arPOV))) {
@@ -374,7 +375,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
                 entryLoc +=
                     NiPoint3(arPOV.Bound.fRadius * entryAngle.fCos, arPOV.Bound.fRadius * entryAngle.fSin, 0.0f);
                 bool bHelper =
-                    (pParentPOV->eType == 2 && arPOV.eType == 6) || (pParentPOV->eType == 7 && arPOV.eType == 3);
+                    (pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_START && arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_NAVMESH_START_EDGE_HELPER) || (pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_NAVMESH_GOAL_EDGE_HELPER && arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL);
                 bool bIgnoreLeft = bHelper && tangent.eSide == 0;
                 bool bIgnoreRight = bHelper && tangent.eSide == 1;
                 bValid = PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(&actorCast, exitLocation, entryLoc, entryLocation, bStartNode, bGoalNode,

@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "shared/BGSEquipIndex.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "enums/BackgroundColorTypes.h"
 
 template<class T> class NiPointer {
     T *m_pObject;
@@ -418,7 +419,7 @@ VatsMenuObj::VatsMenuObj(Movie &arMovie)
     AddShaderObject(ShaderFXObjectsA, &FourLeafInstance);
     AddFunction(*this, &VatsMenuObj::OnCritAnimationComplete, BSFixedStringCS("OnCritAnimationComplete"), ApplyCriticalInstance);
     AddFunction(*this, &VatsMenuObj::OnCritAnimationComplete, BSFixedStringCS("OnCritAnimationComplete"), FourLeafInstance);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&ResistancesInstance, 1, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&ResistancesInstance, GAMEPLAY_HUD_COLOR, 1.0f);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&ApplyCriticalInstance, 2, 1.0f);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&FourLeafInstance, 2, 1.0f);
     ManagedValue partDistMult(fVATSPartSelectDistanceWeight_uValue_str);

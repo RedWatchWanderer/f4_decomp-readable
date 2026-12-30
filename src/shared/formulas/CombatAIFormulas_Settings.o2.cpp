@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14065ed90
 struct MaskResponder14b5 {
@@ -57,5 +58,5 @@ uint32_t Callback::CombatAIFormulas_Settings_lambda_8070c6ed_operator_call(void*
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }

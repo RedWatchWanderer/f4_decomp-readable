@@ -37,6 +37,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/IPathSmootherRayCast.h"
 #include "types/ISmoothingRayValidator.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1424cc740
 namespace ns_BSPathSmootherPOVSearch_ctor {
@@ -3569,7 +3570,7 @@ uint32_t BSContainer_ArrayElementDeleter_BSPathSmootherPOV_operator_call(void*, 
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), apThing);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BSPathSmootherPOV_operator_call
 

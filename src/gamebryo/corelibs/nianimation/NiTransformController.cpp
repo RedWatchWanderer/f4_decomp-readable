@@ -12,6 +12,7 @@
 #include "types/NiNode.h"
 #include "types/NiInterpolator.h"
 #include "types/NiTransformData.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c26170
 namespace ns_NiTransformController_CreateClone {
@@ -774,7 +775,7 @@ void NiTransformInterpolator::SetPoseRotate(const uint32_t* words)
     m_kTransformValue_m_kRotate_m_fZ = words[3];
 
     if (m_spData != NULL)
-        NiTransformData_ReplaceRotAnim(m_spData, NULL, 0, 0);
+        NiTransformData_ReplaceRotAnim(m_spData, NULL, 0, NiAnimationKey::NOINTERP);
 }
 
 // @f4 0x141c26ca0
@@ -787,7 +788,7 @@ void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
     if (value2 == 0) {
         return;
     }
-    NiTransformData_ReplaceScaleAnim(value2, 0, 0, 0);
+    NiTransformData_ReplaceScaleAnim(value2, 0, 0, NiAnimationKey::NOINTERP);
     return;
 }
 
@@ -806,7 +807,7 @@ uint64_t NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTrans
     if (value7 == 0) {
         return static_cast<uint64_t>(value5);
     }
-    return NiTransformData_ReplacePosAnim(value7, 0, 0, 0);
+    return NiTransformData_ReplacePosAnim(value7, 0, 0, NiAnimationKey::NOINTERP);
 }
 
 // @f4 0x141c26db0

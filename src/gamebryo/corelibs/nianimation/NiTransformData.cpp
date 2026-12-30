@@ -661,7 +661,7 @@ void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTim
         int value = this->m_eRotType;
         tmp = this->m_usNumRotKeys;
         tmp2 = this->m_pkRotKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(2, value, &tmp2, &tmp, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::ROTKEY, value, &tmp2, &tmp, fStartTime, fEndTime);
         this->m_usNumRotKeys = (*(unsigned short*)&tmp);
         this->m_pkRotKeys = tmp2;
     }
@@ -670,7 +670,7 @@ void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTim
         int value2 = this->m_ePosType;
         tmp = this->m_usNumPosKeys;
         tmp2 = this->m_pkPosKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, value2, &tmp2, &tmp, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, value2, &tmp2, &tmp, fStartTime, fEndTime);
         this->m_usNumPosKeys = (*(unsigned short*)&tmp);
         this->m_pkPosKeys = tmp2;
     }
@@ -679,7 +679,7 @@ void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTim
         int value3 = this->m_eScaleType;
         tmp = this->m_usNumScaleKeys;
         tmp2 = this->m_pkScaleKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, value3, &tmp2, &tmp, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value3, &tmp2, &tmp, fStartTime, fEndTime);
         this->m_usNumScaleKeys = (*(unsigned short*)&tmp);
         this->m_pkScaleKeys = tmp2;
     }
@@ -789,7 +789,7 @@ void NiTransformData_CleanRotAnim(int64_t self,int64_t pkRotKeys,uint64_t uiRotK
 
   if (pkRotKeys != 0) {
 
-    if (eType == 4) {
+    if (eType == NiAnimationKey::EULERKEY) {
 
       NiEulerRotKey_CleanUp((uint64_t)(pkRotKeys));
 

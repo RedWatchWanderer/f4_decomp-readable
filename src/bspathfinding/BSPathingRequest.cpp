@@ -35,6 +35,8 @@
 #include "types/BSPathingRestrictions.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
+#include "enums/BSCRC32.h"
+#include "types/MovementActorAvoidanceParameters.h"
 
 // @f4 0x1424c1f50
 namespace ns_BSPathingRequest_ctor {
@@ -329,7 +331,7 @@ int BSPathingRequest_GetType()
 {
     if (icrc_BSPathingRequest == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingRequest, "BSPathingRequest", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingRequest, "BSPathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_BSPathingRequest;
 }
@@ -343,7 +345,7 @@ int BSPathingRequest_GetClassType()
 {
     if (icrc_BSPathingRequest == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingRequest, "BSPathingRequest", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingRequest, "BSPathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_BSPathingRequest;
 }
@@ -885,7 +887,7 @@ int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned 
 // src: reasoned - advances self by 0xe0 and tail-calls MovementActorAvoidanceParameters_SetActorAvoidanceType with 0
 int BSPathingRequest_SetActorAvoidanceParametersAllActors(void* self)
 {
-    return MovementActorAvoidanceParameters_SetActorAvoidanceType((char*)self + 0xe0, 0);
+    return MovementActorAvoidanceParameters_SetActorAvoidanceType((char*)self + 0xe0, MovementActorAvoidanceParameters::AVOID_ALL_ACTORS);
 }
 
 // @f4 0x1424c28d0
@@ -895,7 +897,7 @@ void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* member, int mo
 // Calls MovementActorAvoidanceParameters_SetActorAvoidanceType on the object's member at offset 0xE0 with mode 1.
 void BSPathingRequest_SetActorAvoidanceParametersNoActor(char* object)
 {
-    MovementActorAvoidanceParameters_SetActorAvoidanceType(object + 0xE0, 1);
+    MovementActorAvoidanceParameters_SetActorAvoidanceType(object + 0xE0, MovementActorAvoidanceParameters::AVOID_NO_ACTORS);
 }
 }   // namespace ns_BSPathingRequest_SetActorAvoidanceParametersNoActor
 
@@ -907,7 +909,7 @@ void MovementActorAvoidanceParameters_AddActor(void* member, uint32_t value);
 void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* object, uint32_t value)
 {
     char* member = object + 0xE0;
-    MovementActorAvoidanceParameters_SetActorAvoidanceType(member, 3);
+    MovementActorAvoidanceParameters_SetActorAvoidanceType(member, MovementActorAvoidanceParameters::IGNORE_SELECTED);
     MovementActorAvoidanceParameters_AddActor(member, value);
 }
 
@@ -2770,7 +2772,7 @@ void init_autoRegisterBSPathingRequest()
 {
     if (icrc_BSPathingRequest == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingRequest, "BSPathingRequest", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingRequest, "BSPathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_BSPathingRequest(autoRegisterBSPathingRequest, icrc_BSPathingRequest);
     atexit_atonexit(atexit_autoRegisterBSPathingRequest);

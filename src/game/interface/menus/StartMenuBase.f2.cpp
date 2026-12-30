@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "enums/HUDColorTypes.h"
 
 // @f4 0x140bbd520
 // Main menu set-up: loads the "MainMenu" movie, reads its data version, sizes the black loading
@@ -289,7 +290,7 @@ void MainMenu::StartMenuBase_InitializeMovie()
     BSGFxObject_make_unique_ptr_Value_19(&messageOfTheDay, &menuObj, "MessageOfTheDay_mc");
     clips.PushBack(messageOfTheDay);
 
-    GameMenuBase_SetUpButtonBar(this, buttonHintBar.bar, "ButtonHintBar_mc", 3);
+    GameMenuBase_SetUpButtonBar(this, buttonHintBar.bar, "ButtonHintBar_mc", PLAYER_SET_COLOR);
     OnMenuReady();
     Scaleform_GFx_Value_ObjectInterface_Invoke(menuObj.objectInterface, menuObj.data.object, 0, "InitMenu", 0, 0, menuObj.IsDisplayObject());
     ReleaseValue(&dataVersionVal);

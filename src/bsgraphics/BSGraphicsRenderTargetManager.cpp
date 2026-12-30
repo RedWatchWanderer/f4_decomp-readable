@@ -17,6 +17,8 @@
 #include "shared/SettingLifetime.h"
 #include "shared/SourceStruct.h"
 #include "shared/BSTListHeapAllocator.h"
+#include "enums/BSContainer.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x141d30db0
 namespace ns_BSGraphics_RenderTargetManager_ctor {
@@ -8936,7 +8938,7 @@ unsigned int BSGraphicsRenderTargetManager_lambda_c100f464_operator_call(Object*
 	{
 	Type3_8* v1 = apThis->p8;
 	apThis->p8->p0 = apHandles;
-	return 0;
+	return BSContainer::Stop;
 	}
 	}
 	}
@@ -8948,7 +8950,7 @@ unsigned int BSGraphicsRenderTargetManager_lambda_c100f464_operator_call(Object*
 	}
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSGraphicsRenderTargetManager_lambda_c100f464_operator_call
 
@@ -9036,7 +9038,7 @@ unsigned int BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call(Object*
 	{
 	Type3_8* v1 = apThis->p8;
 	apThis->p8->p0 = apHandles;
-	return 0;
+	return BSContainer::Stop;
 	}
 	}
 	}
@@ -9046,7 +9048,7 @@ unsigned int BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call(Object*
 	}
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call
 
@@ -9102,9 +9104,9 @@ int BSGraphicsRenderTargetManager_lambda_3f450685_operator_call(KeyHolder* holde
         && apHandles->unk20 == data->unk20)
     {
         *holder->out = apHandles;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSGraphicsRenderTargetManager_lambda_3f450685_operator_call
 
@@ -12612,14 +12614,14 @@ void BSGraphics_Renderer_SetRenderTarget(int64_t self,uint32_t *arShadowState,ui
   int64_t *value1;
 
   BSGraphics_CheckCurrentThread();
-  if (aeMode == 4) {
-    aeMode = 3;
+  if (aeMode == BSGraphics::SRTM_FORCE_COPY_RESTORE) {
+    aeMode = BSGraphics::SRTM_NO_CLEAR;
     value1 = *(int64_t **)
               &BSGraphics_pContext;
     ((Callback3V)(*(uint64_t *)(*value1 + 0x178)))((uint64_t)(value1), (uint64_t)(*(uint64_t *)(self + 0xa70 + (int64_t)(int)aiTarget * 0x30)), (uint64_t)(*(uint64_t *)(self + 0xa68 + (int64_t)(int)aiTarget * 0x30)));
   }
   if (((arShadowState[(uint64_t)auiIndex + 0xb] != aiTarget) ||
-      (arShadowState[(uint64_t)auiIndex + 0x17] != aeMode)) || (aeMode != 3)) {
+      (arShadowState[(uint64_t)auiIndex + 0x17] != aeMode)) || (aeMode != BSGraphics::SRTM_NO_CLEAR)) {
     arShadowState[(uint64_t)auiIndex + 0xb] = aiTarget;
     arShadowState[0x15] = 0xffffffff;
     arShadowState[(uint64_t)auiIndex + 0x17] = aeMode;

@@ -5,6 +5,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceTexture.h"
 #include "types/MemoryManager.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142897730
 namespace ns_ImageSpaceEffectBlur_ctor {
@@ -317,48 +318,48 @@ void ImageSpaceEffectFullScreenBlur_Setup(ImageSpaceEffectFullScreenBlur* effect
         ImageSpaceEffect_SetEffect(effect,0,*shader,pass,2);
         effect->passes.SetAt(0,pass);
     }
-    ImageSpaceEffect_SetEffectInputs(effect,0,1,1);
+    ImageSpaceEffect_SetEffectInputs(effect,0,1,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     effect->passes.SetAt(1,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,1,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,1,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,1,*apManager->pEffectList_m_pBase[23],0,2);
     effect->passes.SetAt(2,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,2,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,2,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,2,*apManager->pEffectList_m_pBase[24],0,2);
     effect->passes.SetAt(3,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,3,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,3,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,3,*apManager->pEffectList_m_pBase[25],0,2);
     effect->passes.SetAt(4,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,4,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,4,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,4,*apManager->pEffectList_m_pBase[26],0,2);
     effect->passes.SetAt(5,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,5,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,5,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,5,*apManager->pEffectList_m_pBase[27],0,2);
     effect->passes.SetAt(6,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,6,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,6,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,6,*apManager->pEffectList_m_pBase[28],0,2);
     effect->passes.SetAt(7,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,7,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,7,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,7,*apManager->pEffectList_m_pBase[29],0,2);
     effect->passes.SetAt(10,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,10,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,10,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,10,*apManager->pEffectList_m_pBase[47],0,2);
     effect->passes.SetAt(11,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,11,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,11,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,11,*apManager->pEffectList_m_pBase[48],0,2);
     effect->passes.SetAt(12,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,12,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,12,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,12,*apManager->pEffectList_m_pBase[49],0,2);
     effect->passes.SetAt(13,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,13,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,13,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,13,*apManager->pEffectList_m_pBase[50],0,2);
     effect->passes.SetAt(14,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,14,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,14,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,14,*apManager->pEffectList_m_pBase[51],0,2);
     effect->passes.SetAt(15,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,15,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,15,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,15,*apManager->pEffectList_m_pBase[52],0,2);
     effect->passes.SetAt(16,0);
-    ImageSpaceEffect_SetEffectInputs_2(effect,16,2,3,0,0);
+    ImageSpaceEffect_SetEffectInputs_2(effect,16,2,3,BSGraphics::TEXTURE_FILTER_MODE_NEAREST,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect,16,*apManager->pEffectList_m_pBase[53],0,2);
     {
         ShaderPass* pass=NewShaderPass();
@@ -369,10 +370,10 @@ void ImageSpaceEffectFullScreenBlur_Setup(ImageSpaceEffectFullScreenBlur* effect
         ImageSpaceEffect_SetEffect(effect,8,*shader,pass,0);
         effect->passes.SetAt(8,pass);
     }
-    ImageSpaceEffect_SetEffectInputs(effect,8,2,1);
+    ImageSpaceEffect_SetEffectInputs(effect,8,2,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     ImageSpaceEffect_SetEffect(effect,9,*apManager->pEffectList_m_pBase[72],0,0);
     effect->passes.SetAt(9,0);
-    ImageSpaceEffect_SetEffectInputs(effect,9,1,0);
+    ImageSpaceEffect_SetEffectInputs(effect,9,1,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_Setup
 

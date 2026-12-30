@@ -23,6 +23,13 @@
 #include "types/TESTopic.h"
 #include "types/BGSKeyword.h"
 #include "types/TESFollowPackageData.h"
+#include "enums/BSContainer.h"
+#include "enums/CALENDAR_MONTH.h"
+#include "enums/OBJECT_TYPE.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140717500
 namespace ns_Package_lambda_3917b636_operator_call {
@@ -221,36 +228,36 @@ TESPackage* TESPackage::CreatePackage(PTYPE aPackageType)
     FormTypeScope scope(0x70);
     TESPackage* package = 0;
     switch (aPackageType) {
-    case 15:
-    case 28: {
+    case PTYPE_DIALOGUE:
+    case PTYPE_IN_GAME_DIALOGUE: {
         void* memory = AllocateDefaultAlignedBytes(sizeof(DialoguePackage));
         package = memory ? static_cast<DialoguePackage*>(memory)->DialoguePackage_ctor() : 0;
         break;
     }
-    case 21: {
+    case PTYPE_ALARM: {
         void* memory = AllocateDefaultAlignedBytes(sizeof(AlarmPackage));
         package = memory ? static_cast<AlarmPackage*>(memory)->AlarmPackage_ctor() : 0;
         break;
     }
-    case 22: {
+    case PTYPE_FLEE: {
         void* memory = AllocateDefaultAlignedBytes(sizeof(FleePackage));
         package = memory ? static_cast<FleePackage*>(memory)->FleePackage_ctor(0, 0, 0) : 0;
         break;
     }
-    case 23: {
+    case PTYPE_TRESPASS: {
         void* memory = AllocateDefaultAlignedBytes(sizeof(TrespassPackage));
         package = memory ? static_cast<TrespassPackage*>(memory)->TrespassPackage_ctor() : 0;
         break;
     }
-    case 24: {
+    case PTYPE_SPECTATOR: {
         void* memory = AllocateDefaultAlignedBytes(sizeof(SpectatorPackage));
         package = memory ? static_cast<SpectatorPackage*>(memory)->SpectatorPackage_ctor() : 0;
         break;
     }
-    case -1:
-    case 9:
-    case 17:
-    case 45:
+    case PTYPE_NONE:
+    case PTYPE_AMBUSH:
+    case PTYPE_FIND:
+    case PTYPE_COUNT:
         break;
     default: {
         void* memory = GetMemoryManager().Allocate(sizeof(TESPackage), 0, false);
@@ -1243,7 +1250,7 @@ void TESPackage::SetPackType(int aeType) {
         }
         TESPackage_SetPackageSecondLocation(this, 0);
         break;
-    case Find: case Follow: case Escort: case UseItem: case Ambush: case 10: case 11:
+    case Find: case Follow: case Escort: case UseItem: case Ambush: case PTYPE_FLEE_NON_COMBAT: case PTYPE_CAST_MAGIC:
     case Guard: case UseWeapon:
         TESPackage_SetPackageSecondLocation(this, 0);
         break;
@@ -1292,7 +1299,7 @@ void TESPackage::SetPackType(int aeType) {
         break;
     case Eat:
         if (!pPackTarg) pPackTarg = Create<PackageTarget, 24, PackageTarget_ctor>();
-        if (!PackageTarget_GetTargType(pPackTarg)) PackageTarget_SetTargType(pPackTarg, 2);
+        if (!PackageTarget_GetTargType(pPackTarg)) PackageTarget_SetTargType(pPackTarg, PTT_TYPE);
         pPackData = Create<TESPackageData, 16, TESEatPackageData_ctor>();
         if (!pPackLoc) pPackLoc = Create<PackageLocation, 32, PackageLocation_ctor>();
         break;
@@ -2614,17 +2621,17 @@ void TESPackage::InitItemImpl()
     switch (PackData.cPackType) {
     case 9:
         if (PackData.GetPackageSpecificFlag(1))
-            pPackLoc->SetLocType(6);
+            pPackLoc->SetLocType(PLT_LINKEDREF);
         break;
     case 12:
         if (PackData.GetPackageSpecificFlag(6))
-            pPackLoc->SetLocType(6);
+            pPackLoc->SetLocType(PLT_LINKEDREF);
         break;
     case 13:
         if (!pPackLoc) {
             void* memory = operator_new(sizeof(PackageLocation));
             PackageLocation* location = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor() : 0;
-            location->SetLocType(6);
+            location->SetLocType(PLT_LINKEDREF);
             SetPackageLocation(location);
             delete location;
         }
@@ -2635,7 +2642,7 @@ void TESPackage::InitItemImpl()
                 void* memory = operator_new(sizeof(PackageTarget));
                 SetPackageTarget(memory ? static_cast<PackageTarget*>(memory)->PackageTarget_ctor() : 0);
             }
-            pPackTarg->SetTargType(3);
+            pPackTarg->SetTargType(PTT_LINKEDREF);
         }
         break;
     }
@@ -5293,7 +5300,7 @@ int ComparePackageSchedules(TESPackage* apPack1, TESPackage* apPack2)
 {
     int result = 0;
     if (apPack1 && apPack2) {
-        if ((apPack1->schedule.month == 0 && apPack2->schedule.month == 0) || apPack1->schedule.month == apPack2->schedule.month) {
+        if ((apPack1->schedule.month == MONTH_NONE && apPack2->schedule.month == MONTH_NONE) || apPack1->schedule.month == apPack2->schedule.month) {
             if ((apPack1->schedule.date == 0 && apPack2->schedule.date == -1) || apPack1->schedule.date == apPack2->schedule.date) {
                 if ((apPack1->schedule.dayOfWeek == -1 && apPack2->schedule.dayOfWeek == -1) || apPack1->schedule.dayOfWeek == apPack2->schedule.dayOfWeek) {
                     if (!((apPack1->schedule.hour == -1 && apPack2->schedule.hour == -1) || apPack1->schedule.hour == apPack2->schedule.hour))
@@ -5305,7 +5312,7 @@ int ComparePackageSchedules(TESPackage* apPack1, TESPackage* apPack2)
                 result = (apPack1->schedule.date != -1 && (apPack2->schedule.date == -1 || apPack1->schedule.date < apPack2->schedule.date)) ? -1 : 1;
             }
         } else {
-            result = (apPack1->schedule.month != 0 && (apPack2->schedule.month == 0 || apPack1->schedule.month < apPack2->schedule.month)) ? -1 : 1;
+            result = (apPack1->schedule.month != MONTH_NONE && (apPack2->schedule.month == MONTH_NONE || apPack1->schedule.month < apPack2->schedule.month)) ? -1 : 1;
         }
     }
     return result;
@@ -6807,7 +6814,7 @@ extern void TESPackage_CalculateProcedureType(TESPackage* record, void* context)
 // src: reasoned - invokes initialization when the cached state has the uninitialized sentinel.
 void InitializeStateIfNeeded(TESPackage* record, void* apLinkedRef)
 {
-    if (record->ePROCEDURE_TYPE == -1)
+    if (record->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_NONE)
         TESPackage_CalculateProcedureType(record, apLinkedRef);
 }
 }   // namespace ns_TESPackage_RebuildProcedureTypeIfNecessary
@@ -7099,7 +7106,7 @@ uint32_t Package_lambda_7aca7f65_operator_call(const FormTypeFilter* filter, TES
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Package_lambda_7aca7f65_operator_call
 
@@ -7111,7 +7118,7 @@ int Package_lambda_a86ae0e6_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Package_lambda_a86ae0e6_operator_call
 
@@ -7359,7 +7366,7 @@ public:
 // Returns the constant 82 for this class.
 uint32_t PackageCreator::GetFormID()
 {
-    return 82;
+    return PACK_ID;
 }
 }   // namespace ns_PackageCreator_GetFormID
 
@@ -7437,7 +7444,7 @@ public:
 // Returns the constant 47 for this class.
 uint32_t PackageCreator::GetObjectType()
 {
-    return 47;
+    return OBJECT_PACKAGE;
 }
 }   // namespace ns_PackageCreator_GetObjectType
 

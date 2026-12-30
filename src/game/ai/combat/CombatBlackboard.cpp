@@ -23,6 +23,7 @@
 #include "shared/FixedString.h"
 #include "shared/CombatBlackboardMemberBase.h"
 #include "types/CombatBlackboardFlag.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141001360
 namespace ns_CombatBlackboardMemberBase_ctor {
@@ -863,7 +864,7 @@ int CombatBlackboard_lambda_32632f4d_operator_call(ProcedureSaveContext* context
         BGSSaveGameBuffer_SaveString(*context->writer, 0, false);
         BGSSaveGameBuffer_SaveVariableSizedValue(*context->writer, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBlackboard_lambda_32632f4d_operator_call
 

@@ -5211,7 +5211,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextGrenade(const 
         return;
     }
     if (node->bFailState)
-        apThread->eStatus = 1;
+        apThread->eStatus = ::CombatBehaviorThread::FAILED;
     CombatBehaviorThread_Ascend(apThread);
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextGrenade
@@ -5238,7 +5238,7 @@ extern "C" void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool
         return;
     }
     if (self->unk38 != 0) {
-        apThread->eStatus = 1;
+        apThread->eStatus = CombatBehaviorThread::FAILED;
     }
     CombatBehaviorThread_Ascend(apThread);
 }
@@ -5448,7 +5448,7 @@ void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGrenade_Enter(cons
     *reinterpret_cast<uint32_t*>(&slot.value) = apThread->StackFrameArray_iSize - 1;
     (&apThread->ContextPtr_pThread)[0] = reinterpret_cast<uint64_t>(apThread);
     apThread->field130 = slot.value;
-    if (apThread->eStatus != 1)
+    if (apThread->eStatus != ::CombatBehaviorThread::FAILED)
         CombatBehaviorThread_Descend_uint(apThread, 0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGrenade_Enter

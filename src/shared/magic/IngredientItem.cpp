@@ -27,6 +27,8 @@
 #include "types/BGSPickupPutdownSounds.h"
 #include "types/TESIcon.h"
 #include "types/TESWeightForm.h"
+#include "enums/BSContainer.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140074fe0
 namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
@@ -50,7 +52,7 @@ int AccumulateFirstFormStatus(ObjectStatusAccumulator* context, const void* key,
     (void)key;
     if (apSetting)
         *context->result &= context->processor->ProcessFirst(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_IngredientItem_lambda_b4f61d57_operator_call
 
@@ -76,7 +78,7 @@ int AccumulateSecondFormStatus(ObjectStatusAccumulator* context, const void* key
     (void)key;
     if (apSetting)
         *context->result &= context->processor->ProcessSecond(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_IngredientItem_lambda_8070c6ed_operator_call
 
@@ -1839,7 +1841,7 @@ int32_t BSTSetBase_SetForEachShimFunctor_ItemPairSaver_operator_call(IdHalfSourc
     uint64_t value = *akKey;
     BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)(value >> 32), 0);
     BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)value, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachShimFunctor_ItemPairSaver_operator_call
 
@@ -1858,7 +1860,7 @@ int32_t ItemPairSaver_operator_call(IdCarrier* carrier, uint64_t aiVal)
 {
     BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)(aiVal >> 32), 0);
     BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)aiVal, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ItemPairSaver_operator_call
 
@@ -2388,7 +2390,7 @@ class IngredientItem;
 
 unsigned int IngredientItem_GetCastingType(const IngredientItem*)
 {
-    return 0x1u;
+    return MagicSystem::FIRE_AND_FORGET;
 }
 }   // namespace ns_IngredientItem_GetCastingType
 
@@ -2428,7 +2430,7 @@ class IngredientItem;
 
 unsigned int IngredientItem_GetChunkID(const IngredientItem*)
 {
-    return 0x54494e45u;
+    return ENIT_ID;
 }
 }   // namespace ns_IngredientItem_GetChunkID
 

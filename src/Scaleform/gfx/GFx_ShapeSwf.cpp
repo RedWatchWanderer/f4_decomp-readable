@@ -11,6 +11,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/VirtualObject.h"
 #include "shared/TableEntry.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x142318690
 extern void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -2229,7 +2230,7 @@ int SwfShapeDecoder::Scaleform_GFx_SwfShapeDecoder_ReadEdge(Edge* edge)
         edge->Ax = pen->x;
         edge->Ay = pen->y;
         edge->Curve = true;
-        return 2;
+        return Scaleform::Render::Edge_QuadTo;
     }
 
     uint32_t countField;
@@ -2307,7 +2308,7 @@ int SwfShapeDecoder::Scaleform_GFx_SwfShapeDecoder_ReadEdge(Edge* edge)
     edge->Ay = pen->y + deltaY;
     pen->x += deltaX;
     pen->y += deltaY;
-    return 1;
+    return Scaleform::Render::Edge_LineTo;
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeDecoder_ReadEdge
 

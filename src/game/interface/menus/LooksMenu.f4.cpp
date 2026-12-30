@@ -34,6 +34,9 @@
 #include "types/BGSColorForm.h"
 #include "types/BGSMessage.h"
 #include "types/UIMessage.h"
+#include "enums/HUDColorTypes.h"
+#include "enums/UserEvents.h"
+#include "types/BGSChargenUtils.h"
 
 // @f4 0x140b3c330
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
@@ -401,10 +404,10 @@ LooksMenu::LooksMenu(const UIMessage&)
     LooksMenu_uiPickedRegionMask = 0xffffffff;
     LooksMenuUtils_HairHighlit = false;
     menuFlags |= 0x8018400;
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 2);
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x13);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_BASIC_MENU_NAV);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LOOKSMENU);
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, "LooksMenu", "root1.LooksMenu_mc", 2, 0.0f);
     BSGFxObject_make_unique_ptr_Value_46(&pBracketExtents, &menuObj, "FeaturePanel_mc.Brackets_mc.BracketExtents_mc");
     shaderFXObjects.Add(pBracketExtents.get());
@@ -437,7 +440,7 @@ LooksMenu::LooksMenu(const UIMessage&)
     }
     InitializeControls();
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&filterHolder, &menuObj);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(filterHolder.get(), 2, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(filterHolder.get(), GAMEPLAY_HUD_COLOR, 1.0f);
     shaderFXObjects.Add(filterHolder.get());
     SetUpButtonBar(*filterHolder, "ButtonHintBar_mc", HUDColorTypes_0);
     BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "Looks Menu Input Layer");
@@ -1022,7 +1025,7 @@ LooksMenu::~LooksMenu() {
         Actor *pactor = LooksMenuUtils_pSwapTarget->cFormType == 0x41 ? LooksMenuUtils_pSwapTarget : 0;
         if (pactor && LooksMenuUtils_pChargenUtils[0] && LooksMenuUtils_pChargenUtils[1]) {
             BGSChargenUtils_CopyToActor(LooksMenuUtils_pChargenUtils[0], *pactor);
-            BGSChargenUtils_ChangeSex(LooksMenuUtils_pChargenUtils[0], 1);
+            BGSChargenUtils_ChangeSex(LooksMenuUtils_pChargenUtils[0], SEX_FEMALE);
             BGSChargenUtils_CopyToActor(LooksMenuUtils_pChargenUtils[1], *LooksMenuUtils_pChargenUtils[0]->pActor);
         }
     }
@@ -1085,10 +1088,10 @@ LooksMenu::~LooksMenu() {
     if (BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher)
         BSIdleInputWatcher_ResetInputTime(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher);
     if (BSTSingletonSDMBase_pinstanceS_ControlMap) {
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x13);
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 2);
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LOOKSMENU);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_BASIC_MENU_NAV);
     }
     if (MotionBlurActive)
         ImageSpaceManager_pInstance->pEffects->pMotionBlur->bDisabled = true;
@@ -2872,7 +2875,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             switch (LooksMenuUtils_EditMode) {
             case 0:
             case 1:
-                pIdle = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().GetSex() == static_cast<SEX>(0)) ? AnimationSystemUtils_GetMaleFrontBodyMenuIdle() : AnimationSystemUtils_GetFemaleFrontBodyMenuIdle();
+                pIdle = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().GetSex() == SEX_MALE) ? AnimationSystemUtils_GetMaleFrontBodyMenuIdle() : AnimationSystemUtils_GetFemaleFrontBodyMenuIdle();
                 break;
             case 3:
                 pIdle = AnimationSystemUtils_GetSurgeryMenuBodyCamStartIdle();
@@ -2904,7 +2907,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             switch (LooksMenuUtils_EditMode) {
             case 0:
             case 1:
-                pIdle = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().GetSex() == static_cast<SEX>(0)) ? AnimationSystemUtils_GetMaleToMirrorFrontIdle() : AnimationSystemUtils_GetFemaleToMirrorFrontIdle();
+                pIdle = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().GetSex() == SEX_MALE) ? AnimationSystemUtils_GetMaleToMirrorFrontIdle() : AnimationSystemUtils_GetFemaleToMirrorFrontIdle();
                 break;
             case 3:
                 pIdle = AnimationSystemUtils_GetSurgeryMenuBodyCamEndIdle();
@@ -3024,7 +3027,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         if (aParams.ArgCount > 1) {
             targetRegion = aParams.pArgs[1].GetUInt();
         }
-        if (undoType == static_cast<BGSChargenUtils::UndoType>(7)) {
+        if (undoType == ::BGSChargenUtils::UNDO_MORPHS) {
             if (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacePartCustomizationGroupIndexFromBoneRegion(uiCurrentRegionID) != 0xFFFFFFFFu) {
                 undoType = static_cast<BGSChargenUtils::UndoType>(5);
             }

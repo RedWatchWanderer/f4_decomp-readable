@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x140cd9da0
 struct Log;
@@ -21,7 +22,7 @@ void SaveGameWarning(const char* format, ...)
 {
     va_list args;
     va_start(args, format);
-    BSCoreMessage_DoWarning(6, format, &args);
+    BSCoreMessage_DoWarning(WARN_SAVELOAD, format, &args);
     if (pSaveLoadGame)
         BGSSaveLoadGame_SaveGameWarningFunction(pSaveLoadGame, format, args);
 }

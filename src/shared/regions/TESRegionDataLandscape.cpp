@@ -9,6 +9,7 @@
 #include "BSSimpleList.h"
 #include "BSFixedString.h"
 #include "shared/TESRegionData.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x14028cc70
 namespace ns_TESRegionDataLandscape_ctor {
@@ -128,7 +129,7 @@ class TESRegionDataLandscape;
 
 unsigned int TESRegionDataLandscape_GetID(const TESRegionDataLandscape*)
 {
-    return 0x5u;
+    return REGION_DATA_LANDSCAPE_ID;
 }
 }   // namespace ns_TESRegionDataLandscape_GetID
 

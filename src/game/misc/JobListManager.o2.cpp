@@ -8,6 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/PlayerCamera.h"
+#include "enums/BSJobs.h"
 
 // @f4 0x140cbe130
 extern "C" void* pPlayer_2;
@@ -251,7 +252,7 @@ extern "C" void JobListManager_BuildClothJobs(void* jobList);
 // JobListManager::FillDynamicJobList
 void JobListManager_FillDynamicJobList(void*) {
     void* job = JobListManager_pJobListA[JobListManager_DynamicJobListIndex];
-    BSJobs_JobList_InsertSyncPoint(job, 1);
+    BSJobs_JobList_InsertSyncPoint(job, BSJobs::SYNC_SIGNAL);
     {
         RunAnimationsParams params;
         params.pUnk = 0;
@@ -260,7 +261,7 @@ void JobListManager_FillDynamicJobList(void*) {
         params.pJobList = job;
         QueueDeferredCells(params);
     }
-    BSJobs_JobList_InsertSyncPoint(job, 2);
+    BSJobs_JobList_InsertSyncPoint(job, BSJobs::SYNC_SYNCHRONIZE);
     CELLJobs_BuildParticleUpdateJobList(job);
     JobListManager_BuildClothJobs(job);
 }

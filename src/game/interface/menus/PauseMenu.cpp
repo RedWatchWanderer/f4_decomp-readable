@@ -22,6 +22,11 @@
 #include "types/BSInputDeviceManager.h"
 #include "types/StartMenuBase.h"
 #include "shared/Form.h"
+#include "enums/BSContainer.h"
+#include "enums/DifficultyLevel.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents.h"
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x140b7e5c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -255,7 +260,7 @@ void PauseMenu_dtor(PauseMenu* apThis)
         sub->m0 = 0;
     }
     sub->m8 = 0;
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x15);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_PAUSEMENU);
     Rumble_AutoRumblePause_dtor(&apThis->RumbleLock);
     if (apThis->pHelpScrollDown__Myptr != 0)
     {
@@ -318,11 +323,11 @@ void PauseMenu_AdvanceMovie(PauseMenu* menu)
 {
     StartMenuBase_AdvanceMovie(menu);
     if (nsPauseMenu_QueueSurvivalForceSave) {
-        BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 2);
+        BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, BGSSaveLoadManager::QUEUED_FORCE_SAVE);
         nsPauseMenu_QueueSurvivalForceSave = 0;
     }
     if (menu->quitToMainMenu)
-        BSUIMessageData_SendUIStringMessage(InterfaceStrings_QPauseMenu(), 6, InterfaceStrings_QMainMenu());
+        BSUIMessageData_SendUIStringMessage(InterfaceStrings_QPauseMenu(), UIMT_USER_EVENT, InterfaceStrings_QMainMenu());
     if (menu->quitToDesktop) {
         uint32_t guard = QQuitToDesktop_local_static_guard;
         if (!(guard & 1)) {
@@ -330,7 +335,7 @@ void PauseMenu_AdvanceMovie(PauseMenu* menu)
             BSFixedString_ctor_char(&QQuitToDesktop_QuitToDesktopStr, "QuitToDesktop");
             atexit_atonexit(atexit_QQuitToDesktop_QuitToDesktopStr);
         }
-        BSUIMessageData_SendUIStringMessage(InterfaceStrings_QPauseMenu(), 6, &QQuitToDesktop_QuitToDesktopStr);
+        BSUIMessageData_SendUIStringMessage(InterfaceStrings_QPauseMenu(), UIMT_USER_EVENT, &QQuitToDesktop_QuitToDesktopStr);
     }
 }
 }   // namespace ns_PauseMenu_AdvanceMovie
@@ -745,7 +750,7 @@ void PauseMenu_DoSaveGame(void*, int aiSaveIndex)
 	}
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
-	UIMessageQueue_AddMessage(v1, pauseMenu, 3);
+	UIMessageQueue_AddMessage(v1, pauseMenu, UIMT_HIDE);
 }
 }   // namespace ns_PauseMenu_DoSaveGame
 
@@ -794,10 +799,10 @@ void PerformCleanShutdown(ShutdownTarget* self)
 
     if (bSaveGameOnQuitToMainMenu_uValue_str[0] != 0 && pSaveLoadManager != NULL && BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager))
     {
-        BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 0x4000);
+        BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, BGSSaveLoadManager::QUEUED_SAVE_AND_QUIT);
         void* task = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* token = InterfaceStrings_QPauseMenu();
-        UIMessageQueue_AddMessage(task, token, 3);
+        UIMessageQueue_AddMessage(task, token, UIMT_HIDE);
         StartMenuBase_QuittingToMainMenu[0] = 1;
         return;
     }
@@ -1063,7 +1068,7 @@ void SetToSurvivalConfirm(uint8_t acButtonPressed)
 {
     if (acButtonPressed == 1)
     {
-        PlayerCharacter_SetDifficultyLevel(pPlayer_2, 6, 0, acButtonPressed);
+        PlayerCharacter_SetDifficultyLevel(pPlayer_2, DIFFICULTY_TRUE_SURVIVAL, 0, acButtonPressed);
 
         LocalState local;
         BGSObjectInstance_ctor_TESForm(&local, 0, 0);
@@ -1076,7 +1081,7 @@ void SetToSurvivalConfirm(uint8_t acButtonPressed)
         nsPauseMenu_QueueSurvivalForceSave = 1;
 
         void* firstResult = InterfaceStrings_QRefreshMenu();
-        BSUIMessageData_SendUIStringMessage(InterfaceStrings_QPauseMenu(), 0, firstResult);
+        BSUIMessageData_SendUIStringMessage(InterfaceStrings_QPauseMenu(), UIMT_UPDATE, firstResult);
     }
 
     SettingT_INIPrefSettingCollection_InitCollection();
@@ -2105,7 +2110,7 @@ void ExitSurvivalModeCallback_operator_call(void* self, bool acButtonPressed)
 
         void* first = InterfaceStrings_QRefreshMenu();
         void* second = InterfaceStrings_QPauseMenu();
-        BSUIMessageData_SendUIStringMessage(second, 0, first);
+        BSUIMessageData_SendUIStringMessage(second, UIMT_UPDATE, first);
 
         Local local;
         BGSObjectInstance_ctor_TESForm(&local, 0, 0);
@@ -2151,7 +2156,7 @@ void NoExitSaveQuitConfirmCallBack_operator_call(uint64_t arg1, uint64_t acButto
         bQuitConfirmed = 1;
         const uint64_t callResult201 = InterfaceStrings_QMainMenu();
         const uint64_t callResult281 = InterfaceStrings_QPauseMenu();
-        BSUIMessageData_SendUIStringMessage(callResult281, 6, callResult201);
+        BSUIMessageData_SendUIStringMessage(callResult281, UIMT_USER_EVENT, callResult201);
     } else {
         const uint8_t value581 = bQuitConfirmed;
         bQuitConfirmed = static_cast<uint8_t>((static_cast<uint8_t>(acButtonPressed) == 1) ? 0 : static_cast<uint32_t>(value581));
@@ -2181,7 +2186,7 @@ void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned
             atexit_atonexit(atexit_QQuitToDesktop_QuitToDesktopStr);
         }
         void* result3 = InterfaceStrings_QPauseMenu();
-        BSUIMessageData_SendUIStringMessage(result3, 6, QQuitToDesktop_QuitToDesktopStr); return;
+        BSUIMessageData_SendUIStringMessage(result3, UIMT_USER_EVENT, QQuitToDesktop_QuitToDesktopStr); return;
     }
     bQuitConfirmed = (apArg2 == 1 ? 0 : bQuitConfirmed);
 }
@@ -2260,7 +2265,7 @@ int nsPauseMenu_PopulateHelpFunctor_operator_call(ListBuilder* builder, ListEntr
     if (newTopic.IsManaged()) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(newTopic.objectInterface, &newTopic, newTopic.mValue);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_nsPauseMenu_PopulateHelpFunctor_operator_call
 
@@ -2300,7 +2305,7 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 	unsigned __int64 v4 = mainMenu;
 	unsigned __int64 v5 = v4;
 	unsigned __int64 pauseMenu2 = InterfaceStrings_QPauseMenu();
-	BSUIMessageData_SendUIStringMessage(pauseMenu2, 6, v4);
+	BSUIMessageData_SendUIStringMessage(pauseMenu2, UIMT_USER_EVENT, v4);
 }
 }   // namespace ns_nsPauseMenu_UserDisengagedCallback_operator_call
 

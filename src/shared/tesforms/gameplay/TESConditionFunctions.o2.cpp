@@ -36,6 +36,7 @@
 #include "types/EquippedItemData.h"
 #include "types/BGSKeyword.h"
 #include "types/PipboyRadioController.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1404da680
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
@@ -46,7 +47,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESConditionFunctions_lambda_151a48a7_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call
 
@@ -69,7 +70,7 @@ int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, Closable21e*
     if (apAlias != NULL) {
         apAlias->close();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESConditionFunctions_lambda_2fbf3144_operator_call
 
@@ -550,7 +551,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESConditionFunctions_lambda_a3bf751a_operator_call
 
@@ -562,7 +563,7 @@ int TESConditionFunctions_lambda_b214b5ef_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESConditionFunctions_lambda_b214b5ef_operator_call
 
@@ -692,7 +693,7 @@ int TESConditionFunctions_lambda_5ccdec56_operator_call(TypeMatcher* matcher, Fo
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESConditionFunctions_lambda_5ccdec56_operator_call
 
@@ -802,7 +803,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a3bf751a(ElementA
         if (element.record->unknown01a == *functor->key)
             BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor->receiver, element);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a3bf751a
 
@@ -1010,7 +1011,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -1090,7 +1091,7 @@ int TESContainer::TESContainer_ForEachContainerObject_lambda_e89c6a3b(Context* a
         if (found < listCount)
             list->uiCount += BGSInventoryItem_SumStackCounts(entry);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_e89c6a3b
 
@@ -1149,7 +1150,7 @@ int AIProcess_ForEachEquippedItem_lambda_82386431(void* container, uint8_t aeFor
         }
         _InterlockedDecrement((long*)&lock->lockCount);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_82386431
 
@@ -2261,10 +2262,10 @@ unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, Arg1* ap
 	if ((unsigned char)v0)
 	{
 	apThis->u0 = 0x3f800000;
-	return 0;
+	return BSContainer::Stop;
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_CheckIfItemIsEquippedFunctor_operator_call
 
@@ -2375,7 +2376,7 @@ int ObjectTally::GetItemCountFunctor_operator_call_BGSInventoryItem(TrackedObjec
     ObjectArray& list = objects;
     if (list.IndexOf(key) < list.size)
         total += BGSInventoryItem_SumStackCounts(arItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GetItemCountFunctor_operator_call_BGSInventoryItem
 
@@ -2409,7 +2410,7 @@ int GetItemCountFunctor_operator_call_TESForm(Container* self, Item* apFormListF
                 *slot = apFormListForm;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GetItemCountFunctor_operator_call_TESForm
 
@@ -2432,10 +2433,10 @@ extern "C" uint32_t IsRefAtLocationFunctor_operator_call(Obj* self, Arg* apForm)
     if (apForm->unk1A == 0x6B) {
         if (BGSLocation_IsRefAtLocation(apForm, reinterpret_cast<void*>(self->unk00), 0)) {
             self->unk08 = 0x3F800000;
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_IsRefAtLocationFunctor_operator_call
 

@@ -13,6 +13,7 @@
 #include "shared/ManagedObject.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESProduceForm.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1403134f0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -456,7 +457,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int TESFlora_lambda_69724dd4_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFlora_lambda_69724dd4_operator_call
 
@@ -469,7 +470,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int TESFlora_lambda_e5be1ad4_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFlora_lambda_e5be1ad4_operator_call
 
@@ -608,7 +609,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFlora_lambda_209c9c3b_operator_call
 
@@ -620,7 +621,7 @@ int TESFlora_lambda_2f03bcbb_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFlora_lambda_2f03bcbb_operator_call
 
@@ -641,7 +642,7 @@ int TESFlora_lambda_8bacbaaf_operator_call(TypeMatcher* matcher, Form** arEquipp
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESFlora_lambda_8bacbaaf_operator_call
 

@@ -9,6 +9,8 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSStoryTeller.h"
 #include "types/MenuTopicManager.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x1403060d0
 namespace ns_BGSTalkingActivator_Activate {
@@ -100,10 +102,10 @@ bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &spactor);
         int subtype = 0x58;
-        TESTopicInfo* playerInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 0x76, pPlayer_2, apItemActivated, 0, 0, 0);
+        TESTopicInfo* playerInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, apItemActivated, 0, 0, 0);
         if (playerInfo) {
             subtype = 0x76;
-            TESTopicInfo* itemInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 0x76, apItemActivated, pPlayer_2, 0, 0, 0);
+            TESTopicInfo* itemInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, apItemActivated, pPlayer_2, 0, 0, 0);
             if (itemInfo && itemInfo->pParentTopic->pOwnerQuest->priority > playerInfo->pParentTopic->pOwnerQuest->priority)
                 subtype = 0x58;
         }

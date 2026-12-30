@@ -13,6 +13,7 @@
 #include "types/NiProperty.h"
 #include "types/NiAlphaProperty.h"
 #include "types/NiShadeProperty.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1404b16a0
 namespace ns_BGSMaterialObject_ctor {
@@ -746,7 +747,7 @@ int LocalPropertyFreeFunc::BGSMaterialObject_PropertyFreeFunc_operator_call(TESF
         pObject->m_properties.clear();
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSMaterialObject_PropertyFreeFunc_operator_call
 

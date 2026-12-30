@@ -45,6 +45,18 @@
 #include "types/MiddleHighProcessData.h"
 #include "types/HighProcessData.h"
 #include "types/CachedValues.h"
+#include "enums/BUMP_TYPE.h"
+#include "enums/COMMAND_TYPE.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/FALLOUT_BEHAVIORS.h"
+#include "enums/QUEUED_SUB_BUFFER_TYPE.h"
+#include "enums/RESET_3D_FLAGS.h"
+#include "enums/VOICE_STATE.h"
+#include "types/IMovementSelectIdle.h"
+#include "types/TESShout.h"
 
 // @f4 0x140e34a20
 namespace ns_AIProcess_High_lambda_3917b636_operator_call {
@@ -4048,7 +4060,7 @@ bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTal
                 {
                     if (Actor_IsInActiveCombat(apTalkToActor) == 0)
                     {
-                        if (Actor_ShouldSkipFallOutBehavior(apActor, 1) == 0)
+                        if (Actor_ShouldSkipFallOutBehavior(apActor, FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS) == 0)
                         {
                             if (PlayerCharacter_IsImportantConversationRunning(pPlayer_2) == 0)
                             {
@@ -4076,7 +4088,7 @@ bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTal
                                                     }
                                                     else
                                                     {
-                                                        result = Actor_RequestDetectionLevel(apActor, apTalkToActor, 3) > 0;
+                                                        result = Actor_RequestDetectionLevel(apActor, apTalkToActor, DETECTION_PRIORITY_NORMAL) > 0;
                                                     }
                                                 }
                                             }
@@ -4126,7 +4138,7 @@ extern "C" bool AIProcess_ComputeCanRespondToDialogueFromNPC(AIProcess* self, vo
                     return false;
                 }
             }
-            if (Actor_ShouldSkipFallOutBehavior(apActor, 1)) {
+            if (Actor_ShouldSkipFallOutBehavior(apActor, FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS)) {
                 return false;
             }
             void* q = self->CurrentPackage_pPackage;
@@ -4748,7 +4760,7 @@ bool AIProcess::AIProcess_CheckIfThereSomeoneTalkWith(Actor* apActor)
     if (data)
     {
         Object* object = AIProcess_GetPackageThatIsRunning_2();
-        if (object && !TESPackage_IsInterruptPackage(object) && !Actor_ShouldSkipFallOutBehavior(apActor, 1) && !apActor->IsBusy())
+        if (object && !TESPackage_IsInterruptPackage(object) && !Actor_ShouldSkipFallOutBehavior(apActor, FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS) && !apActor->IsBusy())
         {
             Manager* manager = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             uint32_t handle;
@@ -5290,7 +5302,7 @@ extern "C" void AIProcess_QueueDeathDialogue(AIProcess* self, Actor* apActor)
     uint8_t* p = self->pHigh;
     if (p != nullptr && apActor != nullptr && p[0x58a] == 0) {
         void* v = pPlayer_2;
-        AIProcess_QueueDialogueToSay(self, apActor, 3, 0x20, nullptr, v);
+        AIProcess_QueueDialogueToSay(self, apActor, DT_COMBAT, DST_COMBAT_DEATH, nullptr, v);
         self->pHigh[0x58a] = 1;
     }
 }
@@ -5875,7 +5887,7 @@ void AIProcess::SetCommandState(bool abFlag, bool abWorkshopMode, Actor* apActor
                 }
             }
             if (pHigh) {
-                pHigh->eCommandType = 0;
+                pHigh->eCommandType = COMMAND_NONE;
             }
             if (pHigh) {
                 pHigh->pCommandPackage = 0;
@@ -8797,7 +8809,7 @@ bool AIProcess::CanForceGreet(Actor* apActor)
         return false;
     }
 
-    if (!Actor_Request360LOS(apActor, pPlayer_2, 3))
+    if (!Actor_Request360LOS(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL))
         return false;
 
     SIT_SLEEP_STATE v4 = pPlayer_2->ActorState.DoGetSitSleepState();
@@ -11741,7 +11753,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
     for (uint32_t i = 0; i < deadCount; ++i)
         ReadHandleInto<Actor>(apLoadGameBuffer, process->middleHigh->deadDetectList[i]);
     ActorPackage_LoadGame(&process->middleHigh->runOncePackage, apLoadGameBuffer);
-    AIProcess_Set3DUpdateFlag(process, 1);
+    AIProcess_Set3DUpdateFlag(process, RESET_MODEL);
     ActiveEffectList_Load(&process->middleHigh->activeEffects, apLoadGameBuffer);
     ReadFormInto<MagicItem>(apLoadGameBuffer, process->middleHigh->currentPackageSpell);
     uint32_t equipCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
@@ -11934,7 +11946,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
             AITimeStamp_LoadGame(&event->time, apLoadGameBuffer);
             event->actor = GetHandle(ReadForm<TESObjectREFR>(apLoadGameBuffer));
         }
-        BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, 1, apLoadGameBuffer, false);
+        BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, QUEUED_SUB_BUFFER_CHAR_CONTROLLER, apLoadGameBuffer, false);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->high->dualCasting, 1, 1);
         const uint32_t greetings = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
         auto& queue = process->high->queueofGreetingsArray;
@@ -12184,7 +12196,7 @@ void AIProcess::StartNewPackage(Actor* apActor, TESPackage* apPack)
         bHigh = true;
         TESIdleForm* idle = *(TESIdleForm**)((char*)apPack + 0x78);
         if (idle) {
-            AIProcess_SetupSpecialIdle(this, *apActor, 0x35, idle, bHigh, nullptr);
+            AIProcess_SetupSpecialIdle(this, *apActor, DO_ACTION_IDLE, idle, bHigh, nullptr);
             AIProcess_SetBeginIdlesPlayed(this, bHigh);
         } else {
             pMiddleHigh->bIdleFlag = true;
@@ -12339,7 +12351,7 @@ void AIProcess::AIProcess_ChangePackage(Actor* apActor, TESPackage* apPack)
         TESIdleForm* pIdle = apPack->OnChange.pIdle;
         bHighProcess = true;
         if (pIdle)
-            AIProcess_SetupSpecialIdle(this, *apActor, 0x35, pIdle, true, 0);
+            AIProcess_SetupSpecialIdle(this, *apActor, DO_ACTION_IDLE, pIdle, true, 0);
     }
 
     TESTopicInfo* pInfo = TESPackage_GetOnChangeTopicInfo(apPack, apActor);
@@ -12676,7 +12688,7 @@ extern "C" uint32_t AIProcess_GetBumped(const AIProcess* self)
     }
     else
     {
-        return 0xffffffff;
+        return BUMP_TYPE_NONE;
     }
 }
 }   // namespace ns_AIProcess_GetBumped
@@ -15117,9 +15129,9 @@ void AIProcess::FinishCurrentShout(bool abSuccess)
         return;
     if (abSuccess) {
         state->pCurrentShout = 0;
-        pHigh->eCurrentShoutVariation = -1;
+        pHigh->eCurrentShoutVariation = TESShout::SHOUT_VARIATION_NONE;
         pHigh->fVoiceTimeElapsed = 0;
-        pHigh->eVoiceState = 0;
+        pHigh->eVoiceState = VOICE_NONE;
         if (!pHigh->bStopShoutAudioManually)
             return;
         BSSoundHandle_Stop(&pHigh->timer3cc);
@@ -15208,7 +15220,7 @@ extern "C" uint32_t AIProcess_GetCurrentShoutVariation(const AIProcess* self)
     }
     else
     {
-        return 0xffffffff;
+        return TESShout::SHOUT_VARIATION_NONE;
     }
 }
 }   // namespace ns_AIProcess_GetCurrentShoutVariation
@@ -18572,7 +18584,7 @@ void AIProcess::SetDesiredPathingData(IdleSelectionMovementData* arIdleSelection
         this->target->p4 = arIdleSelectionData->p4;
         this->target->p5 = arIdleSelectionData->p5;
         this->target->bPathingRequestQuickTurn = arIdleSelectionData->bRequestQuickTurn;
-        if (arIdleSelectionData->eType != -1)
+        if (arIdleSelectionData->eType != IMovementSelectIdle::MOVEMENT_IDLE_INVALID)
             MovementLargeDelta_GenerateIdleSelectionEnums(arIdleSelectionData, (uint8_t*)this->target + 0x110);
         else
             MovementLargeDelta_IdleSelectionData_Clear((uint8_t*)this->target + 0x110);
@@ -21053,7 +21065,7 @@ void AIProcess::ProcessGreetDead_High(Actor* apActor)  // src: PC_PDB_2019 0x140
         {
             if (!AIProcess_GetCurrentActionComplete(this))
             {
-                AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, 7, 85, target, nullptr, false, false, false, false);
+                AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, DT_MISCELLANEOUS, DST_MISC_CORPSE, target, nullptr, false, false, false, false);
                 AIProcess_SetCurrentActionComplete(this, true);
                 goto releaseTarget;
             }

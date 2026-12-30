@@ -38,6 +38,7 @@
 #include "types/TESConditionItem.h"
 #include "types/BGSKeyword.h"
 #include "types/QuestTargetArray.h"
+#include "enums/QUEST_OBJECTIVE_STATE.h"
 
 // @f4 0x140577150
 namespace ns_BGSQuestObjective_lambda_3917b636_operator_call {
@@ -484,7 +485,7 @@ void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t aeNewState)
     if (current && (current->IsFlag0() || current->IsFlag7()))
     {
         current->AddChange(0x20000000);
-        if (aeNewState != 1)
+        if (aeNewState != QOS_DISPLAYED)
         {
             if (aeNewState - 2 <= 3)
                 BGSQuestObjective_SetORedObjectiveStates(aeNewState);
@@ -496,9 +497,9 @@ void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t aeNewState)
         }
         if (cState == 1 && (!current->IsFlag1() || current->GetKind() == 6))
         {
-            if (aeNewState == 3)
+            if (aeNewState == QOS_COMPLETED_DISPLAYED)
                 SendHUDMessage_DisplayObjectiveComplete();
-            else if (aeNewState == 5)
+            else if (aeNewState == QOS_FAILED_DISPLAYED)
                 SendHUDMessage_DisplayObjectiveFailed();
         }
         StateChangeEvent event = { cState, static_cast<int32_t>(aeNewState), this };

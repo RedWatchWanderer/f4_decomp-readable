@@ -66,6 +66,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "Actor.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140490160
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -165,7 +166,7 @@ uint32_t Callback::TESWorldSpace_lambda_8070c6ed_operator_call(void* a_key, Item
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESWorldSpace_lambda_8070c6ed_operator_call
 
@@ -592,8 +593,8 @@ bool TESWorldSpace::FindCellInFile(TESFile* apFile, int aiX, int aiY) {
                 } else {
                     bool bGotCoord = false;
                     CHUNK_ID eChunk = apFile->GetTESChunk();
-                    while (eChunk != static_cast<CHUNK_ID>(0) && !bGotCoord) {
-                        if (eChunk == static_cast<CHUNK_ID>(0x434C4358)) {
+                    while (eChunk != NO_CHUNK && !bGotCoord) {
+                        if (eChunk == XCLC_ID) {
                             apFile->GetChunkData(&coorddata, 12);
                             bGotCoord = true;
                         }
@@ -4608,7 +4609,7 @@ uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t self,uint64_t para
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(apList),(uint64_t)(0));
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_TESWorldSpace_lambda_93906626_operator_call
 
@@ -5890,7 +5891,7 @@ int TESObjectCELL::ForEachReference(const LargeRefDataUpdateFunc* aFunc)
             BGSLargeRefData_AddOverlapDataForRef(aFunc->pData, pRef);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_LargeRefDataUpdateFunc
 
@@ -7731,7 +7732,7 @@ int BSContainer_HashMapDeleter_operator_call_NiPointer(void* a, void* b, void* a
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_NiPointer
 
@@ -7824,7 +7825,7 @@ uint32_t LinkedRefVisitor::AddMapMarkersFunctor_operator_call(LinkedRef* apForm)
 {
 	if (apForm && apForm->LinkedOwner() == owner && apForm->loaded3D)
 		apForm->loaded3D->TESObjectCELL_AddMapMarkersToList_BSTArray(argument);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_AddMapMarkersFunctor_operator_call
 
@@ -7917,7 +7918,7 @@ uint32_t LinkedRefVisitor::AddMapMarkersScrapFunctor_operator_call(LinkedRef* ap
 {
 	if (apForm && apForm->LinkedOwner() == owner && apForm->loaded3D)
 		apForm->loaded3D->TESObjectCELL_AddMapMarkersToList_BSScrapArray(argument);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_AddMapMarkersScrapFunctor_operator_call
 
@@ -8097,12 +8098,12 @@ void  TESObjectCELL_AssignPersistentRefsToCell(void* object, void* context);
 
 int PutWorldFullLODRefsInSkyFunc_operator_call(void*, CheckTarget* apForm)
 {
-    if (!apForm || apForm->kindCode != 0x4a) return 1;
+    if (!apForm || apForm->kindCode != 0x4a) return BSContainer::Continue;
     void* object = apForm->boundObject;
-    if (!object) return 1;
+    if (!object) return BSContainer::Continue;
     void* context = TESWorldSpace_GetSkyCell(apForm);
     TESObjectCELL_AssignPersistentRefsToCell(object, context);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PutWorldFullLODRefsInSkyFunc_operator_call
 

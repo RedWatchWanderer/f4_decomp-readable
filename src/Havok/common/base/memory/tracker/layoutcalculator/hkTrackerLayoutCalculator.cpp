@@ -815,22 +815,22 @@ public:
 unsigned __int64 hkTrackerLayoutCalculator::calcBasicAlignment(hkTrackerTypeTreeNode::Type type)
 {
 	switch (type) {
-	case 4:
-	case 8:
-	case 14:
+	case ::hkTrackerTypeTreeNode::TYPE_INT8:
+	case ::hkTrackerTypeTreeNode::TYPE_UINT8:
+	case ::hkTrackerTypeTreeNode::TYPE_BOOL:
 		return 1;
-	case 5:
-	case 9:
+	case ::hkTrackerTypeTreeNode::TYPE_INT16:
+	case ::hkTrackerTypeTreeNode::TYPE_UINT16:
 		return 2;
-	case 6:
-	case 10:
-	case 12:
+	case ::hkTrackerTypeTreeNode::TYPE_INT32:
+	case ::hkTrackerTypeTreeNode::TYPE_UINT32:
+	case ::hkTrackerTypeTreeNode::TYPE_FLOAT32:
 		return 4;
-	case 1:
-	case 2:
-	case 7:
-	case 11:
-	case 13:
+	case ::hkTrackerTypeTreeNode::TYPE_POINTER:
+	case ::hkTrackerTypeTreeNode::TYPE_REFERENCE:
+	case ::hkTrackerTypeTreeNode::TYPE_INT64:
+	case ::hkTrackerTypeTreeNode::TYPE_UINT64:
+	case ::hkTrackerTypeTreeNode::TYPE_FLOAT64:
 		return 8;
 	default:
 		return 0;

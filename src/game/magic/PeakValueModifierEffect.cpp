@@ -20,6 +20,7 @@
 #include "types/EffectItem.h"
 #include "types/PeakValueModifierEffect.h"
 #include "types/BGSKeyword.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c79800
 namespace ns_PeakValueModifierEffect_ctor {
@@ -1467,7 +1468,7 @@ void ValueModifierEffect_CheckTarget();
 
 void init_peakValueRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(peakValueRegistrar, 34, PeakValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(peakValueRegistrar, EffectArchetypes::PEAK_VALUE_MODIFIER, PeakValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
 }   // namespace ns_init_peakValueRegistrar
 

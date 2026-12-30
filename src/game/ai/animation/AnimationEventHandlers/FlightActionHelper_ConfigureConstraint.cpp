@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "enums/BGSBodyPartDefs.h"
 namespace BSStringPool {
 class Entry;
 }
@@ -266,7 +267,7 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
           arActor.parentCell ? TESObjectCELL_GetbhkWorld(arActor.parentCell) : 0;
       Actor *actorB =
           target->cFormType == 0x41 ? static_cast<Actor *>(target) : 0;
-      NiAVObject *attachB = actorB ? Actor_GetNodeFromBodyPart(actorB, 4) : 0;
+      NiAVObject *attachB = actorB ? Actor_GetNodeFromBodyPart(actorB, BGSBodyPartDefs::LIMB_FLY_GRAB) : 0;
       bhkNPCollisionObject *collisionB = attachB ? bhkNPCollisionObject_GetbhkNPCollisionObject(attachB) : 0;
       if (!collisionB) {
         collisionB = rootB ? bhkUtilFunctions_FindFirstCollisionObject(rootB) : 0;

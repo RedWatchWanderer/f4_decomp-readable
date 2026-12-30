@@ -24,6 +24,8 @@
 #include "types/TESObjectCELL.h"
 #include "shared/Visitor.h"
 #include "types/WorldCameraMode.h"
+#include "enums/BSContainer.h"
+#include "types/Sky.h"
 
 // @f4 0x140840b60
 namespace ns_WorldCameraMode_lambda_3917b636_operator_call {
@@ -456,8 +458,8 @@ void WorldCameraMode_DoCameraMoveTransition()
 	{
 	WorldCameraMode_pPreviousRegion = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48;
 	Sky_StoreCloudTextures(p982);
-	Sky_PerformWeatherStateOp(p982, 0);
-	Sky_SetMode(p982, 3);
+	Sky_PerformWeatherStateOp(p982, Sky::WSO_SAVE);
+	Sky_SetMode(p982, Sky::SM_FULL);
 	Result4* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 	unsigned __int64 u7382 = instance->u738;
 	if (u7382)
@@ -1594,7 +1596,7 @@ int MoveMapRefFunctor_operator_call(Mgr* self, Target* apRef)
         inner->link->Notify(inner);
         self->owner->Attach(inner, true);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_MoveMapRefFunctor_operator_call
 

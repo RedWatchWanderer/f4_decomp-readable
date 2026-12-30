@@ -34,6 +34,9 @@
 #include "types/BSInputEnableManager.h"
 #include "TESForm.h"
 #include "types/PlayerCamera.h"
+#include "enums/BSContainer.h"
+#include "enums/ENUM_LOD_MULT.h"
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x1413bfb20
 namespace ns_BGSGameBindings_lambda_3917b636_operator_call {
@@ -975,15 +978,15 @@ uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(uint64_t self, uint8_t* a
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t2 + (uint64_t)0x18), ((uint8_t*)l18), t3, 8);
             if (((*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
                 *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)apForm;
-                return 1;
+                return BSContainer::Continue;
             } else {
-                return 1;
+                return BSContainer::Continue;
             }
         } else {
-            return 1;
+            return BSContainer::Continue;
         }
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_BGSGameBindings_lambda_0f6520bf_operator_call
@@ -1063,7 +1066,7 @@ uint32_t FormCollector::BGSGameBindings_lambda_81d0e461_operator_call(TESForm* a
             *slot = apForm;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameBindings_lambda_81d0e461_operator_call
 
@@ -2646,7 +2649,7 @@ extern void* pSaveLoadManager;
 
 void GameScript_st_Game_RequestAutosave()
 {
-    static_cast<Manager*>(pSaveLoadManager)->QueueTask(1);
+    static_cast<Manager*>(pSaveLoadManager)->QueueTask(BGSSaveLoadManager::QUEUED_AUTO_SAVE);
 }
 }   // namespace ns_GameScript_st_Game_RequestAutosave
 #pragma pop_macro("F4_QUEUE_MANAGER_DECL")
@@ -2789,7 +2792,7 @@ namespace GameScript
             handle.pEntry = nullptr;
 
             BSModelDB::DBTraits::ArgsType args;
-            args.eLODFadeMult = 0;
+            args.eLODFadeMult = LOD_MULT_NONE;
             args.uiLoadLevel = 0;
             args.bPrepareAfterLoad = true;
             args.bFaceGenModel = false;
@@ -2829,7 +2832,7 @@ extern void* pSaveLoadManager;
 
 void GameScript_st_Game_RequestSave()
 {
-    static_cast<Manager*>(pSaveLoadManager)->QueueTask(2);
+    static_cast<Manager*>(pSaveLoadManager)->QueueTask(BGSSaveLoadManager::QUEUED_FORCE_SAVE);
 }
 }   // namespace ns_GameScript_st_Game_RequestSave
 #pragma pop_macro("F4_QUEUE_MANAGER_DECL")
@@ -4657,7 +4660,7 @@ uint32_t BGSGameBindings_lambda_4878ac00_operator_call(const FormTypeFilter* fil
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameBindings_lambda_4878ac00_operator_call
 
@@ -4669,7 +4672,7 @@ int BGSGameBindings_lambda_d8d26994_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameBindings_lambda_d8d26994_operator_call
 

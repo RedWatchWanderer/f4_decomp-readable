@@ -14,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401ca070
 namespace ns_BSClonePools_Update {
@@ -534,7 +535,7 @@ uint32_t Unknown_Lambda::BSClonePool_lambda_0c6397cb_operator_call(const Unknown
         pPool->kAvailable.Add(pPool->spSource->Clone(process));
         ++uiCount;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSClonePool_lambda_0c6397cb_operator_call
 

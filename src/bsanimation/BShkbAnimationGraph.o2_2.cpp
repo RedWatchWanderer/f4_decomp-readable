@@ -30,6 +30,7 @@
 #include "shared/hkbEvent.h"
 #include "types/ScrapHeap.h"
 #include "types/hkbEventPayload.h"
+#include "enums/BSAnimGraphVisit.h"
 
 // @f4 0x141643b90
 namespace ns_BSTScatterTableBase_Rehash_ClipGeneratorSaveData {
@@ -3698,7 +3699,7 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
             } while (v9 != 0);
         }
     }
-    return 1;
+    return BSAnimGraphVisit::Stop;
 }
 }   // namespace ns_SynchronizedClipNameVisitor_Visit
 

@@ -10,6 +10,7 @@
 #include <cstdint>
 #include "SEX.h"
 #include "MemoryManager.h"
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x1409c1030
 struct Object
@@ -562,7 +563,7 @@ namespace
 // src: PC_PDB_2019 0x1409c1a60
 void StartSinusoidState(unsigned int auiState, void* apSourceTransitionData, InternalInstanceData& arData)
 {
-    arData.active = 1;
+    arData.active = NVAPI_ACTIVE;
     unsigned int* p = &arData.state.id;
     *p++ = auiState;
     *p++ = 0;

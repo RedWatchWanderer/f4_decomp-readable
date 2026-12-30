@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "types/XAUDIO2FX_REVERB_I3DL2_PARAMETERS.h"
+#include "enums/XAPO_BUFFER_FLAGS.h"
 
 // @f4 0x141af40f0
 // The input/output buffer description of an audio processing object.
@@ -37,7 +38,7 @@ void MonitorAPO::Process(uint32_t auiInputParamCount, const XAPO_PROCESS_BUFFER_
                                XAPO_PROCESS_BUFFER_PARAMETERS* apOutputParams, int32_t abIsEnabled)
 {
     float current = 0.0f;
-    if (abIsEnabled && auiInputParamCount && apInputParams && apInputParams->BufferFlags == 1)
+    if (abIsEnabled && auiInputParamCount && apInputParams && apInputParams->BufferFlags == XAPO_BUFFER_VALID)
     {
         const float* samples = apInputParams->pBuffer;
         uint32_t sampleCount = apInputParams->ValidFrameCount * channelCount;

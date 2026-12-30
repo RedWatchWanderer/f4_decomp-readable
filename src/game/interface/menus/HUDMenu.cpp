@@ -61,6 +61,11 @@
 #include "types/UIMessage.h"
 #include "types/HUDModeType.h"
 #include "types/CurrentRadiationSourceCount.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
+#include "types/HUDMenu.h"
 
 // @f4 0x141278360
 namespace ns_HUDMenu_lambda_3917b636_operator_call {
@@ -156,7 +161,7 @@ uint32_t Callback::HUDMenu_lambda_8070c6ed_operator_call(void* a_key, Item* apSe
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDMenu_lambda_8070c6ed_operator_call
 
@@ -524,7 +529,7 @@ HUDMenu::~HUDMenu()
         BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = 0;
     }
     BSInputEnableManager_UnregisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &this->me0);
-    if (this->eHUDShowMenuState == 3)
+    if (this->eHUDShowMenuState == ::HUDMenu::SMS_RESHOW_ON_DESTRUCTOR)
     {
         SendHUDMessage_ShowHUD();
     }
@@ -2248,12 +2253,12 @@ void PowerArmorGeometry::PowerArmorGeometry_HidePowerArmorGeometry()
         Object* a = QPowerArmorRenderer();
         void* r = Interface3D_Renderer_GetByName(a);
         if (!r)
-            r = Interface3D_Renderer_Create(a, 6, 0.0f, 0);
+            r = Interface3D_Renderer_Create(a, UIDP_STANDARD, 0.0f, 0);
         Interface3D_Renderer_Disable(r);
         Object* b = QHUDRainRenderer();
         r = Interface3D_Renderer_GetByName(b);
         if (!r)
-            r = Interface3D_Renderer_Create(b, 6, 0.0f, 0);
+            r = Interface3D_Renderer_Create(b, UIDP_STANDARD, 0.0f, 0);
         Interface3D_Renderer_Disable(r);
     }
 }
@@ -2429,7 +2434,7 @@ static __forceinline void *GetHUDRainRenderer() {
   const BSFixedString &name = QHUDRainRenderer();
   void *pRenderer = Interface3D_Renderer_GetByName(name);
   if (!pRenderer)
-    pRenderer = Interface3D_Renderer_Create(name, 6, 0.0f, false);
+    pRenderer = Interface3D_Renderer_Create(name, UIDP_STANDARD, 0.0f, false);
   return pRenderer;
 }
 
@@ -2579,7 +2584,7 @@ struct HUDPowerArmorLowBatterWarningText
 uint32_t HUDPowerArmorLowBatterWarningText::HUDPowerArmorLowBatterWarningText_ProcessEvent(const bool* arEvent)
 {
     flag = *arEvent;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HUDPowerArmorLowBatterWarningText_ProcessEvent
 
@@ -2644,7 +2649,7 @@ bool HUDStealthMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
     if (messageType == HUDCRC32_HDT_SHOW_STEALTH_METER)
     {
         uint32_t crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, BSFixedStringCS_QString((const uint8_t*)&arHUDDataBase + 0x28), 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, BSFixedStringCS_QString((const uint8_t*)&arHUDDataBase + 0x28), BSCRC32::FORCE_CASE_NONE, 0);
 
         bool enabled = HUDComponentBase_IsWidgetDisplayEnabled(this);
         uint32_t oldCRC = LastTextCRC;
@@ -3015,7 +3020,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int HUDMenu_lambda_e804d537_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDMenu_lambda_e804d537_operator_call
 
@@ -3923,7 +3928,7 @@ int HUDMenu_lambda_b37a0710_operator_call(const EntryFilter* self, const void* c
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDMenu_lambda_b37a0710_operator_call
 
@@ -3935,7 +3940,7 @@ int HUDMenu_lambda_481cd4d1_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDMenu_lambda_481cd4d1_operator_call
 
@@ -12830,7 +12835,7 @@ void BSTValueEventSink_PipboyLightEvent_OnEventReceived();
 int BSTValueEventSink_PipboyLightEvent_ProcessEvent()
 {
     BSTValueEventSink_PipboyLightEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_PipboyLightEvent_ProcessEvent
 
@@ -12850,7 +12855,7 @@ int BSTGlobalEvent_EventSource_PowerArmorLightData_ProcessEvent(void* source, vo
         BSTSingletonSDMBase_pinstanceS_PowerArmorLightData->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PowerArmorLightData_ProcessEvent
 
@@ -12980,7 +12985,7 @@ int PowerArmorHUDUtils_MainStatusHandler_ProcessEvent(void* object, const uint32
 {
     if (arEvt == 2)
         PowerArmorHUDUtils_InitPAHUDActorValuePointers(object, arEvt);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PowerArmorHUDUtils_MainStatusHandler_ProcessEvent
 

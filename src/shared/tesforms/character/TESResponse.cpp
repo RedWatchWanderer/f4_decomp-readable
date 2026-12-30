@@ -41,6 +41,7 @@
 #include "types/BGSCameraPath.h"
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140611a00
 namespace ns_TESResponse_lambda_3917b636_operator_call {
@@ -913,7 +914,7 @@ void BGSKeyword_GetTypedKeywordByIndex(unsigned int, unsigned int);
 
 void TESResponse::GetAnimFaceArchType()
 {
-	BGSKeyword_GetTypedKeywordByIndex(0xf, FaceArchetype);
+	BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AnimFaceArchetype, FaceArchetype);
 }
 }   // namespace ns_TESResponse_GetAnimFaceArchType
 
@@ -932,7 +933,7 @@ unsigned short BGSKeyword_GetIndexForTypedKeyword(unsigned __int64, unsigned int
 
 void TESResponse::SetAnimFaceArchType(unsigned __int64 apArchetype)
 {
-	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(apArchetype, 0xf);
+	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(apArchetype, BGSKeyword::AnimFaceArchetype);
 	unsigned __int64 v0 = indexForTypedKeyword;
 	FaceArchetype = (unsigned short)v0;
 }
@@ -6726,7 +6727,7 @@ unsigned short BGSKeyword_GetIndexForTypedKeyword(unsigned __int64, unsigned int
 
 void BGSTypedKeywordValue_15_SetKeyword(Object* apThis, unsigned __int64 apKeyword)
 {
-	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(apKeyword, 0xf);
+	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(apKeyword, BGSKeyword::AnimFaceArchetype);
 	unsigned __int64 v0 = indexForTypedKeyword;
 	apThis->u0 = (unsigned short)v0;
 }

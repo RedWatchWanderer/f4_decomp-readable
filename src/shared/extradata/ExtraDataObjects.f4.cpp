@@ -5361,7 +5361,7 @@ ExtraFurnitureEntryData::ExtraFurnitureEntryData(IO_TASK_PRIORITY aePriority, co
     targetA.Push(&arRefrC);
     BSScrapArray<SubgraphIdentifier> identifierA(32);
     FurnitureQuery query = {targetA, identifierA};
-    TESDataHandler_ForEachFormOfType_lambda_a9e2bb6b(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 17, query);
+    TESDataHandler_ForEachFormOfType_lambda_a9e2bb6b(BSTSingletonSDMBase_pinstanceS_TESDataHandler, RACE_ID, query);
     if (identifierA.size) {
         void* memory = MemoryManager::Instance().Allocate(0xe0, 0, false);
         BShkbHkxDB::QueuedHandles* handles = new (memory) BShkbHkxDB::QueuedHandles(aePriority, apParent);

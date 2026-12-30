@@ -43,6 +43,8 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1412c8d80
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
@@ -567,7 +569,7 @@ int GameScript_Internal_AnimationCallbacks_ProcessEvent(AnimationCallbacks* call
         if (_InterlockedDecrement(&callback->references) == 0)
             delete callback;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_ProcessEvent
 
@@ -955,7 +957,7 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_ef3d62ce_operator_call(char* self, 
         char* value5 = *reinterpret_cast<char**>(self);
         GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog(value1, value5, value4, value3, value2);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_ef3d62ce_operator_call
 
@@ -970,7 +972,7 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_8a637895_operator_call(char* self, 
         char* value1 = *reinterpret_cast<char**>(self);
         BSTEventSource_BSAnimationGraphEvent_RegisterSink(apSource, value1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_8a637895_operator_call
 
@@ -985,7 +987,7 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_b2911cc2_operator_call(char* self, 
         char* value1 = *reinterpret_cast<char**>(self);
         BSTEventSource_BSAnimationGraphEvent_UnregisterSink(apSource, value1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_b2911cc2_operator_call
 
@@ -1010,7 +1012,7 @@ int BGSGameScriptAnimCallbackMgr_lambda_5a78c154_operator_call(Args* self, void*
         *self->m_p0 = 1;
         BSTEventSource_BSAnimationGraphEvent_RegisterSink(apSource, self->m_p8);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_5a78c154_operator_call
 
@@ -1040,7 +1042,7 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_29f1d852_operator_call(char* self, 
         out1.f18 = value5;
         BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce((value1 + 0x30), &out1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_29f1d852_operator_call
 
@@ -1061,7 +1063,7 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_ebcbc740_operator_call(char* self, 
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value4 + 0x8)));
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_ebcbc740_operator_call
 
@@ -1123,7 +1125,7 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_c20c7763_operator_call(char* self, 
         out1.f18 = value7;
         BSTScatterTableBase_ForEachImpl_lambda_29f1d852((value1 + 0x18), &out1, aspCallbacks, value1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_c20c7763_operator_call
 
@@ -2321,7 +2323,7 @@ int BSTArray_ForEach_lambda_5a78c154(ScrapArray& elements, const Captures& funct
             BSTEventSource_BSAnimationGraphEvent_RegisterSink(element, functor.argument);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_5a78c154
 
@@ -2352,7 +2354,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_8a637895(Visitor* const& functor)
         if (item)
             BSTEventSource_BSAnimationGraphEvent_RegisterSink(item, functor);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_8a637895
 
@@ -2383,7 +2385,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_b2911cc2(Visitor* const& functor)
         if (item)
             BSTEventSource_BSAnimationGraphEvent_UnregisterSink(item, functor);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_b2911cc2
 
@@ -6109,7 +6111,7 @@ uint32_t GameScript_CleanupCallbacksFunctor_operator_call(uint8_t* self, uint64_
     } else {
         *arRemove = 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_CleanupCallbacksFunctor_operator_call
 
@@ -6125,7 +6127,7 @@ int GameScript_CleanupListFunctor_operator_call(void* a, void* unused, void** as
     } else {
         *arRemove = 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_CleanupListFunctor_operator_call
 

@@ -66,6 +66,7 @@
 #include "types/ActorCause.h"
 #include "types/NonActorMagicCaster.h"
 #include "BSTArray_inst.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140fa9b50
 namespace ns_Explosion_lambda_3917b636_operator_call {
@@ -154,7 +155,7 @@ uint32_t Callback::Explosion_lambda_8070c6ed_operator_call(void* a_key, Item* ap
     if (apSetting) {
         *result &= checker->Unk04(apSetting);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Explosion_lambda_8070c6ed_operator_call
 
@@ -2593,7 +2594,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Explosion_lambda_675214b8_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Explosion_lambda_675214b8_operator_call
 
@@ -3878,7 +3879,7 @@ uint32_t Explosion_lambda_78e2b824_operator_call(void*, void* arHandle)
     if (BSSoundHandle_IsValid(arHandle) != 0) {
         BSSoundHandle_Stop(arHandle);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Explosion_lambda_78e2b824_operator_call
 
@@ -3892,7 +3893,7 @@ uint32_t Explosion_lambda_78e2b824_helper_func_cdecl(void* arHandle)
     if (BSSoundHandle_IsValid(arHandle) != 0) {
         BSSoundHandle_Stop(arHandle);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Explosion_lambda_78e2b824_helper_func_cdecl
 
@@ -3927,7 +3928,7 @@ extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(void** self, void* a
         uint64_t duration = BSSoundHandle_GetDuration(arHandle);
         *static_cast<uint64_t*>(*self) = duration;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Explosion_lambda_6e39fe28_operator_call
 
@@ -4130,7 +4131,7 @@ int Explosion_lambda_17004079_operator_call(TypeMatcher* matcher, Form** arEquip
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Explosion_lambda_17004079_operator_call
 
@@ -4142,7 +4143,7 @@ int Explosion_lambda_6c9791ba_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Explosion_lambda_6c9791ba_operator_call
 
@@ -4622,7 +4623,7 @@ uint32_t BSTArray_ForEach_lambda_6e39fe28(SmallArray* items, uint64_t** functor)
             **functor = item.BSSoundHandle_GetDuration();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6e39fe28
 
@@ -4677,7 +4678,7 @@ int BSTArray_ForEach_lambda_78e2b824(SmallArray* self)
         if (BSSoundHandle_IsValid(it))
             BSSoundHandle_Stop(it);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_78e2b824
 

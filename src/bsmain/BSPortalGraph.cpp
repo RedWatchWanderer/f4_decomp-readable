@@ -32,6 +32,7 @@
 #include "types/NiNode.h"
 #include "types/BSPortal.h"
 #include "types/BSOcclusionShape.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141cbbd80
 namespace ns_BSPortalGraphEntry_dtor {
@@ -2378,7 +2379,7 @@ void BSCompoundFrustum_Free(void*);
 uint32_t DoClearVisibilityMap_operator_call(void*, void*, void* apItem)
 {
     BSCompoundFrustum_Free(apItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DoClearVisibilityMap_operator_call
 

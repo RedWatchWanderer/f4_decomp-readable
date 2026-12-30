@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/LevelUpMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "types/InputEvent.h"
 
 // @f4 0x140b38cd0
 // src: PDB 1.10.155 ButtonEvent
@@ -126,7 +127,7 @@ heldBranch:
 assignSource:
     BSFixedString_operator_assign(&strCurrZoomDirection, source);
 setHandled:
-    apEvent->eHandled = 2;
+    apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
 baseHandle:
     if (IMenu_ShouldHandleEvent(this, apEvent))
         IMenu_HandleEvent(this, apEvent);

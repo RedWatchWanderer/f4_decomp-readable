@@ -8,6 +8,7 @@
 #include "shared/PolymorphicObject.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x14006c380
 namespace ns_EffectArchetypes_GetArchetypeName {
@@ -351,7 +352,7 @@ uint32_t EffectArchetypes::MainStatusHandler::ProcessEvent(
 {
     if (arEvt->stage == 1)
         EffectArchetypes_InitArchetypeActorValuePointers(this, arEvt, apSrc);
-    return 0;
+    return Continue;
 }
 }   // namespace ns_EffectArchetypes_MainStatusHandler_ProcessEvent
 

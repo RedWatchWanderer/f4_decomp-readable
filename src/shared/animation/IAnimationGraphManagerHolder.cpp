@@ -27,6 +27,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSAnimationGraphChannel.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14081cd10
 namespace ns_IAnimationGraphManagerHolder_lambda_3917b636_operator_call {
@@ -1875,7 +1876,7 @@ int IAnimationGraphManagerHolder_lambda_181c3e48_operator_call(Wrapper* self, vo
     Target* t = self->target;
     t->Begin();
     t->Apply(arspAnimationGraph);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_lambda_181c3e48_operator_call
 
@@ -3470,7 +3471,7 @@ uint32_t TargetCheck::AnimationSystemUtils_SetGraphVariableFunctor_float_operato
     if (current) {
         found = BShkbAnimationGraph_SetVariableImpl_float(current, this, range) || found;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_float_operator_call
 
@@ -3494,7 +3495,7 @@ uint32_t AnimationSystemUtils_SetGraphVariableFunctor_NiPoint3_operator_call(Acc
     if (*aspGraph) {
         visitor->any = BShkbAnimationGraph_SetVariableImpl_NiPoint3(*aspGraph, visitor, visitor->result) || visitor->any;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_NiPoint3_operator_call
 
@@ -3517,7 +3518,7 @@ int AnimationSystemUtils_SetGraphVariableFunctor_NiQuaternion_operator_call(Work
 {
     if (*aspGraph)
         item->flag18 = BShkbAnimationGraph_SetVariableImpl_NiQuaternion(*aspGraph, item, &item->unk08) || item->flag18;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_NiQuaternion_operator_call
 
@@ -3540,7 +3541,7 @@ uint32_t AnimationEventVisitor::AnimationSystemUtils_SetGraphVariableFunctor_boo
 {
     if (aspGraph)
         handled = BShkbAnimationGraph_SetVariableImpl_bool(aspGraph, eventName, immediate) || handled;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_bool_operator_call
 

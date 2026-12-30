@@ -18,6 +18,10 @@
 #include "shared/TESCondition.h"
 #include "types/TESConditionItem.h"
 #include "Actor.h"
+#include "enums/BSContainer.h"
+#include "enums/OBJECT_TYPE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140306cf0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -677,11 +681,11 @@ extern "C" void BGSTerminal_Show(BGSTerminal* self, TESObjectREFR* arg)
         void* out;
         void* result = TESObjectREFR_GetHandle(arg, &out);
         void* mgr = InterfaceStrings_QTerminalMenu();
-        SendUIRefHandleMessage(mgr, 1, result);
+        SendUIRefHandleMessage(mgr, UIMT_SHOW, result);
         return;
     }
     void* mgr = InterfaceStrings_QTerminalMenu();
-    SendUITESFormMessage(mgr, 1, self);
+    SendUITESFormMessage(mgr, UIMT_SHOW, self);
 }
 }   // namespace ns_BGSTerminal_Show
 
@@ -930,7 +934,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
     bool result = true;
     REFR_LOCK* entry = TESObjectREFR_GetLock(apItemActivated);
     ExtraLock* holder = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
-    uint32_t eUseItem = 0;
+    uint32_t eUseItem = POTYPE_NONE;
     bool isPlayer = apActionRef == TESObjectREFR_pPlayerRefr;
 
     if (apActionRef->flags134 & 0xc0000)
@@ -1086,7 +1090,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSTerminal_lambda_73e30e54_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_73e30e54_operator_call
 
@@ -1099,7 +1103,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSTerminal_lambda_a0639c8d_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_a0639c8d_operator_call
 
@@ -1148,7 +1152,7 @@ void TESCondition_InitItem(Member* member, Item* item);
 int BGSTerminal_lambda_e5e91d2c_operator_call(Item* const* item, Holder* arItem)
 {
     TESCondition_InitItem(&arItem->member, *item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_e5e91d2c_operator_call
 
@@ -1173,7 +1177,7 @@ uint64_t BGSTerminal_lambda_9ea1470d_operator_call(uint64_t *self,int64_t arItem
 finish:
   TESCondition_InitItem((uint64_t)(arItem + 0x18),(uint64_t)(*self));
   *(int *)self[2] = *(int *)self[2] + 1;
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_9ea1470d_operator_call
 
@@ -1286,7 +1290,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_328fe0ad_operator_call
 
@@ -1298,7 +1302,7 @@ int BGSTerminal_lambda_e7104359_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_e7104359_operator_call
 
@@ -1319,7 +1323,7 @@ int BGSTerminal_lambda_9849c5b5_operator_call(TypeMatcher* matcher, Form** arEqu
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_9849c5b5_operator_call
 
@@ -1440,7 +1444,7 @@ uint32_t BSTArray_ForEach_lambda_9ea1470d(BGSTerminal_MenuItemArray& aItems, Men
         item->conditions.InitItem(functor.owner);
         ++*functor.count;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9ea1470d
 
@@ -1473,7 +1477,7 @@ uint32_t BSTArray_ForEach_lambda_e5e91d2c(ElementArray* array, void* const* func
     }
     for (Element* element = first; element != last; ++element)
         TESCondition_InitItem(element->unknown008, *functor);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e5e91d2c
 
@@ -2478,7 +2482,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<BGSTerminal, 55, 116, 3>::GetObjectType() const
 {
-    return 116;
+    return OBJECT_TERMINAL;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectType
 

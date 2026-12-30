@@ -24,6 +24,7 @@
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "BSFixedString.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406fdc50
 namespace ns_BGSProcedureSay_lambda_3917b636_operator_call {
@@ -284,7 +285,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureSay_lambda_0ca4d36f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSay_lambda_0ca4d36f_operator_call
 
@@ -297,7 +298,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureSay_lambda_ff79dc25_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSay_lambda_ff79dc25_operator_call
 
@@ -501,7 +502,7 @@ int BGSProcedureSay_lambda_b03f5823_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSay_lambda_b03f5823_operator_call
 
@@ -513,7 +514,7 @@ int BGSProcedureSay_lambda_5894083a_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSay_lambda_5894083a_operator_call
 
@@ -534,7 +535,7 @@ int BGSProcedureSay_lambda_f4a57777_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureSay_lambda_f4a57777_operator_call
 

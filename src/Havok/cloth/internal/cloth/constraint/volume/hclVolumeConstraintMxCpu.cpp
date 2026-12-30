@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include "shared/hclConstraintSet.h"
 #include "types/hclClothInstance.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f91200
 struct Mat4 {
@@ -45,7 +46,7 @@ struct hkArrayBase {
 
 class __declspec(novtable) hclVolumeConstraint {
 public:
-    hclVolumeConstraint() { hclConstraintSet_ctor_hclConstraintSetType(this, 0x11); }
+    hclVolumeConstraint() { hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_VOLUME_MX); }
     virtual void vfn0() {}
     char unk8[0x18];
 };

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f79880
 namespace ns_hclBendLinkConstraintSet_ctor {
@@ -43,7 +44,7 @@ public:
 // Constructs the set: base set of type 3, then an empty link array.
 hclBendLinkConstraintSet* hclBendLinkConstraintSet::hclBendLinkConstraintSet_ctor()
 {
-    hclConstraintSet_ctor_hclConstraintSetType(this, 3);
+    hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_BEND_LINK);
     vtable = hclBendLinkConstraintSet_vftable;
     links.Init();
     return this;

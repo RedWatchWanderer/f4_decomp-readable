@@ -25,6 +25,7 @@
 #include "MemoryManager.h"
 #include "BSTEventSink.h"
 #include "types/HUDSubtitleDisplayData.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140ad5aa0
 extern "C" void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* self, int a, float b);
@@ -2739,7 +2740,7 @@ void BSTValueEventSink_HUDSubtitleDisplayEvent_OnEventReceived();
 int BSTValueEventSink_HUDSubtitleDisplayEvent_ProcessEvent()
 {
     BSTValueEventSink_HUDSubtitleDisplayEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_HUDSubtitleDisplayEvent_ProcessEvent
 
@@ -2811,7 +2812,7 @@ uint32_t BSTValueEventSource_ShowingLongSubtitleEvent_ProcessEvent(BSTValueEvent
     } else {
         ValueEventReceiver<ShowingLongSubtitleEvent>::Send(requester, BSTValueEvent<ShowingLongSubtitleEvent>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ShowingLongSubtitleEvent_ProcessEvent
 
@@ -2883,7 +2884,7 @@ uint32_t BSTValueEventSource_ShowingWideSubtitleEvent_ProcessEvent(BSTValueEvent
     } else {
         ValueEventReceiver<ShowingWideSubtitleEvent>::Send(requester, BSTValueEvent<ShowingWideSubtitleEvent>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ShowingWideSubtitleEvent_ProcessEvent
 

@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "shared/EffectSetting.h"
 #include "types/EffectItem.h"
+#include "enums/MagicSystem.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
 public:
@@ -306,7 +307,7 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
   MagicItem *pSpell = pCurrentSpell;
   if (!pSpell)
     return 0;
-  EffectItem *pEffect = MagicItem_GetCostliestEffect(pSpell, 2, false);
+  EffectItem *pEffect = MagicItem_GetCostliestEffect(pSpell, MagicSystem::AIMED, false);
   EffectSetting *pSetting = MagicItem_GetAVEffect(pSpell);
   BGSProjectile *pProjectile = pSetting ? EffectSetting_GetProjectile(pSetting, GetIsDualCasting()) : 0;
   if (pEffect && pProjectile) {

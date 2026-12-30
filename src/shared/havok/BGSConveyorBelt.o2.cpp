@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/BSVisit.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 
 // @f4 0x140057570
@@ -134,10 +135,10 @@ unsigned BGSConveyorBelt_lambda_fc2cdbda_operator_call(const ConveyorVisitor *se
     else
       self->belt->SetSurfaceVelocity(*world, *apColObj, 0);
     self->result = same ? kAlreadySet : kReady;
-    return 0;
+    return BSVisit::Continue;
   }
   self->result = kNoWorld;
-  return 0;
+  return BSVisit::Continue;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_fc2cdbda_operator_call
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

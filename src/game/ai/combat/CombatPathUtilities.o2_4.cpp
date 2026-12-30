@@ -19,6 +19,7 @@
 #include "types/CombatPathDestinationFollowActor.h"
 #include "types/CombatPathRequestWeightedMultiGoal.h"
 #include "types/CombatPathDestinationRefs.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x141227a10
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
@@ -7133,7 +7134,7 @@ void* NavmeshSearch::CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolic
     {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
         uint32_t hash = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathingSearchPolicyStandard", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = hash;
     }
     if (CombatPathingSearchPolicyStandard_GetClassType_uiclassType == typeId && this != NULL)
@@ -7168,7 +7169,7 @@ void* NavmeshSearch::CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolic
     {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
         uint32_t hash = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathingSearchPolicyStandard", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = hash;
     }
     if (CombatPathingSearchPolicyStandard_GetClassType_uiclassType == typeId && this != NULL)

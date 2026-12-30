@@ -50,6 +50,10 @@
 #include "types/NiDefaultAVObjectPalette.h"
 #include "types/IRendererResourceManager.h"
 #include "shared/BSTSmallIndexScatterTableUtil.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/BSResource.h"
+#include "enums/BSTextureStreamer.h"
 
 // @f4 0x141caeb30
 struct TargetStruct
@@ -2053,7 +2057,7 @@ __int64 BSTextureStreamer_lambda_b4ccce7b_operator_call(PagerRemoveContext* self
 {
     if (BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer((BPTree*)((char*)self->pager + 0x999f8), self->cursor, arID))
         BSBTreeFile_BPTree_CursorRemoveAt_BSTextureStreamer((BPTree*)((char*)self->pager + 0x999f8), self->cursor, self->desc);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTextureStreamer_lambda_b4ccce7b_operator_call
 
@@ -4877,13 +4881,13 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_b4ccce7b_operator_call(uin
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
     const uint64_t callResult1 = BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer((value2 + 0x999f8), value3, akKey);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
     BSBTreeFile_BPTree_CursorRemoveAt_BSTextureStreamer((value5 + 0x999f8), value7, value6);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_b4ccce7b_operator_call
 
@@ -8716,7 +8720,7 @@ void Manager::DecompressStreamedLoad(TextureRequest *apReq) {
     stream.uiLastChunk = apReq->usLastDesiredChunk;
     plst.pBuffer = apReq->pInputBuffer;
     MemoryContextScope loadContext(0x2a);
-    if (apReq->eType == 1)
+    if (apReq->eType == ::BSTextureStreamer::TRT_ARRAY_LOAD)
       LoadStreamedSliceNoThrow(IRendererResourceManager_pInstance, apReq->spTexture, &stream,
                                        apReq->uiMinLODOrSlice);
     else
@@ -10916,7 +10920,7 @@ extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_Cancel(void* a, void* b,
 extern "C" void BSTextureStreamer_Manager_PostLoadChunks(void* rcx, void* arHandle, NiTexture* apTexture, uint32_t aeResult)
 {
     void* p = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-    if (aeResult == 0) {
+    if (aeResult == BSResource::EC_NONE) {
         void* local_r8 = apTexture;
         BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_b91db845(p, arHandle, &local_r8, aeResult);
         return;
@@ -10963,7 +10967,7 @@ int BSTextureStreamer_Manager_ProcessEvent_Archive2(ResourceRepository* reposito
     scope.Enter(reinterpret_cast<CriticalSection*>(base + lockOffset));
     BSTextureIndex_Index_OnClearRegistry(reinterpret_cast<PendingResources*>(base + pendingResourcesOffset));
     scope.Leave();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTextureStreamer_Manager_ProcessEvent_ClearRegistryEvent
 
@@ -11040,7 +11044,7 @@ uint32_t Manager::BSTextureStreamer_Manager_ProcessEvent_NameFoundEvent(const Na
         BSTScatterTableBase_SetAtIfNotPresentImpl_BSResource(&resourceTable, key, key);
         scope.Leave();
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTextureStreamer_Manager_ProcessEvent_NameFoundEvent
 

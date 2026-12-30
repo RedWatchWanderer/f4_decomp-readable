@@ -21,6 +21,7 @@
 #include "BSFixedString.h"
 #include "SEX.h"
 #include "BSSoundHandle.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140667cf0
 namespace ns_BSFaceGenAnimationData_lambda_3917b636_operator_call {
@@ -884,7 +885,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BSFaceGenAnimationData_lambda_7e4e145a_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenAnimationData_lambda_7e4e145a_operator_call
 
@@ -1067,7 +1068,7 @@ struct OwnerRoot {
 // src: reasoned name -- forwards an item to the array held by a nested owner.
 int AppendViaOwner(OwnerRoot* root, const AppendedItem* arEquippedItem) {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(root->holder->array, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenAnimationData_lambda_0aceac51_operator_call
 
@@ -1088,7 +1089,7 @@ int BSFaceGenAnimationData_lambda_3cef1b28_operator_call(TypeMatcher* matcher, F
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenAnimationData_lambda_3cef1b28_operator_call
 

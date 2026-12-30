@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include "types/BGSWorldLocation.h"
 #include "types/CombatController.h"
+#include "enums/ACQUIRE_RESULT.h"
 
 // @f4 0x1410cff60
 namespace ns_CombatBehaviorAcquireFurniture_Update {
@@ -776,13 +777,13 @@ int SearchData::CombatBehaviorFindObject_SearchData_CheckLocation(const BGSWorld
     if ((afDistanceSquared > fMinRange * fMinRange
             && CombatUtilities_CalculateDistanceSquared_BGSWorldLocation(TargetWorldLocation, arWorldLocation) < fRange * fRange)
         || CombatUtilities_CheckLocationBetween(TargetWorldLocation.Point, AttackerWorldLocation.Point, arWorldLocation.Point)) {
-        return 6;
+        return ACQUIRE_RESULT_TARGET_NEARBY;
     }
     if (!CombatController_CheckMovement_BGSWorldLocation(pCombatController, arWorldLocation, 0.0f)) {
-        return 7;
+        return ACQUIRE_RESULT_CANT_MOVE;
     }
     if (!BSTSingletonSDMBase_pinstanceS_CombatPositionMap->CombatPositionMap_CheckPosition(pAttacker, arWorldLocation.Point)) {
-        return 8;
+        return ACQUIRE_RESULT_RESERVED;
     }
     float fTime = sqrtf(afDistanceSquared) / fAttackerSpeed;
     LocalCombatThreatMap* pThreatMap = BSTSingletonSDMBase_pinstanceS_CombatThreatMap;

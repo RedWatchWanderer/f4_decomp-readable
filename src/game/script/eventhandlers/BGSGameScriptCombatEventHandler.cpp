@@ -51,6 +51,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/TESHitEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1412ea370
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
@@ -4046,7 +4047,7 @@ extern "C" int BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call(BGS
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call
 
@@ -4633,7 +4634,7 @@ extern "C" int BGSGameScriptCombatEventHandler_lambda_0468405c_operator_call(Cls
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_0468405c_operator_call
 
@@ -5314,12 +5315,12 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call(uint64_t 
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspRegisteredObj);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = BSScript_Object_GetHandle(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (callResult1 != value3) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t callResult2 = BSFixedString_QLength(value4);
@@ -5328,19 +5329,19 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call(uint64_t 
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult3 = GameScript_OutputEventRegistrationToLog(value8, reinterpret_cast<uintptr_t>(str_radiation), value7, aspRegisteredObj, value6);
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(aspRegisteredObj);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t callResult3 = BSScript_IsTypeOrParentType(value7, value6);
     if (static_cast<uint8_t>(callResult3) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self);
     GameScript_OutputEventRegistrationToLog(value11, reinterpret_cast<uintptr_t>(str_radiation), value10, aspRegisteredObj, value9);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call
 
@@ -5705,7 +5706,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call(char* sel
         out1.f20 = value7;
         BSTScatterTableBase_ForEachImpl_lambda_e7abf569((value1 + 0x10), &out1, value3, value1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call
 
@@ -5740,7 +5741,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call(char* sel
         out1.f20 = value7;
         BSTScatterTableBase_ForEachImpl_lambda_0468405c((value1 + 0x10), &out1, value3, value1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call
 
@@ -5805,7 +5806,7 @@ int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg
         tmp2 = &tmp;
         BSTScatterTableBase_ForEachImpl_lambda_469a9070(&value->m10, &tmp2, value3, value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call
 
@@ -6295,7 +6296,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_75e24f64_operator_call(char* sel
         bool value6 = value5 == 0;
         *arRemove = value6;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_75e24f64_operator_call
 
@@ -6632,7 +6633,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_8c136361_operator_call(TableKey*
         (*apList)->table.Remove(*key);
         *arbRemove = (*apList)->table.IsEmpty();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_8c136361_operator_call
 
@@ -6691,7 +6692,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_b609bfa1_operator_call(TableKey*
         (*apList)->table.Remove(*key);
         *arbRemove = (*apList)->table.IsEmpty();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_b609bfa1_operator_call
 
@@ -6746,7 +6747,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_9b64f462_operator_call(const Reg
         const uint32_t usedCount = table.capacity - table.freeCount;
         *empty = usedCount == 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_9b64f462_operator_call
 
@@ -6791,7 +6792,7 @@ uint32_t HandleSearch::BGSGameScriptCombatEventHandler_lambda_0435c71e_operator_
 		(*aspList)->m_set.BSTScatterTableBase_ConditionalRemoveImpl_lambda_9be39663(&handle);
 		*arRemove = (*aspList)->m_set.empty();
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_0435c71e_operator_call
 
@@ -6842,7 +6843,7 @@ uint32_t HandleSearch::BGSGameScriptCombatEventHandler_lambda_f8aa3e0c_operator_
 		(*aspList)->m_set.BSTScatterTableBase_ConditionalRemoveImpl_lambda_75e24f64(&handle);
 		*arRemove = (*aspList)->m_set.empty();
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_f8aa3e0c_operator_call
 
@@ -6859,7 +6860,7 @@ extern "C" int BGSGameScriptCombatEventHandler_lambda_a7731ee0_operator_call(voi
         key[1] = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8);
         BSTScatterTableBase_ForEachImpl_lambda_a7fcc10d(reinterpret_cast<uint8_t*>(ptr) + 0x10, key);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_a7731ee0_operator_call
 
@@ -6876,7 +6877,7 @@ extern "C" int BGSGameScriptCombatEventHandler_lambda_61b0de2b_operator_call(voi
         key[1] = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8);
         BSTScatterTableBase_ForEachImpl_lambda_34c6faf9(reinterpret_cast<uint8_t*>(ptr) + 0x10, key);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_61b0de2b_operator_call
 

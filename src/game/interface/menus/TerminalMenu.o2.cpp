@@ -8,6 +8,7 @@
 #include "shared/NodeQueue.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bd3040
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
@@ -98,7 +99,7 @@ void TerminalRunResultsCallback_Run(Object* apThis)
 	if (u102 < 8)
 	{
 	unsigned __int64 terminalMenu = InterfaceStrings_QTerminalMenu();
-	BSUIMessageData_SendUIStringUIntMessage(terminalMenu, 6, TerminalRunResultsCallback_sCallbackTypeC, u102);
+	BSUIMessageData_SendUIStringUIntMessage(terminalMenu, UIMT_USER_EVENT, TerminalRunResultsCallback_sCallbackTypeC, u102);
 	}
 	}
 	apThis->u10 = 0xffffffff;
@@ -184,7 +185,7 @@ void HolotapeMenuItemHandler_SetActiveHolotape()
     BGSTerminal_MenuItem_SetDisplayResult();
     void* result2 = BSFixedString_ctor_char(&text, "SetHolotapeButtonText");
     void* result3 = BSFixedString_ctor_char(&menu, "TerminalMenuButtons");
-    BSUIMessageData_SendUIStringMessage(result3, 6, result2);
+    BSUIMessageData_SendUIStringMessage(result3, UIMT_USER_EVENT, result2);
     BSFixedString_dtor(&menu);
     BSFixedString_dtor(&text);
 }

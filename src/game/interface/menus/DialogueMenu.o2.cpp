@@ -15,6 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/BSGFxShaderFXTarget.h"
 #include "types/IMenu.h"
+#include "enums/HUDColorTypes.h"
 
 // @f4 0x14126b0e0
 namespace ns_DialogueMenu_lambda_3917b636_operator_call {
@@ -434,7 +435,7 @@ void EffectController::DialogueMenu_SetClipColorByDifficulty(ColorEffect* effect
     switch (palette)
     {
         case 0:
-            return BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(effect, 2, strength);
+            return BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(effect, GAMEPLAY_HUD_COLOR, strength);
         case 1:
         case 4:
         case 5:

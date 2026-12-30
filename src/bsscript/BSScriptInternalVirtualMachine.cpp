@@ -22,6 +22,7 @@
 #include "shared/FixedString.h"
 #include "shared/RefObject.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14275a040
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -3632,7 +3633,7 @@ public:
 unsigned int BSTScrapSet_SetForEachConstShimFunctor_lambda_51394d9e_operator_call(Object* apThis, Arg1* akKey)
 {
 	apThis->p0->p0->p98->V1(akKey->u0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_51394d9e_operator_call
 
@@ -3762,7 +3763,7 @@ void BSScript_Internal_BuildReloadListFunctor_ProcessType();
 int BSScript_Internal_BuildReloadListFunctor_operator_call()
 {
     BSScript_Internal_BuildReloadListFunctor_ProcessType();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_BuildReloadListFunctor_operator_call
 
@@ -3777,7 +3778,7 @@ uint32_t BSScript_Internal_CollectObjectTypesFunctor_operator_call(uint64_t arg1
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
     BSFixedString_operator_assign(value3 + (static_cast<uint64_t>(value2) * 8), asTypeName, value3, value2);
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_CollectObjectTypesFunctor_operator_call
 
@@ -3950,7 +3951,7 @@ int AssetVisitor::BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_F
         BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(visited, id, id);
         BSScript_Stack_DumpDebugInfo_BSTSmartPointer(event.asset, event.stream, context);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_FunctionMessage
 
@@ -3965,7 +3966,7 @@ uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedS
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x58);
     if (value2 != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1 + 0x80);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -3974,7 +3975,7 @@ uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedS
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2);
     BSScript_Stack_DumpDebugInfo_BSTSmartPointer(value8, arg2 + 0x8, value7);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack
 
@@ -4114,11 +4115,11 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage(uint64_t
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aMsg + 0x10);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     BSScript_Internal_IFuncCallQuery_PreSave(value1, value2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage
 
@@ -4137,7 +4138,7 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_SuspendedStack(void** va
     if (target) {
         BSScript_Internal_IFuncCallQuery_PreSave(target, *value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_SuspendedStack
 
@@ -4164,11 +4165,11 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Object(uint64_t arg1, ui
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apObj);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     BSScript_Object_PreSave(value1, value2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_Object
 
@@ -4196,11 +4197,11 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_AttachedScript(uint64_t 
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) + 1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aObj);
     if ((value2 & 0xfffffffffffffffeULL) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
     BSScript_Object_PreSave((value2 & 0xfffffffffffffffeULL), value3);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_AttachedScript
 
@@ -4219,7 +4220,7 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint(Context* context, v
     if (object) {
         BSScript_Stack_PreSave(object, context->first, context->second);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_uint
 
@@ -4351,11 +4352,11 @@ int32_t BSScript_Internal_RemoveAllEventRelaysFunctor_operator_call(Context* con
         BSScript_Internal_EventRelay_RemoveAllRelays(*apCurRelay, context->value);
         if (*apCurRelay && (*apCurRelay)->kEvents_uiSize - (*apCurRelay)->kEvents_uiFree != 0) {
             *arbRemove = false;
-            return 1;
+            return BSContainer::Continue;
         }
     }
     *arbRemove = true;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_RemoveAllEventRelaysFunctor_operator_call
 

@@ -54,6 +54,7 @@
 #include "types/BGSScene.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSQuestObjective.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405edcf0
 namespace ns_BSTScrapSet_TESQuest_ctor {
@@ -1490,7 +1491,7 @@ int BSContainer_ArrayElementDeleter_SharedConditionCache_operator_call(void* apA
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_SharedConditionCache_operator_call
 
@@ -1513,7 +1514,7 @@ int BSContainer_ArrayElementDeleter_BGSQuestInstanceText_operator_call(void* apA
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BGSQuestInstanceText_operator_call
 
@@ -1536,7 +1537,7 @@ int BSContainer_ArrayElementDeleter_BGSQuestObjective_operator_call(void* apArg1
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BGSQuestObjective_operator_call
 
@@ -1561,7 +1562,7 @@ uint32_t BSContainer_ArrayElementDeleter_TESQuestStage_operator_call(void* owner
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_TESQuestStage_operator_call
 
@@ -1590,7 +1591,7 @@ int TESQuest_ForEachTopicFunctor_operator_call_ClearAllSaidOnceInfosFunctor(void
         for (; it != last; ++it)
             TESTopic_ClearSaidOnceInfos(*it);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_ForEachTopicFunctor_operator_call_ClearAllSaidOnceInfosFunctor
 
@@ -1622,7 +1623,7 @@ int32_t TESQuest_ForEachTopicFunctor_operator_call_ContainsKeywordDialogueFuncto
         BSTArray_ForEach_ContainsKeywordDialogueFunctor(apArray, self->unk_field_0);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_ForEachTopicFunctor_operator_call_ContainsKeywordDialogueFunctor
 
@@ -1641,7 +1642,7 @@ int32_t TESQuest_ForEachTopicFunctor_operator_call_GetAllMatchingInfosFunctor(Ta
         BSTArray_ForEach_GetAllMatchingInfosFunctor(apArray, self->unk_field_0);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_ForEachTopicFunctor_operator_call_GetAllMatchingInfosFunctor
 
@@ -2220,7 +2221,7 @@ uint32_t FindUnloadedSpecialRefsForRefTypeVisitor_operator_call(uint64_t arg1, u
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aData);
     if (value2 != value1) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1b);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
@@ -2228,11 +2229,11 @@ uint32_t FindUnloadedSpecialRefsForRefTypeVisitor_operator_call(uint64_t arg1, u
     const uint8_t value6 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
     const uint64_t callResult1 = TESQuest_CanRefBeAlias_SpecialRefData(aData, static_cast<uint32_t>(value6), static_cast<uint32_t>(value5), static_cast<uint32_t>(value4), static_cast<uint8_t>(static_cast<uint32_t>(value3)));
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
     BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value8, aData);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindUnloadedSpecialRefsForRefTypeVisitor_operator_call
 

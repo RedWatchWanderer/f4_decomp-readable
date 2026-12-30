@@ -5,6 +5,7 @@
 #include "BSExtraData.h"
 #include "types/TESObject.h"
 #include "types/BaseExtraList.h"
+#include "enums/OBJECT_ACTION.h"
 
 // Chunk identifiers this function switches on (stored as four-character codes).
 enum {
@@ -216,7 +217,7 @@ bool TESObjectREFR_Load(TESObjectREFR *self, TESFile *apFile) {
     case RCLR_ID:
       continue;
     case ONAM_ID:
-      self->spExtraList.pPtr->SetAction(static_cast<OBJECT_ACTION>(8));
+      self->spExtraList.pPtr->SetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
       break;
     case PTRN_ID:
       self->LoadPreviewTransform(apFile);

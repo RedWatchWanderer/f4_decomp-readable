@@ -56,6 +56,7 @@
 #include "types/AutoSetCurrentCombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "shared/BGSObjectInstance.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1411646d0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1214,7 +1215,7 @@ int CombatBehaviorMelee_lambda_c9021b2b_operator_call(Object3* apArg1, void* apA
             Object6* result = (Object6*)(TESObjectREFR_GetEquipIndex(t2, &tmp, t1));
             if (result->m0 != value)
             {
-                return 1;
+                return BSContainer::Continue;
             }
         }
         void* value4;
@@ -1241,7 +1242,7 @@ int CombatBehaviorMelee_lambda_c9021b2b_operator_call(Object3* apArg1, void* apA
             BSTArray_Add_CombatAttackData_BGSAttackData(&apArg1->m0->m18, &tmp3);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorMelee_lambda_c9021b2b_operator_call
 
@@ -2343,7 +2344,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_82cba00a_lambda_e3f12d5f(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -4990,7 +4991,7 @@ void CreateContextNode::CombatBehaviorTreeCreateContextNode2_Enter_CombatBehavio
     BehaviorTreeNode* current = apThread.pCurrentNode;
     apThread.ContextPtr = ObjectPtr(&apThread.Stack, apThread.StackFrameArray_iSize - 1);
     static_cast<ContextBlock*>(pcontextPtr.Get())->CombatBehaviorContextMelee_GatherAttackData();
-    if (current == apThread.pCurrentNode && apThread.eStatus != 1)
+    if (current == apThread.pCurrentNode && apThread.eStatus != ::CombatBehaviorThread::FAILED)
         apThread.CombatBehaviorThread_Descend_uint(0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode2_Enter_CombatBehaviorMelee

@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "enums/DEBUG_CONTEXT.h"
 
 // @f4 0x140d0b100
 struct ProfilerCategory
@@ -20,7 +21,7 @@ ProfilerCategory* DebugContextTracker_GetUserContextInfo(ProfilerCategory* categ
 
     switch (aeUserContext)
     {
-    case 12:
+    case DEBUG_CONTEXT_USER_0:
         category->name = "Artificial Intelligence";
         category->unk0c = 0;
         break;

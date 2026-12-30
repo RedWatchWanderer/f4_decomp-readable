@@ -8,6 +8,7 @@
 #include <math.h>
 #include <stddef.h>
 #include <new>
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x1423276e0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter {
@@ -278,7 +279,7 @@ DisplacementMapFilter::DisplacementMapFilter(Image* mapBitmap, Point<float> mapP
 {
     this->vptr = Scaleform_RefCountImplCore_vftable;
     this->RefCount = 1;
-    this->Type = 0xa;
+    this->Type = ::Scaleform::Render::Filter_DisplacementMap;
     this->vptr = Scaleform_Render_DisplacementMapFilter_vftable;
     this->Frozen = false;
 

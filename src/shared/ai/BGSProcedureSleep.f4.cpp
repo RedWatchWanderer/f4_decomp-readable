@@ -18,6 +18,8 @@
 #include "types/TESPackage.h"
 #include "types/TESObjectCELL.h"
 #include "shared/IPackageData.h"
+#include "enums/FLY_STATE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x1406ff250
 #pragma push_macro("VF1")
@@ -252,7 +254,7 @@ void BGSProcedureSit::InitActorLocation(BGSProcessContext &arContext, BGSVisitPr
             NiPointer<TESObjectREFR> spfurniture;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hfurniture, spfurniture);
             if (spfurniture && TESObjectREFR_IsPerch(spfurniture))
-                Actor_SetFlyState(pActor, 5);
+                Actor_SetFlyState(pActor, FLY_STATE_PERCHING);
         }
     }
 }
@@ -791,7 +793,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
   bool exact = true;
   if (spcurrentFurniture.pObject != spfurniture.pObject || AIProcess_GetFurnitureIndex(process) == ~0u) {
     if (spcurrentFurniture.pObject)
-      AIProcess_ClearFurniture(process, *actor, 9);
+      AIProcess_ClearFurniture(process, *actor, SIT_SLEEP_COUNT);
     AIProcess_SetFurniture(process, *actor, hfurniture);
     exact = !process->ucProcessLevel && AIProcess_CalculateFurnitureEntryPointandAnimation(process, *actor, false);
   }

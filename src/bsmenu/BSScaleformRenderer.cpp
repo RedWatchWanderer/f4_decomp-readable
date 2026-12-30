@@ -1,6 +1,7 @@
 // Functions of bsmenu/BSScaleformRenderer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "enums/Scaleform_Render_RBGenericImpl.h"
 
 // @f4 0x1422e71b0
 namespace ns_SFRenderBufferManager_ctor {
@@ -16,7 +17,7 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(SFRenderBufferManag
 
 SFRenderBufferManager* SFRenderBufferManager_ctor(SFRenderBufferManager* apThis)
 {
-	Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(apThis, 0, 0, 0);
+	Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(apThis, Scaleform::Render::RBGenericImpl::DSSM_None, 0, 0);
 	apThis->pVtable = SFRenderBufferManager_vftable;
 	return apThis;
 }

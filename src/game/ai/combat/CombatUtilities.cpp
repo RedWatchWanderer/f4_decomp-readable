@@ -97,6 +97,8 @@
 #include "types/StaticAvoidNode.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
+#include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x1410ae0e0
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -2398,7 +2400,7 @@ bool CombatUtilities_IsActorEngagingTarget(Actor* apActor, Actor* apTarget)
     bool result = false;
     if (CombatUtilities_IsActorFightingTarget(apActor, apTarget))
     {
-        if (apActor != TESObjectREFR_pPlayerRefr || !Actor_Request360LOS(apActor, apTarget, 2))
+        if (apActor != TESObjectREFR_pPlayerRefr || !Actor_Request360LOS(apActor, apTarget, DETECTION_PRIORITY_LOW))
         {
             if (apActor->pCombatController)
             {
@@ -5346,10 +5348,10 @@ uint32_t Holder::CombatUtilities_lambda_8ed33b06_operator_call(Condition* arShap
         bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->kind][subject->kind](arShape, subject);
         if (result == static_cast<bool>(arShape->flags & 1))
         {
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_8ed33b06_operator_call
 
@@ -5377,9 +5379,9 @@ uint32_t CombatUtilities_lambda_99179ca0_operator_call(NodeRef* a_this, Node* ar
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatUtilities_lambda_99179ca0_operator_call
 
@@ -5416,7 +5418,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CombatUtilities_lambda_6d357fe9_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_6d357fe9_operator_call
 
@@ -5429,7 +5431,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CombatUtilities_lambda_04ae16d1_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_04ae16d1_operator_call
 
@@ -6019,7 +6021,7 @@ int Lambda::CombatUtilities_lambda_e3ac6f6d_operator_call(const BGSObjectInstanc
     }
     float* pfMin = pfMinRange;
     *pfMin = !(*pfMin >= fRange) ? *pfMin : fRange;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_e3ac6f6d_operator_call
 
@@ -6188,7 +6190,7 @@ int CombatUtilities_lambda_03cb7385_operator_call(const EntryFilter* self, const
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_03cb7385_operator_call
 
@@ -6200,7 +6202,7 @@ int CombatUtilities_lambda_29aff850_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_29aff850_operator_call
 
@@ -6354,7 +6356,7 @@ int Visitor::CombatUtilities_lambda_287b762c_operator_call(Form** form)
             cur = v;
         *maxValue = cur;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_287b762c_operator_call
 
@@ -6385,7 +6387,7 @@ extern "C" int CombatUtilities_lambda_a25b16e5_operator_call(Cls* self, void** p
         }
         *out = xmm0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_a25b16e5_operator_call
 
@@ -6491,7 +6493,7 @@ int ItemRangeClosure::CombatUtilities_lambda_3a5c52fb_operator_call( const BGSEq
 			TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>( pObject );
 			if ( IsWeaponExcluded( pWeapon, rpItem->item ) )
 			{
-				return 1;
+				return BSContainer::Continue;
 			}
 		}
 		CombatActorRef* pOwner = *pSelf->ppOwner;
@@ -6499,7 +6501,7 @@ int ItemRangeClosure::CombatUtilities_lambda_3a5c52fb_operator_call( const BGSEq
 		float& rfMax = *pSelf->pfMaxRange;
 		rfMax = rfMax > fRange ? rfMax : fRange;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_3a5c52fb_operator_call
 
@@ -8229,7 +8231,7 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c(Ent
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c
 
@@ -8655,7 +8657,7 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(Ent
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5
 
@@ -9034,7 +9036,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }

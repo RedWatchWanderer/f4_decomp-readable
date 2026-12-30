@@ -16,6 +16,7 @@
 #include "shared/Factory.h"
 #include "types/MenuCursor.h"
 #include "types/BSUIScaleformData.h"
+#include "enums/bnet_EventLogType.h"
 
 // @f4 0x142113b00
 namespace ns_MenuCursor_ctor {
@@ -340,7 +341,7 @@ struct MenuCursor {
 // src: RTTI - MenuCursor, virtual function slot 1: handle mouse-move events (type 2) and the "Cursor" user event.
 bool MenuCursor::MenuCursor_ShouldHandleEvent(InputEvent* apEvent)
 {
-    if (apEvent->eventType != 2)
+    if (apEvent->eventType != bnet::EventLogType::UserLogin)
     {
         if ((UserEvents_QCursor_local_static_guard & 1) == 0)
         {

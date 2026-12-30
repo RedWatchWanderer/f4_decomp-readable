@@ -35,6 +35,7 @@
 #include "types/BSNavmesh.h"
 #include "types/NavMesh.h"
 #include "types/MemoryManager.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1424d6bb0
 // rewrite: vol (insights L0646)
@@ -1187,7 +1188,7 @@ int BSDynamicNavmesh_lambda_04502ff3_operator_call(void* self, Arg2* arReplaceme
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicNavmesh_lambda_04502ff3_operator_call
 
@@ -1424,7 +1425,7 @@ int BSDynamicNavmesh_lambda_3b5ab9fd_operator_call(CheckAll* state, Unused* unus
 {
     if (apSetting)
         *state->result &= state->checker->Check(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicNavmesh_lambda_3b5ab9fd_operator_call
 

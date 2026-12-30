@@ -27,6 +27,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSAudioManager.h"
 #include "BSSoundHandle.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1402e11d0
 namespace ns_BGSAddonNode_ctor {
@@ -689,7 +690,7 @@ int BGSAddonNode_lambda_a2bb76b9_operator_call(Lambda* self, void* __formal, Add
             *slot = node;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAddonNode_lambda_a2bb76b9_operator_call
 
@@ -701,12 +702,12 @@ uint32_t BGSAddonNode_lambda_d0d89476_operator_call(uint64_t self, uint64_t apEn
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apEntry + 0x24);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apEntry + 0x10);
     BSSoundHandle_Stop((value2 + 0x18));
     *reinterpret_cast<uint8_t*>(apEntry + 0x24) = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAddonNode_lambda_d0d89476_operator_call
 
@@ -718,12 +719,12 @@ uint32_t BGSAddonNode_lambda_d0d89476_helper_func_cdecl(uint64_t apEntry)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apEntry + 0x24);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apEntry + 0x10);
     BSSoundHandle_Stop((value2 + 0x18));
     *reinterpret_cast<uint8_t*>(apEntry + 0x24) = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAddonNode_lambda_d0d89476_helper_func_cdecl
 
@@ -971,7 +972,7 @@ int BSTArray_ForEach_AddonLoopingSoundEntry(EntryArray* arr) {
             entry->playing = false;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_AddonLoopingSoundEntry
 

@@ -16,6 +16,8 @@
 #include "shared/ProcessLists.h"
 #include "types/ParalysisEffect.h"
 #include "Actor.h"
+#include "enums/BSContainer.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c78f40
 namespace ns_ParalysisEffect_lambda_3917b636_operator_call {
@@ -594,7 +596,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int ParalysisEffect_lambda_7a4f3a0f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ParalysisEffect_lambda_7a4f3a0f_operator_call
 
@@ -612,7 +614,7 @@ uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(ScrapArray* records, 
 uint32_t ParalysisEffect_lambda_555e120d_operator_call(const AppendVisitor* visitor, const ScrapRecord& arEquippedWeapon)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(visitor->records, arEquippedWeapon);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ParalysisEffect_lambda_555e120d_operator_call
 
@@ -817,7 +819,7 @@ int ParalysisEffect_lambda_f06f2f05_operator_call(TypeMatcher* matcher, Form** a
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ParalysisEffect_lambda_f06f2f05_operator_call
 
@@ -829,7 +831,7 @@ int ParalysisEffect_lambda_f3c635ff_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ParalysisEffect_lambda_f3c635ff_operator_call
 
@@ -1056,7 +1058,7 @@ void CheckTarget();
 
 void init_paralyzeRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(paralyzeRegistrar, 21, ParalysisEffect_Instantiate, 0, CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(paralyzeRegistrar, EffectArchetypes::PARALYZE, ParalysisEffect_Instantiate, 0, CheckTarget);
 }
 }   // namespace ns_init_paralyzeRegistrar
 

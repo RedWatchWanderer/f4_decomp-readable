@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdlib.h>
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
 // @f4 0x141b33e40
 namespace ns_libpadGetHostBdAddr {
@@ -226,7 +227,7 @@ int libpadCreateDevice(int padHandle, int version, const char*, const MotionDevi
         return 0x80010001;
     for (int index = 0; index < 4; ++index) {
         MotionDevice& device = libpadFreeHandle_data[index];
-        if (device.active == 1 && device.padHandle == padHandle) {
+        if (device.active == NVAPI_ACTIVE && device.padHandle == padHandle) {
             device.version = version;
             device.connection = connection;
             libpadCreateDevice_helper(&device);
@@ -277,7 +278,7 @@ int libpadCreateDevice(int padHandle, int version, const char*, const MotionDevi
             device.userIndex = userIndex;
             device.generation = generation + 1;
             device.moveHandle = moveHandle;
-            device.active = 1;
+            device.active = NVAPI_ACTIVE;
             libpadCreateDevice_helper(&device);
             libpadGiantUnlock();
             return 0;

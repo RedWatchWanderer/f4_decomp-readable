@@ -104,6 +104,13 @@
 #include "types/NiStream.h"
 #include "types/TBO_InstanceData.h"
 #include "types/LipSynchAnim.h"
+#include "enums/BSContainer.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/FALLOUT_BEHAVIORS.h"
+#include "enums/INTERACTION_EXIT.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "types/BGSHeadPart.h"
 
 // @f4 0x140e5ca00
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -343,7 +350,7 @@ void AIProcess_ProcessDismountHorse_High(Manager* manager, Key* apActor)
     spmount.entity = 0;
     if (!Actor_GetMount(apActor, &spmount.entity) || apActor == TESObjectREFR_pPlayerRefr || Actor_IsDismountable(spmount.entity))
     {
-        Actor_Dismount(apActor, 0);
+        Actor_Dismount(apActor, INTERACTION_EXIT_NORMAL);
         AIProcess_AddToProcedureIndexRunning(manager, apActor, 1);
         if (spmount.entity)
         {
@@ -709,7 +716,7 @@ void AIProcess::ProcessWarning_High(Actor *apActor) throw() {
         apActor->FaceTarget(0);
         if (CanPlayWarningIdle(this, apActor))
           PlayWarningIdle(this, apActor);
-        AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, 3, 0x39, pPlayer_2, 0, false, false,
+        AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, DT_COMBAT, DST_COMBAT_GUARD_TRESPASS, pPlayer_2, 0, false, false,
                       false, false);
         trespass->warningTimer += fAITrespassWarningTimer_uValue_str;
         TrespassPackage_ModWarning(trespass, 1);
@@ -953,7 +960,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int AIProcess_High_lambda_953a2414_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_953a2414_operator_call
 
@@ -966,7 +973,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int AIProcess_High_lambda_a0e9cc4b_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_a0e9cc4b_operator_call
 
@@ -1546,7 +1553,7 @@ void FindActorEyeObject(Self* self, RefPtr* arNode)
         return;
 
     void* list = Actor_GetNPC(self);
-    void* found = TESNPC_GetHeadPart_2(list, 2);
+    void* found = TESNPC_GetHeadPart_2(list, BGSHeadPart::HeadPartEyes);
     if (found == NULL)
         return;
 
@@ -2281,7 +2288,7 @@ void ClearHeadTrackTarget_OptionalDefaultHold(void* apArg1, void* arMHData, void
     if (abHoldDefault != 0 && tmp.m0 != 0)
     {
         void* value3 = tmp.m0;
-        SetHeadTrackTargetUtil(apArg1, arMHData, apForActor, 0, tmp.m0, apFaceAnimData);
+        SetHeadTrackTargetUtil(apArg1, arMHData, apForActor, AIProcess::HEAD_TRACK_TYPE_DEFAULT, tmp.m0, apFaceAnimData);
         value8 = (Object2*)value3;
     }
     else
@@ -2949,7 +2956,7 @@ extern "C" int AIProcess_High_lambda_a10c58fc_operator_call(AIProcess_High_lambd
     if (q != nullptr) {
         BoundAnimationData_ForEachEvent_lambda_2b9d4475(q, &value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_a10c58fc_operator_call
 
@@ -4305,7 +4312,7 @@ bool CheckShouldReactToDeadBody(LookupOwner *apOwner, LookupTarget *apTarget)
     {
         float limit = fDeadReactionDistance_uValue_str;
         float distance = TESObjectREFR_GetDistanceSqFromReference(apTarget, apOwner, 0, 0, true);
-        if (!(distance > limit * limit) && !Actor_ShouldSkipFallOutBehavior(apOwner, 3)) {
+        if (!(distance > limit * limit) && !Actor_ShouldSkipFallOutBehavior(apOwner, FALLOUT_BEHAVIORS_REACT_TO_DEAD_BODY)) {
             void *map = apOwner->unk300;
             uint32_t *found = Actor_GetActorHandle(apTarget, &handle);
             if (!AIProcess_GetReactedToDeadBody(map, found))
@@ -5027,7 +5034,7 @@ extern "C" int AIProcess_High_lambda_6073d2ea_operator_call(Cls* self, Cls_b* ar
     uint32_t r9d2 = arEquippedWeapon->unk18;
     void* rcx2 = arEquippedWeapon->unk20;
     EquippedWeaponData_GenerateFireLocationData(rcx2, rdx2, arEquippedWeapon, r9d2);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_6073d2ea_operator_call
 
@@ -5209,7 +5216,7 @@ int AIProcess_High_lambda_087eb0f0_operator_call(TypeMatcher* matcher, Form** ar
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_087eb0f0_operator_call
 
@@ -5221,7 +5228,7 @@ int AIProcess_High_lambda_60470389_operator_call(void *object) {
   void *first = *reinterpret_cast<void **>(object);
   void *second = *reinterpret_cast<void **>(first);
   BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(second);
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_60470389_operator_call
 
@@ -5238,7 +5245,7 @@ uint32_t AIProcess_High_lambda_844387d1_operator_call(char* self, char* aspProje
         char* value2 = *reinterpret_cast<char**>(self);
         return AIProcess_High_lambda_53ba5a99_operator_call(value2, aspProjectile);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_844387d1_operator_call
 
@@ -5262,7 +5269,7 @@ uint32_t AIProcess_High_lambda_4fd4d345_operator_call(uint64_t self, uint64_t ar
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value9);
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x20);
     EquippedWeaponData_GenerateFireLocationData(value12, value11, arEquippedItem, value10);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_4fd4d345_operator_call
 
@@ -5327,7 +5334,7 @@ int Closure::AIProcess_High_lambda_898fbaca_operator_call(Item* arEquippedItem)
         Actor_ReparentWeapon(*c->first, arEquippedItem->info, arEquippedItem->value, *c->flag);
         EquippedWeaponData_GenerateFireLocationData(arEquippedItem->target, *c->first, arEquippedItem, arEquippedItem->value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_898fbaca_operator_call
 
@@ -6296,7 +6303,7 @@ uint32_t BlockArray::BSTArray_ForEach_QueuedDialogueType()
 {
     for (void* block : *this)
         GetMemoryManager().Deallocate(block, false);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_QueuedDialogueType
 
@@ -6394,7 +6401,7 @@ uint32_t FormMatchArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lam
         if (entry->form->type == *functor.type)
             BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor.matches, entry);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_087eb0f0
 
@@ -6653,7 +6660,7 @@ int Owner::BSTArray_ForEach_AnimationSystemUtils(Arg* functor)
         if (it->b)
             BoundAnimationData_ForEachEvent_lambda_2b9d4475(it->b, &arg);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_AnimationSystemUtils
 
@@ -6740,7 +6747,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f5ba1f7d_lambda_f9b33f71(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -6836,7 +6843,7 @@ int AIProcess_ForEachEquippedItem_lambda_953a2414(void* container, uint8_t aeFor
         }
         _InterlockedDecrement((long*)&lock->lockCount);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_953a2414
 
@@ -8035,7 +8042,7 @@ uint64_t AIProcess_PendingActorHeadData_ctor(uint64_t self, uint64_t apNPC, uint
     uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahActor);
     outputValue1 = value1;
-    BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abUpdateBodyTint))), 0, static_cast<uint64_t>(0));
+    BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abUpdateBodyTint))), IO_TASK_PRIORITY_CRITICAL, static_cast<uint64_t>(0));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(AIProcess_PendingActorHeadData_vftable);
     *reinterpret_cast<uint16_t*>(self + 0x88) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUpdateFlags)));
     return self;
@@ -9021,7 +9028,7 @@ int BSContainer_ArrayElementDeleter_QueuedDialogueType_operator_call(void* apArg
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_QueuedDialogueType_operator_call
 

@@ -12,6 +12,7 @@
 #include <emmintrin.h>
 #include <new>
 #include "types/FutBinaryFileC.h"
+#include "enums/FutErrorCodeE.h"
 
 // @f4 0x14292de40
 namespace ns_FutBinaryFileC_ctor {
@@ -167,7 +168,7 @@ bool FutBinaryFileC::Write(const void* data, uint32_t size, uint32_t num)
 	if (!file)
 		return false;
 	if (fwrite(data, size, num, file) != num) {
-		futSetLastError(6, fileName);
+		futSetLastError(FUTERR_FILE_WRITE_ERROR, fileName);
 		Close();
 		return false;
 	}
@@ -200,7 +201,7 @@ bool FutBinaryFileC::readHeader(void* data, unsigned int size, unsigned int num)
         *(size_t*)(message + 0x10) = 0;
         message[0] = 0;
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(message, (uint8_t*)this + 8, 0, (size_t)-1);
-        futSetLastError(1, message);
+        futSetLastError(FUTERR_FILE_CORRUPT, message);
         void** vtable = *(void***)this;
         ((void (__fastcall *)(FutBinaryFileC*))vtable[10])(this);
         return false;
@@ -302,7 +303,7 @@ bool FutBinaryFileC::seek(long offsetFromBeginning)
 	if (!file)
 		return false;
 	if (fseek(file, offsetFromBeginning, SEEK_SET) != 0) {
-		futSetLastError(7, name);
+		futSetLastError(FUTERR_FILE_SEEK_ERROR, name);
 		Close();
 		return false;
 	}

@@ -37,6 +37,8 @@
 #include "types/BGSKeyword.h"
 #include "BSExtraData.h"
 #include "shared/ScatterEntry.h"
+#include "enums/BSContainer.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x1409c54e0
 namespace ns_PassengerInteraction_lambda_3917b636_operator_call {
@@ -639,7 +641,7 @@ class PassengerInteraction;
 
 unsigned int PassengerInteraction_QExpectedSitSleepState(const PassengerInteraction*)
 {
-    return 0x2u;
+    return SIT_SLEEP_WAITING_FOR_SIT_ANIM;
 }
 }   // namespace ns_PassengerInteraction_QExpectedSitSleepState
 
@@ -1339,7 +1341,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t PassengerInteraction_lambda_bb07f7c4_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PassengerInteraction_lambda_bb07f7c4_operator_call
 
@@ -1353,7 +1355,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t PassengerInteraction_lambda_e3d09ba7_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PassengerInteraction_lambda_e3d09ba7_operator_call
 
@@ -1773,7 +1775,7 @@ int PassengerInteraction_lambda_8a8c63dd_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PassengerInteraction_lambda_8a8c63dd_operator_call
 
@@ -1788,7 +1790,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t PassengerInteraction_lambda_2e6bb836_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PassengerInteraction_lambda_2e6bb836_operator_call
 
@@ -1898,7 +1900,7 @@ int PassengerInteraction_lambda_ed3fae27_operator_call(TypeMatcher* matcher, For
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PassengerInteraction_lambda_ed3fae27_operator_call
 

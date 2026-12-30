@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <math.h>
 #include "shared/HandleManager.h"
+#include "enums/Scaleform_GFx_AS3.h"
 
 // @f4 0x14208a9f0
 namespace ns_Scaleform_GFx_AS3_VM_CreateObject {
@@ -6406,7 +6407,7 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
             if (ptr != 0) {
                 *(int*)(ptr + 0x20) = ((unsigned int)*(int*)(ptr + 0x20) + 1) & -1883242497;
             }
-            Scaleform_GFx_AS3_FindPropertyWith(result, vm, (__int64)&locals, mn, 0);
+            Scaleform_GFx_AS3_FindPropertyWith(result, vm, (__int64)&locals, mn, Scaleform::GFx::AS3::FindGet);
             if (((unsigned char)ptr & 1) == 0) {
                 if (ptr != 0) {
                     value6 = *(int*)(ptr + 0x20);

@@ -9,6 +9,7 @@
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
 #include "types/BGSPackageFlagOverrides.h"
+#include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 
 // @f4 0x1406fdd00
 namespace ns_BGSProcedureSay_Process {
@@ -259,8 +260,8 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
         DialogueItem voice;
         if (TESTopic_InitDialogueItem(topic, voice, actor, sptarget.ptr, info, 0, 0)) {
           DialogueItem_FirstResponse(&voice);
-          DialogueItem_RunResult(&voice, 0, false);
-          DialogueItem_RunResult(&voice, 1, false);
+          DialogueItem_RunResult(&voice, TIRS_BEGIN, false);
+          DialogueItem_RunResult(&voice, TIRS_END, false);
         }
       }
     }

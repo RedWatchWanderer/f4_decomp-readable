@@ -46,6 +46,8 @@
 #include "types/ScrapHeap.h"
 #include "shared/BSStringT.h"
 #include "types/EffectSetting.h"
+#include "enums/BSContainer.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140c4e190
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
@@ -1433,7 +1435,7 @@ ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer
     unsigned start = apLoadGameBuffer->currentOffset;
     ActiveEffect* result = 0;
     if (static_cast<unsigned>(archetype) == savedArchetype) {
-        result = ActiveEffectFactory_Activate(0, 4, spell, effect, 0, false);
+        result = ActiveEffectFactory_Activate(0, MagicSystem::CASTING_SOURCE_COUNT, spell, effect, 0, false);
         result->methods->LoadGame(result, apLoadGameBuffer);
     }
     if (apLoadGameBuffer->currentOffset < start + size)
@@ -1903,7 +1905,7 @@ protected:
 
 // src: PC_PDB_2019 0x140c50830
 void ActiveEffect::StartSound() {
-    BGSSoundDescriptorForm *sound = EffectSetting_GetSound(GetBaseObject(), 5);
+    BGSSoundDescriptorForm *sound = EffectSetting_GetSound(GetBaseObject(), MagicSystem::ESSID_HIT);
     if (sound && pTarget && pSpell->table->GetSpellType(pSpell) != 4) {
         BSSoundHandle soundHandle;
         Actor *actor = MagicTarget_GetTargetAsActor(pTarget);
@@ -3030,7 +3032,7 @@ int CollectUsedUniqueIDsFunctor_operator_call(ScrapArray16* array, Source** arsp
                 *slot = value;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CollectUsedUniqueIDsFunctor_operator_call
 

@@ -28,6 +28,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/TESDescription.h"
 #include "types/DestructibleObjectData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14069b100
 namespace ns_ActorValue_dtor {
@@ -451,7 +452,7 @@ int ActorValue_lambda_c07e0742_operator_call(void* unused, Obj* apInfo)
 {
     if (apInfo && apInfo->type == 5)
         std_function_operator_assign_Actor(&apInfo->sub, Callback(Actor_ConditionModifiedCallback));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ActorValue_lambda_c07e0742_operator_call
 

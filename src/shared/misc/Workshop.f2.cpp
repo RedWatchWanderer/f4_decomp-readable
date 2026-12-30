@@ -42,6 +42,7 @@
 #include "NiMatrix3.h"
 #include "types/bhkWorld.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401ee770
 extern uint32_t Workshop_Budget_TriangleCount;
@@ -1350,7 +1351,7 @@ unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *co
       *search->closestSquared = distance;
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_7cb17451_operator_call
 
@@ -2356,7 +2357,7 @@ int Workshop_lambda_fda6ddcd_operator_call(Context* ctx, void* arInfo)
         else
             ctx->owner->target.Add(arInfo, value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_fda6ddcd_operator_call
 
@@ -2409,7 +2410,7 @@ int ResetDamageVisitor::Workshop_lambda_73807de3_operator_call(const ActorValueI
             ref.GetActorValueOwner().RestoreActorValue(arInfo, 1.0f - damage);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_73807de3_operator_call
 
@@ -2657,22 +2658,22 @@ void SetHightlightedItem(void* data);
 int Workshop_lambda_d1f6400f_operator_call(Owner* owner, TESObjectREFR* apRefr)
 {
     if (!apRefr)
-        return 1;
+        return BSContainer::Continue;
     ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
     if (((FloatFn)apRefr->b58.vtable[1])(&apRefr->b58, av.pWORKSHOP_POWER_CONNECTION) == 0.0f)
     {
         if (!((CheckFn)apRefr->a50.vtable[1])(&apRefr->a50, PowerUtils_PowerConnectionKeyword_pForm, 0))
-            return 1;
+            return BSContainer::Continue;
     }
     if (!((GetFn)apRefr->vtable[0x460 / 8])(apRefr))
-        return 1;
+        return BSContainer::Continue;
     TESObjectREFR* cur = *owner->unk00;
     if (cur == apRefr)
-        return 1;
+        return BSContainer::Continue;
     if (cur && !Workshop::CheckSplineConnectionDistance(*cur, *apRefr))
-        return 1;
+        return BSContainer::Continue;
     SetHightlightedItem(((GetFn)apRefr->vtable[0x460 / 8])(apRefr));
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_d1f6400f_operator_call
 

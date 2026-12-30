@@ -31,6 +31,10 @@
 #include "types/HUDEnemyHealthDisplayData.h"
 #include "types/HUDEnemyHealthDisplayEvent.h"
 #include "types/SaveLoadMessageStringData.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/EnemyHealthTargetType.h"
+#include "enums/SetValueCondition.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x140a50c90
 namespace ns_HUDDataModel_lambda_3917b636_operator_call {
@@ -371,7 +375,7 @@ void GameUIModel::UpdateDataModels()
 		if (counter > 0 && !TES_bLoadingMenuOpen) {
 			SurvivalBumpDownMessageDelayCount = --counter;
 			if (counter == 0)
-				MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$SurvivalBumpDownMessage", 0, 20, false);
+				MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$SurvivalBumpDownMessage", 0, WARN_MENUS, false);
 		}
 		HUDDataModel_UpdateHUDModels(BSTSingletonSDMBase_pinstanceS_HUDDataModel);
 	}
@@ -533,13 +537,13 @@ uint32_t GameUIModel_ProcessEvent_RevertPlayerCharacterEvent()
     if (value1 == 0) {
         const uint64_t callResult1 = HUDDataModel_ctor(reinterpret_cast<uintptr_t>(BSTSingletonSDMOpStaticBuffer_HUDDataModel_QBuffer_cBuffer));
         BSTSingletonSDMBase_pinstanceS_HUDDataModel = callResult1;
-        return 0;
+        return Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_15*>(value1)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_HUDDataModel = 0;
     const uint64_t callResult2 = HUDDataModel_ctor(reinterpret_cast<uintptr_t>(BSTSingletonSDMOpStaticBuffer_HUDDataModel_QBuffer_cBuffer));
     BSTSingletonSDMBase_pinstanceS_HUDDataModel = callResult2;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameUIModel_ProcessEvent_RevertPlayerCharacterEvent
 
@@ -559,7 +563,7 @@ uint32_t GameUIModel_ProcessEvent_DoBeforeNewOrLoadCompletedEvent()
     if (!BSTSingletonSDMBase_pinstanceS_HUDDataModel) {
         BSTSingletonSDMBase_pinstanceS_HUDDataModel = HUDDataModel_ctor(&BSTSingletonSDMOpStaticBuffer_HUDDataModel_QBuffer_cBuffer);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameUIModel_ProcessEvent_DoBeforeNewOrLoadCompletedEvent
 
@@ -577,7 +581,7 @@ extern uint32_t iSurvivalBumpDownMessageDelayCount_uValue_str;  // the default v
 uint32_t GameUIModel_ProcessEvent_QueueSurvivalBumpDownMessage(GameUIModel* record)
 {
     record->eSaveLoadMessageType_AlignedBuffer = iSurvivalBumpDownMessageDelayCount_uValue_str;
-    return 0;
+    return Continue;
 }
 }   // namespace ns_GameUIModel_ProcessEvent_QueueSurvivalBumpDownMessage
 
@@ -1121,7 +1125,7 @@ bool BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(void* first, void
 // src: reasoned name (one instance of a template). Mode 0 runs 0x140a62750 and succeeds; other modes go to 0x140a628e0.
 bool ConditionalSetValue_BSTValueEventSource_ConditionBoyEvent(void* arContainer, void* arValue, uint32_t aeCondition)
 {
-    if (aeCondition == 0) {
+    if (aeCondition == SET_VALUE) {
         BSTValueEventSource_ConditionBoyEvent_SetValue(arContainer, arValue, aeCondition);
         return true;
     }
@@ -5630,7 +5634,7 @@ HUDTargetHealthModel* HUDTargetHealthModel_ctor(HUDTargetHealthModel* apThis)
 	apThis->HealthDisplayTimer_EndTime = 0;
 	apThis->HealthDisplayTimer_IsActive = 0;
 	apThis->hCurrentHealthTarget_hasValue = 0;
-	apThis->eCurrentTargetType = 3;
+	apThis->eCurrentTargetType = NO_TARGET;
 	BSTValueEventSource_HUDEnemyHealthDisplayEvent_ctor(&apThis->CurrentEnemyHealthData);
 	return apThis;
 }

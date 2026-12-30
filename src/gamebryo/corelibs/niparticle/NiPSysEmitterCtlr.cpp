@@ -1656,7 +1656,7 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* pkKeys, int eType, unsigned int 
     }
     if (m_spBoolData != 0)
     {
-        NiBoolData_ReplaceAnim(m_spBoolData, 0, 0, 0);
+        NiBoolData_ReplaceAnim(m_spBoolData, 0, 0, NiAnimationKey::NOINTERP);
     }
 }
 }   // namespace ns_NiBoolInterpolator_ReplaceKeys
@@ -1755,7 +1755,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, i
     }
     if (m_spFloatData != 0)
     {
-        NiFloatData_ReplaceAnim(m_spFloatData, 0, 0, 0);
+        NiFloatData_ReplaceAnim(m_spFloatData, 0, 0, NiAnimationKey::NOINTERP);
     }
 }
 }   // namespace ns_NiFloatInterpolator_ReplaceKeys

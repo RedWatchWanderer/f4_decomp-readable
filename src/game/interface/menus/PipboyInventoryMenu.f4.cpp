@@ -22,6 +22,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/BGSInventoryItem.h"
 #include "types/ExtraDataList.h"
+#include "enums/MiscStatManager.h"
 
 // @f4 0x140b8d5c0
 namespace ns_PipboyInventoryMenu_UpdateData {
@@ -1515,7 +1516,7 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int uistackID,
             if (formType == TESForm::kNote) {
                 PlayHolotape(object);
                 if (FutureRetroHolotapes_DO_pForm && FutureRetroHolotapes_DO_pForm->GetItemIndex(object) >= 0) {
-                    MiscStatManager_SetStat(7, TESTrackedEvents_strPlayedFutureRetroHolotape, TESTrackedEvents_strPlayedFutureRetroHolotape.QString(), 1, true);
+                    MiscStatManager_SetStat(::MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strPlayedFutureRetroHolotape, TESTrackedEvents_strPlayedFutureRetroHolotape.QString(), 1, true);
                     MiscStatManager::SendStatUpdateEvent(TESTrackedEvents_strPlayedFutureRetroHolotape);
                 }
             } else if (formType == TESForm::kBook) {

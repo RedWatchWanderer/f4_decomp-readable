@@ -25,6 +25,8 @@
 #include "BSTArray_inst.h"
 #include "BSScaleformExternalTexture.h"
 #include "types/LocalMapRenderer.h"
+#include "enums/BSContainer.h"
+#include "types/MapMarker.h"
 
 // @f4 0x140b85990
 namespace ns_PipboyMapMenu_lambda_3917b636_operator_call {
@@ -657,10 +659,10 @@ void PipboyMapMenu::PipboyMapMenu_UpdateMarkers(Value* arMarkerArray, int32_t ae
     Scaleform_GFx_Value_ObjectInterface_RemoveElements(arMarkerArray->data, arMarkerArray->range, 0, -1);
     void* inner = ((void**)arMarkerArray->data)[1];
     switch (aeScope) {
-    case 0:
+    case MapMarker::MS_WORLD:
         PipboyMapMenu_UpdateTravelLocationMarkers(this, arMarkerArray, inner);
         break;
-    case 1:
+    case MapMarker::MS_LOCAL:
         PipboyMapMenu_UpdateDoorMarkers(this, arMarkerArray, inner);
         break;
     }
@@ -1645,7 +1647,7 @@ unsigned QuestMarkerCallback::PipboyMapMenu_lambda_de7ec03b_operator_call(unsign
     }
 
     markers->PushBack(*marker);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapMenu_lambda_de7ec03b_operator_call
 
@@ -2292,9 +2294,9 @@ int Closure::PipboyMapMenu_lambda_e1e330ed_operator_call(void* unused, void* apT
     if (PipboyValue_GetId(apTravelLocationMarker) == wanted || wanted == 0xffffffff)
     {
         *found = true;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapMenu_lambda_e1e330ed_operator_call
 

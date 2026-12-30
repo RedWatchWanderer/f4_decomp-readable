@@ -61,6 +61,11 @@
 #include "types/NiFogProperty.h"
 #include "types/TESFullName.h"
 #include "types/PositionPlayerEvent.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "types/MovementAvoidBoxResultSignal.h"
+#include "types/VATS.h"
 
 // @f4 0x140cec3b0
 namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call {
@@ -979,7 +984,7 @@ bool BGSSaveLoadManager_IsSavingAllowed(const BGSSaveLoadManager* self) // src: 
 
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString* msg = InterfaceStrings_QMessageBoxMenu();
-    return !UIMessageQueue_HasMessage(queue, msg, 1);
+    return !UIMessageQueue_HasMessage(queue, msg, UIMT_SHOW);
 }
 }   // namespace ns_BGSSaveLoadManager_IsSavingAllowed
 
@@ -3029,7 +3034,7 @@ void BGSSaveLoadManager::StartLoadGame()
     if (BSTSingletonSDMBase_pinstanceS_VATS->m40 != 0)
     {
         result15 = VATS_QuitVATSPlayback(BSTSingletonSDMBase_pinstanceS_VATS, 1, 0, 0);
-        result16 = VATS_SetMode(BSTSingletonSDMBase_pinstanceS_VATS, 0);
+        result16 = VATS_SetMode(BSTSingletonSDMBase_pinstanceS_VATS, VATS::VATS_MODE_NONE);
         result17 = BSTimer_SetGlobalTimeMultiplier(appTimer, 1.0f, 1);
     }
     do
@@ -3065,7 +3070,7 @@ void BGSSaveLoadManager::StartLoadGame()
     result28 = BSPathManager_CancelCurrentPathsAndPause(BSPathManager_QInstance_instance);
     result29 = DynamicNavmesh_RemoveNavmeshesForCreatedObjects(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
     result30 = DynamicNavmesh_ForceUpdate(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
-    result31 = MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, 0);
+    result31 = MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, MovementAvoidBoxResultSignal::RESULT_FAIL);
     result32 = BGSDynamicPersistenceManager_DemoteQueuedActors(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager);
     if (BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager == 0)
     {
@@ -3447,7 +3452,7 @@ struct Inner {
 
 extern "C" void BGSSaveLoadManager_SysUtilLoadCompleteCallback(int aeResult, void* apSaveDataFile)
 {
-    if (aeResult != 0) {
+    if (aeResult != BSSaveDataSystemUtility::RESULT_SUCCESS) {
         void* p = pSaveLoadManager;
         if (p != nullptr) {
             BGSSaveLoadManager_CleanUpSaveLoadFile(p);
@@ -4007,7 +4012,7 @@ uint32_t CollectLocations(Ctx* pCtx, void* arCell) {
         pCtx->table->Insert(pLoc);
         pLoc = pLoc->pParentLoc;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_79152dff_operator_call
 
@@ -4018,7 +4023,7 @@ void BGSLocation_HandleLocationLoad(void*, void*);
 int BGSSaveLoadManager_lambda_8b713c8c_operator_call(void* apArg1, void* apLoc)
 {
     BGSLocation_HandleLocationLoad(apLoc, apLoc);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_8b713c8c_operator_call
 
@@ -4029,7 +4034,7 @@ void BGSLocation_HandleLocationLoad();
 int BGSSaveLoadManager_lambda_8b713c8c_helper_func_cdecl()
 {
     BGSLocation_HandleLocationLoad();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_8b713c8c_helper_func_cdecl
 
@@ -4073,7 +4078,7 @@ uint32_t BGSSaveLoadManager_lambda_50a8b7ee_operator_call(uint64_t self, uint8_t
     } else {
         v0 = 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_50a8b7ee_operator_call
 
@@ -4114,7 +4119,7 @@ uint32_t BGSSaveLoadManager_lambda_50a8b7ee_helper_func_cdecl(uint8_t* apRef)
     } else {
         v0 = 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_50a8b7ee_helper_func_cdecl
 
@@ -4692,7 +4697,7 @@ uint32_t BSTArray_ForEach_BGSSaveLoadFileEntry(ItemArray* items)
             GetMemoryManager().Deallocate(item, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_BGSSaveLoadFileEntry
 
@@ -7142,7 +7147,7 @@ int BSContainer_ArrayElementDeleter_BGSSaveLoadFileEntry_operator_call(void* apA
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BGSSaveLoadFileEntry_operator_call
 
@@ -7155,7 +7160,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_8b713c8c_operator_call(voi
 {
     char* value1 = *reinterpret_cast<char**>(akKey);
     BGSLocation_HandleLocationLoad(value1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_8b713c8c_operator_call
 
@@ -9248,7 +9253,7 @@ int PlayerIDUpdater_ProcessEvent()
     {
         BGSSaveLoadManager_UpdateCurrentPlayerID(pSaveLoadManager, 1);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_PlayerIDUpdater_ProcessEvent
 

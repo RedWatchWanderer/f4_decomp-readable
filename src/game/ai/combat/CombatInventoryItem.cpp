@@ -65,6 +65,7 @@
 #include "shared/BGSObjectInstance.h"
 #include "types/CombatInventoryItemSlot.h"
 #include "types/CombatMagicEffectData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14104d810
 namespace ns_CombatInventoryItem_lambda_3917b636_operator_call {
@@ -4683,7 +4684,7 @@ uint32_t CombatInventoryItem_lambda_3b7719f9_operator_call(const FormTypeFilter*
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventoryItem_lambda_3b7719f9_operator_call
 

@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/BGSCharacterMorph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <float.h>
+#include "enums/BSContainer.h"
 
 // @f4 0x1402a2c70
 struct FloatCompareStruct
@@ -205,5 +206,5 @@ unsigned int BGSCharacterMorph_lambda_8bf1454f_operator_call(Object* apThis, voi
 	apThis->p0->u0 = apThis->p0->u0 | 0x100;
 	}
 	}
-	return 1;
+	return BSContainer::Continue;
 }

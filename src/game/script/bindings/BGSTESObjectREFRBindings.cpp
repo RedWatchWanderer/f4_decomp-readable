@@ -82,6 +82,11 @@
 #include "types/CALCED_OBJECT.h"
 #include "types/ContainerItemExtra.h"
 #include "types/INSTANCE_FILTER.h"
+#include "enums/BSContainer.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/EXTRA_FLAGS_ENUM.h"
+#include "enums/OBJECT_ACTION.h"
 
 // @f4 0x1413fb5d0
 namespace ns_BGSTESObjectREFRBindings_lambda_3917b636_operator_call {
@@ -125,7 +130,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSTESObjectREFRBindings_lambda_be147a70_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_be147a70_operator_call
 
@@ -747,7 +752,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(uint8_t* self, u
             t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1);
             if ((t2 != (uint64_t)0)) {
                 t3 = *(uint64_t*)(self + 0x8);
-                keywordItemCount = TESObjectREFR_GetKeywordItemCount((uint8_t*)t2, a1_in, 0, false, (uint8_t*)t3);
+                keywordItemCount = TESObjectREFR_GetKeywordItemCount((uint8_t*)t2, a1_in, NO_FORM, false, (uint8_t*)t3);
                 v0 = (uint64_t)keywordItemCount;
             } else {
                 v0 = t1;
@@ -791,7 +796,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(uint8_t* self, u
     } else {
         v5 = 0;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_740c9704_operator_call
 
@@ -6138,7 +6143,7 @@ __int64 BGSTESObjectREFRBindings_lambda_f0f57a00_operator_call(BSTArrayScrapBoun
         TESForm* apItem = apOther;
         AddUnique_TESBoundObject_BSScrapArrayAllocator(*apArray, &apItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_f0f57a00_operator_call
 
@@ -6430,18 +6435,18 @@ uint32_t BGSTESObjectREFRBindings_lambda_10580ac7_operator_call(uint64_t self, u
             if ((addUninitialized != 0xffffffffu)) {
                 if (((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
                     *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = ((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0);
-                    return 1;
+                    return BSContainer::Continue;
                 } else {
-                    return 1;
+                    return BSContainer::Continue;
                 }
             } else {
-                return 1;
+                return BSContainer::Continue;
             }
         } else {
-            return 1;
+            return BSContainer::Continue;
         }
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_10580ac7_operator_call
@@ -6616,7 +6621,7 @@ struct PointerCollector {
 uint32_t PointerCollector::BGSTESObjectREFRBindings_lambda_e776a429_operator_call(void* apRef)
 {
     m_array->Push(apRef);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_e776a429_operator_call
 
@@ -7399,7 +7404,7 @@ unsigned int HandleCollector::BGSTESObjectREFRBindings_lambda_815e26d7_operator_
             ref->DeleteThis();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_815e26d7_operator_call
 
@@ -7732,7 +7737,7 @@ struct ValueGapFunctor {
 uint32_t ValueGapFunctor::BGSTESObjectREFRBindings_lambda_e7061bee_operator_call(ActorValueInfo* arInfo) throw()
 {
     *total += (*actor)->valueOwner.GetBaseValue(arInfo) - (*actor)->valueOwner.GetValue(arInfo);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_e7061bee_operator_call
 
@@ -8333,7 +8338,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_547439b2_operator_call(char* self, char
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_547439b2_operator_call
 
@@ -9099,7 +9104,7 @@ void DoorTeleportData_SetConnectedCellsPublic(void* target, TESObjectREFR* objec
 void GameScript_mem_ObjectReference_Lock(TESObjectREFR* apVM, int auiStackID, TESObjectREFR* apSelf, bool arg1)
 {
     if (arg1) {
-        if (TESObjectREFR_GetAction(apSelf, 4))
+        if (TESObjectREFR_GetAction(apSelf, OBJECT_ACTION_OPEN))
             BGSOpenCloseForm_SetOpenState(apSelf, 0, true);
     }
 
@@ -10767,7 +10772,7 @@ void GameScript_mem_ObjectReference_SayCustom(ScriptLog* apVM, uint32_t auiStack
 {
     if (arg1) {
         Package* package = 0;
-        PackageMatch* match = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, 0, apSelf, arg4, 0, 0, arg1);
+        PackageMatch* match = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, DST_PLAYERDIALOGUE_CUSTOM, apSelf, arg4, 0, 0, arg1);
         if (match) {
             package = match->package;
         }
@@ -11878,7 +11883,7 @@ struct Setter
 // Sets flag 0x20 on the target and marks the form changed.
 void Setter::BGSTESObjectREFRBindings_lambda_c385c76f_operator_call(void* arExtra)
 {
-    ExtraDataList_SetExtraFlag(arExtra, 0x20, value);
+    ExtraDataList_SetExtraFlag(arExtra, EXTRA_FLAG_PLAYER_HAS_TAKEN, value);
     if (*form)
         (*form)->AddChange(0x80000000);
 }
@@ -13695,7 +13700,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_0b74b3ce_operator_call(const FormTypeFi
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_0b74b3ce_operator_call
 
@@ -13721,7 +13726,7 @@ struct AppendEntryVisitor
 int32_t AppendEntryVisitor::BGSTESObjectREFRBindings_lambda_61dbd2bb_operator_call(const ArrayEntry& arEquippedItem)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(destination->array, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_61dbd2bb_operator_call
 
@@ -17762,7 +17767,7 @@ int GridCellArray_ForEachCell_lambda_c1995f41(GridCellArray* owner, FilterResult
             ++*arFunctor->matches;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GridCellArray_ForEachCell_lambda_c1995f41
 
@@ -19678,7 +19683,7 @@ void GameScript_ModifyExtraData_lambda_c385c76f(char* aObj, char* aFunctor)
     if (value1 != 0) {
         uint8_t value4 = *aFunctor;
         char* value5 = *reinterpret_cast<char**>((value1 + 0x100));
-        ExtraDataList_SetExtraFlag(value5, 0x20, value4);
+        ExtraDataList_SetExtraFlag(value5, EXTRA_FLAG_PLAYER_HAS_TAKEN, value4);
         char* value7 = *reinterpret_cast<char**>((aFunctor + 0x8));
         char* value8 = *reinterpret_cast<char**>(value7);
         if (value8 != 0) {

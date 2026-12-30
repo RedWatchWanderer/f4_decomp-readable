@@ -39,6 +39,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/ImageSpaceManager.h"
 #include "types/GameMenuBase.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1412965f0
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
@@ -790,24 +791,24 @@ void LoadingMenu::Render() {
     renderer->bDefRenderMainScreen = false;
     renderer->EnableAO = false;
   }
-  bool temporalAA = BSGraphics_gState.TaaState == 1;
+  bool temporalAA = BSGraphics_gState.TaaState == ::BSGraphics::TAA_ENABLED;
   if (VatsEffectControl_Targets_iSize > 0) {
     ImageSpaceEffectModMenu_LoadingMenu = true;
     ImageSpaceEffectModMenu_bHighlightAll = true;
-    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 68, 26, 2, 0);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_MOD_MENU, 26, 2, 0);
     if (temporalAA) {
-      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 15, 2, 1, 0);
-      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 18, 1, 0, 0);
+      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_SHADER_GAMMA_CORRECT_LUT, 2, 1, 0);
+      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_TEMPORAL_AA, 1, 0, 0);
     } else {
-      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 15, 2, 0, 0);
+      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_SHADER_GAMMA_CORRECT_LUT, 2, 0, 0);
     }
     ImageSpaceEffectModMenu_LoadingMenu = false;
   } else {
     if (temporalAA) {
-      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 15, 2, 1, 0);
-      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 18, 1, 0, 0);
+      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_SHADER_GAMMA_CORRECT_LUT, 2, 1, 0);
+      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_TEMPORAL_AA, 1, 0, 0);
     } else {
-      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 15, 2, 0, 0);
+      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_SHADER_GAMMA_CORRECT_LUT, 2, 0, 0);
     }
   }
   BSGraphics_gRenderer.SetClearColor(0, 0, 0, 1);

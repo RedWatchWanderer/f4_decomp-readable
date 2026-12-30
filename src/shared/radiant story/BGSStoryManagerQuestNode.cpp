@@ -27,6 +27,7 @@
 #include "types/BGSStoryManagerBranchNode.h"
 #include "types/BGSStoryManagerNodeBase.h"
 #include "types/TESConditionItem.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1407f4ec0
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -1569,7 +1570,7 @@ struct Owner6 {
 int BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call(void* self, Owner6* apAlias)
 {
     if (apAlias) apAlias->Notify();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call
 

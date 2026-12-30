@@ -37,6 +37,7 @@
 #include "types/UI.h"
 #include "types/ShowHUDMessageEvent.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a3dc10
 namespace ns_HUDMessages_dtor {
@@ -7860,7 +7861,7 @@ void BSTValueEventSink_HUDMessageDisplayDataEvent_OnEventReceived();
 int BSTValueEventSink_HUDMessageDisplayDataEvent_ProcessEvent()
 {
     BSTValueEventSink_HUDMessageDisplayDataEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_HUDMessageDisplayDataEvent_ProcessEvent
 
@@ -7871,7 +7872,7 @@ void BSTValueEventSink_HUDQuestVaultBoySwfName_OnEventReceived();
 int BSTValueEventSink_HUDQuestVaultBoySwfName_ProcessEvent()
 {
     BSTValueEventSink_HUDQuestVaultBoySwfName_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_HUDQuestVaultBoySwfName_ProcessEvent
 
@@ -7882,7 +7883,7 @@ void BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent_OnEventReceived();
 int BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent_ProcessEvent()
 {
     BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent_ProcessEvent
 
@@ -7954,7 +7955,7 @@ uint32_t BSTValueEventSource_CanDisplayNextHUDMessage_ProcessEvent(BSTValueEvent
     } else {
         ValueEventReceiver<CanDisplayNextHUDMessage>::Send(requester, BSTValueEvent<CanDisplayNextHUDMessage>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_ProcessEvent
 
@@ -8026,7 +8027,7 @@ uint32_t BSTValueEventSource_HasHUDMessagesEvent_ProcessEvent(BSTValueEventSourc
     } else {
         ValueEventReceiver<HasHUDMessagesEvent>::Send(requester, BSTValueEvent<HasHUDMessagesEvent>(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HasHUDMessagesEvent_ProcessEvent
 

@@ -13,6 +13,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x1400b7e30
 struct ObjectReference;
@@ -31,7 +32,7 @@ bool BGSEntryPoint_HandleEntryPoint(int32_t condition, ObjectReference* subject,
 bool REFR_LOCK_IsBroken(const Form* form)
 {
     float conditionResult = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(0x10, pPlayer_2, &conditionResult);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::IGNORE_BROKEN_LOCK, pPlayer_2, &conditionResult);
     return form->formId >= (conditionResult != 0.0f ? 2u : 1u);
 }
 

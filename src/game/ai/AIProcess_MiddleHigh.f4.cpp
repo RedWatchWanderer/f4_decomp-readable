@@ -106,6 +106,10 @@
 #include "types/Crime.h"
 #include "types/TESRace.h"
 #include "types/RagdollFurnitureModifier.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140e6e8c0
 namespace ns_EquippedItem_LoadGame {
@@ -119,7 +123,7 @@ unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsig
 extern unsigned EquippedWeaponData_GetClassType_local_static_guard,EquippedWeaponData_GetClassType_uitype;extern char str_EquippedWeaponData[];void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned*,const char*,unsigned,bool);
 class EquippedItem{public:Instance item;BGSEquipSlot* slot;Index index;EquippedWeaponData* data;void LoadGame(BGSLoadFormBuffer*);};
 // src: PC_PDB_2019 0x140e6e8c0
-void EquippedItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){item.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(apLoadGameBuffer);unsigned formid=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&formid);slot=dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(formid));index.BGSEquipIndex_LoadGame(apLoadGameBuffer);unsigned uidataType=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uidataType,4,4);if(uidataType){unsigned crc;if(!(EquippedWeaponData_GetClassType_local_static_guard&1)){EquippedWeaponData_GetClassType_local_static_guard|=1;unsigned generated;BSCRC32_GenerateCRC_char_ForceCaseMode(&generated,str_EquippedWeaponData,0,false);crc=generated;EquippedWeaponData_GetClassType_uitype=crc;}else crc=EquippedWeaponData_GetClassType_uitype;EquippedWeaponData* created=0;if(uidataType==crc)created=new EquippedWeaponData;EquippedWeaponData* old=data;if(old!=created){if(created)_InterlockedIncrement(&created->count);data=created;if(old&&!_InterlockedDecrement(&old->count))old->Release();}data->Load(apLoadGameBuffer,this);}}
+void EquippedItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){item.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(apLoadGameBuffer);unsigned formid=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&formid);slot=dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(formid));index.BGSEquipIndex_LoadGame(apLoadGameBuffer);unsigned uidataType=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uidataType,4,4);if(uidataType){unsigned crc;if(!(EquippedWeaponData_GetClassType_local_static_guard&1)){EquippedWeaponData_GetClassType_local_static_guard|=1;unsigned generated;BSCRC32_GenerateCRC_char_ForceCaseMode(&generated,str_EquippedWeaponData,BSCRC32::FORCE_CASE_NONE,false);crc=generated;EquippedWeaponData_GetClassType_uitype=crc;}else crc=EquippedWeaponData_GetClassType_uitype;EquippedWeaponData* created=0;if(uidataType==crc)created=new EquippedWeaponData;EquippedWeaponData* old=data;if(old!=created){if(created)_InterlockedIncrement(&created->count);data=created;if(old&&!_InterlockedDecrement(&old->count))old->Release();}data->Load(apLoadGameBuffer,this);}}
 }   // namespace ns_EquippedItem_LoadGame
 
 // @f4 0x140e6ee50
@@ -2119,7 +2123,7 @@ bool AIProcess::GetActiveButReleasedRootData(
         for (uint32_t i = 0; i < pMiddleHigh->rootDataCount; ++i)
         {
             BehaviorRootRecord& record = pMiddleHigh->rootData[i];
-            if (record.active > 0 && record.released == 0)
+            if (record.active > NVAPI_INACTIVE && record.released == 0)
             {
                 BSFixedString idleRootName(pMiddleHigh->rootData[i].behaviorName);
                 BehaviorNameRemappingSingleton::GetRemappedBehaviorName(idleRootName);
@@ -2465,7 +2469,7 @@ bool AIProcess::SitOrSleep(Actor& arActor) {
             if (!package || package->type != 0x25) {
                 MarkerUserPointer spactor(furniture->GetMarkerUser(pMiddleHigh->iCurrentFurnitureMarkerId, true));
                 if (spactor.ptr && spactor.ptr != &arActor) {
-                    AIProcess_SetSitSleepState(this, &arActor, 0);
+                    AIProcess_SetSitSleepState(this, &arActor, SIT_SLEEP_NORMAL);
                     return true;
                 }
             }
@@ -9520,7 +9524,7 @@ int AIProcess_MiddleHigh_lambda_fe7b3b38_operator_call(void* unused, Args* arEqu
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_fe7b3b38_operator_call
 

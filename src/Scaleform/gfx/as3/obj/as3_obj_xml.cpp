@@ -18,6 +18,7 @@
 #include "shared/ThunkInfo.h"
 #include "shared/ASStringNode.h"
 #include "shared/RefCounted.h"
+#include "enums/Scaleform_GFx_AS3.h"
 
 // @f4 0x142156460
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_toStringProto {
@@ -12530,7 +12531,7 @@ Scaleform::GFx::AS3::InstanceTraits::Activation::Activation(Scaleform::GFx::AS3:
     if (--node->pPrev == 0)
         node->ReleaseNode();
 
-    this->TraitsType = 0xf;
+    this->TraitsType = ::Scaleform::GFx::AS3::Traits_Activation;
     this->MemSize = 0x40;
     this->vtable = Scaleform_GFx_AS3_InstanceTraits_Activation_vftable;
 }
@@ -13777,7 +13778,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
     apArg1->MethodIndTraits = 0;
     apArg1->VTableTraits = 0;
     MemoryHeap* value2;
-    apArg1->TraitsType = 9;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Function;
     value2 = vm->m30;
     Object4* result2 = (Object4*)(vm->m30->vf10(0x108, 0));
     Object4* value7;
@@ -14126,7 +14127,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_Function_ctor_VM(Function* apArg1)
     apArg1->MethodInfoInd = 0;
     apArg1->File = 0;
     apArg1->GOS = 0;
-    apArg1->TraitsType = 9;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Function;
     Scaleform_GFx_AS3_InstanceTraits_Function_RegisterSlots(apArg1);
     return apArg1;
 }
@@ -14200,7 +14201,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_Function_ctor_VMAbcFile(Function* apArg1,
     }
     void* result2 = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(file->VMRef->m1e8->mc8);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->m88, result2);
-    apArg1->TraitsType = 9;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Function;
     Scaleform_GFx_AS3_InstanceTraits_Function_RegisterSlots(apArg1);
     return apArg1;
 }
@@ -15532,7 +15533,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_Number_ctor(Number* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_Number_vftable;
-    apArg1->TraitsType = 4;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Number;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_Number_ctor
@@ -15588,7 +15589,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_Number_ctor(Number* apArg1)
 {
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_Number_vftable;
-    apArg1->TraitsType = 4;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Number;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Number_ctor
@@ -16015,7 +16016,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_QName_ctor(QName* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_QName_vftable;
-    apArg1->TraitsType = 0xc;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_QName;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_QName_ctor
@@ -16058,7 +16059,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_QName_ctor(QName* apArg1)
 {
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_QName_vftable;
-    apArg1->TraitsType = 0xc;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_QName;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_QName_ctor
@@ -17371,7 +17372,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_XMLList_ctor(XMLList* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_XMLList_vftable;
-    apArg1->TraitsType = 0xe;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_XMLList;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_XMLList_ctor
@@ -17642,7 +17643,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_int_ctor(int_* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_int_vftable;
-    apArg1->TraitsType = 2;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_SInt;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_int_ctor
@@ -17690,7 +17691,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_int_ctor(int_* apArg1)
 {
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_int_vftable;
-    apArg1->TraitsType = 2;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_SInt;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_ctor
@@ -17713,7 +17714,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_uint_ctor(uint* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_uint_vftable;
-    apArg1->TraitsType = 3;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_UInt;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_uint_ctor
@@ -17761,7 +17762,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_uint_ctor(uint* apArg1)
 {
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_uint_vftable;
-    apArg1->TraitsType = 3;
+    apArg1->TraitsType = Scaleform::GFx::AS3::Traits_UInt;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_uint_ctor

@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140833290
 namespace ns_BSAlignBoneModifierInterface_lambda_3917b636_operator_call {
@@ -102,7 +103,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // han
 uint32_t BSAlignBoneModifierInterface_lambda_22a7799a_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAlignBoneModifierInterface_lambda_22a7799a_operator_call
 
@@ -116,7 +117,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t BSAlignBoneModifierInterface_lambda_1c656b46_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAlignBoneModifierInterface_lambda_1c656b46_operator_call
 
@@ -258,7 +259,7 @@ int BSAlignBoneModifierInterface_lambda_f6f0d151_operator_call(TypeMatcher* matc
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAlignBoneModifierInterface_lambda_f6f0d151_operator_call
 
@@ -273,7 +274,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // h
 uint32_t BSAlignBoneModifierInterface_lambda_55d5d404_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAlignBoneModifierInterface_lambda_55d5d404_operator_call
 
@@ -294,7 +295,7 @@ int BSAlignBoneModifierInterface_lambda_fddc439a_operator_call(TypeMatcher* matc
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAlignBoneModifierInterface_lambda_fddc439a_operator_call
 

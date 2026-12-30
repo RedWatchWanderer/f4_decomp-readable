@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "types/BSFadeNode.h"
 #include "types/BSShaderPropertyLightData.h"
+#include "enums/BSContainer.h"
 
 uint64_t BSTObjectArena_ForEach_RemoveFencedLightsTask(int64_t *a1);
 
@@ -24,5 +25,5 @@ uint64_t BSTObjectArena_ForEach_RemoveFencedLightsTask(int64_t *self)
             v2 = v1 + 0x200;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }

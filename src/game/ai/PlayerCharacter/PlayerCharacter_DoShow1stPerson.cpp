@@ -14,6 +14,8 @@
 #include "shared/SubgraphIdentifier.h"
 #include "types/PlayerControls.h"
 #include "types/CachedValues.h"
+#include "enums/ACTOR_SOUND_HANDLE.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 class NiNode;
 class NiLight;
@@ -374,7 +376,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
         FirstThirdPersonSwitch::Event toFirst;
         FirstThirdPersonSwitch::Event toThird;
     } hplayerVoice;
-    hplayerVoice.voice = *AIProcess_GetSoundHandle(pCurrentProcess, 0);
+    hplayerVoice.voice = *AIProcess_GetSoundHandle(pCurrentProcess, ACTOR_SOUND_HANDLE_VOICE);
     if (BSSoundHandle_IsValid(&hplayerVoice.voice))
         ActorSounds_ApplyVoiceEffects(this, &hplayerVoice.voice, abFirstPerson);
 
@@ -430,7 +432,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
         PlayerCharacter_SwitchBehaviorGraph(this);
         AIProcess_ClearMuzzleFlashes(pCurrentProcess);
         if (bReloading)
-            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x6c, 2);
+            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_RELOAD, 2);
 
         BehaviorRootArray subgraphArray;
         if (AIProcess_GetSubGraphRootData(pCurrentProcess, true, &subgraphArray, false) && subgraphArray.size == 2)

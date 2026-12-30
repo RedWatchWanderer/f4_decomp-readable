@@ -64,6 +64,10 @@
 #include "types/TESPackage.h"
 #include "types/BGSAction.h"
 #include "types/PlayerControls.h"
+#include "enums/BSContainer.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/MagicSystem.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140df6010
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
@@ -1495,7 +1499,7 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
         int64_t *vt = *(int64_t **)(apActor + 0x58);
         float v10 = (*(float (**)(uint8_t *, uint32_t, uint8_t *))((uint8_t *)vt + 0x38))(apActor + 0x58, 2, arInfo);
         (*(void (**)(uint8_t *, uint32_t, uint8_t *, float))((uint8_t *)vt + 0x30))(apActor + 0x58, 2, arInfo, -v10);
-        Actor_SetWardState(apActor, 0);
+        Actor_SetWardState(apActor, MagicSystem::WS_NONE);
     }
     else {
         if (!(afDelta >= 0.0f)) {
@@ -2388,7 +2392,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int Actor_ActorValueOwner_lambda_ab90c027_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_ab90c027_operator_call
 
@@ -2401,7 +2405,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int Actor_ActorValueOwner_lambda_1f78c9bf_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_1f78c9bf_operator_call
 
@@ -3121,7 +3125,7 @@ void MobilityConditionModified(Actor* apActor, const ActorValueInfo* arInfo, boo
         && Actor_GetMobilityCrippled(pPlayer_2)
         && Actor_GetWantSprinting(pPlayer_2))
     {
-        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x37, 2);
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SPRINT_STOP, ::ActionInput::AP_TRY);
         PlayerCharacter_ToggleControllerSprint(pPlayer_2);
     }
 
@@ -3195,7 +3199,7 @@ SetMovementState:
         Data actionData;
         actionData.fData = 0.0f;
         TESActionData action;
-        ActionInput_ctor(&action, 2, apActor, (BGSAction*)ActionLegsHeal_pForm, nullptr, actionData);
+        ActionInput_ctor(&action, ::ActionInput::AP_TRY, apActor, (BGSAction*)ActionLegsHeal_pForm, nullptr, actionData);
         BSFixedString_ctor(&action.AnimEvent);
         BSFixedString_ctor(&action.TargetAnimEvent);
         action.pSequence = nullptr;
@@ -3434,7 +3438,7 @@ void Actor_ResetDamagePerSecond(void* object, void* target);
 int Actor_ActorValueOwner_lambda_41b1ae8c_operator_call(Node* object, void* arActor)
 {
     Actor_ResetDamagePerSecond(arActor, object->unknown000->unknown000);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_41b1ae8c_operator_call
 
@@ -3463,7 +3467,7 @@ uint32_t Actor_ActorValueOwner_lambda_14b1c3db_operator_call(uint64_t self, uint
         const uint64_t value831 = *reinterpret_cast<const uint64_t*>(self);
         ActorValueStorage_RemoveBaseActorValue((value831 + 0x338), arInfo);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_14b1c3db_operator_call
 
@@ -3494,7 +3498,7 @@ uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(uint64_t self, uint
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_2af2606a_operator_call
 
@@ -3655,7 +3659,7 @@ int Actor_ActorValueOwner_lambda_178637ea_operator_call(TypeMatcher* matcher, Fo
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_178637ea_operator_call
 
@@ -3667,7 +3671,7 @@ int Actor_ActorValueOwner_lambda_e63b9c32_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_e63b9c32_operator_call
 
@@ -3746,7 +3750,7 @@ int Actor_ActorValueOwner_lambda_3523f550_operator_call(Context* context, Target
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_3523f550_operator_call
 
@@ -3842,7 +3846,7 @@ uint32_t Handler::Actor_ActorValueOwner_lambda_2a9eff19_operator_call(Actor* apF
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_2a9eff19_operator_call
 
@@ -3962,7 +3966,7 @@ int HandleArray::BSTArray_ForEach_lambda_9e2b9b08(ResetFunctor& functor)
             refr->DecRefCount();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9e2b9b08
 
@@ -4718,7 +4722,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -5154,7 +5158,7 @@ extern "C" int HoldWardSpellsActiveEffectVisitor_operator_call(void* a1, void** 
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HoldWardSpellsActiveEffectVisitor_operator_call
 

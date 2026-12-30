@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/PipboyWorkshopMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/MemberValue.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140ba0570
 // Copies one Pipboy entry (a few named values plus an array of sub-entries)
@@ -212,5 +213,5 @@ int PipboyWorkshopMenu_lambda_8ab4c576_operator_call(EntryContext* ctx, PipboyOb
         sfworkshopEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC), sfworkshopDataArray);
         ctx->list->PushBack(sfworkshopEntry);
     }
-    return 1;
+    return BSContainer::Continue;
 }

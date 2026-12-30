@@ -27,6 +27,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BSFixedStringCS.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401b2cf0
 namespace ns_BGSLocalizedString_ctor {
@@ -2139,7 +2140,7 @@ extern "C" uint32_t BSContainer_HashMapDeleter_operator_call_PersistentStringInf
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_PersistentStringInfo
 
@@ -2162,7 +2163,7 @@ int BSContainer_HashMapDeleter_BSFixedString_StringFileInfo_operator_call(void* 
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_BSFixedString_StringFileInfo_operator_call
 

@@ -13,6 +13,7 @@
 #include "types/BGSMessage.h"
 #include "types/BSInputEventReceiver.h"
 #include "types/ControlsRemappedEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141276af0
 struct Actor_141276af0;
@@ -907,7 +908,7 @@ uint32_t BSTArray_ForEach_HelpMessageManager(Container* container)
         if (element->unknown000)
             element->unknown030 = BGSMessage_GetConvertedDescription(element->unknown000, element->unknown010);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_HelpMessageManager
 

@@ -1,5 +1,6 @@
 // Functions of Scaleform/render/Render_CacheEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x14244e4a0
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_Create {
@@ -506,7 +507,7 @@ ViewMatrix3DEffect* ViewMatrix3DEffect::Scaleform_Render_ViewMatrix3DEffect_ctor
     vtbl = Scaleform_Render_ViewMatrix3DEffect_vftable;
     unk10 = 0;
     InitEntry(&first, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(10, state->unk08), node);
-    InitEntry(&second, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(11, 0), node);
+    InitEntry(&second, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(Scaleform::Render::SortKey_ViewMatrix3DEnd, 0), node);
     return this;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_ctor

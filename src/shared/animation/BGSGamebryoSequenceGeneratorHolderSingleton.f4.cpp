@@ -14,6 +14,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSMovementDataChangedEvent.h"
 #include "NiAVObject.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x14080b090
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence {
@@ -509,7 +510,7 @@ int Lambda::BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_ca
         NiControllerSequence_Activate(seq, 0, 1, real_3f800000, 0.0f, 0, 0);
         seq->m_uState = 0;
         pGen->seq = seq;
-        pGen->m_bLooping = (seq->m_eCycleType == 0);
+        pGen->m_bLooping = (seq->m_eCycleType == NiTimeController::LOOP);
         (*ppGraph)->bControlsGamebryoAnimation = 1;
         *pDuration = (seq->m_fEndKeyTime - seq->m_fBeginKeyTime) / seq->m_fFrequency;
         BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence(pThis, *ppGraph, seq, pEvents);

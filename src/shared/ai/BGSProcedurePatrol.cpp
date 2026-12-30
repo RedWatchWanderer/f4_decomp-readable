@@ -38,6 +38,9 @@
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "types/BSActorPathingMessageQueue.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
+#include "enums/FLY_STATE.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 // @f4 0x1406ebe90
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -139,7 +142,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedurePatrol_lambda_abd6c73b_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedurePatrol_lambda_abd6c73b_operator_call
 
@@ -577,7 +580,7 @@ void BGSProcedurePatrol::InitActorAnimPose(BGSProcessContext &arContext) const
         state->pSitSleepState =
             static_cast<BGSProcedureSitSleepExecState *>(newState);
         PackageTarget *target = state->furniture.pTarget;
-        PackageTarget_SetTargType(target, 0);
+        PackageTarget_SetTargType(target, PTT_REFERENCE);
         PackageTarget_SetTargReference(target, destination);
         if (furniture->CanSleepOn())
           state->pSitSleepState->InitSleep(&state->furniture);
@@ -1594,7 +1597,7 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContex
             const uint64_t callResult401 = (*reinterpret_cast<const MemberCallback_28*>(value341 + 0x460))(value101);
             if (!(callResult401 == 0)) {
                 *reinterpret_cast<uint8_t*>(self + 0x7a) = 0;
-                Actor_StartFlight(value101, 2);
+                Actor_StartFlight(value101, FLY_STATE_CRUISING);
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x48);
                 if (!(value681 == 0)) {
                     *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
@@ -1826,7 +1829,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
         if (held.ptr != 0 && TESObjectREFR_IsFurniture(held.ptr))
         {
             void* controller = task->FurnTarget_Pointer;
-            PackageTarget_SetTargType(controller, 0);
+            PackageTarget_SetTargType(controller, PTT_REFERENCE);
             Handle second;
             PackageTarget_SetTargReference_BSPointerHandle(controller, *task->handler->PatrolActorPackageData_GetCurrentReference(&second));
             BGSProcedureSitSleepExecState_SetExternalTarget(task->pSitSleepExecState, &task->unk28);
@@ -2008,7 +2011,7 @@ int BGSProcedurePatrol_lambda_d783daf5_operator_call(TypeMatcher* matcher, Form*
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedurePatrol_lambda_d783daf5_operator_call
 
@@ -2020,7 +2023,7 @@ int BGSProcedurePatrol_lambda_46b2fccb_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedurePatrol_lambda_46b2fccb_operator_call
 
@@ -2041,7 +2044,7 @@ int BGSProcedurePatrol_lambda_e1aab458_operator_call(TypeMatcher* matcher, Form*
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedurePatrol_lambda_e1aab458_operator_call
 
@@ -2491,7 +2494,7 @@ int BuildPathingLocationArrayFromRefs_operator_call(BuildPathingLocationArrayFro
         }
         value15 = value2;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildPathingLocationArrayFromRefs_operator_call
 

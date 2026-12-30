@@ -6,6 +6,7 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/MiddleLowProcessData.h"
 #include "types/HighProcessData.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 // @f4 0x140d81990
 class TESCustomPackageData;
@@ -157,7 +158,7 @@ void Actor::InitiateKeepAnEyeOnPackage(Actor* apActorToPursue, const IPackageDat
             pPackage->iPackFlags &= ~0x800000u;
         TESPackage_SetOwnerQuest(pPackage, pCurrent->pOwnerQuest);
     }
-    pPackage->ePROCEDURE_TYPE = 0x30;
+    pPackage->ePROCEDURE_TYPE = PACKAGE_PROCEDURE_KEEP_AN_EYE_ON;
     pPackage->GetCustomPackageData()->BuildKeepAnEyeOnProcedureTree();
     pPackage->GetCustomPackageData()->InitKeepAnEyeOnPackageData(apActorToPursue, apWhileWithinLoc, apUntilWithinLoc);
     PutCreatedPackage(pPackage, true, true, false);

@@ -41,6 +41,7 @@
 #include "types/EVENT_COLLECT_FILTER.h"
 #include "types/IDLE_REPLAY_DELAY.h"
 #include "types/TESIdleManager.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405a9f10
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1640,13 +1641,13 @@ uint32_t TESIdleManager_lambda_88342bdd_operator_call(uint64_t self, uint64_t pi
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
         if (!((static_cast<uint8_t>((value2 >> 3)) & 1) != 0)) {
             TESForm_InitItem(value1);
-            return 1;
+            return BSContainer::Continue;
         }
         *reinterpret_cast<uint8_t*>(abRemove) = 1;
-        return 1;
+        return BSContainer::Continue;
     }
     *reinterpret_cast<uint8_t*>(abRemove) = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESIdleManager_lambda_88342bdd_operator_call
 
@@ -1668,11 +1669,11 @@ extern "C" int TESIdleManager_lambda_88342bdd_helper_func_cdecl(TESIdleForm** pi
         uint8_t bit = (uint8_t)((flags >> 3) & 1);
         if (bit == 0) {
             TESForm_InitItem(obj);
-            return 1;
+            return BSContainer::Continue;
         }
     }
     *abRemove = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESIdleManager_lambda_88342bdd_helper_func_cdecl
 
@@ -1690,10 +1691,10 @@ int TESIdleManager_lambda_eb0f7f22_operator_call(void* self, Object** pidle, boo
     if (o && TESIdleForm_InitParents(o, 0))
     {
         *abRemove = true;
-        return 1;
+        return BSContainer::Continue;
     }
     *abRemove = false;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESIdleManager_lambda_eb0f7f22_operator_call
 
@@ -1706,10 +1707,10 @@ extern "C" int TESIdleManager_lambda_eb0f7f22_helper_func_cdecl(void** pidle, ui
     void* obj = *pidle;
     if (obj != nullptr && TESIdleForm_InitParents(obj, 0)) {
         *abRemove = 1;
-        return 1;
+        return BSContainer::Continue;
     }
     *abRemove = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESIdleManager_lambda_eb0f7f22_helper_func_cdecl
 
@@ -2125,7 +2126,7 @@ uint32_t ItemArray::BSTArray_ForEach_TESIdleForm()
         if (item != 0)
             item->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_TESIdleForm
 

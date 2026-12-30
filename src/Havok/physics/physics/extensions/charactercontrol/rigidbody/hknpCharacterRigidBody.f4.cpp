@@ -23,6 +23,8 @@
 #include "shared/hknpSimulation.h"
 #include "types/hkClass.h"
 #include "types/hkLocalFrame.h"
+#include "types/hknpActivationMode.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x141a71380
 namespace ns_hknpCharacterRigidBody_ctor {
@@ -293,7 +295,7 @@ extern void*hknpCharacterRigidBody_vftable[];extern void*hkBaseObject_vftable[];
 struct ManifoldArray{void*data;unsigned size;int capacity;void Clear(){size=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.vtable->Free(&hkContainerHeapAllocator_s_alloc,data,(capacity&0x3fffffff)*64);data=0;capacity=(int)0x80000000;}};
 template<class T>class hkRefPtr{public:T*p;~hkRefPtr(){if(p)p->Drop();p=0;}};
 class hknpCharacterRigidBody:public hkBaseObject{public:void*field8;hknpBodyId m_bodyId;unsigned field14;HavokReference*m_shape;World*m_world;hkRefPtr<HavokReference>m_listener;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;ManifoldArray manifold;virtual~hknpCharacterRigidBody();};
-hknpCharacterRigidBody::~hknpCharacterRigidBody(){if(m_world){hkSignal_unsubscribeAll(&m_world->signal578,this);hkSignal_unsubscribeAll(&m_world->signal580,this);hkSignal_unsubscribeAll(&m_world->signal590,this);if(m_bodyId.isValid()){hkSignal_unsubscribeAll(hknpWorld_getEventSignal_hknpBodyId(m_world,2,m_bodyId),this);hknpWorld_destroyBodies(m_world,&m_bodyId,1,1);}}m_shape->Drop();manifold.Clear();}
+hknpCharacterRigidBody::~hknpCharacterRigidBody(){if(m_world){hkSignal_unsubscribeAll(&m_world->signal578,this);hkSignal_unsubscribeAll(&m_world->signal580,this);hkSignal_unsubscribeAll(&m_world->signal590,this);if(m_bodyId.isValid()){hkSignal_unsubscribeAll(hknpWorld_getEventSignal_hknpBodyId(m_world,hknpEventType::MANIFOLD_PROCESSED,m_bodyId),this);hknpWorld_destroyBodies(m_world,&m_bodyId,1,hknpActivationMode::ACTIVATE);}}m_shape->Drop();manifold.Clear();}
 }   // namespace ns_hknpCharacterRigidBody_dtor
 
 // @f4 0x141a72020

@@ -8,6 +8,7 @@
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
 #include "MemoryManager.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142536860
 namespace ns_MovementMessageBlocked_ctor {
@@ -41,7 +42,7 @@ int MovementMessageBlocked_GetType()
 {
     if (icrc_MovementMessageBlocked == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageBlocked, "MovementMessageBlocked", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageBlocked, "MovementMessageBlocked", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageBlocked;
 }
@@ -55,7 +56,7 @@ int MovementMessageBlocked_GetClassType()
 {
     if (icrc_MovementMessageBlocked == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageBlocked, "MovementMessageBlocked", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageBlocked, "MovementMessageBlocked", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_MovementMessageBlocked;
 }
@@ -419,7 +420,7 @@ void init_autoRegisterMovementMessageBlocked()
 {
     if (icrc_MovementMessageBlocked == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageBlocked, "MovementMessageBlocked", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageBlocked, "MovementMessageBlocked", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageBlocked(autoRegisterMovementMessageBlocked, icrc_MovementMessageBlocked);
     atexit_atonexit(atexit_autoRegisterMovementMessageBlocked);

@@ -23,6 +23,7 @@
 #include "types/hkbPhysicsInterface.h"
 #include "types/hknpRagdollData.h"
 #include "types/hkbnpSerializedRagdollInterface.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141734a60
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
@@ -410,7 +411,7 @@ int BSRagdollUtils_lambda_8ecb477d_operator_call(RagdollSkeletonRemapData** aOwn
     while (!BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor(table, table->pEntries, hash,
                           (const short*)&aOldBoneIdx, (const short*)&aNewBoneIdx, &functor))
         BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator(table);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSRagdollUtils_lambda_8ecb477d_operator_call
 

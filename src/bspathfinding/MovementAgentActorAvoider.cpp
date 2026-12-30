@@ -481,7 +481,7 @@ private:
 // src: PC_PDB_2019 0x142544060
 void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdateData &arUpdateData,
                                                   MovementPathManagerAgentReturnData &arReturnData) {
-  arReturnData.eResult = 0;
+  arReturnData.eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
   if (bUseActorAvoidanceSC_uValue_str && eState == STATE_NONE) {
     if (spRequest && (BSPathingRequest_QActorAvoidanceParameters(spRequest).Flags & 3) == 1)
       return;
@@ -492,18 +492,18 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
     if (pPathManager)
       pPathManager->GetDistanceToStoppingPoint(fdistanceToStopingPoint);
     if (fdistanceToStopingPoint > pMovementState->GetLength() * 0.5f) {
-      for (unsigned i = 0; i < AvoidActorsA.size && arReturnData.eResult == 0; ++i) {
+      for (unsigned i = 0; i < AvoidActorsA.size && arReturnData.eResult == MovementPathManagerAgentReturnData::CONTINUE_PATHING; ++i) {
         AvoidActorInfo &rinfo = AvoidActorsA.data[i];
         if (MovementActorAvoidanceParameters_ShouldAvoidActor(&BSPathingRequest_QActorAvoidanceParameters(spRequest), MyID, Priority, rinfo.iActorID, rinfo.Priority)) {
           if (rinfo.bTriggerRepath) {
-            arReturnData.eResult = 3;
+            arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
           } else if (pMovementState->IsMoving() && pRegisterInterface) {
             IMovementQuerySpeed *pSpeed =
                 static_cast<IMovementQuerySpeed *>(pRegisterInterface->QueryInterface(IMovementPlannerSetArbitration_TypeString));
             if (pSpeed) {
               float fMinSpeed = fMaxTimeBlockedByActorsSC_uValue_str;
               if (pSpeed->GetSpeed() > fMinSpeed)
-                arReturnData.eResult = 4;
+                arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_FAIL;
             }
           }
         }

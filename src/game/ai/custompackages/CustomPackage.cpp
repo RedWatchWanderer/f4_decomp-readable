@@ -17,6 +17,8 @@
 #include "shared/BGSPackageDataList.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "types/CustomActorPackageData.h"
+#include "enums/BSContainer.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140f51e40
 namespace ns_CustomPackage_lambda_3917b636_operator_call {
@@ -410,7 +412,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CustomPackage_lambda_d0851694_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CustomPackage_lambda_d0851694_operator_call
 
@@ -423,7 +425,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CustomPackage_lambda_82631637_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CustomPackage_lambda_82631637_operator_call
 
@@ -535,7 +537,7 @@ int CustomPackage_lambda_ba67d884_operator_call(TypeMatcher* matcher, Form** arE
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CustomPackage_lambda_ba67d884_operator_call
 
@@ -547,7 +549,7 @@ int CustomPackage_lambda_705d8f51_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CustomPackage_lambda_705d8f51_operator_call
 
@@ -614,7 +616,7 @@ class CustomActorPackageData;
 
 unsigned int CustomActorPackageData_GetPackageType(const CustomActorPackageData*)
 {
-    return 0x12u;
+    return PTYPE_CUSTOM;
 }
 }   // namespace ns_CustomActorPackageData_GetPackageType
 

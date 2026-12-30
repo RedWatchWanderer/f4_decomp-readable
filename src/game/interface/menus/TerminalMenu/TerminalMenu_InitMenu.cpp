@@ -13,6 +13,9 @@
 #include "types/BGSKeyword.h"
 #include "types/TESContainer.h"
 #include "types/IUIMessageData.h"
+#include "enums/Interface3D.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
@@ -201,7 +204,7 @@ static inline BGSNote *CurrentHolotape() {
 
 static __forceinline void SetHolotape(BGSNote *note) {
   BGSTerminal_MenuItem_SetDisplayResult(&TerminalMenuUtils_holotapeMenuItemHandler, note);
-  BSUIMessageData_SendUIStringMessage(BSFixedString("TerminalMenuButtons"), 6,
+  BSUIMessageData_SendUIStringMessage(BSFixedString("TerminalMenuButtons"), UIMT_USER_EVENT,
                 BSFixedString("SetHolotapeButtonText"));
 }
 
@@ -240,11 +243,11 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
   rendererName = TerminalMenuUtils_spTerminalRef ? InterfaceStrings_QTerminalMenu() : PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_PipboyManager);
   Renderer *renderer = Interface3D_Renderer_GetByName(rendererName);
   if (!renderer) {
-    renderer = Interface3D_Renderer_Create(rendererName, 6, 0, false);
+    renderer = Interface3D_Renderer_Create(rendererName, UIDP_STANDARD, 0, false);
     if (renderer) {
-      Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, 0);
-      Interface3D_Renderer_Offscreen_SetPostEffect(renderer, 1);
-      Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, 0);
+      Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, Interface3D::OM_PIPBOY);
+      Interface3D_Renderer_Offscreen_SetPostEffect(renderer, Interface3D::PE_PIPBOY);
+      Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, Interface3D::BG_LIVE);
     }
   }
   if (renderer) {
@@ -259,7 +262,7 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
       Interface3D_Renderer_Enable(renderer, false);
     } else {
       TerminalMenuUtils_RenderArea.Set(PowerArmor_QActorInPowerArmor(*pPlayer_2));
-      BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QPipboyMenu(), 0, InterfaceStrings_QTerminalRenderOverride(), true);
+      BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QPipboyMenu(), UIMT_UPDATE, InterfaceStrings_QTerminalRenderOverride(), true);
     }
     Interface3D_Renderer_SetViewport(renderer, *movie, TerminalMenuUtils_RenderArea);
   }

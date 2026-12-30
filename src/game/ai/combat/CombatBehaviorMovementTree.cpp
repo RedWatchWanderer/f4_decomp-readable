@@ -40,6 +40,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeWrapperNode.h"
 #include "shared/CombatBehaviorAttacker.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141184510
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -303,7 +304,7 @@ uint32_t CombatBehaviorMovementTree_lambda_e0529cda_operator_call(const FormType
     {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorMovementTree_lambda_e0529cda_operator_call
 
@@ -315,7 +316,7 @@ int CombatBehaviorMovementTree_lambda_aa75edd0_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorMovementTree_lambda_aa75edd0_operator_call
 

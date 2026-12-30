@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "enums/_NvAPI_Status.h"
 
 typedef void* (*FactoryFn)(int id);
 typedef void (*InitFn)(int id, void** context);
@@ -44,7 +45,7 @@ int NvAPI_D3D_ReleaseDirectModeDisplay(unsigned long vendorId, void* phDisplay)
     if (nvapi_vtbl_428 == 0) {
         g_module_numApiInUse[frame.nvapiModuleId] =
             g_module_numApiInUse[frame.nvapiModuleId] - 1;
-        return -3;
+        return NVAPI_NO_IMPLEMENTATION;
     }
 
     frame.cast = nvapi_vtbl_428;

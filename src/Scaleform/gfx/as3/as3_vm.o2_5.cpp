@@ -6,6 +6,9 @@
 #include <new>
 #include <stddef.h>
 #include "shared/MovieDefRootNode.h"
+#include "enums/Scaleform_GFx.h"
+#include "enums/Scaleform_GFx_AS3_Abc.h"
+#include "enums/Scaleform_GFx_AS3_TR.h"
 
 // @f4 0x1420b3590
 namespace ns_Scaleform_ArrayBase_IsEmpty_ArrayDataDH {
@@ -1287,8 +1290,8 @@ bool AvmSprite::IsFocusEnabled(int fmt) const
 {
     switch (fmt)
     {
-    case 3:  return true;                       // GFx_FocusMovedByAS
-    case 1:  return IsButtonMode() || IsTabable();   // GFx_FocusMovedByMouse
+    case Scaleform::GFx::GFx_FocusMovedByAS:  return true;                       // GFx_FocusMovedByAS
+    case Scaleform::GFx::GFx_FocusMovedByMouse:  return IsButtonMode() || IsTabable();   // GFx_FocusMovedByMouse
     default: ;
     }
     return ActsAsButton();
@@ -8781,7 +8784,7 @@ void atexit_Scaleform_GFx_AS3_Value_GetUndefined_v();
 
 void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString(Object3* apArg1, Object4* apArg2, int kind, Object* uri)
 {
-    if (uri->m0->m20 == 0 && kind == 0)
+    if (uri->m0->m20 == 0 && kind == Scaleform::GFx::AS3::Abc::NS_Public)
     {
         Object5* hoist0 = apArg1->m1a8;
         apArg2->m0 = hoist0;
@@ -10011,17 +10014,17 @@ bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State* to
     Array* first = 0;
     switch (ms)
     {
-    case 0: first = &to->array38; break;
-    case 1: first = &to->array58; break;
-    case 2: first = &to->array18; break;
+    case Scaleform::GFx::AS3::TR::msOpStack: first = &to->array38; break;
+    case Scaleform::GFx::AS3::TR::msScopeStack: first = &to->array58; break;
+    case Scaleform::GFx::AS3::TR::msRegisterFile: first = &to->array18; break;
     }
 
     Array* second = 0;
     switch (ms)
     {
-    case 0: second = &from->array38; break;
-    case 1: second = &from->array58; break;
-    case 2: second = &from->array18; break;
+    case Scaleform::GFx::AS3::TR::msOpStack: second = &from->array38; break;
+    case Scaleform::GFx::AS3::TR::msScopeStack: second = &from->array58; break;
+    case Scaleform::GFx::AS3::TR::msRegisterFile: second = &from->array18; break;
     }
 
     if (check_size && first->size != second->size)

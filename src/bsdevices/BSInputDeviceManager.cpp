@@ -8,6 +8,8 @@
 #include "shared/InputEvent.h"
 #include "types/BSInputDevice.h"
 #include "BSFixedString.h"
+#include "enums/INPUT_DEVICE.h"
+#include "enums/INPUT_EVENT_TYPE.h"
 
 // @f4 0x141b2bd10
 namespace ns_BSInputDeviceManager_ctor {
@@ -476,15 +478,15 @@ public:
 
 void BSInputDeviceManager_CreateInputDevices(uint64_t self)
 {
-    const uint64_t callResult151 = BSInputDeviceFactory_CreateInputDevice(0);
+    const uint64_t callResult151 = BSInputDeviceFactory_CreateInputDevice(ID_KEYBOARD);
     *reinterpret_cast<uint64_t*>(self + 0x8) = callResult151;
-    const uint64_t callResult291 = BSInputDeviceFactory_CreateInputDevice(4);
+    const uint64_t callResult291 = BSInputDeviceFactory_CreateInputDevice(ID_VIRTUAL_KEYBOARD);
     *reinterpret_cast<uint64_t*>(self + 0x28) = callResult291;
-    const uint64_t callResult431 = BSInputDeviceFactory_CreateInputDevice(1);
+    const uint64_t callResult431 = BSInputDeviceFactory_CreateInputDevice(ID_MOUSE);
     *reinterpret_cast<uint64_t*>(self + 0x10) = callResult431;
-    const uint64_t callResult571 = BSInputDeviceFactory_CreateInputDevice(2);
+    const uint64_t callResult571 = BSInputDeviceFactory_CreateInputDevice(ID_GAMEPAD);
     *reinterpret_cast<uint64_t*>(self + 0x18) = callResult571;
-    const uint64_t callResult711 = BSInputDeviceFactory_CreateInputDevice(2);
+    const uint64_t callResult711 = BSInputDeviceFactory_CreateInputDevice(ID_GAMEPAD);
     *reinterpret_cast<uint64_t*>(self + 0x20) = callResult711;
     uint64_t loopValue1 = callResult711;
     uint64_t loopValue2 = static_cast<uint64_t>(0);
@@ -599,8 +601,8 @@ KinectEvent* KinectEvent_ctor(KinectEvent* apThis)
 	IDEvent_ctor(apThis);
 	apThis->pVtable = KinectEvent_vftable;
 	BSFixedString_ctor(&apThis->strHeard);
-	apThis->eDevice = 3;
-	apThis->eEventType = 6;
+	apThis->eDevice = ID_KINECT;
+	apThis->eEventType = IET_KINECT;
 	return apThis;
 }
 }   // namespace ns_KinectEvent_ctor
@@ -664,10 +666,10 @@ ThumbstickEvent* ThumbstickEvent_ctor(ThumbstickEvent* apThis)
 {
 	IDEvent_ctor(apThis);
 	apThis->pVtable = ThumbstickEvent_vftable;
-	apThis->eDevice = 2;
+	apThis->eDevice = ID_GAMEPAD;
 	apThis->u38 = 0;
 	apThis->u40 = 0;
-	apThis->eEventType = 4;
+	apThis->eEventType = IET_THUMBSTICK;
 	return apThis;
 }
 }   // namespace ns_ThumbstickEvent_ctor

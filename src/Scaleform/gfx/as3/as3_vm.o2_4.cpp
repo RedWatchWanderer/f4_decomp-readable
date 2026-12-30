@@ -10,6 +10,8 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/SlotInfo.h"
 #include "shared/ASStringNode.h"
+#include "enums/Scaleform_GFx_AS3.h"
+#include "enums/Scaleform_GFx_AS3_Abc.h"
 
 // @f4 0x1420a6ed0
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Object {
@@ -2092,7 +2094,7 @@ void atexit_Scaleform_GFx_AS3_Value_GetUndefined_v();
 
 void* VM::GetInternedNamespace(int kind, Object* uri)
 {
-    if (uri->m0->m20 == 0 && kind == 0)
+    if (uri->m0->m20 == 0 && kind == Scaleform::GFx::AS3::Abc::NS_Public)
     {
         return m1a8;
     }
@@ -2181,7 +2183,7 @@ Namespace&VM::GetInternedNamespace(int kind, const StringDataPtr& uri)
     ASStringNode** slot = &node;
     retainNode(*slot);
     Namespace* result;
-    if (nodeHasFlags(node) || kind != 0)
+    if (nodeHasFlags(node) || kind != Scaleform::GFx::AS3::Abc::NS_Public)
     {
         TraitsManager* traits = *(TraitsManager**)((char*)m_traitsHolder + 0xc8);
         if (!(S9_AS3_All & 1))
@@ -12116,9 +12118,9 @@ CheckResult Scaleform_GFx_AS3_AbstractLessThan(int* val_res, void* l, void* r);
 CheckResult Scaleform_GFx_AS3_GreaterThan(bool& result, void* l, void* r)
 {
     CheckResult res;
-    int val_res = 0;
+    int val_res = Scaleform::GFx::AS3::undefined3;
     res = Scaleform_GFx_AS3_AbstractLessThan(&val_res, r, l);
-    result = val_res == 1;
+    result = val_res == Scaleform::GFx::AS3::true3;
     return res;
 }
 }   // namespace ns_Scaleform_GFx_AS3_GreaterThan

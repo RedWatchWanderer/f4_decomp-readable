@@ -72,7 +72,7 @@ public:
 BSSystemFileStorage::BSSystemFileStorage(const char* apFilename, uint32_t aAccessMode, uint32_t aOpenMode)
     : file(apFilename, aAccessMode, aOpenMode, false, 0, false)
 {
-    canRead = aAccessMode <= 1;
+    canRead = aAccessMode <= ::BSSystemFile::AM_RDWR;
     canWrite = aAccessMode - 1 <= 1;
     opened = (file.flags & 0x3fffffff) == 0;
 }
@@ -169,7 +169,7 @@ void* BSSystemFileStorage::BSSystemFileStorage_GetPosition()
 {
     void* filePosition = 0;
     if (FileIsGood) {
-        uint32_t n = BSSystemFile_DoSeek(&TheFile, 0, 1, &filePosition);
+        uint32_t n = BSSystemFile_DoSeek(&TheFile, 0, ::BSSystemFile::SM_CUR, &filePosition);
         TheFile.capacityAndFlags &= DONT_DEALLOCATE_FLAG;
         TheFile.capacityAndFlags |= n;
         if (n == 0) {

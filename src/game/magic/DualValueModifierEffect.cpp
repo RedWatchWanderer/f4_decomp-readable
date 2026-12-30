@@ -12,6 +12,7 @@
 #include "shared/NiRefObj.h"
 #include "Actor.h"
 #include "types/EffectItem.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c5c9a0
 namespace ns_DualValueModifierEffect_lambda_3917b636_operator_call {
@@ -753,7 +754,7 @@ void ValueModifierEffect_CheckTarget();
 
 void init_dualValueRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(dualValueRegistrar, 5, DualValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(dualValueRegistrar, EffectArchetypes::DUAL_VALUE_MODIFIER, DualValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
 
 // @f4 0x142a95cc0

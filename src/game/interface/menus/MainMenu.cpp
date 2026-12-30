@@ -29,6 +29,13 @@
 #include "BSSoundHandle.h"
 #include "types/BGSSoundCategory.h"
 #include "types/MainMenu.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/BSGraphics.h"
+#include "enums/BSPlatform.h"
+#include "enums/BSPlatform_BizInt.h"
+#include "enums/BSPlatform_Logger.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x14129fe90
 namespace ns_MainMenu_lambda_3917b636_operator_call {
@@ -395,7 +402,7 @@ extern "C" void MainMenu_OpenMainMenu(bool abInitialMainMenu)
     if (StartMenuBase_pMenu_S == nullptr) {
         void* rbx = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* rax = InterfaceStrings_QMainMenu();
-        UIMessageQueue_AddMessage(rbx, rax, 1);
+        UIMessageQueue_AddMessage(rbx, rax, UIMT_SHOW);
         LoadingMenu_bLoadingToMainMenu_S = 1;
     }
 }
@@ -418,7 +425,7 @@ void MainMenu::OpenMainMenuAfterInstallScreen()
     MainMenu_bShowIntroBink = 0;
     if (StartMenuBase_pMenu_S == 0) {
         void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(value, InterfaceStrings_QMainMenu(), 1);
+        UIMessageQueue_AddMessage(value, InterfaceStrings_QMainMenu(), UIMT_SHOW);
         LoadingMenu_bLoadingToMainMenu_S = true;
     }
 }
@@ -497,14 +504,14 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
         self[0x54] = MVar1;
         if (MVar1 == (uint8_t)0x0) {
             ((MainMenu *)(self + -0x228))->UpdateDLCList(false);
-            return 0;
+            return Continue;
         }
     }
     else {
         v3 = ((uint8_t *)&(InterfaceStrings::QCreationClubMenu()));
         if (*(int64_t *)arEvent == *(int64_t *)v3) {
             if ((arEvent[8] != (uint8_t)0x0) && (((MainMenu *)(self + -0x228))->EnableModManagerMusic(true), arEvent[8] != (uint8_t)0x0)) {
-                return 0;
+                return Continue;
             }
             this_00 = ((uint8_t *)&(BSSystemUtility::QInstance()));
             v2 = ((BSSystemUtility *)(this_00))->GetUserSignedIn();
@@ -519,7 +526,7 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
             ((BSPlatform::BSBethesdaPlatform *)(BSTSingletonSDMBase_pinstanceS_BSPlatform))->SubmitBizIntClientTrackingEvent((BSPlatform::BizInt::ClientTrackingEventType)(0));
         }
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_MainMenu_ProcessEvent
 
@@ -649,7 +656,7 @@ void MainMenu::ContinueLastSavedGame()
 	unsigned __int64 refreshMenu = InterfaceStrings_QRefreshMenu();
 	unsigned __int64 v1 = refreshMenu;
 	unsigned __int64 mainMenu = InterfaceStrings_QMainMenu();
-	BSUIMessageData_SendUIStringBoolMessage(mainMenu, 0, v1, 1);
+	BSUIMessageData_SendUIStringBoolMessage(mainMenu, UIMT_UPDATE, v1, 1);
 	UISaveLoadManager_ResetSaveList(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
 }
 }   // namespace ns_MainMenu_ContinueLastSavedGame
@@ -840,7 +847,7 @@ void MainMenu::ShowGamerTagAndIcon(bool abShow)
             NiTexture* texture = NiTexture_CreateEmpty(name, false, false);
             BSFixedString_dtor(&textureName);
             texture->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(
-                BSGraphics_gRenderer, width, height, image.pPtr, false, false, 0, 0x1C, false);
+                BSGraphics_gRenderer, width, height, image.pPtr, false, false, BSGraphics::USAGE_DEFAULT, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
             BSScaleformExternalTexture_SetTexture(&this->GamerIconTexture, texture);
         }
         MemoryManager_AutoScrapBuffer_dtor(&image);
@@ -866,7 +873,7 @@ extern char MainMenu_ValidateUserFinishedFS[];
 void MainMenu_UserValidatedCB(bool abOperationResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_ValidateUserFinishedFS, abOperationResult);
+    BSUIMessageData_SendUIStringBoolMessage(result1, UIMT_USER_EVENT, MainMenu_ValidateUserFinishedFS, abOperationResult);
 }
 }   // namespace ns_MainMenu_UserValidatedCB
 
@@ -880,7 +887,7 @@ extern char MainMenu_LoadSaveListFinishedFS[];
 void MainMenu_LoadSavesCB(bool abOperationResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_LoadSaveListFinishedFS, abOperationResult);
+    BSUIMessageData_SendUIStringBoolMessage(result1, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, abOperationResult);
 }
 }   // namespace ns_MainMenu_LoadSavesCB
 
@@ -1008,7 +1015,7 @@ void MainMenu::EnableModManagerMusic(bool abEnable)
         uint16_t disabledValue = uMainMenuMusicAttnmB_uValue_str;
         MainMenuMusicPlatform* platform = BSTSingletonSDMBase_pinstanceS_BSPlatform;
         nsMainMenu_MainMusicAttenuation = disabledValue;
-        BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(platform, 0);
+        BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(platform, BSPlatform::BizInt::OpenMainMenu);
         return;
     }
     nsMainMenu_MainMusicAttenuation = uModMenuMusicAttnmB_uValue_str;
@@ -1052,11 +1059,11 @@ bool MainMenu_CheckSaveDevice()
         } else {
             v0 = 0;
         }
-        MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameDeviceError, v0, 6, false);
+        MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameDeviceError, v0, WARN_SAVELOAD, false);
         return false;
     } else {
         if (((uint32_t)canSaveOnCurrentDevice == 2)) {
-            MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameOutOfDiskSpace, 0, 6, false);
+            MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameOutOfDiskSpace, 0, WARN_SAVELOAD, false);
         }
         BGSSaveLoadManager_ConvertSaveGames((uint8_t*)pSaveLoadManager);
         return true;
@@ -1302,7 +1309,7 @@ void LoginFunctions_RequestEulaDocs();
 
 void LoginFunctions_PopulateEmailCallback(int aeResult, void* auiRequestId, void* apString1)
 {
-    if (aeResult == 0)
+    if (aeResult == BSPlatform::BNET_SUCCESS)
     {
         LoginFunctions_PopulateEmail(apString1, auiRequestId, apString1);
     }
@@ -1451,7 +1458,7 @@ void LoginFunctions_PopulateEmail(void* a);
 
 void LoginFunctions_LinkedLoginCallback(int aeResult)
 {
-    if (aeResult == 0)
+    if (aeResult == BSPlatform::BNET_SUCCESS)
     {
         int flags = LoginFunctions_ManagerObj_Type;
         void* arg2 = LoginFunctions_ManagerObj_mValue_IValue;
@@ -1462,7 +1469,7 @@ void LoginFunctions_LinkedLoginCallback(int aeResult)
         return;
     }
 
-    if (aeResult == 0x6e)
+    if (aeResult == BSPlatform::BNET_UNACCEPTED_LEGAL_DOCUMENT)
     {
         LoginFunctions_bAutoAcceptEula = 0;
         LoginFunctions_bDoUnamePassLoginAfterEula = 0;
@@ -1623,7 +1630,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjectInterface*, Mo
 
 void LoginFunctions_MessageOfTheDayCallback(int32_t aeResult)
 {
-    if (aeResult == 0 && ((LoginFunctions_ManagerObj.type & 0x8fu) - 8u) <= 3u) {
+    if (aeResult == BSPlatform::BNET_SUCCESS && ((LoginFunctions_ManagerObj.type & 0x8fu) - 8u) <= 3u) {
         MovieValue arg;
         UIUtils_CreateManagedString(LoginFunctions_ManagerObj.interface->context, &arg);
         Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_ManagerObj.interface, LoginFunctions_ManagerObj.data, nullptr,
@@ -1737,7 +1744,7 @@ void LoginFunctions_DoLinkedLogin();           // logs out and in again
 // Called when linking the Steam account ends; result 0 is success.
 void LoginFunctions_FirstPartyLinkCallback(BSPlatform::BNetResult aeResult)
 {
-    if (aeResult == 0)
+    if (aeResult == ::BSPlatform::BNET_SUCCESS)
     {
         LoginFunctions_bIsAccountLinked = true;
         if (LoginFunctions_bNeedEula)
@@ -1977,7 +1984,7 @@ extern "C" void* LoginFunctions_ManagerObj;
 
 extern "C" void LoginFunctions_LoginCallback(int aeResult)
 {
-    if (aeResult == 0) {
+    if (aeResult == BSPlatform::BNET_SUCCESS) {
         if (LoginFunctions_bLoginNeedsLink != 0) {
             LoginFunctions_bLoginNeedsLink = 0;
             void* p = BSSystemUtility_QInstance();
@@ -1992,7 +1999,7 @@ extern "C" void LoginFunctions_LoginCallback(int aeResult)
         Scaleform_GFx_Value_ObjectInterface_Invoke(rcx, rdx, nullptr, "OnLoginSuccess", nullptr, nullptr, al);
         return;
     }
-    if (aeResult == 0x6e) {
+    if (aeResult == BSPlatform::BNET_UNACCEPTED_LEGAL_DOCUMENT) {
         LoginFunctions_bAutoAcceptEula = 0;
         LoginFunctions_bLoginNeedsLink = 0;
         LoginFunctions_bDoUnamePassLoginAfterEula = 1;
@@ -2027,7 +2034,7 @@ void LoginFunctions_ReturnToLoginAfterFailure(int code);
 
 void LoginFunctions_LinkFirstPartyToBnet(int aeResult)
 {
-    if (aeResult == 0)
+    if (aeResult == BSPlatform::BNET_SUCCESS)
     {
         LoginFunctions_bIsAccountLinked = 1;
         BSPlatform_BSBethesdaPlatform_Logout(BSTSingletonSDMBase_pinstanceS_BSPlatform);
@@ -2075,7 +2082,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* owner, StoredValue*
 void LoginFunctions_ReturnToLoginAfterFailure(int aResult)
 {
     const char* name = BSPlatform_BSBethesdaPlatform_GetBNetResultString(aResult);
-    BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(0, 0, aResult, str_MainMenu_AsyncRequestHandler_Did_not_han, name);
+    BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(BSPlatform::Logger::MainMenu_AsyncRequestHandler, 0, aResult, str_MainMenu_AsyncRequestHandler_Did_not_han, name);
     LoginFunctions_ManagerObj->Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_ManagerObj_mValue_IValue, 0, "BackToLogin", 0, 0, (LoginFunctions_ManagerObj_Type & 0x8f) == 10);
     StoredValue errorString = {0, 6, const_cast<char*>(name)};
     LoginFunctions_LoginObj->Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_LoginObj_mValue_IValue, 0, "ShowLoginScreen_AfterFailure", &errorString, 1, (LoginFunctions_LoginObj_Type & 0x8f) == 10);
@@ -2180,7 +2187,7 @@ void LoginFunctions_PopulateEULA();
 void MainMenu_lambda_c917cf2a_operator_call(void*, uint32_t aeResult, void*, void* arDocumentList)
 {
     BSTArray_CopyTo_BSLegalDocument(arDocumentList, LoginFunctions_LegalDocsA);
-    if (aeResult == 0) {
+    if (aeResult == BSPlatform::BNET_SUCCESS) {
         LoginFunctions_PopulateEULA();
     }
 }
@@ -2196,7 +2203,7 @@ void LoginFunctions_PopulateEULA();
 void MainMenu_lambda_c917cf2a_helper_func_cdecl(uint32_t aeResult, void*, void* arDocumentList)
 {
     BSTArray_CopyTo_BSLegalDocument(arDocumentList, LoginFunctions_LegalDocsA);
-    if (aeResult == 0) {
+    if (aeResult == BSPlatform::BNET_SUCCESS) {
         LoginFunctions_PopulateEULA();
     }
 }
@@ -2276,7 +2283,7 @@ extern char MainMenu_LoadSaveListFinishedFS[];
 void MainMenu_lambda_c9ce6a58_operator_call(char* self, uint8_t aResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_LoadSaveListFinishedFS, aResult);
+    BSUIMessageData_SendUIStringBoolMessage(result1, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, aResult);
 }
 }   // namespace ns_MainMenu_lambda_c9ce6a58_operator_call
 
@@ -2294,7 +2301,7 @@ extern "C" uint8_t MainMenu_LoadSaveListFinishedFS[];
 // Registers the menu in the given table, forwarding the flag.  src: reasoned name
 void MainMenu_lambda_c9ce6a58_helper_func_cdecl(uint8_t aResult)
 {
-    BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QMainMenu(), 6, MainMenu_LoadSaveListFinishedFS, aResult);
+    BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QMainMenu(), UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, aResult);
 }
 }   // namespace ns_MainMenu_lambda_c9ce6a58_helper_func_cdecl
 
@@ -2329,7 +2336,7 @@ void MainMenu_lambda_c4414c9f_operator_call()
 	r1->u8 = 0;
 	r1->pVtable = nsMainMenu_NoDurangoUserSignedInCallback_vftable;
 	}
-	MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_NoProfileSelected, r1, 6, 0);
+	MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_NoProfileSelected, r1, WARN_SAVELOAD, 0);
 }
 }   // namespace ns_MainMenu_lambda_c4414c9f_operator_call
 
@@ -2343,7 +2350,7 @@ void BSUIMessageData_SendUIStringBoolMessage(void*, int, void*, int);
 void MainMenu_lambda_2018f1bf_operator_call(void*, uint8_t aChanged)
 {
     if (aChanged == 0) {
-        BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QMainMenu(), 6, MainMenu_ValidateUserFinishedFS, 0);
+        BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QMainMenu(), UIMT_USER_EVENT, MainMenu_ValidateUserFinishedFS, 0);
     }
 }
 }   // namespace ns_MainMenu_lambda_2018f1bf_operator_call
@@ -2358,7 +2365,7 @@ void BSUIMessageData_SendUIStringBoolMessage(void*, int, void*, int);
 void MainMenu_lambda_2018f1bf_helper_func_cdecl(uint8_t aChanged)
 {
     if (aChanged == 0) {
-        BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QMainMenu(), 6, MainMenu_ValidateUserFinishedFS, 0);
+        BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QMainMenu(), UIMT_USER_EVENT, MainMenu_ValidateUserFinishedFS, 0);
     }
 }
 }   // namespace ns_MainMenu_lambda_2018f1bf_helper_func_cdecl

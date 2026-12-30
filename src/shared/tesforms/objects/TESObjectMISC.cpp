@@ -40,6 +40,7 @@
 #include "types/TESIcon.h"
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSSoundTagSet.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140344340
 namespace ns_TESObjectMISC_ctor {
@@ -2211,7 +2212,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<TESObjectMISC, 35, 7, 1>::GetObjectType() const
 {
-    return 7;
+    return OBJECT_MISCITEM;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectType
 

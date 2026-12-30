@@ -7,6 +7,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414fea90
 namespace ns_hknpCompressedHeightFieldShape_ctor_hkFinishLoadedObjectFlag {
@@ -661,7 +662,7 @@ struct hknpCompressedHeightFieldShape
 
 int hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape_getType()
 {
-    return 0xa;
+    return hknpShapeType::COMPRESSED_HEIGHT_FIELD;
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_getType
 

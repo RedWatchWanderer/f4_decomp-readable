@@ -15,6 +15,7 @@
 #include "types/ActorPackageData.h"
 #include "types/TESPackage.h"
 #include "types/TESEscortPackageData.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140f532e0
 namespace ns_EscortPackage_lambda_3917b636_operator_call {
@@ -499,7 +500,7 @@ class EscortActorPackageData;
 
 unsigned int EscortActorPackageData_GetPackageType(const EscortActorPackageData*)
 {
-    return 0x2u;
+    return PTYPE_ESCORT;
 }
 }   // namespace ns_EscortActorPackageData_GetPackageType
 

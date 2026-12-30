@@ -22,6 +22,7 @@
 #include "types/NiShadeProperty.h"
 #include "types/NiRTTI.h"
 #include "types/BSShaderMaterial.h"
+#include "types/BSShaderManager.h"
 
 // @f4 0x14281ade0
 namespace ns_BSShaderUtil_AccumulateScene {
@@ -173,7 +174,7 @@ void BSShaderUtil::AccumulateScene(NiCamera* apCamera, NiAVObject* apScene, BSCu
         BSShaderAccumulator* pShaderAcc = 0;
         if (pAcc && pAcc->GetRTTI() == &BSShaderAccumulator_ms_RTTI)
             pShaderAcc = (BSShaderAccumulator*)pAcc;
-        if (pShaderAcc && pShaderAcc->eRenderMode == 0xe) {
+        if (pShaderAcc && pShaderAcc->eRenderMode == BSShaderManager::BSSM_RENDER_OCCLUSION_MAP) {
             NiFrustumPlanes ktempplanes;
             ktempplanes.Set(*apCamera);
             ktempplanes.m_akCullingPlanes[0] = ktempplanes.m_akCullingPlanes[1];

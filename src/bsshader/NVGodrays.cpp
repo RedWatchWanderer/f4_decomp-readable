@@ -14,6 +14,7 @@
 #include "types/ID3D11DeviceContext.h"
 #include "types/ID3D11ShaderResourceView.h"
 #include "types/ID3D11RenderTargetView.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142878490
 namespace ns_NVGodrays_Initialize {
@@ -229,14 +230,14 @@ void SetupDepthPass() {
             state.depthMode = 3;
         }
     }
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 10, 3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 10, BSGraphics::SRTM_NO_CLEAR, 0, false);
     {
         RenderPassState &state = CurrentPassState();
         state.dirty |= 1;
         state.useTexture = false;
     }
     for (unsigned i = 0; i < 8; i++)
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, i, -1, 3);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, i, -1, BSGraphics::SRTM_NO_CLEAR);
     unsigned shift = NVGodrays_quality_settings->bufferSize;
     unsigned w = BSGraphics_gState_uiBackBufferWidth >> shift;
     unsigned h = BSGraphics_gState_uiBackBufferHeight >> shift;

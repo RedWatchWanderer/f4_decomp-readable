@@ -85,6 +85,7 @@
 #include "types/ExtraDataList.h"
 #include "BSIntrusiveRefCounted.h"
 #include "types/CombatBehaviorAccessors.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410cc4e0
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -1119,9 +1120,9 @@ uint32_t CombatBehaviorAcquire_lambda_9b620738_operator_call(NodeRef* a_this, No
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_9b620738_operator_call
 
@@ -1149,9 +1150,9 @@ uint32_t CombatBehaviorAcquire_lambda_8e0b3fbf_operator_call(NodeRef* a_this, No
     if ((arShape->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
-        return 1;
+        return BSContainer::Continue;
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_8e0b3fbf_operator_call
 
@@ -1188,7 +1189,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CombatBehaviorAcquire_lambda_54e2f1ec_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_54e2f1ec_operator_call
 
@@ -1200,7 +1201,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* object);
 uint32_t CombatBehaviorAcquire_lambda_0c94fe23_operator_call(void** handle)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*handle);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_0c94fe23_operator_call
 
@@ -1398,7 +1399,7 @@ int CombatBehaviorAcquire_lambda_1a534f6c_operator_call(const EntryFilter* self,
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_1a534f6c_operator_call
 
@@ -1410,7 +1411,7 @@ int CombatBehaviorAcquire_lambda_b26707be_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_b26707be_operator_call
 

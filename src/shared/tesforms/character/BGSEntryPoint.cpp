@@ -15,6 +15,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140560bf0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -654,7 +655,7 @@ uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *apPerk
                     *(uint8_t *)(argument1 + 0x29)),(uint64_t)(*(uint64_t *)(argument1 + 0x20)),(uint64_t)(value3));
     }
   }
-  return 1;
+  return BSContainer::Continue;
 }
 }   // namespace ns_HandleEntryPointVisitor_operator_call
 

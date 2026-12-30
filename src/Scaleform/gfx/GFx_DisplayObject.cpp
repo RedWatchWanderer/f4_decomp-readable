@@ -11,6 +11,7 @@
 #include "shared/ASStringNode.h"
 #include "shared/RefCounted.h"
 #include "shared/AllocInfo.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x1421e3860
 namespace ns_Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_TreeContainer {
@@ -1947,7 +1948,7 @@ int32_t Scaleform_GFx_DisplayObjectBase_GetBlendMode(uint8_t* self)
     uint8_t* renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode(self);
     if (((uint64_t)renderNode != (uint64_t)0)) {
         uint8_t* renderNode2 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(self);
-        uint8_t* state = Scaleform_Render_TreeNode_GetState(renderNode2, 1);
+        uint8_t* state = Scaleform_Render_TreeNode_GetState(renderNode2, ::Scaleform::Render::State_BlendMode);
         if (((uint64_t)state != (uint64_t)0)) {
             return (int32_t)*(uint32_t*)(state + 0x8);
         } else {
@@ -2133,7 +2134,7 @@ void* Scaleform_GFx_DisplayObjectBase_GetFilters(void* object)
     if (Scaleform_GFx_DisplayObjectBase_GetRenderNode(object) != 0)
     {
         void* value = Scaleform_GFx_DisplayObjectBase_GetRenderNode(object);
-        void* result = Scaleform_Render_TreeNode_GetState(value, 3);
+        void* result = Scaleform_Render_TreeNode_GetState(value, ::Scaleform::Render::State_Filter);
         if (result != 0)
             return Scaleform_Render_FilterState_GetFilters(result);
     }

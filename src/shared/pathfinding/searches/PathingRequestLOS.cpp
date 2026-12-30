@@ -11,6 +11,7 @@
 #include "shared/PolymorphicObject.h"
 #include "BSTArray_inst.h"
 #include "shared/BSPathingRequest.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x140796cd0
 namespace ns_PathingRequestLOS_ctor_2 {
@@ -216,7 +217,7 @@ int PathingRequestLOS_GetType()
 {
     if (icrc_PathingRequestLOS == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestLOS, "PathingRequestLOS", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestLOS, "PathingRequestLOS", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestLOS;
 }
@@ -231,7 +232,7 @@ int PathingRequestLOS_GetClassType()
 {
     if (icrc_PathingRequestLOS == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestLOS, "PathingRequestLOS", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestLOS, "PathingRequestLOS", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return icrc_PathingRequestLOS;
 }
@@ -965,7 +966,7 @@ void init_autoRegisterPathingRequestLOS()
 {
     if (icrc_PathingRequestLOS == 0)
     {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestLOS, "PathingRequestLOS", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestLOS, "PathingRequestLOS", BSCRC32::FORCE_CASE_NONE, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS(autoRegisterPathingRequestLOS, icrc_PathingRequestLOS);
     atexit_atonexit(atexit_autoRegisterPathingRequestLOS);

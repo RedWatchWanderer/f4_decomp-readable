@@ -21,6 +21,7 @@
 #include "MemoryManager.h"
 #include "types/BGSKeyword.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141421910
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor {
@@ -6750,7 +6751,7 @@ uint32_t GameScript_LinkParentFunctor_lambda_10580ac7_operator_call(RefFilterFun
             return BGSTESObjectREFRBindings_lambda_10580ac7_operator_call(self->target, apLinkParent);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_LinkParentFunctor_lambda_10580ac7_operator_call
 
@@ -6800,7 +6801,7 @@ int32_t GameScript_LinkParentFunctor_lambda_3bab0297_operator_call(LinkParentFun
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_LinkParentFunctor_lambda_3bab0297_operator_call
 
@@ -6881,7 +6882,7 @@ int CollectRefsVisitor::GameScript_LinkParentFunctor_lambda_e776a429_operator_ca
             return BGSTESObjectREFRBindings_lambda_e776a429_operator_call(results, apLinkParent);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_LinkParentFunctor_lambda_e776a429_operator_call
 

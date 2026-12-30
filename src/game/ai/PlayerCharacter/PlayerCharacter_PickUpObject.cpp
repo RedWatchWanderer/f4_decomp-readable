@@ -6,6 +6,10 @@
 #include "shared/ProcessLists.h"
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSKeyword.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/EXTRA_FLAGS_ENUM.h"
+#include "enums/OBJECT_ACTION.h"
 class ExtraDataList;
 class TESObjectCELL;
 class TESNPC : public TESForm {};
@@ -279,7 +283,7 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
                 ActorHandle seller;
                 spContainerOwner = NiPointer<Actor>(*ProcessLists_FindOwnerSellsObject(BSTSingletonSDMBase_pinstanceS_ProcessLists, &seller, apObjREFR));
             }
-            if ((apObjREFR->iFormFlags & 1) || file || TESObjectREFR_GetAction(apObjREFR, static_cast<OBJECT_ACTION>(2)))
+            if ((apObjREFR->iFormFlags & 1) || file || TESObjectREFR_GetAction(apObjREFR, OBJECT_ACTION_ACTIVATE))
                 Actor_StealAlarm(this, apObjREFR, &objInstance, aiCount, 0, owner, true);
             else if (spContainerOwner.ptr)
                 Actor_StealAlarm(this, spContainerOwner.ptr, &objInstance, aiCount, 0, owner, true);
@@ -295,16 +299,16 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
         }
         bool hasKeyword = HasKeyword(apObjREFR, FeaturedItem_DO_pForm);
         bool flagged =
-            hasKeyword && ExtraDataList_GetExtraFlag(apObjREFR->spExtraList.pPtr, static_cast<EXTRA_FLAGS_ENUM>(0x20));
+            hasKeyword && ExtraDataList_GetExtraFlag(apObjREFR->spExtraList.pPtr, EXTRA_FLAG_PLAYER_HAS_TAKEN);
         if (hasKeyword && !flagged && TESObjectREFR_GetOwner(apObjREFR) != Actor_GetNPC(pPlayer_2)) {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(pCurrentProcess, pPlayer_2, static_cast<DIALOGUE_TYPE>(7),
-                          static_cast<DIALOGUE_SUBTYPE>(0x7c), apObjREFR, 0, false, false, false, false);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(pCurrentProcess, pPlayer_2, DT_MISCELLANEOUS,
+                          DST_MISC_PLAYER_AQUIRE_FEATURED_ITEM, apObjREFR, 0, false, false, false, false);
             ExtraDataList *extra = apObjREFR->spExtraList.pPtr;
             ExtraDataList_SetOwnership(extra, Actor_GetNPC(pPlayer_2), false);
         }
         bool remove = false;
         if (!(apObjREFR->iFormFlags & 1) && !file && !TESObjectREFR_GetRefPersists(apObjREFR) &&
-            !TESObjectREFR_GetAction(apObjREFR, static_cast<OBJECT_ACTION>(2)) &&
+            !TESObjectREFR_GetAction(apObjREFR, OBJECT_ACTION_ACTIVATE) &&
             !Methods(apObjREFR)->IsProjectile(apObjREFR)) {
             TESObjectREFR_AddReferenceItem(this, apObjREFR, aiCount);
             remove = true;

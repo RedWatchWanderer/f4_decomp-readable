@@ -59,6 +59,7 @@
 #include "types/CombatController.h"
 #include "types/BGSInventoryItem.h"
 #include "types/BGSEquipSlot.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14103d5e0
 namespace ns_CombatInventory_lambda_3917b636_operator_call {
@@ -3768,7 +3769,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CombatInventory_lambda_2ce9bbe4_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_2ce9bbe4_operator_call
 
@@ -3794,7 +3795,7 @@ uint32_t CombatInventory_lambda_e5e79c06_operator_call(uint64_t self, uint64_t o
     const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value431 + 0x8);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value671) + value701) = value381;
     *reinterpret_cast<uint32_t*>(value431 + 0x14) = (value461 + 4);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_e5e79c06_operator_call
 
@@ -3813,7 +3814,7 @@ int CombatInventory_lambda_259552b6_operator_call(void* self, void* arItem)
     context[1] = arItem;
     context[2] = self;
     BGSInventoryItem_ForEachStack_lambda_26edd084(arItem, context);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_259552b6_operator_call
 
@@ -3852,7 +3853,7 @@ int Owner::CombatInventory_lambda_74d47e06_operator_call(void* arSpell)
     Handle h;
     BGSObjectInstance_ctor_TESForm(&h, arSpell, 0);
     CombatInventory_AddItem_BGSObjectInstance(target, h);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_74d47e06_operator_call
 
@@ -4010,7 +4011,7 @@ int CombatInventory_lambda_a09df840_operator_call(Pair* self, void* arItem)
     closure.first = self->first;
     closure.second = self->second;
     BGSInventoryItem_ForEachStack_lambda_be1f6e86(arItem, &closure);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_a09df840_operator_call
 
@@ -4101,7 +4102,7 @@ int CombatInventory_lambda_7f2e9e90_operator_call(Object* apArg1, void* arSpell)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_7f2e9e90_operator_call
 
@@ -4165,7 +4166,7 @@ add:
         if (arStack->IsBit3())
             BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Add(owner->list, target);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_50067714_operator_call
 
@@ -4397,7 +4398,7 @@ int CombatInventory_lambda_28f2ea9a_operator_call(const EntryFilter* self, const
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_28f2ea9a_operator_call
 
@@ -4409,7 +4410,7 @@ int CombatInventory_lambda_e7ac98fb_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_e7ac98fb_operator_call
 
@@ -4445,9 +4446,9 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
         *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h10;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = t3;
         BGSInventoryItem_ForEachStack_lambda_26edd084(t3, ((uint8_t*)l28));
-        return 1;
+        return BSContainer::Continue;
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_CombatInventory_lambda_cd692fed_operator_call
@@ -5534,7 +5535,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_259552b6
         EntryVisit visit = { &result, &entry, functor };
         BGSInventoryItem_ForEachStack_lambda_26edd084(&entry, &visit);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_259552b6
 
@@ -5710,7 +5711,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840(List
         f.second = functor->second;
         BGSInventoryItem_ForEachStack_lambda_be1f6e86(it, &f);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840
 
@@ -5798,7 +5799,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_2a4da8b5_lambda_6415bff6(BGSEquipSl
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
@@ -5869,7 +5870,7 @@ uint32_t TESContainer::ForEachContainerObject(const Func& arFunc)
             BGSInventoryItem_ForEachStack_lambda_be1f6e86(target, &f);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_53770f84
 
@@ -5939,7 +5940,7 @@ uint32_t TESContainer::TESContainer_ForEachContainerObject_lambda_cd692fed(Visit
 			arFunc.target->BGSInventoryItem_ForEachStack_lambda_26edd084(args);
 		}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_cd692fed
 
@@ -8541,7 +8542,7 @@ struct LocalVisitor {
 int32_t LocalVisitor::BSTHashMapBase_CopyKV_operator_call_BGSObjectInstance(void* aKey)
 {
     BSTScatterTableBase_SetAtImpl_BGSObjectInstance_uint_BSTScatterTableHeapAllocator(target->data, aKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BGSObjectInstance
 
@@ -8577,7 +8578,7 @@ int Adapter::ForEachFunctorAdapter_operator_call_lambda_74d47e06(void* arArg)
         if (_InterlockedDecrement(&c->refCount) == 0)
             c->Delete(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ForEachFunctorAdapter_operator_call_lambda_74d47e06
 

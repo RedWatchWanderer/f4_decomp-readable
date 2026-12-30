@@ -28,6 +28,8 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/ResourceId.h"
+#include "enums/BSContainer.h"
+#include "enums/BSXAudio2LoopState.h"
 
 // @f4 0x141af5ab0
 namespace ns_BSXAudio2DataSrc_KillSDM {
@@ -1071,13 +1073,13 @@ extern "C" void BSXAudio2StreamState_OnPacketReady(BSXAudio2StreamState* self, S
     BSTEventSource_BSXAudio2StreamEvent_Notify(&self->unk08, &local);
     uint32_t edx = self->uiCurrentDataOffset;
     uint32_t ecx = arPacket->uiPlaybackBufferUtilization + edx;
-    if (self->LoopState == 0) {
+    if (self->LoopState == Prologue) {
         uint32_t eax2 = self->uiLoopStartDataOffset;
         if (edx <= eax2 && ecx > eax2) {
-            self->LoopState = 1;
+            self->LoopState = Active;
         }
     }
-    if (self->LoopState == 1) {
+    if (self->LoopState == Active) {
         uint32_t eax3 = self->uiLoopEndDataOffset;
         if (edx < eax3 && ecx >= eax3) {
             self->uiCurrentDataOffset = self->uiLoopStartDataOffset;
@@ -3002,10 +3004,10 @@ extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_AsyncStreamFinder(O
         uint64_t* q = reinterpret_cast<uint64_t*>(self->unk10);
         if (*q != 0) {
             self->unk18 = arExtID->unk04;
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioDataSrc_StreamFinder_operator_call_AsyncStreamFinder
 
@@ -3044,10 +3046,10 @@ extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_SyncStreamFinder(Ob
         uint64_t* q = reinterpret_cast<uint64_t*>(self->unk10);
         if (*q != 0) {
             self->unk18 = arExtID->unk04;
-            return 0;
+            return BSContainer::Stop;
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioDataSrc_StreamFinder_operator_call_SyncStreamFinder
 

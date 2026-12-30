@@ -41,6 +41,7 @@
 #include "shared/NiQuaternion.h"
 #include "shared/LookupKey.h"
 #include "types/BSStateMachineCallbackSingleton.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1407ff740
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -2141,7 +2142,7 @@ struct KindTestArguments {
 uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, TrackedElement* arhkbAnimationGraph)
 {
     *arguments->answer = BShkbAnimationGraph_GetCurrentSpeedContourData(arhkbAnimationGraph, arguments->first, arguments->second);
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_AnimationSystemUtils_lambda_a3494641_operator_call
 
@@ -2215,7 +2216,7 @@ int AnimationSystemUtils_lambda_c5973651_operator_call(void* apArg1, void* apWea
     {
         WeaponUtils_FillWeaponAnimationTimes(apWeapon, apWeapon);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_lambda_c5973651_operator_call
 
@@ -2229,7 +2230,7 @@ int AnimationSystemUtils_lambda_c5973651_helper_func_cdecl(void* apWeapon)
     {
         WeaponUtils_FillWeaponAnimationTimes(apWeapon);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_lambda_c5973651_helper_func_cdecl
 
@@ -2268,7 +2269,7 @@ int AnimationSystemUtils_lambda_d21a29df_operator_call(Object* apArg1, void* arI
         }
         apArg1->m0->m0 = value;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_lambda_d21a29df_operator_call
 
@@ -2854,7 +2855,7 @@ int BSTBTreePolicy_IterateNode_SubgraphIdentifier(TreeNode* apNode, KeyVisitor* 
             result = BSTBTreePolicy_IterateNode_SubgraphIdentifier(*child, arFunctor);
         return result;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_SubgraphIdentifier
 
@@ -3490,7 +3491,7 @@ int BSTScrapSet_SetForEachConstShimFunctor_lambda_d21a29df_operator_call(Object*
         }
         value->m0->m0 = value2;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_d21a29df_operator_call
 
@@ -3769,14 +3770,14 @@ uint32_t GetSyncInfoFunctor_operator_call(uint64_t arg1, uint64_t arGraph)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arGraph + 0x370);
     if (value1 == 0) {
-        return 0;
+        return BSContainer::Stop;
     }
     if (value1 + 0xd8 == 0) {
-        return 0;
+        return BSContainer::Stop;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     BShkbUtils_GetActiveSyncInfo(arGraph + 0x1c8, value1 + 0xd8, value2 + 0x40, value2 + 0x44, value2 + 0x48, value2);
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_GetSyncInfoFunctor_operator_call
 
@@ -3965,7 +3966,7 @@ int WillEventChangeStateFunctor_operator_call(Context* self, Object* arGraph)
         if (sub)
             *self->result = BShkbUtils_WillEventChangeState(arGraph->field1c8, sub, self->context);
     }
-    return 0;
+    return BSContainer::Stop;
 }
 }   // namespace ns_WillEventChangeStateFunctor_operator_call
 

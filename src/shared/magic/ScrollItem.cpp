@@ -8,6 +8,8 @@
 #include "shared/ManagedObject.h"
 #include "types/DestructibleObjectData.h"
 #include "types/BGSDestructibleObjectForm.h"
+#include "CHUNK_ID.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x14007c770
 namespace ns_ScrollItem_ctor {
@@ -112,7 +114,7 @@ class ScrollItem;
 
 unsigned int ScrollItem_GetCastingType(const ScrollItem*)
 {
-    return 0x1u;
+    return MagicSystem::FIRE_AND_FORGET;
 }
 }   // namespace ns_ScrollItem_GetCastingType
 
@@ -579,7 +581,7 @@ class ScrollItem;
 
 unsigned int SpellItem_GetChunkID(const ScrollItem*)
 {
-    return 0x54495053u;
+    return SPIT_ID;
 }
 }   // namespace ns_SpellItem_GetChunkID
 

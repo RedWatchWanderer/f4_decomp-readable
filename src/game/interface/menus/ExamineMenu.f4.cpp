@@ -89,6 +89,9 @@
 #include "types/NiTimeController.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/TESConditionItem.h"
+#include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b176c0
 namespace ns_ExamineMenu_ctor_UIMessage {
@@ -2222,7 +2225,7 @@ void ExamineMenu_ShowInspectMenu(Source* ahOwner, void* ahItem, uint32_t aStackI
         object->flag2 = aSingleItemOnly;
         object->flag4 = aShowFeaturedItemMessage;
         void* context = InterfaceStrings_QExamineMenu();
-        BSUIMessageData_SendUIPtrMessage(context, 1, object);
+        BSUIMessageData_SendUIPtrMessage(context, UIMT_SHOW, object);
     }
 }
 }   // namespace ns_ExamineMenu_ShowInspectMenu
@@ -8760,7 +8763,7 @@ uint32_t TextArrayBuilder::ExamineMenu_lambda_889f7d8b_operator_call(TextEntry* 
 		obj.SetMember("text", text);
 	}
 	array->PushBack(obj);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_889f7d8b_operator_call
 
@@ -9028,7 +9031,7 @@ int KeywordNodeClosure::ExamineMenu_lambda_aaf486ae_operator_call(const BGSKeywo
 			}
 		}
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_aaf486ae_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -9638,7 +9641,7 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
         (*source)->BGSObjectInstanceExtra_ForEachMod_lambda_c310b87b(&arg);
     }
     ++*count;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_fe293f0f_operator_call
 
@@ -9998,7 +10001,7 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_b7609155_operator_call
 
@@ -11481,7 +11484,7 @@ int RequiredComponentFunctor::ExamineMenu_lambda_9c81b566_operator_call(TESForm*
         components->PushBack(itemInfo);
     }
     *hasComponents = true;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_9c81b566_operator_call
 
@@ -12272,7 +12275,7 @@ int ExamineMenu_lambda_0f881832_operator_call(const lambda_0f881832d1ec985b3fd53
             0, SortedInsert(apThis->pinterface->stackedEntries, newEntry, *apThis->psorter));
         apThis->pinterface->BSTEventSource_InvInterfaceStateChangeEvent_Notify(newAddEvent);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 }   // namespace ns_ExamineMenu_lambda_0f881832_operator_call
@@ -14414,7 +14417,7 @@ int BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ProcessEvent(ValueSourc
     } else {
         target->ProcessEvent(ValueEvent(), 0);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ProcessEvent
 

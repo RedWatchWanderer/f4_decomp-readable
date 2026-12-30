@@ -24,6 +24,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/ScrapHeap.h"
 #include "types/PlayerActiveEffectIconsEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a06b60
 namespace ns_HUDActiveEffectsDisplay_lambda_3917b636_operator_call {
@@ -2499,7 +2500,7 @@ int BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ProcessEvent(void* s
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ProcessEvent
 

@@ -20,6 +20,8 @@
 #include "shared/RenderTargetManager.h"
 #include "types/BSShaderMaterial.h"
 #include "types/BSDFLightShader.h"
+#include "enums/BSGraphics.h"
+#include "types/BSLight.h"
 
 // @f4 0x1428c0130
 namespace ns_BSDFLightShader_ctor {
@@ -444,7 +446,7 @@ bool BSDFLightShader::SetupPointLightGeometryStencil(BSLight *apLight) {
             blend.dirty |= 16;
             blend.alphaMode = 0;
         }
-        ConstantGroup *group = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer,BSShader_pCurrentVertexShader,2);
+        ConstantGroup *group = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer,BSShader_pCurrentVertexShader,BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
         BSDFLightShader_SetupPointLightTransforms(this, apLight, group);
         BSGraphics_CheckCurrentThread();
         if (group->buffer)
@@ -624,7 +626,7 @@ void BSDFLightShader::SetupPointLightTransforms(BSLight* apLight, BSGraphics::Co
     const NiTransform& transform = light.m_kWorld;
     const __m128 centerScale = packedPosition(transform);
     XMMATRIX kworld;
-    if (apLight->kShape == 2)
+    if (apLight->kShape == ::BSLight::BSL_SHAPE_SPHERE)
     {
         const __m128 size = _mm_set1_ps(light.m_kSpec.r);
         kworld.r[0] = _mm_mul_ps(DirectX_g_XMIdentityR0, size);
@@ -632,14 +634,14 @@ void BSDFLightShader::SetupPointLightTransforms(BSLight* apLight, BSGraphics::Co
         kworld.r[2] = _mm_mul_ps(DirectX_g_XMIdentityR2, size);
         kworld.r[3] = relativePosition(centerScale, origin);
     }
-    else if (apLight->kShape == 3)
+    else if (apLight->kShape == ::BSLight::BSL_SHAPE_HEMISPHERE)
     {
         const float radius = light.m_kSpec.r;
         NiTransform scaled = transform;
         scaled.m_fScale = radius;
         kworld = toWorld(scaled, packedPosition(scaled));
     }
-    else if (apLight->kShape == 5)
+    else if (apLight->kShape == ::BSLight::BSL_SHAPE_BOX)
     {
         const __declspec(align(16)) NiPoint3A boxCenter(apLight->fCenterAndHalfExtents[0]);
         const __declspec(align(16)) NiPoint3A boxExtents(apLight->fCenterAndHalfExtents[1]);
@@ -944,11 +946,11 @@ bool BSDFLightShader::SetupPointLightGeometry(BSLight *apLight, unsigned int aui
                 SetState(&RendererState::eAlphaMode, 5, 0x10);
             }
         }
-        ConstantGroup *pVertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 2);
+        ConstantGroup *pVertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
         if (!apLight->bStencilVolume)
             BSDFLightShader_SetupPointLightTransforms(this, apLight, pVertexGroup);
         NiLight *pLight = apLight->spLight;
-        ConstantGroup *pPixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 2);
+        ConstantGroup *pPixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
         float *pPosition = PixelConstant(pPixelGroup, 1, auiTechnique);
         float *pColor = PixelConstant(pPixelGroup, 2, auiTechnique);
         XMVECTOR kPosAdjust = CurrentState().kPosAdjust;
@@ -987,7 +989,7 @@ bool BSDFLightShader::SetupPointLightGeometry(BSLight *apLight, unsigned int aui
         pAttenuation[0] = pLight->kAttenuation[0];
         pAttenuation[1] = pLight->kAttenuation[1];
         pAttenuation[2] = pLight->kAttenuation[2];
-        if (apLight->kShape == 6) {
+        if (apLight->kShape == ::BSLight::BSL_SHAPE_CONE) {
             float *pSpotDirection = PixelConstant(pPixelGroup, 5, auiTechnique);
             XMVECTOR kDirection = XMVector3TransformCoord(pLight->kWorld.rotate[0], kview);
             AsVector(pSpotDirection) = XMVectorInsertW(kDirection, _mm_load_ss(&apLight->fSpotParam[1]));
@@ -1027,7 +1029,7 @@ bool BSDFLightShader::SetupPointLightGeometry(BSLight *apLight, unsigned int aui
             BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 0x1a, false);
             BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 2, 0x1e, false);
             BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 1, 0x1b, false);
-            BSGraphics_RenderTargetManager_SetTextureDepth_TextureAddressMode(&BSGraphics_gRenderTargetManager, 3, 1, 0);
+            BSGraphics_RenderTargetManager_SetTextureDepth_TextureAddressMode(&BSGraphics_gRenderTargetManager, 3, 1, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
             CurrentState().SetTextureMode(0, 0, 0);
             CurrentState().SetTextureMode(2, 0, 0);
             CurrentState().SetTextureMode(1, 0, 0);

@@ -21,6 +21,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
 #include "shared/Condition.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14006ca00
 namespace ns_EffectItem_lambda_3917b636_operator_call {
@@ -80,7 +81,7 @@ int AccumulateFirstObjectStatus(ObjectStatusAccumulator* context, const void* ke
     (void)key;
     if (apSetting)
         *context->result &= context->processor->ProcessFirst(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EffectItem_lambda_b4f61d57_operator_call
 
@@ -106,7 +107,7 @@ int AccumulateSecondObjectStatus(ObjectStatusAccumulator* context, const void* k
     (void)key;
     if (apSetting)
         *context->result &= context->processor->ProcessSecond(apSetting);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_EffectItem_lambda_8070c6ed_operator_call
 

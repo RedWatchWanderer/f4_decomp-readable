@@ -14,6 +14,8 @@
 #include "MagicTarget.h"
 #include "types/JetpackEffect.h"
 #include "types/MenuModeChangeEvent.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c60640
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
@@ -182,14 +184,14 @@ uint32_t JetpackEffect_ProcessEvent(uint64_t self, const MenuModeChangeEvent* ar
 {
     const uint8_t value1 = arEvt->bEnteringMenuMode;
     if (value1 == 0) {
-        return 0;
+        return Continue;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x10);
     if (value2 == 0) {
-        return 0;
+        return Continue;
     }
     JetpackEffect_JetpackStop((self + 0xffffffffffffff38ULL));
-    return 0;
+    return Continue;
 }
 }   // namespace ns_JetpackEffect_ProcessEvent
 
@@ -740,7 +742,7 @@ void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, 
 
 void init_JetpackRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(JetpackRegistrar, 48, JetpackEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+    ActiveEffectFactory_AutoAERegistrar_ctor(JetpackRegistrar, EffectArchetypes::JETPACK, JetpackEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 }   // namespace ns_init_JetpackRegistrar
 

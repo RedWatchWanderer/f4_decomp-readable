@@ -10,6 +10,7 @@
 #include "shared/HandleManager.h"
 #include "types/PackageLocation.h"
 #include "types/DoorTeleportData.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 struct TESPackage;
 struct TESWorldSpace;
@@ -578,7 +579,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             {
                 if (TESObjectREFR_GetMarkerUsed(target, pMiddleHigh->markerIndex, true) && !Actor_IsPathingComplete(apActor))
                 {
-                    AIProcess_ClearFurniture(this, *apActor, 9);
+                    AIProcess_ClearFurniture(this, *apActor, SIT_SLEEP_COUNT);
                     AIProcess_ClearTarget(this);
                     return false;
                 }
@@ -602,7 +603,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                     }
                     else
                     {
-                        AIProcess_ClearFurniture(this, *apActor, 9);
+                        AIProcess_ClearFurniture(this, *apActor, SIT_SLEEP_COUNT);
                         if (abInterateindex)
                             if (package->procedureType == 2)
                                 AIProcess_AddToProcedureIndexRunning(this, apActor, -1);
@@ -677,7 +678,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                     }
                     else
                     {
-                        AIProcess_ClearFurniture(this, *apActor, 9);
+                        AIProcess_ClearFurniture(this, *apActor, SIT_SLEEP_COUNT);
                         AIProcess_ClearTarget(this);
                         if (abInterateindex)
                             AIProcess_AddToProcedureIndexRunning(this, apActor, 1);

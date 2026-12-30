@@ -110,7 +110,7 @@ PathFollowerStatePlayIdle* PathFollowerStatePlayIdle_ctor(PathFollowerStatePlayI
 	IPathFollowerState_ctor(apThis);
 	apThis->pVtable = PathFollowerStatePlayIdle_vftable;
 	apThis->spIdleData = 0;
-	apThis->eState = 0;
+	apThis->eState = ::PathFollowerStatePlayIdle::STATE_IDLE;
 	return apThis;
 }
 }   // namespace ns_PathFollowerStatePlayIdle_ctor

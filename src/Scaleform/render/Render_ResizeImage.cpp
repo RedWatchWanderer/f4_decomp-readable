@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x14242e6b0
 namespace ns_Scaleform_Render_CreateResizeInterpolationArray {
@@ -906,16 +907,16 @@ void Scaleform_Render_ResizeImageBox(uint8_t* pDst, int32_t dstWidth, int32_t ds
         return;
     switch (type)
     {
-    case 1:
+    case Scaleform::Render::ResizeRgbToRgb:
         Scaleform_Render_ImageResizeFilter2x2(pDst, dstWidth, dstHeight, dstPitch, 3, pSrc, srcWidth, srcHeight, srcPitch, 3, Scaleform_Render_PixelFilterBilinearRGB24);
         break;
-    case 2:
+    case Scaleform::Render::ResizeRgbaToRgba:
         Scaleform_Render_ImageResizeFilter2x2(pDst, dstWidth, dstHeight, dstPitch, 4, pSrc, srcWidth, srcHeight, srcPitch, 4, Scaleform_Render_PixelFilterBilinearRGBA32);
         break;
-    case 3:
+    case Scaleform::Render::ResizeRgbToRgba:
         Scaleform_Render_ImageResizeFilter2x2(pDst, dstWidth, dstHeight, dstPitch, 4, pSrc, srcWidth, srcHeight, srcPitch, 3, Scaleform_Render_PixelFilterBilinearRGBtoRGBA32);
         break;
-    case 4:
+    case Scaleform::Render::ResizeGray:
         Scaleform_Render_ImageResizeFilter2x2(pDst, dstWidth, dstHeight, dstPitch, 1, pSrc, srcWidth, srcHeight, srcPitch, 1, Scaleform_Render_PixelFilterBilinearGray8);
         break;
     }
@@ -945,16 +946,16 @@ void Scaleform_Render_ResizeImageBox(uint8_t* pDst, int32_t dstWidth, int32_t ds
         return;
     switch (type)
     {
-    case 1:
+    case Scaleform::Render::ResizeRgbToRgb:
         Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(pDst, dstWidth, dstHeight, dstPitch, 3, pSrc, srcWidth, srcHeight, srcPitch, 3, Scaleform_Render_PixelFilterBoxRGB24);
         break;
-    case 2:
+    case Scaleform::Render::ResizeRgbaToRgba:
         Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(pDst, dstWidth, dstHeight, dstPitch, 4, pSrc, srcWidth, srcHeight, srcPitch, 4, Scaleform_Render_PixelFilterBoxRGBA32);
         break;
-    case 3:
+    case Scaleform::Render::ResizeRgbToRgba:
         Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(pDst, dstWidth, dstHeight, dstPitch, 4, pSrc, srcWidth, srcHeight, srcPitch, 3, Scaleform_Render_PixelFilterBoxRGBtoRGBA32);
         break;
-    case 4:
+    case Scaleform::Render::ResizeGray:
         Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(pDst, dstWidth, dstHeight, dstPitch, 1, pSrc, srcWidth, srcHeight, srcPitch, 1, Scaleform_Render_PixelFilterBoxGray8);
         break;
     }

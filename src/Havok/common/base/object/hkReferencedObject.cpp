@@ -422,7 +422,7 @@ hkReferencedObjectLock* hkReferencedObjectLock_ctor(hkReferencedObjectLock* apAr
     (&apArg1->m_multiThreadCheck_m_threadId)[0] = 0xfffffff1;
     (&apArg1->m_multiThreadCheck_m_markCount)[0] = 0x8000;
     hkCriticalSection_ctor(&apArg1->m28, 0xfa0);
-    apArg1->m_lockMode = 1;
+    apArg1->m_lockMode = hkReferencedObject::LOCK_MODE_AUTO;
     hkMultiThreadCheck_enableChecks(&apArg1->m_multiThreadCheck_m_threadId);
     (&apArg1->m_lockCount)[0] = 0;
     return apArg1;

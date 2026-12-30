@@ -7,6 +7,7 @@
 #include "Scaleform_GFx_Value.h"
 #include <memory>
 #include "shared/ScaleformHeap.h"
+#include "enums/MarkerIconTypes.h"
 
 // @f4 0x140a216c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -178,7 +179,7 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
                                                        : GetMember("MarkerIcon_mc"));
     if (major) {
         spMarkerShape_mc = std::unique_ptr<BSGFxDisplayObject>(
-            marker.eMarkerIconType >= 1 && marker.eMarkerIconType <= 3
+            marker.eMarkerIconType >= MIT_MARKER_QUEST && marker.eMarkerIconType <= MIT_MARKER_PLAYERSET
                 ? new BSGFxDisplayObject(MarkerIcon_mc.GetMember("MarkerShape_mc"))
                 : 0);
     }
@@ -195,7 +196,7 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
             displayInfo.AlignVertical(BSGFxDisplayObjectScopedUpdate::Top, fCompMarkerY_uValue_str);
         }
     }
-    if (distance && marker.eMarkerIconType >= 1 && marker.eMarkerIconType <= 3) {
+    if (distance && marker.eMarkerIconType >= MIT_MARKER_QUEST && marker.eMarkerIconType <= MIT_MARKER_PLAYERSET) {
         BSGFxDisplayObject Distance_tf(MarkerIcon_mc.GetMember("Distance_tf"));
         Distance_tf.SetMemberString("autoSize", "center");
         unsigned meters = static_cast<unsigned>(CompassMarkerData.fMarkerDisplayDistance);

@@ -30,6 +30,7 @@
 #include "types/ButtonHintBar.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/QuickContainerStateEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a89ff0
 namespace ns_HUDQuickContainer_lambda_3917b636_operator_call {
@@ -4425,7 +4426,7 @@ void BSTValueEventSink_ControlsRemappedEvent_OnEventReceived();
 int BSTValueEventSink_ControlsRemappedEvent_ProcessEvent()
 {
     BSTValueEventSink_ControlsRemappedEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_ControlsRemappedEvent_ProcessEvent
 
@@ -4454,7 +4455,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_ControlsRemappedEvent(void* source, 
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ControlsRemappedEvent
 
@@ -4484,7 +4485,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateEvent(void* apThi
 		reinterpret_cast<BSTGlobalEventEventSource*>(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent)->~BSTGlobalEventEventSource();
 		BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = 0;
 	}
-	return 0;
+	return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateEvent
 

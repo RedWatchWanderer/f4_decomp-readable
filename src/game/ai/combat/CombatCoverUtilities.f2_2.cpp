@@ -29,6 +29,7 @@
 #include "fields/CombatEnterCoverPathController.h"
 #include "fields/CombatPath.h"
 #include "types/CombatState.h"
+#include "types/CombatAnimation.h"
 
 // @f4 0x141011200
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {
@@ -266,7 +267,7 @@ void CombatEnterCoverPathController_Fail(int64_t self,int64_t apPath)
     }
     else if (real_ff7fffff == ((fields::CombatEnterCoverPathController *)self)->fCoverSprintDistanceMin) {
       animValue = 0.0f;
-      CombatAnimation_Execute_Actor(l3, 0x18, *(uint32_t *)&animValue);
+      CombatAnimation_Execute_Actor(l3, CombatAnimation::COVER_SPRINT_STOP, *(uint32_t *)&animValue);
     }
     int64_t *sub90 = (int64_t *)(l3 + 0x20);
     i2 = _InterlockedExchangeAdd((long *)(sub90 + 1), -1);

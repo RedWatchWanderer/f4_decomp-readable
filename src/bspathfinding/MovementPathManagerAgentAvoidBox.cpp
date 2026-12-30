@@ -18,6 +18,7 @@
 #include "MemoryManager.h"
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "types/MovementPathManagerAgentReturnData.h"
 
 // @f4 0x14254b2c0
 namespace ns_MovementPathManagerAgentAvoidBox_dtor {
@@ -418,7 +419,7 @@ void BSPathingLocation_operator_assign(void* dst, void* src);
 }
 
 void MovementPathManagerAgentAvoidBox_PathManagerUpdate(MovementPathManagerAgentAvoidBox* self, void* arUpdateData, MovementPathManagerAgentReturnData& arReturnData) {
-    arReturnData.eResult = 0;
+    arReturnData.eResult = ::MovementPathManagerAgentReturnData::CONTINUE_PATHING;
     if (bUseActorAvoidBox_uValue_str) {
         AutoWriteLock guard(&self->lock78);
         uint32_t st = MovementPathManagerAgentAvoidBox_Update(reinterpret_cast<uint8_t*>(self) - 0x18, arUpdateData);

@@ -21,6 +21,7 @@
 #include "types/UIMessage.h"
 #include "types/IUIMessageData.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b9410
 namespace ns_SendUIMessage_ShowFaderMenu {
@@ -624,7 +625,7 @@ void SetLookingAtSpeaker(bool aFlag) {
 
     void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString* menuName = InterfaceStrings_QDialogueMenu();
-    UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(queue, menuName, 6, &pdata);
+    UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(queue, menuName, UIMT_USER_EVENT, &pdata);
 }
 }  // namespace DialogueMenuUtils
 }   // namespace ns_DialogueMenuUtils_SetLookingAtSpeaker
@@ -724,7 +725,7 @@ void SetInDialogueCameraMode(bool aFlag) {
 
     void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString* menuName = InterfaceStrings_QDialogueMenu();
-    UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(queue, menuName, 6, &pdata);
+    UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(queue, menuName, UIMT_USER_EVENT, &pdata);
 }
 }  // namespace DialogueMenuUtils
 }   // namespace ns_DialogueMenuUtils_SetInDialogueCameraMode
@@ -778,7 +779,7 @@ void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,uint8_t *astrButtonText,
         *(bool *)((int64_t)v2 + 0x39) = abAlreadySaid;
         w_self.v = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v3 = ((uint8_t *)&(InterfaceStrings::QDialogueMenu()));
-        UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData (w_self.v,v3,6, (uint8_t *)pdata);
+        UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData (w_self.v,v3,UIMT_USER_EVENT, (uint8_t *)pdata);
         if (pdata[0] != (uint64_t *)0x0) {
             (*(void (**)(uint64_t *, uint64_t))*pdata[0])(pdata[0],1);
         }

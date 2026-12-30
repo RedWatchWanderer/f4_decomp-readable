@@ -999,8 +999,8 @@ struct TESObjectARMA {
 
 TESModel* TESObjectARMA::TESObjectARMA_GetBipedTESModel1stPerson(int32_t aSex)
 {
-    if (aSex == 1 && !BSFixedString_QLength(&models[1].cModel)) {
-        aSex = 0;
+    if (aSex == SEX_FEMALE && !BSFixedString_QLength(&models[1].cModel)) {
+        aSex = SEX_MALE;
     }
     return &models[aSex];
 }
@@ -1066,7 +1066,7 @@ void* TESObjectARMA_GetFacebonesTESModel(uint8_t* base, int aSex)
     int zero = 0;
     void* result = 0;
 
-    if (aSex == 1)
+    if (aSex == SEX_FEMALE)
     {
         if (!BSFixedString_QLength(base + 0x118))
             slot = zero;

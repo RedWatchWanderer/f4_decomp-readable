@@ -88,6 +88,8 @@
 #include "types/NavMeshObstacleManager.h"
 #include "types/EXTERIOR_DATA.h"
 #include "shared/QueuedFile.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x1403ac1f0
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
@@ -8381,8 +8383,8 @@ bool TESObjectCELL_CheckRefWants3D(const TESObjectCELL* apCell, const TESObjectR
         if (pActor) {
             bWants = !(apCell && apCell->IsFlag13() && Actor_OutsideSkyCellRange(pActor));
             switch (pActor->eCriticalStage) {
-            case 2:
-            case 4:
+            case ACS_GOO_END:
+            case ACS_DISINTEGRATE_END:
                 bWants = false;
                 break;
             }
@@ -11463,7 +11465,7 @@ bool TESObjectCELL::FindLandDataInFile(TESFile* apFile) {
     apFile->NextForm(true);
     bool bFound = false;
     while (IsCellChildFormType(static_cast<uint8_t>(apFile->GetTESForm()))) {
-        if (apFile->GetTESForm() == static_cast<ENUM_FORM_ID>(0x4B)) {
+        if (apFile->GetTESForm() == LAND_ID) {
             bFound = true;
             break;
         }
@@ -17786,11 +17788,11 @@ uint32_t TESObjectCELL_lambda_e6907606_operator_call(uint64_t self, uint64_t apR
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apRef + 0x10);
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESForm_InitItem(apRef);
     *reinterpret_cast<uint32_t*>(apRef + 0x10) = (*reinterpret_cast<const uint32_t*>(apRef + 0x10) & 0xffdfffffu);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_e6907606_operator_call
 
@@ -17802,11 +17804,11 @@ uint32_t TESObjectCELL_lambda_e6907606_helper_func_cdecl(uint64_t apRef)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apRef + 0x10);
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESForm_InitItem();
     *reinterpret_cast<uint32_t*>(apRef + 0x10) = (*reinterpret_cast<const uint32_t*>(apRef + 0x10) & 0xffdfffffu);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_e6907606_helper_func_cdecl
 
@@ -17820,11 +17822,11 @@ uint32_t TESObjectCELL_lambda_5848695d_operator_call(uint64_t self, uint64_t ars
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspNode);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
     BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(value2, value1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_5848695d_operator_call
 
@@ -18433,7 +18435,7 @@ void DynamicNavmesh_ApplyActivePrecutsToNavmesh(void*, void*);
 int TESObjectCELL_lambda_d93f6496_helper_func_cdecl(void* arspNavmesh)
 {
     DynamicNavmesh_ApplyActivePrecutsToNavmesh(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh, arspNavmesh);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_d93f6496_helper_func_cdecl
 
@@ -18752,7 +18754,7 @@ extern "C" int TESObjectCELL_lambda_b592087f_operator_call(TESObjectCELL_lambda_
             _InterlockedIncrement(&reinterpret_cast<TESObjectCELL_lambda_b592087f_operator_call_Ref*>(apRef)->refCount);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_b592087f_operator_call
 
@@ -18837,7 +18839,7 @@ int32_t TESObjectCELL_lambda_0a52b60d_operator_call(Owner* owner, Actor** spref,
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_0a52b60d_operator_call
 
@@ -18888,7 +18890,7 @@ extern "C" int TESObjectCELL_lambda_6fc55f35_operator_call(void** self, RefCount
             reinterpret_cast<void(*)(RefCounted*)>(vt[1])(p);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_6fc55f35_operator_call
 
@@ -18917,7 +18919,7 @@ extern "C" int TESObjectCELL_lambda_f046df7c_operator_call(void** self, RefCount
             reinterpret_cast<void(*)(RefCounted*)>(vt[1])(p);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_f046df7c_operator_call
 
@@ -18929,7 +18931,7 @@ void bhkNPCollisionObject_SetVelocity(void*, void*, void*);
 int TESObjectCELL_lambda_7da93d17_operator_call(void* apArg1, void* apColObj)
 {
     bhkNPCollisionObject_SetVelocity(apColObj, g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_7da93d17_operator_call
 
@@ -18941,7 +18943,7 @@ void bhkNPCollisionObject_SetVelocity(void*, void*, void*);
 int TESObjectCELL_lambda_7da93d17_helper_func_cdecl(void* apColObj)
 {
     bhkNPCollisionObject_SetVelocity(apColObj, g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_7da93d17_helper_func_cdecl
 
@@ -18962,11 +18964,11 @@ extern "C" int TESObjectCELL_lambda_756b4062_operator_call(void* self, Cls* apOb
         typedef void* (__fastcall *Fn)(void*);
         void* r = reinterpret_cast<Fn>(vt[0x5b0 / 8])(p);
         if (r != nullptr) {
-            return 1;
+            return BSContainer::Continue;
         }
     }
     CELLJobs_Queue3D(apObject, *reinterpret_cast<void**>(self), true);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_756b4062_operator_call
 
@@ -19048,12 +19050,12 @@ int32_t RunAnimVisitor::TESObjectCELL_lambda_acd994bc_operator_call(AttachedRefD
         if (controller) {
             data->object = controller->targetObject;
             *arRemove = 0;
-            return 1;
+            return BSContainer::Continue;
         }
     } else {
         data->refData->queuedResult = CELLJobs_QueueRef(data->refData->handle, *params);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_acd994bc_operator_call
 
@@ -19169,7 +19171,7 @@ int TESObjectCELL_lambda_30017407_operator_call(const FlickerFunctor* self,
         }
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_30017407_operator_call
 
@@ -19391,7 +19393,7 @@ extern "C" int TESObjectCELL_lambda_838016af_operator_call(Cls* self, Cls* other
             NiNode_ForEachChild_lambda_2d4453cd(result2, &value);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_838016af_operator_call
 
@@ -19441,7 +19443,7 @@ int32_t AddForm(FormList* list, uint64_t apChild)
         TESObjectCELL_lambda_4406c6e1_operator_call(list->owner, form);
         form->ref.DecRef();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_6544b12f_operator_call
 
@@ -19489,7 +19491,7 @@ int TESObjectCELL_lambda_2d4453cd_operator_call(Object2* apArg1, void* apObjRoot
             sub->unk8();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_2d4453cd_operator_call
 
@@ -19556,7 +19558,7 @@ uint32_t SkipVisibleDistantFadeFunc(const ReferenceVisit* aspRef)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SkipVisibleDistantFadeFunc
 
@@ -19579,7 +19581,7 @@ void BGSObjectVisibilityManager_AddReference(void*, void*);
 uint32_t TESObjectCELL_lambda_b622a7c2_operator_call(void*, void* arRef)
 {
     BGSObjectVisibilityManager_AddReference(BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(), arRef);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_b622a7c2_operator_call
 
@@ -19591,7 +19593,7 @@ void BGSObjectVisibilityManager_AddReference(void*, void*);
 uint32_t TESObjectCELL_lambda_b622a7c2_helper_func_cdecl(void* arRef)
 {
     BGSObjectVisibilityManager_AddReference(BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(arRef), arRef);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_b622a7c2_helper_func_cdecl
 
@@ -19602,7 +19604,7 @@ void bhkNPCollisionObject_ReleaseSystemInstance(void*, void*);
 int TESObjectCELL_lambda_d5143600_operator_call(void* apArg1, void* apColObj)
 {
     bhkNPCollisionObject_ReleaseSystemInstance(apColObj, apColObj);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_d5143600_operator_call
 
@@ -19622,7 +19624,7 @@ void bhkNPCollisionObject_ReleaseSystemInstance(void*, void*);
 int TESObjectCELL_lambda_82343323_operator_call(void* apArg1, void* apColObj)
 {
     bhkNPCollisionObject_ReleaseSystemInstance(apColObj, apColObj);
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_82343323_operator_call
 
@@ -19633,7 +19635,7 @@ void bhkNPCollisionObject_ReleaseSystemInstance();
 int TESObjectCELL_lambda_82343323_helper_func_cdecl()
 {
     bhkNPCollisionObject_ReleaseSystemInstance();
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_82343323_helper_func_cdecl
 
@@ -19645,7 +19647,7 @@ void BGSObjectVisibilityManager_RemoveReference(void*, void*);
 uint32_t TESObjectCELL_lambda_30bdec80_operator_call(void*, void* arRef)
 {
     BGSObjectVisibilityManager_RemoveReference(BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(), arRef);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_30bdec80_operator_call
 
@@ -19666,14 +19668,14 @@ uint64_t TESObjectCELL_AddReference_TESObjectCELL_Reference(uint64_t, uint64_t, 
 uint32_t TESObjectCELL_lambda_2f03e60b_operator_call(uint64_t self, uint64_t apRef)
 {
     if (apRef == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apRef + 0xb8);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESObjectCELL_AddReference_TESObjectCELL_Reference(value1, apRef, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_2f03e60b_operator_call
 
@@ -19684,14 +19686,14 @@ uint64_t TESObjectCELL_AddReference_TESObjectCELL_Reference(uint64_t, uint64_t, 
 uint32_t TESObjectCELL_lambda_2f03e60b_helper_func_cdecl(uint64_t apRef)
 {
     if (apRef == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apRef + 0xb8);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESObjectCELL_AddReference_TESObjectCELL_Reference(value1, apRef, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_2f03e60b_helper_func_cdecl
 
@@ -20135,7 +20137,7 @@ uint32_t ObjectVisitor::TESObjectCELL_lambda_c8770e55_operator_call(SourceObject
             *slot = ap3D;
             _InterlockedIncrement(&ap3D->references);
         }
-        return 0;
+        return BSVisit::Continue;
     }
     if (ap3D->GetForm() && ap3D->GetForm()->GetLinkedForm())
     {
@@ -20143,10 +20145,10 @@ uint32_t ObjectVisitor::TESObjectCELL_lambda_c8770e55_operator_call(SourceObject
         if (destination)
         {
             BSTObjectArena_Add_BSLeafAnimNode(&(*collector)->Destinations(), destination);
-            return 2;
+            return BSVisit::SkipChildren;
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_c8770e55_operator_call
 
@@ -20303,7 +20305,7 @@ int TESObjectCELL_lambda_afb79482_operator_call(LambdaState* self, bhkNPCollisio
     accepted = 0;
 done:
     *self->result = accepted;
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_afb79482_operator_call
 
@@ -20681,7 +20683,7 @@ void BGSObjectVisibilityManager_RemoveReference(void*, void*);
 uint32_t TESObjectCELL_lambda_27a055d1_operator_call(void*, void* apRef)
 {
     BGSObjectVisibilityManager_RemoveReference(BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(), apRef);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_27a055d1_operator_call
 
@@ -22126,7 +22128,7 @@ int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_5848695d(Entr
         if (*it)
             BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, *it);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_5848695d
 
@@ -22412,7 +22414,7 @@ int BSTArray_ForEach_lambda_d93f6496(EntryArray& entries)
 {
     for (void** it = entries.begin(), **last = entries.end(); it != last; ++it)
         DynamicNavmesh_ApplyActivePrecutsToNavmesh(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh, it);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_d93f6496
 

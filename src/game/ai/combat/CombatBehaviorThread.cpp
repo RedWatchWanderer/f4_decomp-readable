@@ -420,9 +420,9 @@ bool CombatBehaviorThread::StartUpdate()
     const bool update = (Flags.m_flags & 3) == 0;
     Flags.ClearFlag(2);
     CombatBehaviorThread* context = ContextPtr.pThread;
-    if (update && context && !context->Flags.IsFlagSet(2) && context->eStatus != 2) {
+    if (update && context && !context->Flags.IsFlagSet(2) && context->eStatus != ::CombatBehaviorThread::ABORTED) {
         ContextPtr.GetNode()->UpdateContext(context, ContextPtr.GetObject());
-        context->Flags.m_flags |= context->eStatus == 2 ? 0xc : 4;
+        context->Flags.m_flags |= context->eStatus == ::CombatBehaviorThread::ABORTED ? 0xc : 4;
     }
     return update;
 }

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "enums/MiscStatManager.h"
 
 // @f4 0x1401e70e0
 struct MaskResponder14b5 {
@@ -260,99 +261,99 @@ extern const char* TESTrackedEvents_sMiscStatMinigameAutomatron_uValue_str;
 extern const char* TESTrackedEvents_sPlayedFutureRetroHolotape_uValue_str;
 
 void TESTrackedEvents_InstallStats() {
-    MiscStatManager_AddStat(0, TESTrackedEvents_strLocationsDiscovered, TESTrackedEvents_sMiscStatLocationsDiscovered_uValue_str, 0, true);  // Locations Discovered
-    MiscStatManager_AddStat(0, TESTrackedEvents_strDungeonsCleared, TESTrackedEvents_sMiscStatDungeonsCleared_uValue_str, 0, true);  // Locations Cleared
-    MiscStatManager_AddStat(0, TESTrackedEvents_strDaysPassed, TESTrackedEvents_sMiscStatDaysPassed_uValue_str, 0, true);  // Days Passed
-    MiscStatManager_AddStat(0, TESTrackedEvents_strHoursSlept, TESTrackedEvents_sMiscStatHoursSlept_uValue_str, 0, true);  // Hours Slept
-    MiscStatManager_AddStat(0, TESTrackedEvents_strHoursWaiting, TESTrackedEvents_sMiscStatHoursWaiting_uValue_str, 0, true);  // Hours Waiting
-    MiscStatManager_AddStat(0, TESTrackedEvents_strCapsFound, TESTrackedEvents_sMiscStatCapsFound_uValue_str, 0, true);  // Caps Found
-    MiscStatManager_AddStat(0, TESTrackedEvents_strMostCapsCarried, TESTrackedEvents_sMiscStatMostCapsCarried_uValue_str, 0, true);  // Most Caps Carried
-    MiscStatManager_AddStat(0, TESTrackedEvents_strJunkCollected, TESTrackedEvents_sMiscStatJunkCollected_uValue_str, 0, true);  // Junk Collected
-    MiscStatManager_AddStat(0, TESTrackedEvents_strChestsLooted, TESTrackedEvents_sMiscStatChestsLooted_uValue_str, 0, true);  // Chests Looted
-    MiscStatManager_AddStat(0, TESTrackedEvents_strSkillBooksRead, TESTrackedEvents_sMiscStatSkillBooksRead_uValue_str, 0, true);  // Magazines Found
-    MiscStatManager_AddStat(0, TESTrackedEvents_strFoodEaten, TESTrackedEvents_sMiscStatFoodEaten_uValue_str, 0, true);  // Food Eaten
-    MiscStatManager_AddStat(0, TESTrackedEvents_strStimpaksTaken, TESTrackedEvents_sMiscStatStimpaksTaken_uValue_str, 0, true);  // Stimpaks Taken
-    MiscStatManager_AddStat(0, TESTrackedEvents_strRadXTaken, TESTrackedEvents_sMiscStatRadXTaken_uValue_str, 0, true);  // Rad-X Taken
-    MiscStatManager_AddStat(0, TESTrackedEvents_strRadAwayTaken, TESTrackedEvents_sMiscStatRadAwayTaken_uValue_str, 0, true);  // RadAway Taken
-    MiscStatManager_AddStat(0, TESTrackedEvents_strChemsTaken, TESTrackedEvents_sMiscStatChemsTaken_uValue_str, 0, true);  // Chems Taken
-    MiscStatManager_AddStat(0, TESTrackedEvents_strFusionCoresConsumed, TESTrackedEvents_sMiscStatFusionCoresConsumed_uValue_str, 0, true);  // Fusion Cores Used
-    MiscStatManager_AddStat(0, TESTrackedEvents_strTimesAddicted, TESTrackedEvents_sMiscStatTimesAddicted_uValue_str, 0, true);  // Times Addicted
-    MiscStatManager_AddStat(0, TESTrackedEvents_strMinesDisarmed, TESTrackedEvents_sMiscStatMinesDisarmed_uValue_str, 0, true);  // Mines Disarmed
-    MiscStatManager_AddStat(0, TESTrackedEvents_strPantsExploded, TESTrackedEvents_sMiscStatPantsExploded_uValue_str, 0, true);  // Pants Exploded
-    MiscStatManager_AddStat(0, TESTrackedEvents_strCorpsesEaten, TESTrackedEvents_sMiscStatCorpsesEaten_uValue_str, 0, true);  // Corpses Eaten
-    MiscStatManager_AddStat(0, TESTrackedEvents_strSpeechSuccesses, TESTrackedEvents_sMiscStatSpeechSuccesses_uValue_str, 0, true);  // Persuasion Successes
-    MiscStatManager_AddStat(0, TESTrackedEvents_strBobbleheadsCollected, TESTrackedEvents_sMiscStatBobbleheadsCollected_uValue_str, 0, true);  // Bobbleheads Collected
-    MiscStatManager_AddStat(0, TESTrackedEvents_strSandmanKills, TESTrackedEvents_sMiscStatSandmanKills_uValue_str, 0, true);  // Sandman Kills
-    MiscStatManager_AddStat(0, TESTrackedEvents_strParalyzingPunches, TESTrackedEvents_sMiscStatParalyzingPunches_uValue_str, 0, true);  // Paralyzing Punches
-    MiscStatManager_AddStat(0, TESTrackedEvents_strRobotsDisabled, TESTrackedEvents_sMiscStatRobotsDisabled_uValue_str, 0, true);  // Robots Hacked
-    MiscStatManager_AddStat(0, TESTrackedEvents_strMysteriousStrangerVisits, TESTrackedEvents_sMiscStatMysteriousStrangerVisits_uValue_str, 0, true);  // Mysterious Stranger Visits
-    MiscStatManager_AddStat(0, TESTrackedEvents_strInvestmentsMade, TESTrackedEvents_sMiscStatInvestmentsMade_uValue_str, 0, true);  // Investments Made
-    MiscStatManager_AddStat(0, TESTrackedEvents_strAnimalsFriended, TESTrackedEvents_sMiscStatAnimalsFriended_uValue_str, 0, true);  // Animals Friended
-    MiscStatManager_AddStat(0, TESTrackedEvents_strWastelandWhispers, TESTrackedEvents_sMiscStatWastelandWhispers_uValue_str, 0, true);  // Wasteland Whispers
-    MiscStatManager_AddStat(0, TESTrackedEvents_strIntimidations, TESTrackedEvents_sMiscStatIntimidations_uValue_str, 0, true);  // Intimidations
-    MiscStatManager_AddStat(0, TESTrackedEvents_strCoresEjected, TESTrackedEvents_sMiscStatCoresEjected_uValue_str, 0, true);  // Cores Ejected
-    MiscStatManager_AddStat(0, TESTrackedEvents_strBrightIdeas, TESTrackedEvents_sMiscStatBrightIdeas_uValue_str, 0, true);  // Bright Ideas
-    MiscStatManager_AddStat(0, TESTrackedEvents_strSurvivalLevelUps, TESTrackedEvents_sMiscStatSurvivalLevelUps_uValue_str, 0, true);  // Levels Survived
-    MiscStatManager_AddStat(0, TESTrackedEvents_strDaysSurvived, TESTrackedEvents_sMiscStatDaysSurvived_uValue_str, 0, true);  // Days Survived
-    MiscStatManager_AddStat(7, TESTrackedEvents_strFatmanDeaths, TESTrackedEvents_sMiscStatFatmanDeaths_uValue_str, 0, true);  // Fatman Deaths
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strLocationsDiscovered, TESTrackedEvents_sMiscStatLocationsDiscovered_uValue_str, 0, true);  // Locations Discovered
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strDungeonsCleared, TESTrackedEvents_sMiscStatDungeonsCleared_uValue_str, 0, true);  // Locations Cleared
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strDaysPassed, TESTrackedEvents_sMiscStatDaysPassed_uValue_str, 0, true);  // Days Passed
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strHoursSlept, TESTrackedEvents_sMiscStatHoursSlept_uValue_str, 0, true);  // Hours Slept
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strHoursWaiting, TESTrackedEvents_sMiscStatHoursWaiting_uValue_str, 0, true);  // Hours Waiting
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strCapsFound, TESTrackedEvents_sMiscStatCapsFound_uValue_str, 0, true);  // Caps Found
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strMostCapsCarried, TESTrackedEvents_sMiscStatMostCapsCarried_uValue_str, 0, true);  // Most Caps Carried
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strJunkCollected, TESTrackedEvents_sMiscStatJunkCollected_uValue_str, 0, true);  // Junk Collected
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strChestsLooted, TESTrackedEvents_sMiscStatChestsLooted_uValue_str, 0, true);  // Chests Looted
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strSkillBooksRead, TESTrackedEvents_sMiscStatSkillBooksRead_uValue_str, 0, true);  // Magazines Found
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strFoodEaten, TESTrackedEvents_sMiscStatFoodEaten_uValue_str, 0, true);  // Food Eaten
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strStimpaksTaken, TESTrackedEvents_sMiscStatStimpaksTaken_uValue_str, 0, true);  // Stimpaks Taken
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strRadXTaken, TESTrackedEvents_sMiscStatRadXTaken_uValue_str, 0, true);  // Rad-X Taken
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strRadAwayTaken, TESTrackedEvents_sMiscStatRadAwayTaken_uValue_str, 0, true);  // RadAway Taken
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strChemsTaken, TESTrackedEvents_sMiscStatChemsTaken_uValue_str, 0, true);  // Chems Taken
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strFusionCoresConsumed, TESTrackedEvents_sMiscStatFusionCoresConsumed_uValue_str, 0, true);  // Fusion Cores Used
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strTimesAddicted, TESTrackedEvents_sMiscStatTimesAddicted_uValue_str, 0, true);  // Times Addicted
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strMinesDisarmed, TESTrackedEvents_sMiscStatMinesDisarmed_uValue_str, 0, true);  // Mines Disarmed
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strPantsExploded, TESTrackedEvents_sMiscStatPantsExploded_uValue_str, 0, true);  // Pants Exploded
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strCorpsesEaten, TESTrackedEvents_sMiscStatCorpsesEaten_uValue_str, 0, true);  // Corpses Eaten
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strSpeechSuccesses, TESTrackedEvents_sMiscStatSpeechSuccesses_uValue_str, 0, true);  // Persuasion Successes
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strBobbleheadsCollected, TESTrackedEvents_sMiscStatBobbleheadsCollected_uValue_str, 0, true);  // Bobbleheads Collected
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strSandmanKills, TESTrackedEvents_sMiscStatSandmanKills_uValue_str, 0, true);  // Sandman Kills
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strParalyzingPunches, TESTrackedEvents_sMiscStatParalyzingPunches_uValue_str, 0, true);  // Paralyzing Punches
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strRobotsDisabled, TESTrackedEvents_sMiscStatRobotsDisabled_uValue_str, 0, true);  // Robots Hacked
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strMysteriousStrangerVisits, TESTrackedEvents_sMiscStatMysteriousStrangerVisits_uValue_str, 0, true);  // Mysterious Stranger Visits
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strInvestmentsMade, TESTrackedEvents_sMiscStatInvestmentsMade_uValue_str, 0, true);  // Investments Made
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strAnimalsFriended, TESTrackedEvents_sMiscStatAnimalsFriended_uValue_str, 0, true);  // Animals Friended
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strWastelandWhispers, TESTrackedEvents_sMiscStatWastelandWhispers_uValue_str, 0, true);  // Wasteland Whispers
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strIntimidations, TESTrackedEvents_sMiscStatIntimidations_uValue_str, 0, true);  // Intimidations
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strCoresEjected, TESTrackedEvents_sMiscStatCoresEjected_uValue_str, 0, true);  // Cores Ejected
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strBrightIdeas, TESTrackedEvents_sMiscStatBrightIdeas_uValue_str, 0, true);  // Bright Ideas
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strSurvivalLevelUps, TESTrackedEvents_sMiscStatSurvivalLevelUps_uValue_str, 0, true);  // Levels Survived
+    MiscStatManager_AddStat(MiscStatManager::MST_GENERAL, TESTrackedEvents_strDaysSurvived, TESTrackedEvents_sMiscStatDaysSurvived_uValue_str, 0, true);  // Days Survived
+    MiscStatManager_AddStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strFatmanDeaths, TESTrackedEvents_sMiscStatFatmanDeaths_uValue_str, 0, true);  // Fatman Deaths
     MiscStatManager_AddStat(7, TESTrackedEvents_strGameDifficulty, "", 0, true);
     MiscStatManager_AddStat(7, TESTrackedEvents_strSurvivalDenied, "", 0, true);
-    MiscStatManager_AddStat(1, TESTrackedEvents_strQuestsCompleted, TESTrackedEvents_sMiscStatQuestsCompleted_uValue_str, 0, true);  // Quests Completed
-    MiscStatManager_AddStat(1, TESTrackedEvents_strMiscObjectivesCompleted, TESTrackedEvents_sMiscStatMiscObjectivesCompleted_uValue_str, 0, true);  // Misc Objectives Completed
-    MiscStatManager_AddStat(1, TESTrackedEvents_strMainQuestsCompleted, TESTrackedEvents_sMiscStatMainQuestsCompleted_uValue_str, 0, true);  // Main Quests Completed
-    MiscStatManager_AddStat(1, TESTrackedEvents_strSideQuestsCompleted, TESTrackedEvents_sMiscStatSideQuestsCompleted_uValue_str, 0, true);  // Side Quests Completed
-    MiscStatManager_AddStat(1, TESTrackedEvents_strBoSQuestsCompleted, TESTrackedEvents_sMiscStatBoSQuestsCompleted_uValue_str, 0, false);  // Brotherhood of Steel Quests Completed
-    MiscStatManager_AddStat(1, TESTrackedEvents_strInstQuestsCompleted, TESTrackedEvents_sMiscStatInstQuestsCompleted_uValue_str, 0, false);  // Institute Quests Completed
-    MiscStatManager_AddStat(1, TESTrackedEvents_strMMQuestsCompleted, TESTrackedEvents_sMiscStatMMQuestsCompleted_uValue_str, 0, false);  // Minutemen Quests Completed
-    MiscStatManager_AddStat(1, TESTrackedEvents_strRRQuestsCompleted, TESTrackedEvents_sMiscStatRRQuestsCompleted_uValue_str, 0, false);  // Railroad Quests Completed
-    MiscStatManager_AddStat(1, TESTrackedEvents_strDLC01QuestsCompleted, TESTrackedEvents_sMiscStatDLC01QuestsCompleted_uValue_str, 0, false);  // Automatron Quests Completed
-    MiscStatManager_AddStat(2, TESTrackedEvents_strPeopleKilled, TESTrackedEvents_sMiscStatPeopleKilled_uValue_str, 0, true);  // People Killed
-    MiscStatManager_AddStat(2, TESTrackedEvents_strAnimalsKilled, TESTrackedEvents_sMiscStatAnimalsKilled_uValue_str, 0, true);  // Animals Killed
-    MiscStatManager_AddStat(2, TESTrackedEvents_strCreaturesKilled, TESTrackedEvents_sMiscStatCreaturesKilled_uValue_str, 0, true);  // Creatures Killed
-    MiscStatManager_AddStat(2, TESTrackedEvents_strRobotsKilled, TESTrackedEvents_sMiscStatRobotsKilled_uValue_str, 0, true);  // Robots Killed
-    MiscStatManager_AddStat(2, TESTrackedEvents_strSynthsKilled, TESTrackedEvents_sMiscStatSynthsKilled_uValue_str, 0, true);  // Synths Killed
-    MiscStatManager_AddStat(2, TESTrackedEvents_strTurretsKilled, TESTrackedEvents_sMiscStatTurretsKilled_uValue_str, 0, true);  // Turrets Killed
-    MiscStatManager_AddStat(2, TESTrackedEvents_strLegendaryEnemiesKilled, TESTrackedEvents_sMiscStatLegendaryEnemiesKilled_uValue_str, 0, true);  // Legendary Enemies Killed
-    MiscStatManager_AddStat(2, TESTrackedEvents_strCriticalStrikes, TESTrackedEvents_sMiscStatCriticalStrikes_uValue_str, 0, true);  // Critical Strikes
-    MiscStatManager_AddStat(2, TESTrackedEvents_strSneakAttacks, TESTrackedEvents_sMiscStatSneakAttacks_uValue_str, 0, true);  // Sneak Attacks
-    MiscStatManager_AddStat(2, TESTrackedEvents_strBackstabs, TESTrackedEvents_sMiscStatBackstabs_uValue_str, 0, true);  // Backstabs
-    MiscStatManager_AddStat(2, TESTrackedEvents_strWeaponsDisarmed, TESTrackedEvents_sMiscStatWeaponsDisarmed_uValue_str, 0, true);  // Weapons Disarmed
-    MiscStatManager_AddStat(2, TESTrackedEvents_strGrandSlams, TESTrackedEvents_sMiscStatGrandSlams_uValue_str, 0, true);  // Grand Slams
-    MiscStatManager_AddStat(2, TESTrackedEvents_strFitsOfRage, TESTrackedEvents_sMiscStatFitsOfRage_uValue_str, 0, true);  // Fits of Rage
-    MiscStatManager_AddStat(2, TESTrackedEvents_strMoneyShots, TESTrackedEvents_sMiscStatMoneyShots_uValue_str, 0, true);  // Money Shots
-    MiscStatManager_AddStat(2, TESTrackedEvents_strGrimReaperSprints, TESTrackedEvents_sMiscStatGrimReaperSprints_uValue_str, 0, true);  // Grim Reaper Sprints
-    MiscStatManager_AddStat(2, TESTrackedEvents_strFourLeafClovers, TESTrackedEvents_sMiscStatFourLeafClovers_uValue_str, 0, true);  // Four Leaf Clovers
-    MiscStatManager_AddStat(2, TESTrackedEvents_strRicochets, TESTrackedEvents_sMiscStatRicochets_uValue_str, 0, true);  // Ricochets
-    MiscStatManager_AddStat(3, TESTrackedEvents_strWeaponsImproved, TESTrackedEvents_sMiscStatWeaponsImproved_uValue_str, 0, true);  // Weapon Mods Created
-    MiscStatManager_AddStat(3, TESTrackedEvents_strArmorImproved, TESTrackedEvents_sMiscStatArmorImproved_uValue_str, 0, true);  // Armor Mods Created
-    MiscStatManager_AddStat(3, TESTrackedEvents_strPlantsHarvested, TESTrackedEvents_sMiscStatPlantsHarvested_uValue_str, 0, true);  // Plants Harvested
-    MiscStatManager_AddStat(3, TESTrackedEvents_strChemsCrafted, TESTrackedEvents_sMiscStatChemsCrafted_uValue_str, 0, true);  // Chems Crafted
-    MiscStatManager_AddStat(3, TESTrackedEvents_strFoodCooked, TESTrackedEvents_sMiscStatFoodCooked_uValue_str, 0, true);  // Food Cooked
-    MiscStatManager_AddStat(3, TESTrackedEvents_strWorkshopsUnlocked, TESTrackedEvents_sMiscStatWorkshopsUnlocked_uValue_str, 0, true);  // Workshops Unlocked
-    MiscStatManager_AddStat(3, TESTrackedEvents_strItemsScrapped, TESTrackedEvents_sMiscStatItemsScrapped_uValue_str, 0, true);  // Items Scrapped
-    MiscStatManager_AddStat(3, TESTrackedEvents_strObjectsBuilt, TESTrackedEvents_sMiscStatObjectsBuilt_uValue_str, 0, true);  // Objects Built
-    MiscStatManager_AddStat(3, TESTrackedEvents_strSupplyLinesCreated, TESTrackedEvents_sMiscStatSupplyLinesCreated_uValue_str, 0, true);  // Supply Lines Created
-    MiscStatManager_AddStat(4, TESTrackedEvents_strLocksPicked, TESTrackedEvents_sMiscStatLocksPicked_uValue_str, 0, true);  // Locks Picked
-    MiscStatManager_AddStat(4, TESTrackedEvents_strComputersHacked, TESTrackedEvents_sMiscStatComputersHacked_uValue_str, 0, true);  // Computers Hacked
-    MiscStatManager_AddStat(4, TESTrackedEvents_strPocketsPicked, TESTrackedEvents_sMiscStatPocketsPicked_uValue_str, 0, true);  // Pockets Picked
-    MiscStatManager_AddStat(4, TESTrackedEvents_strItemsStolen, TESTrackedEvents_sMiscStatItemsStolen_uValue_str, 0, true);  // Items Stolen
-    MiscStatManager_AddStat(4, TESTrackedEvents_strAssaults, TESTrackedEvents_sMiscStatAssaults_uValue_str, 0, true);  // Assaults
-    MiscStatManager_AddStat(4, TESTrackedEvents_strMurders, TESTrackedEvents_sMiscStatMurders_uValue_str, 0, true);  // Murders
-    MiscStatManager_AddStat(4, TESTrackedEvents_strTrespasses, TESTrackedEvents_sMiscStatTrespasses_uValue_str, 0, true);  // Trespasses
-    MiscStatManager_AddStat(5, TESTrackedEvents_strPeople, TESTrackedEvents_sMiscStatPeople_uValue_str, 0, true);  // People
-    MiscStatManager_AddStat(5, TESTrackedEvents_strBuildings, TESTrackedEvents_sMiscStatBuildings_uValue_str, 0, true);  // Buildings
-    MiscStatManager_AddStat(5, TESTrackedEvents_strPower, TESTrackedEvents_sMiscStatPower_uValue_str, 0, true);  // Power
-    MiscStatManager_AddStat(5, TESTrackedEvents_strFood, TESTrackedEvents_sMiscStatFood_uValue_str, 0, true);  // Food
-    MiscStatManager_AddStat(5, TESTrackedEvents_strWater, TESTrackedEvents_sMiscStatWater_uValue_str, 0, true);  // Water
-    MiscStatManager_AddStat(5, TESTrackedEvents_strHappiness, TESTrackedEvents_sMiscStatHappiness_uValue_str, 0, true);  // Happiness
-    MiscStatManager_AddStat(7, TESTrackedEvents_strMinigameRedMenace, TESTrackedEvents_sMiscStatMinigameRedMenace_uValue_str, 0, true);  // HSRedMenace
-    MiscStatManager_AddStat(7, TESTrackedEvents_strMinigameAtomicCommand, TESTrackedEvents_sMiscStatMinigameAtomicCommand_uValue_str, 0, true);  // HSAtomicCommand
-    MiscStatManager_AddStat(7, TESTrackedEvents_strMinigameZetaInvaders, TESTrackedEvents_sMiscStatMinigameZetaInvaders_uValue_str, 0, true);  // HSZetaInvaders
-    MiscStatManager_AddStat(7, TESTrackedEvents_strMinigamePipfall, TESTrackedEvents_sMiscStatMinigamePipfall_uValue_str, 0, true);  // HSPipfall
-    MiscStatManager_AddStat(7, TESTrackedEvents_strMinigameJangles, TESTrackedEvents_sMiscStatMinigameJangles_uValue_str, 0, true);  // HSJangles
-    MiscStatManager_AddStat(7, TESTrackedEvents_strMinigameGrognak, TESTrackedEvents_sMiscStatMinigameGrognak_uValue_str, 0, true);  // HSGrognak
-    MiscStatManager_AddStat(7, TESTrackedEvents_strMinigameAutomatron, TESTrackedEvents_sMiscStatMinigameAutomatron_uValue_str, 0, true);  // HSAutomatron
-    MiscStatManager_AddStat(7, TESTrackedEvents_strPlayedFutureRetroHolotape, TESTrackedEvents_sPlayedFutureRetroHolotape_uValue_str, 0, true);  // PlayedFutureRetroHolotape
+    MiscStatManager_AddStat(MiscStatManager::MST_QUEST, TESTrackedEvents_strQuestsCompleted, TESTrackedEvents_sMiscStatQuestsCompleted_uValue_str, 0, true);  // Quests Completed
+    MiscStatManager_AddStat(MiscStatManager::MST_QUEST, TESTrackedEvents_strMiscObjectivesCompleted, TESTrackedEvents_sMiscStatMiscObjectivesCompleted_uValue_str, 0, true);  // Misc Objectives Completed
+    MiscStatManager_AddStat(MiscStatManager::MST_QUEST, TESTrackedEvents_strMainQuestsCompleted, TESTrackedEvents_sMiscStatMainQuestsCompleted_uValue_str, 0, true);  // Main Quests Completed
+    MiscStatManager_AddStat(MiscStatManager::MST_QUEST, TESTrackedEvents_strSideQuestsCompleted, TESTrackedEvents_sMiscStatSideQuestsCompleted_uValue_str, 0, true);  // Side Quests Completed
+    MiscStatManager_AddStat(MiscStatManager::MST_QUEST, TESTrackedEvents_strBoSQuestsCompleted, TESTrackedEvents_sMiscStatBoSQuestsCompleted_uValue_str, 0, false);  // Brotherhood of Steel Quests Completed
+    MiscStatManager_AddStat(MiscStatManager::MST_QUEST, TESTrackedEvents_strInstQuestsCompleted, TESTrackedEvents_sMiscStatInstQuestsCompleted_uValue_str, 0, false);  // Institute Quests Completed
+    MiscStatManager_AddStat(MiscStatManager::MST_QUEST, TESTrackedEvents_strMMQuestsCompleted, TESTrackedEvents_sMiscStatMMQuestsCompleted_uValue_str, 0, false);  // Minutemen Quests Completed
+    MiscStatManager_AddStat(MiscStatManager::MST_QUEST, TESTrackedEvents_strRRQuestsCompleted, TESTrackedEvents_sMiscStatRRQuestsCompleted_uValue_str, 0, false);  // Railroad Quests Completed
+    MiscStatManager_AddStat(MiscStatManager::MST_QUEST, TESTrackedEvents_strDLC01QuestsCompleted, TESTrackedEvents_sMiscStatDLC01QuestsCompleted_uValue_str, 0, false);  // Automatron Quests Completed
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strPeopleKilled, TESTrackedEvents_sMiscStatPeopleKilled_uValue_str, 0, true);  // People Killed
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strAnimalsKilled, TESTrackedEvents_sMiscStatAnimalsKilled_uValue_str, 0, true);  // Animals Killed
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strCreaturesKilled, TESTrackedEvents_sMiscStatCreaturesKilled_uValue_str, 0, true);  // Creatures Killed
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strRobotsKilled, TESTrackedEvents_sMiscStatRobotsKilled_uValue_str, 0, true);  // Robots Killed
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strSynthsKilled, TESTrackedEvents_sMiscStatSynthsKilled_uValue_str, 0, true);  // Synths Killed
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strTurretsKilled, TESTrackedEvents_sMiscStatTurretsKilled_uValue_str, 0, true);  // Turrets Killed
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strLegendaryEnemiesKilled, TESTrackedEvents_sMiscStatLegendaryEnemiesKilled_uValue_str, 0, true);  // Legendary Enemies Killed
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strCriticalStrikes, TESTrackedEvents_sMiscStatCriticalStrikes_uValue_str, 0, true);  // Critical Strikes
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strSneakAttacks, TESTrackedEvents_sMiscStatSneakAttacks_uValue_str, 0, true);  // Sneak Attacks
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strBackstabs, TESTrackedEvents_sMiscStatBackstabs_uValue_str, 0, true);  // Backstabs
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strWeaponsDisarmed, TESTrackedEvents_sMiscStatWeaponsDisarmed_uValue_str, 0, true);  // Weapons Disarmed
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strGrandSlams, TESTrackedEvents_sMiscStatGrandSlams_uValue_str, 0, true);  // Grand Slams
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strFitsOfRage, TESTrackedEvents_sMiscStatFitsOfRage_uValue_str, 0, true);  // Fits of Rage
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strMoneyShots, TESTrackedEvents_sMiscStatMoneyShots_uValue_str, 0, true);  // Money Shots
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strGrimReaperSprints, TESTrackedEvents_sMiscStatGrimReaperSprints_uValue_str, 0, true);  // Grim Reaper Sprints
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strFourLeafClovers, TESTrackedEvents_sMiscStatFourLeafClovers_uValue_str, 0, true);  // Four Leaf Clovers
+    MiscStatManager_AddStat(MiscStatManager::MST_COMBAT, TESTrackedEvents_strRicochets, TESTrackedEvents_sMiscStatRicochets_uValue_str, 0, true);  // Ricochets
+    MiscStatManager_AddStat(MiscStatManager::MST_CRAFTING, TESTrackedEvents_strWeaponsImproved, TESTrackedEvents_sMiscStatWeaponsImproved_uValue_str, 0, true);  // Weapon Mods Created
+    MiscStatManager_AddStat(MiscStatManager::MST_CRAFTING, TESTrackedEvents_strArmorImproved, TESTrackedEvents_sMiscStatArmorImproved_uValue_str, 0, true);  // Armor Mods Created
+    MiscStatManager_AddStat(MiscStatManager::MST_CRAFTING, TESTrackedEvents_strPlantsHarvested, TESTrackedEvents_sMiscStatPlantsHarvested_uValue_str, 0, true);  // Plants Harvested
+    MiscStatManager_AddStat(MiscStatManager::MST_CRAFTING, TESTrackedEvents_strChemsCrafted, TESTrackedEvents_sMiscStatChemsCrafted_uValue_str, 0, true);  // Chems Crafted
+    MiscStatManager_AddStat(MiscStatManager::MST_CRAFTING, TESTrackedEvents_strFoodCooked, TESTrackedEvents_sMiscStatFoodCooked_uValue_str, 0, true);  // Food Cooked
+    MiscStatManager_AddStat(MiscStatManager::MST_CRAFTING, TESTrackedEvents_strWorkshopsUnlocked, TESTrackedEvents_sMiscStatWorkshopsUnlocked_uValue_str, 0, true);  // Workshops Unlocked
+    MiscStatManager_AddStat(MiscStatManager::MST_CRAFTING, TESTrackedEvents_strItemsScrapped, TESTrackedEvents_sMiscStatItemsScrapped_uValue_str, 0, true);  // Items Scrapped
+    MiscStatManager_AddStat(MiscStatManager::MST_CRAFTING, TESTrackedEvents_strObjectsBuilt, TESTrackedEvents_sMiscStatObjectsBuilt_uValue_str, 0, true);  // Objects Built
+    MiscStatManager_AddStat(MiscStatManager::MST_CRAFTING, TESTrackedEvents_strSupplyLinesCreated, TESTrackedEvents_sMiscStatSupplyLinesCreated_uValue_str, 0, true);  // Supply Lines Created
+    MiscStatManager_AddStat(MiscStatManager::MST_CRIME, TESTrackedEvents_strLocksPicked, TESTrackedEvents_sMiscStatLocksPicked_uValue_str, 0, true);  // Locks Picked
+    MiscStatManager_AddStat(MiscStatManager::MST_CRIME, TESTrackedEvents_strComputersHacked, TESTrackedEvents_sMiscStatComputersHacked_uValue_str, 0, true);  // Computers Hacked
+    MiscStatManager_AddStat(MiscStatManager::MST_CRIME, TESTrackedEvents_strPocketsPicked, TESTrackedEvents_sMiscStatPocketsPicked_uValue_str, 0, true);  // Pockets Picked
+    MiscStatManager_AddStat(MiscStatManager::MST_CRIME, TESTrackedEvents_strItemsStolen, TESTrackedEvents_sMiscStatItemsStolen_uValue_str, 0, true);  // Items Stolen
+    MiscStatManager_AddStat(MiscStatManager::MST_CRIME, TESTrackedEvents_strAssaults, TESTrackedEvents_sMiscStatAssaults_uValue_str, 0, true);  // Assaults
+    MiscStatManager_AddStat(MiscStatManager::MST_CRIME, TESTrackedEvents_strMurders, TESTrackedEvents_sMiscStatMurders_uValue_str, 0, true);  // Murders
+    MiscStatManager_AddStat(MiscStatManager::MST_CRIME, TESTrackedEvents_strTrespasses, TESTrackedEvents_sMiscStatTrespasses_uValue_str, 0, true);  // Trespasses
+    MiscStatManager_AddStat(MiscStatManager::MST_SANCTUARY, TESTrackedEvents_strPeople, TESTrackedEvents_sMiscStatPeople_uValue_str, 0, true);  // People
+    MiscStatManager_AddStat(MiscStatManager::MST_SANCTUARY, TESTrackedEvents_strBuildings, TESTrackedEvents_sMiscStatBuildings_uValue_str, 0, true);  // Buildings
+    MiscStatManager_AddStat(MiscStatManager::MST_SANCTUARY, TESTrackedEvents_strPower, TESTrackedEvents_sMiscStatPower_uValue_str, 0, true);  // Power
+    MiscStatManager_AddStat(MiscStatManager::MST_SANCTUARY, TESTrackedEvents_strFood, TESTrackedEvents_sMiscStatFood_uValue_str, 0, true);  // Food
+    MiscStatManager_AddStat(MiscStatManager::MST_SANCTUARY, TESTrackedEvents_strWater, TESTrackedEvents_sMiscStatWater_uValue_str, 0, true);  // Water
+    MiscStatManager_AddStat(MiscStatManager::MST_SANCTUARY, TESTrackedEvents_strHappiness, TESTrackedEvents_sMiscStatHappiness_uValue_str, 0, true);  // Happiness
+    MiscStatManager_AddStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strMinigameRedMenace, TESTrackedEvents_sMiscStatMinigameRedMenace_uValue_str, 0, true);  // HSRedMenace
+    MiscStatManager_AddStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strMinigameAtomicCommand, TESTrackedEvents_sMiscStatMinigameAtomicCommand_uValue_str, 0, true);  // HSAtomicCommand
+    MiscStatManager_AddStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strMinigameZetaInvaders, TESTrackedEvents_sMiscStatMinigameZetaInvaders_uValue_str, 0, true);  // HSZetaInvaders
+    MiscStatManager_AddStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strMinigamePipfall, TESTrackedEvents_sMiscStatMinigamePipfall_uValue_str, 0, true);  // HSPipfall
+    MiscStatManager_AddStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strMinigameJangles, TESTrackedEvents_sMiscStatMinigameJangles_uValue_str, 0, true);  // HSJangles
+    MiscStatManager_AddStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strMinigameGrognak, TESTrackedEvents_sMiscStatMinigameGrognak_uValue_str, 0, true);  // HSGrognak
+    MiscStatManager_AddStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strMinigameAutomatron, TESTrackedEvents_sMiscStatMinigameAutomatron_uValue_str, 0, true);  // HSAutomatron
+    MiscStatManager_AddStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strPlayedFutureRetroHolotape, TESTrackedEvents_sPlayedFutureRetroHolotape_uValue_str, 0, true);  // PlayedFutureRetroHolotape
     MiscStatManager_AddStat(7, TESTrackedEvents_strRobotsImproved, "", 0, true);
     MiscStatManager_AddStat(7, TESTrackedEvents_strLocationsDiscoveredDLC03, "", 0, true);
     MiscStatManager_AddStat(7, TESTrackedEvents_strCreaturesKilledDLC03, "", 0, true);

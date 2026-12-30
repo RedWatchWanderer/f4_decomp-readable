@@ -48,6 +48,7 @@
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
 #include "types/CombatGroupDetectionListener.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141022c60
 namespace ns_CombatDialogueManager_lambda_3917b636_operator_call {
@@ -983,7 +984,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int CombatDialogueManager_lambda_2a26f429_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatDialogueManager_lambda_2a26f429_operator_call
 
@@ -996,7 +997,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int CombatDialogueManager_lambda_94712ee4_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatDialogueManager_lambda_94712ee4_operator_call
 
@@ -1110,7 +1111,7 @@ int CombatDialogueManager_lambda_5a6e49cf_operator_call(const EntryFilter* self,
     if (actual == expected) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatDialogueManager_lambda_5a6e49cf_operator_call
 
@@ -1122,7 +1123,7 @@ int CombatDialogueManager_lambda_163d60cf_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatDialogueManager_lambda_163d60cf_operator_call
 

@@ -27,6 +27,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "BSFixedString.h"
 #include "shared/FixedString.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14147a360
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -938,7 +939,7 @@ int UpdateDistanceEvent::BGSGameScriptDistanceEventHandler_lambda_0364a2bf_opera
         // Q14: Keep the conditional callback conversion in the guarded update.
         arbRemove = noData ? true : apData->Update(handlePolicy, sendEvent);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_0364a2bf_operator_call
 

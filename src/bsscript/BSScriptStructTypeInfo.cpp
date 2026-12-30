@@ -18,6 +18,7 @@
 #include "shared/ScatterEntry.h"
 #include "BSTArray_inst.h"
 #include "shared/StringHandle.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x142719c50
 namespace ns_BSScript_StructTypeInfo_dtor {
@@ -1629,7 +1630,7 @@ int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* _
 	}
 
 	*a_cursor->m_cursor += (int64_t)1;
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptStructTypeInfo_lambda_d578e8a3_operator_call
 

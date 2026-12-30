@@ -7,6 +7,9 @@
 #include <stdint.h>
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "enums/BSContainer.h"
+#include "enums/PluginsFile.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x140b74050
 namespace ns_ModManager_FixModDependencies {
@@ -200,7 +203,7 @@ void FixModDependencies()
     }
     PluginsFile_WriteOut(&modfileA);
     if (PluginsFile_SupportsBackup()) {
-        PluginsFile_Backup(0);
+        PluginsFile_Backup(PluginsFile::Forced);
     }
     modfileA.Release();
     filenameA.Release();
@@ -252,15 +255,15 @@ uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(uint64_t self, uint64
         if ((addUninitialized != 0xffffffffu)) {
             if (((*(uint64_t*)((uint8_t*)(uint8_t*)t5) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
                 *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t5) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)listFile;
-                return 1;
+                return BSContainer::Continue;
             } else {
-                return 1;
+                return BSContainer::Continue;
             }
         } else {
-            return 1;
+            return BSContainer::Continue;
         }
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_MainMenu_ModManager_lambda_62b8d407_operator_call
@@ -557,7 +560,7 @@ uint32_t MainMenu_ModManager_lambda_e7ce949c_operator_call(LoadContext* context,
             const char* name = entry->name;
             if (_stricmp(name != 0 ? name : "", context->nameBuffer) == 0) {
                 Parser parser;
-                BSSystemFileStorage_ctor(&parser, path, 0, 0);
+                BSSystemFileStorage_ctor(&parser, path, BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
                 if (BSSystemFileStorage_IsGood(&parser)) {
                     ModManagerPluginUtility_GetPluginFilesFromManifest(&parser, context->extra);
                     BSSystemFileStorage_dtor(&parser);

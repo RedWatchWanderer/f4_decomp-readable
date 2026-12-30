@@ -39,6 +39,8 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
 #include "types/BGSKeywordForm.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140171220
 namespace ns_BGSAttachTechniques_lambda_3917b636_operator_call {
@@ -1948,10 +1950,10 @@ uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call(uint
             *reinterpret_cast<uint64_t*>(arg1 + 0x100) = callResult191;
             return callResult461;
         } else {
-            return 1;
+            return BSContainer::Continue;
         }
     } else {
-        return 1;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call
@@ -2059,11 +2061,11 @@ int EmitterVisitor::BGSParticleArrayAttach_EmitterVisitor_operator_call(NiAVObje
                         }
                     }
                 }
-                return 0;
+                return BSVisit::Continue;
             }
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_BGSParticleArrayAttach_EmitterVisitor_operator_call
 

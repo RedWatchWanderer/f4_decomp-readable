@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "AITimer.h"
 #include "shared/HandleManager.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -817,7 +818,7 @@ void AIProcess::UpdateLow(Actor* apActor)
 
     bool bPathingFailed = bSkippedTimeStampForPathing && Actor_DidPathingFail(apActor);
 
-    if (pPackage && pPackage->ePROCEDURE_TYPE != -1 && (pPackage->unknown022 & 1) == 0)
+    if (pPackage && pPackage->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_NONE && (pPackage->unknown022 & 1) == 0)
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptargetRef;
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref;
@@ -938,7 +939,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                 ProcessActivate_Low(apActor, true);
                 break;
             case 1:
-                if (CurrentPackage.pPackage->ePROCEDURE_TYPE == 0x18)
+                if (CurrentPackage.pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                     AddToProcedureIndexRunning(apActor, -1);
                 break;
             case 50:
@@ -1007,7 +1008,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                 ucLowProcessFlags |= 0x20;
             }
             ucLowProcessFlags &= ~4;
-            if (CurrentPackage.pPackage && CurrentPackage.pPackage->ePROCEDURE_TYPE == 0 && !CurrentPackage.pPackage->IsActorAtLocation(apActor, false, -1.0f, false))
+            if (CurrentPackage.pPackage && CurrentPackage.pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_TRAVEL && !CurrentPackage.pPackage->IsActorAtLocation(apActor, false, -1.0f, false))
             {
                 AddToProcedureIndexRunning(apActor, -1);
                 return;

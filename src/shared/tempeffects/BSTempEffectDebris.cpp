@@ -12,6 +12,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSTempEffectDebris.h"
 #include "NiAVObject.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x14072f150
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
@@ -947,7 +948,7 @@ public:
 // Returns the constant 5 for this class.
 uint32_t BSTempEffectDebris::GetType()
 {
-    return 5;
+    return TEMP_EFFECT_DEBRIS;
 }
 }   // namespace ns_BSTempEffectDebris_GetType
 

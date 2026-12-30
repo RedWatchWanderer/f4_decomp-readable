@@ -36,6 +36,8 @@
 #include "types/AITargetContext.h"
 #include "types/IAITarget.h"
 #include "types/CustomActorPackageData.h"
+#include "enums/BSContainer.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 // @f4 0x1406c1a50
 namespace ns_BGSProcedureAcquire_lambda_3917b636_operator_call {
@@ -88,7 +90,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureAcquire_lambda_a01fbd88_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureAcquire_lambda_a01fbd88_operator_call
 
@@ -101,7 +103,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureAcquire_lambda_16185690_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureAcquire_lambda_16185690_operator_call
 
@@ -1051,7 +1053,7 @@ struct BGSProcedureAcquireExecState {
 extern "C" void BGSProcedureAcquireExecState_InitLoadGame(BGSProcedureAcquireExecState* self)
 {
     void* rbx = self->TargetWrapper_Pointer;
-    PackageTarget_SetTargType(rbx, 0);
+    PackageTarget_SetTargType(rbx, PTT_REFERENCE);
     uint32_t value = self->hAcquireRef;
     PackageTarget_SetTargReference_BSPointerHandle(rbx, &value);
     void* p = self->pActivateExecState;
@@ -1253,7 +1255,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureAcquire_lambda_130e9b4b_operator_call
 
@@ -1265,7 +1267,7 @@ int BGSProcedureAcquire_lambda_a5094439_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureAcquire_lambda_a5094439_operator_call
 
@@ -1286,7 +1288,7 @@ int BGSProcedureAcquire_lambda_3d375df3_operator_call(TypeMatcher* matcher, Form
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureAcquire_lambda_3d375df3_operator_call
 

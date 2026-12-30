@@ -12,6 +12,7 @@
 #include "shared/PoolState.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404bb220
 namespace ns_BGSMusicType_DoUpdate {
@@ -1326,7 +1327,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<BGSMusicType, 113, 68, 8>::GetObjectType() const
 {
-    return 68;
+    return OBJECT_MUSICTYPE;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectType
 

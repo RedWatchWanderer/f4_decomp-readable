@@ -114,11 +114,11 @@ int hkMemoryMeshVertexBuffer_lock(hkMemoryMeshVertexBuffer* apArg1, LockInput* i
 {
     if (apArg1->m_locked != 0)
     {
-        return 0;
+        return hkMeshVertexBuffer::RESULT_FAILURE;
     }
     hkMemoryMeshVertexBuffer_getLockedVertices(apArg1, input->m0, input->m4, lockedVerticesOut);
     apArg1->m_locked = 1;
-    return 1;
+    return hkMeshVertexBuffer::RESULT_SUCCESS;
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_lock
 

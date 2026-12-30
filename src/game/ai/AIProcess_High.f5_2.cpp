@@ -44,6 +44,7 @@
 #include "types/ExtraDataList.h"
 #include "shared/ProcessLists.h"
 #include "NiPoint3A.h"
+#include "enums/PackageNS.h"
 
 // @f4 0x140e4ac30
 namespace ns_AIProcess_CheckForGreetingIdleChatter {
@@ -1915,7 +1916,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
     for (CrimeList *list = ExtraDataList_GetPlayerCrimeList(apActor->spExtraList);
          list && list->m_item; list = list->m_pkNext) {
       Crime *crime = list->m_item;
-      if (crime->ecrime <= 1) {
+      if (crime->ecrime <= PackageNS::CRIME_TYPE_PICKPOCKET) {
         crime->AddtoActorKnowList(apActor->GetActorHandle());
         crime->bProcessed = true;
         Actor_StartCombat(apActor, target, 0);
@@ -1943,7 +1944,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
       CrimeList *list = ExtraDataList_GetPlayerCrimeList(apActor->spExtraList);
       while (list && list->m_item) {
         Crime *crime = list->m_item;
-        if (crime->ecrime <= 1) {
+        if (crime->ecrime <= PackageNS::CRIME_TYPE_PICKPOCKET) {
           TESObjectREFR *container =
               apActor->pVendorFaction
                   ? apActor->pVendorFaction->pMerchantContainer

@@ -28,6 +28,7 @@
 #include "BSTEventSink.h"
 #include "types/ScrapHeap.h"
 #include "types/HUDMarkerData.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a1b6c0
 namespace ns_HUDCompass_lambda_3917b636_operator_call {
@@ -3549,7 +3550,7 @@ void BSTValueEventSink_ShowingLongSubtitleEvent_OnEventReceived();
 int BSTValueEventSink_ShowingLongSubtitleEvent_ProcessEvent()
 {
     BSTValueEventSink_ShowingLongSubtitleEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSink_ShowingLongSubtitleEvent_ProcessEvent
 
@@ -3569,7 +3570,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_ShowingLongSubtitleEvent(void* sourc
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = nullptr;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingLongSubtitleEvent
 

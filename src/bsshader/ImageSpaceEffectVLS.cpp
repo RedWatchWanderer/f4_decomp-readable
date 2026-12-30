@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <math.h>
 #include "shared/Member40_Object.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428d79f0
 namespace ns_ImageSpaceEffectVLSLight_ctor {
@@ -154,21 +155,21 @@ void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceM
     ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
     ImageSpaceEffect_SetEffect(effect,7,shader,pass,0);
     effect->setAt(7,pass);
-    ImageSpaceEffect_SetEffectInputs(effect,7,0,1);
+    ImageSpaceEffect_SetEffectInputs(effect,7,0,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
 
     pass=createLightPass();
     shader=static_cast<LightShader*>(apManager->shaders->second);
     ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
     ImageSpaceEffect_SetEffect(effect,8,shader,pass,0);
     effect->setAt(8,pass);
-    ImageSpaceEffect_SetEffectInputs(effect,8,0,1);
+    ImageSpaceEffect_SetEffectInputs(effect,8,0,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
 
     pass=createLightPass();
     shader=static_cast<LightShader*>(apManager->shaders->finalShader);
     ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
     ImageSpaceEffect_SetEffect(effect,0,shader,pass,0);
     effect->setAt(0,pass);
-    ImageSpaceEffect_SetEffectInputs(effect,0,0,1);
+    ImageSpaceEffect_SetEffectInputs(effect,0,0,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
 }
 }   // namespace ns_ImageSpaceEffectVLSLight_Setup
 

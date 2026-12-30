@@ -25,6 +25,7 @@
 #include "fields/BGSProcedureKeepAnEyeOnExecState.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/CustomActorPackageData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1406e6e70
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1117,7 +1118,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 int BGSProcedureKeepAnEyeOn_lambda_417dc93f_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureKeepAnEyeOn_lambda_417dc93f_operator_call
 
@@ -1312,7 +1313,7 @@ int BGSProcedureKeepAnEyeOn_lambda_8ae0a2d9_operator_call(TypeMatcher* matcher, 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureKeepAnEyeOn_lambda_8ae0a2d9_operator_call
 
@@ -1324,7 +1325,7 @@ int BGSProcedureKeepAnEyeOn_lambda_66f713db_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureKeepAnEyeOn_lambda_66f713db_operator_call
 
@@ -1345,7 +1346,7 @@ int BGSProcedureKeepAnEyeOn_lambda_008a91ab_operator_call(TypeMatcher* matcher, 
 {
     if ((*arEquippedItem)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureKeepAnEyeOn_lambda_008a91ab_operator_call
 

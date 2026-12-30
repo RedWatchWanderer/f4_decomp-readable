@@ -14,6 +14,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/ActorHandle.h"
 #include "MagicTarget.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140c839d0
 namespace ns_SoulTrapEffect_lambda_3917b636_operator_call {
@@ -1010,7 +1011,7 @@ void SoulTrapEffect_CheckTarget();
 
 void init_soultrapRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(soultrapRegistrar, 23, SoulTrapEffect_Instantiate, 0, SoulTrapEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(soultrapRegistrar, EffectArchetypes::SOUL_TRAP, SoulTrapEffect_Instantiate, 0, SoulTrapEffect_CheckTarget);
 }
 }   // namespace ns_init_soultrapRegistrar
 

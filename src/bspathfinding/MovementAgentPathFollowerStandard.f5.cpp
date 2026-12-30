@@ -774,7 +774,7 @@ void MovementAgentPathFollowerStandard::StartPlayEndIdleState(const PathFollower
         if (spStoredIdle->bFaceGoalTarget) {
             fangleDiff = endAnimRotationC.z;
             BSPathingFaceTarget targetAtGoal;
-            targetAtGoal.eType = 0;
+            targetAtGoal.eType = ::BSPathingFaceTarget::FACE_TARGET_NONE;
             targetAtGoal.Point.x = NiPoint3_INFINITY_POINT3;
             targetAtGoal.Point.y = NiPoint3_INFINITY_POINT3_y;
             targetAtGoal.Point.z = NiPoint3_INFINITY_POINT3_z;
@@ -1229,7 +1229,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
             fEndParameter > fstopAnimParameter &&
             spPath->ComputeLocationFromParameter(fEndParameter, stoppingPoint) &&
             spPath->FindTangentOnPath(fEndParameter, tangentAtStoppingPoint)) {
-            idleSelectionData.eType = 2;
+            idleSelectionData.eType = IMovementSelectIdle::MOVEMENT_IDLE_LARGE_DELTA;
             idleSelectionData.CurrentMovement.RotationSpeed = NiPoint3::ZERO;
             idleSelectionData.DesiredMovement.Position = NiPoint3::ZERO;
             idleSelectionData.DesiredMovement.RotationSpeed = NiPoint3::ZERO;

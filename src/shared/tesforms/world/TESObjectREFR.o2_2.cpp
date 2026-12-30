@@ -64,6 +64,9 @@
 #include "types/GetBestLightFunctor.h"
 #include "types/ExtraDismemberedLimbs.h"
 #include "types/BSFadeNode.h"
+#include "enums/BSContainer.h"
+#include "enums/BSVisit.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140426410
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -1427,12 +1430,12 @@ uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSAnim
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     BSTArray_Add_BSAnimationGraphEvent(value2, value1);
     *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSAnimationGraphEvent
 
@@ -1461,7 +1464,7 @@ void AddAliasContainerListFunctor_AddAliasContainerObject(Object*, unsigned __in
 unsigned int AddAliasContainerListFunctor_operator_call(Object* apThis, Arg1* apContainerObj)
 {
 	AddAliasContainerListFunctor_AddAliasContainerObject(apThis, apContainerObj->u8, apContainerObj->u0, apContainerObj->u10, apThis->u8, apThis->u10, 0);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_AddAliasContainerListFunctor_operator_call
 
@@ -1697,7 +1700,7 @@ void BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(void*, void*)
 int CollectUsedUniqueIDsVisitor_operator_call_BGSInventoryItem(void* apArg1, void* arItem)
 {
     BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(arItem, apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CollectUsedUniqueIDsVisitor_operator_call_BGSInventoryItem
 
@@ -1755,7 +1758,7 @@ int CollectUsedUniqueIDsVisitor_operator_call_ExtraDataList(CollectUsedUniqueIDs
             } while (result == 0);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CollectUsedUniqueIDsVisitor_operator_call_ExtraDataList
 
@@ -1810,11 +1813,11 @@ extern "C" uint32_t CopyToListFunctor_operator_call(Cls* self, void* arItem)
 {
     if (self->unk00 == 0) {
         if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
-            return 1;
+            return BSContainer::Continue;
         }
     }
     BGSInventoryList_AddItem_BGSInventoryItem(self->unk08, arItem);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CopyToListFunctor_operator_call
 
@@ -1830,7 +1833,7 @@ extern "C" int CountInventoryFunctor_operator_call_TESObjectREFR(void* self, voi
         BGSInventoryItem_ForEachStack_CountInventoryFunctor(arItem, self);
         *reinterpret_cast<void**>(self) = nullptr;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CountInventoryFunctor_operator_call_TESObjectREFR
 
@@ -1862,7 +1865,7 @@ int CountInventoryFunctor_operator_call_Stack(CountInventoryFunctor* owner, Sour
     {
         void* computed = ExtraDataList_GetInstanceData(arStack->unk18);
         if (!CountInventoryFunctor_IsPlayable(owner, owner->pObject, computed))
-            return 1;
+            return BSContainer::Continue;
     }
 
     if (owner->bOnlyCountEquipped == 0 || (arStack->unk24 & 7) != 0)
@@ -1871,10 +1874,10 @@ int CountInventoryFunctor_operator_call_Stack(CountInventoryFunctor* owner, Sour
         if (amount < 1)
             amount = 1;
         owner->uiCount += amount;
-        return 1;
+        return BSContainer::Continue;
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CountInventoryFunctor_operator_call_Stack
 
@@ -1922,13 +1925,13 @@ uint32_t FlagVisitor::CullAddonsFunctor_operator_call(SceneObject* apNode) const
                 if (type == &BSValueNode_ms_RTTI)
                 {
                     apNode->dispatch->setFlag(apNode, enabled);
-                    return 2;
+                    return BSVisit::SkipChildren;
                 }
                 type = type->base;
             } while (type);
         }
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_CullAddonsFunctor_operator_call
 
@@ -1959,9 +1962,9 @@ int32_t LocalBSScrapArray::CurrentPlaneCollector_operator_call(LocalObject* apOb
         uint32_t index = AddUninitialized(functor, capacity, 8);
         if (index != 0xFFFFFFFF)
             new (&static_cast<LocalObject**>(data)[index]) LocalObject*(apObject);
-        return 2;
+        return BSVisit::SkipChildren;
     }
-    return 0;
+    return BSVisit::Continue;
 }
 }   // namespace ns_CurrentPlaneCollector_operator_call
 
@@ -2322,7 +2325,7 @@ uint32_t GetKeywordItemCountFunctor_operator_call_Stack(StackCounter* counter, c
             AddUnique_TESForm_BSScrapArrayAllocator(counter->matchingItems, counter->currentItem);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GetKeywordItemCountFunctor_operator_call_Stack
 
@@ -2431,7 +2434,7 @@ uint32_t GetWornMaskVisitor_operator_call(uint32_t* flags, ActivityStack* arItem
                 *flags |= object->unknown238();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GetWornMaskVisitor_operator_call
 
@@ -2441,11 +2444,11 @@ extern "C" bool BGSInventoryItem_HasExtra(void* self, uint32_t size);
 
 extern "C" int HasAliasedObjectFunctor_operator_call(uint8_t* self, void* arItem)
 {
-    if (BGSInventoryItem_HasExtra(arItem, 0x88)) {
+    if (BGSInventoryItem_HasExtra(arItem, EXTRA_ALIAS_INSTANCE_ARRAY)) {
         *self = 1;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HasAliasedObjectFunctor_operator_call
 
@@ -2507,9 +2510,9 @@ uint32_t HasQuestObjectFunctor_operator_call_ExtraDataList(uint64_t arg1, uint64
     const uint64_t callResult1 = ExtraDataList_HasQuestObjectAlias(arExtra);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         *reinterpret_cast<uint8_t*>(arg1) = 1;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HasQuestObjectFunctor_operator_call_ExtraDataList
 
@@ -2721,11 +2724,11 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, Object* arStack)
     Object7* value12;
     result = ExtraDataList_GetInstanceData(arStack->m18);
     result2 = BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
-    if (apThis->eCurrentFormType != 0x1d)
+    if (apThis->eCurrentFormType != ARMO_ID)
     {
-        if (apThis->eCurrentFormType != 0x22)
+        if (apThis->eCurrentFormType != LIGH_ID)
         {
-            if (apThis->eCurrentFormType != 0x2b)
+            if (apThis->eCurrentFormType != WEAP_ID)
             {
                 goto L_14b;
             }
@@ -2779,7 +2782,7 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, Object* arStack)
             result9 = value12->vf0(1);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InitWornFunctor_operator_call_Stack
 
@@ -2974,7 +2977,7 @@ int RemoveOutfitItemsFunctor_operator_call(Entry* entry, Entry* arItem)
 
     BGSInventoryItem_ForEachExtraList_TESObjectREFR_HandleOutfitItemsFunctor(arItem, entry);
 
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RemoveOutfitItemsFunctor_operator_call_BGSInventoryItem
 
@@ -5928,7 +5931,7 @@ uint64_t GetBestArmorFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_
       value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestArmorFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
         BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
-        return 0;
+        return BSContainer::Stop;
       }
     }
   }
@@ -5955,7 +5958,7 @@ uint64_t GetBestWeaponFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64
       value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestWeaponFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
         BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
-        return 0;
+        return BSContainer::Stop;
       }
     }
   }
@@ -6080,7 +6083,7 @@ uint32_t InventoryScoringFunctor::InventoryScoringFunctor_EvaluateObject(void* a
             uiBestCandidateCount = BGSInventoryItem_SumStackCounts(arItem);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryScoringFunctor_EvaluateObject
 

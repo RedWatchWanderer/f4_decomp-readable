@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // src: PC_PDB_2019 0x140b152b0
 class BSFixedString {
@@ -96,5 +97,5 @@ accepted:
 done:
     void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& name = InterfaceStrings::QExamineConfirmMenu();
-    ((UIMessageQueue*)queue)->AddMessage(name, (UI_MESSAGE_TYPE)3);
+    ((UIMessageQueue*)queue)->AddMessage(name, UIMT_HIDE);
 }

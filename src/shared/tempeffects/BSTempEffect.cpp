@@ -11,6 +11,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/NiRTTI.h"
 #include "types/BSTempEffect.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x14072e410
 namespace ns_ITempEffectFactory_GetFactory {
@@ -1040,7 +1041,7 @@ public:
 // Returns the constant 7 for this class.
 uint32_t BSTempEffect::GetType()
 {
-    return 7;
+    return TEMP_EFFECT_DEFAULT;
 }
 }   // namespace ns_BSTempEffect_GetType
 

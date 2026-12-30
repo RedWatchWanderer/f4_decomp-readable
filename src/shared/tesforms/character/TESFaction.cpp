@@ -50,6 +50,7 @@
 #include "types/RANK_DATA.h"
 #include "AITimeStamp.h"
 #include "types/TESTexture.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1405a42e0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -849,10 +850,10 @@ char const* TESFaction::GetRankName(SEX aiSex, RANK_DATA* apRankData) const
     {
         switch (aiSex)
         {
-        case 1:
+        case SEX_FEMALE:
             if (BGSLocalizedString_QLength(&apRankData->FemaleRankTitle) != 0)
                 return BGSLocalizedString_QString(&apRankData->FemaleRankTitle);
-        case 0:
+        case SEX_MALE:
             if (BGSLocalizedString_QLength(&apRankData->MaleRankTitle) != 0)
                 return BGSLocalizedString_QString(&apRankData->MaleRankTitle);
         }
@@ -3125,7 +3126,7 @@ uint32_t ReactionsFunctor_operator_call(const FormStateListener* listener, const
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ReactionsFunctor_operator_call
 

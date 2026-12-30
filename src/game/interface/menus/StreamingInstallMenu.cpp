@@ -15,6 +15,7 @@
 #include "types/IUIMessageData.h"
 #include "types/ControlMap.h"
 #include "types/StreamingInstallMenu.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bc58b0
 namespace ns_StreamingInstallMenu_dtor {
@@ -516,7 +517,7 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
         pMoviePlayer->flag51 = 1;
         void* target = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* value = InterfaceStrings_QStreamingInstallMenu();
-        UIMessageQueue_AddMessage(target, value, 4);
+        UIMessageQueue_AddMessage(target, value, UIMT_FORCE_HIDE);
         MainMenu_OpenMainMenuAfterInstallScreen();
     }
     }
@@ -542,7 +543,7 @@ void UIMessageQueue_AddMessage(void*, void*, int);
 void StreamingInstallMenu::OpenStreamingInstallMenu()
 {
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QStreamingInstallMenu(), 1);
+    UIMessageQueue_AddMessage(value, InterfaceStrings_QStreamingInstallMenu(), UIMT_SHOW);
 }
 
 
@@ -584,7 +585,7 @@ void __fastcall StreamingInstallMenu_OnThreadVideoLoaded(void)
     else
     {
         const void *pString = InterfaceStrings_QStreamingInstallMenu();
-        BSUIMessageData_SendUIStringMessage(pString, 6, StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo);
+        BSUIMessageData_SendUIStringMessage(pString, UIMT_USER_EVENT, StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo);
     }
 }
 }   // namespace ns_StreamingInstallMenu_OnThreadVideoLoaded

@@ -68,6 +68,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/TESOpenCloseEvent.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140235c90
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_BSTSet {
@@ -6404,7 +6405,7 @@ int BSContainer_ArrayElementDeleter_Workshop_DeletedItemInfo_operator_call(void*
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_Workshop_DeletedItemInfo_operator_call
 
@@ -6427,7 +6428,7 @@ int BSContainer_ArrayElementDeleter_PowerUtils_PowerGrid_operator_call(void* apA
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_PowerUtils_PowerGrid_operator_call
 
@@ -6450,7 +6451,7 @@ int BSContainer_ArrayElementDeleter_Workshop_WorkshopMenuNode_operator_call(void
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_Workshop_WorkshopMenuNode_operator_call
 
@@ -6478,7 +6479,7 @@ int BSContainer_HashMapDeleter_operator_call_BSTSet(void* owner, void* unused, N
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSTSet
 
@@ -6491,12 +6492,12 @@ uint32_t BSTScrapSet_SetForEachConstShimFunctor_lambda_06d9d0e3_operator_call(ui
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(akKey);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     Workshop_ExtraData_RemoveConnection(value4, value3, value1, 0, 1);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_06d9d0e3_operator_call
 
@@ -6611,7 +6612,7 @@ void PowerUtils_ConnectToRadiator(unsigned __int64, unsigned __int64, unsigned _
 unsigned int BSTScrapSet_SetForEachConstShimFunctor_lambda_9c9d2e4e_operator_call(Object* apThis, Arg1* akKey)
 {
 	PowerUtils_ConnectToRadiator(apThis->p0->u0, akKey->u0, apThis->p0->u8);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_9c9d2e4e_operator_call
 
@@ -6713,7 +6714,7 @@ uint32_t CollectFunctor::BSTSetBase_SetForEachConstShimFunctor_lambda_b5d9fab4_o
         void** slot = &static_cast<void**>(target->allocator.data)[index];
         new (slot) void*(*akKey);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_b5d9fab4_operator_call
 
@@ -6936,7 +6937,7 @@ int SplineUtils_GatherDirectlyConnectedSplines_operator_call(LocalGatherDirectly
             ref->DeleteThis();
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SplineUtils_GatherDirectlyConnectedSplines_operator_call
 
@@ -7012,13 +7013,13 @@ int Visitor::Workshop_RecalculateResourcesLinkedRefChildVisitor_operator_call(vo
     spitem.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, spitem.m_pObject);
     if (!spitem.m_pObject)
-        return 1;
+        return BSContainer::Continue;
 
     uint32_t flags = spitem.m_pObject->formFlags;
     if (((uint8_t)(flags >> 11) & 1) || ((uint8_t)(flags >> 5) & 1))
-        return 1;
+        return BSContainer::Continue;
     if (!Workshop_IsResourceObject(spitem.m_pObject))
-        return 1;
+        return BSContainer::Continue;
 
     Lambda lambda;
     lambda.visitor = self;
@@ -7041,9 +7042,9 @@ int Visitor::Workshop_RecalculateResourcesLinkedRefChildVisitor_operator_call(vo
         if ((uint8_t)(child->flags16c >> 1) & 1)
             continue;
         if (!Workshop_lambda_b030d93a_operator_call(lambda, child))
-            return 1;
+            return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_RecalculateResourcesLinkedRefChildVisitor_operator_call
 
@@ -7346,7 +7347,7 @@ int Workshop_RunBedChecksLinkedRefChildVisitor_operator_call(void *unused, void 
             ((void (*)(void *))sub->vtbl[1])(sub);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_RunBedChecksLinkedRefChildVisitor_operator_call
 

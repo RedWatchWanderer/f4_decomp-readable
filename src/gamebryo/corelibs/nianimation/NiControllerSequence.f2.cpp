@@ -20,6 +20,7 @@
 #include "types/NiInterpController.h"
 #include "types/NiBlendInterpolator.h"
 #include "types/NiControllerManager.h"
+#include "types/NiControllerSequence.h"
 
 // @f4 0x141c12a70
 namespace ns_NiControllerSequence_IsEqual {
@@ -429,7 +430,7 @@ void NiControllerSequence_DetachInterpolators(NiControllerSequence* sequence);  
 // time it starts easing out (or a transition); otherwise it stops at once, keeping its time offset.
 bool Deactivate(NiControllerSequence* sequence, float fEaseOutTime, bool bTransition)
 {
-    if (sequence->m_eState == 0) {
+    if (sequence->m_eState == ::NiControllerSequence::INACTIVE) {
         return false;
     }
     if (fEaseOutTime > 0.0f) {
@@ -441,11 +442,11 @@ bool Deactivate(NiControllerSequence* sequence, float fEaseOutTime, bool bTransi
     if (sequence->m_fLastTime != -FLT_MAX) {
         sequence->m_fOffset += sequence->m_fWeightedLastTime / sequence->m_fFrequency - sequence->m_fLastTime;
     }
-    if (sequence->m_eState == 5 && sequence->m_pkOwner) {
+    if (sequence->m_eState == ::NiControllerSequence::TRANSDEST && sequence->m_pkOwner) {
         NiControllerManager_StopTransSourceSequence(sequence->m_pkOwner, 0.0f);
     }
     sequence->m_fDestFrame = -FLT_MAX;
-    sequence->m_eState = 0;
+    sequence->m_eState = ::NiControllerSequence::INACTIVE;
     sequence->m_pkPartnerSequence = 0;
     NiControllerSequence_DetachInterpolators(sequence);
     return true;

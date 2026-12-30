@@ -32,6 +32,7 @@
 #include "fields/BSClothExtraData.h"
 #include "types/hclClothInstance.h"
 #include "types/NiRTTI.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141da6040
 void NiExtraData_LinkObject();
@@ -787,7 +788,7 @@ int ResourceRegistrar::BSClothExtraData_lambda_85e82267_operator_call(SharedReso
         set.BSTScatterTableBase_Rehash_hkRefPtr();
     if (resource && resource->IsCounted() && resource->DecRef() == 0)
         resource->DeleteThis();
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSClothExtraData_lambda_85e82267_operator_call
 
@@ -1439,7 +1440,7 @@ int BSTBTreePolicy_IterateNode_hkRefPtr(Node* apNode, void** arFunctor)
             r = BSTBTreePolicy_IterateNode_hkRefPtr(*kid, arFunctor);
         return r;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_hkRefPtr
 
@@ -2274,7 +2275,7 @@ void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BST
 int BSTSetBase_CopyValues_operator_call_hkRefPtr(char** apThis, void* aValue)
 {
 	BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(*apThis + 8, aValue, aValue);
-	return 1;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_CopyValues_operator_call_hkRefPtr
 
@@ -2302,7 +2303,7 @@ int BSTSetBase_SetForEachConstShimFunctor_operator_call_hkRefPtr(Outer* object, 
 {
     Inner* inner = object->unknown000;
     BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(&inner->unknown000->unknown008, akKey, akKey);
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_hkRefPtr
 

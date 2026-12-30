@@ -43,6 +43,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
+#include "enums/COMBAT_STANCE.h"
 
 // @f4 0x14118b1d0
 namespace ns_CombatBehaviorContextRangedMovement_Enter {
@@ -772,7 +773,7 @@ void CombatBehaviorCrouch::Enter()
                     if (pAimController && pAimController->QFlag(7) && !pAimController->QFlag(5)) {
                         ActorStance crouchStance(1, spattacker->GetFullStance());
                         if (pAimController->CheckStance(crouchStance, spattacker->GetPosition())) {
-                            CombatController_ChangeStance(pController, 2);
+                            CombatController_ChangeStance(pController, COMBAT_STANCE_CROUCH);
                             CrouchTimer.Start(CombatAIFormulas::CalcCrouchTime(spattacker));
                         }
                     }
