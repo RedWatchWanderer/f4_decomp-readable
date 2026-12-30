@@ -1013,7 +1013,7 @@ struct Hairliner {
 
 #ifdef __clang__
 // TessBase reads a full unsigned count. A bool return only defines AL.
-unsigned Scaleform_Render_Hairliner_GetMeshCount(Hairliner*) __asm__("?Scaleform_Render_Hairliner_GetMeshCount@ns_Scaleform_Render_Hairliner_GetMeshCount@@YA_NPEAUObj@1@@Z");
+unsigned Scaleform_Render_Hairliner_GetMeshCount(Hairliner*) __asm__("?Scaleform_Render_Hairliner_GetMeshCount@ns_Scaleform_Render_Hairliner_GetMeshCount@@YA_NPEAUHairliner@1@@Z");
 unsigned Scaleform_Render_Hairliner_GetMeshCount(Hairliner* self) { return self->m_value != 0; }
 #else
 bool Scaleform_Render_Hairliner_GetMeshCount(Hairliner* self) { return self->m_value != 0; }

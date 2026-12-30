@@ -14642,7 +14642,7 @@ struct TESObjectREFR
 // Looks up the slot for key and applies value to it; returns 0 when there is no slot.
 #ifdef __clang__
 void* TESObjectREFR_GetInventoryItemInstanceData(TESObjectREFR* owner, void* key, uint32_t value)
-    __asm__("?TESObjectREFR_GetInventoryItemInstanceData@ns_TESObjectREFR_GetInventoryItemInstanceData@@YAIPEAUSlotTableOwner@1@PEAXI@Z");
+    __asm__("?TESObjectREFR_GetInventoryItemInstanceData@ns_TESObjectREFR_GetInventoryItemInstanceData@@YAIPEAUTESObjectREFR@1@PEAXI@Z");
 void* TESObjectREFR_GetInventoryItemInstanceData(TESObjectREFR* owner, void* key, uint32_t value)
 #else
 uint32_t TESObjectREFR_GetInventoryItemInstanceData(TESObjectREFR* owner, void* key, uint32_t value)

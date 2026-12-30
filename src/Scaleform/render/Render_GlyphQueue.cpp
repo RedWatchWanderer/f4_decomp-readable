@@ -50,7 +50,7 @@ unsigned __int64 Scaleform_HashSetBase_findIndexCore_GlyphParamHash(Object*, Gly
 // The result is a pointer. Visual C++ leaves all of it in rax; Clang cuts it to the declared type.
 typedef unsigned __int64 Result;
 Result Scaleform_HashSetBase_GetAlt_GlyphParamHash(Object* apThis, GlyphParamHash* apArg1)
-    __asm__("?Scaleform_HashSetBase_GetAlt_GlyphParamHash@ns_Scaleform_HashSetBase_GetAlt_GlyphParamHash@@YAIPEAUObject@1@PEAUArg1@1@@Z");
+    __asm__("?Scaleform_HashSetBase_GetAlt_GlyphParamHash@ns_Scaleform_HashSetBase_GetAlt_GlyphParamHash@@YAIPEAUObject@1@PEAUGlyphParamHash@1@@Z");
 #else
 typedef unsigned int Result;
 #endif

@@ -119,7 +119,7 @@ struct DynamicAnimationTaggingGenerator {
 #ifdef __clang__
 // GraphTraverser::Next reads the full child count in EAX.
 int DynamicAnimationTaggingGenerator_getMaxNumChildren(DynamicAnimationTaggingGenerator* self)
-    __asm__("?DynamicAnimationTaggingGenerator_getMaxNumChildren@ns_DynamicAnimationTaggingGenerator_getMaxNumChildren@@YA_NPEAUObj@1@@Z");
+    __asm__("?DynamicAnimationTaggingGenerator_getMaxNumChildren@ns_DynamicAnimationTaggingGenerator_getMaxNumChildren@@YA_NPEAUDynamicAnimationTaggingGenerator@1@@Z");
 int DynamicAnimationTaggingGenerator_getMaxNumChildren(DynamicAnimationTaggingGenerator* self) { return self->m_pDefaultGenerator != 0; }
 #else
 bool DynamicAnimationTaggingGenerator_getMaxNumChildren(DynamicAnimationTaggingGenerator* self) { return self->m_pDefaultGenerator != 0; }

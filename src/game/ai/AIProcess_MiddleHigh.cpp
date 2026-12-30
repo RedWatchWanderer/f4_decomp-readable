@@ -2595,7 +2595,7 @@ struct AIProcess
 {
 #ifdef __clang__
     void* AIProcess_GetWeaponBone(Actor* source, Target** target, BGSEquipIndex value)
-    __asm__("?AIProcess_GetWeaponBone@Owner@ns_AIProcess_GetWeaponBone@@QEAAHPEAUSource@2@PEAPEAUTarget@2@UValue@2@@Z");
+    __asm__("?AIProcess_GetWeaponBone@AIProcess@ns_AIProcess_GetWeaponBone@@QEAAHPEAUActor@2@PEAPEAUTarget@2@UBGSEquipIndex@2@@Z");
 #else
     int AIProcess_GetWeaponBone(Actor* source, Target** target, BGSEquipIndex value);
 #endif

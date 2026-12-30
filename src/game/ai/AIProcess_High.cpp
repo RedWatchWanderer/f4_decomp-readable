@@ -14915,7 +14915,7 @@ struct AIProcess {
 
 #ifdef __clang__
     void* AIProcess_GetActorKnowledge(void* target)
-        __asm__("?AIProcess_GetActorKnowledge@Owner@ns_AIProcess_GetActorKnowledge@@QEAAHXZ");
+        __asm__("?AIProcess_GetActorKnowledge@AIProcess@ns_AIProcess_GetActorKnowledge@@QEAAHXZ");
 #else
     int AIProcess_GetActorKnowledge();
 #endif

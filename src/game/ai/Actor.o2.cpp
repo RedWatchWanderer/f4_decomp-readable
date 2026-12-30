@@ -1350,7 +1350,7 @@ struct Actor {
 
 #ifdef __clang__
     void* Actor_GetCurrentPackage()
-        __asm__("?Actor_GetCurrentPackage@Owner@ns_Actor_GetCurrentPackage@@QEAAHXZ");
+        __asm__("?Actor_GetCurrentPackage@Actor@ns_Actor_GetCurrentPackage@@QEAAHXZ");
 #else
     int Actor_GetCurrentPackage();
 #endif
@@ -2222,7 +2222,7 @@ struct Actor {
 
 #ifdef __clang__
     void* Actor_GetActorKnowledge(void* target)
-        __asm__("?Actor_GetActorKnowledge@Owner@ns_Actor_GetActorKnowledge@@QEAAHXZ");
+        __asm__("?Actor_GetActorKnowledge@Actor@ns_Actor_GetActorKnowledge@@QEAAHXZ");
 #else
     int Actor_GetActorKnowledge();
 #endif

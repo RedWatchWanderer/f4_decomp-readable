@@ -2773,7 +2773,7 @@ struct Actor {
 
 #ifdef __clang__
     void* Actor_GetLastHitData()
-        __asm__("?Actor_GetLastHitData@Owner@ns_Actor_GetLastHitData@@QEAAHXZ");
+        __asm__("?Actor_GetLastHitData@Actor@ns_Actor_GetLastHitData@@QEAAHXZ");
 #else
     int Actor_GetLastHitData();
 #endif

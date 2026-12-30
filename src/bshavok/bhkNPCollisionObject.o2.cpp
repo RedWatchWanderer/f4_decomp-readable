@@ -579,7 +579,7 @@ struct bhkNPCollisionObject {
 
 #ifdef __clang__
     void* bhkNPCollisionObject_GetWorld()
-        __asm__("?bhkNPCollisionObject_GetWorld@Owner@ns_bhkNPCollisionObject_GetWorld@@QEAAHXZ");
+        __asm__("?bhkNPCollisionObject_GetWorld@bhkNPCollisionObject@ns_bhkNPCollisionObject_GetWorld@@QEAAHXZ");
 #else
     int bhkNPCollisionObject_GetWorld();
 #endif
@@ -618,7 +618,7 @@ struct bhkNPCollisionObject {
 
 #ifdef __clang__
     void* bhkNPCollisionObject_AccessWorld()
-        __asm__("?bhkNPCollisionObject_AccessWorld@Owner@ns_bhkNPCollisionObject_AccessWorld@@QEAAHXZ");
+        __asm__("?bhkNPCollisionObject_AccessWorld@bhkNPCollisionObject@ns_bhkNPCollisionObject_AccessWorld@@QEAAHXZ");
 #else
     int bhkNPCollisionObject_AccessWorld();
 #endif

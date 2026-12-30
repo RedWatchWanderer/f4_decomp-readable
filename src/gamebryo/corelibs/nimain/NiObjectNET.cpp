@@ -583,7 +583,7 @@ struct NiObjectNET
 
 #ifdef __clang__
     void* NiObjectNET_GetExtraData(const char* name)
-        __asm__("?NiObjectNET_GetExtraData@Owner_NiObjectNET_GetExtraData@ns_NiObjectNET_GetExtraData@@QEAAHPEBD@Z");
+        __asm__("?NiObjectNET_GetExtraData@NiObjectNET@ns_NiObjectNET_GetExtraData@@QEAAHPEBD@Z");
 #else
     int NiObjectNET_GetExtraData(const char* name);
 #endif

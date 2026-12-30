@@ -1003,7 +1003,7 @@ struct hkClass {
 
 #ifdef __clang__
     const void* hkClass_getAttribute(const char* name)
-        __asm__("?hkClass_getAttribute@Owner@ns_hkClass_getAttribute@@QEAAHXZ");
+        __asm__("?hkClass_getAttribute@hkClass@ns_hkClass_getAttribute@@QEAAHXZ");
 #else
     int hkClass_getAttribute();
 #endif

@@ -4764,7 +4764,7 @@ struct Actor {
 
 #ifdef __clang__
     void* Actor_GetReplayDelayArray()
-        __asm__("?Actor_GetReplayDelayArray@Owner@ns_Actor_GetReplayDelayArray@@QEAAHXZ");
+        __asm__("?Actor_GetReplayDelayArray@Actor@ns_Actor_GetReplayDelayArray@@QEAAHXZ");
 #else
     int Actor_GetReplayDelayArray();
 #endif
@@ -7408,7 +7408,7 @@ struct Actor {
 
 #ifdef __clang__
     void* Actor_GetCharController()
-        __asm__("?Actor_GetCharController@Owner@ns_Actor_GetCharController@@QEAAHXZ");
+        __asm__("?Actor_GetCharController@Actor@ns_Actor_GetCharController@@QEAAHXZ");
 #else
     int Actor_GetCharController();
 #endif

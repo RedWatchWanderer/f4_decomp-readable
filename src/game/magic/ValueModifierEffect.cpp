@@ -625,7 +625,7 @@ struct ValueModifierEffect
 {
 #ifdef __clang__
     void* ValueModifierEffect_GetTarget() const
-    __asm__("?ValueModifierEffect_GetTarget@ValueModifierEffect_GetTarget_Owner@ns_ValueModifierEffect_GetTarget@@QEBAIXZ");
+    __asm__("?ValueModifierEffect_GetTarget@ValueModifierEffect@ns_ValueModifierEffect_GetTarget@@QEBAIXZ");
 #else
     uint32_t ValueModifierEffect_GetTarget() const;
 #endif

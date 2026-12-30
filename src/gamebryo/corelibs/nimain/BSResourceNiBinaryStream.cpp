@@ -341,7 +341,7 @@ public:
     // The virtual caller consumes the byte count in RAX. Keep the unit's
     // original decorated name, which encodes the reconstructed void return.
     virtual uint64_t BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size)
-        __asm__("?BSResourceNiBinaryStream_DoRead@LocalBSResourceNiBinaryStream@ns_BSResourceNiBinaryStream_DoRead@@UEAAXPEAX_K@Z");
+        __asm__("?BSResourceNiBinaryStream_DoRead@BSResourceNiBinaryStream@ns_BSResourceNiBinaryStream_DoRead@@UEAAXPEAX_K@Z");
 #else
     virtual void BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size);
 #endif

@@ -101,7 +101,7 @@ struct TES {
 
 #ifdef __clang__
     void* TES_GetSkyCell()
-        __asm__("?TES_GetSkyCell@Owner@ns_TES_GetSkyCell@@QEAAHXZ");
+        __asm__("?TES_GetSkyCell@TES@ns_TES_GetSkyCell@@QEAAHXZ");
 #else
     int TES_GetSkyCell();
 #endif

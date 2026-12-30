@@ -108,7 +108,7 @@ struct BSiStateTaggingGenerator {
 #ifdef __clang__
 // GraphTraverser::Next reads the full child count in EAX.
 int BSiStateTaggingGenerator_getMaxNumChildren(BSiStateTaggingGenerator* self)
-    __asm__("?BSiStateTaggingGenerator_getMaxNumChildren@ns_BSiStateTaggingGenerator_getMaxNumChildren@@YA_NPEAUObj@1@@Z");
+    __asm__("?BSiStateTaggingGenerator_getMaxNumChildren@ns_BSiStateTaggingGenerator_getMaxNumChildren@@YA_NPEAUBSiStateTaggingGenerator@1@@Z");
 int BSiStateTaggingGenerator_getMaxNumChildren(BSiStateTaggingGenerator* self) { return self->m_pDefaultGenerator != 0; }
 #else
 bool BSiStateTaggingGenerator_getMaxNumChildren(BSiStateTaggingGenerator* self) { return self->m_pDefaultGenerator != 0; }

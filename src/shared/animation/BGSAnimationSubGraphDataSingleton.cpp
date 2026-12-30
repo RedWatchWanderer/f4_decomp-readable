@@ -551,7 +551,7 @@ struct BGSAnimationSubGraphDataSingleton
 struct SubGraphData;
 typedef const SubGraphData* LookupResult;
 LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton*, unsigned int, unsigned __int64)
-    __asm__("?BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@@YAIPEAUObject@1@I_K@Z");
+    __asm__("?BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@@YAIPEAUBGSAnimationSubGraphDataSingleton@1@I_K@Z");
 LookupResult RaceSubGraphData_RetrieveDataFromIdentifier(Blob1*, unsigned __int64)
     __asm__("?RaceSubGraphData_RetrieveDataFromIdentifier@ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@@YAIPEAUBlob1@1@_K@Z");
 #else

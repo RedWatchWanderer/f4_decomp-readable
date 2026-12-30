@@ -1621,7 +1621,7 @@ struct StrokerAA {
 
 #ifdef __clang__
 // TessBase reads a full unsigned count. A bool return only defines AL.
-unsigned Scaleform_Render_StrokerAA_GetMeshCount(StrokerAA*) __asm__("?Scaleform_Render_StrokerAA_GetMeshCount@ns_Scaleform_Render_StrokerAA_GetMeshCount@@YA_NPEAUObj@1@@Z");
+unsigned Scaleform_Render_StrokerAA_GetMeshCount(StrokerAA*) __asm__("?Scaleform_Render_StrokerAA_GetMeshCount@ns_Scaleform_Render_StrokerAA_GetMeshCount@@YA_NPEAUStrokerAA@1@@Z");
 unsigned Scaleform_Render_StrokerAA_GetMeshCount(StrokerAA* self) { return self->m_value != 0; }
 #else
 bool Scaleform_Render_StrokerAA_GetMeshCount(StrokerAA* self) { return self->m_value != 0; }

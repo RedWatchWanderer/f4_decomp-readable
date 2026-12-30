@@ -599,7 +599,7 @@ struct TESRace
 
 #ifdef __clang__
     const char* TESRace_GetModel(int index, bool alt)
-        __asm__("?TESRace_GetModel@Table@ns_TESRace_GetModel@@QEAAHH_N@Z");
+        __asm__("?TESRace_GetModel@TESRace@ns_TESRace_GetModel@@QEAAHH_N@Z");
 #else
     int TESRace_GetModel(int index, bool alt);
 #endif
