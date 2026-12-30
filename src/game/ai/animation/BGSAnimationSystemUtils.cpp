@@ -3757,7 +3757,7 @@ namespace ns_BSTTuple_BSTTuple_BSFixedString_bool_SubgraphIdentifier_ctor_BGSAni
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
-    void* unk00;
+    void* pData;
     uint8_t unk08;
     uint64_t unk10;
 };
@@ -5634,15 +5634,15 @@ extern const hkClass hkbnpRagdollSkeletonRemapDataClass_sInstance;
 
 class hknpRagdollData : public hkReferencedObject {
 public:
-    uint64_t unk010;
+    uint64_t m_materials_m_data;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t m_motionProperties_m_data;
     uint64_t unk028;
-    uint64_t unk030;
+    uint64_t m_motionCinfos_m_data;
     uint64_t unk038;
-    uint64_t unk040;
+    uint64_t m_bodyCinfos_m_data;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t m_constraintCinfos_m_data;
     uint64_t unk058;
     hkArray<hkReferencedObject*, hkContainerHeapAllocator> unk60;
 };
@@ -5656,8 +5656,8 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    hknpRagdoll* unk18;
+    uint64_t m_physicsInterface_m_pntr;
+    hknpRagdoll* m_ragdoll_m_pntr;
 };
 
 namespace BSRagdollUtils {
@@ -5668,13 +5668,13 @@ class hkbCharacter {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_generatorOutput;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_ragdollDriver_m_pntr;
     hkbRagdollInterface* m_ragdollInterface;
 };
 
@@ -5696,7 +5696,7 @@ short BSRagdollDriverInterface::GetRagdollBoneIndexImpl(const hkbContext& arCont
     short iindex = aBehaviorRagdollBoneIdx;
     hkbRagdollInterface* pinterface = arContext.m_character->m_ragdollInterface;
     hkbnpRagdollInterface* pragdoll = BSRagdollUtils::GetNPRagdollInterface(pinterface);
-    if (pragdoll && pragdoll->unk18) {
+    if (pragdoll && pragdoll->m_ragdoll_m_pntr) {
         hkbnpRagdollSkeletonRemapData* premap = 0;
         const hkArray<hkReferencedObject*, hkContainerHeapAllocator>& objects = pragdoll->getRagdollData()->unk60;
         for (int i = 0; i < objects.getSize() && !premap; ++i) {

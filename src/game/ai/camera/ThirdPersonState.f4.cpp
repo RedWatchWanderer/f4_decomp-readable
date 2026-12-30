@@ -867,9 +867,9 @@ public:
     uint64_t                 unk0B0;     // 0B0
     uint64_t                 unk0B8;     // 0B8
     uint64_t                 savedC0;    // 0C0 (reasoned)
-    uint64_t                 unk0C8;     // 0C8
-    uint64_t                 unk0D0;     // 0D0
-    uint64_t                 unk0D8;     // 0D8
+    uint64_t                 AnimatedBoneName_pData;     // 0C8
+    uint64_t                 p3rdPersonCameraObj;     // 0D0
+    uint64_t                 p3rdPersonFOVControl;     // 0D8
     StatePointer   heldState;  // 0E0 (reasoned)
     uint64_t                 unk0E8;     // 0E8
     uint64_t                 unk0F0;     // 0F0
@@ -877,12 +877,12 @@ public:
     uint64_t                 unk100;     // 100
     uint64_t                 unk108;     // 108
     uint64_t                 unk110;     // 110
-    uint32_t                 unk118;     // 118
-    uint32_t                 unk11C;     // 11C
+    uint32_t                 fAnimationBlend;     // 118
+    uint32_t                 fAnimationBlendDirection;     // 11C
     uint64_t                 unk120;     // 120
-    uint8_t                  unk128;     // 128
-    uint8_t                  unk129;     // 129
-    uint8_t                  unk12A;     // 12A
+    uint8_t                  bFreeRotationEnabled;     // 128
+    uint8_t                  bZoomingInto1st;     // 129
+    uint8_t                  bShow3rdPersonModel;     // 12A
     bool                     keepC0;     // 12B (reasoned)
 };
 
@@ -896,7 +896,7 @@ void ThirdPersonState::End()
     }
     keepC0 = false;
     heldState.reset();
-    unk118 = 0;
+    fAnimationBlend = 0;
 }
 }   // namespace ns_ThirdPersonState_End
 
@@ -935,7 +935,7 @@ public:
 class TESForm {
 public:
     virtual ~TESForm();
-    virtual void Unk001();
+    virtual void GetFormComponentType();
 
     uint64_t uiUnk08;   // 0x8
     uint64_t uiUnk10;   // 0x10
@@ -1677,13 +1677,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0

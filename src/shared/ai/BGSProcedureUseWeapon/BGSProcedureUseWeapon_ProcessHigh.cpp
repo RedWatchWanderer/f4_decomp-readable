@@ -832,13 +832,13 @@ struct AITargetContext {
 class IAITarget {
 public:
   virtual ~IAITarget();
-  virtual void unk1();
-  virtual void unk2();
-  virtual void unk3();
+  virtual void AllocateLocation();
+  virtual void GetAsPackageLocation();
+  virtual void IsRefAtLocation();
   virtual ObjectRefHandle GetTargetHandle(AITargetContext &arContext) const;
-  virtual void unk5();
-  virtual void unk6();
-  virtual void unk7();
+  virtual void GetObjectA();
+  virtual void GetAcquireType();
+  virtual void IsValidTarget();
   virtual bool HasNextTarget() const;
   virtual void AdvanceTarget();
 };
@@ -847,10 +847,10 @@ class BGSPackageDataTargetSelector : public IAITarget, public IPackageData {};
 class IAIWorldLocation {
 public:
   virtual ~IAIWorldLocation();
-  virtual void unk1();
-  virtual void unk2();
-  virtual void unk3();
-  virtual void unk4();
+  virtual void Clone();
+  virtual void RecycleChildren();
+  virtual void IsInSameSpaceAs();
+  virtual void GetRefDistanceSqFrom();
   virtual bool IsRefAt(TESObjectREFR *apRef) const;
 };
 
@@ -1050,13 +1050,13 @@ extern float DEG_TO_RAD_BGSProcedureUseWeapon;
 class BGSProcedureBase {
 public:
   virtual ~BGSProcedureBase();
-  virtual void unk1();
-  virtual void unk2();
-  virtual void unk3();
-  virtual void unk4();
-  virtual void unk5();
-  virtual void unk6();
-  virtual void unk7();
+  virtual void Copy();
+  virtual void Compare();
+  virtual void Save();
+  virtual void Load();
+  virtual void InitItem();
+  virtual void Validate();
+  virtual void ValidateExecState();
   virtual void CreateExecState();
   virtual void InitExecState(BGSProcessContext &arContext) const;
   struct ParameterArray {

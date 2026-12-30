@@ -108,49 +108,49 @@ class NiAVObject : public NiRefObject
 {
   public:
     static void *operator new(size_t auiSize);
-    virtual void vf002();
+    virtual void GetRTTI();
     virtual void vf003();
     virtual NiNode *IsNode();
-    virtual void vf005();
+    virtual void IsSwitchNode();
     virtual BSFadeNode *IsFadeNode();
-    virtual void vf007();
-    virtual void vf008();
-    virtual void vf009();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
-    virtual void vf017();
-    virtual void vf018();
-    virtual void vf019();
-    virtual void vf020();
-    virtual void vf021();
-    virtual void vf022();
-    virtual void vf023();
-    virtual void vf024();
-    virtual void vf025();
-    virtual void vf026();
-    virtual void vf027();
-    virtual void vf028();
-    virtual void vf029();
-    virtual void vf030();
-    virtual void vf031();
-    virtual void vf032();
-    virtual void vf033();
-    virtual bool vf034();
-    virtual void vf035();
-    virtual bool vf036();
-    virtual void vf037();
-    virtual void vf038();
-    virtual void vf039();
-    virtual void vf040();
-    virtual void vf041();
-    virtual void vf042();
-    virtual void vf043();
-    virtual void vf044();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual bool StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual bool GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool abCulled);
     bool TestNiFlag(unsigned int bit) const { return ((m_uiFlags.value >> bit) & 1) != 0; }
 
@@ -215,55 +215,55 @@ class TESBoundObject
 {
   public:
     virtual void vf000();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf005();
     virtual void vf006();
-    virtual void vf007();
-    virtual void vf008();
-    virtual void vf009();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
-    virtual void vf017();
-    virtual void vf018();
-    virtual void vf019();
-    virtual void vf020();
-    virtual void vf021();
-    virtual void vf022();
-    virtual void vf023();
-    virtual void vf024();
-    virtual void vf025();
-    virtual void vf026();
-    virtual void vf027();
-    virtual void vf028();
-    virtual void vf029();
-    virtual void vf030();
-    virtual void vf031();
-    virtual void vf032();
-    virtual void vf033();
-    virtual void vf034();
-    virtual void vf035();
-    virtual void vf036();
-    virtual void vf037();
-    virtual void vf038();
-    virtual void vf039();
-    virtual void vf040();
-    virtual void vf041();
-    virtual void vf042();
-    virtual void vf043();
-    virtual void vf044();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
     virtual void IsBoundObject();
     virtual void IsObject();
     virtual void IsMagicItem();
-    virtual void vf049();
+    virtual void IsWater();
     virtual void vf050();
     virtual void vf051();
     virtual void GetRefCount();
@@ -288,26 +288,26 @@ class TESBoundObject
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    virtual void vf074();
-    virtual void vf075();
-    virtual void vf076();
-    virtual void vf077();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void vf078();
-    virtual void vf079();
+    virtual void UnClone3D();
     virtual bool IsMarker();
-    virtual void vf081();
+    virtual void IsOcclusionMarker();
     virtual void vf082();
-    virtual void vf083();
-    virtual void vf084();
-    virtual void vf085();
-    virtual void vf086();
-    virtual void vf087();
-    virtual void vf088();
-    virtual void vf089();
-    virtual void vf090();
-    virtual void vf091();
-    virtual void vf092();
-    virtual void vf093();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void Create3D(TESObjectREFR *apRef, NiPointer<NiAVObject> &arSp3D);
 
     const struct TESFileArray *SourceFiles;
@@ -320,12 +320,12 @@ class TESBoundObject
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
+    unsigned __int64 ObjectTemplate_ItemA_pBuffer;
     unsigned __int64 unk40;
     unsigned __int64 unk48;
     unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
+    unsigned __int64 PreviewTransform_pTransform;
+    unsigned __int64 SoundTagComponent;
 };
 
 struct BGSBendableSpline : TESBoundObject
@@ -344,27 +344,27 @@ struct TESObjectLIGH : TESBoundObject
 {
     unsigned __int64 unk68, unk70, unk78, unk80, unk88;
     unsigned __int64 unk90;
-    unsigned __int64 unk98;
+    unsigned __int64 pSwapForm;
     unsigned __int64 unkA0;
     unsigned __int64 unkA8;
-    unsigned __int64 unkB0;
+    unsigned __int64 TextureName_pData;
     unsigned __int64 unkB8;
     unsigned __int64 unkC0;
-    unsigned __int64 unkC8;
+    unsigned __int64 Icon_TextureName_pData;
     unsigned __int64 unkD0;
     unsigned __int64 unkD8;
     unsigned __int64 unkE0;
     unsigned __int64 unkE8;
     unsigned __int64 unkF0;
-    unsigned __int64 unkF8;
+    unsigned __int64 pData;
     unsigned __int64 unk100;
-    unsigned __int64 unk108;
+    unsigned __int64 pEquipSlot;
     unsigned __int64 unk110;
-    unsigned __int64 unk118;
+    unsigned __int64 pProperties;
     unsigned __int64 unk120;
     unsigned __int64 unk128;
     unsigned __int64 unk130;
-    unsigned __int64 unk138;
+    unsigned __int64 pKeywordsA;
     unsigned __int64 unk140;
     unsigned __int64 unk148;
     unsigned __int64 unk150;
@@ -412,55 +412,55 @@ class TESObjectREFR
 {
   public:
     virtual void vf000();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf005();
     virtual void vf006();
-    virtual void vf007();
-    virtual void vf008();
-    virtual void vf009();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
-    virtual void vf017();
-    virtual void vf018();
-    virtual void vf019();
-    virtual void vf020();
-    virtual void vf021();
-    virtual void vf022();
-    virtual void vf023();
-    virtual void vf024();
-    virtual void vf025();
-    virtual void vf026();
-    virtual void vf027();
-    virtual char vf028();
-    virtual void vf029();
-    virtual void vf030();
-    virtual void vf031();
-    virtual void vf032();
-    virtual void vf033();
-    virtual bool vf034();
-    virtual void vf035();
-    virtual bool vf036();
-    virtual void vf037();
-    virtual void vf038();
-    virtual void vf039();
-    virtual void vf040();
-    virtual void vf041();
-    virtual void vf042();
-    virtual void vf043();
-    virtual void vf044();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual char GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual bool GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual bool GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
     virtual void IsBoundObject();
     virtual void IsObject();
     virtual void IsMagicItem();
-    virtual bool vf049();
+    virtual bool IsWater();
     virtual void vf050();
     virtual void vf051();
     virtual void GetRefCount();
@@ -485,26 +485,26 @@ class TESObjectREFR
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    virtual void vf074();
-    virtual void vf075();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void vf076();
     virtual void vf077();
-    virtual void vf078();
-    virtual void vf079();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
     virtual void Update3DPosition();
-    virtual void vf081();
-    virtual void vf082();
-    virtual void vf083();
-    virtual void vf084();
-    virtual void vf085();
-    virtual void vf086();
-    virtual void vf087();
-    virtual void vf088();
-    virtual void vf089();
-    virtual void vf090();
-    virtual void vf091();
-    virtual void vf092();
-    virtual void vf093();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
     virtual void UpdateInDialogue();
     virtual void GetExclusiveBranch();
     virtual void SetExclusiveBranch();
@@ -558,8 +558,8 @@ class TESObjectREFR
     virtual TESModel *GetTESModel();
     virtual void GetVisualsRace();
     virtual void GetPhysicsTransform();
-    virtual NiPoint3 vf147();
-    virtual NiPoint3 vf148();
+    virtual NiPoint3 GetBoundMin();
+    virtual NiPoint3 GetBoundMax();
     bool TestFormFlag(unsigned int bit) const { return ((iFormFlags.value >> bit) & 1) != 0; }
 
     const struct TESFileArray *SourceFiles;
@@ -589,15 +589,15 @@ class TESObjectREFR
 struct TBO_InstanceData
 {
     virtual ~TBO_InstanceData();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
-    virtual void vf005();
-    virtual void vf006();
-    virtual void vf007();
-    virtual void vf008();
-    virtual void vf009();
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
     virtual void vf010();
     virtual void vf011();
     virtual void vf012();
@@ -700,14 +700,14 @@ struct NiUpdateData
 struct TESModel
 {
     virtual void vf000();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf005();
     virtual void vf006();
-    virtual void vf007();
-    virtual void vf008();
+    virtual void GetModel();
+    virtual void SetModel();
     virtual BGSModelMaterialSwap *GetMaterialSwap();
 };
 
@@ -978,7 +978,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
     if (TestFormFlag(5) || TestFormFlag(11))
         return nullptr;
 
-    if (vf049())
+    if (IsWater())
         TES_IncrementPlaceableWaterCount(tes_2);
 
     TESObjectREFR_CreateLoadedData(this);
@@ -1154,7 +1154,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                     }
                 }
 
-                if (vf028())
+                if (GetRandomAnim())
                 {
                     float fAmount = (float)(BSRandom_UnsignedInt_uint(0xFFFFFFFF) % 0x3E8) * 0.01f;
                     TESObjectREFR_RandomizeAddons(sp3D->IsNode(), fAmount);
@@ -1304,10 +1304,10 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
             BSFaceGenUtils_ApplyBlendedSkinTintToObject(sp3D);
     }
 
-    if (vf034())
+    if (GetObstacle())
         NavMeshObstacleManager_AddObstacleForReference((NavMeshObstacleManager *)BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, this);
 
-    if (!vf036())
+    if (!GetOnLocalMap())
         BSShaderProperty_SetFlagRecurse(sp3D, 0x32, true, false, 0x40);
 
     if (abBackgroundLoading)
@@ -1359,7 +1359,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
         TESBoundObject *pObject = data.pObjectReference;
         if (pObject != nullptr && pObject->cFormType == 0x2A && TESFurniture_ShouldIgnoreNavmeshObstacleCutting(pObject))
         {
-            NiPoint3 kDiff(vf148() - vf147());
+            NiPoint3 kDiff(GetBoundMax() - GetBoundMin());
             float fExtent = kDiff.x;
             {
                 float fExtentY = kDiff.y;

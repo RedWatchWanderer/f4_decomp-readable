@@ -2603,21 +2603,21 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void Unk10();
     virtual void Unk11();
     virtual void Unk12();
@@ -2993,9 +2993,9 @@ struct ManagerPtr {
 class IAnimationGraphManagerHolder {
 public:
   virtual void vf00();
-  virtual void vf01();
-  virtual void vf02();
-  virtual void vf03();
+  virtual void NotifyAnimationGraphImpl();
+  virtual void EventSuccessfullyProcessed();
+  virtual void ModifyInitialAnimationStateImpl();
   virtual bool GetAnimationGraphManager(ManagerPtr &arManager) const;
   bool SetGraphVariable(const BSFixedString &arVariable,
                         const NiQuaternion &arValue);

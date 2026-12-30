@@ -545,8 +545,8 @@ class CombatAimController
 {
 public:
     uint8_t unknown00[0x30];
-    unsigned int field30;
-    unsigned int field34;
+    unsigned int uiOwnerID;
+    unsigned int Flags_Flags;
 
     static unsigned MakeID(const TESForm* form, unsigned source)
     {
@@ -564,8 +564,8 @@ public:
         return id.bits;
     }
 
-    bool HasFlag(unsigned bit) const { return (field34 >> bit) & 1; }
-    bool MissingFlag(unsigned bit) const { return (~(field34 >> bit)) & 1; }
+    bool HasFlag(unsigned bit) const { return (Flags_Flags >> bit) & 1; }
+    bool MissingFlag(unsigned bit) const { return (~(Flags_Flags >> bit)) & 1; }
 };
 
 // src: PC_PDB_2019 0x14089db30 (Projectile layout)
@@ -645,7 +645,7 @@ public:
         for (int i = 0; static_cast<unsigned>(i) < AimControllerArray.size && found == ~0u; ++i)
         {
             CombatAimController* controller = ControllerAt(i);
-            if (controller->field30 == id && controller->MissingFlag(1) && controller->HasFlag(0)
+            if (controller->uiOwnerID == id && controller->MissingFlag(1) && controller->HasFlag(0)
                 && !controller->HasFlag(14) && !controller->HasFlag(4))
                 found = i;
         }
@@ -673,7 +673,7 @@ void CombatController::FiredProjectile(Projectile* apProjectile)
         // Q14: Query the flag through the array before updating the selected controller.
         CombatAimController* controller = ControllerAt(index);
         if (!ControllerAt(index)->HasFlag(10))
-            controller->field34 &= ~0x40u;
+            controller->Flags_Flags &= ~0x40u;
     }
 }
 }   // namespace ns_CombatController_FiredProjectile
@@ -802,7 +802,7 @@ public:
     unsigned long long unk58;
     unsigned long long unk60;
     ActorHandle hAttacker;
-    unsigned int unk6c;
+    unsigned int hTarget_iBits;
     Block64 blk70;
     Block64 blkb0;
     Block64 blkf0;
@@ -927,67 +927,67 @@ namespace ns_CombatController_AddTarget {
 
 class Actor {
 public:
-    virtual void vf000() = 0; virtual void vf001() = 0; virtual void vf002() = 0; virtual void vf003() = 0;
-    virtual void vf004() = 0; virtual void vf005() = 0; virtual void vf006() = 0; virtual void vf007() = 0;
-    virtual void vf008() = 0; virtual void vf009() = 0; virtual void vf010() = 0; virtual void vf011() = 0;
-    virtual void vf012() = 0; virtual void vf013() = 0; virtual void vf014() = 0; virtual void vf015() = 0;
-    virtual void vf016() = 0; virtual void vf017() = 0; virtual void vf018() = 0; virtual void vf019() = 0;
-    virtual void vf020() = 0; virtual void vf021() = 0; virtual void vf022() = 0; virtual void vf023() = 0;
-    virtual void vf024() = 0; virtual void vf025() = 0; virtual void vf026() = 0; virtual void vf027() = 0;
-    virtual void vf028() = 0; virtual void vf029() = 0; virtual void vf030() = 0; virtual void vf031() = 0;
-    virtual void vf032() = 0; virtual void vf033() = 0; virtual void vf034() = 0; virtual void vf035() = 0;
-    virtual void vf036() = 0; virtual void vf037() = 0; virtual void vf038() = 0; virtual void vf039() = 0;
-    virtual void vf040() = 0; virtual void vf041() = 0; virtual void vf042() = 0; virtual void vf043() = 0;
-    virtual void vf044() = 0; virtual void vf045() = 0; virtual void vf046() = 0; virtual void vf047() = 0;
-    virtual void vf048() = 0; virtual void vf049() = 0; virtual void vf050() = 0; virtual void vf051() = 0;
-    virtual void vf052() = 0; virtual void vf053() = 0; virtual void vf054() = 0; virtual void vf055() = 0;
-    virtual void vf056() = 0; virtual void vf057() = 0; virtual void vf058() = 0; virtual void vf059() = 0;
-    virtual void vf060() = 0; virtual void vf061() = 0; virtual void vf062() = 0; virtual void vf063() = 0;
-    virtual void vf064() = 0; virtual void vf065() = 0; virtual void vf066() = 0; virtual void vf067() = 0;
-    virtual void vf068() = 0; virtual void vf069() = 0; virtual void vf070() = 0; virtual void vf071() = 0;
-    virtual void vf072() = 0; virtual void vf073() = 0; virtual void vf074() = 0; virtual void vf075() = 0;
-    virtual void vf076() = 0; virtual void vf077() = 0; virtual void vf078() = 0; virtual void vf079() = 0;
-    virtual void vf080() = 0; virtual void vf081() = 0; virtual void vf082() = 0; virtual void vf083() = 0;
-    virtual void vf084() = 0; virtual void vf085() = 0; virtual void vf086() = 0; virtual void vf087() = 0;
-    virtual void vf088() = 0; virtual void vf089() = 0; virtual void vf090() = 0; virtual void vf091() = 0;
-    virtual void vf092() = 0; virtual void vf093() = 0; virtual void vf094() = 0; virtual void vf095() = 0;
-    virtual void vf096() = 0; virtual void vf097() = 0; virtual void vf098() = 0; virtual void vf099() = 0;
-    virtual void vf100() = 0; virtual void vf101() = 0; virtual void vf102() = 0; virtual void vf103() = 0;
-    virtual void vf104() = 0; virtual void vf105() = 0; virtual void vf106() = 0; virtual void vf107() = 0;
-    virtual void vf108() = 0; virtual void vf109() = 0; virtual void vf110() = 0; virtual void vf111() = 0;
-    virtual void vf112() = 0; virtual void vf113() = 0; virtual void vf114() = 0; virtual void vf115() = 0;
-    virtual void vf116() = 0; virtual void vf117() = 0; virtual void vf118() = 0; virtual void vf119() = 0;
-    virtual void vf120() = 0; virtual void vf121() = 0; virtual void vf122() = 0; virtual void vf123() = 0;
-    virtual void vf124() = 0; virtual void vf125() = 0; virtual void vf126() = 0; virtual void vf127() = 0;
-    virtual void vf128() = 0; virtual void vf129() = 0; virtual void vf130() = 0; virtual void vf131() = 0;
-    virtual void vf132() = 0; virtual void vf133() = 0; virtual void vf134() = 0; virtual void vf135() = 0;
-    virtual void vf136() = 0; virtual void vf137() = 0; virtual void vf138() = 0; virtual void vf139() = 0;
-    virtual void vf140() = 0; virtual void vf141() = 0; virtual void vf142() = 0; virtual void vf143() = 0;
-    virtual void vf144() = 0; virtual void vf145() = 0; virtual void vf146() = 0; virtual void vf147() = 0;
-    virtual void vf148() = 0; virtual void vf149() = 0; virtual void vf150() = 0; virtual void vf151() = 0;
-    virtual void vf152() = 0; virtual void vf153() = 0; virtual void vf154() = 0; virtual void vf155() = 0;
-    virtual void vf156() = 0; virtual void vf157() = 0; virtual void vf158() = 0; virtual void vf159() = 0;
-    virtual void vf160() = 0; virtual void vf161() = 0; virtual void vf162() = 0; virtual void vf163() = 0;
-    virtual void vf164() = 0; virtual void vf165() = 0; virtual void vf166() = 0; virtual void vf167() = 0;
-    virtual void vf168() = 0; virtual void vf169() = 0; virtual void vf170() = 0; virtual void vf171() = 0;
-    virtual void vf172() = 0; virtual void vf173() = 0; virtual void vf174() = 0; virtual void vf175() = 0;
-    virtual void vf176() = 0; virtual void vf177() = 0; virtual void vf178() = 0; virtual void vf179() = 0;
-    virtual void vf180() = 0; virtual void vf181() = 0; virtual void vf182() = 0; virtual void vf183() = 0;
-    virtual void vf184() = 0; virtual void vf185() = 0; virtual void vf186() = 0; virtual void vf187() = 0;
-    virtual void vf188() = 0; virtual void vf189() = 0; virtual void vf190() = 0; virtual void vf191() = 0;
-    virtual void vf192() = 0; virtual void vf193() = 0; virtual void vf194() = 0; virtual void vf195() = 0;
-    virtual void vf196() = 0; virtual void vf197() = 0; virtual void vf198() = 0; virtual void vf199() = 0;
-    virtual void vf200() = 0; virtual void vf201() = 0; virtual void vf202() = 0; virtual void vf203() = 0;
-    virtual void vf204() = 0; virtual void vf205() = 0; virtual void vf206() = 0; virtual void vf207() = 0;
-    virtual void vf208() = 0; virtual void vf209() = 0; virtual void vf210() = 0; virtual void vf211() = 0;
-    virtual void vf212() = 0; virtual void vf213() = 0; virtual void vf214() = 0; virtual void vf215() = 0;
-    virtual void vf216() = 0; virtual void vf217() = 0; virtual void vf218() = 0; virtual void vf219() = 0;
-    virtual void vf220() = 0; virtual void vf221() = 0; virtual void vf222() = 0; virtual void vf223() = 0;
-    virtual void vf224() = 0; virtual void vf225() = 0; virtual void vf226() = 0; virtual void vf227() = 0;
-    virtual void vf228() = 0; virtual void vf229() = 0; virtual void vf230() = 0; virtual void vf231() = 0;
-    virtual void vf232() = 0; virtual void vf233() = 0; virtual void vf234() = 0; virtual void vf235() = 0;
-    virtual void vf236() = 0; virtual void vf237() = 0; virtual void vf238() = 0; virtual void vf239() = 0;
-    virtual void vf240() = 0; virtual void vf241() = 0;
+    virtual void vf000() = 0; virtual void GetFormComponentType() = 0; virtual void InitializeDataComponent() = 0; virtual void ClearDataComponent() = 0;
+    virtual void InitComponent() = 0; virtual void vf005() = 0; virtual void vf006() = 0; virtual void InitializeData() = 0;
+    virtual void ClearData() = 0; virtual void Load() = 0; virtual void LoadPartial() = 0; virtual void LoadEdit() = 0;
+    virtual void CreateDuplicateForm() = 0; virtual void AddChange() = 0; virtual void RemoveChange() = 0; virtual void FindInFileFast() = 0;
+    virtual void CheckSaveGame() = 0; virtual void SaveGame() = 0; virtual void LoadGame() = 0; virtual void InitLoadGame() = 0;
+    virtual void FinishLoadGame() = 0; virtual void Revert() = 0; virtual void InitItemImpl() = 0; virtual void GetRevertFile() = 0;
+    virtual void GetDescriptionOwnerFile() = 0; virtual void GetSavedFormType() = 0; virtual void GetFormDetailedString() = 0; virtual void GetKnown() = 0;
+    virtual void GetRandomAnim() = 0; virtual void GetPlayable() = 0; virtual void IsHeadingMarker() = 0; virtual void IsHeadtrackMarker() = 0;
+    virtual void GetDangerous() = 0; virtual void QHasCurrents() = 0; virtual void GetObstacle() = 0; virtual void QIsLODLandObject() = 0;
+    virtual void GetOnLocalMap() = 0; virtual void GetMustUpdate() = 0; virtual void SetOnLocalMap() = 0; virtual void GetIgnoredBySandbox() = 0;
+    virtual void SetDelete() = 0; virtual void SetAltered() = 0; virtual void SaveObjectBound() = 0; virtual void LoadObjectBound() = 0;
+    virtual void SavePreviewTransform() = 0; virtual void LoadPreviewTransform() = 0; virtual void IsBoundObject() = 0; virtual void IsObject() = 0;
+    virtual void IsMagicItem() = 0; virtual void IsWater() = 0; virtual void vf050() = 0; virtual void vf051() = 0;
+    virtual void GetRefCount() = 0; virtual void GetTextForParsedSubTag() = 0; virtual void Copy() = 0; virtual void BelongsInGroup() = 0;
+    virtual void CreateGroupData() = 0; virtual void GetFormEditorIDLength() = 0; virtual void GetFormEditorID() = 0; virtual void SetFormEditorID() = 0;
+    virtual void IsParentForm() = 0; virtual void IsParentFormTree() = 0; virtual void IsFormTypeChild() = 0; virtual void LoopingActivate() = 0;
+    virtual void Activate() = 0; virtual void SetFormID() = 0; virtual void GetObjectTypeName() = 0; virtual void QAvailableInGame() = 0;
+    virtual void GetObjectTemplate() = 0; virtual void GetPreviewTransform() = 0; virtual void GetSoundTagComponent() = 0; virtual void GetFilledSlots() = 0;
+    virtual void GetFilledSlotsImpl() = 0; virtual void GetDesirability() = 0; virtual void Predestroy() = 0; virtual void PreModelLoaderQueueing() = 0;
+    virtual void vf076() = 0; virtual void vf077() = 0; virtual void IsTalking() = 0; virtual void ForceEditorLocation() = 0;
+    virtual void Update3DPosition() = 0; virtual void UpdateSoundCallBack() = 0; virtual void SetDialoguewithPlayer() = 0; virtual void AddDynamicIdleCRC() = 0;
+    virtual void GetPreviousDynamicIdleCRCS() = 0; virtual void GetFullLODRef() = 0; virtual void SetFullLODRef() = 0; virtual void GetSequencer() = 0;
+    virtual void QCanUpdateSync() = 0; virtual void GetAllowPromoteToPersistent() = 0; virtual void DoesFloat() = 0; virtual void CheckForCurrentAliasPackage() = 0;
+    virtual void GetCurrentScene() = 0; virtual void SetCurrentScene() = 0; virtual void UpdateInDialogue() = 0; virtual void GetExclusiveBranch() = 0;
+    virtual void SetExclusiveBranch() = 0; virtual void StopCurrentDialogue() = 0; virtual void FadeCurrentDialogue() = 0; virtual void PauseCurrentDialogue() = 0;
+    virtual void ResumeCurrentDialogue() = 0; virtual void SetActorCause() = 0; virtual void GetActorCause() = 0; virtual void GetActorWidthOrRefDiameter() = 0;
+    virtual void GetActorHeightOrRefBound() = 0; virtual void GetStartingAngle() = 0; virtual void GetStartingLocation() = 0; virtual void SetStartingPosition() = 0;
+    virtual void UpdateRefLight() = 0; virtual void RemoveItem() = 0; virtual void AddWornOutfitImpl() = 0; virtual void AddWornItem() = 0;
+    virtual void vf112() = 0; virtual void vf113() = 0; virtual void SetEquipStateLocked() = 0; virtual void SendContainerChangedEvent() = 0;
+    virtual void UnequipArmorFromSlot() = 0; virtual void RemoveAllObjectsWorn() = 0; virtual void PostRemoveWornObject() = 0; virtual void Set3DUpdateFlag() = 0;
+    virtual void ClearAll3DUpdateFlags() = 0; virtual void AdjustItemWeight() = 0; virtual void AddObjecttoContainer() = 0; virtual void GetLookingAtLocation() = 0;
+    virtual void GetMagicCaster() = 0; virtual void GetMagicTarget() = 0; virtual void IsChild() = 0; virtual void GetTemplateActorBase() = 0;
+    virtual void SetTemplateActorBase() = 0; virtual void GetFaceNodeSkinned() = 0; virtual void GetFaceNode() = 0; virtual void ClampToGround() = 0;
+    virtual void DetachHavok() = 0; virtual void InitHavok() = 0; virtual void Load3D() = 0; virtual void Release3DRelatedData() = 0;
+    virtual void Set3D() = 0; virtual void ShouldBackgroundClone() = 0; virtual void IsReadyForAttach() = 0; virtual void vf139() = 0;
+    virtual void vf140() = 0; virtual void GetFullyLoaded3D() = 0; virtual void Is3rdPersonVisible() = 0; virtual void PopulateGraphProjectsToLoad() = 0;
+    virtual void GetTESModel() = 0; virtual void GetVisualsRace() = 0; virtual void GetPhysicsTransform() = 0; virtual void GetBoundMin() = 0;
+    virtual void GetBoundMax() = 0; virtual void GetBehaviorRootNameOverrides() = 0; virtual void GetBehaviorRootNameReplacement() = 0; virtual void GetBehaviorRootData() = 0;
+    virtual void OnHeadInitialized() = 0; virtual void InitNonNPCAnimation() = 0; virtual void CheckAndFixSkinAndBoneOrder() = 0; virtual void ModifyAnimationUpdateData() = 0;
+    virtual void ShouldSaveAnimationOnUnloading() = 0; virtual void ShouldSaveAnimationOnSaving() = 0; virtual void ShouldPerformRevert() = 0; virtual void UpdateAnimation() = 0;
+    virtual void CollectPickNodes() = 0; virtual void vf161() = 0; virtual void vf162() = 0; virtual void GetCurrentBiped() = 0;
+    virtual void SetBiped() = 0; virtual void AttachWeapon() = 0; virtual void RemoveWeapon() = 0; virtual void CreateInventoryList() = 0;
+    virtual void DestroyInventoryList() = 0; virtual void SetRunsInLow() = 0; virtual void SetObjectReference() = 0; virtual void MoveHavok() = 0;
+    virtual void GetLinearVelocity() = 0; virtual void ApplyMovementDelta() = 0; virtual void SetActionComplete() = 0; virtual void SetMovementComplete() = 0;
+    virtual void Disable() = 0; virtual void ResetInventory() = 0; virtual void GetCurrent3D() = 0; virtual void vf179() = 0;
+    virtual void vf180() = 0; virtual void vf181() = 0; virtual void vf182() = 0; virtual void OnAddCellPerformQueueReference() = 0;
+    virtual void DoMoveToHigh() = 0; virtual void TryMoveToMiddleLow() = 0; virtual void TryChangeSkyCellActorsProcessLevel() = 0; virtual void SetDisplayGeometry() = 0;
+    virtual void TryUpdateActorLastSeenTime() = 0; virtual void SaveGameTest() = 0; virtual void GetSaveParentCell() = 0; virtual void SetParentCell() = 0;
+    virtual void IsDead() = 0; virtual void ProcessInWater() = 0; virtual void ApplyCurrent() = 0; virtual void GetDecalGroup() = 0;
+    virtual void InitDefaultWornImpl() = 0; virtual void HasKeywordHelper() = 0; virtual void PlayPickUpSound() = 0; virtual void GetHeading() = 0;
+    virtual void SetAvoidanceDisabled() = 0; virtual void DrawWeaponMagicHands() = 0; virtual void SetPosition() = 0; virtual void KillDying() = 0;
+    virtual void Resurrect() = 0; virtual void PutActorInChairBedQuick() = 0; virtual void PutActorOnMountQuick() = 0; virtual void Update() = 0;
+    virtual void UpdateNoAI() = 0; virtual void UpdateMotionDrivenState() = 0; virtual void UpdateCharacterControllerSimulationSettings() = 0; virtual void PotentiallyFixRagdollState() = 0;
+    virtual void UpdateNonRenderSafe() = 0; virtual void ShouldHandleEquipNow() = 0; virtual void SetCrimeGoldValue() = 0; virtual void ModCrimeGoldValue() = 0;
+    virtual void RemoveCrimeGoldValue() = 0; virtual void GetCrimeGoldValue() = 0; virtual void GoToPrison() = 0; virtual void ServePrisonTime() = 0;
+    virtual void PayFine() = 0; virtual void GetCurrentEyeLevel() = 0; virtual void SetInDialoguewithPlayer() = 0; virtual void GetCannibal() = 0;
+    virtual void SetCannibal() = 0; virtual void GetVampireFeed() = 0; virtual void SetVampireFeed() = 0; virtual void InitiateVampireFeedPackage() = 0;
+    virtual void InitiateCannibalPackage() = 0; virtual void GetEyeHeading() = 0; virtual void GetEyeAngles() = 0; virtual void GetEyeVector() = 0;
+    virtual void SetRefraction() = 0; virtual void GetAcrobatics() = 0; virtual void Get3DUpdateFlag() = 0; virtual void DropObject() = 0;
+    virtual void PickUpObject() = 0; virtual void AttachArrow() = 0; virtual void DetachArrow() = 0; virtual void ReloadWeapon() = 0;
+    virtual void UseAmmo() = 0; virtual void CalculateCachedOwnerIsInCombatantFaction() = 0;
     virtual CombatGroup* GetCombatGroup() throw() = 0;
 
     uint8_t pad08[0x18];
@@ -1713,18 +1713,18 @@ class CombatAimController
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void v5();
     virtual void v6();
     virtual void v7();
     virtual void v8();
     virtual void v9();
     virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void CheckExactAim();
+    virtual void GetTargetLocation();
     virtual void UpdateAimLocation();   // slot 13
 
     char pad08[0x10];
@@ -2146,11 +2146,11 @@ class Actor;
 struct CombatController
 {
     uint8_t pad0[0x68];
-    int m68; // +0x68
+    int hAttacker_iBits; // +0x68
     uint8_t pad6c[0x44];
     Object3* pActiveAimController; // +0xb0
     uint8_t padb8[0xc0];
-    Actor* m178; // +0x178
+    Actor* spCachedAttacker_m_pObject; // +0x178
 };
 
 struct Object2
@@ -2220,8 +2220,8 @@ int CombatController_CheckAim_2(CombatController* apThis, void* arLocation, void
     Object5* sub2;
     long result5;
     void* result6;
-    tmp = apThis->m68;
-    value = apThis->m178;
+    tmp = apThis->hAttacker_iBits;
+    value = apThis->spCachedAttacker_m_pObject;
     pair3.tmp2.m10 = value;
     sub = (Object2*)(value != 0 ? (void*)(BSUntypedPointerHandle_21_5_hNull) : (void*)(&tmp));
     value3 = sub->m0;
@@ -2823,7 +2823,7 @@ public:
 class BSPathingNode : public BSPathingLocation
 {
 public:
-    MovementMessage* unk30;   // 0x30
+    MovementMessage* spActionAtNode_pPtr;   // 0x30
     void* unk38;   // 0x38
     void* unk40;   // 0x40
 };
@@ -2845,9 +2845,9 @@ public:
 class CombatArea : public NiRefObject
 {
 public:
-    virtual void unk02() const = 0;
+    virtual void GetObjectType() const = 0;
     virtual void SaveGame(BGSSaveGameBuffer* aBuffer) const;
-    virtual void unk04() = 0;
+    virtual void LoadGame() = 0;
     // the compiler places same-name virtual overloads in reverse declaration order
     virtual bool CheckLocation(const NiPoint3& aLocation, float aRadius) const = 0;
     virtual void unk06() const = 0;
@@ -4112,17 +4112,17 @@ namespace ns_CombatController_UpdateCombatArea {
 class CombatArea {
 public:
     virtual ~CombatArea();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
+    virtual void CheckStraightLine();
+    virtual void GetWorldLocation();
+    virtual void SetupPathingRequest();
+    virtual void CalculateDistance();
     virtual void Update();
 
     uint8_t pad08[0x18];
@@ -4615,7 +4615,7 @@ public:
     virtual ~CombatTargetSelector();
 
     uint64_t unk08, unk10;
-    uint32_t unk18;
+    uint32_t hTarget_iBits;
     unsigned int priority;   // 0x1c
 };
 

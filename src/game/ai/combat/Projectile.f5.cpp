@@ -1756,9 +1756,9 @@ extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 class BGSExplosion {
 public:
     char pad00[0x100];
-    BGSProjectile* unk100;
+    BGSProjectile* Data_pSpawnProjectile;
     char pad108[0x120 - 0x108];
-    float unk120;
+    float Data_fDamage;
 };
 
 class EffectSetting {
@@ -1931,7 +1931,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                                 fBlinkTimer = (fMinesBlinkSlow.Float() - fMinesBlinkFast.Float()) * (time / limit) + fMinesBlinkFast.Float();
                             Projectile_StartCountdownSound(this);
                         }
-                        if (!vf198() || !pExplosion->unk100 || !ImpactsA.size)
+                        if (!vf198() || !pExplosion->Data_pSpawnProjectile || !ImpactsA.size)
                             bExplode = false;
                     }
                 }
@@ -2012,7 +2012,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                     vf208();
                 Projectile_Kill(this);
             }
-            if (pExplosion->unk120 > 0.0f && Flag(10)) {
+            if (pExplosion->Data_fDamage > 0.0f && Flag(10)) {
                 TESObjectREFR *resolved = 0;
                 ObjectHandle desired = hDesiredTarget;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(desired, resolved);

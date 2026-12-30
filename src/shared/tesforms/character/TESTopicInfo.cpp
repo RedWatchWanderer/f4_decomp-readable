@@ -1453,7 +1453,7 @@ public:
     // src: PC_PDB_2019 0x1406123a0
     const char* GetResponseText() const;
 
-    uint64_t unk00;
+    uint64_t ResponseText_StringData_pData;
     TESResponse* next;  // 08
 };
 
@@ -1476,13 +1476,13 @@ protected:
     ResponseListWrapper* GetResponseList(ResponseListWrapper* buffer);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pParentTopic;
+    uint64_t pResetGlobal;
     TESTopicInfo* sharedInfo;       // 30  src: reasoned name
-    uint64_t unk38;
+    uint64_t objConditions_pHead;
     uint64_t unk40;
     ResponseListWrapper responses;  // 48  src: reasoned name
 };

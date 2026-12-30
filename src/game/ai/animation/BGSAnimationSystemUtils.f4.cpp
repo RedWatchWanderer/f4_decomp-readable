@@ -2487,16 +2487,16 @@ struct SubGraphData {
     ~SubGraphData() {
     }
 
-    uint64_t unk00;
+    uint64_t Identifier_ulIdentifier;
     BSTSmallArray<uint64_t, 1> array0;
     BSTSmallArray<uint64_t, 1> array1;
     BSTSmallArray<BSFixedString, 1> otherPaths;
-    uint32_t unk50;
+    uint32_t eRole;
     uint32_t unk54;
     BSFixedString name;
     uint64_t unk60;
-    uint16_t unk68;
-    uint8_t unk6a;
+    uint16_t OwnedRaceIndex;
+    uint8_t bFirst;
     uint8_t unk6b;
     uint32_t unk6c;
 };
@@ -2589,7 +2589,7 @@ ForEachResult LocalLambda::operator()(const AnimationRootData* arRootData) const
         (*buffer)->SaveString(it->QString(), 0);
     }
 
-    (*buffer)->SaveData(&dataToSave.unk6a, sizeof(dataToSave.unk6a));
+    (*buffer)->SaveData(&dataToSave.bFirst, sizeof(dataToSave.bFirst));
 
     return kContinue;
 }
@@ -2664,7 +2664,7 @@ public:
 };
 
 struct SubgraphIdentifier {
-    uint64_t unk00;
+    uint64_t ulIdentifier;
     uint64_t unk08;
     uint32_t unk10;
 };
@@ -2674,16 +2674,16 @@ struct SubGraphData {
     ~SubGraphData() {
     }
 
-    uint64_t unk00;
+    uint64_t Identifier_ulIdentifier;
     BSTSmallArray<uint64_t, 1> array0;
     BSTSmallArray<uint64_t, 1> array1;
     BSTSmallArray<BSFixedString, 1> otherPaths;
-    uint32_t unk50;
+    uint32_t eRole;
     uint32_t unk54;
     BSFixedString name;
     uint64_t unk60;
-    uint16_t unk68;
-    uint8_t unk6a;
+    uint16_t OwnedRaceIndex;
+    uint8_t bFirst;
     uint8_t unk6b;
     uint32_t unk6c;
 };
@@ -2765,7 +2765,7 @@ ForEachResult lambda_d31be99fbe2e481d5d3d6764fbbcd177::operator()(const Animatio
     SubGraphData dataToSave;
     BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->RetrieveSubGraphData(source->formID, arRootData->identifier, dataToSave);
 
-    uint32_t role = dataToSave.unk50;
+    uint32_t role = dataToSave.eRole;
     (*buffer)->SaveData(&role, sizeof(role));
     (*buffer)->SaveString(dataToSave.name.QString(), 0);
 
@@ -2778,7 +2778,7 @@ ForEachResult lambda_d31be99fbe2e481d5d3d6764fbbcd177::operator()(const Animatio
         (*buffer)->SaveString(it->QString(), 0);
     }
 
-    (*buffer)->SaveData(&dataToSave.unk6a, sizeof(dataToSave.unk6a));
+    (*buffer)->SaveData(&dataToSave.bFirst, sizeof(dataToSave.bFirst));
 
     return kContinue;
 }

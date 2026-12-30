@@ -1225,9 +1225,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -4231,13 +4231,13 @@ public:
 
 struct ViewCasterData
 {
-	uint32_t unk00;
-	uint32_t unk04;
-	uint32_t unk08;
-	uint32_t unk0C;
-	uint64_t unk10;
-	uint64_t unk18;
-	uint32_t unk20;
+	uint32_t hActivatePickRef_iBits;
+	uint32_t hMagnetismRef_iBits;
+	uint32_t hTelekinesisPickRef_iBits;
+	uint32_t hDialoguePickRef_iBits;
+	uint64_t pAVObject;
+	uint64_t pShapeCastAVObject;
+	uint32_t uiCollisionGroup;
 };
 
 struct ViewCasterUpdateData
@@ -4252,23 +4252,23 @@ struct ViewCasterUpdateData
 			return 0;
 		if (eActorLifeState.hasValue && eActorLifeState.Value() != arOther.eActorLifeState.Value())
 			return 0;
-		if (CurrentVCData.unk00 != arOther.CurrentVCData.unk00 || CurrentVCData.unk04 != arOther.CurrentVCData.unk04 ||
-			CurrentVCData.unk08 != arOther.CurrentVCData.unk08 || CurrentVCData.unk0C != arOther.CurrentVCData.unk0C ||
-			CurrentVCData.unk10 != arOther.CurrentVCData.unk10 || CurrentVCData.unk18 != arOther.CurrentVCData.unk18 ||
-			CurrentVCData.unk20 != arOther.CurrentVCData.unk20)
+		if (CurrentVCData.hActivatePickRef_iBits != arOther.CurrentVCData.hActivatePickRef_iBits || CurrentVCData.hMagnetismRef_iBits != arOther.CurrentVCData.hMagnetismRef_iBits ||
+			CurrentVCData.hTelekinesisPickRef_iBits != arOther.CurrentVCData.hTelekinesisPickRef_iBits || CurrentVCData.hDialoguePickRef_iBits != arOther.CurrentVCData.hDialoguePickRef_iBits ||
+			CurrentVCData.pAVObject != arOther.CurrentVCData.pAVObject || CurrentVCData.pShapeCastAVObject != arOther.CurrentVCData.pShapeCastAVObject ||
+			CurrentVCData.uiCollisionGroup != arOther.CurrentVCData.uiCollisionGroup)
 			return 0;
 		return 1;
 	}
 
 	void CopyFrom(const ViewCasterUpdateData& arOther)
 	{
-		CurrentVCData.unk00 = arOther.CurrentVCData.unk00;
-		CurrentVCData.unk04 = arOther.CurrentVCData.unk04;
-		CurrentVCData.unk08 = arOther.CurrentVCData.unk08;
-		CurrentVCData.unk0C = arOther.CurrentVCData.unk0C;
-		CurrentVCData.unk10 = arOther.CurrentVCData.unk10;
-		CurrentVCData.unk18 = arOther.CurrentVCData.unk18;
-		CurrentVCData.unk20 = arOther.CurrentVCData.unk20;
+		CurrentVCData.hActivatePickRef_iBits = arOther.CurrentVCData.hActivatePickRef_iBits;
+		CurrentVCData.hMagnetismRef_iBits = arOther.CurrentVCData.hMagnetismRef_iBits;
+		CurrentVCData.hTelekinesisPickRef_iBits = arOther.CurrentVCData.hTelekinesisPickRef_iBits;
+		CurrentVCData.hDialoguePickRef_iBits = arOther.CurrentVCData.hDialoguePickRef_iBits;
+		CurrentVCData.pAVObject = arOther.CurrentVCData.pAVObject;
+		CurrentVCData.pShapeCastAVObject = arOther.CurrentVCData.pShapeCastAVObject;
+		CurrentVCData.uiCollisionGroup = arOther.CurrentVCData.uiCollisionGroup;
 		PlayerShouldActivate = arOther.PlayerShouldActivate;
 		eActorLifeState.CopyFrom(arOther.eActorLifeState);
 	}

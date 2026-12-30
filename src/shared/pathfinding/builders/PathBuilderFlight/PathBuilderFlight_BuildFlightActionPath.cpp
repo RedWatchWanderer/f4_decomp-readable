@@ -229,8 +229,8 @@ class NiNode
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
     uint64_t pExtra;
     uint64_t m_pkParent;
     uint64_t unk30;
@@ -441,7 +441,7 @@ public:
 
     float fTargetAngle;
     float TargetPoint_y;
-    float unk08;
+    float TargetPoint_z;
     float fTargetAngleTolerance;
     BSPathingLocation Location;
     float fZDelta;
@@ -480,7 +480,7 @@ public:
 
     BSPathingStart Start;
     BSPathingGoal Goal;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     NiPoint3 OrbitCenter;   // 0xa0
     float fOrbitRadius;   // 0xac
     float fMaxDistance;
@@ -539,7 +539,7 @@ class BGSDefaultObjectManager
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     // Q14: the default object of the given kind (the singleton is fetched after the index is read)

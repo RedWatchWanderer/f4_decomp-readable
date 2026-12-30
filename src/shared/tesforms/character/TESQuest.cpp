@@ -996,14 +996,14 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf05();
     virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
+    virtual void InitializeData();
+    virtual void ClearData();
     virtual bool Load(TESFile* apFile);
     virtual bool LoadPartial(TESFile* apFile);
 
@@ -1178,19 +1178,19 @@ public:
     bool SetOffset(uint32_t auiOffset);
 
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t pThreadSafeParent;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t ThreadSafeFileMap_pTerminator;
     uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t ThreadSafeFileMap_pTable;
+    uint64_t spPageCache_pPtr;
+    uint64_t m_pLockedFile;
+    uint64_t m_pFile;
+    uint64_t pFormUserDataBitArray;
+    uint64_t pFormVersionBitArray;
+    uint64_t pFormIDBitArray;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
@@ -1256,10 +1256,10 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
+    uint64_t m_pBuffer;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t m_pCurrCell;
     uint32_t m_currRefOffset;
     FORM m_currentform;
 };
@@ -2689,7 +2689,7 @@ public:
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
     uint64_t unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8;
     uint64_t unkE0, unkE8;
-    uint32_t unkF0;
+    uint32_t data_fQuestDelayTime;
     uint16_t flags;   // 0xf4
     unsigned char priority;   // 0xf6
 };
@@ -2798,18 +2798,18 @@ class TESQuest
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void MarkChanged(uint32_t flags);       // 0x68
 
     void RunShutDownStage();
@@ -3844,8 +3844,8 @@ public:
     BSTSmallIndexScatterTable StageTable;                                   // 0x130
     BSTSmallIndexScatterTable ObjectiveTable;                               // 0x150
     BSTSmallIndexScatterTable AliasesTable;                                 // 0x170
-    unsigned __int64 unk190;                                                // 0x190: objConditions
-    unsigned __int64 unk198;                                                // 0x198: StoryManagerConditions
+    unsigned __int64 objConditions_pHead;                                                // 0x190: objConditions
+    unsigned __int64 StoryManagerConditions_pHead;                                                // 0x198: StoryManagerConditions
     unsigned __int64 unk1A0[12];                                            // 0x1A0: BranchedDialogueA
     BSTArray<TESTopic*, BSTArrayHeapAllocator> TopicsA[6];                   // 0x200
     BSTArray<BGSScene*, BSTArrayHeapAllocator> ScenesA;                      // 0x290
@@ -3856,7 +3856,7 @@ public:
     unsigned char unused2B7;
     unsigned __int64 unk2B8[2];                                             // 0x2B8: cFormEditorID
     const BGSStoryEvent* pStartEventData;                                   // 0x2C8
-    unsigned __int64 unk2D0;                                                // 0x2D0: spPromoteTask
+    unsigned __int64 spPromoteTask_m_pObject;                                                // 0x2D0: spPromoteTask
     unsigned __int64 unk2D8[3];                                             // 0x2D8: PromotedRefsArray
 };
 
@@ -3877,18 +3877,18 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void AddChange(unsigned int auiChangeFlags);   // +0x68
     virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
@@ -3904,12 +3904,12 @@ class BGSBaseAlias
 {
 public:
     virtual ~BGSBaseAlias();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();
+    virtual void UpdateFromExternalAlias();
     virtual BGSBaseAlias* GetLinkedAlias();   // +0x38
     void LinkToAlias(BGSBaseAlias* apAlias);
     char pad08[0x1c - 0x08];
@@ -4433,12 +4433,12 @@ public:
     void FreeCurrentInstanceData();
 
     virtual ~TESQuest();
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
+    uint64_t strFullName_StringData_pData;
     BSTArray<ArrayPair*> instanceData;
     uint32_t currentInstanceID;
 };
@@ -4788,10 +4788,10 @@ public:
 class TESQuest
 {
 public:
-    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
-    virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();
-    virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11();
-    virtual void vf12();
+    virtual void vf00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void vf05(); virtual void vf06(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void AddChange(unsigned int auiChangeFlags); // slot 13
     char pad008[0x14 - 0x8];
     unsigned int uiFormID;                  // +0x14
@@ -4989,9 +4989,9 @@ struct Object5;
 struct TESQuest
 {
     uint8_t pad0[0x70];
-    void* m70;
+    void* pAliasesA_pBuffer;
     uint8_t pad78[0x40];
-    void* mb8;
+    void* hAliasedHandlesA_pBuffer;
     uint8_t padc0[0x10];
     unsigned char md0;
 };
@@ -5060,8 +5060,8 @@ void TESQuest_ForceRefIntoAlias(TESQuest* apThis, void* auiAliasID, void* apRef)
     result = TESQuest_GetAliasIndex_uint(apThis, auiAliasID);
     if (result != -1)
     {
-        value18 = (Object2*)(((void**)apThis->m70)[(unsigned int)result]);
-        if ((((void**)apThis->m70)[(unsigned int)result]) != 0 && apRef != 0)
+        value18 = (Object2*)(((void**)apThis->pAliasesA_pBuffer)[(unsigned int)result]);
+        if ((((void**)apThis->pAliasesA_pBuffer)[(unsigned int)result]) != 0 && apRef != 0)
         {
             sub = value18;
             result2 = (Object3*)sub->vf3();
@@ -5071,9 +5071,9 @@ void TESQuest_ForceRefIntoAlias(TESQuest* apThis, void* auiAliasID, void* apRef)
                 result4 = BSReadWriteLock_LockForWrite(&apThis->md0);
                 result5 = TESObjectREFR_GetHandle(apRef, &tmp2);
                 void* value8;
-                if ((*(unsigned int*)((uint8_t*)apThis->mb8 + ((unsigned __int64)result * 3) * 8 + 0x10)) > 0)
+                if ((*(unsigned int*)((uint8_t*)apThis->hAliasedHandlesA_pBuffer + ((unsigned __int64)result * 3) * 8 + 0x10)) > 0)
                 {
-                    Object4* sub2 = (Object4*)((uint8_t*)apThis->mb8 + ((unsigned __int64)result * 3) * 8);
+                    Object4* sub2 = (Object4*)((uint8_t*)apThis->hAliasedHandlesA_pBuffer + ((unsigned __int64)result * 3) * 8);
                     if ((sub2->m0 & 0x80000000) != 0)
                     {
                         value9 = (Object5*)&sub2->m8;
@@ -9044,18 +9044,18 @@ class TESQuest
 {
 public:
     virtual ~TESQuest();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void SetFormFlags(uint32_t flags);      // slot 13
 
     void CollectInstanceData();
@@ -14356,12 +14356,12 @@ class BGSBaseAlias
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();
+    virtual void UpdateFromExternalAlias();
     virtual BGSBaseAlias* GetLinkedAlias();
 
     bool LinksToAlias() const { return ((flags >> 20) & 1) != 0; }
@@ -14559,12 +14559,12 @@ class BGSBaseAlias
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();
+    virtual void UpdateFromExternalAlias();
     virtual BGSBaseAlias* GetLinkedAlias();
 
     bool LinksToAlias() const { return ((flags >> 20) & 1) != 0; }
@@ -14926,7 +14926,7 @@ class TESTopic : public TESForm
 {
 public:
     uint8_t unk08[0x38];  // 0x08
-    TESQuest* unk40;          // 0x40
+    TESQuest* pOwnerQuest;          // 0x40
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -14938,7 +14938,7 @@ struct Releaser
         if (pTopic)
         {
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->ReleaseForm(pTopic);
-            pTopic->unk40 = 0;
+            pTopic->pOwnerQuest = 0;
             delete pTopic;
         }
         return BSContainer::kContinue;
@@ -15228,7 +15228,7 @@ public:
     uint64_t unknown00, unknown08, unknown10, unknown18, unknown20, unknown28;
     uint16_t unknown30;
     uint16_t usKeywordMode;
-    uint32_t unknown34;
+    uint32_t m_uiPriorityAndJournalIndex;
     BGSDialogueBranch* pOwnerQuest;
     uint64_t unknown40;
     BGSKeyword* pKeyword;
@@ -16043,7 +16043,7 @@ class BSTHashMap
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* pOwningQuest;
     void* unk18;
     void* unk20;
     void* unk28;
@@ -16059,7 +16059,7 @@ public:
     virtual ~BGSBaseAlias();
 
     BSFixedString unk08;   // 0x8
-    TESQuest* unk10;       // 0x10
+    TESQuest* pOwningQuest;       // 0x10
     unsigned int uiAliasID;   // 0x18
 };
 

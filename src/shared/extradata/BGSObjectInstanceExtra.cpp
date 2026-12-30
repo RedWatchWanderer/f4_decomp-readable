@@ -399,8 +399,8 @@ struct BSReadLocker {
 struct ExtraDataList {
     void* unk00;
     BSExtraData* data;           // 08
-    void* unk10;
-    void* unk18;
+    void* ExtraData_ppTail;
+    void* ExtraData_pFlags;
     BSReadWriteLock lock; // 20
 };
 
@@ -515,7 +515,7 @@ class NiExtraData {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     void* unk18;
     void* unk20;
     unsigned int formID;   // +0x28  the attachment mod's form id
@@ -959,73 +959,73 @@ class TESForm
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v05();
     virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
     virtual bool IsReference();             // 0x170
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void v50();
     virtual TESObjectREFR* GetObjectReference();  // 0x198
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual void v59();
-    virtual void v60();
-    virtual void v61();
-    virtual void v62();
-    virtual void v63();
-    virtual void v64();
-    virtual void v65();
-    virtual void v66();
-    virtual void v67();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
     virtual ModArray* GetModArray();        // 0x220
 
     char unk08[0x12];
@@ -1975,7 +1975,7 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
     void* vftable;
-    TESFileArray* unk08;
+    TESFileArray* SourceFiles_pArray;
     unsigned int iFormFlags;   // 0x10
     unsigned int iFormID;      // 0x14
     unsigned short sInGameFormFlags;   // 0x18
@@ -2425,7 +2425,7 @@ public:
     uint32_t numSegments;      // 2c
     uint8_t unknown30[0x8];
     uint32_t sharedSegment;    // 38
-    uint8_t unknown3c;         // 3c
+    uint8_t bSegmentsChanged;         // 3c
     bool singleSegment;        // 3d
 };
 
@@ -4003,69 +4003,69 @@ public:
 class NiAVObject : public NiObjectNET
 {
 public:
-    virtual void V8();
-    virtual void V10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void V18();
     virtual void V20();
-    virtual void V28();
-    virtual void V30();
-    virtual void V38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();   // 40
-    virtual void V48();
-    virtual void V50();
-    virtual void V58();
-    virtual void V60();
-    virtual void V68();
-    virtual void V70();
-    virtual void V78();
-    virtual void V80();
-    virtual void V88();
-    virtual void V90();
-    virtual void V98();
-    virtual void VA0();
-    virtual void VA8();
-    virtual void VB0();
-    virtual void VB8();
-    virtual void VC0();
-    virtual void VC8();
-    virtual void VD0();
-    virtual void VD8();
-    virtual void VE0();
-    virtual void VE8();
-    virtual void VF0();
-    virtual void VF8();
-    virtual void V100();
-    virtual void V108();
-    virtual void V110();
-    virtual void V118();
-    virtual void V120();
-    virtual void V128();
-    virtual void V130();
-    virtual void V138();
-    virtual void V140();
-    virtual void V148();
-    virtual void V150();
-    virtual void V158();
-    virtual void V160();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool abCulled);   // 168
 };
 
 class BSGeometry : public NiAVObject
 {
 public:
-    virtual void V170();
-    virtual void V178();
-    virtual void V180();
-    virtual void V188();
-    virtual void V190();
-    virtual void V198();
-    virtual void V1A0();
-    virtual void V1A8();
-    virtual void V1B0();
-    virtual void V1B8();
-    virtual void V1C0();
-    virtual void V1C8();
-    virtual void V1D0();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void UpdatePropertyControllers();
     virtual BSGeometrySegmentData* GetSegmentData() const;  // 1d8
 };
 
@@ -4173,10 +4173,10 @@ class NiNode
 public:
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -4203,12 +4203,12 @@ public:
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_kChildren_m_pBase;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
@@ -5994,10 +5994,10 @@ class TESFileArray;
 struct TESForm
 {
 	void* unk00;        // 00
-	TESFileArray* unk08;        // 08
+	TESFileArray* SourceFiles_pArray;        // 08
 	uint32_t m_flags;   // 10
 	uint32_t m_formID;  // 14
-	uint16_t unk18;     // 18
+	uint16_t sInGameFormFlags;     // 18
 	uint8_t m_formType; // 1A
 
 	bool IsFlagged() const { return (m_flags >> 7) & 1; }

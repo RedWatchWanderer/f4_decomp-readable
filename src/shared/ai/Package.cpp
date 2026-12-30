@@ -963,9 +963,9 @@ class TESDialoguePackageData : public TESPackageData
 {
 public:
     unsigned char unknown008[0x8];
-    TESTopic* unknown010;      // 10
+    TESTopic* ptopic;      // 10
     unsigned char unknown018[0x9];
-    uint8_t unknown021;    // 21
+    uint8_t bDoNotControlTarget;    // 21
 };
 
 // src: RTTI (TESPackage), members after CommonLibF4 TESPackages.h
@@ -986,7 +986,7 @@ void* TESPackage::GetDialogueTopic() const
     {
         const TESDialoguePackageData* dialogue = static_cast<const TESDialoguePackageData*>(packData);
         if (dialogue)
-            result = dialogue->unknown010;
+            result = dialogue->ptopic;
     }
     return result;
 }
@@ -1056,9 +1056,9 @@ class TESDialoguePackageData : public TESPackageData
 {
 public:
     unsigned char unknown008[0x8];
-    TESTopic* unknown010;      // 10
+    TESTopic* ptopic;      // 10
     unsigned char unknown018[0x9];
-    uint8_t unknown021;    // 21
+    uint8_t bDoNotControlTarget;    // 21
 };
 
 // src: RTTI (TESPackage), members after CommonLibF4 TESPackages.h
@@ -1079,7 +1079,7 @@ uint8_t TESPackage::GetDialogueDoNotControlTarget() const
     {
         const TESDialoguePackageData* dialogue = static_cast<const TESDialoguePackageData*>(packData);
         if (dialogue)
-            result = dialogue->unknown021;
+            result = dialogue->bDoNotControlTarget;
     }
     return result;
 }
@@ -2476,9 +2476,9 @@ class BGSIdleCollection
 {
 public:
     virtual ~BGSIdleCollection();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
     // src: reasoned name (slot 4, resolves the idle form IDs for the owner)
     virtual void InitItem(TESForm* owner);
 };
@@ -2488,8 +2488,8 @@ class TESPackageData
 {
 public:
     virtual ~TESPackageData();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void Copy();
+    virtual void Compare();
     // src: reasoned name (slot 3, resolves the data's form IDs for the owner)
     virtual void InitItem(TESForm* owner);
 };
@@ -3327,13 +3327,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -3344,11 +3344,11 @@ public:
     NiPoint3 location;                      // d0
     float unkdc;                            // dc
     // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
-    uint64_t unke0;                         // e0
+    uint64_t data_pObjectReference;                         // e0
     uint64_t unke8;                         // e8
-    uint64_t unkf0;                         // f0
-    uint64_t unkf8;                         // f8
-    uint64_t unk100;                        // 100
+    uint64_t pLoadedData;                         // f0
+    uint64_t pInventoryList;                         // f8
+    uint64_t spExtraList_pPtr;                        // 100
     uint64_t unk108;                        // 108
 };
 
@@ -3368,7 +3368,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -3393,13 +3393,13 @@ public:
     uint64_t unk1c0;                        // 1c0
     // BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, 1c8 to 220
     uint64_t unk1c8;                        // 1c8
-    uint64_t unk1d0;                        // 1d0
+    uint64_t pSinksA_pBuffer;                        // 1d0
     uint64_t unk1d8;                        // 1d8
     uint64_t unk1e0;                        // 1e0
-    uint64_t unk1e8;                        // 1e8
+    uint64_t pPendingRegistersA_pBuffer;                        // 1e8
     uint64_t unk1f0;                        // 1f0
     uint64_t unk1f8;                        // 1f8
-    uint64_t unk200;                        // 200
+    uint64_t pPendingUnregistersA_pBuffer;                        // 200
     uint64_t unk208;                        // 208
     uint64_t unk210;                        // 210
     uint64_t unk218;                        // 218
@@ -3809,13 +3809,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -3826,11 +3826,11 @@ public:
     NiPoint3 location;                      // d0
     float unkdc;                            // dc
     // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
-    uint64_t unke0;                         // e0
+    uint64_t data_pObjectReference;                         // e0
     uint64_t unke8;                         // e8
-    uint64_t unkf0;                         // f0
-    uint64_t unkf8;                         // f8
-    uint64_t unk100;                        // 100
+    uint64_t pLoadedData;                         // f0
+    uint64_t pInventoryList;                         // f8
+    uint64_t spExtraList_pPtr;                        // 100
     uint64_t unk108;                        // 108
 };
 
@@ -3850,7 +3850,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -3875,13 +3875,13 @@ public:
     uint64_t unk1c0;                        // 1c0
     // BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, 1c8 to 220
     uint64_t unk1c8;                        // 1c8
-    uint64_t unk1d0;                        // 1d0
+    uint64_t pSinksA_pBuffer;                        // 1d0
     uint64_t unk1d8;                        // 1d8
     uint64_t unk1e0;                        // 1e0
-    uint64_t unk1e8;                        // 1e8
+    uint64_t pPendingRegistersA_pBuffer;                        // 1e8
     uint64_t unk1f0;                        // 1f0
     uint64_t unk1f8;                        // 1f8
-    uint64_t unk200;                        // 200
+    uint64_t pPendingUnregistersA_pBuffer;                        // 200
     uint64_t unk208;                        // 208
     uint64_t unk210;                        // 210
     uint64_t unk218;                        // 218
@@ -4016,7 +4016,7 @@ public:
     // src: modding-community layout (the package flags at 20 and the package type at 24)
     uint32_t packFlags;             // 20
     uint8_t packType;               // 24
-    uint8_t unk25;                  // 25
+    uint8_t PackData_cInterruptOverrideType;                  // 25
     uint16_t unk26;                 // 26
     uint64_t unk28;                 // 28
     // src: PC_PDB_2019 (the members; the member structures are written as plain words)
@@ -4048,7 +4048,7 @@ public:
 class DialoguePackage : public TESPackage
 {
 public:
-    uint32_t unkc8;                             // c8
+    uint32_t hTalkingActor_iBits;                             // c8
     BSPointerHandle<TESObjectREFR> hTarget;     // cc
 };
 
@@ -4565,9 +4565,9 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    void* unk30; void* unk38; void* unk40; void* unk48; void* unk50; void* unk58;
-    void* unk60; void* unk68; void* unk70; void* unk78; void* unk80; void* unk88;
-    void* unk90; void* unk98; void* unkA0; void* unkA8; void* unkB0; void* unkB8;
+    void* unk30; void* unk38; void* unk40; void* pIdleCollection; void* unk50; void* unk58;
+    void* unk60; void* unk68; void* unk70; void* OnBegin_pIdle; void* unk80; void* unk88;
+    void* unk90; void* unk98; void* unkA0; void* OnChange_pIdle; void* unkB0; void* unkB8;
     void* unkC0; void* unkC8; void* unkD0; void* unkD8;
     TESForm* baseForm;        // E0
 };
@@ -4612,7 +4612,7 @@ class PackageTarget
 {
 public:
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t eInterruptTarg;
     int32_t unk0C;
 };
 PackageTarget* PackageLocation_ctor(void* mem);
@@ -4635,18 +4635,18 @@ class TESIdleForm;
 class TESPackage
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
-    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44();
-    virtual void V45(); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
-    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID();
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void V05(); virtual void V06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange();
+    virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
+    virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
+    virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID();
 
     TESFileArray* sourceFiles;        // 08
     uint32_t flags;           // 10
@@ -4664,9 +4664,9 @@ public:
     PackageData* data;        // 30
     PackageTarget* target;    // 38
     PackageLocation* location;// 40
-    BGSIdleCollection* unk48; void* unk50; void* unk58; void* unk60; void* unk68; void* unk70;
-    TESIdleForm* unk78; void* unk80; void* unk88; void* unk90; void* unk98; void* unkA0;
-    TESIdleForm* unkA8; void* unkB0; void* unkB8;
+    BGSIdleCollection* pIdleCollection; void* unk50; void* unk58; void* unk60; void* unk68; void* unk70;
+    TESIdleForm* OnBegin_pIdle; void* unk80; void* unk88; void* unk90; void* unk98; void* unkA0;
+    TESIdleForm* OnChange_pIdle; void* unkB0; void* unkB8;
     int32_t procedureType;    // C0
 
     PackageProcedure* GetPackageSecondLocation();
@@ -4930,7 +4930,7 @@ class TESEscortPackageData : public TESPackageData
 {
 public:
     unsigned char unknown008[0x8];
-    uint32_t unknown010;   // 10
+    uint32_t iFollowPackRadius;   // 10
 };
 
 // src: RTTI (TESPackage), members after CommonLibF4 TESPackages.h
@@ -4948,7 +4948,7 @@ uint32_t TESPackage::GetEscortFollowDistance() const
 {
     if (data.packType != 2)
         return 256;
-    return static_cast<TESEscortPackageData*>(packData)->unknown010;
+    return static_cast<TESEscortPackageData*>(packData)->iFollowPackRadius;
 }
 }   // namespace ns_TESPackage_GetEscortFollowDistance
 
@@ -4960,51 +4960,51 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf05();
     virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf1a();
-    virtual void vf1b();
-    virtual void vf1c();
-    virtual void vf1d();
-    virtual void vf1e();
-    virtual void vf1f();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf2a();
-    virtual void vf2b();
-    virtual void vf2c();
-    virtual void vf2d();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
     // src: reasoned name (slot 46, whether the form is a bound object)
     virtual bool IsBoundObject();
 
@@ -5026,151 +5026,151 @@ class TESObjectREFR : public TESForm
 {
 public:
 
-    virtual void vfa02f();
-    virtual void vfa030();
-    virtual void vfa031();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vfa032();
     virtual void vfa033();
-    virtual void vfa034();
-    virtual void vfa035();
-    virtual void vfa036();
-    virtual void vfa037();
-    virtual void vfa038();
-    virtual void vfa039();
-    virtual void vfa03a();
-    virtual void vfa03b();
-    virtual void vfa03c();
-    virtual void vfa03d();
-    virtual void vfa03e();
-    virtual void vfa03f();
-    virtual void vfa040();
-    virtual void vfa041();
-    virtual void vfa042();
-    virtual void vfa043();
-    virtual void vfa044();
-    virtual void vfa045();
-    virtual void vfa046();
-    virtual void vfa047();
-    virtual void vfa048();
-    virtual void vfa049();
-    virtual void vfa04a();
-    virtual void vfa04b();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void vfa04c();
     virtual void vfa04d();
-    virtual void vfa04e();
-    virtual void vfa04f();
-    virtual void vfa050();
-    virtual void vfa051();
-    virtual void vfa052();
-    virtual void vfa053();
-    virtual void vfa054();
-    virtual void vfa055();
-    virtual void vfa056();
-    virtual void vfa057();
-    virtual void vfa058();
-    virtual void vfa059();
-    virtual void vfa05a();
-    virtual void vfa05b();
-    virtual void vfa05c();
-    virtual void vfa05d();
-    virtual void vfa05e();
-    virtual void vfa05f();
-    virtual void vfa060();
-    virtual void vfa061();
-    virtual void vfa062();
-    virtual void vfa063();
-    virtual void vfa064();
-    virtual void vfa065();
-    virtual void vfa066();
-    virtual void vfa067();
-    virtual void vfa068();
-    virtual void vfa069();
-    virtual void vfa06a();
-    virtual void vfa06b();
-    virtual void vfa06c();
-    virtual void vfa06d();
-    virtual void vfa06e();
-    virtual void vfa06f();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void vfa070();
     virtual void vfa071();
-    virtual void vfa072();
-    virtual void vfa073();
-    virtual void vfa074();
-    virtual void vfa075();
-    virtual void vfa076();
-    virtual void vfa077();
-    virtual void vfa078();
-    virtual void vfa079();
-    virtual void vfa07a();
-    virtual void vfa07b();
-    virtual void vfa07c();
-    virtual void vfa07d();
-    virtual void vfa07e();
-    virtual void vfa07f();
-    virtual void vfa080();
-    virtual void vfa081();
-    virtual void vfa082();
-    virtual void vfa083();
-    virtual void vfa084();
-    virtual void vfa085();
-    virtual void vfa086();
-    virtual void vfa087();
-    virtual void vfa088();
-    virtual void vfa089();
-    virtual void vfa08a();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void vfa08b();
     virtual void vfa08c();
-    virtual void vfa08d();
-    virtual void vfa08e();
-    virtual void vfa08f();
-    virtual void vfa090();
-    virtual void vfa091();
-    virtual void vfa092();
-    virtual void vfa093();
-    virtual void vfa094();
-    virtual void vfa095();
-    virtual void vfa096();
-    virtual void vfa097();
-    virtual void vfa098();
-    virtual void vfa099();
-    virtual void vfa09a();
-    virtual void vfa09b();
-    virtual void vfa09c();
-    virtual void vfa09d();
-    virtual void vfa09e();
-    virtual void vfa09f();
-    virtual void vfa0a0();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual void vfa0a1();
     virtual void vfa0a2();
-    virtual void vfa0a3();
-    virtual void vfa0a4();
-    virtual void vfa0a5();
-    virtual void vfa0a6();
-    virtual void vfa0a7();
-    virtual void vfa0a8();
-    virtual void vfa0a9();
-    virtual void vfa0aa();
-    virtual void vfa0ab();
-    virtual void vfa0ac();
-    virtual void vfa0ad();
-    virtual void vfa0ae();
-    virtual void vfa0af();
-    virtual void vfa0b0();
-    virtual void vfa0b1();
-    virtual void vfa0b2();
+    virtual void GetCurrentBiped();
+    virtual void SetBiped();
+    virtual void AttachWeapon();
+    virtual void RemoveWeapon();
+    virtual void CreateInventoryList();
+    virtual void DestroyInventoryList();
+    virtual void SetRunsInLow();
+    virtual void SetObjectReference();
+    virtual void MoveHavok();
+    virtual void GetLinearVelocity();
+    virtual void ApplyMovementDelta();
+    virtual void SetActionComplete();
+    virtual void SetMovementComplete();
+    virtual void Disable();
+    virtual void ResetInventory();
+    virtual void GetCurrent3D();
     virtual void vfa0b3();
     virtual void vfa0b4();
     virtual void vfa0b5();
     virtual void vfa0b6();
-    virtual void vfa0b7();
-    virtual void vfa0b8();
-    virtual void vfa0b9();
-    virtual void vfa0ba();
-    virtual void vfa0bb();
-    virtual void vfa0bc();
-    virtual void vfa0bd();
-    virtual void vfa0be();
-    virtual void vfa0bf();
+    virtual void OnAddCellPerformQueueReference();
+    virtual void DoMoveToHigh();
+    virtual void TryMoveToMiddleLow();
+    virtual void TryChangeSkyCellActorsProcessLevel();
+    virtual void SetDisplayGeometry();
+    virtual void TryUpdateActorLastSeenTime();
+    virtual void SaveGameTest();
+    virtual void GetSaveParentCell();
+    virtual void SetParentCell();
     // src: reasoned name (slot 192, whether the actor is dead)
     virtual bool IsDead(bool abNotEssential);
 
@@ -5349,9 +5349,9 @@ public:
     uint8_t GetFormType() const { return cFormType; }
 
     virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c();
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void vf05();
+    virtual void vf06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
+    virtual void LoadEdit(); virtual void CreateDuplicateForm();
     // src: reasoned name (slot 13, sets change flags)
     virtual void AddChange(uint32_t aiChangeFlags);
     // src: reasoned name (slot 14, clears change flags)
@@ -5680,9 +5680,9 @@ class TESPackageData
 {
 public:
     virtual ~TESPackageData();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void InitItem();
     // src: reasoned name (slot 4, writes the data to the save)
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
@@ -5814,10 +5814,10 @@ class TESPackageData
 {
 public:
     virtual ~TESPackageData();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void InitItem();
+    virtual void SaveGame();
     // src: reasoned name (slot 5, reads the data from the save)
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
@@ -6229,36 +6229,36 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf05();
     virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf1a();
-    virtual void vf1b();
-    virtual void vf1c();
-    virtual void vf1d();
-    virtual bool vf1e() const;
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual bool IsHeadingMarker() const;
 
     uint8_t pad08[0x1a - 0x08];
     uint8_t cFormType;      // 1a
@@ -6389,7 +6389,7 @@ float TESPackage::GetPackageRadiusActorToLocation(Actor* apMobileObject, bool ab
                         iRadius = 90;
                     else
                         iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
-                } else if (pRef->pObjectReference->vf1e() || pRef->pObjectReference == pXMarker)
+                } else if (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker)
                     iRadius = 20;
                 else
                     iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
@@ -6448,13 +6448,13 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c(); virtual void vf0d(); virtual void vf0e(); virtual void vf0f();
-    virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
-    virtual void vf15(); virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
-    virtual void vf1a(); virtual void vf1b(); virtual void vf1c(); virtual void vf1d();
-    virtual bool vf1e() const;
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void vf05();
+    virtual void vf06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
+    virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
+    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType();
+    virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual bool IsHeadingMarker() const;
 
     uint8_t pad08[0x1a - 0x08];
     uint8_t cFormType;          // 1a
@@ -6678,7 +6678,7 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
     if (spref.m_pObject) {
         if (spref.m_pObject->IsFurniture()) {
             iRadius = 10;
-        } else if (spref.m_pObject->pObjectReference->vf1e() || spref.m_pObject->pObjectReference == pXMarker) {
+        } else if (spref.m_pObject->pObjectReference->IsHeadingMarker() || spref.m_pObject->pObjectReference == pXMarker) {
             iRadius = 20;
         } else {
             TESPackage* pPackage = pActor->pExtraList->GetPackageExtra();
@@ -7061,10 +7061,10 @@ namespace ns_Package_lambda_7aca7f65_operator_call {
 struct TESForm
 {
     uint64_t vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint16_t unk18;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 

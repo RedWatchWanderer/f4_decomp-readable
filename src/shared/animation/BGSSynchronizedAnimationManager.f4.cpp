@@ -1215,11 +1215,11 @@ namespace ns_BGSSynchronizedAnimationInstance_PrintDebugText {
 class IDebugText {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
+  virtual void Reset();
+  virtual void SkipLine();
   virtual void v3();
   virtual void v4();
-  virtual void v5();
+  virtual void VAPrintX();
   virtual void Print(int aiColumn, int aiType, const char *apFormat, ...);
 };
 struct HandleBase {
@@ -3209,11 +3209,11 @@ class IDebugText
 {
 public:
 	virtual ~IDebugText();
-	virtual void Unk_08();
-	virtual void Unk_10();
+	virtual void Reset();
+	virtual void SkipLine();
 	virtual void Unk_18();
 	virtual void Unk_20();
-	virtual void Unk_28();
+	virtual void VAPrintX();
 	virtual void PrintLine(int aiIndent, int aiLines, const char* apFormat, ...);   // 30 (printf-style)
 };
 
@@ -3717,14 +3717,14 @@ public:
 
     uint64_t uiVTablePtr;
     uint32_t uiRefCount;
-    uint64_t unk10;
+    uint64_t CurSceneCharactersA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pLeadCharacter;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;

@@ -615,12 +615,12 @@ class CombatInventoryItem : public NiRefObject
 public:
     void GetDescription(char* buffer, uint32_t length) const;
 
-    TESForm* unknown010;   // 010
+    TESForm* Item_pObject;   // 010
 };
 
 void CombatInventoryItem::GetDescription(char* buffer, uint32_t length) const
 {
-    strcpy_s(buffer, length, unknown010->GetFormEditorID());
+    strcpy_s(buffer, length, Item_pObject->GetFormEditorID());
 }
 }   // namespace ns_CombatInventoryItem_GetDescription
 
@@ -664,7 +664,7 @@ class TESForm;
 class CombatInventoryItem : public NiRefObject
 {
 public:
-    TESForm* unknown010;   // 010
+    TESForm* Item_pObject;   // 010
 };
 
 // src: RTTI (CombatInventoryItemComposite)
@@ -674,12 +674,12 @@ public:
     bool IsValid() const;
 
     unsigned char unknown018[0x20];
-    TESForm* unknown038;   // 038
+    TESForm* pSecondaryItem;   // 038
 };
 
 bool CombatInventoryItemComposite::IsValid() const
 {
-    return unknown010 && unknown038;
+    return Item_pObject && pSecondaryItem;
 }
 }   // namespace ns_CombatInventoryItemComposite_IsValid
 
@@ -867,7 +867,7 @@ class TESForm;
 class CombatInventoryItem : public NiRefObject
 {
 public:
-    TESForm* unknown010;   // 010
+    TESForm* Item_pObject;   // 010
 };
 
 // src: RTTI (CombatInventoryItemMelee)
@@ -877,12 +877,12 @@ public:
     float GetOptimalRange();
 
     unsigned char unknown018[0x20];
-    float unknown038;   // 038
+    float fMaxRange;   // 038
 };
 
 float CombatInventoryItemMelee::GetOptimalRange()
 {
-    return fCombatInventoryOptimalRangePercent_uValue_str * unknown038;
+    return fCombatInventoryOptimalRangePercent_uValue_str * fMaxRange;
 }
 }   // namespace ns_CombatInventoryItemMelee_GetOptimalRange
 
@@ -1423,10 +1423,10 @@ class CombatInventoryItem
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
 
     void CombatObjectT_LoadGame_CombatFormObject(Stream* stream);
 
@@ -1441,21 +1441,21 @@ public:
     virtual void Slot4(Stream* stream);
     void LoadGame(Stream* stream);
 
-    uint32_t v20;               // 0x20
+    uint32_t fScore;               // 0x20
     Part24 part24;    // 0x24
     Part28 part28;    // 0x28
     char pad30[8];
-    uint32_t v38;               // 0x38
+    uint32_t fMaxRange;               // 0x38
 };
 
 void CombatInventoryItemMelee::LoadGame(Stream* stream)
 {
     CombatObjectT_LoadGame_CombatFormObject(stream);
     part10.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(stream);
-    stream->BGSLoadGameBuffer_LoadDataEndian(&v20, 4, 4);
+    stream->BGSLoadGameBuffer_LoadDataEndian(&fScore, 4, 4);
     part28.CombatInventoryItemSlot_LoadGame(stream);
     part24.CombatFlagsT_int_LoadGame(stream);
-    stream->BGSLoadGameBuffer_LoadDataEndian(&v38, 4, 4);
+    stream->BGSLoadGameBuffer_LoadDataEndian(&fMaxRange, 4, 4);
 }
 }   // namespace ns_CombatInventoryItemMelee_LoadGame
 
@@ -1599,25 +1599,25 @@ class CombatInventoryItemMelee
 {
 public:
     virtual ~CombatInventoryItemMelee();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
     virtual uint32_t GetCategory();
 
     void* unk08;                 // 08
@@ -2995,7 +2995,7 @@ struct CombatInventoryItemOneHandedBlock
 {
     const void* const* vtable;
     uint8_t unk08[0x30];
-    int unk38;
+    int fMaxRange;
 };
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
@@ -3014,7 +3014,7 @@ CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const
         item->vtable = CombatInventoryItemShield_vftable;
         int value = *(const int*)((const uint8_t*)source + 0x38);
         item->vtable = CombatInventoryItemOneHandedBlock_vftable;
-        item->unk38 = value;
+        item->fMaxRange = value;
 
         return item;
     }
@@ -3105,24 +3105,24 @@ namespace ns_CombatInventoryItemTorch_GetMaxRange {
 struct CombatInventoryItemTorch {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0C;
     int unk10;
     int unk14;
     int unk18;
     int unk1C;
-    int unk20;
-    int unk24;
+    int fScore;
+    int Flags_Flags;
     int unk28;
     int unk2C;
     int unk30;
     int unk34;
-    float unk38;
+    float fMaxRange;
 };
 
 float CombatInventoryItemTorch_GetMaxRange(CombatInventoryItemTorch* self)
 {
-    return self->unk38;
+    return self->fMaxRange;
 }
 }   // namespace ns_CombatInventoryItemTorch_GetMaxRange
 
@@ -3577,13 +3577,13 @@ public:
     float GetOptimalRange();
 
     unsigned char unknown010[0x3C];
-    float unknown04C;   // 04C
-    float unknown050;   // 050
+    float Range_fMinRange;   // 04C
+    float Range_fMaxRange;   // 050
 };
 
 float CombatInventoryItemMagic::GetOptimalRange()
 {
-    return (unknown050 - unknown04C) * fCombatInventoryOptimalRangePercent_uValue_str + unknown04C;
+    return (Range_fMaxRange - Range_fMinRange) * fCombatInventoryOptimalRangePercent_uValue_str + Range_fMinRange;
 }
 }   // namespace ns_CombatInventoryItemMagic_GetOptimalRange
 
@@ -3607,13 +3607,13 @@ public:
     float GetEquipRange();
 
     unsigned char unknown010[0x3C];
-    float unknown04C;   // 04C
-    float unknown050;   // 050
+    float Range_fMinRange;   // 04C
+    float Range_fMaxRange;   // 050
 };
 
 float CombatInventoryItemMagic::GetEquipRange()
 {
-    return unknown050 > 0.0f ? unknown050 : FLT_MAX;
+    return Range_fMaxRange > 0.0f ? Range_fMaxRange : FLT_MAX;
 }
 }   // namespace ns_CombatInventoryItemMagic_GetEquipRange
 
@@ -4002,27 +4002,27 @@ class MagicItem;
 struct MagicCaster
 {
     virtual void m0() {}
-    virtual void m1() {}
-    virtual void m2() {}
-    virtual void m3() {}
-    virtual void m4() {}
-    virtual void m5() {}
-    virtual void m6() {}
-    virtual void m7() {}
-    virtual void m8() {}
-    virtual void m9() {}
-    virtual void m10() {}
-    virtual void m11() {}
-    virtual void m12() {}
-    virtual void m13() {}
-    virtual void m14() {}
-    virtual void m15() {}
-    virtual void m16() {}
-    virtual void m17() {}
-    virtual void m18() {}
-    virtual void m19() {}
-    virtual void m20() {}
-    virtual void m21() {}
+    virtual void Update() {}
+    virtual void CastSpellImmediate() {}
+    virtual void FindTouchTarget() {}
+    virtual void RequestCastImpl() {}
+    virtual void StartChargeImpl() {}
+    virtual void StartReadyImpl() {}
+    virtual void StartCastImpl() {}
+    virtual void FinishCastImpl() {}
+    virtual void InterruptCastImpl() {}
+    virtual void SpellCast() {}
+    virtual void CheckCast() {}
+    virtual void GetCasterStatsObject() {}
+    virtual void GetCasterAsActor() {}
+    virtual void GetCasterObjectReference() {}
+    virtual void GetMagicNode() {}
+    virtual void ClearMagicNode() {}
+    virtual void SetCurrentSpellImpl() {}
+    virtual void SelectSpellImpl() {}
+    virtual void DeselectSpellImpl() {}
+    virtual void SetSkipCheckCast() {}
+    virtual void SetCastingTimerForCharge() {}
     virtual int GetState() { return 0; }
     char pad8[0x28 - 8];
     MagicItem* pCurrentSpell;
@@ -4345,22 +4345,22 @@ public:
     virtual unsigned int GetObjectType() const = 0;
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
 
 private:
     uint8_t unknown008[0x30];
@@ -4371,7 +4371,7 @@ class CombatInventoryItemMagic : public CombatInventoryItem
 {
 public:
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
-    virtual void unknown0a8() = 0;
+    virtual void CreateCaster() = 0;
     virtual MagicItem* GetMagic() const;
 
 private:
@@ -6225,16 +6225,16 @@ public:
 class CombatInventoryItem : public CombatFormObject
 {
 public:
-    CombatInventoryItem() : instance(0, 0), unk24(0), unk28(0)
+    CombatInventoryItem() : instance(0, 0), Flags_Flags(0), Slot_pEquipSlot(0)
     {
         uint32_t* slot = &unk30;
         *slot = 0;
     }
 
     ObjectInstance instance;    // 10
-    uint32_t unk20;             // 20
-    uint32_t unk24;             // 24
-    BGSEquipSlot* unk28;                // 28
+    uint32_t fScore;             // 20
+    uint32_t Flags_Flags;             // 24
+    BGSEquipSlot* Slot_pEquipSlot;                // 28
     uint32_t unk30;             // 30
     uint32_t unk34;             // 34
     uint64_t unk38;             // 38

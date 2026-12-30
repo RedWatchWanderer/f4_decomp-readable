@@ -1066,7 +1066,7 @@ public:
   virtual void vf13();
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult(float, float);
-  virtual void vf16();
+  virtual void GetPathRequest();
   virtual CombatPathingRequest *GetPathingRequest();
   void AddAvoidNode(const class BSPathingAvoidNode &);
 };

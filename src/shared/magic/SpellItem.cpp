@@ -1314,7 +1314,7 @@ public:
     uint64_t m_unkA8;
     uint64_t m_unkB0;
     uint64_t m_unkB8;
-    float m_fC0;                  // +0xc0
+    float data_fSpellmakingChargeTime;                  // +0xc0
 };
 
 struct SpellItemVTable
@@ -1454,8 +1454,8 @@ float SpellItem::GetChargeTime() const
             EffectSetting* pSetting = m_pEffects[i]->m_pSetting;
             if (!(pSetting->m_uiFlags73 & 1))
             {
-                if (pSetting->m_fC0 > maxMagnitude)
-                    maxMagnitude = pSetting->m_fC0;
+                if (pSetting->data_fSpellmakingChargeTime > maxMagnitude)
+                    maxMagnitude = pSetting->data_fSpellmakingChargeTime;
             }
         }
         return maxMagnitude;
@@ -1521,10 +1521,10 @@ class BGSEquipType
 {
 public:
     virtual ~BGSEquipType();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v05();
     virtual void CopyComponent(BaseFormComponent* apComponent);
     virtual void* GetEquipType();

@@ -281,25 +281,25 @@ public:
 // src: RTTI
 class TESObjectREFR {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
-    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
-    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
-    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
-    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
-    virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
-    virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
-    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
-    virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
-    virtual bool v90() const;
+    virtual void v00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void v05(); virtual void v06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange();
+    virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
+    virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void v50(); virtual void v51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
+    virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID();
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
+    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy();
+    virtual void PreModelLoaderQueueing(); virtual void v76(); virtual void v77(); virtual void IsTalking(); virtual void ForceEditorLocation();
+    virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent();
+    virtual bool DoesFloat() const;
 
     char unk08[0x12];
     unsigned char cFormType;
@@ -341,7 +341,7 @@ bool VATS::IsValidGoalLocation(const TESObjectREFR* apTarget, float& arNavmeshZ)
     bool result = false;
     if (apTarget) {
         const Actor* actor = apTarget->cFormType == 0x41 ? static_cast<const Actor*>(apTarget) : 0;
-        if (actor && actor->v90()) {
+        if (actor && actor->DoesFloat()) {
             BSTSmartPointer<BSNavmesh> spnavmesh;
             BSPathingLocation targetLoc;
             actor->GetPathingLocation(targetLoc);
@@ -2103,7 +2103,7 @@ extern float fVATSReloadMinTimeMult_uValue_str;
 
 struct BGSCameraShot {
     unsigned char unk0[0x70];
-    float unk70;
+    float Data_fPlayerTimeMult;
     bool IsInitialized() const;
 };
 
@@ -2134,10 +2134,10 @@ struct VATS {
     unsigned char unk0[0x40];
     int mode40;
     unsigned int unk44;
-    Unk48* unk48;
+    Unk48* rCameraContext;
     unsigned char unk50[0x34];
-    float unk84;
-    float unk88;
+    float fMagicTimeSlowdown;
+    float fPlayerMagicTimeSlowdown;
     unsigned char unk8C[0x44];
     BSSpinLock lock;
 
@@ -2149,15 +2149,15 @@ float VATS::GetPlayerUpdateMult() {
     float mult = real_3f800000;
     if (mode40 == 1) {
         BSAutoLock<BSSpinLock> guard(lock);
-        if (unk48->shot && unk48->shot->IsInitialized()) {
-            float v = unk48->shot->unk70;
+        if (rCameraContext->shot && rCameraContext->shot->IsInitialized()) {
+            float v = rCameraContext->shot->Data_fPlayerTimeMult;
             if (v > 0.0f) {
                 mult = v;
             }
         }
     }
-    if (unk84 > 0.0f) {
-        mult *= unk88 / unk84;
+    if (fMagicTimeSlowdown > 0.0f) {
+        mult *= fPlayerMagicTimeSlowdown / fMagicTimeSlowdown;
     }
     if (BSTimer_fGlobalTimeMultiplier > 0.0f) {
         mult *= BSTimer_fGlobalTimeMultiplierTarget / BSTimer_fGlobalTimeMultiplier;
@@ -3121,12 +3121,12 @@ public:
     uint64_t unk20;                 // 20
     uint64_t unk28;                 // 28
     uint64_t unk30;                 // 30
-    uint64_t unk38;                 // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;                 // 38
     uint64_t unk40;                 // 40
     uint64_t unk48;                 // 48
     uint64_t unk50;                 // 50
-    uint64_t unk58;                 // 58
-    uint64_t unk60;                 // 60
+    uint64_t PreviewTransform_pTransform;                 // 58
+    uint64_t SoundTagComponent;                 // 60
 };
 
 // src: PC_PDB_2019 (TESFullName; 0x10 bytes)
@@ -3144,65 +3144,65 @@ class TESObjectWEAP : public TESBoundObject, public TESFullName, public TESModel
 {
 public:
     // src: PC_PDB_2019 (the rest of BGSModelMaterialSwap, the other base sub-objects and the weapon data, 80 to 2c8)
-    uint64_t unk80;                 // 80
-    uint64_t unk88;                 // 88
-    uint64_t unk90;                 // 90
-    uint64_t unk98;                 // 98
+    uint64_t cModel_pData;                 // 80
+    uint64_t pTexturesA;                 // 88
+    uint64_t pMaterialsA;                 // 90
+    uint64_t pAddonsA;                 // 98
     uint64_t unka0;                 // a0
-    uint64_t unka8;                 // a8
+    uint64_t pSwapForm;                 // a8
     uint64_t unkb0;                 // b0
     uint64_t unkb8;                 // b8
-    uint64_t unkc0;                 // c0
+    uint64_t TextureName_pData;                 // c0
     uint64_t unkc8;                 // c8
-    uint64_t unkd0;                 // d0
+    uint64_t pFormEnchanting;                 // d0
     uint64_t unkd8;                 // d8
     uint64_t unke0;                 // e0
-    uint64_t unke8;                 // e8
+    uint64_t pData;                 // e8
     uint64_t unkf0;                 // f0
-    uint64_t unkf8;                 // f8
+    uint64_t pEquipSlot;                 // f8
     uint64_t unk100;                // 100
     uint64_t unk108;                // 108
     uint64_t unk110;                // 110
-    uint64_t unk118;                // 118
+    uint64_t Icon_TextureName_pData;                // 118
     uint64_t unk120;                // 120
-    uint64_t unk128;                // 128
-    uint64_t unk130;                // 130
+    uint64_t pPickupSound;                // 128
+    uint64_t pPutdownSound;                // 130
     uint64_t unk138;                // 138
-    uint64_t unk140;                // 140
-    uint64_t unk148;                // 148
+    uint64_t pBlockBashImpactDataSet;                // 140
+    uint64_t pAltBlockMaterialType;                // 148
     uint64_t unk150;                // 150
     uint64_t unk158;                // 158
-    uint64_t unk160;                // 160
+    uint64_t pKeywordsA;                // 160
     uint64_t unk168;                // 168
     uint64_t unk170;                // 170
     uint64_t unk178;                // 178
     uint64_t unk180;                // 180
     uint64_t unk188;                // 188
-    uint64_t unk190;                // 190
+    uint64_t pInstanceNamingRules;                // 190
     uint64_t unk198;                // 198
     uint64_t unk1a0;                // 1a0
-    uint64_t unk1a8;                // 1a8
-    uint64_t unk1b0;                // 1b0
-    uint64_t unk1b8;                // 1b8
-    uint64_t unk1c0;                // 1c0
-    uint64_t unk1c8;                // 1c8
-    uint64_t unk1d0;                // 1d0
-    uint64_t unk1d8;                // 1d8
-    uint64_t unk1e0;                // 1e0
-    uint64_t unk1e8;                // 1e8
-    uint64_t unk1f0;                // 1f0
-    uint64_t unk1f8;                // 1f8
-    uint64_t unk200;                // 200
-    uint64_t unk208;                // 208
-    uint64_t unk210;                // 210
-    uint64_t unk218;                // 218
-    uint64_t unk220;                // 220
-    uint64_t unk228;                // 228
-    uint64_t unk230;                // 230
-    uint64_t unk238;                // 238
-    uint64_t unk240;                // 240
-    uint64_t unk248;                // 248
-    uint64_t unk250;                // 250
+    uint64_t WeaponData_pAttackSound;                // 1a8
+    uint64_t WeaponData_pAttackSound2D;                // 1b0
+    uint64_t WeaponData_pAttackLoop;                // 1b8
+    uint64_t WeaponData_pAttackFailSound;                // 1c0
+    uint64_t WeaponData_pIdleSound;                // 1c8
+    uint64_t WeaponData_pEquipSound;                // 1d0
+    uint64_t WeaponData_pUnEquipSound;                // 1d8
+    uint64_t WeaponData_pFastEquipSound;                // 1e0
+    uint64_t WeaponData_pBlockBashData;                // 1e8
+    uint64_t WeaponData_pImpactDataSet;                // 1f0
+    uint64_t WeaponData_pNPCAddAmmoList;                // 1f8
+    uint64_t WeaponData_pAmmo;                // 200
+    uint64_t WeaponData_pEquipSlot;                // 208
+    uint64_t WeaponData_pEffect;                // 210
+    uint64_t WeaponData_pKeywords;                // 218
+    uint64_t WeaponData_pAimModel;                // 220
+    uint64_t WeaponData_pZoomData;                // 228
+    uint64_t WeaponData_pRangedData;                // 230
+    uint64_t WeaponData_pEnchantments;                // 238
+    uint64_t WeaponData_pMaterialSwapA;                // 240
+    uint64_t WeaponData_pDamageTypesA;                // 248
+    uint64_t WeaponData_pActorValuesA;                // 250
     uint64_t unk258;                // 258
     uint64_t unk260;                // 260
     uint64_t unk268;                // 268
@@ -3215,11 +3215,11 @@ public:
     uint64_t unk2a0;                // 2a0
     uint64_t unk2a8;                // 2a8
     uint64_t unk2b0;                // 2b0
-    uint64_t unk2b8;                // 2b8
-    uint64_t unk2c0;                // 2c0
+    uint64_t WeaponData_pSkill;                // 2b8
+    uint64_t WeaponData_pResistance;                // 2c0
     uint32_t unk2c8;                        // 2c8
-    uint16_t unk2cc;                        // 2cc
-    uint8_t unk2ce;                         // 2ce
+    uint16_t WeaponData_usRank;                        // 2cc
+    uint8_t WeaponData_cAccuracyBonus;                         // 2ce
     int8_t animationType;                   // 2cf
 };
 
@@ -4554,18 +4554,18 @@ public:
     uint64_t unk18;       // 18
     uint64_t unk20;       // 20
     uint64_t unk28;       // 28
-    uint64_t unk30;       // 30
+    uint64_t ImpactData_spColObj_m_pObject;       // 30
     uint64_t unk38;       // 38
     uint64_t unk40;       // 40
     uint64_t unk48;       // 48
-    uint64_t unk50;       // 50
-    uint64_t unk58;       // 58
-    uint64_t unk60;       // 60
-    uint64_t unk68;       // 68
-    uint64_t unk70;       // 70
-    uint64_t unk78;       // 78
-    uint64_t unk80;       // 80
-    uint64_t unk88;       // 88
+    uint64_t spAttackData_m_pObject;       // 50
+    uint64_t Weapon_pObject;       // 58
+    uint64_t Weapon_spInstanceData_pPtr;       // 60
+    uint64_t pCriticalEffect;       // 68
+    uint64_t pHitEffect;       // 70
+    uint64_t spVATSCommand_pPtr;       // 78
+    uint64_t pAmmo;       // 80
+    uint64_t pDamageTypesA;       // 88
     uint64_t unk90;       // 90
     uint64_t unk98;       // 98
     uint64_t unka0;       // a0
@@ -5142,7 +5142,7 @@ class TESForm {
 public:
     virtual ~TESForm();
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
 };
@@ -5171,74 +5171,74 @@ public:
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t pSwapForm;
     uint64_t unk0B0;
     uint64_t unk0B8;
-    uint64_t unk0C0;
+    uint64_t TextureName_pData;
     uint64_t unk0C8;
-    uint64_t unk0D0;
+    uint64_t pFormEnchanting;
     uint64_t unk0D8;
     uint64_t unk0E0;
-    uint64_t unk0E8;
+    uint64_t pData;
     uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t pEquipSlot;
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t Icon_TextureName_pData;
     uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
+    uint64_t pPickupSound;
+    uint64_t pPutdownSound;
     uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
+    uint64_t pBlockBashImpactDataSet;
+    uint64_t pAltBlockMaterialType;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t pKeywordsA;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pInstanceNamingRules;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
+    uint64_t WeaponData_pAttackSound;
+    uint64_t WeaponData_pAttackSound2D;
+    uint64_t WeaponData_pAttackLoop;
+    uint64_t WeaponData_pAttackFailSound;
+    uint64_t WeaponData_pIdleSound;
+    uint64_t WeaponData_pEquipSound;
+    uint64_t WeaponData_pUnEquipSound;
+    uint64_t WeaponData_pFastEquipSound;
+    uint64_t WeaponData_pBlockBashData;
+    uint64_t WeaponData_pImpactDataSet;
+    uint64_t WeaponData_pNPCAddAmmoList;
+    uint64_t WeaponData_pAmmo;
+    uint64_t WeaponData_pEquipSlot;
+    uint64_t WeaponData_pEffect;
+    uint64_t WeaponData_pKeywords;
+    uint64_t WeaponData_pAimModel;
+    uint64_t WeaponData_pZoomData;
+    uint64_t WeaponData_pRangedData;
+    uint64_t WeaponData_pEnchantments;
+    uint64_t WeaponData_pMaterialSwapA;
+    uint64_t WeaponData_pDamageTypesA;
+    uint64_t WeaponData_pActorValuesA;
     uint64_t unk258;
     uint64_t unk260;
     uint64_t unk268;
@@ -5251,11 +5251,11 @@ public:
     uint64_t unk2A0;
     uint64_t unk2A8;
     uint64_t unk2B0;
-    uint64_t unk2B8;
-    uint64_t unk2C0;
+    uint64_t WeaponData_pSkill;
+    uint64_t WeaponData_pResistance;
     uint32_t unk2C8;
-    uint16_t unk2CC;
-    uint8_t unk2CE;
+    uint16_t WeaponData_usRank;
+    uint8_t WeaponData_cAccuracyBonus;
     uint8_t weaponType;  // 2CF  src: reasoned name (7 to 9 are the ranged types)
 };
 
@@ -5270,29 +5270,29 @@ public:
     };
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pData;
     uint32_t flags;  // C0  src: reasoned name
 };
 
@@ -5321,22 +5321,22 @@ public:
     uint64_t unk10;
     BGSProjectile* projectileBase;   // 18  src: reasoned name
     TESObjectREFR* shooter;          // 20  src: reasoned name
-    uint64_t unk28;
+    uint64_t pShooterCombatController;
     BGSObjectInstance fromWeapon;    // 30  src: reasoned name
     TESAmmo* fromAmmo;               // 40  src: reasoned name
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pHomingTarget;
+    uint64_t pParentCell;
+    uint64_t pSpell;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pPoison;
     uint64_t unk80;
     uint64_t unk88;
-    uint32_t unk90;
+    uint32_t eTargetLimb;
     uint16_t unk94;
-    bool unk96;
-    uint8_t unk97;
+    bool bAutoAim;
+    uint8_t bUseOrigin;
     uint64_t unk98;
 };
 
@@ -5385,7 +5385,7 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& projectile)
                 ProjectileLaunchData launchData;
                 launchData.shooter = pPlayer_2;
                 launchData.projectileBase = projectileBase;
-                launchData.unk96 = true;
+                launchData.bAutoAim = true;
                 launchData.fromWeapon = weapon;
                 launchData.fromAmmo = ammo;
                 Projectile::SetOriginAndDirection(launchData);

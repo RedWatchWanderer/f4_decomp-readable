@@ -129,7 +129,7 @@ public:
     uint64_t unk270;
     uint64_t unk278;
     uint8_t pad280[0x10];
-    uint64_t unk290;
+    uint64_t spCollisionShape_m_pntr;
     ArrWrap arr298;
 };
 
@@ -137,7 +137,7 @@ ConeProjectile::ConeProjectile()
     : Projectile()
     , unk270(0)
     , unk278(0)
-    , unk290(0)
+    , spCollisionShape_m_pntr(0)
     , arr298()
 {
     formType = 0x47;
@@ -443,22 +443,22 @@ class Projectile
 {
 public:
     virtual ~Projectile();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf05();
     virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);    // slot 17
 
     uint8_t pad08[0x270 - 0x08];

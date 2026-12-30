@@ -293,9 +293,9 @@ class IAnimationGraphManagerHolder
 public:
     virtual ~IAnimationGraphManagerHolder();
 protected:
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arGraphManager) const;
 public:
     bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arGraphManager) const
@@ -319,7 +319,7 @@ public:
     void Notify(const T& arEvent);
 
     BSSpinLock mLock;
-    uint8_t unknown008[0x50];
+    uint8_t NotifyAnimationGraphImpl[0x50];
 };
 
 struct PositionPlayerEvent
@@ -596,7 +596,7 @@ public:
     PathingLockData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, bool abRespectMinUse);
     virtual ~PathingLockData();
 
-    uint8_t unknown010[0x38];
+    uint8_t EventSuccessfullyProcessed[0x38];
 };
 
 class BSPathing
@@ -1403,8 +1403,8 @@ public:
 class RefrInteraction {
 public:
   virtual ~RefrInteraction();
-  virtual void slot1();
-  virtual void slot2();
+  virtual void QueuedSync();
+  virtual void GetTargetActorHandle();
   virtual int GetType() const;
   long refCount;
 };
@@ -2153,26 +2153,26 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t pParentCell;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
 };
 
@@ -2183,7 +2183,7 @@ class MagicTarget {
 public:
     virtual void unkvf000() = 0;
 
-    uint64_t unk008;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk010;
 };
 
@@ -2203,7 +2203,7 @@ public:
     uint64_t unk190;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk1B0;
     uint64_t unk1B8;
     uint64_t unk1C0;
@@ -2219,10 +2219,10 @@ public:
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk230;
     uint64_t unk238;
-    uint64_t unk240;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk248;
     uint64_t unk250;
     uint64_t unk258;
@@ -2244,23 +2244,23 @@ public:
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController_pPtr;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -2279,11 +2279,11 @@ public:
     uint64_t unk3F0;
     uint64_t unk3F8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
+    uint64_t pRace;
+    uint64_t pPerks;
+    uint64_t spBiped_pPtr;
     uint64_t unk430;
     uint64_t unk438;
     uint64_t unk440;
@@ -2347,15 +2347,15 @@ public:
     uint64_t unk580;
     uint64_t unk588;
     uint64_t unk590;
-    uint64_t unk598;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk5A0;
     uint64_t unk5A8;
-    uint64_t unk5B0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk5B8;
     uint64_t unk5C0;
     uint64_t unk5C8;
     uint64_t unk5D0;
-    uint64_t unk5D8;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk5E0;
     uint64_t unk5E8;
     uint64_t unk5F0;
@@ -2370,15 +2370,15 @@ public:
     uint64_t unk638;
     uint64_t unk640;
     uint64_t unk648;
-    uint64_t unk650;
+    uint64_t CrimeGoldMap_pTerminator;
     uint64_t unk658;
-    uint64_t unk660;
+    uint64_t CrimeGoldMap_pTable;
     uint64_t unk668;
     uint64_t unk670;
     uint64_t unk678;
-    uint64_t unk680;
+    uint64_t StolenItemValueMap_pTerminator;
     uint64_t unk688;
-    uint64_t unk690;
+    uint64_t StolenItemValueMap_pTable;
     uint64_t unk698;
     uint64_t unk6A0;
     uint64_t unk6A8;
@@ -2388,9 +2388,9 @@ public:
     uint64_t unk6C8;
     uint64_t unk6D0;
     uint64_t unk6D8;
-    uint64_t unk6E0;
+    uint64_t FactionOwnerFriendsMap_pTerminator;
     uint64_t unk6E8;
-    uint64_t unk6F0;
+    uint64_t FactionOwnerFriendsMap_pTable;
     uint64_t unk6F8;
     uint64_t unk700;
     uint64_t unk708;
@@ -2399,104 +2399,104 @@ public:
     uint64_t unk720;
     uint64_t unk728;
     uint64_t unk730;
-    uint64_t unk738;
+    uint64_t CurrentMapMarkers_pBuffer;
     uint64_t unk740;
     uint64_t unk748;
-    uint64_t unk750;
+    uint64_t VelocityArray_pBuffer;
     uint64_t unk758;
     uint64_t unk760;
-    uint64_t unk768;
+    uint64_t RunesCast_pBuffer;
     uint64_t unk770;
     uint64_t unk778;
-    uint64_t unk780;
+    uint64_t pAnimationImageSpaceModifierA_pBuffer;
     uint64_t unk788;
     uint64_t unk790;
-    uint64_t unk798;
+    uint64_t pAnimationImageSpaceInstanceA_pBuffer;
     uint64_t unk7A0;
     uint64_t unk7A8;
-    uint64_t unk7B0;
+    uint64_t PlayerLights_pBuffer;
     uint64_t unk7B8;
     uint64_t unk7C0;
-    uint64_t unk7C8;
-    uint64_t unk7D0;
-    uint64_t unk7D8;
+    uint64_t listQuestLog_m_item;
+    uint64_t listQuestLog_m_pkNext;
+    uint64_t listObjectives_pBuffer;
     uint64_t unk7E0;
     uint64_t unk7E8;
     uint64_t unk7F0;
     uint64_t unk7F8;
     uint64_t unk800;
-    uint64_t unk808;
+    uint64_t QuestTargets_pTerminator;
     uint64_t unk810;
-    uint64_t unk818;
+    uint64_t QuestTargets_pTable;
     uint64_t unk820;
     uint64_t unk828;
     uint64_t unk830;
-    uint64_t unk838;
+    uint64_t CurrentSayOnceInfosMap_pTerminator;
     uint64_t unk840;
-    uint64_t unk848;
+    uint64_t CurrentSayOnceInfosMap_pTable;
     uint64_t unk850;
     uint64_t unk858;
     uint64_t unk860;
-    uint64_t unk868;
+    uint64_t CurrentSpeechRepeatMap_pTerminator;
     uint64_t unk870;
-    uint64_t unk878;
+    uint64_t CurrentSpeechRepeatMap_pTable;
     uint64_t unk880;
-    uint64_t unk888;
+    uint64_t DroppedRefList_m_pkNext;
     uint64_t unk890;
     uint64_t unk898;
-    uint64_t unk8A0;
+    uint64_t RandomDoorSpaceMap_m_ppkHashTable;
     uint64_t unk8A8;
-    uint64_t unk8B0;
+    uint64_t pCachedWorldspace;
     uint64_t unk8B8;
     uint64_t unk8C0;
     uint64_t unk8C8;
     uint64_t unk8D0;
     uint64_t unk8D8;
     uint64_t unk8E0;
-    uint64_t unk8E8;
-    uint64_t unk8F0;
-    uint64_t unk8F8;
+    uint64_t kQueuedTargetLoc_pWorld;
+    uint64_t kQueuedTargetLoc_pInterior;
+    uint64_t kQueuedTargetLoc_pTransitionTel;
     uint64_t unk900;
     uint64_t unk908;
     uint64_t unk910;
-    uint64_t unk918;
-    uint64_t unk920;
-    uint64_t unk928;
+    uint64_t kQueuedTargetLoc_pWalkThroughDoor;
+    uint64_t kQueuedTargetLoc_pfnArrivalFunc;
+    uint64_t kQueuedTargetLoc_iArrivalFuncData;
     uint64_t unk930;
     uint64_t unk938;
     uint64_t unk940;
-    uint64_t unk948;
-    uint64_t unk950;
-    uint64_t unk958;
+    uint64_t QueuedFlightLoc_pWorld;
+    uint64_t QueuedFlightLoc_pInterior;
+    uint64_t QueuedFlightLoc_pTransitionTel;
     uint64_t unk960;
     uint64_t unk968;
     uint64_t unk970;
-    uint64_t unk978;
-    uint64_t unk980;
-    uint64_t unk988;
+    uint64_t QueuedFlightLoc_pWalkThroughDoor;
+    uint64_t QueuedFlightLoc_pfnArrivalFunc;
+    uint64_t QueuedFlightLoc_iArrivalFuncData;
     uint64_t unk990;
     uint64_t unk998;
     uint64_t unk9A0;
     uint64_t unk9A8;
     uint64_t unk9B0;
     uint64_t unk9B8;
-    uint64_t unk9C0;
-    uint64_t unk9C8;
+    uint64_t pFlightMountPathingSolution;
+    uint64_t pFlightMountPreloadCell;
     uint64_t unk9D0;
-    uint64_t unk9D8;
+    uint64_t RumorTopicInfoList_pBuffer;
     uint64_t unk9E0;
     uint64_t unk9E8;
     uint64_t unk9F0;
-    uint64_t unk9F8;
-    uint64_t unkA00;
+    uint64_t pClosestConversation;
+    uint64_t pAIConversationRunning;
     uint64_t unkA08;
     uint64_t unkA10;
     uint64_t unkA18;
-    uint64_t unkA20;
-    uint64_t unkA28;
+    uint64_t spIronsightsDOFInstance_m_pObject;
+    uint64_t pCurrentPrisonFaction;
     uint64_t unkA30;
-    uint64_t unkA38;
-    uint64_t unkA40;
+    uint64_t spAutoAimDebugSphere_m_pObject;
+    uint64_t pCurrHolotape;
     uint64_t unkA48;
     uint64_t unkA50;
     uint64_t unkA58;
@@ -2527,17 +2527,17 @@ public:
     uint64_t unkB20;
     uint64_t unkB28;
     uint64_t unkB30;
-    uint64_t unkB38;
+    uint64_t GrabSpringA_pBuffer;
     uint64_t unkB40;
     uint64_t unkB48;
     uint64_t unkB50;
     uint64_t unkB58;
     uint64_t unkB60;
     uint64_t unkB68;
-    uint64_t unkB70;
-    uint64_t unkB78;
-    uint64_t unkB80;
-    uint64_t unkB88;
+    uint64_t sp1stPersonBipedAnim_pPtr;
+    uint64_t sp1stPerson3D_m_pObject;
+    uint64_t p1stPersonTorso;
+    uint64_t p1stPersonEye;
     uint64_t unkB90;
     uint64_t unkB98;
     uint64_t unkBA0;
@@ -2545,71 +2545,71 @@ public:
     uint64_t unkBB0;
     uint64_t unkBB8;
     uint64_t unkBC0;
-    uint64_t unkBC8;
+    uint64_t pPlayerMarkerPath;
     uint64_t unkBD0;
-    uint64_t unkBD8;
+    uint64_t pDefaultClass;
     uint64_t unkBE0;
     uint64_t unkBE8;
     uint64_t unkBF0;
     uint64_t unkBF8;
-    uint64_t unkC00;
-    uint64_t unkC08;
-    uint64_t unkC10;
+    uint64_t pPendingPoison;
+    uint64_t iLastPlayingTimeUpdate;
+    uint64_t iTotalPlayingTime;
     uint64_t unkC18;
-    uint64_t unkC20;
-    uint64_t unkC28;
-    uint64_t unkC30;
-    uint64_t unkC38;
-    uint64_t unkC40;
+    uint64_t pLastKnownGoodLocation;
+    uint64_t sp1stPersonLight_m_pObject;
+    uint64_t sp3rdPersonLight_m_pObject;
+    uint64_t spPipboyLight_m_pObject;
+    uint64_t spNiPipboyLight_m_pObject;
     uint64_t unkC48;
     uint64_t unkC50;
     uint64_t unkC58;
     uint64_t unkC60;
     uint64_t unkC68;
-    uint64_t unkC70;
-    uint64_t unkC78;
-    uint64_t unkC80;
+    uint64_t spTargeted3D_m_pObject;
+    uint64_t pCombatGroup;
+    uint64_t ActorsToDisplayOnTheHUDArray_pBuffer;
     uint64_t unkC88;
     uint64_t unkC90;
-    uint64_t unkC98;
+    uint64_t LastOneHandItemArray_pBuffer;
     uint64_t unkCA0;
     uint64_t unkCA8;
     uint64_t unkCB0;
     uint64_t unkCB8;
     uint64_t unkCC0;
-    uint64_t unkCC8;
+    uint64_t pCurrentLocation;
     uint64_t unkCD0;
     uint64_t unkCD8;
     uint64_t unkCE0;
     uint64_t unkCE8;
     uint64_t unkCF0;
-    uint64_t unkCF8;
-    uint64_t unkD00;
-    uint64_t unkD08;
-    uint64_t unkD10;
-    uint64_t unkD18;
-    uint64_t unkD20;
-    uint64_t unkD28;
-    uint64_t unkD30;
+    uint64_t pResistArrestCrime;
+    uint64_t pTintingData;
+    uint64_t pComplexion;
+    uint64_t pCharGenRace;
+    uint64_t pCurrentAlchemyEffect;
+    uint64_t pCurrentTemperingInventoryItem;
+    uint64_t pCommandTarget;
+    uint64_t pWalkThroughDoor;
     uint64_t unkD38;
-    uint64_t unkD40;
+    uint64_t pStimpakTarget;
     uint64_t unkD48;
     uint64_t unkD50;
     uint64_t unkD58;
     uint64_t unkD60;
     uint64_t unkD68;
-    uint64_t unkD70;
+    uint64_t pAllowDialogueCameraScene;
     uint64_t unkD78;
-    uint64_t unkD80;
+    uint64_t pWeaponAmmoRef;
     uint64_t unkD88;
     uint64_t unkD90;
-    uint64_t unkD98;
-    uint64_t unkDA0;
+    uint64_t pLastUsedPowerArmorMarkerPath;
+    uint64_t pLastUsedThrownWeapon;
     uint64_t unkDA8;
-    uint64_t unkDB0;
+    uint64_t LockedTerminalsA_pBuffer;
     uint64_t unkDB8;
     uint64_t unkDC0;
-    uint64_t unkDC8;
+    uint64_t BoneMapping1stTo3rdA_pBuffer;
     uint64_t unkDD0;
     uint64_t unkDD8;
     uint64_t unkDE0;
@@ -3272,7 +3272,7 @@ public:
 
 struct AddonListNode
 {
-    uint8_t unknown000[8];
+    uint8_t OptionalValue_AlignedBuffer[8];
     AddonListNode* unknown008;
 };
 
@@ -3327,9 +3327,9 @@ public:
     virtual void unknownVirtual150();
     virtual void unknownVirtual158();
     virtual void unknownVirtual160();
-    virtual void unknown168(bool abCulled);
+    virtual void SetAppCulled(bool abCulled);
     uint8_t unknown010[0x18];
-    NiNode* unknown028;
+    NiNode* m_pkParent;
     uint8_t unknown030[0x114];
     uint32_t unknown144;
 };
@@ -3379,15 +3379,15 @@ class TESObjectLIGH : public TESForm
 public:
     NiLight* GenDynamic(TESObjectREFR* pRef, NiAVObject* pObject, bool ab1, bool ab2, bool ab3, NiPointer<BSLight>* pLight, float f1, bool ab4);
     uint8_t unknown020[0x130];
-    uint32_t unknown150;
-    uint32_t unknown154;
+    uint32_t data_color;
+    uint32_t data_flags;
 };
 
 class BGSAddonNode
 {
 public:
-    uint8_t unknown000[0xb8];
-    TESObjectLIGH* unknown0b8;
+    uint8_t OptionalValue_AlignedBuffer[0xb8];
+    TESObjectLIGH* pLight;
 };
 
 class TESDataHandler
@@ -3399,7 +3399,7 @@ public:
 class BGSDefaultObjectManager
 {
 public:
-    uint8_t unknown000[0xbc8];
+    uint8_t OptionalValue_AlignedBuffer[0xbc8];
     TESForm* unknown0bc8;
 };
 
@@ -3407,14 +3407,14 @@ template<class TEvent> class BSTEventSource
 {
 public:
     void Notify(const TEvent& event);
-    uint8_t unknown000[0x58];
+    uint8_t OptionalValue_AlignedBuffer[0x58];
 };
 
 class PipboyLightEvent
 {
 public:
-    bool unknown000;
-    bool unknown001;
+    bool OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 class BSTGlobalEvent
@@ -3428,11 +3428,11 @@ public:
     {
     public:
         EventSource(KillSDMEventSource* pSource);
-        uint8_t unknown000[0x10];
+        uint8_t OptionalValue_AlignedBuffer[0x10];
         BSTEventSource<TEvent> unknown010;
     };
 
-    uint8_t unknown000[0x10];
+    uint8_t OptionalValue_AlignedBuffer[0x10];
     KillSDMEventSource unknown010;
 };
 
@@ -3651,8 +3651,8 @@ void PlayerCharacter::ShowPipboyLight(bool abShow, bool abSkipEffects)
                 {
                     BGSAddonNode* pAddon = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(pObject2->unknown144);
                     if (pAddon)
-                        pFound = pAddon->unknown0b8;
-                    if (pFound && ((pFound->unknown154 >> 5) & 1))
+                        pFound = pAddon->pLight;
+                    if (pFound && ((pFound->data_flags >> 5) & 1))
                         spFoundNode = (NiNode*)pObject2;
                 }
             }
@@ -3716,13 +3716,13 @@ void PlayerCharacter::ShowPipboyLight(bool abShow, bool abSkipEffects)
                             fGreen = fScale;
                         else if (fGreen < 0.0f)
                             fGreen = 0.0f;
-                        plightObj->unknown150 = (uint32_t)(((unsigned char)(int)fRed | ((unsigned short)(unsigned char)(int)fBlue << 8)) | ((uint32_t)(unsigned char)(int)fGreen << 16));
+                        plightObj->data_color = (uint32_t)(((unsigned char)(int)fRed | ((unsigned short)(unsigned char)(int)fBlue << 8)) | ((uint32_t)(unsigned char)(int)fGreen << 16));
                     }
                     spNiPipboyLight = plightObj->GenDynamic(0, spNode ? (NiAVObject*)spNode : pObject3D, true, true, false, &spPipboyLight, fPipboyLightShadowDepthBias_uValue_str, false);
                     if (spPipboyLight && !Is3rdPersonVisible())
                     {
-                        if (spNiPipboyLight && spNiPipboyLight->unknown028)
-                            spNiPipboyLight->unknown028->DetachChild(spNiPipboyLight);
+                        if (spNiPipboyLight && spNiPipboyLight->m_pkParent)
+                            spNiPipboyLight->m_pkParent->DetachChild(spNiPipboyLight);
                     }
                 }
                 goto effects;
@@ -3733,8 +3733,8 @@ void PlayerCharacter::ShowPipboyLight(bool abShow, bool abSkipEffects)
     {
         if (BSShaderManager_St)
             BSShaderManager_St->RemoveLight(spPipboyLight);
-        if (spNiPipboyLight && spNiPipboyLight->unknown028)
-            spNiPipboyLight->unknown028->DetachChild(spNiPipboyLight);
+        if (spNiPipboyLight && spNiPipboyLight->m_pkParent)
+            spNiPipboyLight->m_pkParent->DetachChild(spNiPipboyLight);
         spPipboyLight = 0;
         spNiPipboyLight = 0;
         goto effects;
@@ -3745,7 +3745,7 @@ effects:
     {
         if (spNode)
         {
-            auto traverseLambda2 = [&](NiAVObject* pObject) { pObject->unknown168(!abShow); };
+            auto traverseLambda2 = [&](NiAVObject* pObject) { pObject->SetAppCulled(!abShow); };
             BSVisit_TraverseScenegraphAVObjects_lambda_06eeb997(spNode.m_pObject, &traverseLambda2);
             if (!PowerArmor::QActorInPowerArmor(*this))
                 ShowHidePipboyFX(false);
@@ -3766,8 +3766,8 @@ effects:
 notify:
     ;
     PipboyLightEvent event;
-    event.unknown000 = spPipboyLight ? true : false;
-    event.unknown001 = true;
+    event.OptionalValue_AlignedBuffer = spPipboyLight ? true : false;
+    event.OptionalValue_hasValue = true;
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent)
         BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent) BSTGlobalEvent::EventSource<PipboyLightEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
     BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent->unknown010.Notify(event);
@@ -3921,10 +3921,10 @@ public:
     const NiMatrix3& GetWorldRotate() const { return m_WorldTransform.m_Rotate; }
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     NiTransform m_LocalTransform;
     NiTransform m_WorldTransform;
 };

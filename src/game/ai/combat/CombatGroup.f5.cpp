@@ -1201,19 +1201,19 @@ public:
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t pParentCell;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -1228,7 +1228,7 @@ public:
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk198;
     uint64_t unk1A0;
     uint64_t unk1A8;
@@ -1236,7 +1236,7 @@ public:
     uint64_t unk1B8;
     uint64_t unk1C0;
     uint64_t unk1C8;
-    uint64_t unk1D0;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk1D8;
     uint64_t unk1E0;
     uint64_t unk1E8;
@@ -1253,7 +1253,7 @@ public:
     uint64_t unk240;
     uint64_t unk248;
     uint64_t unk250;
-    uint64_t unk258;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
@@ -1272,23 +1272,23 @@ public:
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController_pPtr;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCurrentCombatTarget;
 };
@@ -1476,11 +1476,11 @@ public:
     }
 
     BGSWorldLocation location;
-    uint32_t unk18;
+    uint32_t hActor_iBits;
     TYPE eType;
     float fScore;
-    uint32_t unk24;
-    uint32_t unk28;
+    uint32_t fRadius;
+    uint32_t Flags_Flags;
     uint32_t unk2C;
 
 private:
