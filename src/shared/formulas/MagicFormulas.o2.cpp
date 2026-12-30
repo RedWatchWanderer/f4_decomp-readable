@@ -17,6 +17,7 @@
 #include "shared/OwnerStandIn.h"
 #include "Setting.h"
 #include "ActorValueOwner.h"
+#include "types/MagicFormulas.h"
 
 // @f4 0x140665b30
 namespace ns_MagicFormulas_lambda_3917b636_operator_call {
@@ -160,7 +161,7 @@ extern "C" float MagicFormulas_GetMagicEffectCost(float a, int b, int c, float d
 }   // namespace ns_MagicFormulas_GetMagicEffectCost
 
 // @f4 0x140665d50
-namespace ns_MagicFormulas_AdjustMagicSpellCost {
+
 extern "C" float powf(float value, float exponent);
 
 extern float real_3f800000;
@@ -172,7 +173,7 @@ extern float fMagicSkillCostScale_uValue_str;
 extern float fMagicPCSkillCostScale_uValue_str;
 
 
-float MagicFormulas_AdjustMagicSpellCost(ActorValueOwner* node, float value, int count)
+float MagicFormulas::AdjustMagicSpellCost(ActorValueOwner* node, float value, int count)
 {
     int clamped = count > 0 ? count : 0;
     float scaledCount = (float)clamped;
@@ -190,14 +191,14 @@ float MagicFormulas_AdjustMagicSpellCost(ActorValueOwner* node, float value, int
         return (real_3f800000 - probability) * adjustedValue;
     }
 }
-}   // namespace ns_MagicFormulas_AdjustMagicSpellCost
+
 
 // @f4 0x140665df0
-namespace ns_MagicFormulas_GetEnchantmentCharge {
+
 extern "C" float fMagicEnchantmentChargeMult_uValue_str;
 extern "C" float fMagicEnchantmentChargeBase_uValue_str;
 
-float MagicFormulas_GetEnchantmentCharge(float scalar)
+float MagicFormulas::GetEnchantmentCharge(float scalar)
 {
     float multiplier = fMagicEnchantmentChargeMult_uValue_str;
     float offset = fMagicEnchantmentChargeBase_uValue_str;
@@ -206,7 +207,7 @@ float MagicFormulas_GetEnchantmentCharge(float scalar)
 
     return result;
 }
-}   // namespace ns_MagicFormulas_GetEnchantmentCharge
+
 
 // @f4 0x140665e10
 extern float real_3f800000;
@@ -242,18 +243,18 @@ float MagicFormulas_CalcMagickaReturn(int aiWillpower, int aiStuntedMagicka, flo
 }
 
 // @f4 0x140665eb0
-namespace ns_MagicFormulas_GetWortcraftChance {
+
 extern float fWortcraftChanceIntDenom_uValue_str;
 extern float fWortcraftChanceLuckDenom_uValue_str;
 
-float MagicFormulas_GetWortcraftChance(int first, int second, int third)
+float MagicFormulas::GetWortcraftChance(int first, int second, int third)
 {
     float firstValue = (float)first;
     float secondValue = (float)second;
     float thirdValue = (float)third;
     return thirdValue * fWortcraftChanceIntDenom_uValue_str + firstValue + secondValue * fWortcraftChanceLuckDenom_uValue_str;
 }
-}   // namespace ns_MagicFormulas_GetWortcraftChance
+
 
 // @f4 0x140665ef0
 namespace ns_MagicFormulas_GetWortcraftEffectStrength {
@@ -279,11 +280,11 @@ int MagicFormulas_CalcWortcraftDuration(float value)
 }
 
 // @f4 0x140665f60
-namespace ns_MagicFormulas_CalcConstantEffectEnchantmentDrain {
+
 extern "C" float fMagicEnchantmentDrainMult_uValue_str;
 extern "C" float fMagicEnchantmentDrainBase_uValue_str;
 
-float MagicFormulas_CalcConstantEffectEnchantmentDrain(float scalar)
+float MagicFormulas::CalcConstantEffectEnchantmentDrain(float scalar)
 {
     float multiplier = fMagicEnchantmentDrainMult_uValue_str;
     float offset = fMagicEnchantmentDrainBase_uValue_str;
@@ -292,7 +293,7 @@ float MagicFormulas_CalcConstantEffectEnchantmentDrain(float scalar)
 
     return result;
 }
-}   // namespace ns_MagicFormulas_CalcConstantEffectEnchantmentDrain
+
 
 // @f4 0x140665fc0
 extern const float fMagicDiseaseTransferMult_uValue_str;
@@ -427,13 +428,13 @@ int32_t MagicFormulas_GetActorSoulLevel(uint32_t actorLevel, bool grandSoul)
 }   // namespace ns_MagicFormulas_GetActorSoulLevel
 
 // @f4 0x1406661a0
-namespace ns_MagicFormulas_CalcMaxPlayerRunes {
+
 uint64_t BGSEntryPoint_HandleEntryPoint(uint32_t, uint64_t, uint64_t);
 
 extern uint32_t iMaxPlayerRunes_uValue_str;
 extern uint64_t pPlayer_2;
 
-uint32_t MagicFormulas_CalcMaxPlayerRunes()
+uint32_t MagicFormulas::CalcMaxPlayerRunes()
 {
     uint32_t outputValue1;
     const uint32_t value1 = iMaxPlayerRunes_uValue_str;
@@ -443,7 +444,7 @@ uint32_t MagicFormulas_CalcMaxPlayerRunes()
     const uint32_t value5 = outputValue1;
     return value5;
 }
-}   // namespace ns_MagicFormulas_CalcMaxPlayerRunes
+
 
 // @f4 0x1406661f0
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;

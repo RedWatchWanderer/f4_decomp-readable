@@ -927,14 +927,13 @@ OwnedCameraEffectController::OwnedCameraEffectController(BGSArtObject* apArt, bo
 }   // namespace ns_OwnedCameraEffectController_ctor
 
 // @f4 0x140c7d660
-namespace ns_OwnedCameraEffectController_EffectAttachesToCamera {
-class OwnedCameraEffectController;
 
-bool OwnedCameraEffectController_EffectAttachesToCamera(const OwnedCameraEffectController*)
+
+bool OwnedCameraEffectController::EffectAttachesToCamera() const
 {
     return true;
 }
-}   // namespace ns_OwnedCameraEffectController_EffectAttachesToCamera
+
 
 // @f4 0x140c7d670
 
@@ -943,14 +942,13 @@ unsigned int OwnedCameraEffectController_EffectRotatesWithCamera(const OwnedCame
 }
 
 // @f4 0x140c7d680
-namespace ns_OwnedCameraEffectController_GetClearWhenCellIsUnloaded {
-class OwnedCameraEffectController;
 
-bool OwnedCameraEffectController_GetClearWhenCellIsUnloaded(const OwnedCameraEffectController*)
+
+bool OwnedCameraEffectController::GetClearWhenCellIsUnloaded() const
 {
     return true;
 }
-}   // namespace ns_OwnedCameraEffectController_GetClearWhenCellIsUnloaded
+
 
 // @f4 0x140c7d690
 struct CameraEffectSaveBuffer {

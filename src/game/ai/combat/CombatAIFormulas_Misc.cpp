@@ -13,6 +13,7 @@
 #include "shared/ManagedObject.h"
 #include "types/CombatState.h"
 #include "types/CombatController.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123eac0
 namespace ns_CombatAIFormulas_Misc_lambda_3917b636_operator_call {
@@ -79,7 +80,6 @@ struct Slot790Ret {
     uint64_t f00[0x30 / 8];
     unsigned int ui30;
 };
-
 
 
 #define VPAD10(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3(); virtual void v##n##_4(); virtual void v##n##_5(); virtual void v##n##_6(); virtual void v##n##_7(); virtual void v##n##_8(); virtual void v##n##_9()
@@ -168,7 +168,7 @@ float CombatAIFormulas_CalcPathRefLocationUpdateTime(void* self)
 }   // namespace ns_CombatAIFormulas_CalcPathRefLocationUpdateTime
 
 // @f4 0x14123f0e0
-namespace ns_CombatAIFormulas_CalcAvoidThreatChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -177,14 +177,14 @@ extern float fCombatAvoidThreatChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x44 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatAvoidThreatChanceMin_uValue_str and fCombatAvoidThreatChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcAvoidThreatChance(Actor* object)
+float CombatAIFormulas::CalcAvoidThreatChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x44), fCombatAvoidThreatChanceMin_uValue_str, fCombatAvoidThreatChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcAvoidThreatChance
+
 
 // @f4 0x14123f110
-namespace ns_CombatAIFormulas_CalcDodgeChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -193,14 +193,14 @@ extern float fCombatDodgeChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x48 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatDodgeChanceMin_uValue_str and fCombatDodgeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcDodgeChance(Actor* object)
+float CombatAIFormulas::CalcDodgeChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x48), fCombatDodgeChanceMin_uValue_str, fCombatDodgeChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcDodgeChance
+
 
 // @f4 0x14123f140
-namespace ns_CombatAIFormulas_CalcEvadeChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -209,11 +209,11 @@ extern float fCombatEvadeChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x4C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatEvadeChanceMin_uValue_str and fCombatEvadeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcEvadeChance(Actor* object)
+float CombatAIFormulas::CalcEvadeChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x4C), fCombatEvadeChanceMin_uValue_str, fCombatEvadeChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcEvadeChance
+
 
 // @f4 0x14123f170
 namespace ns_CombatAIFormulas_CalcSearchStartWaitTime {

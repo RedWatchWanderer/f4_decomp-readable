@@ -6,6 +6,7 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123df20
 namespace ns_CombatAIFormulas_Melee_lambda_3917b636_operator_call {
@@ -268,7 +269,7 @@ float CombatAIFormulas::CalcMeleeRetargetAttackChance(Actor* apActor) {
 }   // namespace ns_CombatAIFormulas_CalcMeleeRetargetAttackChance
 
 // @f4 0x14123e340
-namespace ns_CombatAIFormulas_CalcSpecialAttackChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -277,11 +278,11 @@ extern float fCombatSpecialAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x6C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatSpecialAttackChanceMin_uValue_str and fCombatSpecialAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcSpecialAttackChance(Actor* object)
+float CombatAIFormulas::CalcSpecialAttackChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x6C), fCombatSpecialAttackChanceMin_uValue_str, fCombatSpecialAttackChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcSpecialAttackChance
+
 
 // @f4 0x14123e3f0
 namespace ns_CombatAIFormulas_CalcBlockThreatChance {
@@ -413,7 +414,7 @@ float Actor::CombatAIFormulas_CalcOffensiveBashChance(void* a_target)
 }   // namespace ns_CombatAIFormulas_CalcOffensiveBashChance
 
 // @f4 0x14123e6c0
-namespace ns_CombatAIFormulas_CalcBashChanceMult {
+
 struct Result
 {
     uint8_t unk00[0x5c];
@@ -439,7 +440,7 @@ bool Actor_IsAttacking(Actor* subject, int value);
 bool Actor_GetBlocking(Actor* subject);
 bool CombatUtilities_IsTargetWithinStrikeAngle(Actor* subject, void* first, int mode, float scale, void* unused, bool flag);
 
-float CombatAIFormulas_CalcBashChanceMult(Actor* first, Actor* second)
+float CombatAIFormulas::CalcBashChanceMult(Actor* first, Actor* second)
 {
     Result* result = Actor_GetCombatStyle(first, second);
     float value = result->unk5c;
@@ -456,7 +457,7 @@ float CombatAIFormulas_CalcBashChanceMult(Actor* first, Actor* second)
 
     return value;
 }
-}   // namespace ns_CombatAIFormulas_CalcBashChanceMult
+
 
 // @f4 0x14123e810
 namespace ns_CombatAIFormulas_Melee_lambda_184be67c_operator_call {

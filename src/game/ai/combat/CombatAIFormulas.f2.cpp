@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatAIFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123ba50
 // Maps value from [inMin, inMax] onto [outMin, outMax], clamping to the output range.
@@ -17,7 +18,7 @@ float MapRangeClamped(float value, float inMin, float inMax, float outMin, float
 // @f4 0x14123bad0
 extern float real_3f800000;
 
-float CombatAIFormulas_Interpolate_4(float value, float lowBound, float midBound, float highBound,
+float CombatAIFormulas::Interpolate(float value, float lowBound, float midBound, float highBound,
                     float lowResult, float midResult, float highResult)
 {
     float factor;

@@ -24,6 +24,7 @@
 #include "TESForm.h"
 #include "types/TESFullName.h"
 #include "types/TESTexture.h"
+#include "ActorValue.h"
 
 // @f4 0x14069af40
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -169,7 +170,7 @@ ActorValue* ActorValue_ctor(ActorValue* self)
 }   // namespace ns_ActorValue_ctor
 
 // @f4 0x14069b1b0
-namespace ns_ActorValue_InitializeActorValues {
+
 struct Form {
     uint8_t pad[0x16c];
     uint32_t flags;
@@ -184,7 +185,7 @@ uint32_t TESDataHandler_GetSizeOfFormList(Manager* mgr, uint8_t type);
 Form* TESDataHandler_GetFormOfTypeAtIndex(Manager* mgr, uint8_t type, uint32_t index);
 void TESForm_InitItem(Form* form);
 
-void ActorValue_InitializeActorValues()
+void ActorValue::InitializeActorValues()
 {
     uint32_t count = TESDataHandler_GetSizeOfFormList(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62);
     for (uint32_t i = 0; i < count; ++i) {
@@ -193,10 +194,10 @@ void ActorValue_InitializeActorValues()
             TESForm_InitItem(form);
     }
 }
-}   // namespace ns_ActorValue_InitializeActorValues
+
 
 // @f4 0x14069b220
-namespace ns_ActorValue_AddHardcodedActorValuesToDataHandler {
+
 // ActorValue_AddHardcodedActorValuesToDataHandler
 struct Manager;
 extern Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -221,7 +222,7 @@ struct Registry {
 Registry* BSTSingletonImplicit_ActorValue_QInstance();
 void TESDataHandler_AddFormToDataHandler(Manager* manager, Item* item);
 
-void ActorValue_AddHardcodedActorValuesToDataHandler()
+void ActorValue::AddHardcodedActorValuesToDataHandler()
 {
     ItemArray& items = BSTSingletonImplicit_ActorValue_QInstance()->items;
     Item** it = items.begin();
@@ -229,7 +230,7 @@ void ActorValue_AddHardcodedActorValuesToDataHandler()
     for (; it != last; ++it)
         TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, *it);
 }
-}   // namespace ns_ActorValue_AddHardcodedActorValuesToDataHandler
+
 
 // @f4 0x14069b280
 namespace ns_ActorValue_FromFullCacheIndex {

@@ -40,6 +40,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiAVObjectPalette.h"
 #include "types/NiInterpolator.h"
+#include "types/NiControllerManager.h"
 
 // @f4 0x141c0c090
 namespace ns_NiControllerManager_CreateClone {
@@ -2728,9 +2729,6 @@ public:
 };
 
 
-
-
-
 template <class T>
 class NiTPrimitiveSet
 {
@@ -2806,14 +2804,12 @@ bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object
 }   // namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString
 
 // @f4 0x141c0ed00
-namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence {
-class NiControllerManager;
 
 
 void* NiControllerManager_CreateTempBlendSequence(void*, NiControllerSequence*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
 bool NiControllerSequence_StartBlend(void*, NiControllerSequence*, float, float, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
 
-bool NiControllerManager_BlendFromPose(NiControllerManager* object, NiControllerSequence* object2, float amount, float scale, int value, NiControllerSequence* entry)
+bool NiControllerManager::BlendFromPose(NiControllerSequence* object2, float amount, float scale, int value, NiControllerSequence* entry)
 {
     bool flag;
     void* node;
@@ -2822,11 +2818,11 @@ bool NiControllerManager_BlendFromPose(NiControllerManager* object, NiController
     {
         return false;
     }
-    node = NiControllerManager_CreateTempBlendSequence(object, object2, entry);
+    node = NiControllerManager_CreateTempBlendSequence(this, object2, entry);
     flag = NiControllerSequence_StartBlend(node, object2, scale, amount, value, 1.0, 1.0, NULL);
     return flag;
 }
-}   // namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence
+
 
 // @f4 0x141c0ed90
 uint64_t BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);

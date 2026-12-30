@@ -34,6 +34,7 @@
 #include "NiAVObject.h"
 #include "types/NiRTTI.h"
 #include "types/BSLightingShaderProperty.h"
+#include "types/BSShaderManager.h"
 
 // @f4 0x1427d4dd0
 namespace ns_BSShaderManager_GetShader {
@@ -47,7 +48,7 @@ void* BSShaderManager_GetShader(int32_t index)
 }   // namespace ns_BSShaderManager_GetShader
 
 // @f4 0x1427d4df0
-namespace ns_BSShaderManager_Free {
+
 struct Object;
 struct Object2;
 struct Object3;
@@ -113,7 +114,7 @@ void* BSDFDecals_Compute_KillSDM();
 void* BSSkinnedDecalCompute_KillSDM();
 void* BSMeshCombinerComputeShader_KillSDM();
 
-void BSShaderManager_Free(bool apArg1)
+void BSShaderManager::Free(bool apArg1)
 {
     unsigned char tmp[256];
     if (apArg1 != 0)
@@ -199,7 +200,7 @@ void BSShaderManager_Free(bool apArg1)
         BSShaderManager_DismembermentTextureArray_iSize = 0;
     }
 }
-}   // namespace ns_BSShaderManager_Free
+
 
 // @f4 0x1427d5c60
 namespace ns_BSShaderManager_Reinitialize {
@@ -249,7 +250,7 @@ void BSShaderManager_Reinitialize()
 }   // namespace ns_BSShaderManager_Reinitialize
 
 // @f4 0x1427d5d40
-namespace ns_BSShaderManager_RegisterStreamables {
+
 // Reference: FO3 stream loader registration; target strings and factory addresses checked in private image.
 struct Object;
 typedef Object* (*Loader)();
@@ -276,7 +277,7 @@ Object* CreateNS_BSMeshLODTriShape_Create();
 Object* CreateNS_BSPackedCombinedGeomDataExtra_Create();
 Object* CreateNS_BSEyeCenterExtraData_Create();
 Object* CreateNS_BSPackedCombinedSharedGeomDataExtra_Create();
-void BSShaderManager_RegisterStreamables(){
+void BSShaderManager::RegisterStreamables(){
     NiStream_RegisterLoader("BSLightingShaderProperty",BSLightingShaderProperty_CreateObject);
     NiStream_RegisterLoader("BSWaterShaderProperty",CreateNS_BSWaterShaderProperty_Create);
     NiStream_RegisterLoader("BSEffectShaderProperty",BSEffectShaderProperty_CreateObject);
@@ -300,11 +301,10 @@ void BSShaderManager_RegisterStreamables(){
     NiStream_RegisterLoader("BSEyeCenterExtraData",CreateNS_BSEyeCenterExtraData_Create);
     NiStream_RegisterLoader("BSPackedCombinedSharedGeomDataExtra",CreateNS_BSPackedCombinedSharedGeomDataExtra_Create);
 }
-}   // namespace ns_BSShaderManager_RegisterStreamables
+
 
 // @f4 0x1427d5ef0
 namespace ns_BSShaderManager_State_ctor {
-
 
 
 // BSShaderManager::State (src: PDB 1.10.155)
@@ -541,18 +541,18 @@ void BSShaderManager_State_dtor(uint64_t self)
 }   // namespace ns_BSShaderManager_State_dtor
 
 // @f4 0x1427d6100
-namespace ns_BSShaderManager_SetInterior {
+
 extern uint8_t BSShaderManager_St_bInterior;
 extern float BSShadowLight_fFadeDistance;
 extern float BSShadowLight_fFadeDistanceSquared;
 
-void BSShaderManager_SetInterior(bool value)
+void BSShaderManager::SetInterior(bool value)
 {
     BSShaderManager_St_bInterior = value;
     BSShadowLight_fFadeDistance = 200000.0f;
     BSShadowLight_fFadeDistanceSquared = 40000000000.0f;
 }
-}   // namespace ns_BSShaderManager_SetInterior
+
 
 // @f4 0x1427d6130
 namespace ns_BSShaderManager_SetEmittanceRecurse {
@@ -586,16 +586,16 @@ extern "C" void BSShaderManager_SetExternalEmittanceRecurse(NiAVObject* apObject
 }   // namespace ns_BSShaderManager_SetExternalEmittanceRecurse
 
 // @f4 0x1427d6190
-namespace ns_BSShaderManager_SetShadowSceneNode {
+
 class ShadowSceneNode;
 extern void* BSShaderManager_St[];
 
 // Stores value in slot index of the global table at 0x146721b70.
-void BSShaderManager_SetShadowSceneNode(int32_t index, ShadowSceneNode* value)
+void BSShaderManager::SetShadowSceneNode(int32_t index, ShadowSceneNode* value)
 {
     BSShaderManager_St[index] = value;
 }
-}   // namespace ns_BSShaderManager_SetShadowSceneNode
+
 
 // @f4 0x1427d61b0
 namespace ns_BSShaderManager_SetFogProperty {
@@ -622,21 +622,21 @@ void* BSShaderManager_GetFogProperty(int32_t index)
 }   // namespace ns_BSShaderManager_GetFogProperty
 
 // @f4 0x1427d6390
-namespace ns_BSShaderManager_ReloadTexture {
+
 int32_t BSTextureDB_Reload(const char* text);
 
 // True for an empty or missing text, or one BSTextureDB_Reload does not classify as 3.
-bool BSShaderManager_ReloadTexture(const char* text)
+bool BSShaderManager::ReloadTexture(const char* text)
 {
     if (text && *text) {
         return BSTextureDB_Reload(text) != 3;
     }
     return true;
 }
-}   // namespace ns_BSShaderManager_ReloadTexture
+
 
 // @f4 0x1427d63c0
-namespace ns_BSShaderManager_SetRenderMode {
+
 extern uint32_t BSShaderManager_usRenderMode;
 extern void* BSShaderAccumulator_pRegisterObjectFunc[];
 extern void* BSShaderAccumulator_pFinishAccumulatingFunc[];
@@ -644,7 +644,7 @@ extern void* BSShaderAccumulator_RegisterObjectCurrent;
 extern void* BSShaderAccumulator_FinishAccumulatingCurrent;
 
 // Selects entry index of both tables (entry 0 when it is empty) as the current pair.
-void BSShaderManager_SetRenderMode(uint32_t index)
+void BSShaderManager::SetRenderMode(uint32_t index)
 {
     BSShaderManager_usRenderMode = index;
     void* first = BSShaderAccumulator_pRegisterObjectFunc[index];
@@ -658,7 +658,7 @@ void BSShaderManager_SetRenderMode(uint32_t index)
     }
     BSShaderAccumulator_FinishAccumulatingCurrent = second;
 }
-}   // namespace ns_BSShaderManager_SetRenderMode
+
 
 // @f4 0x1427d6420
 namespace ns_BSShaderManager_SetFlatAmbientColor {
@@ -1012,12 +1012,12 @@ void BSShaderManager_GetLocalDirectionalAmbientColors(AxisLine* lines, bool cach
 }   // namespace ns_BSShaderManager_GetLocalDirectionalAmbientColors
 
 // @f4 0x1427d6e30
-namespace ns_BSShaderManager_UpdateSLIMode {
+
 // Does nothing (an empty override or callback).
-void BSShaderManager_UpdateSLIMode()
+void BSShaderManager::UpdateSLIMode()
 {
 }
-}   // namespace ns_BSShaderManager_UpdateSLIMode
+
 
 // @f4 0x1427d6e40
 namespace ns_BSShaderManager_ReloadShaders_bool {
@@ -1155,15 +1155,15 @@ void* BSShaderManager_GetCurrentAccumulator()
 }   // namespace ns_BSShaderManager_GetCurrentAccumulator
 
 // @f4 0x1427d7000
-namespace ns_BSShaderManager_SetCurrentAccumulator {
+
 class BSShaderAccumulator;
 extern void* BSShaderManager_pCurrentShaderAccumulator;
 
-void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulator* rcx)
+void BSShaderManager::SetCurrentAccumulator(BSShaderAccumulator* rcx)
 {
     BSShaderManager_pCurrentShaderAccumulator = rcx;
 }
-}   // namespace ns_BSShaderManager_SetCurrentAccumulator
+
 
 // @f4 0x1427d7010
 namespace ns_BSShaderManager_RecursiveSetForcedDarkness {
@@ -1228,15 +1228,15 @@ void BSShaderManager_RecursiveSetForcedDarkness(Parent* parent, float value)
 }   // namespace ns_BSShaderManager_RecursiveSetForcedDarkness
 
 // @f4 0x1427d70d0
-namespace ns_BSShaderManager_ClearAllShaderPassStages {
+
 // Does nothing (an empty override or callback).
-void BSShaderManager_ClearAllShaderPassStages()
+void BSShaderManager::ClearAllShaderPassStages()
 {
 }
-}   // namespace ns_BSShaderManager_ClearAllShaderPassStages
+
 
 // @f4 0x1427d70e0
-namespace ns_BSShaderManager_SetFOV {
+
 extern float real_3c8efa2e;  // degrees to radians
 extern float real_3f278d36;  // reference half angle, radians
 extern float BSParticleShader_fFOVAdjust;  // field-of-view scale
@@ -1247,11 +1247,11 @@ inline float TangentOf(float angle) {
 }
 
 // Sets the field-of-view scale: tan of half the new angle relative to the reference half angle.
-void BSShaderManager_SetFOV(float fieldOfView) {
+void BSShaderManager::SetFOV(float fieldOfView) {
     float halfAngle = fieldOfView * 0.5f * real_3c8efa2e;
     BSParticleShader_fFOVAdjust = TangentOf(halfAngle) / TangentOf(real_3f278d36);
 }
-}   // namespace ns_BSShaderManager_SetFOV
+
 
 // @f4 0x1427d7270
 namespace ns_BSShaderManager_AddToMapForInstancing {
@@ -2746,7 +2746,6 @@ namespace BSVisit
         BSVC_STOP = 1
     };
 }
-
 
 
 class BSShaderProperty

@@ -93,6 +93,8 @@
 #include "types/BGSNumericIDIndex.h"
 #include "types/BGSSaveLoadFormInfo.h"
 #include "types/BGSSaveLoadFormHeader.h"
+#include "types/ExtraLinkedRef.h"
+#include "types/ExtraFactionChanges.h"
 
 // @f4 0x1400b7040
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -4033,19 +4035,19 @@ void ExtraLinkedRef::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
 }   // namespace ns_ExtraLinkedRef_LoadGame
 
 // @f4 0x1400ba410
-namespace ns_ExtraLinkedRef_IsTransientLinkedRefKeyword {
+
 class BGSKeyword;
 extern void* WorkshopStackedItemParentObject_pForm;
 extern void* WorkshopAcousticSpaceKeyword_DO_pForm;
 
-bool ExtraLinkedRef_IsTransientLinkedRefKeyword(const BGSKeyword* p) {
+bool ExtraLinkedRef::IsTransientLinkedRefKeyword(const BGSKeyword* p) {
     void* a = WorkshopStackedItemParentObject_pForm;
     void* b = WorkshopAcousticSpaceKeyword_DO_pForm;
     if ((a && p == a) || (b && p == b))
         return true;
     return false;
 }
-}   // namespace ns_ExtraLinkedRef_IsTransientLinkedRefKeyword
+
 
 // @f4 0x1400ba440
 extern "C" {
@@ -6956,8 +6958,8 @@ ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraDataObjects_2(ExtraFactionCha
 }   // namespace ns_ExtraFactionChanges_ctor_ExtraDataObjects_2
 
 // @f4 0x1400bd4f0
-namespace ns_ExtraFactionChanges_ExpelFromFaction {
-class ExtraFactionChanges;
+
+
 class TESFaction;
 extern __declspec(thread) unsigned int etMemContextS;
 void ExtraFactionChanges_AddToFaction(void* heap, void* block, unsigned int flags) throw();
@@ -6966,13 +6968,13 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = saved; }
     unsigned int saved;
 };
-void ExtraFactionChanges_ExpelFromFaction(ExtraFactionChanges* heap, TESFaction* block)
+void ExtraFactionChanges::ExpelFromFaction(TESFaction* block)
 {
     ContextScope scope(0x5e);
     if (block)
-        ExtraFactionChanges_AddToFaction(heap, block, -1);
+        ExtraFactionChanges_AddToFaction(this, block, -1);
 }
-}   // namespace ns_ExtraFactionChanges_ExpelFromFaction
+
 
 // @f4 0x1400bd5e0
 namespace ns_ExtraFactionChanges_SetFactionRank {
@@ -10327,8 +10329,6 @@ namespace ns_ExtraTextDisplayData_SaveGame {
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
 
-
-
 // src: PDB 1.10.155 (class and base)
 class TESQuest : public BGSStoryManagerTreeForm
 {
@@ -10370,9 +10370,6 @@ public:
     BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(!size ? 0 : static_cast<const T*>(this->data)); }
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(!size ? 0 : static_cast<const T*>(this->data) + size); }
 };
-
-
-
 
 
 // src: PDB 1.10.155 (base, the virtual destructor, SaveFormID, SaveString, SaveVariableSizedValue, ExpandBuffer and

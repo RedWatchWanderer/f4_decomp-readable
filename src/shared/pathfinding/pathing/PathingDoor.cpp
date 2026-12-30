@@ -54,16 +54,16 @@ void PathingDoor_dtor(PathingDoor* apThis)
 }   // namespace ns_PathingDoor_dtor
 
 // @f4 0x140777a40
-namespace ns_PathingDoor_GetClassType {
+
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
 
-uint32_t PathingDoor_GetClassType()
+uint32_t PathingDoor::GetClassType()
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "PathingDoor", 0, 0);
     return hash;
 }
-}   // namespace ns_PathingDoor_GetClassType
+
 
 // @f4 0x140777a70
 namespace ns_PathingDoor_GetType {

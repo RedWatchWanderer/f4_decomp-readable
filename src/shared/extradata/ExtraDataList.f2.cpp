@@ -366,7 +366,6 @@ extern float ExtraLightDataStruct_fDefaultSpotNearClip;
 extern float ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
 
 
-
 struct BSAutoWriteLock
 {
     BSReadWriteLock* pLock;
@@ -1144,7 +1143,6 @@ struct ExtraProjectedDecalData : BSExtraData {
 };
 
 
-
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
     BSExtraData* GetByType(unsigned char type);
@@ -1244,7 +1242,7 @@ extern float real_3f800000;
 bool BGSAwakeSoundData::IsDefault() { return hSound_iSoundID == -1 && real_3f800000 == fVolume && eState == 0; }
 
 // @f4 0x1400b3300
-namespace ns_ExtraLightData_IsDefault {
+
 extern float ExtraLightDataStruct_fDefaultShadowDepthBias;
 extern float ExtraLightDataStruct_fDefaultFOV;
 extern float ExtraLightDataStruct_fDefaultFade;
@@ -1253,18 +1251,17 @@ extern float ExtraLightDataStruct_fDefaultSpotNearClip;
 extern float ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
 
 
-
 // src: PDB 1.10.155 - ExtraLightData::IsDefault
-bool ExtraLightData_IsDefault(ExtraLightData* p)
+bool ExtraLightData::IsDefault() const
 {
-	return ExtraLightDataStruct_fDefaultFOV == p->Data.fFOV
-	    && ExtraLightDataStruct_fDefaultFade == p->Data.fFade
-	    && ExtraLightDataStruct_fDefaultEndDistanceCap == p->Data.fEndDistanceCap
-	    && ExtraLightDataStruct_fDefaultShadowDepthBias == p->Data.fShadowDepthBias
-	    && ExtraLightDataStruct_fDefaultSpotNearClip == p->Data.fSpotNearClip
-	    && ExtraLightDataStruct_fDefaultVolumetricLightIntensity == p->Data.fVolumetricLightIntensity;
+	return ExtraLightDataStruct_fDefaultFOV == Data.fFOV
+	    && ExtraLightDataStruct_fDefaultFade == Data.fFade
+	    && ExtraLightDataStruct_fDefaultEndDistanceCap == Data.fEndDistanceCap
+	    && ExtraLightDataStruct_fDefaultShadowDepthBias == Data.fShadowDepthBias
+	    && ExtraLightDataStruct_fDefaultSpotNearClip == Data.fSpotNearClip
+	    && ExtraLightDataStruct_fDefaultVolumetricLightIntensity == Data.fVolumetricLightIntensity;
 }
-}   // namespace ns_ExtraLightData_IsDefault
+
 
 // @f4 0x1400b3360
 namespace ns_ExtraLightDataStruct_IsDefault {

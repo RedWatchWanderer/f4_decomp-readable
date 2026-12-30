@@ -2659,10 +2659,10 @@ bool TESObjectREFR_SetDialoguewithPlayer(TESObjectREFR* reference, bool setTarge
 }   // namespace ns_TESObjectREFR_SetDialoguewithPlayer
 
 // @f4 0x1403ef240
-namespace ns_TESObjectREFR_Speak {
+
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class TESObjectREFR;
+
 class TESTopic;
 class BGSSoundOutput;
 
@@ -2676,11 +2676,11 @@ struct SpeakData {
 
 void TESObjectREFR_VoiceSoundFunction(TESObjectREFR* object, const SpeakData& data, TESTopic* topic, uint32_t flags, BGSSoundOutput* soundOutput, void* context);
 
-void TESObjectREFR_Speak(TESObjectREFR* object, TESTopic* topic, BGSSoundOutput* soundOutput)
+void TESObjectREFR::Speak(TESTopic* topic, BGSSoundOutput* soundOutput)
 {
-    TESObjectREFR_VoiceSoundFunction(object, SpeakData(), topic, 0, soundOutput, 0);
+    TESObjectREFR_VoiceSoundFunction(this, SpeakData(), topic, 0, soundOutput, 0);
 }
-}   // namespace ns_TESObjectREFR_Speak
+
 
 // @f4 0x1403ef280
 namespace ns_TESObjectREFR_DamageObject {
@@ -9484,8 +9484,8 @@ void TESObjectREFR_AddAliasInventory(void* apArg1)
 }
 
 // @f4 0x1403f7930
-namespace ns_TESObjectREFR_HasAlias {
-class TESObjectREFR;
+
+
 extern "C" {
     struct ExtraData;
     struct ExtraDataList;
@@ -9493,7 +9493,7 @@ extern "C" {
     ExtraData* ExtraDataList_GetExtraAliasInstanceArray(const ExtraDataList* param_list);
 }
 
-bool TESObjectREFR_HasAlias(const TESObjectREFR* param_rcx)
+bool TESObjectREFR::HasAlias() const
 {
     struct UnkStruct {
         uint64_t unk_field_1;
@@ -9531,10 +9531,10 @@ bool TESObjectREFR_HasAlias(const TESObjectREFR* param_rcx)
         ExtraDataList* extraDataList;
     };
 
-    UnkStruct* self = (UnkStruct*)param_rcx;
+    UnkStruct* self = (UnkStruct*)this;
     return ExtraDataList_GetExtraAliasInstanceArray(self->extraDataList) != nullptr;
 }
-}   // namespace ns_TESObjectREFR_HasAlias
+
 
 // @f4 0x1403f7960
 namespace ns_TESObjectREFR_ForEachAlias {

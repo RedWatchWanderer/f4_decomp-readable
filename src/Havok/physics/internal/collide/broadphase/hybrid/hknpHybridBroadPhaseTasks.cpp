@@ -73,8 +73,6 @@ HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
 }
 
 
-
-
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -91,10 +89,6 @@ struct hkIsPodType<hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> > { typedef hkTyp
 
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-
-
-
-
 
 
 class hknpHybridBroadPhaseTaskContext;
@@ -324,8 +318,8 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
 }   // namespace ns_hknpHBPUpdateDirtyBodiesTask_process
 
 // @f4 0x14191b6a0
-namespace ns_hknpHBPUpdateTreeTask_process {
-class hknpHBPUpdateTreeTask;
+
+
 struct Object;
 struct Object2;
 
@@ -355,7 +349,7 @@ extern void* (*imp_TlsGetValue)(int);
 void hknpHybridBroadPhase_updateVolatileTree(void*, void*, int64_t);
 void hknpHybridBroadPhase_updateNonVolatileTree(void*, void*, int64_t, int);
 
-void hknpHBPUpdateTreeTask_process(hknpHBPUpdateTreeTask* apArg1)
+void hknpHBPUpdateTreeTask::process()
 {
     void* tls1 = imp_TlsGetValue(hkThreadNumber);
     Object* result2 = (Object*)imp_TlsGetValue(hkMonitorStream_m_instance);
@@ -385,8 +379,8 @@ void hknpHBPUpdateTreeTask_process(hknpHBPUpdateTreeTask* apArg1)
         cur->m8 = (int)__rdtsc();
         result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
     }
-    void* tree = *(void* *)&((fields::hknpHBPUpdateTreeTask *)apArg1)->m_context;
-    int32_t index = ((fields::hknpHBPUpdateTreeTask *)apArg1)->m_treeIndex;
+    void* tree = *(void* *)&((fields::hknpHBPUpdateTreeTask *)this)->m_context;
+    int32_t index = ((fields::hknpHBPUpdateTreeTask *)this)->m_treeIndex;
     uint8_t* table = *(uint8_t**)((uint8_t*)tree + 8);
     void* body = *(void**)(table + index * 8 + 0x10);
     if (*(int*)((uint8_t*)body + 0x28) > 0)
@@ -429,7 +423,7 @@ void hknpHBPUpdateTreeTask_process(hknpHBPUpdateTreeTask* apArg1)
         }
     }
 }
-}   // namespace ns_hknpHBPUpdateTreeTask_process
+
 
 // @f4 0x14191b820
 namespace ns_hknpHBPTreeVsTreeTask_process {

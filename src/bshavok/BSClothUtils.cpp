@@ -49,18 +49,13 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
 #include "types/BSShaderProperty.h"
+#include "types/hclInstantiationUtil.h"
 
 // @f4 0x141daae30
 namespace ns_BSClothUtils_CreateClothFor3d {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
 extern BSFixedString BSClothExtraData_ExtraDataStr; // cloth extra-data name
-
-
-
-
-
-
 
 
 // Visitor state handed to the cloth bone-update walk.
@@ -3712,7 +3707,6 @@ inline void destruct(T* t, int n)
 }
 
 
-
 // Which transforms of a transform set a cloth instance reads or writes.
 class hclTransformSetUsage {
 public:
@@ -3748,11 +3742,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -3776,11 +3766,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -3839,11 +3825,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -3867,11 +3849,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -3895,11 +3873,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -4112,11 +4086,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 extern void BSClothUtils_BSTransformSet_dtor(hkReferencedObject* self);   // the class's destructor, out of line
@@ -4147,11 +4117,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 extern void BSClothUtils_BSTriShapeBuffer_dtor(hkReferencedObject* self);   // the class's destructor, out of line
@@ -4272,11 +4238,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 extern void hclTransformSet_dtor(hkReferencedObject* self);   // the class's destructor, out of line
@@ -4418,8 +4380,6 @@ namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-
 
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
@@ -4813,7 +4773,6 @@ template void hkArrayBase<hkMatrix4f>::_setSize(hkMemoryAllocator& alloc, int n,
 namespace ns_hkArrayBase_hkQsTransformf_setSize_BSClothUtils {
 // hkArrayBase<hkQsTransformf>::_setSize: grows the storage (doubling) when needed and fills new slots with a copy.
 // src: symbol map (?_setSize@?$hkArrayBase@VhkQsTransformf@@@@QEAAXAEAVhkMemoryAllocator@@HAEBVhkQsTransformf@@@Z)
-
 
 
 class hkArrayUtil
@@ -5370,13 +5329,11 @@ namespace ns_BSClothUtils_BSTriShapeBuffer_notifyBeginAccess {
 extern const __m128 g_vectorfConstants_35_m128_f32_0;
 
 
-
 struct hclBufferUsage
 {
     unsigned char m_perComponentFlags[4];
     bool m_trianglesRead;
 };
-
 
 
 hkQsTransformf& NI2HKNS(hkQsTransformf& out, const NiTransform& in);
@@ -5672,24 +5629,22 @@ Arg1* hclBuffer_notifyInactive(void*, Arg1* apArg1)
 }   // namespace ns_hclBuffer_notifyInactive
 
 // @f4 0x141db4520
-namespace ns_hclInstantiationUtil_postInstantiate {
-class hclInstantiationUtil;
+
 
 // src: RTTI (slot 9 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void hclInstantiationUtil_postInstantiate(hclInstantiationUtil* object)
+void hclInstantiationUtil::postInstantiate()
 {
 }
-}   // namespace ns_hclInstantiationUtil_postInstantiate
+
 
 // @f4 0x141db4530
-namespace ns_hclInstantiationUtil_preInstantiate {
-class hclInstantiationUtil;
+
 
 // src: RTTI (slot 8 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void hclInstantiationUtil_preInstantiate(hclInstantiationUtil* object)
+void hclInstantiationUtil::preInstantiate()
 {
 }
-}   // namespace ns_hclInstantiationUtil_preInstantiate
+
 
 // @f4 0x141db4540
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_pushBack {
@@ -5743,7 +5698,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // hkArrayUtil::_reserve: grows an array's block to the requested capacity.
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-
 
 
 template <class T, class Allocator>
@@ -5869,8 +5823,6 @@ public:
 };
 
 
-
-
 struct hkContainerHeapAllocator
 {
     struct Allocator : public hkMemoryAllocator
@@ -5904,8 +5856,6 @@ template void hkArray<hkMatrix4f, hkContainerHeapAllocator>::setSize(int n, hkMa
 
 // @f4 0x141db47c0
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_setSize_BSClothUtils {
-
-
 
 
 class hkMemoryAllocator;

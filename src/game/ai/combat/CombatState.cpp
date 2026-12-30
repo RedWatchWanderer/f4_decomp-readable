@@ -27,6 +27,7 @@
 #include "types/CombatUnreachableTarget.h"
 #include "types/DoorTeleportData.h"
 #include "types/UnreachableLocation.h"
+#include "types/CombatState.h"
 
 // @f4 0x14108c3d0
 namespace ns_CombatState_lambda_3917b636_operator_call {
@@ -86,18 +87,18 @@ void UnreachableLocation_SaveGame(void* apArg1, void* apArg2)
 }   // namespace ns_UnreachableLocation_SaveGame
 
 // @f4 0x14108c520
-namespace ns_UnreachableLocation_LoadGame {
+
 class BGSLoadFormBuffer;
-class UnreachableLocation;
+
 void BGSWorldLocation_LoadGame(void*, void*);
 void AITimeStamp_LoadGame(void*, void*);
 
-void UnreachableLocation_LoadGame(UnreachableLocation* apArg1, BGSLoadFormBuffer* apArg2)
+void UnreachableLocation::LoadGame(BGSLoadFormBuffer* apArg2)
 {
-    BGSWorldLocation_LoadGame(apArg1, apArg2);
-    AITimeStamp_LoadGame((uint8_t*)apArg1 + 0x18, apArg2);
+    BGSWorldLocation_LoadGame(this, apArg2);
+    AITimeStamp_LoadGame((uint8_t*)this + 0x18, apArg2);
 }
-}   // namespace ns_UnreachableLocation_LoadGame
+
 
 // @f4 0x14108c630
 namespace ns_CombatUnreachableTarget_LoadGame {
@@ -640,7 +641,6 @@ public:
 
     Handle handle;
 };
-
 
 
 // src: reasoned name for the primary base preceding the handle reference base
@@ -1900,9 +1900,9 @@ uint64_t CombatState_GetUnreachableTargetLocation()
 }   // namespace ns_CombatState_GetUnreachableTargetLocation
 
 // @f4 0x14108e980
-namespace ns_CombatState_GetUnreachableTargetTime {
+
 class Actor;
-class CombatState;
+
 // The result holding the value at +0x24.  src: reasoned name
 struct Result
 {
@@ -1919,7 +1919,7 @@ extern "C" float AITimer_fTimer;
 extern "C" float real_ff7fffff;
 
 // Subtracts the looked-up value from the base.  src: reasoned name
-float CombatState_GetUnreachableTargetTime(const CombatState* unused1, Actor* unused2)
+float CombatState::GetUnreachableTargetTime(Actor* unused2) const
 {
     Result* r = CombatState_GetUnreachableTarget();
     if (r != NULL)
@@ -1930,7 +1930,7 @@ float CombatState_GetUnreachableTargetTime(const CombatState* unused1, Actor* un
     }
     return real_ff7fffff;
 }
-}   // namespace ns_CombatState_GetUnreachableTargetTime
+
 
 // @f4 0x14108ec60
 namespace ns_CombatState_SaveGame {
@@ -3138,7 +3138,6 @@ class CombatThreat : public NiRefObject {
 };
 
 
-
 // BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>
 struct NiPointerCombatThreatArray : BSScrapArrayAllocator, BSTArrayBase {
     void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
@@ -3341,8 +3340,6 @@ Holder* NiPointer_CombatThreat_scalar_deleting_dtor(Holder* holder, uint32_t fla
 // @f4 0x141091040
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
-
-
 
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
@@ -3834,7 +3831,6 @@ namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
 
 
 // src: PC_PDB_2019 (class name)

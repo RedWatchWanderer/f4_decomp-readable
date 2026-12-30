@@ -51,6 +51,7 @@
 #include "types/InventoryUserUIInterfaceEntry.h"
 #include "types/InventoryUserUIInterface.h"
 #include "types/BGSInventoryItem.h"
+#include "types/BarterMenu.h"
 
 // @f4 0x140af96f0
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
@@ -1039,14 +1040,13 @@ void BarterMenu::CompleteInvestment(unsigned aNumCaps) throw() {
 }   // namespace ns_BarterMenu_CompleteInvestment
 
 // @f4 0x140afbb80
-namespace ns_BarterMenu_GetDisplayBarterValues {
-class BarterMenu;
 
-bool BarterMenu_GetDisplayBarterValues(const BarterMenu*)
+
+bool BarterMenu::GetDisplayBarterValues() const
 {
     return true;
 }
-}   // namespace ns_BarterMenu_GetDisplayBarterValues
+
 
 // @f4 0x140afbb90
 namespace ns_BarterMenu_GetInventoryItemByListIndex {

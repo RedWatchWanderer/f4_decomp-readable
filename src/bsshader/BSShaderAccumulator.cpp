@@ -26,6 +26,7 @@
 #include "types/BSFadeNode.h"
 #include "types/SunOcclusionTest.h"
 #include "types/BSRenderPass.h"
+#include "types/ImageSpaceEffectRefraction.h"
 
 // @f4 0x14282cdd0
 namespace ns_BSShaderAccumulator_dtor {
@@ -345,7 +346,6 @@ public:
     unsigned char materialData[0x70 - 0x2c];
     unsigned int eTextureClampMode;
 };
-
 
 
 class BSShaderProperty : public NiRefObject {
@@ -3610,14 +3610,14 @@ void BSBatchRenderer::RenderGeometryGroup(int32_t index, bool flag)
 }
 
 // @f4 0x14282fad0
-namespace ns_ImageSpaceEffectRefraction_SetActive {
+
 extern unsigned char ImageSpaceEffectRefraction_bActive;
 
-void ImageSpaceEffectRefraction_SetActive()
+void ImageSpaceEffectRefraction::SetActive()
 {
     ImageSpaceEffectRefraction_bActive = 1;
 }
-}   // namespace ns_ImageSpaceEffectRefraction_SetActive
+
 
 // @f4 0x14282fae0
 namespace ns_BSShaderProperty_SetLastAccumTime {

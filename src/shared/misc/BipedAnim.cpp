@@ -625,7 +625,7 @@ void BipedAnim::InitRoot(const Actor* apRefr, NiAVObject& apRoot)
 }   // namespace ns_BipedAnim_InitRoot
 
 // @f4 0x1401bdd20
-namespace ns_BipedAnim_RemoveClothingAndArmor {
+
 // BipedAnim::RemoveClothingAndArmor: strip every clothing/armor part from the object slots. // src: PDB 1.10.155
 
 
@@ -633,17 +633,17 @@ extern unsigned char bSkipRemovePart;  // bSkipRemovePart // src: PDB 1.10.155
 
 void BipedAnim_RemovePart_BIPOBJECT(BipedAnim* pAnim, BIPOBJECT* pObject, bool bRemove);  // BipedAnim::RemovePart // src: PDB 1.10.155
 
-void BipedAnim_RemoveClothingAndArmor(BipedAnim* pAnim)
+void BipedAnim::RemoveClothingAndArmor()
 {
-    BIPOBJECT* object = pAnim->object;
+    BIPOBJECT* object = this->object;
     for (__int64 i = 44; i != 0; --i)
     {
         if (!bSkipRemovePart)
-            BipedAnim_RemovePart_BIPOBJECT(pAnim, object, true);
+            BipedAnim_RemovePart_BIPOBJECT(this, object, true);
         ++object;
     }
 }
-}   // namespace ns_BipedAnim_RemoveClothingAndArmor
+
 
 // @f4 0x1401bdd80
 namespace ns_BipedAnim_RemoveAllParts {
@@ -2094,18 +2094,18 @@ uint32_t BipedAnim_GetSkinModelFlags(NiAVObject* object)
 }   // namespace ns_BipedAnim_GetSkinModelFlags
 
 // @f4 0x1401c2670
-namespace ns_BipedAnim_FindSkinnedNode {
+
 class NiAVObject;
 void BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(void* apThis, bool** appResult);
 
-bool BipedAnim_FindSkinnedNode(NiAVObject* apThis)
+bool BipedAnim::FindSkinnedNode(NiAVObject* apThis)
 {
 	bool bResult = false;
 	bool* pResult = &bResult;
 	BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(apThis, &pResult);
 	return bResult;
 }
-}   // namespace ns_BipedAnim_FindSkinnedNode
+
 
 // @f4 0x1401c26a0
 void BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void* object, uint64_t** output);
@@ -2344,20 +2344,20 @@ void BipedAnim_HideShowBufferedSkin(BipedAnim* ctx, NiAVObject* object, uint32_t
 }   // namespace ns_BipedAnim_HideShowBufferedSkin
 
 // @f4 0x1401c39e0
-namespace ns_BipedAnim_HideHeadTri {
-class BipedAnim;
+
+
 class NiAVObject;
 // Consumes the value through the pointer.  src: reasoned name
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_79cae000(void* aObject, int** aValue);
 
 // Forwards the parameter by address to the callee.
 // src: reasoned name
-void BipedAnim_HideHeadTri(BipedAnim* aUnused, NiAVObject* aObject, int aCount)
+void BipedAnim::HideHeadTri(NiAVObject* aObject, int aCount)
 {
     int* pCount = &aCount;
     BSVisit_TraverseScenegraphGeometries_lambda_79cae000(aObject, &pCount);
 }
-}   // namespace ns_BipedAnim_HideHeadTri
+
 
 // @f4 0x1401c4110
 namespace ns_BipedAnim_AdjustSkinComplexion {

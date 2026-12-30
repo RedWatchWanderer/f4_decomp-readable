@@ -22,6 +22,7 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/RefCounted.h"
+#include "types/CombatController.h"
 
 // @f4 0x1405516e0
 namespace ns_BSTArrayInternal_SwapItems_Swap_BSPointerHandle {
@@ -85,16 +86,16 @@ void Variable::Swap(Variable& other) {
 }   // namespace ns_BSScript_Variable_Swap
 
 // @f4 0x140551720
-namespace ns_CombatController_ToggleCombatAI {
+
 extern uint8_t CombatController_bProcessCombat;
 
-bool CombatController_ToggleCombatAI()
+bool CombatController::ToggleCombatAI()
 {
     bool result = CombatController_bProcessCombat == 0;
     CombatController_bProcessCombat = result;
     return result;
 }
-}   // namespace ns_CombatController_ToggleCombatAI
+
 
 // @f4 0x140551740
 namespace ns_CombatDebugManager_ToggleDebug {

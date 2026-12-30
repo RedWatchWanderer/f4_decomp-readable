@@ -17,7 +17,7 @@
 #include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140e91cb0
-namespace ns_CachedValueData_SaveGame {
+
 
 // BGSSaveFormBuffer  // src: PDB 1.10.155
 struct BGSSaveFormBuffer {
@@ -31,21 +31,21 @@ struct BGSSaveFormBuffer {
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* apBuffer, unsigned int auiRequiredSize);
 
 // CachedValueData::SaveGame  // src: PDB 1.10.155
-void CachedValueData_SaveGame(CachedValueData* apThis, BGSSaveFormBuffer* apSaveGameBuffer) {
-  float fValue = apThis->fValue;
+void CachedValueData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
+  float fValue = this->fValue;
   unsigned int newPosition = apSaveGameBuffer->iBufferPosition + 4;
   if (newPosition > apSaveGameBuffer->iBufferSize)
     BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newPosition);
   *(float*)(apSaveGameBuffer->pBuffer + apSaveGameBuffer->iBufferPosition) = fValue;
   apSaveGameBuffer->iBufferPosition = newPosition;
-  bool bDirty = apThis->bDirty;
+  bool bDirty = this->bDirty;
   unsigned int finalPosition = newPosition + 1;
   if (finalPosition > apSaveGameBuffer->iBufferSize)
     BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, finalPosition);
   apSaveGameBuffer->pBuffer[apSaveGameBuffer->iBufferPosition] = (char)bDirty;
   apSaveGameBuffer->iBufferPosition = finalPosition;
 }
-}   // namespace ns_CachedValueData_SaveGame
+
 
 // @f4 0x140e91d30
 namespace ns_CachedValueData_LoadGame {
@@ -604,8 +604,6 @@ public:
 
 class ActorValueInfo : public TESForm {
 };
-
-
 
 
 struct CachedValueData {

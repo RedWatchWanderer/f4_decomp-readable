@@ -10,17 +10,18 @@
 #include "shared/HandleEntry.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1401d4bf0
-namespace ns_HandleManager_KillSDM {
+
 void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM();
 
-void HandleManager_KillSDM(void)
+void HandleManager::KillSDM(void)
 {
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM();
     return;
 }
-}   // namespace ns_HandleManager_KillSDM
+
 
 // @f4 0x1401d4c00
 namespace ns_HandleManager_WarnForUndestroyedHandles {

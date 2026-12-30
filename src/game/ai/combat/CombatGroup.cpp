@@ -992,10 +992,10 @@ void CombatSearchLocation::LoadGame(unsigned __int64 auiArg1)
 }   // namespace ns_CombatSearchLocation_LoadGame
 
 // @f4 0x141024db0
-namespace ns_CombatSearchLocation_CalculatePriority {
+
 extern void *pCombatSearchLocationPriorityScoreArray[];
 
-int CombatSearchLocation_CalculatePriority(void *, float value) {
+int CombatSearchLocation::CalculatePriority(float value) const {
   int remaining = 3;
   __int64 cursor = reinterpret_cast<__int64>(&pCombatSearchLocationPriorityScoreArray[3]);
   __int64 end = reinterpret_cast<__int64>(&pCombatSearchLocationPriorityScoreArray[0]);
@@ -1011,7 +1011,7 @@ int CombatSearchLocation_CalculatePriority(void *, float value) {
   } while (cursor > end);
   return result;
 }
-}   // namespace ns_CombatSearchLocation_CalculatePriority
+
 
 // @f4 0x141024df0
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -1150,15 +1150,15 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 obj2)
 }   // namespace ns_CombatGroupDetectionListener_DetectionUpdated
 
 // @f4 0x141024fb0
-namespace ns_CombatGroupDetectionListener_ClearCombatGroup {
+
 class CombatGroup;
 
 // src: reasoned - field accessor at offset 0x10
-void CombatGroupDetectionListener_ClearCombatGroup(CombatGroupDetectionListener* self)
+void CombatGroupDetectionListener::ClearCombatGroup()
 {
-    self->pCombatGroup = nullptr;
+    pCombatGroup = nullptr;
 }
-}   // namespace ns_CombatGroupDetectionListener_ClearCombatGroup
+
 
 // @f4 0x141025280
 namespace ns_CombatCluster_CheckStraightLine {

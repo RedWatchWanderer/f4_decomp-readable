@@ -573,8 +573,8 @@ void TESObject::GetLODFlatFileName(TESObjectREFR* apRef, char* pnewFileName)
 }
 
 // @f4 0x140323a00
-namespace ns_TESObject_GetDirectionalMaterialFilename {
-class TESObject;
+
+
 class TESObjectREFR;
 extern "C" __declspec(dllimport) int __stdcall strcpy_s(char*, size_t, const char*);
 extern "C" __declspec(dllimport) int __stdcall strcat_s(char*, size_t, const char*);
@@ -582,9 +582,9 @@ extern "C" size_t strlen(const char*);
 
 const char* TESObject_GetModelFileName(void*, void*);
 
-void TESObject_GetDirectionalMaterialFilename(TESObject* a, TESObjectREFR* b, char* buf, bool flag)
+void TESObject::GetDirectionalMaterialFilename(TESObjectREFR* b, char* buf, bool flag)
 {
-    const char* name = TESObject_GetModelFileName(a, b);
+    const char* name = TESObject_GetModelFileName(this, b);
     strcpy_s(buf, 0x104, "Data\\Meshes\\");
     strcat_s(buf, 0x104, name);
     if (!flag)
@@ -592,7 +592,7 @@ void TESObject_GetDirectionalMaterialFilename(TESObject* a, TESObjectREFR* b, ch
     else
         strcpy_s(&buf[strlen(buf)], 0x104 - strlen(buf), ".Ds");
 }
-}   // namespace ns_TESObject_GetDirectionalMaterialFilename
+
 
 // @f4 0x140323ac0
 namespace ns_TESObject_GetScaledDirectionalMaterialFilename {
@@ -1751,7 +1751,6 @@ namespace ns_TESBoundObject_GetActivateText {
 class TESBoundObject;
 
 
-
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount>
 class BSTSmartPointer
@@ -1759,11 +1758,6 @@ class BSTSmartPointer
 public:
     T* pPtr;  // guess
 };
-
-
-
-
-
 
 
 class BSActiveGraphIfInactiveEvent;

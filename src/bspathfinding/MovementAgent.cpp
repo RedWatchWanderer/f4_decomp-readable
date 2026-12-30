@@ -15,6 +15,7 @@
 #include "shared/FixedStr.h"
 #include "MemoryManager.h"
 #include "shared/ScatterEntry.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x1424e6cc0
 namespace ns_MovementAgent_ctor {
@@ -79,13 +80,12 @@ int MovementAgent_GetDebugRenderingInterface(const MovementHandlerAgentAnimation
 }   // namespace ns_MovementAgent_GetDebugRenderingInterface
 
 // @f4 0x1424e6d40
-namespace ns_MovementAgent_Activate {
-class MovementAgent;
 
-void MovementAgent_Activate(MovementAgent*)
+
+void MovementAgent::Activate()
 {
 }
-}   // namespace ns_MovementAgent_Activate
+
 
 // @f4 0x1424e6d50
 namespace ns_MovementAgent_Init {

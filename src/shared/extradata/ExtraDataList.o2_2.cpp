@@ -30,6 +30,7 @@
 #include "types/ActorCause.h"
 #include "types/PackageSchedule.h"
 #include "types/BGSMessage.h"
+#include "types/MagicCaster.h"
 
 // @f4 0x1400ad5b0
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -9838,12 +9839,12 @@ void UpdateCollectionUnderLock(void* owner, void* entry)
 }   // namespace ns_ExtraLargeRefOwnerCells_RemoveOwner
 
 // @f4 0x1400b5680
-namespace ns_MagicCaster_RequestCastImpl {
-class MagicCaster;
+
+
 extern "C" void MagicCaster_StartCharge(void* self);
 // src: PC_PDB_2019 0x1400b5680
-void MagicCaster_RequestCastImpl(MagicCaster* self) { MagicCaster_StartCharge(self); }
-}   // namespace ns_MagicCaster_RequestCastImpl
+void MagicCaster::RequestCastImpl() { MagicCaster_StartCharge(this); }
+
 
 // @f4 0x1400b5690
 namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Reserve {

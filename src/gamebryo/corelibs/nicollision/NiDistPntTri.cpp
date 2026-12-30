@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiDistPntTri in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "types/NiSqrDistance.h"
 
 // @f4 0x141c02b40
 struct NiPoint3
@@ -15,7 +16,7 @@ struct NiTrigon
     NiPoint3 origin, edge0, edge1;
 };
 
-float NiSqrDistance_Compute_NiPoint3_NiTrigon(const NiPoint3& point, const NiTrigon& tri, float& s, float& t)
+float NiSqrDistance::Compute(const NiPoint3& point, const NiTrigon& tri, float& s, float& t)
 {
     NiPoint3 offset(tri.origin);
     offset.x -= point.x;

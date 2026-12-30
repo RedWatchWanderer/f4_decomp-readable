@@ -37,9 +37,9 @@ private:
 // AIProcess::ClearObjectFromAcquireList - drops everything the process wanted to pick up that
 // belongs to the supplied form ID, including matching references in the generic location list.
 // src: PC_PDB_2019 0x140e2b010
-void AIProcess_ClearObjectFromAcquireList_uint(AIProcess* process, unsigned int aID)
+void AIProcess::ClearObjectFromAcquireList(unsigned int aID)
 {
-    ObjectstoAcquire* pAcquire = process->pAcquireObject;
+    ObjectstoAcquire* pAcquire = pAcquireObject;
     if (pAcquire != nullptr)
     {
         TESObjectREFR* spref = nullptr;
@@ -51,14 +51,14 @@ void AIProcess_ClearObjectFromAcquireList_uint(AIProcess* process, unsigned int 
         {
             if (pAcquireRef->iFormID == aID)
             {
-                if (process->pAcquireObject != nullptr)
-                    ObjectstoAcquire_scalar_deleting_dtor(process->pAcquireObject, 1);
-                process->pAcquireObject = nullptr;
+                if (pAcquireObject != nullptr)
+                    ObjectstoAcquire_scalar_deleting_dtor(pAcquireObject, 1);
+                pAcquireObject = nullptr;
             }
         }
     }
 
-    ObjectstoAcquire* pSaved = process->pSavedAcquireObject;
+    ObjectstoAcquire* pSaved = pSavedAcquireObject;
     if (pSaved != nullptr)
     {
         TESObjectREFR* spSaved = nullptr;
@@ -68,13 +68,13 @@ void AIProcess_ClearObjectFromAcquireList_uint(AIProcess* process, unsigned int 
         ResolvedReference resolved(pSavedRef);
         if (pSavedRef->iFormID == aID)
         {
-            if (process->pSavedAcquireObject != nullptr)
-                ObjectstoAcquire_scalar_deleting_dtor(process->pSavedAcquireObject, 1);
-            process->pSavedAcquireObject = nullptr;
+            if (pSavedAcquireObject != nullptr)
+                ObjectstoAcquire_scalar_deleting_dtor(pSavedAcquireObject, 1);
+            pSavedAcquireObject = nullptr;
         }
     }
 
-    BSSimpleList<ObjectstoAcquire*>* pAcquireList = &process->ObjectList;
+    BSSimpleList<ObjectstoAcquire*>* pAcquireList = &ObjectList;
     BSSimpleList<ObjectstoAcquire*>* pNode = pAcquireList;
     if (pNode != nullptr)
     {
@@ -98,7 +98,7 @@ void AIProcess_ClearObjectFromAcquireList_uint(AIProcess* process, unsigned int 
                     if (pFirst != nullptr || pAcquireList->m_item != nullptr)
                     {
                         // Q14: The iterator starts at the embedded list head.
-                        BSSimpleList<ObjectstoAcquire*>* pCur = &process->ObjectList;
+                        BSSimpleList<ObjectstoAcquire*>* pCur = &ObjectList;
                         BSSimpleList<ObjectstoAcquire*>* pPrev = pAcquireList;
                         while (pCur != nullptr && pCur->m_item != pItem)
                         {
@@ -141,7 +141,7 @@ void AIProcess_ClearObjectFromAcquireList_uint(AIProcess* process, unsigned int 
         } while (pNode != nullptr);
     }
 
-    BSSimpleList<TESObjectREFR*>* pLocationList = &process->GenericLocationsList;
+    BSSimpleList<TESObjectREFR*>* pLocationList = &GenericLocationsList;
     BSSimpleList<TESObjectREFR*>* pPrevLocation = nullptr;
     if (pLocationList != nullptr)
     {

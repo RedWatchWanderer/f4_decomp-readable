@@ -5,6 +5,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123d2a0
 namespace ns_CombatAIFormulas_Flight_lambda_3917b636_operator_call {
@@ -79,7 +80,7 @@ float CombatAIFormulas_CalcDiveBombChance(void* object)
 }
 
 // @f4 0x14123d3b0
-namespace ns_CombatAIFormulas_CalcHoverChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -88,11 +89,11 @@ extern float fCombatHoverChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xC0 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatHoverChanceMin_uValue_str and fCombatHoverChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcHoverChance(Actor* object)
+float CombatAIFormulas::CalcHoverChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC0), fCombatHoverChanceMin_uValue_str, fCombatHoverChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcHoverChance
+
 
 // @f4 0x14123d3e0
 namespace ns_CombatAIFormulas_CalcHoverTime {
@@ -159,7 +160,7 @@ extern "C" float CombatAIFormulas_CalcGroundAttackTime()
 }   // namespace ns_CombatAIFormulas_CalcGroundAttackTime
 
 // @f4 0x14123d4d0
-namespace ns_CombatAIFormulas_CalcPerchAttackChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -168,11 +169,11 @@ extern float fCombatPerchAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xD4 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatPerchAttackChanceMin_uValue_str and fCombatPerchAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcPerchAttackChance(Actor* object)
+float CombatAIFormulas::CalcPerchAttackChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xD4), fCombatPerchAttackChanceMin_uValue_str, fCombatPerchAttackChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcPerchAttackChance
+
 
 // @f4 0x14123d500
 namespace ns_CombatAIFormulas_CalcPerchAttackTime {
@@ -198,7 +199,7 @@ float CombatAIFormulas_CalcPerchAttackTime()
 }   // namespace ns_CombatAIFormulas_CalcPerchAttackTime
 
 // @f4 0x14123d540
-namespace ns_CombatAIFormulas_CalcFlyingAttackChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -207,11 +208,11 @@ extern float fCombatFlyingAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xDC of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlyingAttackChanceMin_uValue_str and fCombatFlyingAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcFlyingAttackChance(Actor* object)
+float CombatAIFormulas::CalcFlyingAttackChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xDC), fCombatFlyingAttackChanceMin_uValue_str, fCombatFlyingAttackChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcFlyingAttackChance
+
 
 // @f4 0x14123d580
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;

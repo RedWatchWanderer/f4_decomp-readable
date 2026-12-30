@@ -39,6 +39,7 @@
 #include "types/NiPick.h"
 #include "types/SCRIPT_HEADER.h"
 #include "types/GridCellArray.h"
+#include "types/Console.h"
 
 // @f4 0x14125a680
 namespace ns_Console_lambda_3917b636_operator_call {
@@ -74,16 +75,16 @@ bool Console_lambda_4b841932_operator_call(void* context, ManagedObject* const& 
 }   // namespace ns_Console_lambda_4b841932_operator_call
 
 // @f4 0x14125b370
-namespace ns_Console_MapCodeObjectFunctions {
-class Console;
+
+
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
-void Console_MapCodeObjectFunctions(Console* apArg1)
+void Console::MapCodeObjectFunctions()
 {
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "executeCommand", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onHideComplete", 1);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "executeCommand", 0);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onHideComplete", 1);
 }
-}   // namespace ns_Console_MapCodeObjectFunctions
+
 
 // @f4 0x14125bb30
 namespace ns_Console_SetTargetREFR {
@@ -193,15 +194,15 @@ void Console_SetTargetREFR(const uint32_t* commandId)
 }   // namespace ns_Console_SetTargetREFR
 
 // @f4 0x14125bc80
-namespace ns_Console_SetScopeQuest {
+
 class TESQuest;
 extern void* Console_pScopeQuest;
 
-void Console_SetScopeQuest(TESQuest* rcx)
+void Console::SetScopeQuest(TESQuest* rcx)
 {
     Console_pScopeQuest = rcx;
 }
-}   // namespace ns_Console_SetScopeQuest
+
 
 // @f4 0x14125bc90
 namespace ns_Console_PickNextRef {
@@ -316,7 +317,7 @@ void Console_ToggleOpenConsoleToggles()
 }
 
 // @f4 0x14125be60
-namespace ns_Console_InitSDM {
+
 // src: PC_PDB_2019 0x14125be60
 extern "C" void ReadConsoleFiles(uint32_t unused);
 extern "C" void MemoryManager_UpdateInitState(void* buffer, void* fence);
@@ -330,7 +331,7 @@ extern void* MemoryManager_Instance_cbuffer;
 extern void* Console_pCompiler;
 extern uint8_t ConsoleHotkeyManager_vftable[];
 
-void Console_InitSDM()
+void Console::InitSDM()
 {
     ReadConsoleFiles(0);
     if (!BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager) {
@@ -342,7 +343,7 @@ void Console_InitSDM()
     void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 1, 0, false);
     Console_pCompiler = p ? ScriptCompiler_ctor(p) : nullptr;
 }
-}   // namespace ns_Console_InitSDM
+
 
 // @f4 0x14125bf00
 namespace ns_Console_KillSDM {
@@ -383,16 +384,16 @@ void Console_KillSDM()
 }   // namespace ns_Console_KillSDM
 
 // @f4 0x14125bf90
-namespace ns_Console_ProcessHotkeyManagerInput {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 void BSInputEventQueue_StartInputProcessing(void*, void*);
 
-void Console_ProcessHotkeyManagerInput()
+void Console::ProcessHotkeyManagerInput()
 {
     BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager);
 }
-}   // namespace ns_Console_ProcessHotkeyManagerInput
+
 
 // @f4 0x14125bfb0
 namespace ns_Console_GetVMBridge {

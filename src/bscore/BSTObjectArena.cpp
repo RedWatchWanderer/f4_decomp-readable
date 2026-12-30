@@ -4,9 +4,10 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "types/ScrapHeap.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x141b13790
-namespace ns_BSTObjectArenaHeapAlloc_Allocate {
+
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15,14 +16,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t bytes)
+void*BSTObjectArenaHeapAlloc::Allocate(uint32_t bytes) const
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
 }
-}   // namespace ns_BSTObjectArenaHeapAlloc_Allocate
+
 
 // @f4 0x141b137e0
 class MemoryManager;

@@ -218,12 +218,12 @@ bool TestPackageFlag(unsigned int flags)
 }
 
 // src: PC_PDB_2019 0x140e3bc40
-void AIProcess_SetActorsAnimation(AIProcess* process, Actor* apActor, int emovemode, bool abCheckAlwaysRun)
+void AIProcess::SetActorsAnimation(Actor* apActor, int emovemode, bool abCheckAlwaysRun)
 {
-    if (!process->pHigh || process->pHigh->bStop)
+    if (!pHigh || pHigh->bStop)
         return;
 
-    ActorPackage* package = AIProcess_GetActorPackageThatIsRunning(process);
+    ActorPackage* package = AIProcess_GetActorPackageThatIsRunning(this);
     NiPointer<Actor> spactor;
     Actor_GetControllingActor_NiPointer(apActor, spactor);
 

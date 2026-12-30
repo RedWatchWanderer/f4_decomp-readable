@@ -20,6 +20,7 @@
 #include "types/BGSDebrisData.h"
 #include "shared/QueuedFile.h"
 #include "types/TBO_InstanceData.h"
+#include "types/BGSDebris.h"
 
 // @f4 0x1402eaba0
 namespace ns_BGSDebris_lambda_3917b636_operator_call {
@@ -230,12 +231,12 @@ void BGSDebris_TestHavokLayer_char(void* owner)
 }   // namespace ns_BGSDebris_TestHavokLayer_char
 
 // @f4 0x1402eb270
-namespace ns_BGSDebris_TestHavokLayer_NiAVObject {
+
 class NiAVObject;
 void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(void* object, bool** found); // visits the object, setting *found on a hit
 
 // Whether the visit finds anything in the object (false without an object).
-bool BGSDebris_TestHavokLayer_NiAVObject(NiAVObject* object)
+bool BGSDebris::TestHavokLayer(NiAVObject* object)
 {
     bool* pointer;
     bool found = false;
@@ -245,7 +246,7 @@ bool BGSDebris_TestHavokLayer_NiAVObject(NiAVObject* object)
     BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(object, &pointer);
     return found;
 }
-}   // namespace ns_BGSDebris_TestHavokLayer_NiAVObject
+
 
 // @f4 0x1402eb2b0
 namespace ns_BGSDebris_ClearData {

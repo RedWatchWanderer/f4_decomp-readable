@@ -9,7 +9,7 @@
 #include "types/NiBezPosKey.h"
 
 // @f4 0x141c4b570
-namespace ns_NiBezPosKey_RegisterLoader {
+
 typedef void (*ObjectCallback)();
 void NiBezPosKey_CreateFromStream();
 void NiBezPosKey_SaveToStream();
@@ -39,7 +39,7 @@ extern ObjectCallback NiAnimationKey_ms_equals_8;
 extern ObjectCallback NiAnimationKey_ms_fillderived_8;
 extern ObjectCallback NiAnimationKey_ms_inserts_8;
 
-int NiBezPosKey_RegisterLoader()
+int NiBezPosKey::RegisterLoader()
 {
     if (bRegistered_NiBezPosKey)
         return 0;
@@ -60,7 +60,7 @@ int NiBezPosKey_RegisterLoader()
     NiAnimationKey_ms_inserts_8 = NiBezPosKey_Insert;
     return 1;
 }
-}   // namespace ns_NiBezPosKey_RegisterLoader
+
 
 // @f4 0x141c4b640
 namespace ns_NiBezPosKey_RegisterSupportedFunctions {
@@ -180,7 +180,7 @@ void NiBezPosKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 }   // namespace ns_NiBezPosKey_SaveBinary
 
 // @f4 0x141c4b8c0
-namespace ns_NiBezPosKey_Copy {
+
 class NiAnimationKey;
 struct BezierPositionKeyData
 {
@@ -224,11 +224,11 @@ struct BezierPositionKeyData
 };
 
 // Copy function in the table of the animation keys: assigns one cubic position key to another.
-void NiBezPosKey_Copy(NiAnimationKey* target, const NiAnimationKey* source)
+void NiBezPosKey::Copy(NiAnimationKey* target, const NiAnimationKey* source)
 {
     *reinterpret_cast<BezierPositionKeyData*>(target) = *reinterpret_cast<const BezierPositionKeyData*>(source);
 }
-}   // namespace ns_NiBezPosKey_Copy
+
 
 // @f4 0x141c4b9d0
 extern int MemoryManager_Instance_uiinitFence;
@@ -284,8 +284,6 @@ void NiBezPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, co
 // @f4 0x141c4c1c0
 
 
-
-
 // src: PC_PDB_2019 0x141c4c1c0
 void NiBezPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey*, void* pResult)
 {
@@ -304,7 +302,6 @@ public:
     NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
     float x, y, z;
 };
-
 
 
 class NiBezPosKey : public NiPosKey {

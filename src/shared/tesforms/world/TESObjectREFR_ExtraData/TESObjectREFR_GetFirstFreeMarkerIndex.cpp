@@ -133,9 +133,9 @@ static __forceinline void GetFirstFreeMarkerIndexImpl(TESObjectREFR* pRef, const
     }
 }
 
-unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* pRef, const Actor* apActorC, bool abIgnoreReservations) // src: PC_PDB_2019 0x14047c410
+unsigned int TESObjectREFR::GetFirstFreeMarkerIndex(const Actor* apActorC, bool abIgnoreReservations) // src: PC_PDB_2019 0x14047c410
 {
     unsigned int uiMarkerid = (unsigned int)-1;
-    GetFirstFreeMarkerIndexImpl(pRef, apActorC, abIgnoreReservations, uiMarkerid);
+    GetFirstFreeMarkerIndexImpl(this, apActorC, abIgnoreReservations, uiMarkerid);
     return uiMarkerid;
 }

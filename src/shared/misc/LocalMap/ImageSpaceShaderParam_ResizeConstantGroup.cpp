@@ -34,28 +34,28 @@ struct TlsScope {
 };
 
 // src: PC_PDB_2019 0x1401e0c80
-void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam* param, int aiVSize, int aiPSize)
+void ImageSpaceShaderParam::ResizeConstantGroup(int aiVSize, int aiPSize)
 {
     TlsScope scope;
 
-    void* oldVertex = param->pfVertexConstantGroup;
+    void* oldVertex = pfVertexConstantGroup;
     LocalUpdateInitState();
     LocalDeallocate(oldVertex);
 
-    void* oldPixel = param->pfPixelConstantGroup;
+    void* oldPixel = pfPixelConstantGroup;
     LocalUpdateInitState();
     LocalDeallocate(oldPixel);
 
     if (aiVSize > 0) {
         float* newPtr = new float[aiVSize * 4];
-        param->iVSize = aiVSize;
-        param->pfVertexConstantGroup = newPtr;
+        iVSize = aiVSize;
+        pfVertexConstantGroup = newPtr;
     }
 
     if (aiPSize > 0) {
         float* newPtr = new float[aiPSize * 4];
-        param->iPSize = aiPSize;
-        param->pfPixelConstantGroup = newPtr;
+        iPSize = aiPSize;
+        pfPixelConstantGroup = newPtr;
     }
 
 }

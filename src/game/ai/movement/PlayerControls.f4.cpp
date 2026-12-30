@@ -28,10 +28,11 @@
 #include "types/TBO_InstanceData.h"
 #include "types/ButtonEvent.h"
 #include "types/BGSEquipSlot.h"
+#include "types/PlayerControls.h"
 
 // @f4 0x140f42a90
-namespace ns_PlayerControls_QAllowChangePOV {
-class PlayerControls;
+
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
@@ -200,7 +201,7 @@ struct EntryRef
     Entry* ptr;
 };
 
-bool PlayerControls_QAllowChangePOV(const PlayerControls* self)
+bool PlayerControls::QAllowChangePOV() const
 {
     EntryRef entry;
     uint8_t flag = 0;
@@ -218,7 +219,7 @@ bool PlayerControls_QAllowChangePOV(const PlayerControls* self)
         return false;
     return true;
 }
-}   // namespace ns_PlayerControls_QAllowChangePOV
+
 
 // @f4 0x140f42fe0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

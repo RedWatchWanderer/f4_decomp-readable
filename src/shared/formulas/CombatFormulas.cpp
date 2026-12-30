@@ -45,6 +45,7 @@
 #include "types/TBO_InstanceData.h"
 #include "ActorValueOwner.h"
 #include "types/AimModel.h"
+#include "types/CombatFormulas.h"
 
 // @f4 0x14065f340
 namespace ns_CombatFormulas_CalcWeaponAttacksPerSecond {
@@ -71,7 +72,6 @@ class Items : public BaseFormComponent {
 }
 
 
-
 // Layout from the PC_PDB_2019 class data for 0x14003cdc0.
 class TESBoundObject : public TESObject {
     struct BOUND_DATA {
@@ -87,22 +87,6 @@ class TESBoundObject : public TESObject {
     BGSPreviewTransform PreviewTransform;
     BGSSoundTagComponent SoundTagComponent;
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 extern const float TESObjectWEAP_fDefaultFireSeconds;
@@ -347,7 +331,7 @@ float CombatFormulas::CalcWeaponAttacksPerSecond(
 }   // namespace ns_CombatFormulas_CalcWeaponAttacksPerSecond
 
 // @f4 0x140660010
-namespace ns_CombatFormulas_CalcAttackStagger {
+
 struct InstanceData
 {
     virtual void unk00(uint32_t flags) = 0;
@@ -443,7 +427,7 @@ struct Base
 const Object2& Actor_GetCurrentAttackData(const Actor* actor);
 int32_t CombatFormulas_CalcStagger(ActorValueOwner* victim, ActorValueOwner* attacker, int32_t damage);
 
-int32_t CombatFormulas_CalcAttackStagger(ActorValueOwner* victim, ActorValueOwner* attacker,
+int32_t CombatFormulas::CalcAttackStagger(ActorValueOwner* victim, ActorValueOwner* attacker,
                       const BGSObjectInstance& weapon)
 {
     Object* form = weapon.form;
@@ -468,7 +452,7 @@ int32_t CombatFormulas_CalcAttackStagger(ActorValueOwner* victim, ActorValueOwne
 
     return CombatFormulas_CalcStagger(victim, attacker, weaponDamage + attackDamage);
 }
-}   // namespace ns_CombatFormulas_CalcAttackStagger
+
 
 // @f4 0x1406617f0
 namespace ns_CombatFormulas_CalcWeaponPower {

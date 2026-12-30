@@ -41,6 +41,7 @@
 #include "NiPointer.h"
 #include "types/CombatPosition.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/CombatPositionMap.h"
 
 // @f4 0x1408bf7b0
 namespace ns_CombatPositionMap_lambda_3917b636_operator_call {
@@ -256,9 +257,6 @@ public:
 };
 
 
-
-
-
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(const K& arKey) {
@@ -267,7 +265,6 @@ struct BSTScatterTableDefaultHashPolicy {
         return uiHash;
     }
 };
-
 
 
 template <class K, class V, class StoragePolicy, class HashPolicy, class Allocator, unsigned int T_SIZE>
@@ -361,7 +358,6 @@ public:
         return this->Table.SetAtImpl(arKey, arValue);
     }
 };
-
 
 
 class CombatPositionMap : public BSTSingletonSDM<CombatPositionMap, BSTSingletonSDMOpStaticBuffer> {
@@ -731,19 +727,19 @@ void CombatPositionMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_CombatPositionMap_LoadGame
 
 // @f4 0x1408c1a30
-namespace ns_CombatPositionMap_CalculateLOFRadius {
+
 class Actor;
-class CombatPositionMap;
+
 extern float real_3f000000;  // the scale
 
 float Actor_GetWidth(void* object);  // the measured value
 
 // src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
-float CombatPositionMap_CalculateLOFRadius(const CombatPositionMap* owner, Actor* object)
+float CombatPositionMap::CalculateLOFRadius(Actor* object) const
 {
     return Actor_GetWidth(object) * real_3f000000;
 }
-}   // namespace ns_CombatPositionMap_CalculateLOFRadius
+
 
 // @f4 0x1408c1c80
 extern float fCombatPositionRadiusBuffer_uValue_str;
@@ -756,11 +752,11 @@ float CombatPositionMap_CalculatePositionRadius(void*, void* target)
 }
 
 // @f4 0x1408c1cd0
-namespace ns_CombatPositionMap_CheckReservedActorValid {
+
 class Actor;
 uint8_t Actor_IsInCombatWithActor(void*, void*);
 
-bool CombatPositionMap_CheckReservedActorValid(void*, Actor* object, Actor* object2)
+bool CombatPositionMap::CheckReservedActorValid(Actor* object, Actor* object2) const
 {
     if (object2 != 0) {
         if (object2 != object) {
@@ -771,7 +767,7 @@ bool CombatPositionMap_CheckReservedActorValid(void*, Actor* object, Actor* obje
     }
     return false;
 }
-}   // namespace ns_CombatPositionMap_CheckReservedActorValid
+
 
 // @f4 0x1408c2090
 namespace ns_CombatPositionTracker_SaveGame {
@@ -836,7 +832,6 @@ namespace ns_CombatPositionTracker_LoadGame {
 // src: PC_PDB_2019 0x1408c2110 (CombatPositionTracker::LoadGame, Game/AI/Combat/CombatPositionMap.cpp)
 // After the base class has read its state, read the tracked actor's handle and, when that actor has a combat
 // controller, register again for the path-state and movement events the tracker listens to.
-
 
 
 // src: modding community (NiPointer<T>)

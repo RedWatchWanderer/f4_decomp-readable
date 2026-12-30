@@ -17,6 +17,7 @@
 #include "shared/RefBase.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "types/BSMagicShaderParticles.h"
 
 // @f4 0x1401cc590
 struct BlockLinks {
@@ -143,8 +144,8 @@ bool BSMagicShaderParticles::QReady()
 }   // namespace ns_BSMagicShaderParticles_QReady
 
 // @f4 0x1401cc6f0
-namespace ns_BSMagicShaderParticles_Apply_TESObjectREFR {
-class BSMagicShaderParticles;
+
+
 struct Object {
     virtual void unk00() = 0;
     virtual void Release() = 0;
@@ -305,7 +306,7 @@ struct TESObjectREFR {
 
 void BSMagicShaderParticles_Apply_NiNode(void* self, void* value, uint32_t arg3);
 
-void BSMagicShaderParticles_Apply_TESObjectREFR(BSMagicShaderParticles* self, TESObjectREFR* provider, uint32_t auiBoneDepth)
+void BSMagicShaderParticles::Apply(TESObjectREFR* provider, uint32_t auiBoneDepth)
 {
     Object* object = provider->unk460();
     if (object != 0) {
@@ -316,13 +317,13 @@ void BSMagicShaderParticles_Apply_TESObjectREFR(BSMagicShaderParticles* self, TE
             value = current->unk30();
         else
             value = 0;
-        BSMagicShaderParticles_Apply_NiNode(self, value, auiBoneDepth);
+        BSMagicShaderParticles_Apply_NiNode(this, value, auiBoneDepth);
         long count0 = _InterlockedDecrement(&object->refCount);
         if (count0 == 0)
             object->Release();
     }
 }
-}   // namespace ns_BSMagicShaderParticles_Apply_TESObjectREFR
+
 
 // @f4 0x1401cc8c0
 namespace ns_BSMagicShaderParticles_Update3D {

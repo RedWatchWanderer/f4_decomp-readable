@@ -18,6 +18,7 @@
 #include "types/BSTriShape.h"
 #include "types/NiCamera.h"
 #include "NiAVObject.h"
+#include "types/TESProduceForm.h"
 
 // @f4 0x140161dc0
 namespace ns_TESProduceForm_lambda_3917b636_operator_call {
@@ -419,7 +420,7 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR &arRef, NiAVObject *apRef3D, 
 }   // namespace ns_TESProduceForm_UpdateProduce3D
 
 // @f4 0x140162870
-namespace ns_TESProduceForm_SetHarvested {
+
 class ExtraDataList;
 void* TESForm_GetFormComponent_2(ExtraDataList* list, uint32_t type);
 
@@ -589,7 +590,7 @@ public:
 };
 
 // Resets the reference when it has the reset data; returns whether it did.
-bool TESProduceForm_SetHarvested(TESObjectREFR* ref, bool flag) {
+bool TESProduceForm::SetHarvested(TESObjectREFR* ref, bool flag) {
     if (ref && TESForm_GetFormComponent_2(ref->extraList, 0x44525043)) {
         ref->ClearFlags(0x200000);
         TESForm_SetEmpty(ref, flag);
@@ -602,7 +603,7 @@ bool TESProduceForm_SetHarvested(TESObjectREFR* ref, bool flag) {
     }
     return false;
 }
-}   // namespace ns_TESProduceForm_SetHarvested
+
 
 // @f4 0x140162970
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -2411,7 +2412,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
     BSEventNotifyControl_Stop = 1
 };
-
 
 
 struct PickRefStateChangedEvent;

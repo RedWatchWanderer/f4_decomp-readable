@@ -11,9 +11,10 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x1420f1f40
-namespace ns_BSGFxShaderFXTarget_SetGameColors {
+
 struct GameColorData {
     float values[24];
 };
@@ -46,7 +47,7 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpS
 void BSTEventSource_ApplyColorUpdateEvent_Notify(EventSinkList* sinks, ApplyColorUpdateEvent* flag);
 
 
-void BSGFxShaderFXTarget_SetGameColors(const GameColorData& settings)
+void BSGFxShaderFXTarget::SetGameColors(const GameColorData& settings)
 {
     ApplyColorUpdateEvent flag = ApplyColorUpdateEvent();
     BSGFxShaderFXTarget_GameColors = settings;
@@ -57,7 +58,7 @@ void BSGFxShaderFXTarget_SetGameColors(const GameColorData& settings)
     }
     BSTEventSource_ApplyColorUpdateEvent_Notify(&source->sinks, &flag);
 }
-}   // namespace ns_BSGFxShaderFXTarget_SetGameColors
+
 
 // @f4 0x1420f2360
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -130,7 +131,6 @@ public:
         return uiIndex;
     }
 };
-
 
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>: pages of N items; the destructor is out of line)

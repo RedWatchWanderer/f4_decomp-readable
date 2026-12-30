@@ -91,6 +91,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSPathingSolution.h"
 #include "types/CombatPathingSolution.h"
+#include "types/CombatPathUtilities.h"
 
 // @f4 0x1411f7700
 namespace ns_CombatPathUtilities_lambda_3917b636_operator_call {
@@ -1216,7 +1217,6 @@ public:
 };
 
 
-
 template<class TItem>
 class BSScrapArray : public BSTArray<TItem, BSScrapArrayAllocator>
 {
@@ -1409,7 +1409,7 @@ bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,i
 }   // namespace ns_CombatPathUtilities_CalculateAlternatePathStartLocations
 
 // @f4 0x1411f8bf0
-namespace ns_CombatPathUtilities_StartFollowingPath {
+
 class Actor;
 // src: PC_PDB_2019 0x1411f8bf0
 
@@ -1508,7 +1508,7 @@ void* CombatMantlePathController_ctor(void* memory, CombatCoverLocation* object)
 void CombatPath_AddPathController(void* holder, void* created);
 void CombatPath_Fail(void* holder);
 
-void CombatPathUtilities_StartFollowingPath(Actor* context, CombatPath* holder)
+void CombatPathUtilities::StartFollowingPath(Actor* context, CombatPath* holder)
 {
     if (CombatPathUtilities_GetChildPath(holder) != 0)
         return;
@@ -1556,7 +1556,7 @@ void CombatPathUtilities_StartFollowingPath(Actor* context, CombatPath* holder)
         return;
     }
 }
-}   // namespace ns_CombatPathUtilities_StartFollowingPath
+
 
 // @f4 0x1411f8d30
 struct StandInPathPoint { char pad[0x2b]; uint8_t flags; char pad2[0x38 - 0x2c]; };   // src: reasoned
@@ -1728,17 +1728,17 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* self)
 }   // namespace ns_CombatPathUtilities_GetDesiredSpeed
 
 // @f4 0x1411f9020
-namespace ns_CombatPathUtilities_GetSpeed {
+
 extern "C" float CombatPath_GetNormalizedSpeed(int a);
 
-int CombatPathUtilities_GetSpeed(float a) {
+int CombatPathUtilities::GetSpeed(float a) {
     for (int i = 5; i >= 1; --i) {
         if (a >= CombatPath_GetNormalizedSpeed(i))
             return i;
     }
     return 0;
 }
-}   // namespace ns_CombatPathUtilities_GetSpeed
+
 
 // @f4 0x1411f9070
 namespace ns_CombatPathUtilities_CreateActorAvoidNode {
@@ -15104,7 +15104,6 @@ class CombatPathRequestWeightedMultiGoal;
 class CombatPathDestinationRefs;
 
 
-
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
 {
@@ -21279,7 +21278,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
 class TESWorldSpace;
-
 
 
 // src: PC_PDB_2019 BSTTuple<BGSWorldLocation,float>

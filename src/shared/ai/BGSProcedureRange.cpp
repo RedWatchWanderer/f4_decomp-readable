@@ -8410,15 +8410,14 @@ bool BGSProcedureRange_GetAllowPreferredSpeed()
 }
 
 // @f4 0x140022f30
-namespace ns_MovementParameters_GetAngleAcceleration {
-class MovementParameters;
 
-float MovementParameters_GetAngleAcceleration(const MovementParameters* parameters)
+
+float MovementParameters::GetAngleAcceleration() const
 {
-    const char* fields = reinterpret_cast<const char*>(parameters);
+    const char* fields = reinterpret_cast<const char*>(this);
     return *reinterpret_cast<const float*>(fields + 0x28);
 }
-}   // namespace ns_MovementParameters_GetAngleAcceleration
+
 
 // @f4 0x140022f40
 namespace ns_BSTHashMapBase_GetAt_Actor_RangeFollowerInfo_BSTScatterTableHeapAllocator {
@@ -8781,12 +8780,12 @@ NiPoint3 BSNavmesh::GetCenter(uint16_t ausTriangle) const
 }   // namespace ns_BSNavmesh_GetCenter_ushort
 
 // @f4 0x140023350
-namespace ns_MovementParameters_GetClassType {
+
 extern uint32_t MovementParameters_GetClassType_icrc;
 
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* value, const char* name, uint32_t flags, uint32_t reserved);
 
-uint32_t MovementParameters_GetClassType()
+uint32_t MovementParameters::GetClassType()
 {
     if (MovementParameters_GetClassType_icrc == 0)
     {
@@ -8794,7 +8793,7 @@ uint32_t MovementParameters_GetClassType()
     }
     return MovementParameters_GetClassType_icrc;
 }
-}   // namespace ns_MovementParameters_GetClassType
+
 
 // @f4 0x1400233e0
 namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle {
@@ -8889,15 +8888,15 @@ unsigned char TESForm::GetDisabled() const
 }   // namespace ns_TESForm_GetDisabled
 
 // @f4 0x140023470
-namespace ns_TESForm_GetDisabledOrDeleted {
+
 class TESFileArray;
-bool TESForm_GetDisabledOrDeleted(const TESForm* form)
+bool TESForm::GetDisabledOrDeleted() const
 {
-    const uint8_t disabled = static_cast<uint8_t>(form->iFormFlags >> 11);
-    const uint8_t deleted = static_cast<uint8_t>(form->iFormFlags >> 5);
+    const uint8_t disabled = static_cast<uint8_t>(iFormFlags >> 11);
+    const uint8_t deleted = static_cast<uint8_t>(iFormFlags >> 5);
     return (disabled & 1) || (deleted & 1);
 }
-}   // namespace ns_TESForm_GetDisabledOrDeleted
+
 
 // @f4 0x140023490
 namespace ns_BSPathingSolution_GetFirstNode_BGSProcedureRange {
@@ -9828,22 +9827,22 @@ bool Actor::IsSneaking()
 }   // namespace ns_Actor_IsSneaking
 
 // @f4 0x1400244d0
-namespace ns_BSSpinLock_Lock {
+
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 // src: PDB 1.10.155
 // BSSpinLock::Lock
-void BSSpinLock_Lock(BSSpinLock* lock, const char* formal)
+void BSSpinLock::Lock(const char* formal)
 {
     unsigned long currentThreadId;
 
     currentThreadId = GetCurrentThreadId();
-    if (lock->owningThread == currentThreadId) {
-        _InterlockedIncrement((long*)&lock->lockCount);
+    if (owningThread == currentThreadId) {
+        _InterlockedIncrement((long*)&lockCount);
     } else {
         unsigned int spinCount = 0;
-        while (_InterlockedCompareExchange((long*)&lock->lockCount, 1, 0) != 0) {
+        while (_InterlockedCompareExchange((long*)&lockCount, 1, 0) != 0) {
             unsigned long sleepMs;
             if (spinCount < 0x2710) {
                 ++spinCount;
@@ -9853,11 +9852,11 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* formal)
             }
             Sleep(sleepMs);
         }
-        lock->owningThread = (unsigned int)currentThreadId;
+        owningThread = (unsigned int)currentThreadId;
         _mm_mfence();
     }
 }
-}   // namespace ns_BSSpinLock_Lock
+
 
 // @f4 0x140024550
 namespace ns_BSTArray_MoveItems_MovementMessageUpdateRequestImmediate {

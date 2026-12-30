@@ -566,7 +566,7 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
 
 // @f4 0x1405574c0
 #pragma push_macro("_CRT_SECURE_NO_WARNINGS")
-namespace ns_ScriptRunner_ScriptError {
+
 #define _CRT_SECURE_NO_WARNINGS
 
 // src: PDB 1.10.155
@@ -583,16 +583,16 @@ struct Script {
 
 // Function matches ScriptRunner_ScriptError_Script_char, 71 bytes
 // src: PDB 1.10.155
-void ScriptRunner_ScriptError(ScriptRunner* this_, Script* apScript, const char* text, ...)
+void ScriptRunner::ScriptError(Script* apScript, const char* text, ...)
 {
     char buffer[0x108]; // 264 bytes, placed at rsp+0x20
     va_list ArgList;
     va_start(ArgList, text);
     vsprintf(buffer, text, ArgList);
     apScript->m_header.dataSize = 0;
-    this_->m_bScriptErrorFound = true;
+    m_bScriptErrorFound = true;
 }
-}   // namespace ns_ScriptRunner_ScriptError
+
 #pragma pop_macro("_CRT_SECURE_NO_WARNINGS")
 
 // @f4 0x140557510

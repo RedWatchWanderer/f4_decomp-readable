@@ -2,11 +2,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "types/hclSimClothInstance.h"
+#include "types/hclConstraintStiffnessModelUtil.h"
 
 // @f4 0x141dd9c90
-namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance {
 
-void hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(hclSimClothInstance* params, int mode, float valueA, float valueB)
+
+void hclConstraintStiffnessModelUtil::setStiffnessModel(hclSimClothInstance* params, int mode, float valueA, float valueB)
 {
     params->m_constraintStiffnessModelType = mode;
     if (mode == 1) {
@@ -17,7 +18,7 @@ void hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(hclSi
         params->m_worldSteppingFactor = valueB;
     }
 }
-}   // namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance
+
 
 // @f4 0x141dd9cd0
 namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance {

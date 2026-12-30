@@ -39,6 +39,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ShadowSceneNode.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1401dc720
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -240,10 +241,6 @@ class NiPointer
 public:
     T* m_pObject;
 };
-
-
-
-
 
 
 template <class T, class Ops>
@@ -1129,7 +1126,6 @@ struct Unknown_Lambda {
 
     Unknown_Array* cells;
 };
-
 
 
 // BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
@@ -3364,19 +3360,19 @@ void BSShaderAccumulator::BSShaderAccumulator_SetEyePosition(const Point3& a_poi
 }   // namespace ns_BSShaderAccumulator_SetEyePosition
 
 // @f4 0x1401e0f00
-namespace ns_BSFadeNode_SetFadeEnabled {
+
 // Stores the byte argument into two global flags and clears a third global.
 extern uint8_t BSFadeNode_bFadeEnabled;
 extern uint8_t BSFadeNode_bDrawFadingEnabled;
 extern uint32_t BSFadeNode_iFadeEnableCounter;
 
-void BSFadeNode_SetFadeEnabled(bool value)
+void BSFadeNode::SetFadeEnabled(bool value)
 {
     BSFadeNode_bFadeEnabled = value;
     BSFadeNode_bDrawFadingEnabled = value;
     BSFadeNode_iFadeEnableCounter = 0;
 }
-}   // namespace ns_BSFadeNode_SetFadeEnabled
+
 
 // @f4 0x1401e0f20
 namespace ns_LocalMapCamera_DefaultState_SetInitialPosition {

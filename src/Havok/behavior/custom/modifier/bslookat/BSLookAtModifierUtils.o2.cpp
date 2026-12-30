@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "types/BSLookAtModifierUtils.h"
 
 // @f4 0x14200a0c0
 template <class T> struct MyArray
@@ -25,7 +26,7 @@ struct BSLookAtModifierBoneData
 };
 
 // src: PC_PDB_2019 0x14200a0c0
-void BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform(const hkaSkeleton& arSkeletonC,
+void BSLookAtModifierUtils::ComputeRefPoseBoneModelSpaceTransform(const hkaSkeleton& arSkeletonC,
                    const BSLookAtModifierBoneData& arBoneC,
                    hkQsTransformf& arBoneMS)
 {

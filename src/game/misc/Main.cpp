@@ -51,6 +51,10 @@
 #include "types/PositionPlayerEvent.h"
 #include "types/BSCullingProcess.h"
 #include "types/BSSceneGraph.h"
+#include "types/FileFinder.h"
+#include "types/BSAudioCallbacks.h"
+#include "types/BSFadeNode.h"
+#include "types/PlayerSleepWaitMovementControllerAdapter.h"
 
 // @f4 0x140d4aed0
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -1189,7 +1193,7 @@ void ChunkQueue_PopFrontItem(ChunkQueue* q, bool freePages)
 }   // namespace ns_BSTObjectArena_ClearFront_BSPointerHandle_Actor
 
 // @f4 0x140d4be80
-namespace ns_FileFinder_Close {
+
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* FileFinder_pFinder;
@@ -1198,7 +1202,7 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void FileFinder_dtor(void*);
 
-void FileFinder_Close()
+void FileFinder::Close()
 {
     void* value = FileFinder_pFinder;
     if (value != 0) {
@@ -1209,7 +1213,7 @@ void FileFinder_Close()
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
     }
 }
-}   // namespace ns_FileFinder_Close
+
 
 // @f4 0x140d4bfb0
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Create {
@@ -1917,13 +1921,13 @@ void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::DestructItems(un
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140d4ce70
-namespace ns_BSAudioCallbacks_DoNothingPostProcessFunc {
+
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void BSAudioCallbacks_DoNothingPostProcessFunc()
+void BSAudioCallbacks::DoNothingPostProcessFunc()
 {
 }
-}   // namespace ns_BSAudioCallbacks_DoNothingPostProcessFunc
+
 
 // @f4 0x140d4ce80
 namespace ns_BSTCommonMessageQueue_BSPackedTask_DoTryPop {
@@ -2231,13 +2235,13 @@ void* Sun::GetSunQueryGeo() {
 }
 
 // @f4 0x140d4d270
-namespace ns_BSFadeNode_IncFadeCounter {
+
 extern unsigned int BSFadeNode_iFadeCounter;
-void BSFadeNode_IncFadeCounter()
+void BSFadeNode::IncFadeCounter()
 {
     ++BSFadeNode_iFadeCounter;
 }
-}   // namespace ns_BSFadeNode_IncFadeCounter
+
 
 // @f4 0x140d4d280
 namespace ns_BSSearchPath_InitCallback {
@@ -9121,8 +9125,8 @@ void PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet()
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet
 
 // @f4 0x140d53540
-namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSet {
-class PlayerSleepWaitMovementControllerAdapter;
+
+
 extern const void* const PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -9133,7 +9137,7 @@ struct Functor {
 void ProcessLists_ForEachMovementController(void* state, Functor* functor);
 void IMovementControllerNPCFunctor_dtor(Functor* functor);
 
-void PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSet(PlayerSleepWaitMovementControllerAdapter* unused)
+void PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSet()
 {
     Functor functor;
     functor.vtable = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
@@ -9141,7 +9145,7 @@ void PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSet(PlayerSleepWai
     functor.vtable = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
     IMovementControllerNPCFunctor_dtor(&functor);
 }
-}   // namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSet
+
 
 // @f4 0x140d53580
 namespace ns_InitGameDataThread_ThreadProc {

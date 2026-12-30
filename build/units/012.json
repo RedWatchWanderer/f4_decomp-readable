@@ -17100,7 +17100,7 @@
 },
 {
 "address":"0x1416b2ba0",
-"symbol":"?hknpStreamContactJacobianUtil_scaleFriction@ns_hknpStreamContactJacobianUtil_scaleFriction@@YAXPEAUhknpStreamContactJacobian@1@MM@Z",
+"symbol":"?scaleFriction@hknpStreamContactJacobianUtil@@SAXPEAUhknpStreamContactJacobian@@MM@Z",
 "size":96
 },
 {
@@ -68113,7 +68113,7 @@
 },
 {
 "address":"0x141764c70",
-"symbol":"?hknpConstraintSolver_solveJacobians@ns_hknpConstraintSolver_solveJacobians@@YAPEBUhknpCsJacRange@1@PEAVhknpConstraintSolver@@AEBVhknpSimulationThreadContext@@AEBUhknpSolverStepInfo@1@AEBUhknpSolverStep@1@PEBU21@PEAUhknpSolverVelocity@1@5AEBUhknpIdxRange@@6@Z",
+"symbol":"?solveJacobians@hknpConstraintSolver@@UEAAPEBUhknpCsJacRange@@AEBVhknpSimulationThreadContext@@AEBVhknpSolverStepInfo@@AEBUhknpSolverStep@@PEBU2@PEAVhknpSolverVelocity@@4AEBUhknpIdxRange@@5@Z",
 "size":32
 },
 {

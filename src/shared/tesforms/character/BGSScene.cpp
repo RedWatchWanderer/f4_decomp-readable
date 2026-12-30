@@ -3835,18 +3835,18 @@ extern "C" void BGSScene_SaveGameStaticData(BGSSaveGameBuffer* self)
 }   // namespace ns_BGSScene_SaveGameStaticData
 
 // @f4 0x14058f8a0
-namespace ns_BGSScene_LoadGameStaticData {
+
 class BGSLoadGameBuffer;
 extern unsigned char bRandomscenerunning[];
 extern unsigned char fAnotherRandomSceneTimer[];
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
-void BGSScene_LoadGameStaticData(BGSLoadGameBuffer* apArg1)
+void BGSScene::LoadGameStaticData(BGSLoadGameBuffer* apArg1)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, bRandomscenerunning, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apArg1, fAnotherRandomSceneTimer, 4, 4);
 }
-}   // namespace ns_BGSScene_LoadGameStaticData
+
 
 // @f4 0x14058f8f0
 namespace ns_BGSScene_RevertStaticData {

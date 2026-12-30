@@ -8,6 +8,7 @@
 #include <locale.h>
 #include "BSTArray.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141699120
 namespace ns_hkMonitorStream_resize {
@@ -118,7 +119,7 @@ uint32_t hkMonitorStream_clear(uint64_t self)
 }   // namespace ns_hkMonitorStream_clear
 
 // @f4 0x141699270
-namespace ns_hkMonitorStream_init {
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
 
@@ -163,7 +164,7 @@ struct ThreadDebugState
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern unsigned long hkMonitorStream_m_instance;
 
-void hkMonitorStream_init()
+void hkMonitorStream::init()
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     ThreadDebugState* state = static_cast<ThreadDebugState*>(router->debug->BlockAlloc(sizeof(ThreadDebugState)));
@@ -174,7 +175,7 @@ void hkMonitorStream_init()
     state->previousScope = 0;
     state->lastRecord = 0;
 }
-}   // namespace ns_hkMonitorStream_init
+
 
 // @f4 0x1416992d0
 namespace ns_hkMonitorStream_quit {

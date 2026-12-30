@@ -8,10 +8,11 @@
 #include "shared/FACTION_RANK.h"
 #include "BSTArray_inst.h"
 #include "types/ExtraDataList.h"
+#include "Actor.h"
 
 // @f4 0x140d85d90
-namespace ns_Actor_ComputeOffsetForFollowers {
-class Actor;
+
+
 // addr: 0x140d85d90
 // src: reasoned from PC_PDB_2019 0x140d85d90
 
@@ -34,7 +35,7 @@ struct ScrapArray {
     BSTArrayBase base;
 };
 
-float Actor_ComputeOffsetForFollowers(Actor* actor)
+float Actor::ComputeOffsetForFollowers()
 {
     float result = 0.0f;
     ScrapArray followers;
@@ -44,8 +45,8 @@ float Actor_ComputeOffsetForFollowers(Actor* actor)
     BSTArrayBase_ctor(&followers.base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(reinterpret_cast<BSScrapArrayAllocator*>(&followers));
     BSTArrayBase_InitialReserve(&followers.base, &functor, 0x20, 8);
-    if (Actor_CollectFollowers(actor, &followers))
-        result = Actor_ComputeOffsetForFollowers_BSScrapArray(actor, &followers, fFollowerTeleportOffsetFudgeSC_uValue_str);
+    if (Actor_CollectFollowers(this, &followers))
+        result = Actor_ComputeOffsetForFollowers_BSScrapArray(this, &followers, fFollowerTeleportOffsetFudgeSC_uValue_str);
     if (followers.data) {
         BSScrapArrayAllocator_Deallocate(&followers);
         followers.base.size = 0;
@@ -53,7 +54,7 @@ float Actor_ComputeOffsetForFollowers(Actor* actor)
     BSTArrayBase_dtor(&followers.base);
     return result;
 }
-}   // namespace ns_Actor_ComputeOffsetForFollowers
+
 
 // @f4 0x140da2b30
 namespace ns_Actor_GetFactionMinorCrime {

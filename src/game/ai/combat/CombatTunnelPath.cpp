@@ -39,6 +39,7 @@
 #include "types/BSPathingDoor.h"
 #include "BSPointerHandle.h"
 #include "types/CombatObjectSaveLoadManager.h"
+#include "shared/CombatEvent.h"
 
 // @f4 0x1409b94a0
 namespace ns_CombatTunnelPath_lambda_3917b636_operator_call {
@@ -1976,17 +1977,17 @@ void CombatPathController_Finish()
 }
 
 // @f4 0x1409bba20
-namespace ns_CombatEvent_GenerateClassType {
+
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 // src: reasoned name (one instance of a template). Looks the name up and returns the id it gives.
-uint32_t CombatEvent_GenerateClassType(const char* name)
+uint32_t CombatEvent::GenerateClassType(const char* name)
 {
     uint32_t id;
     BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
     return id;
 }
-}   // namespace ns_CombatEvent_GenerateClassType
+
 
 // @f4 0x1409bba50
 namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType {

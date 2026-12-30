@@ -80,6 +80,8 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/CombatBehaviorNode.h"
 #include "types/CombatBehaviorController.h"
+#include "types/CombatBehaviorAccessors.h"
+#include "shared/CombatPathingGoalPolicyWithdraw.h"
 
 // @f4 0x14086ead0
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -689,8 +691,6 @@ void CombatBehaviorTreeCreateContextNodeCombatBehaviorContextChargingMovement::E
 
 // @f4 0x14086f000
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorDynamicSelector {
-
-
 
 
 // src: PDB 1.10.155 (CombatBehaviorDynamicSelector<Selector>: CombatBehaviorNode, Selector; both bases empty)
@@ -1638,9 +1638,6 @@ public:
 // src: RTTI (class key)
 
 
-
-
-
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
 public:
@@ -2586,7 +2583,7 @@ void CombatBehaviorContext_CombatBehaviorContextCloseMovement_Fail(void* address
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextCloseMovement_Fail
 
 // @f4 0x140870280
-namespace ns_CombatBehaviorAccessors_Fail {
+
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
 
@@ -2596,13 +2593,13 @@ void CombatBehaviorThread_SetFailed(ThreadState* state, bool flag);  // the firs
 void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
 
 // src: reasoned name (one instance of a template). Runs both steps on this thread's state object.
-void CombatBehaviorAccessors_Fail()
+void CombatBehaviorAccessors::Fail()
 {
     ThreadState* state = CombatBehaviorController_pCurrentThread;
     CombatBehaviorThread_SetFailed(state, true);
     CombatBehaviorThread_Ascend(state);
 }
-}   // namespace ns_CombatBehaviorAccessors_Fail
+
 
 // @f4 0x140870310
 struct Handler
@@ -2771,46 +2768,46 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyWithdra
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyWithdraw
 
 // @f4 0x140870410
-namespace ns_CombatPathingGoalPolicy_GenerateClassType {
+
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 // src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
-uint32_t CombatPathingGoalPolicy_GenerateClassType(const char* name)
+uint32_t CombatPathingGoalPolicy::GenerateClassType(const char* name)
 {
     uint32_t id = 0;
     BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
     return id;
 }
-}   // namespace ns_CombatPathingGoalPolicy_GenerateClassType
+
 
 // @f4 0x140870440
-namespace ns_CombatPathingRequest_GenerateClassType {
+
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 // src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
-uint32_t CombatPathingRequest_GenerateClassType(const char* name)
+uint32_t CombatPathingRequest::GenerateClassType(const char* name)
 {
     uint32_t id = 0;
     BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
     return id;
 }
-}   // namespace ns_CombatPathingRequest_GenerateClassType
+
 
 // @f4 0x140870470
-namespace ns_CombatPathingSearchPolicy_GenerateClassType {
+
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 // src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
-uint32_t CombatPathingSearchPolicy_GenerateClassType(const char* name)
+uint32_t CombatPathingSearchPolicy::GenerateClassType(const char* name)
 {
     uint32_t id = 0;
     BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
     return id;
 }
-}   // namespace ns_CombatPathingSearchPolicy_GenerateClassType
+
 
 // @f4 0x1408704f0
 namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorChargingMovement_2 {
@@ -4441,7 +4438,7 @@ uint32_t CombatPathingGoalPolicyCharge_GetClassType()
 }   // namespace ns_CombatPathingGoalPolicyCharge_GetClassType
 
 // @f4 0x1408723f0
-namespace ns_CombatPathingGoalPolicyWithdraw_GetClassType {
+
 extern const char str_CombatPathingGoalPolicyWithdraw[];  // "CombatPathingGoalPolicyWithdraw"
 extern unsigned CombatPathingGoalPolicyWithdraw_GetClassType_uiclassType;
 extern unsigned CombatPathingGoalPolicyWithdraw_GetClassType_local_static_guard;
@@ -4450,7 +4447,7 @@ extern void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* aiCRC, const ch
 
 // CombatPathingGoalPolicyWithdraw::GetClassType
 // src: PDB 1.10.155
-unsigned int CombatPathingGoalPolicyWithdraw_GetClassType()
+unsigned int CombatPathingGoalPolicyWithdraw::GetClassType()
 {
     if ((CombatPathingGoalPolicyWithdraw_GetClassType_local_static_guard & 1u) == 0)
     {
@@ -4462,7 +4459,7 @@ unsigned int CombatPathingGoalPolicyWithdraw_GetClassType()
     }
     return CombatPathingGoalPolicyWithdraw_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatPathingGoalPolicyWithdraw_GetClassType
+
 
 // @f4 0x140872440
 namespace ns_CombatPathingSearchPolicyCharge_GetClassType {
@@ -4549,7 +4546,7 @@ char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovemen
 }   // namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovement
 
 // @f4 0x1408725e0
-namespace ns_CombatBehaviorAccessors_GetFailed {
+
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
 
@@ -4562,11 +4559,11 @@ struct ThreadStateMode {
 };
 
 // src: reasoned name. Whether this thread's state object is in mode 1.
-bool CombatBehaviorAccessors_GetFailed()
+bool CombatBehaviorAccessors::GetFailed()
 {
     return reinterpret_cast<ThreadStateMode*>(CombatBehaviorController_pCurrentThread)->mode == 1;
 }
-}   // namespace ns_CombatBehaviorAccessors_GetFailed
+
 
 // @f4 0x140872610
 namespace ns_BSTArray_GetFirst_BSPointerHandle {
@@ -7587,7 +7584,6 @@ public:
 };
 
 
-
 // Object reached through the policy's first pointer member.
 class CombatPathingGoal
 {
@@ -8910,7 +8906,6 @@ namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 
 
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -8929,13 +8924,6 @@ class CombatChargingSearchData : public CombatObject {
 };
 
 
-
-
-
-
-
-
-
 // src: PC_PDB_2019 CombatPathingGoalPolicyCharge
 class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicyFindTargetLocation {
 public:
@@ -8947,7 +8935,6 @@ public:
 
     NiPointer<CombatChargingSearchData> spSearchData;
 };
-
 
 
 template <class Goal, class Search>
@@ -9995,7 +9982,6 @@ namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 
 
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -10014,7 +10000,6 @@ class CombatChargingSearchData : public CombatObject {
 };
 
 
-
 // The reference manager of an intrusively counted smart pointer.  src: PC_PDB_2019 (BSTSmartPointer argument)
 struct BSTSmartPointerIntrusiveRefCount {
 };
@@ -10030,7 +10015,6 @@ public:
 };
 
 
-
 class BSPathingAvoidNodeArray;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
@@ -10039,10 +10023,6 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-
-
-
-
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -10111,11 +10091,6 @@ public:
     NiPointer<CombatPathingSearchArea> spSearchArea;
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
-
-
-
-
-
 
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyCharge
@@ -10407,8 +10382,6 @@ void CombatBehaviorThread_Pause(void* obj)
 
 // @f4 0x140878e80
 namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_PopFront {
-
-
 
 
 template <class Node, class Edge> class AStarNode {

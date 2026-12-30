@@ -1628,7 +1628,7 @@ int BGSSynchronizedAnimationManager_ProcessEvent_AnimationDataCleanupEvent(BGSSy
 }   // namespace ns_BGSSynchronizedAnimationManager_ProcessEvent_AnimationDataCleanupEvent
 
 // @f4 0x1408129a0
-namespace ns_SynchronizedAnimationSingleton_KillSDM {
+
 struct LazyStatic;
 struct LazyResult;
 
@@ -1642,7 +1642,7 @@ extern void* ISynchronizedAnimationSingleton_pInstance;        // a pointer clea
 
 // src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
-void SynchronizedAnimationSingleton_KillSDM()
+void SynchronizedAnimationSingleton::KillSDM()
 {
     LazyResult* result = BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton;
     ISynchronizedAnimationSingleton_pInstance = 0;
@@ -1651,7 +1651,7 @@ void SynchronizedAnimationSingleton_KillSDM()
         BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton = 0;
     }
 }
-}   // namespace ns_SynchronizedAnimationSingleton_KillSDM
+
 
 // @f4 0x1408129e0
 // Does nothing (an empty override or callback).

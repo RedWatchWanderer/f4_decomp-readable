@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x14283ab50
 namespace ns_BSShaderMaterial_ctor {
@@ -16,7 +17,6 @@ namespace ns_BSShaderMaterial_ctor {
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
-
 
 
 // A count of the owners of an object.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -261,17 +261,17 @@ void BSShaderMaterial_CreateDefault()
 }   // namespace ns_BSShaderMaterial_CreateDefault
 
 // @f4 0x14283ae80
-namespace ns_BSShaderMaterial_DestroyDefault {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern void* BSShaderMaterial_pDefault;
 void BSMaterialManager_UnregisterMaterial(void*, void*);
 
-void BSShaderMaterial_DestroyDefault()
+void BSShaderMaterial::DestroyDefault()
 {
     BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, BSShaderMaterial_pDefault);
     BSShaderMaterial_pDefault = 0;
 }
-}   // namespace ns_BSShaderMaterial_DestroyDefault
+
 
 // @f4 0x14283aeb0
 class BSShaderMaterial;

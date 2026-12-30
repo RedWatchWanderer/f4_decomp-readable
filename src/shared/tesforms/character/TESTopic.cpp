@@ -384,7 +384,6 @@ namespace ns_TESTopic_BelongsInGroup {
 // src: public PC_PDB_2019 0x140619490 TESTopic::BelongsInGroup
 
 
-
 struct TESTopic
 {
     char pad00[0x40];
@@ -1047,14 +1046,14 @@ void TESTopic_AddTopicToSortedList(SortedItem* item, SortedItemList* list, bool 
 }   // namespace ns_TESTopic_AddTopicToSortedList
 
 // @f4 0x140619db0
-namespace ns_TESTopic_CompareTopics {
+
 // src: PC_PDB_2019 0x140619db0
 // TESTopic layout and virtual slots (0-58) from PC_PDB_2019 (BaseFormComponent 0-6, TESForm 7-58).
 
 struct TESFile; 
 
 
-bool TESTopic_CompareTopics(TESTopic* apTopic1, TESTopic* apTopic2, bool abUsePriority)
+bool TESTopic::CompareTopics(TESTopic* apTopic1, TESTopic* apTopic2, bool abUsePriority)
 {
     bool bRetVal = false;
     if (apTopic1 && apTopic2)
@@ -1072,7 +1071,7 @@ bool TESTopic_CompareTopics(TESTopic* apTopic1, TESTopic* apTopic2, bool abUsePr
     }
     return bRetVal;
 }
-}   // namespace ns_TESTopic_CompareTopics
+
 
 // @f4 0x14061a1d0
 namespace ns_TESTopic_IsParentForm {
@@ -1101,12 +1100,12 @@ bool TESTopic::IsFormTypeChild(unsigned char c)
 }   // namespace ns_TESTopic_IsFormTypeChild
 
 // @f4 0x14061a1f0
-namespace ns_TESTopic_IsFormTypeDialogueChild {
-bool TESTopic_IsFormTypeDialogueChild(unsigned char value)
+
+bool TESTopic::IsFormTypeDialogueChild(unsigned char value)
 {
     return value == 0x4fu;
 }
-}   // namespace ns_TESTopic_IsFormTypeDialogueChild
+
 
 // @f4 0x14061a7a0
 namespace ns_TESTopic_GetMatchingInfo {

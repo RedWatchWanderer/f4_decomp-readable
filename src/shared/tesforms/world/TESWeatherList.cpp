@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/TESWeather.h"
+#include "types/TESWeatherList.h"
 
 // @f4 0x14048f3c0
 extern "C" {
@@ -587,12 +588,12 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
 }   // namespace ns_BSSimpleList_WeatherEntry_Sort
 
 // @f4 0x1404900d0
-namespace ns_TESWeatherList_SortCompare {
+
 struct WeatherEntry { unsigned char unknown[8]; unsigned key; };
 
-int TESWeatherList_SortCompare(WeatherEntry* left, WeatherEntry* right)
+int TESWeatherList::SortCompare(WeatherEntry* left, WeatherEntry* right)
 {
     if (left->key > right->key) return -1;
     return left->key < right->key;
 }
-}   // namespace ns_TESWeatherList_SortCompare
+

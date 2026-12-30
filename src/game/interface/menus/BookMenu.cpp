@@ -28,6 +28,7 @@
 #include "types/BSInputDeviceManager.h"
 #include "types/GameMenuBase.h"
 #include "shared/NiQuaternion.h"
+#include "types/BookMenu.h"
 
 // @f4 0x141257680
 namespace ns_BookMenu_lambda_3917b636_operator_call {
@@ -672,8 +673,6 @@ private:
 };
 
 
-
-
 // src: PC_PDB_2019 0x141258330
 class BookMenu : public GameMenuBase,
                  public SimpleAnimationGraphManagerHolder,
@@ -847,11 +846,11 @@ void BookMenu_Call(char* self, char* arParams)
 }   // namespace ns_BookMenu_Call
 
 // @f4 0x141258a20
-namespace ns_BookMenu_SetBookVisibility {
+
 extern char* pBookMenu;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BookMenu_SetBookVisibility(bool aVisible)
+void BookMenu::SetBookVisibility(bool aVisible)
 {
     char* value1 = pBookMenu;
     if (value1 != 0) {
@@ -864,7 +863,7 @@ void BookMenu_SetBookVisibility(bool aVisible)
         return;
     }
 }
-}   // namespace ns_BookMenu_SetBookVisibility
+
 
 // @f4 0x141259120
 namespace ns_BookMenu_GetIMGTagFilename {

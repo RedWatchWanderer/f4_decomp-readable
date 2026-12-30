@@ -30,6 +30,8 @@
 #include "shared/QueuedFile.h"
 #include "types/hkbAnimationBindingWithTriggers.h"
 #include "types/LoadedBehavior.h"
+#include "types/BSSubBehaviorGraphSingleton.h"
+#include "types/BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask.h"
 
 // @f4 0x141710800
 namespace ns_SharedBehaviorGraphData_ctor {
@@ -351,7 +353,7 @@ void Holder::BSSubBehaviorGraphSingleton_dtor()
 }   // namespace ns_BSSubBehaviorGraphSingleton_dtor
 
 // @f4 0x141710a00
-namespace ns_BSSubBehaviorGraphSingleton_InitSDM {
+
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingleton[];
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingletonDataQueuePolicy[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
@@ -359,7 +361,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonDataQueue
 void* BSSubBehaviorGraphSingleton_ctor(void*);
 void* CleanupQueue_ctor_BSSubBehaviorGraphSingletonDataQueuePolicy(void*);
 
-void BSSubBehaviorGraphSingleton_InitSDM()
+void BSSubBehaviorGraphSingleton::InitSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton == 0)
     {
@@ -370,7 +372,7 @@ void BSSubBehaviorGraphSingleton_InitSDM()
         BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonDataQueuePolicy = CleanupQueue_ctor_BSSubBehaviorGraphSingletonDataQueuePolicy(BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingletonDataQueuePolicy);
     }
 }
-}   // namespace ns_BSSubBehaviorGraphSingleton_InitSDM
+
 
 // @f4 0x141710a50
 namespace ns_BSSubBehaviorGraphSingleton_KillSDM {
@@ -4272,22 +4274,20 @@ extern "C" void* BSTScatterTableBase_EndImpl_hkbAnimationBindingWithTriggers(Tar
 }
 
 // @f4 0x141715930
-namespace ns_BSSubBehaviorGraphSingletonData_Finish {
-class BSSubBehaviorGraphSingletonData;
 
-void BSSubBehaviorGraphSingletonData_Finish(BSSubBehaviorGraphSingletonData*)
+
+void BSSubBehaviorGraphSingletonData::Finish()
 {
 }
-}   // namespace ns_BSSubBehaviorGraphSingletonData_Finish
+
 
 // @f4 0x141715940
-namespace ns_BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_Finish {
-class BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask;
 
-void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_Finish(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask*)
+
+void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask::Finish()
 {
 }
-}   // namespace ns_BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_Finish
+
 
 // @f4 0x141715950
 namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_NiPointer {

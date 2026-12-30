@@ -9,6 +9,7 @@
 #include "shared/NiAnimationKey.h"
 #include "shared/NiQuaternion.h"
 #include "types/NiRotKey.h"
+#include "types/NiTCBRotKey.h"
 
 // @f4 0x141c53fc0
 namespace ns_NiTCBRotKey_RegisterLoader {
@@ -228,7 +229,7 @@ uint64_t NiTCBRotKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 }   // namespace ns_NiTCBRotKey_SaveBinary
 
 // @f4 0x141c54440
-namespace ns_NiTCBRotKey_Copy {
+
 class NiAnimationKey;
 struct TCBRotationKeyData
 {
@@ -272,11 +273,11 @@ struct TCBRotationKeyData
 };
 
 // Copy function in the table of the animation keys: assigns one rotation key with tension, continuity and bias to another.
-void NiTCBRotKey_Copy(NiAnimationKey* target, const NiAnimationKey* source)
+void NiTCBRotKey::Copy(NiAnimationKey* target, const NiAnimationKey* source)
 {
     *reinterpret_cast<TCBRotationKeyData*>(target) = *reinterpret_cast<const TCBRotationKeyData*>(source);
 }
-}   // namespace ns_NiTCBRotKey_Copy
+
 
 // @f4 0x141c54580
 namespace ns_NiTCBRotKey_DeleteArray {
@@ -348,7 +349,6 @@ void NiTCBRotKey_Interpolate(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned 
 
 // @f4 0x141c54910
 namespace ns_NiTCBRotKey_FillDerivedVals {
-
 
 
 class NiTCBRotKey : public NiRotKey {

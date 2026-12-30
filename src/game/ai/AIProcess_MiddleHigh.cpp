@@ -45,6 +45,7 @@
 #include "shared/SavedContext.h"
 #include "shared/SubgraphIdentifier.h"
 #include "fields/AIProcess.h"
+#include "AIProcess.h"
 
 // @f4 0x140e6e770
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
@@ -9958,18 +9959,18 @@ void AIProcess_ClearMuzzleFlash(void* source, void* context, void* extra)
 }   // namespace ns_AIProcess_ClearMuzzleFlash
 
 // @f4 0x140e78340
-namespace ns_AIProcess_ClearMuzzleFlashes {
-class AIProcess;
+
+
 extern "C" void AIProcess_ForEachEquippedItem_lambda_8f8fe562(void* object, uint8_t count, void** items);
 
-void AIProcess_ClearMuzzleFlashes(AIProcess* object)
+void AIProcess::ClearMuzzleFlashes()
 {
     void* items[1];
     uint8_t data[1] = {};
     items[0] = data;
-    AIProcess_ForEachEquippedItem_lambda_8f8fe562(object, 0x2b, items);
+    AIProcess_ForEachEquippedItem_lambda_8f8fe562(this, 0x2b, items);
 }
-}   // namespace ns_AIProcess_ClearMuzzleFlashes
+
 
 // @f4 0x140e783c0
 namespace ns_AIProcess_StoreNodes {

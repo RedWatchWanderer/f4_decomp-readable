@@ -11,9 +11,10 @@
 #include <stdlib.h>
 #include <windows.h>
 #include "shared/BSShader.h"
+#include "types/BSDFPrePassShader.h"
 
 // @f4 0x142861d60
-namespace ns_BSDFPrePassShader_KillSDM {
+
 // Stand-in (Q5 flagged until include/ has the class).
 class Rel {
 public:
@@ -25,7 +26,7 @@ public:
 extern Rel* spBoneTintingMaskTexture;
 extern Rel* spBoneTintingScanTexture;
 
-void BSDFPrePassShader_KillSDM()
+void BSDFPrePassShader::KillSDM()
 {
     Rel* o = spBoneTintingMaskTexture;
     if (o) {
@@ -42,7 +43,7 @@ void BSDFPrePassShader_KillSDM()
         }
     }
 }
-}   // namespace ns_BSDFPrePassShader_KillSDM
+
 
 // @f4 0x142861dc0
 namespace ns_BSDFPrePassShader_InitChargenBoneTintTextures {

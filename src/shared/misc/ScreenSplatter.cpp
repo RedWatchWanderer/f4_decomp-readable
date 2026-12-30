@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include "BSTSingletonImplicit.h"
 #include "types/NiRTTI.h"
+#include "types/ScreenSplatter.h"
 
 // @f4 0x1401e4ab0
 namespace ns_BSSplatterExtraData_InitSDM {
@@ -43,13 +44,13 @@ void BSSplatterExtraData_InitSDM()
 }   // namespace ns_BSSplatterExtraData_InitSDM
 
 // @f4 0x1401e4ee0
-namespace ns_ScreenSplatter_Clear {
+
 extern int ScreenSplatter_uiCount;
 extern unsigned char ScreenSplatter_bEnabled;
 extern void* ScreenSplatter_spRoot;
 void NiNode_DetachAllChildren(void*);
 
-void ScreenSplatter_Clear()
+void ScreenSplatter::Clear()
 {
     if (ScreenSplatter_bEnabled != 0)
     {
@@ -57,7 +58,7 @@ void ScreenSplatter_Clear()
         ScreenSplatter_uiCount = 0;
     }
 }
-}   // namespace ns_ScreenSplatter_Clear
+
 
 // @f4 0x1401e51c0
 namespace ns_ScreenSplatter_Shutdown {

@@ -47,7 +47,6 @@ public:
 };
 
 
-
 extern "C" const char* BSFixedString_QString(void* name);
 void RecurseAndAddObjectsToPalette_NiAVObject_NiDefaultAVObjectPalette(NiAVObject* apObj3D, NiDefaultAVObjectPalette* apPalette);
 
@@ -2255,13 +2254,12 @@ void Table::BSTScatterTableBase_RemoveAtImpl_BSFixedString_NiAVObject(void* cons
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_NiAVObject
 
 // @f4 0x141bc2580
-namespace ns_NiAVObjectPalette_ResetAndFillFromScenegraph {
-class NiAVObjectPalette;
 
-void NiAVObjectPalette_ResetAndFillFromScenegraph(NiAVObjectPalette*)
+
+void NiAVObjectPalette::ResetAndFillFromScenegraph()
 {
 }
-}   // namespace ns_NiAVObjectPalette_ResetAndFillFromScenegraph
+
 
 // @f4 0x141bc2590
 namespace ns_BSTScatterTableKernel_RoundUp_NiAVObject {

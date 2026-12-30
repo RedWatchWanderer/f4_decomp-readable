@@ -1,6 +1,7 @@
 // Functions of bsshader/shaders/BSBloodSplatterShader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "types/BSBloodSplatterShader.h"
 
 // @f4 0x1428334b0
 struct Point {
@@ -45,7 +46,7 @@ extern unsigned BSBloodSplatterShader_iAdaptedLightRenderTarget;
 extern unsigned ImageSpaceTexture_GetRenderTarget(Query*);
 extern bool NiCamera_WorldPtToScreenPt3(NiCamera*, const Point&, float&, float&, float&, float);
 
-void BSBloodSplatterShader_ComputeScreenSpaceLightLoc(NiCamera* camera) {
+void BSBloodSplatterShader::ComputeScreenSpaceLightLoc(NiCamera* camera) {
     Point light = BSShaderManager_St->position;
     BSBloodSplatterShader_fAlpha = 0.0f;
     if (light == NiPoint3_ZERO) {

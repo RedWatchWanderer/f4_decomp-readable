@@ -26,7 +26,7 @@ void BSFixedString_ctor(BSFixedString* self);  // BSFixedString::BSFixedString  
 
 
 // BGSDestructibleObjectForm::AllocateStages  // src: PDB 1.10.155
-DestructibleObjectStage** BGSDestructibleObjectForm_AllocateStages(BGSDestructibleObjectForm* this_ptr, unsigned __int8 acStagesCount)
+DestructibleObjectStage**BGSDestructibleObjectForm::AllocateStages(unsigned __int8 acStagesCount)
 {
     if (acStagesCount == 0)
         return nullptr;

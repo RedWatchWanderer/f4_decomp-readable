@@ -358,7 +358,7 @@ NiAVObject* BSTempEffectDebris_Get3D(const BSTempEffectDebris* self) {
 }   // namespace ns_BSTempEffectDebris_Get3D
 
 // @f4 0x14072f9f0
-namespace ns_BSTempEffectDebris_AddtoDebrisCounter {
+
 // A node of the global doubly-linked list.  src: reasoned from the field accesses.
 struct ListNode {
     ListNode* next;   // +0x00
@@ -379,7 +379,7 @@ extern uint32_t      BSTempEffectDebris_DebrisLimitList_m_uiCount;  // element c
 
 // BSTempEffectDebris_AddtoDebrisCounter: insert value at the head of the global list.
 // Name unknown; kept as the address placeholder (Q9).
-void BSTempEffectDebris_AddtoDebrisCounter(BSTempEffectDebris* value) {
+void BSTempEffectDebris::AddtoDebrisCounter(BSTempEffectDebris* value) {
     if (!value)
         return;
 
@@ -399,7 +399,7 @@ void BSTempEffectDebris_AddtoDebrisCounter(BSTempEffectDebris* value) {
         BSTempEffectDebris_DebrisLimitList_m_pkHead = node;
     }
 }
-}   // namespace ns_BSTempEffectDebris_AddtoDebrisCounter
+
 
 // @f4 0x14072fa70
 namespace ns_BSTempEffectDebris_RemoveFromDebrisCounter {

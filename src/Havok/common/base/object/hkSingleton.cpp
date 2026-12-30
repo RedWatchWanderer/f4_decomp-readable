@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x14175b610
-namespace ns_hkSingletonInitNode_populate {
 
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void*, hkStringMapOperations);
@@ -48,7 +47,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void hkSingletonInitNode_populate(hkSingletonInitNode* dstBase, const hkSingletonInitNode* srcBase)
+void hkSingletonInitNode::populate(hkSingletonInitNode* dstBase, const hkSingletonInitNode* srcBase)
 {
     hkCachedHashMap srcNodeFromName;
     if (srcBase != 0)
@@ -76,7 +75,7 @@ void hkSingletonInitNode_populate(hkSingletonInitNode* dstBase, const hkSingleto
         } while (dstBase != 0);
     }
 }
-}   // namespace ns_hkSingletonInitNode_populate
+
 
 // @f4 0x14175b6e0
 namespace ns_hkSingletonInitNode_depopulate {
@@ -117,7 +116,6 @@ public:
 private:
     hkCachedHashMap<hkStringMapOperations, Allocator> m_map;
 };
-
 
 
 struct hkSingletonInitNode

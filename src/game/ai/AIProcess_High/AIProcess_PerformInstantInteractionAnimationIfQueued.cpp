@@ -94,35 +94,35 @@ inline bool IsInInteractionSetupQueue(Actor& arActor)
 }
 
 // src: PC_PDB_2019 0x140e38850
-bool AIProcess_PerformInstantInteractionAnimationIfQueued(AIProcess* apProcess, Actor& arActor, bool abAlwaysPerform)
+bool AIProcess::PerformInstantInteractionAnimationIfQueued(Actor& arActor, bool abAlwaysPerform)
 {
     bool bPerformed = false;
     const IO_TASK_PRIORITY ePriority = TES_GetCellPriority(tes_2, arActor.pParentCell, nullptr);
-    if (apProcess->pMiddleHigh && (abAlwaysPerform || apProcess->pMiddleHigh->queuedInstantInteractionAnimation)) {
+    if (pMiddleHigh && (abAlwaysPerform || pMiddleHigh->queuedInstantInteractionAnimation)) {
         if (abAlwaysPerform || !IsInInteractionSetupQueue(arActor)) {
             enum { kInteractionSubgraph = 5 };
-            if (BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(arActor, apProcess->pMiddleHigh->pSubgraphHandles[kInteractionSubgraph], ePriority)) {
+            if (BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(arActor, pMiddleHigh->pSubgraphHandles[kInteractionSubgraph], ePriority)) {
                 TESObjectREFR* pResolved = nullptr;
                 TESFurniture* pBed = nullptr;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(apProcess->pMiddleHigh->occupiedFurniture, pResolved);
+                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pMiddleHigh->occupiedFurniture, pResolved);
                 TESObjectREFR* const pFurniture = pResolved;
                 // The event helper borrows the resolved pointer. Keep ownership in the scoped reference.
                 const RetainedFurniture retainFurniture(pFurniture);
                 if (!pFurniture || pFurniture->eModelState != 1) {
-                    apProcess->pMiddleHigh->queuedInstantInteractionAnimation = false;
+                    pMiddleHigh->queuedInstantInteractionAnimation = false;
                     if (pFurniture) {
-                        AIProcess_SetupAnimationForSitSleep(apProcess, arActor, pFurniture);
+                        AIProcess_SetupAnimationForSitSleep(this, arActor, pFurniture);
                         enum { kInstantInteractionFlags = 0x20000 };
                         arActor.uiFlags |= kInstantInteractionFlags;
                         if (BGSAnimationSystemUtils_InitializeActorInstant(arActor, true)) {
                             pBed = TESObjectREFR_IsFurniture(pFurniture) ? GetFurnitureBase(*pFurniture) : nullptr;
                             if (pBed && TESFurniture_CanSleepOn(pBed)) {
-                                AIProcess_CloseEyesInstantly(apProcess, arActor);
+                                AIProcess_CloseEyesInstantly(this, arActor);
                             }
                             const ActorState& rState = arActor;
                             const auto* pSleepQueries = *reinterpret_cast<const SitSleepQueries* const*>(&rState);
                             if (pSleepQueries->GetSitSleepState(&rState) == kSleeping) {
-                                AIProcess_SetSleepingTimer(apProcess, real_3e4ccccd);
+                                AIProcess_SetSleepingTimer(this, real_3e4ccccd);
                             }
                             bPerformed = true;
                             const BGSKeyword* pKeyword = PowerArmor_GetFurnitureKeyword();
@@ -134,7 +134,7 @@ bool AIProcess_PerformInstantInteractionAnimationIfQueued(AIProcess* apProcess, 
                                     TESObjectREFR_ActivateRef(pFurniture, &arActor, nullptr, 1, false, false, false);
                                 }
                             }
-                            apProcess->pMiddleHigh->queuedModifyInitialAnimationPose = false;
+                            pMiddleHigh->queuedModifyInitialAnimationPose = false;
                             SendAnimObjectEnterEvents(arActor, pResolved);
                         }
                     }

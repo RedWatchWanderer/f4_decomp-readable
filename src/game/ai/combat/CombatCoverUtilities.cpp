@@ -3152,15 +3152,15 @@ bool CombatCoverUtilities::CheckCoverAngle(CombatCoverEdge const& arCoverEdge, N
 }
 
 // @f4 0x14100d3b0
-namespace ns_CombatCoverUtilities_CalculateReservationWidth {
+
 extern const float fCombatCoverReservationRadius_uValue_str;
 extern const float real_40000000;
 
-float CombatCoverUtilities_CalculateReservationWidth(float value)
+float CombatCoverUtilities::CalculateReservationWidth(float value)
 {
     return (real_40000000 * fCombatCoverReservationRadius_uValue_str) + value;
 }
-}   // namespace ns_CombatCoverUtilities_CalculateReservationWidth
+
 
 // @f4 0x14100d770
 namespace ns_CombatCoverUtilities_GetCoverHeight_uchar {
@@ -9251,7 +9251,6 @@ namespace ns_BSPathingStreamWrite_Write_BSNavmeshEdgeHandle {
 class BSPathingStreamWrite;
 
 
-
 class BSPathingStreamWrite
 {
 
@@ -9306,7 +9305,6 @@ public:
     virtual void Slot10() throw();
     virtual void WriteDword(uint32_t value) throw();
 };
-
 
 
 // Writes the id of the entry's target (zero when it has none) and then its count.

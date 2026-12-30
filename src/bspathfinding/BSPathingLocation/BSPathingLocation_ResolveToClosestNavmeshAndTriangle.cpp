@@ -144,13 +144,13 @@ static const float fZDistAboveScale = 5.0f;
 static const float fZDistBelowScale = 10.0f;
 
 // src: PC_PDB_2019 0x142489fb0
-bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(BSPathingLocation* path, FindTriangleForLocationFilter& arFilter)
+bool BSPathingLocation::ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter& arFilter)
 {
-    BSPathingLocation_SetupData_NiPoint3(path, path->Location, path->spCell);
+    BSPathingLocation_SetupData_NiPoint3(this, Location, spCell);
     bool bRet = false;
-    if (path->pNavMesh || path->pNavMeshes)
+    if (pNavMesh || pNavMeshes)
     {
-        if (path->pNavMesh && path->usTriangle != 0xFFFF)
+        if (pNavMesh && usTriangle != 0xFFFF)
         {
             bRet = true;
         }
@@ -158,10 +158,10 @@ bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocatio
         {
             bool bResolved = false;
             BSScrapArray<const BSNavmeshInfo*> meshesToSearch;
-            if (path->pNavMesh)
-                meshesToSearch.PushBack(path->pNavMesh);
+            if (pNavMesh)
+                meshesToSearch.PushBack(pNavMesh);
             else
-                BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(path->pNavMeshes, meshesToSearch);
+                BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(pNavMeshes, meshesToSearch);
 
             {
               float fClosestDist = 3.402823466e+38f;
@@ -179,25 +179,25 @@ bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocatio
                     {
                         float fzdiff;
                         fzdiff = 3.402823466e+38f;
-                        bool callRes1 = spmesh->FindClosestTriangleForLocation(path->Location, arFilter, usthisNavMeshClosestTriIndex, bpointInside, &fzdiff);
+                        bool callRes1 = spmesh->FindClosestTriangleForLocation(Location, arFilter, usthisNavMeshClosestTriIndex, bpointInside, &fzdiff);
                         if (callRes1)
                         {
                             if (bpointInside && fzdiff < 1.0f)
                             {
-                                path->usTriangle = usthisNavMeshClosestTriIndex;
-                                path->pNavMesh = pInfo;
-                                path->pNavMeshes = 0;
-                                spmesh->ComputeTriangleZForLocation(path->usTriangle, path->Location, path->Location.z);
+                                usTriangle = usthisNavMeshClosestTriIndex;
+                                pNavMesh = pInfo;
+                                pNavMeshes = 0;
+                                spmesh->ComputeTriangleZForLocation(usTriangle, Location, Location.z);
                                 bResolved = true;
                             }
                             else
                             {
                                 NiPoint3 center;
                                 spmesh->GetTriangleCenter(usthisNavMeshClosestTriIndex, center);
-                                float fdx = path->Location.x - center.x;
+                                float fdx = Location.x - center.x;
                                 auto t1 = center.y;
-                                float fdy = path->Location.y - t1;
-                                float fdz = path->Location.z - center.z;
+                                float fdy = Location.y - t1;
+                                float fdz = Location.z - center.z;
                                 float fDist = fdy * fdy + fdx * fdx;
                                 float fzScaled;
                                 if (fdz >= 0.0f)
@@ -219,28 +219,28 @@ bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocatio
                 if (uiClosestMesh != 0xFFFFFFFF && !bResolved)
                 {
                     const BSNavmeshInfo* pInfo = meshesToSearch[uiClosestMesh];
-                    path->usTriangle = usClosestTriangle;
-                    path->pNavMeshes = 0;
-                    path->pNavMesh = pInfo;
+                    usTriangle = usClosestTriangle;
+                    pNavMeshes = 0;
+                    pNavMesh = pInfo;
                     BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> spmesh;
                     if (pInfo->GetNavMesh(spmesh))
                     {
                         NiPoint3 center;
                         spmesh->GetTriangleCenter(usClosestTriangle, center);
                         BSNavMeshInternal::FIEResult res;
-                        spmesh->FindInterectingEdge2(res, usClosestTriangle, -1, center, path->Location);
+                        spmesh->FindInterectingEdge2(res, usClosestTriangle, -1, center, Location);
                         if (res.eType != BSNavMeshInternal::FIE_NONE)
                         {
-                            path->Location = center * 0.1f + res.Intersection * 0.9f;
+                            Location = center * 0.1f + res.Intersection * 0.9f;
                         }
                         else
                         {
                             FindTriangleForLocationFilterCheckDeltaZ allowAnyZFilter(3.402823466e+38f, 3.402823466e+38f);
                             float fignore = 0.0f;
-                            if (spmesh->IsPointInsideTriangle(path->usTriangle, path->Location, allowAnyZFilter, fignore))
-                                spmesh->ComputeTriangleZForLocation(path->usTriangle, path->Location, path->Location.z);
+                            if (spmesh->IsPointInsideTriangle(usTriangle, Location, allowAnyZFilter, fignore))
+                                spmesh->ComputeTriangleZForLocation(usTriangle, Location, Location.z);
                             else
-                                path->Location = center;
+                                Location = center;
                         }
                         bResolved = true;
                     }

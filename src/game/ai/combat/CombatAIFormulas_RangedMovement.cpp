@@ -8,6 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x1412411d0
 namespace ns_CombatAIFormulas_RangedMovement_lambda_3917b636_operator_call {
@@ -155,7 +156,7 @@ float CombatAIFormulas_CalcStrafeDelayTime(void* object)
 }
 
 // @f4 0x141241460
-namespace ns_CombatAIFormulas_CalcAdjustRangeChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -164,11 +165,11 @@ extern float fCombatAdjustRangeChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xAC of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatAdjustRangeChanceMin_uValue_str and fCombatAdjustRangeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcAdjustRangeChance(Actor* object)
+float CombatAIFormulas::CalcAdjustRangeChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xAC), fCombatAdjustRangeChanceMin_uValue_str, fCombatAdjustRangeChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcAdjustRangeChance
+
 
 // @f4 0x141241490
 char* Actor_GetCombatStyle(void* object);

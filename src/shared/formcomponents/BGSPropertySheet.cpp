@@ -210,11 +210,10 @@ void BGSPropertySheet_CopyComponent()
 }
 
 // @f4 0x140054ff0
-namespace ns_BGSPropertySheet_GetFormComponentType {
-class BGSPropertySheet;
 
-unsigned int BGSPropertySheet_GetFormComponentType(const BGSPropertySheet*)
+
+unsigned int BGSPropertySheet::GetFormComponentType() const
 {
     return 0x53525043u;
 }
-}   // namespace ns_BGSPropertySheet_GetFormComponentType
+

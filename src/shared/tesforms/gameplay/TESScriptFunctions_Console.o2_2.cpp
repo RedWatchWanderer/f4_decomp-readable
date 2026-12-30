@@ -36,6 +36,7 @@
 #include "shared/FixedString.h"
 #include "shared/BSAnimationDBData.h"
 #include "types/ScrapHeap.h"
+#include "types/ImageSpaceEffectScalableAmbientObscuranceCS.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -8527,7 +8528,6 @@ void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* target, co
 // Private stand-ins until include/ has the types.
 
 
-
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 // src: RTTI (NiStream)
@@ -8996,13 +8996,13 @@ void BSTaskThread_SetUpdateSleepValue(unsigned int value)
 }
 
 // @f4 0x140551600
-namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_SetUseAsync {
+
 extern unsigned char ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
-void ImageSpaceEffectScalableAmbientObscuranceCS_SetUseAsync(bool value)
+void ImageSpaceEffectScalableAmbientObscuranceCS::SetUseAsync(bool value)
 {
     ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = value;
 }
-}   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_SetUseAsync
+
 
 // @f4 0x140551610
 namespace ns_BSFaceGenManager_SetUseEmotions {

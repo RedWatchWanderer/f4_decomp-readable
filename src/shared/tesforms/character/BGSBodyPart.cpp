@@ -21,6 +21,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/BGSMaterialType.h"
 #include "types/ModelReferenceEffect.h"
+#include "types/BGSBodyPart.h"
 
 // @f4 0x14055b7d0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -556,11 +557,11 @@ bool BGSBodyPart_IsDamageable(ObjectData* object)
 }
 
 // @f4 0x14055d060
-namespace ns_BGSBodyPart_HideLimb {
+
 class NiAVObject;
 void BSVisit_TraverseScenegraphGeometries_lambda_692286e6(void* object, uint8_t** valuePtr);
 
-void BGSBodyPart_HideLimb(uint8_t value, NiAVObject* object)
+void BGSBodyPart::HideLimb(uint8_t value, NiAVObject* object)
 {
     if (object != nullptr)
     {
@@ -568,10 +569,10 @@ void BGSBodyPart_HideLimb(uint8_t value, NiAVObject* object)
         BSVisit_TraverseScenegraphGeometries_lambda_692286e6(object, &valuePtr);
     }
 }
-}   // namespace ns_BGSBodyPart_HideLimb
+
 
 // @f4 0x14055d0a0
-namespace ns_BGSBodyPart_HideOnCrippleGeometry {
+
 class NiAVObject;
 // The wrapper carrying the value pointer.  src: reasoned name
 struct ValueRef {
@@ -582,7 +583,7 @@ struct ValueRef {
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_85893f47(void* pObject, ValueRef* pRef);
 
 // Runs the operation when the object is present.  src: reasoned name
-void BGSBodyPart_HideOnCrippleGeometry(uint32_t uValue, NiAVObject* pObject)
+void BGSBodyPart::HideOnCrippleGeometry(uint32_t uValue, NiAVObject* pObject)
 {
     if (pObject == NULL)
         return;
@@ -592,14 +593,14 @@ void BGSBodyPart_HideOnCrippleGeometry(uint32_t uValue, NiAVObject* pObject)
 
     BSVisit_TraverseScenegraphGeometries_lambda_85893f47(pObject, &ref);
 }
-}   // namespace ns_BGSBodyPart_HideOnCrippleGeometry
+
 
 // @f4 0x14055d0e0
-namespace ns_BGSBodyPart_ShowLimb {
+
 class NiAVObject;
 void BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(void* object, uint8_t** valuePtr);
 
-void BGSBodyPart_ShowLimb(uint8_t value, NiAVObject* object)
+void BGSBodyPart::ShowLimb(uint8_t value, NiAVObject* object)
 {
     if (object != nullptr)
     {
@@ -607,7 +608,7 @@ void BGSBodyPart_ShowLimb(uint8_t value, NiAVObject* object)
         BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(object, &valuePtr);
     }
 }
-}   // namespace ns_BGSBodyPart_ShowLimb
+
 
 // @f4 0x14055d120
 namespace ns_BGSBodyPart_HideShowMeatcap {

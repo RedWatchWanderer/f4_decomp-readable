@@ -671,7 +671,7 @@ void PipboyMenu::MapCodeObjectFunctions()
 }   // namespace ns_PipboyMenu_MapCodeObjectFunctions
 
 // @f4 0x140b94e10
-namespace ns_PipboyMenu_RefreshMapMarkers {
+
 struct Local18;
 struct Type;
 
@@ -694,13 +694,13 @@ struct Type
 extern Type* pPlayer_2;
 void BSTArray_ForEach_lambda_08aa2a5f(void*, void*);
 
-void PipboyMenu_RefreshMapMarkers(void*, unsigned int auiArg1)
+void PipboyMenu::RefreshMapMarkers(unsigned int auiArg1)
 {
 	Local18 kLocal18;
 	kLocal18.p0 = &auiArg1;
 	BSTArray_ForEach_lambda_08aa2a5f(&pPlayer_2->k738, &kLocal18);
 }
-}   // namespace ns_PipboyMenu_RefreshMapMarkers
+
 
 // @f4 0x140b94e50
 namespace ns_PipboyMenu_ShouldHandleEvent {
@@ -1409,8 +1409,6 @@ namespace UserEvents
 {
     enum INPUT_CONTEXT_ID { kContextPipboy = 5 };
 }
-
-
 
 
 bool BSInputDeviceManager_QUsingGamepad(BSInputDeviceManager* self);

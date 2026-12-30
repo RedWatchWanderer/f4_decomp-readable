@@ -7,7 +7,7 @@
 #include "types/NiAllocator.h"
 #include "types/NiMemManager.h"
 
-class NiMemManager;
+
 class NiInitOptions;
 // @f4 0x141b3f3e0
 // Does nothing (an empty override or callback).
@@ -21,7 +21,7 @@ void NiMemManager_SDMShutdown()
 extern NiMemManager* NiMemManager_ms_pkMemManager;  // NiMemManager::ms_pkMemManager
 
 // src: PDB 1.10.155
-bool NiMemManager_VerifyAddress(const void* pvMemory)  // NiMemManager::VerifyAddress
+bool NiMemManager::VerifyAddress(const void* pvMemory)  // NiMemManager::VerifyAddress
 {
     return NiMemManager_ms_pkMemManager->m_pkAllocator->VerifyAddress(pvMemory);
 }

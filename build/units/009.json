@@ -68184,7 +68184,7 @@
 "functions":[
 {
 "address":"0x14200a0c0",
-"symbol":"?BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform@@YAXAEBUhkaSkeleton@@AEBUBSLookAtModifierBoneData@@AEAVhkQsTransformf@@@Z",
+"symbol":"?ComputeRefPoseBoneModelSpaceTransform@BSLookAtModifierUtils@@SAXAEBUhkaSkeleton@@AEBUBSLookAtModifierBoneData@@AEAVhkQsTransformf@@@Z",
 "size":393
 }
 ],
@@ -105731,7 +105731,7 @@
 "functions":[
 {
 "address":"0x141f53f80",
-"symbol":"?hkbRadialSelectorGenerator_computeFractionOfInterval@@YAMMMM@Z",
+"symbol":"?computeFractionOfInterval@hkbRadialSelectorGenerator@@SAMMMM@Z",
 "size":62
 }
 ],

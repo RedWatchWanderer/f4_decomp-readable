@@ -833,8 +833,6 @@ inline void* operator new(size_t, void* apPlace) throw() { return apPlace; }
 inline void operator delete(void*, void*) throw() {}
 
 
-
-
 struct LocalBSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
     void BSTArray_ConstructItems_hknpShape(unsigned int aiStartIndex, unsigned int aiCount, hkRefPtr<hknpShape> aP0);
@@ -1203,7 +1201,6 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_CellHfCollision {
 class hkClass;
 
 
-
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
 {
@@ -1220,8 +1217,6 @@ template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_Cell
 
 // @f4 0x14005d6e0
 namespace ns_hkArrayUtil_destruct_hknpConstraintCinfo {
-
-
 
 
 // class key unknown (no RTTI)
@@ -1475,7 +1470,6 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
 
 
 // Havok's four-float vector.  src: modding community (Buffout 4 PDB)
@@ -2999,11 +2993,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
 
-
-
-
-
-
 // src: PC_PDB_2019 (hknpConstraintCinfo, Shared/Havok/CellHfCollision.cpp)
 class hknpConstraintCinfo
 {
@@ -3207,9 +3196,6 @@ void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(Object*
 // @f4 0x14005f400
 namespace ns_BSTArray_DestructItems_CellHfCollision {
 // src: PC_PDB_2019 0x14005f400
-
-
-
 
 
 // The engine's dynamic array: the heap block first, then the element count.
@@ -3585,7 +3571,6 @@ public:
 };
 
 
-
 // The constraint record an array holds: a counted constraint plus its ids.
 class hknpConstraintCinfo
 {
@@ -3634,8 +3619,6 @@ template class hkArrayBase<hknpConstraintCinfo>;
 // @f4 0x14005fae0
 namespace ns_hkArrayBase_hknpMaterial_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005fae0
-
-
 
 
 template <typename T>
@@ -3987,7 +3970,6 @@ namespace ns_hkArrayBase_hknpConstraintCinfo_clear {
 // src: PC_PDB_2019 0x140060020
 
 
-
 class hknpConstraintCinfo {
 public:
     hkRefPtr<hkReferencedObject> m_constraintData;
@@ -4045,7 +4027,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
 
 
 template void hkArrayBase<hknpMaterial>::clear();
@@ -4277,8 +4258,6 @@ struct hkContainerHeapAllocator
 {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-
-
 
 
 namespace hkArrayUtil
@@ -4794,9 +4773,9 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }   // namespace ns_hkRefPtr_hknpShape_setAndDontIncrementRefCount_CellHfCollision
 
 // @f4 0x140060d70
-namespace ns_hknpShape_setProperty {
+
 class hkReferencedObject;
-class hknpShape;
+
 struct TlsBlock {
     uint8_t unk00[0x58];
     void* unk58;
@@ -4812,20 +4791,20 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 void* hkRefCountedProperties_ctor(void* object);
 void hkRefCountedProperties_addPropertyInternal(void* object, uint16_t index, void* value, int unused);
 
-void hknpShape_setProperty(hknpShape* self, uint16_t index, hkReferencedObject* value)
+void hknpShape::setProperty(uint16_t index, hkReferencedObject* value)
 {
-    if (*(void* *)&((fields::hknpShape *)self)->m_properties == 0)
+    if (*(void* *)&((fields::hknpShape *)this)->m_properties == 0)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         TlsAllocator* allocator = (TlsAllocator*)tls->unk58;
         void* object = allocator->unk08(0x10);
         if (object)
             object = hkRefCountedProperties_ctor(object);
-        *(void* *)&((fields::hknpShape *)self)->m_properties = object;
+        *(void* *)&((fields::hknpShape *)this)->m_properties = object;
     }
-    hkRefCountedProperties_addPropertyInternal(*(void* *)&((fields::hknpShape *)self)->m_properties, index, value, 0);
+    hkRefCountedProperties_addPropertyInternal(*(void* *)&((fields::hknpShape *)this)->m_properties, index, value, 0);
 }
-}   // namespace ns_hknpShape_setProperty
+
 
 // @f4 0x1429a2dd0
 namespace ns_init_DEG_1_CellHfCollision {

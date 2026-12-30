@@ -12,7 +12,7 @@
 #include "types/NiStepPosKey.h"
 
 // @f4 0x141c512f0
-namespace ns_NiStepPosKey_RegisterLoader {
+
 typedef void (*HandlerFunction)();
 
 extern bool bRegistered_NiStepPosKey;
@@ -44,7 +44,7 @@ void NiStepPosKey_FillDerivedVals_address();
 void NiStepPosKey_Insert();
 
 // Installs this module's handlers into the dispatch table once; returns 0 when already installed.
-int NiStepPosKey_RegisterLoader()
+int NiStepPosKey::RegisterLoader()
 {
     if (bRegistered_NiStepPosKey)
         return 0;
@@ -64,7 +64,7 @@ int NiStepPosKey_RegisterLoader()
     NiAnimationKey_ms_inserts_11 = NiStepPosKey_Insert;
     return 1;
 }
-}   // namespace ns_NiStepPosKey_RegisterLoader
+
 
 // @f4 0x141c513c0
 namespace ns_NiStepPosKey_RegisterSupportedFunctions {
@@ -138,14 +138,14 @@ void NiStepPosKey_Copy(FourU32* dst, const FourU32* src) {
 }
 
 // @f4 0x141c51670
-namespace ns_NiStepPosKey_DeleteArray {
+
 class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiStepPosKey_DeleteArray(NiAnimationKey* apArg1)
+void NiStepPosKey::DeleteArray(NiAnimationKey* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -157,7 +157,7 @@ void NiStepPosKey_DeleteArray(NiAnimationKey* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiStepPosKey_DeleteArray
+
 
 // @f4 0x141c518a0
 // Same code as 0x14104dbb0 (matched). Original name unknown.

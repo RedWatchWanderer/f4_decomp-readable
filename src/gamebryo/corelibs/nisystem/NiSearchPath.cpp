@@ -109,10 +109,9 @@ void NiSearchPath::NiSearchPath_Reset()
 }   // namespace ns_NiSearchPath_Reset
 
 // @f4 0x141b3fec0
-namespace ns_NiSearchPath_GetNextSearchPath {
+
 extern const char str_empty[];
 extern char NiSearchPath_ms_acDefPath[];
-
 
 
 void NiFilename_ctor(NiFilename*, const char*);
@@ -120,14 +119,14 @@ void NiFilename_GetFullPath(NiFilename*, char*, unsigned int);
 void NiPath_Standardize(char*);
 
 // NiSearchPath::GetNextSearchPath  // src: PDB 1.10.155
-bool NiSearchPath_GetNextSearchPath(NiSearchPath* pThis, char* pcPath, unsigned int uiStringLen)
+bool NiSearchPath::GetNextSearchPath(char* pcPath, unsigned int uiStringLen)
 {
     NiFilename kFullPath;
     NiFilename inputURL;
 
-    NiFilename_ctor(&kFullPath, pThis->m_acFilePath);
+    NiFilename_ctor(&kFullPath, m_acFilePath);
 
-    unsigned int n = pThis->m_uiNextPath;
+    unsigned int n = m_uiNextPath;
     switch (n)
     {
     case 0:
@@ -138,13 +137,13 @@ bool NiSearchPath_GetNextSearchPath(NiSearchPath* pThis, char* pcPath, unsigned 
         break;
     case 2:
         strcpy_s(kFullPath.m_acDrive, 3, str_empty);
-        strcpy_s(kFullPath.m_acDir, 0x100, pThis->m_acReferencePath);
-        NiFilename_ctor(&inputURL, pThis->m_acFilePath);
+        strcpy_s(kFullPath.m_acDir, 0x100, m_acReferencePath);
+        NiFilename_ctor(&inputURL, m_acFilePath);
         strcpy_s(kFullPath.m_acSubDir, 0x100, inputURL.m_acDir);
         break;
     case 3:
         strcpy_s(kFullPath.m_acDrive, 3, str_empty);
-        strcpy_s(kFullPath.m_acDir, 0x100, pThis->m_acReferencePath);
+        strcpy_s(kFullPath.m_acDir, 0x100, m_acReferencePath);
         strcpy_s(kFullPath.m_acSubDir, 0x100, str_empty);
         break;
     case 4:
@@ -160,10 +159,10 @@ bool NiSearchPath_GetNextSearchPath(NiSearchPath* pThis, char* pcPath, unsigned 
 
     NiFilename_GetFullPath(&kFullPath, pcPath, uiStringLen);
     NiPath_Standardize(pcPath);
-    ++pThis->m_uiNextPath;
+    ++m_uiNextPath;
     return true;
 }
-}   // namespace ns_NiSearchPath_GetNextSearchPath
+
 
 // @f4 0x141b40050
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once

@@ -10,7 +10,7 @@
 #include "types/NiPosKey.h"
 
 // @f4 0x141c52d50
-namespace ns_NiTCBPosKey_RegisterLoader {
+
 typedef void (*Handler)();
 
 extern char bRegistered_NiTCBPosKey;
@@ -41,7 +41,7 @@ void NiTCBPosKey_Equal();
 void NiTCBPosKey_FillDerivedVals();
 void NiTCBPosKey_Insert();
 
-int NiTCBPosKey_RegisterLoader()
+int NiTCBPosKey::RegisterLoader()
 {
     if (bRegistered_NiTCBPosKey) {
         return 0;
@@ -62,7 +62,7 @@ int NiTCBPosKey_RegisterLoader()
     NiAnimationKey_ms_inserts_9 = NiTCBPosKey_Insert;
     return 1;
 }
-}   // namespace ns_NiTCBPosKey_RegisterLoader
+
 
 // @f4 0x141c52e20
 namespace ns_NiTCBPosKey_RegisterSupportedFunctions {
@@ -210,7 +210,7 @@ uint64_t NiTCBPosKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 }   // namespace ns_NiTCBPosKey_SaveBinary
 
 // @f4 0x141c531e0
-namespace ns_NiTCBPosKey_Copy {
+
 class NiAnimationKey;
 struct TCBPositionKeyData
 {
@@ -260,11 +260,11 @@ struct TCBPositionKeyData
 };
 
 // Copy function in the table of the animation keys: assigns one position key with tension, continuity and bias to another.
-void NiTCBPosKey_Copy(NiAnimationKey* target, const NiAnimationKey* source)
+void NiTCBPosKey::Copy(NiAnimationKey* target, const NiAnimationKey* source)
 {
     *reinterpret_cast<TCBPositionKeyData*>(target) = *reinterpret_cast<const TCBPositionKeyData*>(source);
 }
-}   // namespace ns_NiTCBPosKey_Copy
+
 
 // @f4 0x141c53300
 extern int MemoryManager_Instance_uiinitFence;

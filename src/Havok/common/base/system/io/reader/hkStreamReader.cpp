@@ -5,7 +5,7 @@
 
 // @f4 0x1416dcf50
 
-int hkStreamReader_skip(hkStreamReader* stream, int total)
+int hkStreamReader::skip(int total)
 {
     int remaining = total;
     if (total != 0)
@@ -16,7 +16,7 @@ int hkStreamReader_skip(hkStreamReader* stream, int total)
             int chunk = remaining;
             if (chunk > 0x200)
                 chunk = 0x200;
-            int read = stream->read(buffer, chunk);
+            int read = this->read(buffer, chunk);
             if (read == 0)
                 break;
             remaining -= read;

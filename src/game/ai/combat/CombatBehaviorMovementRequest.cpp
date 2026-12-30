@@ -57,6 +57,7 @@
 #include "types/CombatBehaviorContextFlee.h"
 #include "types/CombatDelegateBase.h"
 #include "types/AutoSetCurrentCombatBehaviorThread.h"
+#include "types/CombatBehaviorAccessors.h"
 
 // @f4 0x140882380
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -704,10 +705,6 @@ namespace ns_CombatBehaviorMovementRequest_LoadGame {
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 
-
-
-
-
 // src: PC_PDB_2019 (CombatSharedObject)
 class CombatSharedObject : public NiRefObject {
 };
@@ -1011,7 +1008,6 @@ public:
 };
 
 
-
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
 public:
@@ -1020,8 +1016,6 @@ public:
     template <class T, class Handle>
     bool LoadFormID(BSPointerHandle<T, Handle>& arHandle);
 };
-
-
 
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
@@ -1753,7 +1747,6 @@ public:
 
     char pad08[0x28 - 0x8];
 };
-
 
 
 template <class Context, class Function, class Argument>
@@ -4183,7 +4176,6 @@ public:
 };
 
 
-
 struct NodeContext
 {
     char pad[0x148];
@@ -4774,7 +4766,7 @@ Entry* CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextMovemen
 }   // namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextMovementRequest
 
 // @f4 0x140885f30
-namespace ns_CombatBehaviorAccessors_Finish {
+
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
 
@@ -4785,13 +4777,13 @@ void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
 
 // src: reasoned name (one instance of a template). Runs both steps on this thread's state object, the first with
 // the flag.
-void CombatBehaviorAccessors_Finish(bool flag)
+void CombatBehaviorAccessors::Finish(bool flag)
 {
     ThreadState* state = CombatBehaviorController_pCurrentThread;
     CombatBehaviorThread_SetFailed(state, flag);
     CombatBehaviorThread_Ascend(state);
 }
-}   // namespace ns_CombatBehaviorAccessors_Finish
+
 
 // @f4 0x140885fb0
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBlackboard {
@@ -5484,7 +5476,6 @@ namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorContext
 extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread_global;
 
 
-
 // One entry of the context table: the low dword pair is unused here, the offset at +8 locates the context.
 struct ContextEntry {
     uint64_t unk00;
@@ -5531,7 +5522,6 @@ public:
 
     TMemberFunc m_MemberFunc;
 };
-
 
 
 template <class TExpression>

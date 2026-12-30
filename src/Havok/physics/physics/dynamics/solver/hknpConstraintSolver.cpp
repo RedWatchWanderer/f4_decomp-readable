@@ -77,7 +77,7 @@ hknpCsJacRange* hknpConstraintSolver_allocateTemps(hknpConstraintSolver* object,
 }   // namespace ns_hknpConstraintSolver_allocateTemps
 
 // @f4 0x141764c70
-namespace ns_hknpConstraintSolver_solveJacobians {
+
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct hknpSolverStepInfo;
@@ -93,7 +93,7 @@ struct hknpCsJacRange
 };
 
 
-const hknpCsJacRange* hknpConstraintSolver_solveJacobians(hknpConstraintSolver* object, const hknpSimulationThreadContext& tl, const hknpSolverStepInfo& stepInfo, const hknpSolverStep& solverStep, const hknpCsJacRange* jacRange, hknpSolverVelocity* solverVelA, hknpSolverVelocity* solverVelB, const hknpIdxRange& motionEntryA, const hknpIdxRange& motionEntryB)
+const hknpCsJacRange*hknpConstraintSolver::solveJacobians(const hknpSimulationThreadContext& tl, const hknpSolverStepInfo& stepInfo, const hknpSolverStep& solverStep, const hknpCsJacRange* jacRange, hknpSolverVelocity* solverVelA, hknpSolverVelocity* solverVelB, const hknpIdxRange& motionEntryA, const hknpIdxRange& motionEntryB)
 {
     uint8_t type = jacRange->m_solverId;
     const hknpCsJacRange* current = jacRange;
@@ -103,7 +103,7 @@ const hknpCsJacRange* hknpConstraintSolver_solveJacobians(hknpConstraintSolver* 
     } while (current != nullptr && current->m_solverId == type);
     return current;
 }
-}   // namespace ns_hknpConstraintSolver_solveJacobians
+
 
 // @f4 0x141764c90
 struct Node

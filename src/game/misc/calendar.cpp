@@ -9,6 +9,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/EventSourceSpinLock.h"
 #include "shared/Scratch.h"
+#include "types/Calendar.h"
 
 // @f4 0x140d1d6c0
 namespace ns_DaysPassed_RegisterSink {
@@ -536,19 +537,19 @@ float Calendar_GetHourFromDaysPassed(float value)
 }
 
 // @f4 0x140d1dfb0
-namespace ns_Calendar_GetMinutesFromDaysPassed {
+
 extern "C" float real_3f800000;
 extern "C" float real_41c00000;
 extern "C" float real_42700000;
 
-float Calendar_GetMinutesFromDaysPassed(float x)
+float Calendar::GetMinutesFromDaysPassed(float x)
 {
     float a = fmodf(x, real_3f800000);
     float b = a * real_41c00000;
     float c = fmodf(b, real_3f800000);
     return c * real_42700000;
 }
-}   // namespace ns_Calendar_GetMinutesFromDaysPassed
+
 
 // @f4 0x140d1e3b0
 namespace ns_Calendar_ComputeDaysbetween {

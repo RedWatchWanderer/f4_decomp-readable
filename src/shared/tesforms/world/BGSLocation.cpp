@@ -1877,7 +1877,7 @@ void BGSLocation::SetRefMetaDataFlag(unsigned int auiRefID, SpecialRefMetaData::
 }   // namespace ns_BGSLocation_SetRefMetaDataFlag
 
 // @f4 0x140380de0
-namespace ns_BGSLocation_SetRefMetaDataSeenTime {
+
 extern unsigned char BGSLocation_MetaDataMap_uiSize_global[];
 extern unsigned char BGSLocation_MetaDataMap_pTerminator_global[];
 extern unsigned char BGSLocation_MetaDataMap_pTable_global[];
@@ -1888,7 +1888,7 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void BSReadWriteLock_LockForRead(__int64);
 void BSReadWriteLock_UnlockRead(__int64, __int64, __int64);
 
-void BGSLocation_SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int auiVal)
+void BGSLocation::SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int auiVal)
 {
     unsigned int v1006;
     __int64 v1007;
@@ -1981,7 +1981,7 @@ void BGSLocation_SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int auiV
     }
     return;
 }
-}   // namespace ns_BGSLocation_SetRefMetaDataSeenTime
+
 
 // @f4 0x140380ee0
 namespace ns_BGSLocation_GetUnreportedCrimeFactionForRef {

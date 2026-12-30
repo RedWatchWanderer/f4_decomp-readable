@@ -27,6 +27,7 @@
 #include "types/BSNavmeshFlagFilters.h"
 #include "types/BSPathingSolution.h"
 #include "types/BSPathingNode.h"
+#include "types/BSPathBuilder.h"
 
 // @f4 0x1425203f0
 namespace ns_CheckLineOfSightFilterMisc_CanCrossEdge {
@@ -374,14 +375,13 @@ extern "C" void BSPathBuilder_dtor(BSPathBuilder* self)
 }   // namespace ns_BSPathBuilder_dtor
 
 // @f4 0x142520bf0
-namespace ns_BSPathBuilder_CheckSearchFinished {
-class BSPathBuilder;
 
-bool BSPathBuilder_CheckSearchFinished(const BSPathBuilder*)
+
+bool BSPathBuilder::CheckSearchFinished() const
 {
     return true;
 }
-}   // namespace ns_BSPathBuilder_CheckSearchFinished
+
 
 // @f4 0x142520c00
 namespace ns_BSPathBuilder_UpdateDetailedPath {

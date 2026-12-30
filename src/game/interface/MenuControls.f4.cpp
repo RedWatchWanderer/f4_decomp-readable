@@ -22,6 +22,7 @@
 #include "types/ExtraDataList.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "BSFixedString.h"
+#include "types/MenuControls.h"
 
 // @f4 0x1412a7b90
 namespace ns_MenuControls_dtor {
@@ -143,8 +144,8 @@ MenuControls::~MenuControls()
 }   // namespace ns_MenuControls_dtor
 
 // @f4 0x1412a7e40
-namespace ns_MenuControls_ForceResumeGame {
-class MenuControls;
+
+
 struct BGSAppPausedEvent;
 
 // src: Bethesda's BSTGlobalEvent::EventSource<T> (constructor is a named function)
@@ -168,7 +169,7 @@ extern uint8_t*                BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BST
 
 void BSTEventSource_BGSAppPausedEvent_Notify(void* sinks, bool* paused);
 
-void MenuControls_ForceResumeGame(MenuControls* unused)
+void MenuControls::ForceResumeGame()
 {
     PausedSource* source = BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
     bool paused = false;
@@ -179,7 +180,7 @@ void MenuControls_ForceResumeGame(MenuControls* unused)
     }
     BSTEventSource_BGSAppPausedEvent_Notify(source->sinks, &paused);
 }
-}   // namespace ns_MenuControls_ForceResumeGame
+
 
 // @f4 0x1412a7e90
 namespace ns_MenuControls_PerformInputProcessing {

@@ -310,16 +310,16 @@ void __fastcall ControlMap_LoadRemappingsFromFile(ControlMap* controlMap)
 }   // namespace ns_ControlMap_LoadRemappingsFromFile
 
 // @f4 0x141b282b0
-namespace ns_ControlMap_ClearRemappings {
-class ControlMap;
+
+
 extern unsigned char ControlMapString[];
 void ControlMap_DoLoadControlMapFile(void*, void*);
 
-void ControlMap_ClearRemappings(ControlMap* apArg1)
+void ControlMap::ClearRemappings()
 {
-    ControlMap_DoLoadControlMapFile(apArg1, ControlMapString);
+    ControlMap_DoLoadControlMapFile(this, ControlMapString);
 }
-}   // namespace ns_ControlMap_ClearRemappings
+
 
 // @f4 0x141b285a0
 namespace ns_ControlMap_PushInputContext {
@@ -433,7 +433,6 @@ struct BSAutoReadLock {
 private:
     BSReadWriteLock& lock;
 };
-
 
 
 template <class Traits>

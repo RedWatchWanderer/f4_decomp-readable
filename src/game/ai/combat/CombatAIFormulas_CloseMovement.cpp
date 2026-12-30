@@ -104,7 +104,6 @@ public:
 };
 
 
-
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
@@ -140,7 +139,6 @@ public:
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
 };
-
 
 
 class IPostAnimationChannelUpdateFunctor
@@ -523,7 +521,7 @@ void CombatAIFormulas_CalcFallbackWaitTime(float a, float b, float c, float d) {
 }   // namespace ns_CombatAIFormulas_CalcFallbackWaitTime
 
 // @f4 0x14123c2b0
-namespace ns_CombatAIFormulas_CalcCircleChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -532,11 +530,11 @@ extern float fCombatCircleChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleChanceMin_uValue_str and fCombatCircleChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcCircleChance(Actor* object)
+float CombatAIFormulas::CalcCircleChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x7C), fCombatCircleChanceMin_uValue_str, fCombatCircleChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcCircleChance
+
 
 // @f4 0x14123c400
 // Same code as 0x14007b910 (matched). Original name unknown.
@@ -549,7 +547,7 @@ float CombatAIFormulas_CalcBackoffChance()
 }
 
 // @f4 0x14123c410
-namespace ns_CombatAIFormulas_CalcCircleDistantChance {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -558,11 +556,11 @@ extern float fCombatCircleDistantChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleDistantChanceMin_uValue_str and fCombatCircleDistantChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcCircleDistantChance(Actor* object)
+float CombatAIFormulas::CalcCircleDistantChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x7C), fCombatCircleDistantChanceMin_uValue_str, fCombatCircleDistantChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcCircleDistantChance
+
 
 // @f4 0x14123c440
 namespace ns_CombatAIFormulas_CalcFlankDistance {
@@ -677,7 +675,6 @@ public:
 };
 
 
-
 float LerpByFactor(float value, float min, float max);
 extern "C" float BSRandom_Float(float min, float max);
 
@@ -698,7 +695,7 @@ float CombatAIFormulas::CalcDistractDistance(Actor* apActor, Actor* apTarget)
 }
 
 // @f4 0x14123c5e0
-namespace ns_CombatAIFormulas_CalcStalkTime {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -707,11 +704,11 @@ extern float fCombatFlankingStalkTimeMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x88 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlankingStalkTimeMin_uValue_str and fCombatFlankingStalkTimeMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcStalkTime(Actor* object)
+float CombatAIFormulas::CalcStalkTime(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x88), fCombatFlankingStalkTimeMin_uValue_str, fCombatFlankingStalkTimeMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcStalkTime
+
 
 // @f4 0x14123c610
 namespace ns_CombatAIFormulas_CalcChargeDistance {
@@ -740,46 +737,46 @@ float CombatAIFormulas_CalcFlipThrowProbability(void* apActor)
 }
 
 // @f4 0x14123c660
-namespace ns_CombatAIFormulas_CalcSprintChargeProbability {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcSprintChargeProbability(Actor* apActor)
+float CombatAIFormulas::CalcSprintChargeProbability(Actor* apActor)
 {
     char* combatStyle = Actor_GetCombatStyle(apActor);
     float v2 = *reinterpret_cast<float*>((combatStyle + 0x94));
     return v2;
 }
-}   // namespace ns_CombatAIFormulas_CalcSprintChargeProbability
+
 
 // @f4 0x14123c680
-namespace ns_CombatAIFormulas_CalcSideswipeProbability {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcSideswipeProbability(Actor* apActor)
+float CombatAIFormulas::CalcSideswipeProbability(Actor* apActor)
 {
     char* combatStyle = Actor_GetCombatStyle(apActor);
     float v2 = *reinterpret_cast<float*>((combatStyle + 0x98));
     return v2;
 }
-}   // namespace ns_CombatAIFormulas_CalcSideswipeProbability
+
 
 // @f4 0x14123c6a0
-namespace ns_CombatAIFormulas_CalcDisengageProbability {
+
 class Actor;
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcDisengageProbability(Actor* apActor)
+float CombatAIFormulas::CalcDisengageProbability(Actor* apActor)
 {
     char* combatStyle = Actor_GetCombatStyle(apActor);
     float v2 = *reinterpret_cast<float*>((combatStyle + 0x9C));
     return v2;
 }
-}   // namespace ns_CombatAIFormulas_CalcDisengageProbability
+
 
 // @f4 0x14123c6c0
 char* Actor_GetCombatStyle(void* object);
@@ -808,18 +805,18 @@ float CombatAIFormulas::CalcRelentDistance(Actor* apActor, Actor* apTarget) {
 }
 
 // @f4 0x14123c740
-namespace ns_CombatAIFormulas_CalcGoCloseIfNotHittingDistance {
+
 struct Actor;
 
 extern float fCombatChargingGoCloseIfNotHittingDistance_uValue_str;
 float Actor_GetWidth(const Actor* actor);
 
-float CombatAIFormulas_CalcGoCloseIfNotHittingDistance(Actor* first, Actor* second)
+float CombatAIFormulas::CalcGoCloseIfNotHittingDistance(Actor* first, Actor* second)
 {
     const float separationMargin = fCombatChargingGoCloseIfNotHittingDistance_uValue_str;
     return (Actor_GetWidth(first) + Actor_GetWidth(second)) + separationMargin;
 }
-}   // namespace ns_CombatAIFormulas_CalcGoCloseIfNotHittingDistance
+
 
 // @f4 0x14123c7a0
 namespace ns_CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call {

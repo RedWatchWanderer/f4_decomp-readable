@@ -10,6 +10,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "types/ActionPoints.h"
 
 // @f4 0x1406990c0
 namespace ns_ActionPoints_lambda_3917b636_operator_call {
@@ -128,7 +129,7 @@ int MapCategoryToGroup(int value)
 }
 
 // @f4 0x140699260
-namespace ns_ActionPoints_GetBaseActionPoints {
+
 struct ActionPoints_GetBaseActionPoints_Entry
 {
     uint64_t unk00;
@@ -138,13 +139,13 @@ struct ActionPoints_GetBaseActionPoints_Entry
 extern ActionPoints_GetBaseActionPoints_Entry* pActionPointsMap[12];
 
 // Reasoned: the value of one of the 12 table entries, 0 when out of range.
-float ActionPoints_GetBaseActionPoints(int32_t index)
+float ActionPoints::GetBaseActionPoints(int32_t index)
 {
     if ((uint32_t)index <= 11)
         return pActionPointsMap[index]->value;
     return 0.0f;
 }
-}   // namespace ns_ActionPoints_GetBaseActionPoints
+
 
 // @f4 0x140699290
 namespace ns_ActionPoints_GetActionPoints {

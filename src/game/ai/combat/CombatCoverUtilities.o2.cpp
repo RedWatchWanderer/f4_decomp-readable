@@ -49,6 +49,8 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmeshEdgeHandle.h"
+#include "types/CombatCoverEdge.h"
+#include "types/CombatCoverEdgeSegment.h"
 
 // @f4 0x14101f4e0
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -712,7 +714,6 @@ namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindCover 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 
 
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -801,7 +802,6 @@ public:
 };
 
 
-
 class BSPathingAvoidNodeArray;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
@@ -810,10 +810,6 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-
-
-
-
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -868,7 +864,6 @@ class CombatFlagsT {
 public:
     T Flags;
 };
-
 
 
 // src: PC_PDB_2019 (CombatObject)
@@ -1255,14 +1250,14 @@ Record58* RecordArrayOwner::CombatCoverSearch_QCoverEdge(unsigned int a_index)
 }
 
 // @f4 0x1410206d0
-namespace ns_CombatCoverEdge_QCoverEdgeIndex {
-class CombatCoverEdge;
+
+
 // CombatCoverEdge_QCoverEdgeIndex: indexed word getter, table at 0x50.
 // src: reasoned â€” unsigned index keeps zero-extend + scaled word load (L37).
-unsigned short CombatCoverEdge_QCoverEdgeIndex(const CombatCoverEdge* self, unsigned int index) {
-    return *(unsigned short*)((char*)self + 0x50 + (size_t)index * 2);
+unsigned short CombatCoverEdge::QCoverEdgeIndex(unsigned int index) const {
+    return *(unsigned short*)((char*)this + 0x50 + (size_t)index * 2);
 }
-}   // namespace ns_CombatCoverEdge_QCoverEdgeIndex
+
 
 // @f4 0x1410206e0
 unsigned short CombatCoverEdgeLocation_QCoverEdgeIndex(const unsigned short* value)
@@ -1870,14 +1865,14 @@ void* BSTSingletonSDMBase_QInstance_CombatCoverMap(void* self) { return BSTSingl
 }   // namespace ns_BSTSingletonSDMBase_QInstance_CombatCoverMap
 
 // @f4 0x1410209d0
-namespace ns_CombatCoverEdgeSegment_QLOSOffset {
-class CombatCoverEdgeSegment;
+
+
 // src: reasoned - indexed float at 0x10
-float CombatCoverEdgeSegment_QLOSOffset(const CombatCoverEdgeSegment* self, unsigned int index)
+float CombatCoverEdgeSegment::QLOSOffset(unsigned int index) const
 {
-    return ((float*)((char*)self + 0x10))[index];
+    return ((float*)((char*)this + 0x10))[index];
 }
-}   // namespace ns_CombatCoverEdgeSegment_QLOSOffset
+
 
 // @f4 0x1410209e0
 // src: REASONED tests whether the leading 32-bit value is one.
@@ -4056,7 +4051,6 @@ public:
     virtual void Slot10();
     virtual void WriteID(uint32_t id);
 };
-
 
 
 // Writes the record: the object's identifier (zero when none), the kind, then the value.

@@ -87,25 +87,21 @@ Object2* hkBsdSocket_isOk(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkBsdSocket_isOk
 
 // @f4 0x141a60590
-namespace ns_hkBsdSocket_close {
+
 extern void* imp_closesocket;
 
 
-void hkBsdSocket_close(hkBsdSocket* self)
+void hkBsdSocket::close()
 {
-    uint64_t s = self->m_socket;
+    uint64_t s = m_socket;
     if (s != (uint64_t)-1) {
         ((void(__stdcall*)(void*))imp_closesocket)((void*)s);
-        self->m_socket = (uint64_t)-1;
+        m_socket = (uint64_t)-1;
     }
 }
-}   // namespace ns_hkBsdSocket_close
+
 
 // @f4 0x141a605c0
-
-
-
-
 
 
 // A receive that would block reads nothing; any other failure closes the socket.
@@ -129,10 +125,6 @@ int hkBsdSocket::read(void* buf, int nbytes)
 }
 
 // @f4 0x141a60610
-
-
-
-
 
 
 // A send that would block writes nothing; any other failure closes the socket.

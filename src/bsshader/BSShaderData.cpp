@@ -432,37 +432,36 @@ void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *prop
 }   // namespace ns_BSShaderData_SetupShaderFlags
 
 // @f4 0x1427be450
-namespace ns_BSShaderData_SetupWaterShaderFlags {
 
 
-void BSShaderData_SetupWaterShaderFlags(BSShaderData* source, BSWaterShaderProperty* target)
+void BSShaderData::SetupWaterShaderFlags(BSWaterShaderProperty* target)
 {
-    if (source->bReflectionsEnabled)
+    if (bReflectionsEnabled)
         target->uiWaterFlags |= 0x40;
     else
         target->uiWaterFlags &= ~0x40u;
 
-    if (source->bRefractionsEnabled)
+    if (bRefractionsEnabled)
         target->uiWaterFlags |= 0x80;
     else
         target->uiWaterFlags &= ~0x80u;
 
-    if (source->bDepthEnabled)
+    if (bDepthEnabled)
         target->uiWaterFlags |= 4;
     else
         target->uiWaterFlags &= ~4u;
 
-    if (source->bVertexUVEnabled)
+    if (bVertexUVEnabled)
         target->uiWaterFlags |= 0x100;
     else
         target->uiWaterFlags &= ~0x100u;
 
-    if (source->bVertexAlphaDepthEnabled)
+    if (bVertexAlphaDepthEnabled)
         target->uiWaterFlags |= 0x200;
     else
         target->uiWaterFlags &= ~0x200u;
 }
-}   // namespace ns_BSShaderData_SetupWaterShaderFlags
+
 
 // @f4 0x1427be690
 // src: PC_PDB_2019 BSShaderData::SetupTexturesLightingShader (bsshaderdata.cpp:478)
@@ -604,7 +603,6 @@ extern "C" void BSShaderData_SetupTexturesSkyShader(BSShaderData* self, uint8_t*
 
 // @f4 0x1427bf030
 namespace ns_BSShaderData_LoadBinary {
-
 
 
 // A heap array of controller pointers: the allocator block, then the element count.

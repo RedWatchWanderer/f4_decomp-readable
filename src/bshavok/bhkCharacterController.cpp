@@ -5077,14 +5077,13 @@ void bhkICharOrientationController_SetWorldImpl(bhkICharOrientationController* o
 }   // namespace ns_bhkICharOrientationController_SetWorldImpl
 
 // @f4 0x141d9fa40
-namespace ns_bhkICharOrientationController_UpdateNoSimImpl {
-class bhkICharOrientationController;
+
 
 // src: RTTI (slot 13 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void bhkICharOrientationController_UpdateNoSimImpl(bhkICharOrientationController* object)
+void bhkICharOrientationController::UpdateNoSimImpl()
 {
 }
-}   // namespace ns_bhkICharOrientationController_UpdateNoSimImpl
+
 
 // @f4 0x141d9fa50
 namespace ns_bhkICharOrientationController_EnableNoSimImpl {
@@ -8565,7 +8564,6 @@ void BSTScatterTableHeapAllocator_Deallocate_DamageImpactData(void* apArg1, void
 
 // @f4 0x141da3e00
 namespace ns_BSTArray_DestructItems_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
-
 
 
 class BSScrapArrayAllocator

@@ -13,6 +13,7 @@
 #include "types/BSCullingProcess.h"
 #include "types/BSLight.h"
 #include "types/NiAccumulator.h"
+#include "types/BSShadowLight.h"
 
 // @f4 0x1428c9200
 namespace ns_BSShadowLight_ctor {
@@ -282,7 +283,6 @@ namespace ns_BSShadowLight_SetShadowMapCount {
 class BSShaderAccumulator : public NiRefObject
 {
 };
-
 
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access, SetSize)
@@ -877,14 +877,13 @@ void BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::DestructItem
 }   // namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1428c9fe0
-namespace ns_BSShadowLight_GetIsDirectionalLight {
-class BSShadowLight;
 
-bool BSShadowLight_GetIsDirectionalLight(const BSShadowLight*)
+
+bool BSShadowLight::GetIsDirectionalLight() const
 {
     return false;
 }
-}   // namespace ns_BSShadowLight_GetIsDirectionalLight
+
 
 // @f4 0x1428c9ff0
 class BSShadowLight;
@@ -895,14 +894,13 @@ bool BSShadowLight_GetIsDualParabolicLight(const BSShadowLight*)
 }
 
 // @f4 0x1428ca000
-namespace ns_BSShadowLight_GetIsFrustumLight {
-class BSShadowLight;
 
-bool BSShadowLight_GetIsFrustumLight(const BSShadowLight*)
+
+bool BSShadowLight::GetIsFrustumLight() const
 {
     return false;
 }
-}   // namespace ns_BSShadowLight_GetIsFrustumLight
+
 
 // @f4 0x1428ca010
 class BSShadowLight;
@@ -913,14 +911,13 @@ bool BSShadowLight_GetIsParabolicLight(const BSShadowLight*)
 }
 
 // @f4 0x1428ca020
-namespace ns_BSShadowLight_GetIsShadowLight {
-class BSShadowLight;
 
-bool BSShadowLight_GetIsShadowLight(const BSShadowLight*)
+
+bool BSShadowLight::GetIsShadowLight() const
 {
     return true;
 }
-}   // namespace ns_BSShadowLight_GetIsShadowLight
+
 
 // @f4 0x1428ca030
 class BSShadowLight;

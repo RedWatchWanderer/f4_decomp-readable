@@ -195,7 +195,6 @@ void ImageSpaceEffectVatsTarget::ReturnTextures()
 extern "C" float powf(float, float);
 
 
-
 extern NiColor ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized;
 
 // src: PC_PDB_2019 0x142834070
@@ -225,14 +224,14 @@ extern "C" void ImageSpaceEffectVatsTarget_SetOverrideColor(float a, float b, fl
 }   // namespace ns_ImageSpaceEffectVatsTarget_SetOverrideColor
 
 // @f4 0x142834180
-namespace ns_ImageSpaceEffectVatsTarget_ClearOverrideColor {
+
 extern uint8_t ImageSpaceEffectVatsTarget_UseOverrideColor;
 
-void ImageSpaceEffectVatsTarget_ClearOverrideColor()
+void ImageSpaceEffectVatsTarget::ClearOverrideColor()
 {
     ImageSpaceEffectVatsTarget_UseOverrideColor = 0;
 }
-}   // namespace ns_ImageSpaceEffectVatsTarget_ClearOverrideColor
+
 
 // @f4 0x142834190
 // Copies the tracked counter into this cell and returns the cell.

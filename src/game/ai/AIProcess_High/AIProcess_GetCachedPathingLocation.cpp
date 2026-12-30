@@ -97,27 +97,27 @@ extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 // src: PC_PDB_2019 0x140e48eb0
 // AIProcess::GetCachedPathingLocation: returns the actor's pathing location from the high-process cache,
 // refreshing the cache first when the actor has moved off the cached triangle or the navmesh changed.
-bool AIProcess_GetCachedPathingLocation(AIProcess* apThis, const Actor& arActor, BSPathingLocation& arPathingLocation)
+bool AIProcess::GetCachedPathingLocation(const Actor& arActor, BSPathingLocation& arPathingLocation)
 {
     bool bResult = false;
-    if (apThis->pHigh != nullptr)
+    if (pHigh != nullptr)
     {
-        BSAutoLock<BSSpinLock> lock(apThis->pHigh->CachedPathingLocationLock);
+        BSAutoLock<BSSpinLock> lock(pHigh->CachedPathingLocationLock);
         BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spcell;
         NiPoint2 triangleRange;
         float fzdiff;
         const NiPoint3& rLocation = arActor.data.Location;
-        const NiPoint3& rCachedLocation = apThis->pHigh->CachedPathingLocation.Location;
+        const NiPoint3& rCachedLocation = pHigh->CachedPathingLocation.Location;
         // The cache is stale when the actor moved in x/y, moved more than 8 units in z, or the navmesh was replaced.
         bool bStale = rCachedLocation.x != rLocation.x
             || rCachedLocation.y != rLocation.y
             || fabsf(rCachedLocation.z - rLocation.z) > 8.0f
-            || apThis->pHigh->CachedPathingLocation.pNavMesh == nullptr
-            || apThis->pHigh->CachedPathingLocation.pNavMesh->pNavMesh != apThis->pHigh->pCachedPathingLocationNavmesh;
+            || pHigh->CachedPathingLocation.pNavMesh == nullptr
+            || pHigh->CachedPathingLocation.pNavMesh->pNavMesh != pHigh->pCachedPathingLocationNavmesh;
         bool bZRangeFailed = false;
         if (!bStale)
         {
-            if (!BSPathingLocation_GetNavMeshZRange(&apThis->pHigh->CachedPathingLocation, &triangleRange)
+            if (!BSPathingLocation_GetNavMeshZRange(&pHigh->CachedPathingLocation, &triangleRange)
                 || rLocation.z < triangleRange.x - 64.0f
                 || rLocation.z > triangleRange.y)
             {
@@ -134,17 +134,17 @@ bool AIProcess_GetCachedPathingLocation(AIProcess* apThis, const Actor& arActor,
             spMesh.pPtr = nullptr;
             // Still above the cached triangle: only the stored position needs updating.
             if (!bZRangeFailed
-                && BSPathingLocation_GetNavMesh_BSTSmartPointer(&apThis->pHigh->CachedPathingLocation, &spMesh))
+                && BSPathingLocation_GetNavMesh_BSTSmartPointer(&pHigh->CachedPathingLocation, &spMesh))
             {
                 fzdiff = 0.0f;
-                unsigned __int16 usTriangle = apThis->pHigh->CachedPathingLocation.usTriangle;
+                unsigned __int16 usTriangle = pHigh->CachedPathingLocation.usTriangle;
                 if (usTriangle < spMesh.pPtr->Triangles.size
                     && !static_cast<const BSNavmeshTriangle*>(spMesh.pPtr->Triangles.data)[usTriangle].IsFlagSet(5)
                     && BSNavmesh_IsPointInsideTriangle(spMesh.pPtr, usTriangle, &rLocation, &fzdiff))
                 {
                     if (fzdiff <= 0.0f && fzdiff >= -64.0f)
                     {
-                        apThis->pHigh->CachedPathingLocation.Location = rLocation;
+                        pHigh->CachedPathingLocation.Location = rLocation;
                         goto ReleaseMesh;
                     }
                 }
@@ -156,25 +156,25 @@ bool AIProcess_GetCachedPathingLocation(AIProcess* apThis, const Actor& arActor,
                 Pathing_GetPathingCell_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &arActor, &spcell);
                 BSPathingLocation newLocation;
                 const BSPathingLocation* pNewLocation = BSPathingLocation_ctor_BSTSmartPointer(&newLocation, &rLocation, &spcell);
-                BSPathingLocation_operator_assign(&apThis->pHigh->CachedPathingLocation, pNewLocation);
+                BSPathingLocation_operator_assign(&pHigh->CachedPathingLocation, pNewLocation);
                 BSPathingLocation_dtor(&newLocation);
                 if (TESObjectREFR_GetRelevantWaterHeight(&arActor) > arActor.data.Location.z)
                 {
                     FindTriangleForLocationWaterFilter filter(TESObjectREFR_GetRelevantWaterHeight(&arActor), Actor_GetTraversalFlags(&arActor), 0.0f, 64.0f);
-                    BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&apThis->pHigh->CachedPathingLocation, &filter);
+                    BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&pHigh->CachedPathingLocation, &filter);
                 }
                 else
                 {
                     FindTriangleForLocationTraversableFilter filter(Actor_GetTraversalFlags(&arActor), 0.0f, 64.0f);
-                    BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&apThis->pHigh->CachedPathingLocation, &filter);
+                    BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&pHigh->CachedPathingLocation, &filter);
                 }
-                const BSNavmeshInfo* pCachedNavMeshInfo = apThis->pHigh->CachedPathingLocation.pNavMesh;
+                const BSNavmeshInfo* pCachedNavMeshInfo = pHigh->CachedPathingLocation.pNavMesh;
                 BSNavmesh* pCachedNavmesh;
                 if (pCachedNavMeshInfo != nullptr)
                     pCachedNavmesh = pCachedNavMeshInfo->pNavMesh;
                 else
                     pCachedNavmesh = nullptr;
-                apThis->pHigh->pCachedPathingLocationNavmesh = pCachedNavmesh;
+                pHigh->pCachedPathingLocationNavmesh = pCachedNavmesh;
                 BSPathingCell* pCell = spcell.pPtr;
                 if (pCell != nullptr)
                 {
@@ -190,7 +190,7 @@ bool AIProcess_GetCachedPathingLocation(AIProcess* apThis, const Actor& arActor,
             }
         }
     CachedLocationValid:
-        BSPathingLocation_operator_assign(&arPathingLocation, &apThis->pHigh->CachedPathingLocation);
+        BSPathingLocation_operator_assign(&arPathingLocation, &pHigh->CachedPathingLocation);
         bResult = true;
     }
     return bResult;

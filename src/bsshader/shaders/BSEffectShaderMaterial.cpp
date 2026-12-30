@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "fields/BSEffectShaderMaterial.h"
+#include "types/BSEffectShaderMaterial.h"
 
 // @f4 0x142884610
 namespace ns_BSEffectShaderMaterial_ctor {
@@ -575,17 +576,17 @@ void BSEffectShaderMaterial_CreateDefault()
 }   // namespace ns_BSEffectShaderMaterial_CreateDefault
 
 // @f4 0x142885030
-namespace ns_BSEffectShaderMaterial_DestroyDefault {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern void* BSEffectShaderMaterial_pEffectDefault;
 void BSMaterialManager_UnregisterMaterial(void*, void*);
 
-void BSEffectShaderMaterial_DestroyDefault()
+void BSEffectShaderMaterial::DestroyDefault()
 {
     BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, BSEffectShaderMaterial_pEffectDefault);
     BSEffectShaderMaterial_pEffectDefault = 0;
 }
-}   // namespace ns_BSEffectShaderMaterial_DestroyDefault
+
 
 // @f4 0x142885200
 // Copies the tracked counter into this cell and returns the cell.

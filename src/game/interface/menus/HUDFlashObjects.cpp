@@ -24,6 +24,7 @@
 #include "BSTEventSink.h"
 #include "Setting.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "types/FlashHitIndicator.h"
 
 // @f4 0x140b346f0
 namespace ns_FlashHitIndicator_ProcessHUDMessage {
@@ -59,17 +60,17 @@ bool FlashHitIndicator::ProcessHUDMessage(const UIMessage* message)
 }   // namespace ns_FlashHitIndicator_ProcessHUDMessage
 
 // @f4 0x140b34730
-namespace ns_FlashHitIndicator_ShowHitIndicator {
-class FlashHitIndicator;
+
+
 void HUDComponentBase_EnableWidgetDisplay(void*);
 void BSGFxDisplayObject_GotoAndPlay(void*, const char*);
 
-void FlashHitIndicator_ShowHitIndicator(FlashHitIndicator* apArg1)
+void FlashHitIndicator::ShowHitIndicator()
 {
-    HUDComponentBase_EnableWidgetDisplay(apArg1);
-    BSGFxDisplayObject_GotoAndPlay(apArg1, "Start");
+    HUDComponentBase_EnableWidgetDisplay(this);
+    BSGFxDisplayObject_GotoAndPlay(this, "Start");
 }
-}   // namespace ns_FlashHitIndicator_ShowHitIndicator
+
 
 // @f4 0x140b34760
 namespace ns_FlashHitIndicator_onAnimationComplete {

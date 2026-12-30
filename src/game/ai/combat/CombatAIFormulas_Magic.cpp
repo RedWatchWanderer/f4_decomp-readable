@@ -123,7 +123,7 @@ float CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime(float unused,
 }   // namespace ns_CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime
 
 // @f4 0x14123daa0
-namespace ns_CombatAIFormulas_CalcRestorePercentage {
+
 // src: PC_PDB_2019 0x14123daa0
 // CombatAIFormulas::CalcRestorePercentage
 
@@ -144,7 +144,7 @@ extern "C" {
     extern float fCombatRestoreHealthPercentMax_uValue_str;
 }
 
-float CombatAIFormulas_CalcRestorePercentage(Actor* apActor, const ActorValueInfo* apActorValue)
+float CombatAIFormulas::CalcRestorePercentage(Actor* apActor, const ActorValueInfo* apActorValue)
 {
     float defensiveMult = CombatAIFormulas_CalcDefensiveMult(apActor, apActorValue);
     ActorValueSingleton* values = BSTSingletonImplicit_ActorValue_QInstance();
@@ -153,7 +153,7 @@ float CombatAIFormulas_CalcRestorePercentage(Actor* apActor, const ActorValueInf
     }
     return 0.0f;
 }
-}   // namespace ns_CombatAIFormulas_CalcRestorePercentage
+
 
 // @f4 0x14123db00
 namespace ns_CombatAIFormulas_CalcRestoreRestrictTime {

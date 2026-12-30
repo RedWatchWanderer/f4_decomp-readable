@@ -57,7 +57,7 @@ void hkReferencedObject::removeReferences(const hkReferencedObject* const* objec
 }   // namespace ns_hkReferencedObject_removeReferences
 
 // @f4 0x1414ba0c0
-namespace ns_hkReferencedObject_setLockMode {
+
 // The engine-wide settings object for referenced objects (the shared symbols do not name the global
 // at 0x145b02a50).
 class ReferencedObjectSettings
@@ -72,11 +72,11 @@ extern ReferencedObjectSettings* hkSingleton_hkReferencedObjectLock_s_instance;
 // Writes the lock mode into the global settings object.
 // src: REASONED (the body stores its argument through the global; the pack's PDB name for the
 // address is getLockMode, which is a getter, so the placeholder is kept)
-void hkReferencedObject_setLockMode(int mode)
+void hkReferencedObject::setLockMode(int mode)
 {
     hkSingleton_hkReferencedObjectLock_s_instance->LockMode = mode;
 }
-}   // namespace ns_hkReferencedObject_setLockMode
+
 
 // @f4 0x1414ba0e0
 namespace ns_hkReferencedObject_getLockMode {
@@ -203,7 +203,6 @@ struct hkMemoryRouter
 };
 
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 extern void* hkSingleton_hkReferencedObjectLock_s_instance;
 void* hkReferencedObjectLock_ctor(void*);
@@ -310,7 +309,6 @@ int hkReferencedObject_getClassType()
 // src: PC_PDB_2019 0x1414ba340
 
 
-
 void hkReferencedObject::deleteThisReferencedObject() const
 {
     if (this)
@@ -379,7 +377,6 @@ hkBaseObject* hkBaseObject_ctor_hkFinishLoadedObjectFlag(hkBaseObject* apArg1)
 // @f4 0x1414ba3c0
 
 
-
 hkFinishLoadedObjectFlag* hkFinishLoadedObjectFlag_ctor(hkFinishLoadedObjectFlag* apArg1)
 {
     apArg1->m_finishing = 0;
@@ -387,7 +384,6 @@ hkFinishLoadedObjectFlag* hkFinishLoadedObjectFlag_ctor(hkFinishLoadedObjectFlag
 }
 
 // @f4 0x1414ba3d0
-
 
 
 hkMultiThreadCheck* hkMultiThreadCheck_ctor(hkMultiThreadCheck* apArg1)

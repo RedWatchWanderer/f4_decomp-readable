@@ -299,7 +299,7 @@ void KinectEvent::Init(void* first, void* second)
 }   // namespace ns_KinectEvent_Init
 
 // @f4 0x141b2d3a0
-namespace ns_BSInputEventQueue_RestartTimeCount {
+
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
@@ -326,13 +326,13 @@ struct BSInputEventReceiver
     uint32_t uiCurrInputTimeCount;
 };
 
-void BSInputEventQueue_RestartTimeCount(BSInputEventQueue* self, BSInputEventReceiver& output)
+void BSInputEventQueue::RestartTimeCount(BSInputEventReceiver& output)
 {
-    ScopedReadLock lock((void*)&self->InputLock);
+    ScopedReadLock lock((void*)&InputLock);
 
-    output.uiCurrInputTimeCount = self->uiEventTimeCounter;
+    output.uiCurrInputTimeCount = uiEventTimeCounter;
 }
-}   // namespace ns_BSInputEventQueue_RestartTimeCount
+
 
 // @f4 0x141b2d3f0
 namespace ns_BSInputEventQueue_AddButtonEvent {

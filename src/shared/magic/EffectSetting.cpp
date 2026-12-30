@@ -25,6 +25,7 @@
 #include "types/BGSPerk.h"
 #include "types/TESConditionItem.h"
 #include "types/BGSKeyword.h"
+#include "types/EffectSetting.h"
 
 // @f4 0x14006e5e0
 namespace ns_EffectSetting_ctor {
@@ -3645,16 +3646,16 @@ bool HasAllEffectFlags(const EffectSetting* setting, uint32_t mask)
 }   // namespace ns_EffectSetting_IsFlagSetAll
 
 // @f4 0x140071c00
-namespace ns_EffectSetting_IsKeywordUsed {
-class EffectSetting;
+
+
 extern uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t archetype);
 
-bool EffectSetting_IsKeywordUsed(const EffectSetting* setting)
+bool EffectSetting::IsKeywordUsed() const
 {
-    uint32_t archetype = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0xd0);
+    uint32_t archetype = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0xd0);
     return EffectArchetypes_GetAssociatedFormType(archetype) == 4;
 }
-}   // namespace ns_EffectSetting_IsKeywordUsed
+
 
 // @f4 0x140071c20
 // Always false (a trivial override).

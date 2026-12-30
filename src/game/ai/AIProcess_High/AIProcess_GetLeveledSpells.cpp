@@ -91,12 +91,12 @@ TESActorBase* Actor_GetActorBase(const Actor* actor);
 void BSSimpleList_SpellItem_dtor(SpellList* list);
 
 // src: PC_PDB_2019 0x140e44500 (AIProcess::GetLeveledSpells)
-SpellList* AIProcess_GetLeveledSpells(AIProcess* process, Actor* apActor, bool abIncludeDiseases)
+SpellList*AIProcess::GetLeveledSpells(Actor* apActor, bool abIncludeDiseases)
 {
-    if (!process->pHigh || !apActor || !Actor_GetActorBase(apActor))
+    if (!pHigh || !apActor || !Actor_GetActorBase(apActor))
         return 0;
 
-    if (!process->pHigh->pLeveledSpellList) {
+    if (!pHigh->pLeveledSpellList) {
         for (size_t index = 0;
              TESLevSpell* leveled = Actor_GetActorBase(apActor)->GetLeveledSpell(index);
              index = static_cast<unsigned int>(index + 1)) {
@@ -110,11 +110,11 @@ SpellList* AIProcess_GetLeveledSpells(AIProcess* process, Actor* apActor, bool a
                     SpellItem* spell = node->m_item;
                     if (spell && spell->GetSpellType() != Ability &&
                         (spell->GetSpellType() != Disease || abIncludeDiseases)) {
-                        if (!process->pHigh->pLeveledSpellList) {
-                            process->pHigh->pLeveledSpellList = new SpellList(nullptr);
+                        if (!pHigh->pLeveledSpellList) {
+                            pHigh->pLeveledSpellList = new SpellList(nullptr);
                         }
 
-                        process->pHigh->pLeveledSpellList->AddHead(spell, nullptr, nullptr);
+                        pHigh->pLeveledSpellList->AddHead(spell, nullptr, nullptr);
                     }
                     node = node->m_pkNext;
                 } while (node);
@@ -135,7 +135,7 @@ SpellList* AIProcess_GetLeveledSpells(AIProcess* process, Actor* apActor, bool a
             }
         }
     }
-    return process->pHigh->pLeveledSpellList;
+    return pHigh->pLeveledSpellList;
 }
 
 

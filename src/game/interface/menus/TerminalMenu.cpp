@@ -52,6 +52,7 @@
 #include "types/ContainerItemExtra.h"
 #include "shared/TESCondition.h"
 #include "types/TerminalMenu.h"
+#include "types/TerminalMenuButtons.h"
 
 // @f4 0x140bc6cd0
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
@@ -343,28 +344,27 @@ TerminalMenu::~TerminalMenu()
 }   // namespace ns_TerminalMenu_dtor
 
 // @f4 0x140bc7340
-namespace ns_TerminalMenu_MapCodeObjectFunctions {
-struct TerminalMenu;
+
 
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(TerminalMenu* menu, const char* name, int index);
 
-void TerminalMenu_MapCodeObjectFunctions(TerminalMenu* menu)
+void TerminalMenu::MapCodeObjectFunctions()
 {
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "RegisterTerminalElements", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "PlaySound", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ActivateScrollSound", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "OnMenuItemSelect", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetHackingBoardCharWidth", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetHackingBoardCharHeight", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetDisplayImageTextureName", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "SelectHackingWord", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ValidateHackingWord", 8);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetStartingListPosition", 9);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetNumGuesses", 11);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetDisplayRate", 12);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "HolotapeActivate", 13);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "RegisterTerminalElements", 0);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "PlaySound", 1);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "ActivateScrollSound", 2);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "OnMenuItemSelect", 3);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetHackingBoardCharWidth", 4);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetHackingBoardCharHeight", 5);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetDisplayImageTextureName", 6);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "SelectHackingWord", 7);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "ValidateHackingWord", 8);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetStartingListPosition", 9);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetNumGuesses", 11);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetDisplayRate", 12);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "HolotapeActivate", 13);
 }
-}   // namespace ns_TerminalMenu_MapCodeObjectFunctions
+
 
 // @f4 0x140bc93e0
 namespace ns_TerminalMenu_SetElementVisibility {
@@ -1453,16 +1453,16 @@ void JobOwner_Sync(JobOwner* self, Job* job, Job* other)
 }   // namespace ns_TerminalMenu_SwapMovies
 
 // @f4 0x140bcb190
-namespace ns_TerminalMenuButtons_MapCodeObjectFunctions {
-class TerminalMenuButtons;
+
+
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
-void TerminalMenuButtons_MapCodeObjectFunctions(TerminalMenuButtons* apArg1)
+void TerminalMenuButtons::MapCodeObjectFunctions()
 {
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "BackLevel", 0xa);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "HolotapeActivate", 0xd);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "BackLevel", 0xa);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "HolotapeActivate", 0xd);
 }
-}   // namespace ns_TerminalMenuButtons_MapCodeObjectFunctions
+
 
 // @f4 0x140bcb1d0
 namespace ns_TerminalMenuButtons_Call {

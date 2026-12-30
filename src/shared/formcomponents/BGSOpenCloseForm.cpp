@@ -45,6 +45,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/NiTextKeyExtraData.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "shared/BGSOpenCloseForm.h"
 
 // @f4 0x140142a40
 namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call {
@@ -133,12 +134,12 @@ BGSOpenCloseForm* BGSOpenCloseForm_GetAsOpenCloseForm(VariantOwner* owner)
 }   // namespace ns_BGSOpenCloseForm_GetAsOpenCloseForm
 
 // @f4 0x140142ba0
-namespace ns_BGSOpenCloseForm_IsOpenCloseForm {
+
 // addr: 0x140142ba0
 // src: FUN
 
 
-bool BGSOpenCloseForm_IsOpenCloseForm(TESForm* obj)
+bool BGSOpenCloseForm::IsOpenCloseForm(TESForm* obj)
 {
     bool result = false;
     if (obj)
@@ -161,7 +162,7 @@ bool BGSOpenCloseForm_IsOpenCloseForm(TESForm* obj)
 done:
     return result;
 }
-}   // namespace ns_BGSOpenCloseForm_IsOpenCloseForm
+
 
 // @f4 0x140142c10
 namespace ns_BGSOpenCloseForm_HandleActivate {
@@ -1147,7 +1148,6 @@ extern "C" {
 }
 
 
-
 class NiControllerManager;
 
 class NiControllerSequence : public NiRefObject {
@@ -1179,15 +1179,10 @@ public:
 class TESBoundObject : public TESForm {};
 
 
-
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-
-
-
-
 
 
 namespace ActorValueEvents {

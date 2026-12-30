@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "types/TESRegionObjectList.h"
+#include "types/TESRegionDataObjects.h"
 
 // @f4 0x14028eaa0
 namespace ns_TESRegionDataObjects_ctor {
@@ -260,14 +261,13 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataObjects_Blend(TESRegion
 }
 
 // @f4 0x14028f4e0
-namespace ns_TESRegionDataObjects_Validate {
-class TESRegionDataObjects;
 
-bool TESRegionDataObjects_Validate(const TESRegionDataObjects*)
+
+bool TESRegionDataObjects::Validate() const
 {
     return true;
 }
-}   // namespace ns_TESRegionDataObjects_Validate
+
 
 // @f4 0x14028f4f0
 // Copies the tracked counter into this cell and returns the cell.

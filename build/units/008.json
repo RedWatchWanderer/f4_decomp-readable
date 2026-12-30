@@ -17732,7 +17732,7 @@
 },
 {
 "address":"0x141bc2580",
-"symbol":"?NiAVObjectPalette_ResetAndFillFromScenegraph@ns_NiAVObjectPalette_ResetAndFillFromScenegraph@@YAXPEAVNiAVObjectPalette@1@@Z",
+"symbol":"?ResetAndFillFromScenegraph@NiAVObjectPalette@@UEAAXXZ",
 "size":3
 },
 {
@@ -31424,7 +31424,7 @@
 },
 {
 "address":"0x141b8f780",
-"symbol":"?NiPoint3_GetZAngleFromVector@@YAMPEBVNiPoint3@@@Z",
+"symbol":"?GetZAngleFromVector@NiPoint3@@QEBAMXZ",
 "size":70
 },
 {
@@ -31434,7 +31434,7 @@
 },
 {
 "address":"0x141b8fa80",
-"symbol":"?NiPoint3_InitSqrtTable@@YAPEAIXZ",
+"symbol":"?InitSqrtTable@NiPoint3@@SAPEAIXZ",
 "size":679
 }
 ],
@@ -85250,7 +85250,7 @@
 },
 {
 "address":"0x141b3f3f0",
-"symbol":"?NiMemManager_VerifyAddress@@YA_NPEBX@Z",
+"symbol":"?VerifyAddress@NiMemManager@@SA_NPEBX@Z",
 "size":20
 },
 {
@@ -86495,7 +86495,7 @@
 },
 {
 "address":"0x141b3fec0",
-"symbol":"?NiSearchPath_GetNextSearchPath@ns_NiSearchPath_GetNextSearchPath@@YA_NPEAVNiSearchPath@@PEADI@Z",
+"symbol":"?GetNextSearchPath@NiSearchPath@@UEAA_NPEADI@Z",
 "size":393
 },
 {
@@ -86614,9 +86614,11 @@
 "?NiFile_ms_pfnFileAccessFunc@ns_NiFile_SetFileAccessFunc@@3P6AXXZEA":"0x143846970",
 "?NiFile_ms_pfnFileCreateFunc@ns_NiFile_GetFile@@3P6AXXZEA":"0x143846968",
 "?NiFile_ms_pfnFileCreateFunc@ns_NiFile_SetFileCreateFunc@@3P6AXXZEA":"0x143846968",
+"?NiFilename_GetFullPath@@YAXPEAVNiFilename@@PEADI@Z":"0x141b3ef10",
 "?NiFilename_GetFullPath@ns_NiSearchPath_GetNextSearchPath@@YAXPEAUNiFilename@1@PEADI@Z":"0x141b3ef10",
 "?NiFilename_GetFullPath@ns_NiSearchPath_GetNextSearchPath@@YAXPEAVNiFilename@@PEADI@Z":"0x141b3ef10",
 "?NiFilename_GetFullPath@ns_NiSearchPath_SetReferencePath@@YAXPEAX0H@Z":"0x141b3ef10",
+"?NiFilename_ctor@@YAXPEAVNiFilename@@PEBD@Z":"0x141b3eea0",
 "?NiFilename_ctor@ns_NiSearchPath_GetNextSearchPath@@YAXPEAUNiFilename@1@PEBD@Z":"0x141b3eea0",
 "?NiFilename_ctor@ns_NiSearchPath_GetNextSearchPath@@YAXPEAVNiFilename@@PEBD@Z":"0x141b3eea0",
 "?NiFilename_ctor@ns_NiSearchPath_SetReferencePath@@YAXPEAX@Z":"0x141b3eea0",
@@ -86629,11 +86631,13 @@
 "?NiMemManager_ms_pkMemManager@ns_NiMemManager_VerifyAddress@@3PEAVNiMemManager@1@EA":"0x145b67290",
 "?NiMemStream_vftable@ns_NiMemStream_ctor@@3PAEA":"0x142e0f298",
 "?NiMemStream_vftable@ns_NiMemStream_scalar_deleting_dtor@@3QBQEBXB":"0x142e0f298",
+"?NiPath_Standardize@@YAXPEAD@Z":"0x141b3e530",
 "?NiPath_Standardize@@YA_K_K@Z":"0x141b3e530",
 "?NiPath_Standardize@ns_NiFile_CreateDirectoryRecursive@@YAXPEAD@Z":"0x141b3e530",
 "?NiPath_Standardize@ns_NiSearchPath_GetNextSearchPath@@YAXPEAD@Z":"0x141b3e530",
 "?NiPath_Standardize@ns_NiSearchPath_SetFilePath@@YA_K_K@Z":"0x141b3e530",
 "?NiPath_Standardize@ns_NiSearchPath_SetReferencePath@@YAXPEAX@Z":"0x141b3e530",
+"?NiSearchPath_ms_acDefPath@@3PADA":"0x145b673d0",
 "?NiSearchPath_ms_acDefPath@ns_NiSearchPath_GetNextSearchPath@@3PADA":"0x145b673d0",
 "?NiSearchPath_vftable@ns_NiSearchPath_ctor@@3PAPEAXA":"0x142e0f270",
 "?NiSmallObjectAllocator_Deallocate@ns_NiStandardAllocator_Deallocate@@YAXPEAXPEAE_K@Z":"0x141b419a0",
@@ -86671,6 +86675,7 @@
 "?memset_2@ns_BSNiAllocator_Allocate@@YAXPEAXH_K@Z":"0x142936d38",
 "?memset_2@ns_NiStandardAllocator_AllocateExternal@@YAPEAXPEAXH0@Z":"0x142936d38",
 "?ourMemalignRealloc@ns_NiStandardAllocator_ReallocateExternal@@YA_K_KI0@Z":"0x141b41120",
+"?str_empty@@3QBDB":"0x142c4bb83",
 "?str_empty@ns_NiSearchPath_GetNextSearchPath@@3QBDB":"0x142c4bb83",
 "?str_empty@ns_NiSearchPath_SetReferencePath@@3DA":"0x142c4bb83",
 "MemoryManager_Allocate":"0x141b0efd0",

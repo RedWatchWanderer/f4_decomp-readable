@@ -68,7 +68,7 @@ uint64_t BSBehaviorGraphSwapSingleton_dtor(uint64_t self)
 }   // namespace ns_BSBehaviorGraphSwapSingleton_dtor
 
 // @f4 0x1416f32f0
-namespace ns_BSBehaviorGraphSwapSingleton_KillSDM {
+
 class DispatchInterface_41 {
 public:
 
@@ -85,7 +85,7 @@ extern uint64_t IBehaviorGraphSwapSingleton_pInstance;
 extern uint64_t IBehaviorGraphSymbolSwapSingleton_pInstance;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
 
-void BSBehaviorGraphSwapSingleton_KillSDM()
+void BSBehaviorGraphSwapSingleton::KillSDM()
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
     IBehaviorGraphSwapSingleton_pInstance = static_cast<uint64_t>(0);
@@ -111,7 +111,7 @@ void BSBehaviorGraphSwapSingleton_KillSDM()
     BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = static_cast<uint64_t>(0);
     return;
 }
-}   // namespace ns_BSBehaviorGraphSwapSingleton_KillSDM
+
 
 // @f4 0x1416f3d50
 namespace ns_BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs {
@@ -3875,11 +3875,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -3903,11 +3899,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -3931,11 +3923,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -3959,11 +3947,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -3987,11 +3971,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -4015,11 +3995,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -4375,11 +4351,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 extern void hkbBehaviorGraph_GlobalTransitionData_dtor(hkReferencedObject* self);
@@ -4453,11 +4425,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 extern void hkbSymbolIdMap_dtor(hkReferencedObject* self);   // the class's destructor, out of line
@@ -4488,11 +4456,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 extern void hkbSymbolIdMap_dtor(hkReferencedObject* self);   // the class's destructor, out of line
@@ -4523,11 +4487,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 extern void hkbSymbolIdMap_dtor(hkReferencedObject* self);   // the class's destructor, out of line
@@ -6992,8 +6952,6 @@ namespace ns_hkArrayBase_short_append {
 typedef unsigned short hkUint16;   // src: Havok 2014.1.0 SDK, Common/Base/Types/hkBaseTypes.h
 
 
-
-
 // The SDK's type traits, as far as this plain-data element needs them.
 namespace hkTrait
 {
@@ -7673,7 +7631,6 @@ void hkArray_pushBack_StateMachineInfo(SixQwordEntryArray* array, const StateMac
 namespace ns_hkArray_int_hkContainerHeapAllocator_reserveExactly {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator;
-
 
 
 // Havok's untyped array growth.  src: modding community (Buffout 4 PDB)

@@ -77,6 +77,7 @@
 #include "types/bhkNPCollisionObjectBase.h"
 #include "types/BSXFlags.h"
 #include "types/LOADED_CELL_DATA.h"
+#include "types/BSShaderManager.h"
 
 // @f4 0x1403cefd0
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -1940,7 +1941,6 @@ enum ForEachResult
 }
 
 
-
 struct BSTObjectArenaScrapAlloc
 {
     ScrapHeap* pScrapHeap;
@@ -3632,7 +3632,6 @@ namespace ns_hkSignal2_subscribe_FOCollisionListener {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 
-
 // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
 class hkMemoryRouter
 {
@@ -4966,7 +4965,6 @@ void AllocatorArray::BSTArray_Actor_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1403d4040
 namespace ns_BSTArray_dtor_bhkNPCollisionObjectBase {
-
 
 
 // A pair of values.  src: PC_PDB_2019 (class name)
@@ -6768,11 +6766,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -6842,11 +6836,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -6873,11 +6863,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -8494,7 +8480,6 @@ uint32_t ScrapU32Array::BSTArray_Add_BSPointerHandle_TESObjectREFR_BSUntypedPoin
 
 // @f4 0x1403d7b80
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add {
-
 
 
 // BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>
@@ -14969,10 +14954,6 @@ public:
 };
 
 
-
-
-
-
 // BSTArrayHeapAllocator::Allocate and ::Reallocate (bound in the shared symbol map; not declared in BSTArray.h yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiCount, unsigned int auiItemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiMinCount, unsigned int auiFrontCount,
@@ -15067,7 +15048,7 @@ void Lists::BSTBTreePolicy_ShiftRight_CollectedObjectData(uint32_t index, uint32
 }   // namespace ns_BSTBTreePolicy_ShiftRight_CollectedObjectData
 
 // @f4 0x1403de9e0
-namespace ns_BSShaderManager_UpdateTimers {
+
 // A callback that fills one slot from the packed index and a flag.
 // src: reasoned name
 typedef float (*SlotCallback)(int32_t index, bool flag);
@@ -15087,7 +15068,7 @@ extern "C" float BSShaderManager_St_fBoneTintingTiming;
 
 // Fills the five slots and advances the timing counters.
 // src: reasoned name
-void BSShaderManager_UpdateTimers(bool flag)
+void BSShaderManager::UpdateTimers(bool flag)
 {
     for (int32_t i = 0; i < 5; ++i) {
         float value;
@@ -15102,7 +15083,7 @@ void BSShaderManager_UpdateTimers(bool flag)
     BSShaderManager_St_uiFrameCount = (int32_t)(int64_t)BSShaderManager_St_fTimerValues_4;
     BSShaderManager_St_fBoneTintingTiming += BSShaderManager_St_fTimerValues_1;
 }
-}   // namespace ns_BSShaderManager_UpdateTimers
+
 
 // @f4 0x1403dea80
 namespace ns_BSSpinLock_Wait {

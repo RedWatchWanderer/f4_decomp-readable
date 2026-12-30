@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "shared/ManagedObject.h"
+#include "types/BGSNativeTerminalForm.h"
 
 // @f4 0x1400544c0
 namespace ns_BGSNativeTerminalForm_ctor {
@@ -42,13 +43,13 @@ void BGSNativeTerminalForm_InitializeDataComponent(__int64 self)
 }
 
 // @f4 0x140054500
-namespace ns_BGSNativeTerminalForm_ClearDataComponent {
-class BGSNativeTerminalForm;
-void BGSNativeTerminalForm_ClearDataComponent(BGSNativeTerminalForm* rcx)
+
+
+void BGSNativeTerminalForm::ClearDataComponent()
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    *(uintptr_t*)((uintptr_t)this + 8) = 0;
 }
-}   // namespace ns_BGSNativeTerminalForm_ClearDataComponent
+
 
 // @f4 0x140054510
 namespace ns_BGSNativeTerminalForm_InitComponent {

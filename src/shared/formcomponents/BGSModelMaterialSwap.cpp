@@ -14,6 +14,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/TESModel.h"
 #include "types/BSShaderMaterial.h"
+#include "types/BGSModelMaterialSwap.h"
 
 // @f4 0x140052c50
 namespace ns_BGSModelMaterialSwap_ctor {
@@ -121,7 +122,6 @@ class TESFile
 public:
     bool GetChunkData(void* pData, unsigned int size); // 0x1401317f0
 };
-
 
 
 class BGSModelMaterialSwap : public TESModel
@@ -864,14 +864,13 @@ const char* BSstristr(const char* apString1, const char* apString2)
 }
 
 // @f4 0x140054060
-namespace ns_BGSModelMaterialSwap_GetAsModelMaterialSwap {
-class BGSModelMaterialSwap;
 
-BGSModelMaterialSwap* BGSModelMaterialSwap_GetAsModelMaterialSwap(BGSModelMaterialSwap* self)
+
+BGSModelMaterialSwap*BGSModelMaterialSwap::GetAsModelMaterialSwap()
 {
-    return self;
+    return this;
 }
-}   // namespace ns_BGSModelMaterialSwap_GetAsModelMaterialSwap
+
 
 // @f4 0x140054070
 struct NiRTTI

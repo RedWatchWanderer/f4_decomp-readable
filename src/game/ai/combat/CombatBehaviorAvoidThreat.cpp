@@ -106,6 +106,7 @@
 #include "types/CombatGroup.h"
 #include "types/CombatController.h"
 #include "types/CombatDelegateBase.h"
+#include "types/CombatBehaviorAccessors.h"
 
 // @f4 0x1410dfef0
 namespace ns_CombatBehaviorAvoidThreat_lambda_3763db3e_ctor {
@@ -2930,8 +2931,6 @@ struct CombatPath
 {
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat* vtbl;
 };
-
-
 
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat flags);
@@ -6217,7 +6216,6 @@ template CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGo
 // @f4 0x1410e8560
 namespace ns_CombatPathT_ctor_CombatBehaviorAvoidThreat_6 {
 // src: PDB 1.10.155
-
 
 
 // The request base holds the path request state.  Its inline constructor is
@@ -12643,7 +12641,7 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyAvoidTh
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410ecfa0
-namespace ns_CombatBehaviorAccessors_GetAborted {
+
 struct ThreadState1410ecfa0 {
     char pad000[0x148];
     int32_t mode;  // 148
@@ -12653,11 +12651,11 @@ struct ThreadState1410ecfa0 {
 extern __declspec(thread) ThreadState1410ecfa0* CombatBehaviorController_pCurrentThread;
 
 // Whether the current thread's state is in mode 2.
-bool CombatBehaviorAccessors_GetAborted()
+bool CombatBehaviorAccessors::GetAborted()
 {
     return CombatBehaviorController_pCurrentThread->mode == 2;
 }
-}   // namespace ns_CombatBehaviorAccessors_GetAborted
+
 
 // @f4 0x1410ecfd0
 namespace ns_CombatBehaviorAccessors_GetAttackerHandle {
@@ -13124,7 +13122,7 @@ uint32_t GetPolicyHash() {
 }   // namespace ns_CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410ed830
-namespace ns_CombatPathingGoalPolicyAvoidThreat_GetClassType {
+
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, uint64_t unk3, uint64_t unk4); // computes a type id from a name
 
 // The function's static id and its "initialised" flag, written out because a static local cannot be
@@ -13133,7 +13131,7 @@ extern uint32_t CombatPathingGoalPolicyAvoidThreat_GetClassType_uiclassType;
 extern uint32_t CombatPathingGoalPolicyAvoidThreat_GetClassType_local_static_guard;
 
 // Returns the type id of CombatPathingGoalPolicyAvoidThreat.  src: STRING "CombatPathingGoalPolicyAvoidThreat"
-uint32_t CombatPathingGoalPolicyAvoidThreat_GetClassType()
+uint32_t CombatPathingGoalPolicyAvoidThreat::GetClassType()
 {
     if (!(CombatPathingGoalPolicyAvoidThreat_GetClassType_local_static_guard & 1))
     {
@@ -13144,7 +13142,7 @@ uint32_t CombatPathingGoalPolicyAvoidThreat_GetClassType()
     }
     return CombatPathingGoalPolicyAvoidThreat_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatPathingGoalPolicyAvoidThreat_GetClassType
+
 
 // @f4 0x1410ed8d0
 namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextAvoidThreat {
@@ -16612,7 +16610,6 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicyAvoidThreat_CombatPathDestinati
 // @f4 0x1410f09a0
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyAvoidThreat {
 struct Object;
-
 
 
 struct Object

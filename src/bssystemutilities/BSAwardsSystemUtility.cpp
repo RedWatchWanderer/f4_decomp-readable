@@ -73,14 +73,13 @@ void BSAwardsSystemUtility::DoUnlockAward(int id)
 }
 
 // @f4 0x14292d270
-namespace ns_BSAwardsSystemUtility_DoGetUltimateAwardEarned {
-class BSAwardsSystemUtility;
 
-bool BSAwardsSystemUtility_DoGetUltimateAwardEarned(const BSAwardsSystemUtility*)
+
+bool BSAwardsSystemUtility::DoGetUltimateAwardEarned() const
 {
     return false;
 }
-}   // namespace ns_BSAwardsSystemUtility_DoGetUltimateAwardEarned
+
 
 // @f4 0x14292d280
 namespace ns_BSAwardsSystemUtility_scalar_deleting_dtor {

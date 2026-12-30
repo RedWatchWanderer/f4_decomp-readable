@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "types/InvMarkerData.h"
+#include "types/BSInvMarker.h"
 
 // @f4 0x141cfc620
 
@@ -479,17 +480,17 @@ void* BSInvMarker::BSInvMarker_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_BSInvMarker_scalar_deleting_dtor
 
 // @f4 0x141cfccc0
-namespace ns_BSInvMarker_GetRTTI {
+
 class NiRTTI;
-class BSInvMarker;
+
 extern const NiRTTI BSInvMarker_ms_RTTI;
 
 // src: RTTI identifies the receiver of BSInvMarker_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
-const NiRTTI* BSInvMarker_GetRTTI(const BSInvMarker*)
+const NiRTTI*BSInvMarker::GetRTTI() const
 {
     return &BSInvMarker_ms_RTTI;
 }
-}   // namespace ns_BSInvMarker_GetRTTI
+
 
 // @f4 0x141cfccd0
 namespace ns_BSInvMarker_SetMark {

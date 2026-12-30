@@ -10,6 +10,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceTexture.h"
+#include "types/ImageSpaceEffectHDRCS.h"
 
 // @f4 0x1428d3790
 namespace ns_ImageSpaceEffectHDRCS_ctor {
@@ -237,21 +238,21 @@ void ImageSpaceEffectHDRCS_Setup(ImageSpaceEffectHDRCS* effect, ImageSpaceManage
 }   // namespace ns_ImageSpaceEffectHDRCS_Setup
 
 // @f4 0x1428d4a80
-namespace ns_ImageSpaceEffectHDRCS_ClearAdaptedLight {
+
 extern unsigned char ImageSpaceEffectHDRCS_spAdaptedLight[];
 extern int32_t ImageSpaceEffectHDRCS_spAdaptedLight_iRenderTarget;
 extern uint8_t ImageSpaceEffectHDRCS_bClearAdaptedLight;
 
 void ImageSpaceTexture_ClearTexture(void*);
 
-void ImageSpaceEffectHDRCS_ClearAdaptedLight()
+void ImageSpaceEffectHDRCS::ClearAdaptedLight()
 {
     if (ImageSpaceEffectHDRCS_spAdaptedLight_iRenderTarget >= 0) {
         ImageSpaceTexture_ClearTexture(ImageSpaceEffectHDRCS_spAdaptedLight);
     }
     ImageSpaceEffectHDRCS_bClearAdaptedLight = 0;
 }
-}   // namespace ns_ImageSpaceEffectHDRCS_ClearAdaptedLight
+
 
 // @f4 0x1428d4ab0
 namespace ns_ImageSpaceEffectHDRCS_UpdateParams {

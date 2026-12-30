@@ -24,6 +24,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiShadeProperty.h"
 #include "types/BSRenderPass.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1427bb720
 namespace ns_BSShaderProperty_CreateClone {
@@ -1250,13 +1251,12 @@ bool BSShaderProperty::ProcessLODFeature(float afCurrentLod, float afPreviousLOD
 }   // namespace ns_BSShaderProperty_ProcessLODFeature
 
 // @f4 0x1427bca00
-namespace ns_BSShaderProperty_DoClearRenderPasses {
-class BSShaderProperty;
 
-void BSShaderProperty_DoClearRenderPasses(BSShaderProperty*)
+
+void BSShaderProperty::DoClearRenderPasses()
 {
 }
-}   // namespace ns_BSShaderProperty_DoClearRenderPasses
+
 
 // @f4 0x1427bca10
 // Copies the tracked counter into this cell and returns the cell.
@@ -1383,13 +1383,12 @@ int BSShaderProperty_ClarifyShader(const BSShaderProperty*)
 }   // namespace ns_BSShaderProperty_ClarifyShader
 
 // @f4 0x1427bcbe0
-namespace ns_BSShaderProperty_ClearUnusedMaterialValues {
-class BSShaderProperty;
 
-void BSShaderProperty_ClearUnusedMaterialValues(BSShaderProperty*)
+
+void BSShaderProperty::ClearUnusedMaterialValues()
 {
 }
-}   // namespace ns_BSShaderProperty_ClearUnusedMaterialValues
+
 
 // @f4 0x1427bcbf0
 namespace ns_BSShaderProperty_CreateVatsMaskRenderPass {
@@ -1599,14 +1598,13 @@ NiTexture* BSLightingShaderMaterialBase::QRimLightingTexture() {
 }
 
 // @f4 0x1427bcd20
-namespace ns_BSShaderProperty_QShader {
-class BSShaderProperty;
 
-int BSShaderProperty_QShader(const BSShaderProperty*)
+
+int BSShaderProperty::QShader() const
 {
     return 0;
 }
-}   // namespace ns_BSShaderProperty_QShader
+
 
 // @f4 0x1427bcd30
 namespace ns_BSLightingShaderMaterialBase_QSoftLightingTexture {

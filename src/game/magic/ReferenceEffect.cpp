@@ -19,6 +19,7 @@
 #include "NiPoint3.h"
 #include "shared/ReferenceEffectController.h"
 #include "types/TESObjectCELL.h"
+#include "types/ReferenceEffect.h"
 
 // @f4 0x140c7b960
 namespace ns_ReferenceEffect_lambda_3917b636_operator_call {
@@ -302,7 +303,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
 class BSHandleRefObject
 {
@@ -324,7 +324,6 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
-
 
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
@@ -746,14 +745,13 @@ void ReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_ReferenceEffect_LoadGame
 
 // @f4 0x140c7c700
-namespace ns_ReferenceEffect_GetAttached {
-class ReferenceEffect;
 
-bool ReferenceEffect_GetAttached(const ReferenceEffect*)
+
+bool ReferenceEffect::GetAttached() const
 {
     return true;
 }
-}   // namespace ns_ReferenceEffect_GetAttached
+
 
 // @f4 0x140c7c710
 namespace ns_ReferenceEffect_GetAimVectorEndpoint {
@@ -1002,14 +1000,13 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
 }   // namespace ns_ReferenceEffect_GetAimVectorEndpoint
 
 // @f4 0x140c7c7c0
-namespace ns_ReferenceEffect_DetachImpl {
-class ReferenceEffect;
+
 
 // src: RTTI (slot 67 of ReferenceEffect's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ReferenceEffect_DetachImpl(ReferenceEffect* object)
+void ReferenceEffect::DetachImpl()
 {
 }
-}   // namespace ns_ReferenceEffect_DetachImpl
+
 
 // @f4 0x140c7c7d0
 struct Owner;
@@ -1413,14 +1410,13 @@ void ReferenceEffect_SetOwnController(FlagObject *self, unsigned char value)
 }
 
 // @f4 0x140c7ce10
-namespace ns_ReferenceEffect_UpdatePosition {
-class ReferenceEffect;
+
 
 // src: RTTI (slot 64 of ReferenceEffect's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ReferenceEffect_UpdatePosition(ReferenceEffect* object)
+void ReferenceEffect::UpdatePosition()
 {
 }
-}   // namespace ns_ReferenceEffect_UpdatePosition
+
 
 // @f4 0x142a97cc0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect {

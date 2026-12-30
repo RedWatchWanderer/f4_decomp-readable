@@ -297,7 +297,6 @@ class bhkNPCollisionObject;
 class NiControllerManager;
 
 
-
 // src: PC_PDB_2019 (bhkNPCollisionObject)
 class bhkNPCollisionObject {
 public:
@@ -513,7 +512,7 @@ bool TESObjectREFR::SetSequencePosition(NiControllerManager* apManager, const ch
 }   // namespace ns_TESObjectREFR_SetSequencePosition
 
 // @f4 0x1403f2e80
-namespace ns_TESObjectREFR_SaveControllerManager {
+
 extern float fCellAppTime; // the default scale
 
 // src: reasoned (an entry with a name at 0x10 and a count at 0x68)
@@ -544,7 +543,7 @@ void        SequenceSaveGame(NiControllerSequence* entry, void* writer, float sc
 void        BGSSaveGameBuffer_SaveVariableSizedValue_2(void* writer, uint32_t count, uint32_t start);
 
 // Writes every used entry of the form (scaled; -1 means the default scale), then closes the list with the count.
-void TESObjectREFR_SaveControllerManager(NiControllerManager* form, BGSSaveGameBuffer* writer, float scale)
+void TESObjectREFR::SaveControllerManager(NiControllerManager* form, BGSSaveGameBuffer* writer, float scale)
 {
     if (scale == -1.0f)
         scale = fCellAppTime;
@@ -565,7 +564,7 @@ void TESObjectREFR_SaveControllerManager(NiControllerManager* form, BGSSaveGameB
     }
     BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, written, start);
 }
-}   // namespace ns_TESObjectREFR_SaveControllerManager
+
 
 // @f4 0x1403f7b20
 namespace ns_TESObjectREFR_UpdateInDialogue {
@@ -1214,7 +1213,6 @@ extern PlayerCharacter* pPlayer_2;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-
 
 
 // src: PDB 1.10.155
@@ -2880,7 +2878,6 @@ public:
 };
 
 
-
 struct LOADED_REF_DATA {
     char pad00[0x20];
     uint16_t usFlags;
@@ -3692,9 +3689,6 @@ void TESObjectREFR::AttachEnchantmentVisuals(NiAVObject* ap3D, TESForm* apItemOv
 // @f4 0x140412400
 namespace ns_TESObjectREFR_CheckActorValueStorage {
 // src: PC_PDB_2019 0x140412400
-
-
-
 
 
 class ActorValueInfo {

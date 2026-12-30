@@ -114,7 +114,6 @@ struct Record {
 };
 
 
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -1892,9 +1891,6 @@ public:
 };
 
 
-
-
-
 // stand-in: the parameters a procedure tree is processed with
 struct BGSProcessParams
 {
@@ -2693,7 +2689,6 @@ uint32_t SortedInsert(BSTArray<T, Allocator>& arArray, const T& arItem)
 }
 
 
-
 class Actor
 {
 public:
@@ -3386,9 +3381,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
 };
-
-
-
 
 
 // stand-in: the parameters a procedure tree is processed with
@@ -4316,7 +4308,6 @@ public:
 };
 
 
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;
 
 // src: reasoned name (creates a procedure tree item of a registered type)
@@ -4942,14 +4933,13 @@ uint32_t BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSProcedureTree(
 }
 
 // @f4 0x140708db0
-namespace ns_BGSProcedureTreeProcedure_CanHaveFlagOverrides {
-class BGSProcedureTreeProcedure;
 
-bool BGSProcedureTreeProcedure_CanHaveFlagOverrides(const BGSProcedureTreeProcedure*)
+
+bool BGSProcedureTreeProcedure::CanHaveFlagOverrides() const
 {
     return true;
 }
-}   // namespace ns_BGSProcedureTreeProcedure_CanHaveFlagOverrides
+
 
 // @f4 0x140708dc0
 namespace ns_BSTArray_ConstructDefaultItems_BGSProcedureTreeSimultaneousExecState {

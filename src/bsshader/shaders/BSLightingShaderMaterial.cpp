@@ -25,6 +25,7 @@
 #include "types/BSLightingShaderMaterialParallaxOcc.h"
 #include "types/BSLightingShaderMaterialEnvmap.h"
 #include "types/BSLightingShaderMaterialSkinTint.h"
+#include "types/BSLightingShaderMaterial.h"
 
 // @f4 0x142825a00
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -316,7 +317,6 @@ namespace ns_BSLightingShaderMaterialBase_CopyMembers {
 // clamp mode and the texture set, then the material values, the wetness control values, the specular colour and the
 // lighting values.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 
 // src: RTTI (NiTexture, BSTextureSet)
@@ -783,7 +783,7 @@ void BSLightingShaderMaterial_CreateDefault()
 }   // namespace ns_BSLightingShaderMaterial_CreateDefault
 
 // @f4 0x142827400
-namespace ns_BSLightingShaderMaterial_DestroyDefault {
+
 struct Registry;
 struct Registration;
 
@@ -792,12 +792,12 @@ extern Registration* BSLightingShaderMaterialBase_pLightingDefault;
 
 void BSMaterialManager_UnregisterMaterial(Registry* registry, Registration* registration);
 
-void BSLightingShaderMaterial_DestroyDefault()
+void BSLightingShaderMaterial::DestroyDefault()
 {
     BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, BSLightingShaderMaterialBase_pLightingDefault);
     BSLightingShaderMaterialBase_pLightingDefault = 0;
 }
-}   // namespace ns_BSLightingShaderMaterial_DestroyDefault
+
 
 // @f4 0x142827430
 namespace ns_BSLightingShaderMaterialEnvmap_ctor {
@@ -1011,8 +1011,6 @@ namespace ns_BSLightingShaderMaterialEnvmap_CopyMembers {
 // Copies an envmap material's members from another: its base material's members, then the two envmap textures,
 // the envmap scale and the two screen-space reflection flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
 
 
 // src: RTTI (NiTexture)
@@ -2498,7 +2496,6 @@ void BSLightingShaderMaterialEye_OnPrefetchTextures(void* self, void* target, vo
 namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet {
 
 
-
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
 // counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
 struct CountedCopyBase
@@ -2619,7 +2616,6 @@ void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_OnLoadTextureSet(B
 
 // @f4 0x1428281b0
 namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource {
-
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -3419,7 +3415,6 @@ int BSLightingShaderMaterialGlowmap_GetFeature(void* self) { return 2; }
 namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet {
 
 
-
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
 // counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
 struct CountedCopyBase
@@ -3540,7 +3535,6 @@ void BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_OnLoadText
 
 // @f4 0x142828530
 namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource {
-
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -3908,8 +3902,6 @@ void* BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_dtor()
 namespace ns_BSLightingShaderMaterialParallax_CopyMembers {
 // Copies a parallax material's members from another: its base material's members, then the height texture.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
 
 
 // src: RTTI (NiTexture)
@@ -4293,7 +4285,6 @@ void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnPrefet
 namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet {
 
 
-
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
 // counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
 struct CountedCopyBase
@@ -4414,7 +4405,6 @@ void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnLoadTe
 
 // @f4 0x142828910
 namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource {
-
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -4823,8 +4813,6 @@ namespace ns_BSLightingShaderMaterialParallaxOcc_CopyMembers {
 // Copies the members of another parallax occlusion lighting material: the base material's, then its height texture,
 // maximum pass count and scale.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
 
 
 // src: RTTI (NiTexture)
@@ -5344,7 +5332,6 @@ void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_On
 namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet {
 
 
-
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
 // counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
 struct CountedCopyBase
@@ -5465,7 +5452,6 @@ void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_On
 
 // @f4 0x142828e60
 namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource {
-
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -7964,7 +7950,6 @@ namespace ns_BSLightingShaderMaterialLandscape_CopyMembers {
 
 class NiTexture : public NiRefObject {
 };
-
 
 
 class BSShaderMaterial {

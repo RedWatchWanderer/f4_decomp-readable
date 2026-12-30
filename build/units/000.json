@@ -167135,7 +167135,7 @@
 },
 {
 "address":"0x1416f32f0",
-"symbol":"?BSBehaviorGraphSwapSingleton_KillSDM@ns_BSBehaviorGraphSwapSingleton_KillSDM@@YAXXZ",
+"symbol":"?KillSDM@BSBehaviorGraphSwapSingleton@@SAXXZ",
 "size":80
 },
 {
@@ -168233,6 +168233,7 @@
 "?BSTSingletonImplicit_QInstance_BSAnimationDBData@ns_init_registerAnimationSpeedInformationDBData@@YA_JXZ":"0x1414ad010",
 "?BSTSingletonImplicit_QInstance_BSAnimationDBData@ns_init_registerAnimationStanceDataSingletonDBData@@YA_JXZ":"0x1414ad010",
 "?BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper@ns_init_registerBShkbAnimationGraphLoadScrapper@@YA_JXZ":"0x14160d760",
+"?BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton@@3_KA":"0x145a58600",
 "?BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton@ns_BSBehaviorGraphSwapSingleton_KillSDM@@3_KA":"0x145a58600",
 "?BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton@ns_BSBehaviorGraphSwapSingleton_dtor@@3_KA":"0x145a58600",
 "?BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton@ns_BSBehaviorGraphSwapSingleton_scalar_deleting_dtor@@3PEAXEA":"0x145a58600",
@@ -168252,6 +168253,7 @@
 "?BSTSingletonSDMBase_pinstanceS_BShkbHkxDB@ns_BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call@@3PEAEEA":"0x1438ccfd0",
 "?BSTSingletonSDMBase_pinstanceS_BShkbHkxDB@ns_BSBehaviorGraphSwapUtils_lambda_d3ba6af6_helper_func_cdecl@@3PEAXEA":"0x1438ccfd0",
 "?BSTSingletonSDMBase_pinstanceS_BShkbHkxDB@ns_BSBehaviorGraphSwapUtils_lambda_d3ba6af6_operator_call@@3PEAXEA":"0x1438ccfd0",
+"?BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy@@3_KA":"0x145b03598",
 "?BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy@ns_BSBehaviorGraphSwapSingleton_KillSDM@@3_KA":"0x145b03598",
 "?BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy@ns_BSTSingletonSDMBase_InitSDM_GlobalTransitionDataQueuePolicy@@3PEAXEA":"0x145b03598",
 "?BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy@ns_BSTSingletonSDM_InitSDM_GlobalTransitionDataQueuePolicy@@3PEAXEA":"0x145b03598",
@@ -168339,11 +168341,13 @@
 "?IBehaviorGraphSwapSingleton_dtor@ns_BSBehaviorGraphSwapSingleton_dtor@@YA_K_K@Z":"0x1418a4790",
 "?IBehaviorGraphSwapSingleton_dtor@ns_BSBehaviorGraphSwapSingleton_scalar_deleting_dtor@@YAXPEAX@Z":"0x1418a4790",
 "?IBehaviorGraphSwapSingleton_dtor@ns_IBehaviorGraphSwapSingleton_scalar_deleting_dtor@@YAXPEAXH@Z":"0x1418a4790",
+"?IBehaviorGraphSwapSingleton_pInstance@@3_KA":"0x145b072d0",
 "?IBehaviorGraphSwapSingleton_pInstance@ns_BSBehaviorGraphSwapSingleton_KillSDM@@3_KA":"0x145b072d0",
 "?IBehaviorGraphSymbolSwapSingleton_dtor@@YAXPEAXH@Z":"0x1418a4de0",
 "?IBehaviorGraphSymbolSwapSingleton_dtor@ns_BSBehaviorGraphSwapSingleton_dtor@@YA_K_K@Z":"0x1418a4de0",
 "?IBehaviorGraphSymbolSwapSingleton_dtor@ns_BSBehaviorGraphSwapSingleton_scalar_deleting_dtor@@YAXPEAX@Z":"0x1418a4de0",
 "?IBehaviorGraphSymbolSwapSingleton_dtor@ns_IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor@@YAXPEAXH@Z":"0x1418a4de0",
+"?IBehaviorGraphSymbolSwapSingleton_pInstance@@3_KA":"0x145b072d8",
 "?IBehaviorGraphSymbolSwapSingleton_pInstance@ns_BSBehaviorGraphSwapSingleton_KillSDM@@3_KA":"0x145b072d8",
 "?IDDQueueCollection_RegisterQueue@ns_CleanupQueue_ctor_GlobalTransitionDataQueuePolicy@@YAXPEAX0@Z":"0x141b66d40",
 "?IGCQueue_vftable@ns_CleanupQueue_ctor_GlobalTransitionDataQueuePolicy@@3QEBXEB":"0x142d3b428",
@@ -190293,7 +190297,7 @@
 },
 {
 "address":"0x141710a00",
-"symbol":"?BSSubBehaviorGraphSingleton_InitSDM@ns_BSSubBehaviorGraphSingleton_InitSDM@@YAXXZ",
+"symbol":"?InitSDM@BSSubBehaviorGraphSingleton@@SAXXZ",
 "size":67
 },
 {
@@ -190713,12 +190717,12 @@
 },
 {
 "address":"0x141715930",
-"symbol":"?BSSubBehaviorGraphSingletonData_Finish@ns_BSSubBehaviorGraphSingletonData_Finish@@YAXPEAVBSSubBehaviorGraphSingletonData@1@@Z",
+"symbol":"?Finish@BSSubBehaviorGraphSingletonData@@UEAAXXZ",
 "size":3
 },
 {
 "address":"0x141715940",
-"symbol":"?BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_Finish@ns_BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_Finish@@YAXPEAVBSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask@1@@Z",
+"symbol":"?Finish@BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask@@UEAAXXZ",
 "size":3
 },
 {
@@ -191106,6 +191110,7 @@
 "?BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_vftable@ns_BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor@@3PAEA":"0x142dc1fc8",
 "?BSSubBehaviorGraphSingletonData_dtor@ns_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor@@YAXPEAVBSSubBehaviorGraphSingletonData@1@@Z":"0x141713b50",
 "?BSSubBehaviorGraphSingletonData_vftable@ns_BSSubBehaviorGraphSingletonData_dtor@@3PAEA":"0x142dc1ef8",
+"?BSSubBehaviorGraphSingleton_ctor@@YAPEAXPEAX@Z":"0x1417108b0",
 "?BSSubBehaviorGraphSingleton_ctor@ns_BSSubBehaviorGraphSingleton_InitSDM@@YAPEAXPEAX@Z":"0x1417108b0",
 "?BSSubBehaviorGraphSingleton_ctor@ns_BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingleton@@YAPEAXPEAX@Z":"0x1417108b0",
 "?BSSubBehaviorGraphSingleton_ctor@ns_BSTSingletonSDM_InitSDM_BSSubBehaviorGraphSingleton@@YAPEAXPEAX@Z":"0x1417108b0",
@@ -191218,6 +191223,7 @@
 "?BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton@ns_BSStateMachineCallbackSingleton_scalar_deleting_dtor@@3PEAXEA":"0x145a58610",
 "?BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global@ns_BSTSingletonSDMBase_KillSDM_BSStateMachineCallbackSingleton@@3PEAVBSStateMachineCallbackSingleton@1@EA":"0x145a58610",
 "?BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global@ns_BSTSingletonSDM_KillSDM_BSStateMachineCallbackSingleton@@3PEAVBSStateMachineCallbackSingleton@1@EA":"0x145a58610",
+"?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton@@3PEAXEA":"0x145b03590",
 "?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton@ns_BSSubBehaviorGraphSingleton_InitSDM@@3PEAXEA":"0x145b03590",
 "?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton@ns_BSSubBehaviorGraphSingleton_ctor@@3PEAVBSSubBehaviorGraphSingleton@1@EA":"0x145b03590",
 "?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton@ns_BSSubBehaviorGraphSingleton_dtor@@3PEAVHolder@1@EA":"0x145b03590",
@@ -191225,6 +191231,7 @@
 "?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton@ns_BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingleton@@3PEAXEA":"0x145b03590",
 "?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton@ns_BSTSingletonSDMOpStaticBuffer_BSSubBehaviorGraphSingleton_Destroy@@3PEAVHolder@1@EA":"0x145b03590",
 "?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton@ns_BSTSingletonSDM_InitSDM_BSSubBehaviorGraphSingleton@@3PEAXEA":"0x145b03590",
+"?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonDataQueuePolicy@@3PEAXEA":"0x145b04780",
 "?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonDataQueuePolicy@ns_BSSubBehaviorGraphSingleton_InitSDM@@3PEAXEA":"0x145b04780",
 "?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonDataQueuePolicy@ns_BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingletonDataQueuePolicy@@3PEAXEA":"0x145b04780",
 "?BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonDataQueuePolicy@ns_BSTSingletonSDMBase_KillSDM_BSSubBehaviorGraphSingletonDataQueuePolicy@@3PEAVSharedObjectForShutdown@1@EA":"0x145b04780",
@@ -191246,9 +191253,11 @@
 "?BSTSingletonSDMBase_pinstanceS_BShkbHkxDB@ns_atexit_anonymous_namespace_GetHandleAndNameAtIndex_nullHandle@@3PEAUEntryDB@1@EA":"0x1438ccfd0",
 "?BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper@ns_UniqueBehaviorServer_GetUniqueBehaviors@@3PEAUManager@1@EA":"0x145b05778",
 "?BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper@ns_UniqueBehaviorServer_ReturnBehaviors@@3PEAUManager@1@EA":"0x145b05778",
+"?BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingleton@@3PAEA":"0x145b04790",
 "?BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingleton@ns_BSSubBehaviorGraphSingleton_InitSDM@@3PAEA":"0x145b04790",
 "?BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingleton@ns_BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingleton@@3PAEA":"0x145b04790",
 "?BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingleton@ns_BSTSingletonSDM_InitSDM_BSSubBehaviorGraphSingleton@@3PAEA":"0x145b04790",
+"?BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingletonDataQueuePolicy@@3PAEA":"0x145b047f0",
 "?BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingletonDataQueuePolicy@ns_BSSubBehaviorGraphSingleton_InitSDM@@3PAEA":"0x145b047f0",
 "?BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingletonDataQueuePolicy@ns_BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingletonDataQueuePolicy@@3PAEA":"0x145b047f0",
 "?BSTSingletonSDMOpStaticBuffer_cBuffer_BSSubBehaviorGraphSingletonDataQueuePolicy@ns_BSTSingletonSDM_InitSDM_BSSubBehaviorGraphSingletonDataQueuePolicy@@3PAEA":"0x145b047f0",
@@ -191274,6 +191283,7 @@
 "?CategoryChangeCrossfadeM_at_8@ns_atexit_CategoryChangeCrossfadeM@@3PAEA":"0x143841b28",
 "?CategoryFadeMap_at_8@ns_atexit_CategoryFadeMap@@3PAEA":"0x143841af8",
 "?CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy@ns_IDDQueueCollection_AddToQueue_BSTSmartPointerHavokRefCount@@YAXPEAUArg2@1@_K@Z":"0x141719b30",
+"?CleanupQueue_ctor_BSSubBehaviorGraphSingletonDataQueuePolicy@@YAPEAXPEAX@Z":"0x141712e20",
 "?CleanupQueue_ctor_BSSubBehaviorGraphSingletonDataQueuePolicy@ns_BSSubBehaviorGraphSingleton_InitSDM@@YAPEAXPEAX@Z":"0x141712e20",
 "?CleanupQueue_ctor_BSSubBehaviorGraphSingletonDataQueuePolicy@ns_BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingletonDataQueuePolicy@@YAPEAXPEAX@Z":"0x141712e20",
 "?CleanupQueue_ctor_BSSubBehaviorGraphSingletonDataQueuePolicy@ns_BSTSingletonSDM_InitSDM_BSSubBehaviorGraphSingletonDataQueuePolicy@@YAPEAXPEAX@Z":"0x141712e20",

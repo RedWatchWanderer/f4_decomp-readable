@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/OwnerStandIn.h"
+#include "types/BGSTerrainUtils.h"
 
 // @f4 0x1407caaa0
 namespace ns_BGSTerrainUtils_BuildMeshTemporaryFileName {
@@ -79,16 +80,16 @@ uint32_t BGSTerrainUtils_QObjectDetailLevelForDimension(uint64_t auiDimension)
 }
 
 // @f4 0x1407cac00
-namespace ns_BGSTerrainUtils_BuildLocalTerrainMeshFileName {
+
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
 extern const char str_Data_Meshes_Terrain_s_Local_s_i_i_BLT[];
 
-void BGSTerrainUtils_BuildLocalTerrainMeshFileName(char* buffer, uint32_t bufferSize, const char* name, int16_t first, int16_t second)
+void BGSTerrainUtils::BuildLocalTerrainMeshFileName(char* buffer, uint32_t bufferSize, const char* name, int16_t first, int16_t second)
 {
     FormatTextBuffer(buffer, bufferSize, str_Data_Meshes_Terrain_s_Local_s_i_i_BLT, name, name, first, second);
 }
-}   // namespace ns_BGSTerrainUtils_BuildLocalTerrainMeshFileName
+
 
 // @f4 0x1407cac40
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);

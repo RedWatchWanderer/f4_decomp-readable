@@ -1,8 +1,9 @@
 // Functions of shared/ai/TESCondition in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14072b050
-bool TESCondition_CheckValue(int comparison, float first, float second)
+bool TESCondition::CheckValue(int comparison, float first, float second)
 {
     bool result = true;
 

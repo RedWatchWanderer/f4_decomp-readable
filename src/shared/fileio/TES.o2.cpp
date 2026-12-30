@@ -17,6 +17,8 @@
 #include "shared/StreamRequestKey.h"
 #include "Setting.h"
 #include "shared/HandleRefObject.h"
+#include "types/bhkCharacterController.h"
+#include "types/BGSSaveLoadGame.h"
 
 // @f4 0x14010a5f0
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized {
@@ -2479,14 +2481,14 @@ void bhkWorld_SetMaxPickTimeVATS(float value)
 }
 
 // @f4 0x14010d590
-namespace ns_bhkCharacterController_SetMinHurtfulMass {
+
 extern float bhkCharacterController_fMinHurtfulMass;
 
-void bhkCharacterController_SetMinHurtfulMass(float value)
+void bhkCharacterController::SetMinHurtfulMass(float value)
 {
     bhkCharacterController_fMinHurtfulMass = value;
 }
-}   // namespace ns_bhkCharacterController_SetMinHurtfulMass
+
 
 // @f4 0x14010d5a0
 extern float bhkCharacterController_fMoveLimitMass;
@@ -2703,11 +2705,11 @@ bool BSTTupleTESActorBaseUshortArray::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_SetSize_TESActorBase
 
 // @f4 0x14010d770
-namespace ns_BGSSaveLoadGame_SetThreadAllowChanges {
-class BGSSaveLoadGame;
+
+
 extern "C" __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
-bool BGSSaveLoadGame_SetThreadAllowChanges(BGSSaveLoadGame* unused, bool enable)
+bool BGSSaveLoadGame::SetThreadAllowChanges(bool enable)
 {
     uint8_t v = (uint8_t)BGSSaveLoadGame_iThreadSpecificFlags;
     bool wasClear = (v & 1) == 0;
@@ -2717,7 +2719,7 @@ bool BGSSaveLoadGame_SetThreadAllowChanges(BGSSaveLoadGame* unused, bool enable)
         BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
     return wasClear;
 }
-}   // namespace ns_BGSSaveLoadGame_SetThreadAllowChanges
+
 
 // @f4 0x14010d7b0
 extern void* bhkNPCollisionObjectBase_pTransChangeFunc;

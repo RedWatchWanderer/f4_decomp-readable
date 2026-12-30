@@ -24,6 +24,7 @@
 #include "shared/Less.h"
 #include "types/BGSLightingTemplate.h"
 #include "TESObjectREFR.h"
+#include "types/AiFormulas.h"
 
 // @f4 0x14065c0c0
 namespace ns_AiFormulas_GetDetectionDistance {
@@ -416,15 +417,15 @@ float AiFormulas_GetFollowRadiusSlow(float afBasePackRadius)
 }
 
 // @f4 0x14065cff0
-namespace ns_AiFormulas_GetFollowRadiusStartMoving {
+
 extern const float fFollowMatchSpeedZoneWidth_uValue_str;
 extern const float real_3f000000;
 
-float AiFormulas_GetFollowRadiusStartMoving(float value)
+float AiFormulas::GetFollowRadiusStartMoving(float value)
 {
     return (real_3f000000 * fFollowMatchSpeedZoneWidth_uValue_str) + value;
 }
-}   // namespace ns_AiFormulas_GetFollowRadiusStartMoving
+
 
 // @f4 0x14065d010
 namespace ns_AiFormulas_GetFollowRadiusMatchSpeed {

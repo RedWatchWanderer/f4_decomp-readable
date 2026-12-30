@@ -26,6 +26,7 @@
 #include "fields/TESForm.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSLoadGameSubBuffer.h"
+#include "types/BGSSaveLoadQueuedSubBufferMap.h"
 
 // @f4 0x140d071c0
 namespace ns_BGSLoadGameSubBuffer_lambda_3917b636_operator_call {
@@ -631,17 +632,17 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
 }   // namespace ns_BGSSaveLoadQueuedSubBufferMap_dtor
 
 // @f4 0x140d07cf0
-namespace ns_BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers {
-class BGSSaveLoadQueuedSubBufferMap;
+
+
 void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(void*, int);
 
-void BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(BGSSaveLoadQueuedSubBufferMap* apArg1)
+void BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers()
 {
-    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(apArg1, 0);
-    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(apArg1, 1);
-    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(apArg1, 2);
+    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(this, 0);
+    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(this, 1);
+    BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(this, 2);
 }
-}   // namespace ns_BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers
+
 
 // @f4 0x140d07d30
 namespace ns_BGSSaveLoadQueuedSubBufferMap_ClearQueuedSubBuffer {

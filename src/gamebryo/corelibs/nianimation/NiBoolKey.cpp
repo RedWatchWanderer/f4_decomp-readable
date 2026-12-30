@@ -3,9 +3,10 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <math.h>
+#include "types/NiBoolKey.h"
 
 // @f4 0x141c4cf30
-namespace ns_NiBoolKey_RegisterLoader {
+
 struct Record;
 typedef int (*RecordComparator)(const Record* left, const Record* right);
 
@@ -36,7 +37,7 @@ extern RecordComparator NiAnimationKey_ms_interpd2s_30;
 extern RecordComparator NiAnimationKey_ms_equals_30;
 extern RecordComparator NiAnimationKey_ms_fillderived_30;
 
-int NiBoolKey_RegisterLoader()
+int NiBoolKey::RegisterLoader()
 {
     if (bRegistered_NiBoolKey)
     {
@@ -58,10 +59,10 @@ int NiBoolKey_RegisterLoader()
     NiAnimationKey_ms_fillderived_30 = NiBoolKey_FillDerivedVals;
     return 1;
 }
-}   // namespace ns_NiBoolKey_RegisterLoader
+
 
 // @f4 0x141c4d000
-namespace ns_NiBoolKey_RegisterSupportedFunctions {
+
 typedef void (*Handler)();
 
 // Handler tables indexed by [first kind][second kind].
@@ -81,7 +82,7 @@ void NiBoolKey_Equal();
 void NiBoolKey_FillDerivedVals_address();
 
 // Registers the handlers for one pair of kinds.
-void NiBoolKey_RegisterSupportedFunctions(int first, int second)
+void NiBoolKey::RegisterSupportedFunctions(int first, int second)
 {
     NiAnimationKey_ms_curves[first][second] = NiBoolKey_ComputeMaxCurvature_address;
     NiAnimationKey_ms_inserts[first][second] = 0;
@@ -91,7 +92,7 @@ void NiBoolKey_RegisterSupportedFunctions(int first, int second)
     NiAnimationKey_ms_equals[first][second] = NiBoolKey_Equal;
     NiAnimationKey_ms_fillderived[first][second] = NiBoolKey_FillDerivedVals_address;
 }
-}   // namespace ns_NiBoolKey_RegisterSupportedFunctions
+
 
 // @f4 0x141c4d090
 namespace ns_NiBoolKey_CreateFromStream {

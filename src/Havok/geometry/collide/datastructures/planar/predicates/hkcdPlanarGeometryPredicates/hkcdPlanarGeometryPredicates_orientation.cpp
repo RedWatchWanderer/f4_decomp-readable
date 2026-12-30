@@ -4,7 +4,7 @@
 #define hkVector4dComparison_maskToComparison_hkcdPlanarGeometry hkVector4dComparison_maskToComparison_hkcdPlanarGeometryPredicates
 #include "hkPlanarPrelude.h"
 
-hkcdPlanarGeometryPredicates::Orientation hkcdPlanarGeometryPredicates_orientation(
+hkcdPlanarGeometryPredicates::Orientation hkcdPlanarGeometryPredicates::orientation(
     hkcdPlanarGeometryPrimitives::Plane const & ptPlaneA,
     hkcdPlanarGeometryPrimitives::Plane const & ptPlaneB,
     hkcdPlanarGeometryPrimitives::Plane const & ptPlaneC,

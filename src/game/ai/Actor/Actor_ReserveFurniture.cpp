@@ -29,18 +29,18 @@ void AIProcess_ClearFurniture(AIProcess* apProcess, Actor& arActor, int aeSitSle
 
 // src: PC_PDB_2019 0x140d79b80
 // Actor::ReserveFurniture (Actor.h does not declare it)
-bool Actor_ReserveFurniture(Actor* apActor, TESObjectREFR* apFurniture)
+bool Actor::ReserveFurniture(TESObjectREFR* apFurniture)
 {
     bool bResult = false;
-    int iLevel = apActor->pCurrentProcess ? apActor->pCurrentProcess->GetProcessLevel() : 0;
+    int iLevel = pCurrentProcess ? pCurrentProcess->GetProcessLevel() : 0;
     if (iLevel <= 1) {
         ObjectRefHandle kHandle;
-        AIProcess_SetFurniture(apActor->pCurrentProcess, *apActor, TESObjectREFR_GetHandle(apFurniture, &kHandle));
-        if (*AIProcess_GetCurrentFurniture(apActor->pCurrentProcess, &kHandle.iBits) != BSUntypedPointerHandle_21_5_hNull
-            && AIProcess_CalculateFurnitureEntryPointandAnimation(apActor->pCurrentProcess, *apActor, false)) {
-            bResult = TESObjectREFR_SetMarkerReserved(apFurniture, AIProcess_GetFurnitureIndex(apActor->pCurrentProcess), apActor, true, false);
+        AIProcess_SetFurniture(pCurrentProcess, *this, TESObjectREFR_GetHandle(apFurniture, &kHandle));
+        if (*AIProcess_GetCurrentFurniture(pCurrentProcess, &kHandle.iBits) != BSUntypedPointerHandle_21_5_hNull
+            && AIProcess_CalculateFurnitureEntryPointandAnimation(pCurrentProcess, *this, false)) {
+            bResult = TESObjectREFR_SetMarkerReserved(apFurniture, AIProcess_GetFurnitureIndex(pCurrentProcess), this, true, false);
             if (!bResult)
-                AIProcess_ClearFurniture(apActor->pCurrentProcess, *apActor, 9);
+                AIProcess_ClearFurniture(pCurrentProcess, *this, 9);
         }
     }
     return bResult;

@@ -64,7 +64,7 @@ bool Hazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& o
 }   // namespace ns_Hazard_lambda_4b841932_operator_call
 
 // @f4 0x140fbaa60
-namespace ns_SpawnData_InheritAndScale {
+
 class MagicItem;
 struct Info {
     uint8_t unk00[0x14];
@@ -82,29 +82,29 @@ Info* BGSHazard_GetData(void* entry);
 int MagicItem_GetLongestDuration(void* arg);
 int MagicItem_GetLargestArea(void* arg);
 
-void SpawnData_InheritAndScale(SpawnData* self, MagicItem* arg, EffectSetting* mod, bool flag, float multiplier)
+void SpawnData::InheritAndScale(MagicItem* arg, EffectSetting* mod, bool flag, float multiplier)
 {
-    if (self->pHazard != 0 && arg != 0)
+    if (pHazard != 0 && arg != 0)
     {
-        void* entry = self->pHazard;
+        void* entry = pHazard;
         Info* info = BGSHazard_GetData(entry);
         if (((uint8_t)(info->flags >> 1) & 1) != 0)
-            self->fDuration = (float)MagicItem_GetLongestDuration(arg);
+            fDuration = (float)MagicItem_GetLongestDuration(arg);
 
-        info = BGSHazard_GetData(self->pHazard);
+        info = BGSHazard_GetData(pHazard);
         if (((uint8_t)(info->flags >> 3) & 1) != 0)
-            self->fRadius = (float)MagicItem_GetLargestArea(arg);
+            fRadius = (float)MagicItem_GetLargestArea(arg);
 
         if (flag && mod != 0)
         {
             if (((uint8_t)(mod->data_iFlags >> 0x16) & 1) != 0)
-                self->fDuration = multiplier * self->fDuration;
+                fDuration = multiplier * fDuration;
             if (((uint8_t)(mod->data_iFlags >> 0x15) & 1) != 0)
-                self->fMagnitude = multiplier * self->fMagnitude;
+                fMagnitude = multiplier * fMagnitude;
         }
     }
 }
-}   // namespace ns_SpawnData_InheritAndScale
+
 
 // @f4 0x140fbab40
 namespace ns_Hazard_Manager_Add {
@@ -1801,17 +1801,17 @@ extern "C" void Hazard_DetachLight(Cls* self)
 }
 
 // @f4 0x140fbc060
-namespace ns_Hazard_IsEditorCreated {
-class Hazard;
+
+
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 bool TESDataHandler_IsFormIDCreated(void* registry, int index);
 
-bool Hazard_IsEditorCreated(Hazard* object)
+bool Hazard::IsEditorCreated()
 {
-    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Hazard *)object)->iFormID);
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Hazard *)this)->iFormID);
 }
-}   // namespace ns_Hazard_IsEditorCreated
+
 
 // @f4 0x140fbc090
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;

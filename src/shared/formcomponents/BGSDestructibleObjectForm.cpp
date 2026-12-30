@@ -32,6 +32,7 @@
 #include "types/DestructibleObjectStage.h"
 #include "types/BGSModelMaterialSwap.h"
 #include "shared/QueuedFile.h"
+#include "types/BGSDestructibleObjectForm.h"
 
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
@@ -844,7 +845,7 @@ void* LocalFn(Form* f) {
 }
 
 // @f4 0x14013a4c0
-namespace ns_BGSDestructibleObjectForm_GetModelSwapIndex {
+
 class TESForm;
 class TESModel;
 // An element of the pointer array: the compared key sits at offset 0x20.
@@ -877,7 +878,7 @@ struct SubObject14013A4C0 {
 
 extern "C" SubObject14013A4C0* BGSDestructibleObjectForm_GetDestructionForm(void* a1);
 
-int BGSDestructibleObjectForm_GetModelSwapIndex(TESForm* apForm, TESModel* apModelSwap)
+int BGSDestructibleObjectForm::GetModelSwapIndex(TESForm* apForm, TESModel* apModelSwap)
 {
     SubObject14013A4C0* sub = BGSDestructibleObjectForm_GetDestructionForm(apForm);
     if (!sub)
@@ -900,7 +901,7 @@ int BGSDestructibleObjectForm_GetModelSwapIndex(TESForm* apForm, TESModel* apMod
     }
     return -1;
 }
-}   // namespace ns_BGSDestructibleObjectForm_GetModelSwapIndex
+
 
 // @f4 0x14013a520
 namespace ns_BGSDestructibleObjectForm_GetModelSwap {

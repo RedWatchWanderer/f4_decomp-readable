@@ -6,6 +6,7 @@
 #include "shared/EntryManager.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "types/AnimationGraph.h"
 
 // @f4 0x140f8c370
 namespace ns_AnimationGraph_ctor {
@@ -30,8 +31,8 @@ void AnimationGraph_dtor()
 }   // namespace ns_AnimationGraph_dtor
 
 // @f4 0x140f8c3b0
-namespace ns_AnimationGraph_ProcessEvent {
-class AnimationGraph;
+
+
 // The thing being consulted: every owner carries one inline at +0x48, and a question put to it
 // is answered by whichever handler that entry installs at +0x08 of its own table.
 class Entry
@@ -64,7 +65,7 @@ public:
 //
 // A request that names no owner has no answer to give. The caller's own identity, which arrives
 // ahead of the request, does not enter into the answer.
-bool AnimationGraph_ProcessEvent(AnimationGraph* context, BGSActionData& request)
+bool AnimationGraph::ProcessEvent(BGSActionData& request)
 {
     TESObjectREFR* owner = request.spRef;
 
@@ -74,7 +75,7 @@ bool AnimationGraph_ProcessEvent(AnimationGraph* context, BGSActionData& request
 
     return false;
 }
-}   // namespace ns_AnimationGraph_ProcessEvent
+
 
 // @f4 0x140f8c3e0
 // Copies the tracked counter into this cell and returns the cell.

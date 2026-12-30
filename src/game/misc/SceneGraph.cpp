@@ -40,20 +40,20 @@ uint64_t SceneGraph_ctor(uint64_t self)
 }   // namespace ns_SceneGraph_ctor
 
 // @f4 0x140d55e40
-namespace ns_SceneGraph_GetNearDistance {
+
 
 // BSSceneGraph::GetNearDistance // src: PDB 1.10.155
 float BSSceneGraph_GetNearDistance(SceneGraph* graph);
 
 // SceneGraph::GetNearDistance // src: RTTI (SceneGraph, vtable slot 68)
 // Returns the custom near distance while it is active, otherwise the base graph's near distance.
-float SceneGraph_GetNearDistance(SceneGraph* graph)
+float SceneGraph::GetNearDistance()
 {
-    if (graph->bCustomNearDistanceActive)
-        return graph->fCustomNearDistance;
-    return BSSceneGraph_GetNearDistance(graph);
+    if (bCustomNearDistanceActive)
+        return fCustomNearDistance;
+    return BSSceneGraph_GetNearDistance(this);
 }
-}   // namespace ns_SceneGraph_GetNearDistance
+
 
 // @f4 0x140d55e60
 namespace ns_SceneGraph_GetFarDistance {

@@ -287,14 +287,14 @@ void BGSFootIkRaycastInterfaceDB_ReleaseFootIKData(uint8_t* target, void** sourc
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_ReleaseFootIKData
 
 // @f4 0x140807950
-namespace ns_BGSFootIkRaycastInterfaceDB_InitSDM {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB;
 extern void* BSIFootIkRaycastInterfaceDB_pInstanceS;
 
 void* BGSFootIkRaycastInterfaceDB_ctor(void* aManager);
 
-void BGSFootIkRaycastInterfaceDB_InitSDM()
+void BGSFootIkRaycastInterfaceDB::InitSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB == 0)
     {
@@ -302,7 +302,7 @@ void BGSFootIkRaycastInterfaceDB_InitSDM()
     }
     BSIFootIkRaycastInterfaceDB_pInstanceS = BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 }
-}   // namespace ns_BGSFootIkRaycastInterfaceDB_InitSDM
+
 
 // @f4 0x140807990
 namespace ns_BGSFootIkRaycastInterfaceDB_KillSDM {
@@ -337,7 +337,6 @@ extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraph
 
 extern "C" uint32_t CachedCharacterMapLockS;
 extern "C" volatile long CachedCharacterMapLockS_uiLockCount;
-
 
 
 extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(BGSFootIkRaycastInterfaceDB* self, TESObjectREFR& holder)
@@ -501,8 +500,6 @@ class BSTHashMap
     uint64_t unknownAllocatorState;
     Entry* entries;
 };
-
-
 
 
 // src: PC_PDB_2019 0x140807bf0
@@ -1731,11 +1728,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1762,11 +1755,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1793,11 +1782,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -3598,7 +3583,6 @@ public:
 };
 
 
-
 class CachedRaycastData : public hkbSpatialQueryInterface
 {
 public:
@@ -4073,7 +4057,6 @@ namespace ns_hknpBSFootIKCollector_addHit {
 // src: PC_PDB_2019 0x14080ad50
 // Shared/Animation/BGSFootIkRaycastInterfaceDB.cpp: the foot IK ray collector keeps the closest hit, but
 // skips bodies flagged 0x10 in the world's body array.
-
 
 
 // src: Havok (scoped read access on a thread safety check)

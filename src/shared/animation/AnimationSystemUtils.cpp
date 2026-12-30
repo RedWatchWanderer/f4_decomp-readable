@@ -40,6 +40,7 @@
 #include "types/BShkbAnimationGraph.h"
 #include "shared/NiQuaternion.h"
 #include "shared/LookupKey.h"
+#include "types/BSStateMachineCallbackSingleton.h"
 
 // @f4 0x1407ff740
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -605,8 +606,6 @@ struct NiQuaternion {  // src: PDB 1.10.155
     float m_fY;
     float m_fZ;
 };
-
-
 
 
 struct AnimationData {  // src: PDB 1.10.155
@@ -4736,14 +4735,14 @@ void BGSGamebryoSequenceGeneratorHolderSingleton_InitSDM()
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_InitSDM
 
 // @f4 0x140806c90
-namespace ns_BSLimbIKModifierUtility_InitSDM {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility;
 extern void* BSTSingletonSDMOpStaticBuffer_BSLimbIKModifierUtility_QBuffer_cBuffer;
 extern void* BSILimbIKModifierSingleton_pInstanceS;
 
 void* BSLimbIKModifierUtility_ctor(void* aManager);
 
-void BSLimbIKModifierUtility_InitSDM()
+void BSLimbIKModifierUtility::InitSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility == 0)
     {
@@ -4751,17 +4750,17 @@ void BSLimbIKModifierUtility_InitSDM()
     }
     BSILimbIKModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility;
 }
-}   // namespace ns_BSLimbIKModifierUtility_InitSDM
+
 
 // @f4 0x140806cc0
-namespace ns_BSStateMachineCallbackSingleton_InitSDM {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_BSStateMachineCallbackSingleton;
 extern void* IStateMachineCallbackSingleton_pInstance;
 
 void* BSStateMachineCallbackSingleton_ctor(void* aManager);
 
-void BSStateMachineCallbackSingleton_InitSDM()
+void BSStateMachineCallbackSingleton::InitSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton == 0)
     {
@@ -4769,17 +4768,17 @@ void BSStateMachineCallbackSingleton_InitSDM()
     }
     IStateMachineCallbackSingleton_pInstance = BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 }
-}   // namespace ns_BSStateMachineCallbackSingleton_InitSDM
+
 
 // @f4 0x140806cf0
-namespace ns_BSiStateTaggingListenerSingleton_InitSDM {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton;
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_BSiStateTaggingListenerSingleton;
 extern void* IiStateTaggingListenerSingleton_pInstance;
 
 void* BSiStateTaggingListenerSingleton_ctor(void* aManager);
 
-void BSiStateTaggingListenerSingleton_InitSDM()
+void BSiStateTaggingListenerSingleton::InitSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton == 0)
     {
@@ -4787,7 +4786,7 @@ void BSiStateTaggingListenerSingleton_InitSDM()
     }
     IiStateTaggingListenerSingleton_pInstance = BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton;
 }
-}   // namespace ns_BSiStateTaggingListenerSingleton_InitSDM
+
 
 // @f4 0x140806d20
 namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_InitialReserve {

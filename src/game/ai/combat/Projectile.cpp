@@ -63,6 +63,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "fields/Projectile.h"
 #include "shared/Output.h"
+#include "types/Projectile.h"
 
 // @f4 0x140fc80e0
 namespace ns_Projectile_lambda_3917b636_operator_call {
@@ -3643,17 +3644,17 @@ bool Projectile_TurnOff(Projectile* self, Actor* other, bool skip)
 }   // namespace ns_Projectile_TurnOff
 
 // @f4 0x140fcec90
-namespace ns_Projectile_IsEditorCreated {
-class Projectile;
+
+
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 bool TESDataHandler_IsFormIDCreated(void* registry, int index);
 
-bool Projectile_IsEditorCreated(const Projectile* object)
+bool Projectile::IsEditorCreated() const
 {
-    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Projectile *)object)->iFormID);
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Projectile *)this)->iFormID);
 }
-}   // namespace ns_Projectile_IsEditorCreated
+
 
 // @f4 0x140fcecc0
 namespace ns_Projectile_IsPermanent {

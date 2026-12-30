@@ -28,6 +28,7 @@
 #include "types/bhkCharacterControllerCinfo.h"
 #include "types/bhkWorld.h"
 #include "types/bhkCharacterStateChangeEvent.h"
+#include "types/Calendar.h"
 
 // @f4 0x140deabc0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
@@ -5124,14 +5125,14 @@ float TESFaction_QStealCrimeGoldMult(const void* record)
 }
 
 // @f4 0x140df02d0
-namespace ns_bhkWorld_QStepTime {
+
 extern float bhkWorld_fStepTimeS;
 
-float bhkWorld_QStepTime()
+float bhkWorld::QStepTime()
 {
     return bhkWorld_fStepTimeS;
 }
-}   // namespace ns_bhkWorld_QStepTime
+
 
 // @f4 0x140df02e0
 namespace ns_CreatureSounds_QStopLoopWhenUnconscious {
@@ -9442,13 +9443,13 @@ static float ReciprocalLength(float f){unsigned* bits=reinterpret_cast<unsigned*
 void NiPoint3_UnitizeVector(float* v){float reciprocal=ReciprocalLength(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);v[0]*=reciprocal;v[1]*=reciprocal;v[2]*=reciprocal;}
 
 // @f4 0x140df4140
-namespace ns_Calendar_UnpackDay {
+
 // src: reasoned — masks a value to its low 9 bits
-unsigned int Calendar_UnpackDay(unsigned int value)
+unsigned int Calendar::UnpackDay(unsigned int value)
 {
     return value & 0x1ff;
 }
-}   // namespace ns_Calendar_UnpackDay
+
 
 // @f4 0x140df4150
 namespace ns_BSTEventSource_BSMovementDataChangedEvent_UnregisterSink {

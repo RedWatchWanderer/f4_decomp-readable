@@ -976,13 +976,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 
-
-
 class CombatPathingGoalPolicyDistract;
-
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -1012,13 +1006,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 
-
-
 class CombatPathingGoalPolicyFlank;
-
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -1046,14 +1034,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
-
-
-
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -1089,10 +1069,6 @@ class CombatPath;
 class CombatPathingGoalPolicyDistract;
 
 
-
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_8(void* memory);  // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>, CombatPathDestinationActor>'s constructor; returns the new object
 
@@ -1126,10 +1102,6 @@ class CombatPath;
 class CombatPathingGoalPolicyFlank;
 
 
-
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_10(void* memory);  // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>, CombatPathDestinationActor>'s constructor; returns the new object
 
@@ -1160,12 +1132,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class CombatPath;
 
 
-
-
-
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_12(void* memory);  // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>'s constructor; returns the new object
 
@@ -1193,12 +1159,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 
-
-
 class CombatPathingGoalPolicyDistract;
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -1228,12 +1189,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 
-
-
 class CombatPathingGoalPolicyFlank;
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -1261,13 +1217,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
-
-
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -1303,9 +1252,6 @@ class CombatPath;
 class CombatPathingGoalPolicyDistract;
 
 
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_20(void* memory);  // CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>, CombatPathDestinationActor>'s constructor; returns the new object
 
@@ -1339,9 +1285,6 @@ class CombatPath;
 class CombatPathingGoalPolicyFlank;
 
 
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_22(void* memory);  // CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>, CombatPathDestinationActor>'s constructor; returns the new object
 
@@ -1370,11 +1313,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 
 class CombatPath;
-
-
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -1407,7 +1345,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class CombatPathingGoalPolicyDistract;
 
 
-
 template <class T0, class T1> class CombatPathingRequestGeneric;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -1438,7 +1375,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 
 class CombatPathingGoalPolicyFlank;
-
 
 
 template <class T0, class T1> class CombatPathingRequestGeneric;
@@ -4587,13 +4523,13 @@ unsigned int GetTypeCRC_CombatPathingGoalPolicyFlank()
 }   // namespace ns_CombatPathingGoalPolicyFlank_GetClassType
 
 // @f4 0x14112fef0
-namespace ns_CombatPathingGoalPolicyFlankDistant_GetClassType {
+
 extern uint32_t CombatPathingGoalPolicyFlankDistant_GetClassType_local_static_guard;
 extern uint32_t CombatPathingGoalPolicyFlankDistant_GetClassType_uiclassType;
 
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* name, uint32_t encoding, uint32_t seed);
 
-uint32_t CombatPathingGoalPolicyFlankDistant_GetClassType()
+uint32_t CombatPathingGoalPolicyFlankDistant::GetClassType()
 {
     const uint32_t guard = CombatPathingGoalPolicyFlankDistant_GetClassType_local_static_guard;
     if (!(guard & 1))
@@ -4606,7 +4542,7 @@ uint32_t CombatPathingGoalPolicyFlankDistant_GetClassType()
     }
     return CombatPathingGoalPolicyFlankDistant_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatPathingGoalPolicyFlankDistant_GetClassType
+
 
 // @f4 0x14112ff40
 namespace ns_CombatPathingSearchPolicyDistract_GetClassType {
@@ -7142,7 +7078,6 @@ namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFlank {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 
 
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -7162,11 +7097,6 @@ class CombatFlankingSearchData : public CombatObject {
 
 
 class CombatPathingRequest;
-
-
-
-
-
 
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyFlank
@@ -7384,8 +7314,6 @@ class BSUntypedPointerHandle
 public:
     uint32_t m_handle;
 };
-
-
 
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
@@ -7770,8 +7698,6 @@ public:
 };
 
 
-
-
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
@@ -8137,8 +8063,6 @@ public:
 };
 
 
-
-
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
@@ -8495,8 +8419,6 @@ public:
 };
 
 
-
-
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
@@ -8732,7 +8654,6 @@ public:
 };
 
 
-
 class BSPathingAvoidNodeArray;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
@@ -8741,10 +8662,6 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-
-
-
-
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -8801,7 +8718,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -8828,10 +8744,6 @@ public:
     NiPointer<CombatPathingSearchArea> spSearchArea;
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
-
-
-
-
 
 
 // src: PC_PDB_2019 (CombatFlankingSearchData)
@@ -8914,7 +8826,6 @@ namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFlank {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 
 
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -8933,7 +8844,6 @@ class CombatFlankingSearchData : public CombatObject {
 };
 
 
-
 // The reference manager of an intrusively counted smart pointer.  src: PC_PDB_2019 (BSTSmartPointer argument)
 struct BSTSmartPointerIntrusiveRefCount {
 };
@@ -8949,7 +8859,6 @@ public:
 };
 
 
-
 class BSPathingAvoidNodeArray;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
@@ -8958,10 +8867,6 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-
-
-
-
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -9030,11 +8935,6 @@ public:
     NiPointer<CombatPathingSearchArea> spSearchArea;
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
-
-
-
-
-
 
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyFlank
@@ -10713,7 +10613,6 @@ namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFlankDi
 struct Object;
 
 
-
 struct Object
 {
 	char pad00[0x168];
@@ -10977,7 +10876,6 @@ public:
     CombatFlankingSearchData* pTarget;
     DistractHelper* pHelper;
 };
-
 
 
 template <class GoalPolicy, class SearchPolicy>

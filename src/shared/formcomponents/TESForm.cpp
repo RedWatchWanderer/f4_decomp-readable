@@ -32,6 +32,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/FORM.h"
+#include "types/IFormFactory.h"
 
 // @f4 0x140151af0
 namespace ns_IFormFactory_dtor {
@@ -143,12 +144,12 @@ extern "C" void IFormFactory_RegisterFormFactory(uint8_t index, IFormFactory* va
 }   // namespace ns_IFormFactory_RegisterFormFactory
 
 // @f4 0x140151c30
-namespace ns_IFormFactory_UnregisterFormFactory {
+
 extern bool bFormFactoriesInitialized;              // the table has been cleared once
 extern void* pFormFactoriesA[0x9F];       // one entry per form type
 
 // Clears the entry for the form type, clearing the whole table on first use.
-void IFormFactory_UnregisterFormFactory(uint8_t formType)
+void IFormFactory::UnregisterFormFactory(uint8_t formType)
 {
     if (!bFormFactoriesInitialized)
     {
@@ -158,7 +159,7 @@ void IFormFactory_UnregisterFormFactory(uint8_t formType)
     if (formType < 0x9F)
         pFormFactoriesA[formType] = 0;
 }
-}   // namespace ns_IFormFactory_UnregisterFormFactory
+
 
 // @f4 0x140151c90
 namespace ns_IFormFactory_VisitFormFactories {
@@ -739,21 +740,21 @@ void TESForm::MakeUniqueEditorID(char* apBuf, unsigned int auiBufSize, bool abIn
 }   // namespace ns_TESForm_MakeUniqueEditorID
 
 // @f4 0x140152950
-namespace ns_TESForm_AddChange {
-class TESForm;
+
+
 extern void* pSaveLoadGame;
 bool BGSSaveLoadGame_AddChange(void* manager, void* a, int b, void* c);
 
-bool TESForm_AddChange(TESForm* a, int b)
+bool TESForm::AddChange(int b)
 {
     void* manager = pSaveLoadGame;
     if (manager != NULL)
     {
-        return BGSSaveLoadGame_AddChange(manager, a, b, NULL);
+        return BGSSaveLoadGame_AddChange(manager, this, b, NULL);
     }
     return false;
 }
-}   // namespace ns_TESForm_AddChange
+
 
 // @f4 0x140152980
 namespace ns_TESForm_ForceChange {
@@ -776,7 +777,6 @@ void NotifyRegisteredManager(void* arg, uint32_t value)
 // @f4 0x1401529b0
 // Removes change flags from a form: the save-load system's change records drop them, when that system exists.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 
 // Private stand-ins until include/ has the types; the global and its function keep their placeholder names.
@@ -1532,8 +1532,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& crc, uint32_t key, uint32_t seed);
 }
-
-
 
 
 // src: symbol map (BSTScatterTableEntry<uint32_t, uint32_t, BSTSetKeyValuePolicy>)

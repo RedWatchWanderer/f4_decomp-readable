@@ -1403,7 +1403,7 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_scalar_deleting_dtor(EnhanceWeaponEffec
 }   // namespace ns_EnhanceWeaponEffect_scalar_deleting_dtor
 
 // @f4 0x140d23940
-namespace ns_EnhanceWeaponEffect_CheckCast {
+
 class EffectItem;
 class MagicItem;
 // addr: 0x140d23940
@@ -1456,7 +1456,7 @@ const char* EnhanceWeaponEffect_GetNoWeaponString_address();
 extern unsigned int uiWeaponEnchantedReason;
 extern unsigned int uiNoWeaponReason;
 
-bool EnhanceWeaponEffect_CheckCast(MagicCaster* apCaster, MagicItem* apItem, EffectItem* apEffect, unsigned int& auiReason)
+bool EnhanceWeaponEffect::CheckCast(MagicCaster* apCaster, MagicItem* apItem, EffectItem* apEffect, unsigned int& auiReason)
 {
     if (apCaster)
     {
@@ -1488,7 +1488,7 @@ bool EnhanceWeaponEffect_CheckCast(MagicCaster* apCaster, MagicItem* apItem, Eff
     }
     return false;
 }
-}   // namespace ns_EnhanceWeaponEffect_CheckCast
+
 
 // @f4 0x140d23a30
 namespace ns_EnhanceWeaponEffect_ClearTargetImpl {

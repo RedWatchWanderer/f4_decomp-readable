@@ -402,7 +402,7 @@ extern "C" void MainMenu_OpenMainMenu(bool value)
 }   // namespace ns_MainMenu_OpenMainMenu
 
 // @f4 0x1412a1d00
-namespace ns_MainMenu_OpenMainMenuAfterInstallScreen {
+
 extern bool nsMainMenu_bInitialLoad;
 extern uint8_t MainMenu_bShowIntroBink;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -412,7 +412,7 @@ extern bool LoadingMenu_bLoadingToMainMenu_S;
 void* InterfaceStrings_QMainMenu();
 void UIMessageQueue_AddMessage(void*, void*, int);
 
-void MainMenu_OpenMainMenuAfterInstallScreen()
+void MainMenu::OpenMainMenuAfterInstallScreen()
 {
     nsMainMenu_bInitialLoad = true;
     MainMenu_bShowIntroBink = 0;
@@ -422,7 +422,7 @@ void MainMenu_OpenMainMenuAfterInstallScreen()
         LoadingMenu_bLoadingToMainMenu_S = true;
     }
 }
-}   // namespace ns_MainMenu_OpenMainMenuAfterInstallScreen
+
 
 // @f4 0x1412a1d60
 namespace ns_MainMenu_ProcessEvent {
@@ -566,7 +566,6 @@ void MainMenu::UpdateDLCList(bool flag)
 }   // namespace ns_MainMenu_UpdateDLCList
 
 // @f4 0x1412a2280
-namespace ns_MainMenu_DoLoadGame {
 
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -574,14 +573,14 @@ void AppResourceCaching_Pause();
 void Main_DoBeforeNewOrLoad();
 void UISaveLoadManager_LoadSavedGame(unsigned __int64, unsigned int);
 
-void MainMenu_DoLoadGame(MainMenu* apThis, int auiArg1)
+void MainMenu::DoLoadGame(int auiArg1)
 {
 	AppResourceCaching_Pause();
-	apThis->eMainMenuExitCondition = 3;
+	eMainMenuExitCondition = 3;
 	Main_DoBeforeNewOrLoad();
 	UISaveLoadManager_LoadSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, (unsigned int)auiArg1);
 }
-}   // namespace ns_MainMenu_DoLoadGame
+
 
 // @f4 0x1412a22d0
 namespace ns_MainMenu_GetIsMenuReady {

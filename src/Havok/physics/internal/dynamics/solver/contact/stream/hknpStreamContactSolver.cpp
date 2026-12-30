@@ -16,6 +16,7 @@
 #include "fields/hknpCsContactJacWriter.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpStreamContactJacobianUtil.h"
 
 // @f4 0x1416b2a20
 extern int StreamContactSolver_sizeoOfJacFriction_frictionDataSize[];
@@ -116,7 +117,7 @@ void* hknpStreamContactJacobianUtil_getPointRhs(char* object, int index)
 }
 
 // @f4 0x1416b2ba0
-namespace ns_hknpStreamContactJacobianUtil_scaleFriction {
+
 struct hknpStreamContactJacobian;
 struct Object2;
 
@@ -144,7 +145,7 @@ struct Object2
 };
 
 
-void hknpStreamContactJacobianUtil_scaleFriction(hknpStreamContactJacobian* apArg1, float apArg2, float apArg3)
+void hknpStreamContactJacobianUtil::scaleFriction(hknpStreamContactJacobian* apArg1, float apArg2, float apArg3)
 {
     if (3 <= apArg1->m_frictionType)
     {
@@ -161,7 +162,7 @@ void hknpStreamContactJacobianUtil_scaleFriction(hknpStreamContactJacobian* apAr
         }
     }
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_scaleFriction
+
 
 // @f4 0x1416b2c10
 namespace ns_hknpStreamContactJacobianUtil_disableContact {
@@ -829,7 +830,6 @@ struct hknpCollisionFlags
 {
 	int m_storage;
 };
-
 
 
 // src: PDB 1.10.155
@@ -5282,11 +5282,6 @@ namespace ns_StreamContactSolver_buildJac3dFriction_1 {
 // src: PC_PDB_2019 0x1416c47a0 (StreamContactSolver::buildJac3dFriction<1>, hknpStreamContactSolverTypes::BuildConfig, hknpManifold, hkp1Lin2AngJacobian, hkp2AngJacobian)
 // src: Havok 2014.1.0 SDK (Common/Base/Math/Vector/hkVector4Util.inl:562-587)
 // src: Havok 2013.2 SDK (Physics/ConstraintSolver/Jacobian/hkpJacobianElement.h:16-115)
-
-
-
-
-
 
 
 // src: PC_PDB_2019 (hknpStreamContactSolverTypes::BuildConfig)
@@ -12883,7 +12878,6 @@ typedef uint32_t hkUint32;
 struct hknpBodyIdBaseDiscriminant;
 
 
-
 struct hkCommand
 {
     enum PrimaryType
@@ -13915,9 +13909,6 @@ namespace ns_hknpStreamContactSolverTypes_BuildConfig_initConfig {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
-
-
-
 template <int I0> struct hknpPaddedManifold;
 
 // src: PDB 1.10.155 (the instance hknpPaddedManifold<0>, base, the members used, at their offsets, the size, 0x100, gaps named by their offset)
@@ -13943,14 +13934,10 @@ namespace hknpCollisionCacheType
 }
 
 
-
-
-
 namespace hkBlockStreamBase
 {
     struct Block;
 }
-
 
 
 namespace hknpStreamContactSolverTypes
@@ -14050,12 +14037,6 @@ extern "C"
 // members this code reads are declared. Layouts: hknpCdBodyBase, hknpManifold,
 // hknpMotion, BuildConfig and ConstraintState follow the 1.10.155 symbols.
 // src: PDB 1.10.155
-
-
-
-
-
-
 
 
 namespace hknpStreamContactSolverTypes

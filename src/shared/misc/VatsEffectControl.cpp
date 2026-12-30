@@ -37,6 +37,7 @@
 #include "types/NiCamera.h"
 #include "types/BSGeometrySegmentData.h"
 #include "types/ScrapHeap.h"
+#include "types/VatsEffectControl.h"
 
 // @f4 0x1401e7d70
 namespace ns_VatsEffectTarget_ctor {
@@ -276,7 +277,7 @@ void VatsEffectTarget::RetrieveOcclusionResults()
 }   // namespace ns_VatsEffectTarget_RetrieveOcclusionResults
 
 // @f4 0x1401e8120
-namespace ns_VatsEffectControl_KillSDM {
+
 struct EntryObject
 {
     long refCount;
@@ -302,7 +303,7 @@ void MemoryManager_Deallocate(uint64_t* allocator, EntryObject* object, int flag
 void BSTArrayHeapAllocator_Deallocate(void* allocator);
 }
 
-void VatsEffectControl_KillSDM()
+void VatsEffectControl::KillSDM()
 {
     EntryObject** entries = (EntryObject**)VatsEffectControl_OcclusionQueryTargets.data;
     if (entries != nullptr)
@@ -355,10 +356,10 @@ void VatsEffectControl_KillSDM()
         }
     }
 }
-}   // namespace ns_VatsEffectControl_KillSDM
+
 
 // @f4 0x1401e8220
-namespace ns_VatsEffectControl_Enable {
+
 extern uint8_t VatsEffectControl_bEffectEnabled;
 extern uint8_t VatsEffectControl_bDebugModeEnabled;
 extern uint8_t VatsEffectControl_bDepthTestMask;
@@ -369,7 +370,7 @@ extern float real_3f800000;
 void ImageSpaceEffectVatsTarget_SetOverrideColor(float a, float b, float c);
 void ImageSpaceEffectVatsTarget_ClearOverrideColor();
 
-void VatsEffectControl_Enable(bool enable, bool mode)
+void VatsEffectControl::Enable(bool enable, bool mode)
 {
     VatsEffectControl_bEffectEnabled = 1;
     VatsEffectControl_bDepthTestMask = mode;
@@ -391,7 +392,7 @@ void VatsEffectControl_Enable(bool enable, bool mode)
         VatsEffectControl_bDebugModeEnabled = enable;
     }
 }
-}   // namespace ns_VatsEffectControl_Enable
+
 
 // @f4 0x1401e82a0
 namespace ns_VatsEffectControl_Disable {
@@ -450,7 +451,7 @@ void VatsEffectControl::Disable(bool abClearTargets)
 }   // namespace ns_VatsEffectControl_Disable
 
 // @f4 0x1401e82e0
-namespace ns_VatsEffectControl_Update {
+
 extern const float fVatsEffectVerticalScanRate_uValue_str;
 extern const float fVatsEffectVerticalScanDelayMin_uValue_str;
 extern const float fVatsEffectVerticalScanDelayMax_uValue_str;
@@ -485,7 +486,7 @@ extern float ImageSpaceEffectVatsTarget_fBurstAmount;
 
 void OldScreenEffectControl_Update(void* self);
 
-void VatsEffectControl_Update()
+void VatsEffectControl::Update()
 {
     VatsEffectControl_ScreenEffects_fVScanRate = fVatsEffectVerticalScanRate_uValue_str;
     VatsEffectControl_ScreenEffects_fVScanDelayMin = fVatsEffectVerticalScanDelayMin_uValue_str;
@@ -503,7 +504,7 @@ void VatsEffectControl_Update()
     ImageSpaceEffectVatsTarget_fBurstAmount = VatsEffectControl_ScreenEffects_fBurstAmount;
     ImageSpaceEffectVatsTarget_fVScanState = VatsEffectControl_ScreenEffects_fVScanState;
 }
-}   // namespace ns_VatsEffectControl_Update
+
 
 // @f4 0x1401e83e0
 namespace ns_VatsEffectControl_AddTarget {
@@ -1156,8 +1157,6 @@ class NiNode;
 class NiSwitchNode;
 
 
-
-
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;
@@ -1391,7 +1390,6 @@ public:
     char unk008[0x108 - 0x8];
     unsigned __int64 uiFlags;  // 108
 };
-
 
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
@@ -3753,9 +3751,6 @@ namespace ns_BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_dtor
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
 
-
-
-
 // BSTArray<NiPointer<BSGeometrySegmentData>, BSScrapArrayAllocator>
 struct NiPointerBSGeometrySegmentDataArray : BSScrapArrayAllocator, BSTArrayBase {
     void BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
@@ -3785,8 +3780,6 @@ namespace ns_BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_dtor {
 
 // BSTArrayBase destructor (not declared by the shared header yet).
 void BSTArrayBase_dtor(BSTArrayBase* base);
-
-
 
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
@@ -4280,7 +4273,6 @@ namespace ns_BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_Add {
 // src: PC_PDB_2019 0x1401ecb60
 // BSTArray<NiPointer<NiAVObject>, BSTSmallArrayHeapAllocator<32> >::Add: appends one reference to the array and
 // returns its index, or 0xFFFFFFFF when the array could not grow.
-
 
 
 // The engine's reference-counting pointer.

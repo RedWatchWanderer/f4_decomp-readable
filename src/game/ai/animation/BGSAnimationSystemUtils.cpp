@@ -117,7 +117,6 @@ int BGSAnimationSystemUtils_lambda_60fd6728_operator_call(Target** slot)
 namespace ns_BGSAnimationSystemUtils_lambda_ed62f482_operator_call {
 
 
-
 void __fastcall BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* a1, const EquippedWeapon* a2);
 
 __int64 __fastcall BGSAnimationSystemUtils_lambda_ed62f482_operator_call(const EquippedWeapon* self, const EquippedWeapon* arEquippedWeapon)
@@ -307,7 +306,6 @@ public:
     BSFixedString() throw();
     ~BSFixedString() throw();
 };
-
 
 
 class Actor {
@@ -1109,7 +1107,6 @@ struct __declspec(align(16)) XMVECTORI32 {
 };
 extern const XMVECTORI32 g_XMMask3;
 } // namespace DirectX
-
 
 
 class NiTransform {
@@ -6038,14 +6035,14 @@ extern "C" void BSTSingletonSDMBase_InitSDM_BSRagdollDriverInterface()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSRagdollDriverInterface
 
 // @f4 0x140f99490
-namespace ns_AnimationFileManagerSingleton_InitSDM {
+
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileManagerSingleton;
 extern void* IAnimationClipLoaderSingleton_pInstance;
 
 void* AnimationFileManagerSingleton_ctor(void* aManager);
 
-void AnimationFileManagerSingleton_InitSDM()
+void AnimationFileManagerSingleton::InitSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton == 0)
     {
@@ -6053,17 +6050,17 @@ void AnimationFileManagerSingleton_InitSDM()
     }
     IAnimationClipLoaderSingleton_pInstance = BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
 }
-}   // namespace ns_AnimationFileManagerSingleton_InitSDM
+
 
 // @f4 0x140f994c0
-namespace ns_BSAlignBoneModifierInterface_InitSDM {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface;
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_BSAlignBoneModifierInterface;
 extern void* BSIAlignBoneModifierSingleton_pInstanceS;
 
 void* BSAlignBoneModifierInterface_ctor(void* aManager);
 
-void BSAlignBoneModifierInterface_InitSDM()
+void BSAlignBoneModifierInterface::InitSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface == 0)
     {
@@ -6071,17 +6068,17 @@ void BSAlignBoneModifierInterface_InitSDM()
     }
     BSIAlignBoneModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface;
 }
-}   // namespace ns_BSAlignBoneModifierInterface_InitSDM
+
 
 // @f4 0x140f994f0
-namespace ns_BSDirectAtModifierInterface_InitSDM {
+
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSDirectAtModifierInterface[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface;
 extern void* BSIDirectAtModifierSingleton_pInstanceS;
 
 void* BSDirectAtModifierInterface_ctor(const void* source);
 
-void BSDirectAtModifierInterface_InitSDM()
+void BSDirectAtModifierInterface::InitSDM()
 {
     void* instance = BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface;
     if (instance == 0)
@@ -6091,17 +6088,17 @@ void BSDirectAtModifierInterface_InitSDM()
     }
     BSIDirectAtModifierSingleton_pInstanceS = instance;
 }
-}   // namespace ns_BSDirectAtModifierInterface_InitSDM
+
 
 // @f4 0x140f99520
-namespace ns_BSLookAtModifierInterface_InitSDM {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;
 extern void* BSTSingletonSDMOpStaticBuffer_BSLookAtModifierInterface_QBuffer_cBuffer;
 extern void* BSILookAtModifierSingleton_pInstanceS;
 
 void* BSLookAtModifierInterface_ctor(void* aManager);
 
-void BSLookAtModifierInterface_InitSDM()
+void BSLookAtModifierInterface::InitSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface == 0)
     {
@@ -6109,17 +6106,17 @@ void BSLookAtModifierInterface_InitSDM()
     }
     BSILookAtModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;
 }
-}   // namespace ns_BSLookAtModifierInterface_InitSDM
+
 
 // @f4 0x140f99550
-namespace ns_BSPassByTargetTriggerModifierInterface_InitSDM {
+
 extern void* BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface;
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_BSPassByTargetTriggerModifierInterface;
 extern void* BSIPassByTargetTriggerModifierSingleton_pInstanceS;
 
 void* BSPassByTargetTriggerModifierInterface_ctor(void* aManager);
 
-void BSPassByTargetTriggerModifierInterface_InitSDM()
+void BSPassByTargetTriggerModifierInterface::InitSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface == 0)
     {
@@ -6127,7 +6124,7 @@ void BSPassByTargetTriggerModifierInterface_InitSDM()
     }
     BSIPassByTargetTriggerModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface;
 }
-}   // namespace ns_BSPassByTargetTriggerModifierInterface_InitSDM
+
 
 // @f4 0x140f99580
 namespace ns_BSRagdollContactListenerModifierInterface_InitSDM {

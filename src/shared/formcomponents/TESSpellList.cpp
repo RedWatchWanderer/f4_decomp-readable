@@ -373,7 +373,6 @@ void TESSpellList::TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, boo
 }   // namespace ns_TESSpellList_RemoveSpell_TESShout
 
 // @f4 0x140167b30
-namespace ns_TESSpellList_RemoveSpell_TESForm {
 
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -385,12 +384,12 @@ void TESSpellList_RemoveSpell_TESLevSpell(void*, void*, unsigned char);
 void TESSpellList_RemoveSpell_TESShout(void*, void*, unsigned char);
 void* RTDynamicCast(void*, int, void*, void*, int);
 
-void TESSpellList_RemoveSpell_TESForm(TESSpellList* apThis, TESForm* apSpell, bool abMaintainOrder)
+void TESSpellList::RemoveSpell(TESForm* apSpell, bool abMaintainOrder)
 {
     uint32_t type = apSpell->cFormType;
     unsigned char maintain = abMaintainOrder;
     TESForm* form = apSpell;
-    void* self = apThis;
+    void* self = this;
     if (type != 0x19)
     {
         if (type != 0x55)
@@ -410,7 +409,7 @@ void TESSpellList_RemoveSpell_TESForm(TESSpellList* apThis, TESForm* apSpell, bo
     void* spell = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, SpellItem_RTTI_Type_Descriptor, 0);
     TESSpellList_RemoveSpell_SpellItem(self, spell, maintain);
 }
-}   // namespace ns_TESSpellList_RemoveSpell_TESForm
+
 
 // @f4 0x140167ce0
 namespace ns_TESSpellList_SaveGame {

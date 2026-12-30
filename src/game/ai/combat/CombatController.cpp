@@ -2484,8 +2484,8 @@ void CombatController::ForceUpdateCombatArea()
 }   // namespace ns_CombatController_ForceUpdateCombatArea
 
 // @f4 0x1408a0d40
-namespace ns_CombatController_StopHoldPosition {
-class CombatController;
+
+
 class TESPackage;
 extern uint32_t CombatAreaHoldPosition_GetClassType_uiclassType;
 extern uint32_t CombatAreaHoldPosition_GetClassType_local_static_guard;
@@ -2493,15 +2493,15 @@ extern uint32_t CombatAreaHoldPosition_GetClassType_local_static_guard;
 void CombatController_RemoveCombatArea_TESForm(void*, void*, uint32_t);
 uint32_t CombatObjectBase_GenerateClassType(const char*);
 
-void CombatController_StopHoldPosition(CombatController* object, TESPackage* object2)
+void CombatController::StopHoldPosition(TESPackage* object2)
 {
     if ((CombatAreaHoldPosition_GetClassType_local_static_guard & 1) == 0) {
         CombatAreaHoldPosition_GetClassType_local_static_guard |= 1;
         CombatAreaHoldPosition_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAreaHoldPosition");
     }
-    CombatController_RemoveCombatArea_TESForm(object, object2, CombatAreaHoldPosition_GetClassType_uiclassType);
+    CombatController_RemoveCombatArea_TESForm(this, object2, CombatAreaHoldPosition_GetClassType_uiclassType);
 }
-}   // namespace ns_CombatController_StopHoldPosition
+
 
 // @f4 0x1408a0da0
 namespace ns_CombatController_AddDebugCombatArea {
@@ -2876,8 +2876,6 @@ namespace ns_CombatController_CheckTargetReachable {
 class TESFile;
 
 class TESWorldSpace;
-
-
 
 
 // src: PC_PDB_2019 0x140023870
@@ -11150,7 +11148,6 @@ namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
 
 
 // src: PC_PDB_2019 (class name)

@@ -275,14 +275,13 @@ unsigned char TargetValueModifierEffect_CheckTarget(CheckTargetArgs* apThis)
 }   // namespace ns_TargetValueModifierEffect_CheckTarget
 
 // @f4 0x140c88150
-namespace ns_TargetValueModifierEffect_GetAllowMultipleCastingSourceStacking {
-class TargetValueModifierEffect;
 
-bool TargetValueModifierEffect_GetAllowMultipleCastingSourceStacking(const TargetValueModifierEffect*)
+
+bool TargetValueModifierEffect::GetAllowMultipleCastingSourceStacking() const
 {
     return false;
 }
-}   // namespace ns_TargetValueModifierEffect_GetAllowMultipleCastingSourceStacking
+
 
 // @f4 0x140c88160
 namespace ns_TargetValueModifierEffect_Start {

@@ -3,12 +3,13 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "types/Procedure.h"
 
 // @f4 0x140f02c80
 extern const int8_t ProcedureCount[]; // a per-kind table (52 entries)
 
 // Reasoned: the table entry for a kind, or -1 out of range.
-int32_t Procedure_GetProcedureCount(int32_t kind)
+int32_t Procedure::GetProcedureCount(int32_t kind)
 {
     if ((uint32_t)kind <= 0x33)
         return ProcedureCount[kind];

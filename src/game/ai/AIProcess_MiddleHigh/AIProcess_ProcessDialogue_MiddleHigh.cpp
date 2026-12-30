@@ -25,7 +25,6 @@ extern float fSandBoxExtraDialogueRange_uValue_str;          // fSandBoxExtraDia
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 
-
 class DialoguePackage : public TESPackage
 {
 };
@@ -74,13 +73,13 @@ TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess);          
 BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* DialoguePackage_GetActorStartedConversation(DialoguePackage* apPackage, BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* ahStarted);    // DialoguePackage::GetActorStartedConversation  // src: PDB 1.10.155
 BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* DialoguePackage_GetTargetOfConversation(DialoguePackage* apPackage, BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* ahTarget);     // DialoguePackage::GetTargetOfConversation  // src: PDB 1.10.155
 
-void AIProcess_ProcessDialogue_MiddleHigh(AIProcess* this_, Actor* apActor)
+void AIProcess::ProcessDialogue_MiddleHigh(Actor* apActor)
 {
     BSPointerHandleSmartPointer<TESObjectREFR> ptarg;
     ptarg.m_pObject = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&this_->hTarget, &ptarg);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hTarget, &ptarg);
 
-    if (this_->hTarget.iBits == hPlayer_2)
+    if (hTarget.iBits == hPlayer_2)
     {
         // the dialogue target is the player: with the topic menu closed the dialogue is dropped,
         // with it open the actor turns toward the player
@@ -99,7 +98,7 @@ void AIProcess_ProcessDialogue_MiddleHigh(AIProcess* this_, Actor* apActor)
     }
     else
     {
-        DialoguePackage* pPackage = static_cast<DialoguePackage*>(AIProcess_GetPackageThatIsRunning_2(this_));
+        DialoguePackage* pPackage = static_cast<DialoguePackage*>(AIProcess_GetPackageThatIsRunning_2(this));
         if (pPackage != nullptr)
         {
             BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hTargetOfConversation;

@@ -3,6 +3,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include <string.h>
+#include "types/TESRace.h"
 
 // @f4 0x140603bd0
 float TESRace_GetOnCrippleGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
@@ -53,9 +54,9 @@ float TESRace_GetExplosionGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 }
 
 // @f4 0x1406112e0
-namespace ns_TESRace_SetChatterMaxValue {
+
 // src: TESRace record loader and its idle chatter subrecords.
-struct TESRace;
+
 struct IdleChatterTime {
   float minimum, maximum;
 };
@@ -111,12 +112,12 @@ struct IdleChatterTimeMap {
 };
 extern IdleChatterTimeMap TESRace_AllIdleChatterMinMaxMap_at_8;
 
-void TESRace_SetChatterMaxValue(TESRace *key, float amount) {
+void TESRace::SetChatterMaxValue(float amount) {
   IdleChatterTime value = {0.0f, 0.0f};
-  TESRace *target = key;
+  TESRace *target = this;
   bool found = TESRace_AllIdleChatterMinMaxMap_at_8.find(target, value);
   if ((!found || value.minimum == 0.0f) && amount == 0.0f) {
-    size_t index = TESRace_AllIdleChatterMinMaxMap_at_8.hash(key);
+    size_t index = TESRace_AllIdleChatterMinMaxMap_at_8.hash(this);
     if (!TESRace_AllIdleChatterMinMaxMap_at_8.entries)
       return;
     IdleChatterTimeEntry *entry =
@@ -125,7 +126,7 @@ void TESRace_SetChatterMaxValue(TESRace *key, float amount) {
       return;
     IdleChatterTimeEntry *previous = 0;
     do {
-      if (entry->key == key) {
+      if (entry->key == this) {
         IdleChatterTimeEntry *next = entry->next;
         if (next == TESRace_AllIdleChatterMinMaxMap_at_8.end) {
           if (previous)
@@ -144,10 +145,10 @@ void TESRace_SetChatterMaxValue(TESRace *key, float amount) {
     } while (entry != TESRace_AllIdleChatterMinMaxMap_at_8.end);
   } else {
     value.maximum = amount;
-    TESRace_AllIdleChatterMinMaxMap_at_8.insert(key, value);
+    TESRace_AllIdleChatterMinMaxMap_at_8.insert(this, value);
   }
 }
-}   // namespace ns_TESRace_SetChatterMaxValue
+
 
 // @f4 0x140611520
 namespace ns_TESRace_SetChatterMinValue {

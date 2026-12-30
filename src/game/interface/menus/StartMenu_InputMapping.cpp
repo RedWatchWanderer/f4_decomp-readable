@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ScatterEntry.h"
 #include "types/BSInputEventReceiver.h"
+#include "types/StartMenuBase.h"
 
 // @f4 0x140bbf720
 namespace ns_StartMenuBase_SendInputMappings {
@@ -167,14 +168,14 @@ void StartMenuBase_ResetControlsToDefaults(char* self)
 }   // namespace ns_StartMenuBase_ResetControlsToDefaults
 
 // @f4 0x140bbfa10
-namespace ns_StartMenuBase_QIsInRemapMode {
+
 extern void* nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
 
-bool StartMenuBase_QIsInRemapMode()
+bool StartMenuBase::QIsInRemapMode()
 {
     return nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject != 0;
 }
-}   // namespace ns_StartMenuBase_QIsInRemapMode
+
 
 // @f4 0x140bbfc50
 namespace ns_StartMenu_InputMapping_lambda_d2441e78_operator_call {

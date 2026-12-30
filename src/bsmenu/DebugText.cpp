@@ -61,7 +61,7 @@ unsigned __int64 DebugText_Instance(bool abCreate)
 }   // namespace ns_DebugText_Instance
 
 // @f4 0x14211aa30
-namespace ns_DebugText_Free {
+
 class DispatchInterface_18 {
 public:
 
@@ -70,7 +70,7 @@ public:
 
 extern uint64_t DebugText_pInstance;
 
-void DebugText_Free()
+void DebugText::Free()
 {
     const uint64_t value1 = DebugText_pInstance;
     if (value1 == 0) {
@@ -80,7 +80,7 @@ void DebugText_Free()
     DebugText_pInstance = 0;
     return;
 }
-}   // namespace ns_DebugText_Free
+
 
 // @f4 0x14211aaa0
 namespace ns_DebugText_ResetDebugMenu {
@@ -581,8 +581,6 @@ extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* self, uint32_t value
 // @f4 0x14211bc70
 namespace ns_DebugText_ClearFloatingText_NiNode {
 // src: PC_PDB_2019 0x14211bc70
-
-
 
 
 struct NodeVTable {

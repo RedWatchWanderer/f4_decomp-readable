@@ -1,11 +1,12 @@
 // Functions of Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/hkbRadialSelectorGenerator.h"
 
 // @f4 0x141f53f80
 extern float real_bf800000;
 extern float real_40c90fdb;
 
-float hkbRadialSelectorGenerator_computeFractionOfInterval(float value, float start, float end)
+float hkbRadialSelectorGenerator::computeFractionOfInterval(float value, float start, float end)
 {
     if (start == end)
     {

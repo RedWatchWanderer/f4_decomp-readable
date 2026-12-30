@@ -978,24 +978,22 @@ extern "C" void ActiveEffect_SetLoadCasting(ActiveEffect* self, bool enable)
 }   // namespace ns_ActiveEffect_SetLoadCasting
 
 // @f4 0x140c4f3b0
-namespace ns_ActiveEffect_IsCausingHealthDamage {
-class ActiveEffect;
 
-bool ActiveEffect_IsCausingHealthDamage(const ActiveEffect*)
+
+bool ActiveEffect::IsCausingHealthDamage()
 {
     return false;
 }
-}   // namespace ns_ActiveEffect_IsCausingHealthDamage
+
 
 // @f4 0x140c4f3c0
-namespace ns_ActiveEffect_IsCausingRadDamage {
-class ActiveEffect;
 
-bool ActiveEffect_IsCausingRadDamage(const ActiveEffect*)
+
+bool ActiveEffect::IsCausingRadDamage()
 {
     return false;
 }
-}   // namespace ns_ActiveEffect_IsCausingRadDamage
+
 
 // @f4 0x140c4f3d0
 namespace ns_ActiveEffect_SaveGame {
@@ -1614,8 +1612,6 @@ class MagicItem;
 class MagicTarget;
 
 
-
-
 // src: PC_PDB_2019 GetSmartPointer declaration
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -1776,14 +1772,13 @@ bool AbsorbEffect::ActiveEffect_ShouldDispelOnDeath() const
 }   // namespace ns_ActiveEffect_ShouldDispelOnDeath
 
 // @f4 0x140c4fff0
-namespace ns_ActiveEffect_GetAllowMultipleCastingSourceStacking {
-class ActiveEffect;
 
-bool ActiveEffect_GetAllowMultipleCastingSourceStacking(const ActiveEffect*)
+
+bool ActiveEffect::GetAllowMultipleCastingSourceStacking() const
 {
     return false;
 }
-}   // namespace ns_ActiveEffect_GetAllowMultipleCastingSourceStacking
+
 
 // @f4 0x140c50000
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1814,14 +1809,13 @@ void ActiveEffect_ClearTarget(char* self)
 }
 
 // @f4 0x140c50070
-namespace ns_ActiveEffect_ClearTargetImpl {
-class ActiveEffect;
+
 
 // src: RTTI (slot 21 of ActiveEffect's vtable, shared with 16 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ActiveEffect_ClearTargetImpl(ActiveEffect* object)
+void ActiveEffect::ClearTargetImpl()
 {
 }
-}   // namespace ns_ActiveEffect_ClearTargetImpl
+
 
 // @f4 0x140c50150
 namespace ns_ActiveEffect_CanFinish {
@@ -1985,14 +1979,13 @@ void ActiveEffect::StartHitEffects() {
 }   // namespace ns_ActiveEffect_StartHitEffects
 
 // @f4 0x140c50c20
-namespace ns_ActiveEffect_CheckCustomSkillUseConditions {
-class ActiveEffect;
 
-bool ActiveEffect_CheckCustomSkillUseConditions(const ActiveEffect*)
+
+bool ActiveEffect::CheckCustomSkillUseConditions() const
 {
     return true;
 }
-}   // namespace ns_ActiveEffect_CheckCustomSkillUseConditions
+
 
 // @f4 0x140c50c30
 namespace ns_ActiveEffect_GetCustomSkillUseMagnitudeMultiplier {
@@ -3378,14 +3371,13 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** source, V
 }
 
 // @f4 0x140c52070
-namespace ns_ActiveEffect_Finish {
-class ActiveEffect;
+
 
 // src: RTTI (slot 23 of ActiveEffect's vtable, shared with 9 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ActiveEffect_Finish(ActiveEffect* object)
+void ActiveEffect::Finish()
 {
 }
-}   // namespace ns_ActiveEffect_Finish
+
 
 // @f4 0x140c52080
 namespace ns_ActiveEffect_FromWornEnchantment {
@@ -3549,14 +3541,13 @@ void Array::BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve(uint32_
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x140c522f0
-namespace ns_ActiveEffect_Start {
-class ActiveEffect;
+
 
 // src: RTTI (slot 22 of ActiveEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ActiveEffect_Start(ActiveEffect* object)
+void ActiveEffect::Start()
 {
 }
-}   // namespace ns_ActiveEffect_Start
+
 
 // @f4 0x140c52300
 namespace ns_ActiveEffect_Update {

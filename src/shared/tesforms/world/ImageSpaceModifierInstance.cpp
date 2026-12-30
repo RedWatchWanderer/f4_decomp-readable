@@ -18,6 +18,7 @@
 #include "shared/TargetStruct.h"
 #include "types/ImageSpaceModData.h"
 #include "NiPointer.h"
+#include "types/ImageSpaceModifierInstance.h"
 
 // @f4 0x140396300
 extern float appTimer_fDelta;
@@ -1738,14 +1739,13 @@ extern "C" bool BSSimpleList_NiPointer_ImageSpaceModifierInstance_IsEmpty(Target
 }
 
 // @f4 0x140398680
-namespace ns_ImageSpaceModifierInstance_IsExpired {
-class ImageSpaceModifierInstance;
 
-bool ImageSpaceModifierInstance_IsExpired(const ImageSpaceModifierInstance*)
+
+bool ImageSpaceModifierInstance::IsExpired()
 {
     return false;
 }
-}   // namespace ns_ImageSpaceModifierInstance_IsExpired
+
 
 // @f4 0x140398690
 class ImageSpaceModifierInstance;

@@ -117,7 +117,6 @@ struct Record {
 };
 
 
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -909,7 +908,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(BGSProcessContext& arCo
 }   // namespace ns_BGSProcedureSandboxExecState_SetProcedureAndTarget
 
 // @f4 0x1406f6440
-namespace ns_BGSProcedureSandboxExecState_IsActivityFinished {
+
 // BGSProcedureSandboxExecState::IsActivityFinished  // src: PDB 1.10.155
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -920,17 +919,17 @@ uint32_t Calendar_GetMidnightsPassed(Calendar* calendar);
 float Calendar_GetHour(Calendar* calendar);
 
 
-bool BGSProcedureSandboxExecState_IsActivityFinished(BGSProcedureSandboxExecState* state, bool* abJustEndedTodayOut)
+bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
 {
     unsigned int midnightsPassed = Calendar_GetMidnightsPassed(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
     float hour = Calendar_GetHour(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
     bool justEndedToday = false;
 
-    if (state->eActivity == -1)
+    if (eActivity == -1)
         return true;
 
-    unsigned int endDay = state->iActivityStartDay;
-    float endTime = state->fActivityDuration + state->fActivityStartHour;
+    unsigned int endDay = iActivityStartDay;
+    float endTime = fActivityDuration + fActivityStartHour;
     while (endTime >= real_41c00000)
     {
         endTime = endTime + real_c1c00000;
@@ -952,7 +951,7 @@ bool BGSProcedureSandboxExecState_IsActivityFinished(BGSProcedureSandboxExecStat
         *abJustEndedTodayOut = justEndedToday;
     return true;
 }
-}   // namespace ns_BGSProcedureSandboxExecState_IsActivityFinished
+
 
 // @f4 0x1406f6500
 namespace ns_BGSProcedureSandboxExecState_IsActivityActive {
@@ -1189,7 +1188,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 public:
     uint8_t pad18[0x30 - 0x18];
 };
-
 
 
 // src: RTTI (PathingRequest)
@@ -2416,7 +2414,6 @@ Obj* BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x1406fc2c0
 namespace ns_BGSProcedureSandbox_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureSandbox)
-
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);

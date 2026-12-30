@@ -428,11 +428,11 @@ struct AmmoUpdate
 };
 
 // src: PC_PDB_2019 0x140e705d0 (AIProcess::SetCurrentAmmo)
-void AIProcess_SetCurrentAmmo(AIProcess* process, BGSEquipIndex aEquipIndex, TESAmmo* apAmmo)
+void AIProcess::SetCurrentAmmo(BGSEquipIndex aEquipIndex, TESAmmo* apAmmo)
 {
     AmmoUpdate update;
     NiPointer<EquippedWeaponData>& spequippedWeaponData = update.weaponData;
-    if (AIProcess_GetEquippedWeaponData(process, aEquipIndex, spequippedWeaponData) &&
+    if (AIProcess_GetEquippedWeaponData(this, aEquipIndex, spequippedWeaponData) &&
         spequippedWeaponData->pAmmo != apAmmo)
     {
         EquippedWeaponData* __restrict ammoOwner = spequippedWeaponData;
@@ -448,7 +448,7 @@ void AIProcess_SetCurrentAmmo(AIProcess* process, BGSEquipIndex aEquipIndex, TES
         {
             if (BGSProjectile* projectile = apAmmo->data.projectile)
             {
-                const IO_TASK_PRIORITY priority = process == pPlayer->pCurrentProcess
+                const IO_TASK_PRIORITY priority = this == pPlayer->pCurrentProcess
                     ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_VERY_LOW;
                 weaponData->spProjectilePreload = new QueuedFile(priority, nullptr, true);
                 QueuedModels queued(priority, weaponData->spProjectilePreload);
@@ -461,7 +461,7 @@ void AIProcess_SetCurrentAmmo(AIProcess* process, BGSEquipIndex aEquipIndex, TES
         }
 
         PlayerCharacter* player = pPlayer;
-        if (player && player->pCurrentProcess == process)
+        if (player && player->pCurrentProcess == this)
         {
             SetAmmoItemInfoFunctor& findAndSetAmmoItemInfo = update.findAndSetAmmoItemInfo;
             findAndSetAmmoItemInfo.ammo = apAmmo;

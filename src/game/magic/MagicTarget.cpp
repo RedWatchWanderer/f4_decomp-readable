@@ -12705,14 +12705,13 @@ bool MagicTarget_IsInvulnerable(const MagicTarget*)
 }   // namespace ns_MagicTarget_IsInvulnerable
 
 // @f4 0x140c72f60
-namespace ns_MagicTarget_MagicTargetIsActor {
-class MagicTarget;
 
-bool MagicTarget_MagicTargetIsActor(const MagicTarget*)
+
+bool MagicTarget::MagicTargetIsActor()
 {
     return false;
 }
-}   // namespace ns_MagicTarget_MagicTargetIsActor
+
 
 // @f4 0x140c72f70
 namespace ns_BSTArray_MoveItems_ActiveEffect {

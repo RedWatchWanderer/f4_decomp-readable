@@ -23,6 +23,7 @@
 #include "types/TESWaterSystem.h"
 #include "types/TESObjectCELL.h"
 #include "shared/Visitor.h"
+#include "types/WorldCameraMode.h"
 
 // @f4 0x140840b60
 namespace ns_WorldCameraMode_lambda_3917b636_operator_call {
@@ -101,7 +102,7 @@ extern "C" void WorldCameraMode_ReturnAllToNormal()
 }   // namespace ns_WorldCameraMode_ReturnAllToNormal
 
 // @f4 0x140840c60
-namespace ns_WorldCameraMode_DoImmediateTransition {
+
 extern void* pPlayer_2;
 extern uint8_t WorldCameraMode_bInMapMode;
 extern void* tes_2;
@@ -181,7 +182,7 @@ Effect* TESWaterSystem_FindWaterReflectionCubeMap(PlayerState* player, uint32_t 
 void WorldCameraMode_Update();
 void WorldCameraMode_SwitchWorldToLOD();
 
-void WorldCameraMode_DoImmediateTransition()
+void WorldCameraMode::DoImmediateTransition()
 {
     GlobalRoot* root = (GlobalRoot*)pPlayer_2;
     WorldCameraMode_bInMapMode = 1;
@@ -230,7 +231,7 @@ void WorldCameraMode_DoImmediateTransition()
     if (WorldCameraMode_bSwitchLODImmediately)
         WorldCameraMode_SwitchWorldToLOD();
 }
-}   // namespace ns_WorldCameraMode_DoImmediateTransition
+
 
 // @f4 0x140840e00
 namespace ns_WorldCameraMode_UndoImmediateTransition {
@@ -622,7 +623,7 @@ void UpdateFrameTimer()
 }   // namespace ns_WorldCameraMode_Update
 
 // @f4 0x1408411a0
-namespace ns_WorldCameraMode_KillSDM {
+
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -632,7 +633,7 @@ struct RefCounted
 
 extern RefCounted* WorldCameraMode_spCloudLayer;
 
-void WorldCameraMode_KillSDM()
+void WorldCameraMode::KillSDM()
 {
 	RefCounted* pObject = WorldCameraMode_spCloudLayer;
 	if (pObject)
@@ -642,7 +643,7 @@ void WorldCameraMode_KillSDM()
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_WorldCameraMode_KillSDM
+
 
 // @f4 0x1408411d0
 namespace ns_WorldCameraMode_QCloudsVisible {
@@ -1032,7 +1033,7 @@ void WorldCameraMode::SwitchWorldToLOD()
 }   // namespace ns_WorldCameraMode_SwitchWorldToLOD
 
 // @f4 0x1408415c0
-namespace ns_WorldCameraMode_ReturnWorldToNormal {
+
 struct TESWorldSpace;
 struct BGSTerrainManager;
 
@@ -1062,7 +1063,7 @@ static inline void CullNode(void* node)
     (*(void (__fastcall **)(void*, int))(*(uintptr_t*)node + 0x168))(node, 0);
 }
 
-void WorldCameraMode_ReturnWorldToNormal()
+void WorldCameraMode::ReturnWorldToNormal()
 {
     TESWorldSpace* mapWorld = (TESWorldSpace*)WorldCameraMode_DetermineMapWorld();
     TESWorldSpace* world = *(TESWorldSpace**)((uint8_t*)pPlayer_2 + 0x8b0);
@@ -1175,7 +1176,7 @@ void WorldCameraMode_ReturnWorldToNormal()
         BGSTerrainManager_RestoreCullState(terrainManager);
     }
 }
-}   // namespace ns_WorldCameraMode_ReturnWorldToNormal
+
 
 // @f4 0x140841850
 namespace ns_WorldCameraMode_lambda_70ccfebf_operator_call {

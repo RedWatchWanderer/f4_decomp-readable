@@ -32,6 +32,7 @@
 #include "types/PeriodicUpdateTimer.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/TESQuestStageItemDoneEvent.h"
+#include "types/BGSStoryTeller.h"
 
 // @f4 0x1407f88e0
 namespace ns_BGSStoryTeller_lambda_3917b636_operator_call {
@@ -192,17 +193,17 @@ int BGSStoryTeller_ProcessEvent(Object* object, const TESQuestStageItemDoneEvent
 }   // namespace ns_BGSStoryTeller_ProcessEvent
 
 // @f4 0x1407f8de0
-namespace ns_BGSStoryTeller_FindQuestsForEventsAndUpdate {
-class BGSStoryTeller;
+
+
 void BGSStoryTeller_FindQuestsForEvents(void*, void*);
 void BGSStoryTeller_UpdateRunningQuests(void*, void*);
 
-void BGSStoryTeller_FindQuestsForEventsAndUpdate(BGSStoryTeller* apArg1, void* apArg2)
+void BGSStoryTeller::FindQuestsForEventsAndUpdate(void* apArg2)
 {
-    BGSStoryTeller_FindQuestsForEvents(apArg1, apArg2);
-    BGSStoryTeller_UpdateRunningQuests(apArg1, apArg2);
+    BGSStoryTeller_FindQuestsForEvents(this, apArg2);
+    BGSStoryTeller_UpdateRunningQuests(this, apArg2);
 }
-}   // namespace ns_BGSStoryTeller_FindQuestsForEventsAndUpdate
+
 
 // @f4 0x1407f93c0
 namespace ns_BGSStoryTeller_FindQuestsForAllEventsInQueue {

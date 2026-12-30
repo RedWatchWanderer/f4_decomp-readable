@@ -229,10 +229,10 @@ __forceinline bool TestFlagBit32(uint32_t flags, int bit) {
 }
 
 // src: PC_PDB_2019 0x140dad3c0
-bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
+bool Actor::InitiateProceduralFlightCrashLanding()
 {
     bool result = false;
-    AIProcess_Access* process = reinterpret_cast<AIProcess_Access*>(self->pCurrentProcess);
+    AIProcess_Access* process = reinterpret_cast<AIProcess_Access*>(pCurrentProcess);
     if (process) {
         TESPackage* context = AIProcess_GetPackageThatIsRunning_2(process);
         if (process->processLevel <= 1 && context && !TestFlagBit(context->PackData_iPackageSpecificFlags, 13)) {
@@ -246,8 +246,8 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
 
     typedef void (*ActorV800Fn)(Actor*);
     typedef void (*ActorV7D0Fn)(Actor*, TESPackage_Access*, bool, bool, bool);
-    void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<ActorV800Fn>(vtbl[0x800 / 8])(self);
+    void** vtbl = *reinterpret_cast<void***>(this);
+    reinterpret_cast<ActorV800Fn>(vtbl[0x800 / 8])(this);
     AIProcess_SetIgnoringCombat(process, true);
 
 
@@ -255,9 +255,9 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
 
     AutoPathingLocation locStart;
     AutoPathingLocation locDest;
-    TESObjectCELL* cell = reinterpret_cast<TESObjectCELL*>(self->pParentCell);
+    TESObjectCELL* cell = reinterpret_cast<TESObjectCELL*>(pParentCell);
     if (cell && TestFlagBit32(cell->iFormFlags, 13)) {
-        AIProcess_Access* p = reinterpret_cast<AIProcess_Access*>(self->pCurrentProcess);
+        AIProcess_Access* p = reinterpret_cast<AIProcess_Access*>(pCurrentProcess);
         if (p) {
             if (p->processLevel <= 1) {
                 TESPackage_Access* package = TESPackage_CreatePackage(0x27);
@@ -265,28 +265,28 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
                 package->flags1 |= 0x102004; package->flags1 &= 0xfffffffd;
                 TESPackage_SetMaxSpeed(package, iFlyLandingPreferredSpeed_uValue_str);
                 package->unkC0 = 0x2f;
-                AIProcess_ComputeLastTimeProcessed(reinterpret_cast<AIProcess_Access*>(self->pCurrentProcess));
-                reinterpret_cast<ActorV7D0Fn>((*reinterpret_cast<void***>(self))[0x7d0 / 8])(self, package, true, true, false);
+                AIProcess_ComputeLastTimeProcessed(reinterpret_cast<AIProcess_Access*>(pCurrentProcess));
+                reinterpret_cast<ActorV7D0Fn>((*reinterpret_cast<void***>(this))[0x7d0 / 8])(this, package, true, true, false);
                 SmartPtrRef<BSPathingRequest> currReq;
-                ActorMover_GetCurrentRequest(Actor_GetCurrentActorMover(self), &currReq);
+                ActorMover_GetCurrentRequest(Actor_GetCurrentActorMover(this), &currReq);
                 if (currReq.pPtr && currReq.pPtr->GetKind() == PathingRequestFlyLand_GetClassType())
-                    Actor_ClearPath(self);
+                    Actor_ClearPath(this);
             } else {
-                Actor_StopFlight(self, true);
+                Actor_StopFlight(this, true);
             }
         }
     }
 
     etMemContextS = 0x6d;
-    Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &locStart, self);
-    Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_Pathing, &locDest, dest, self->pParentCell);
+    Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &locStart, this);
+    Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_Pathing, &locDest, dest, pParentCell);
 
     void* mpMem = ::operator new(sizeof(MovementParameters));
     MovementParameters* mpRaw;
     if (mpMem) {
-        float f28 = Actor_GetNormalizedAngleAcceleration(self);
-        float f24 = Actor_GetNormalizedDeceleration(self);
-        float f20 = Actor_GetNormalizedAcceleration(self);
+        float f28 = Actor_GetNormalizedAngleAcceleration(this);
+        float f24 = Actor_GetNormalizedDeceleration(this);
+        float f20 = Actor_GetNormalizedAcceleration(this);
         mpRaw = new (mpMem) MovementParameters(DefaultRotationSpeedMultS_Actor, 2.0f, f20, f24, f28);
     } else {
         mpRaw = 0;
@@ -312,15 +312,15 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
 
     {
         BSPathingRequest* pReq = sprequest.pPtr;
-        pReq->fFlightRadius = Actor_GetFlightRadius(self);
+        pReq->fFlightRadius = Actor_GetFlightRadius(this);
     }
     {
         BSPathingRequest* pReq = sprequest.pPtr;
-        pReq->fHeight = Actor_GetHeight(self);
+        pReq->fHeight = Actor_GetHeight(this);
     }
     {
         BSPathingRequest* pReq = sprequest.pPtr;
-        float radius = Actor_GetRadius(self);
+        float radius = Actor_GetRadius(this);
         if (radius <= 0.0f)
             radius = FLT_MAX;
         pReq->fSpeed = radius;
@@ -341,12 +341,12 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
     pSol = sppath.pPtr; BSTArray_Add_BSPathingNode(&pSol->nodes, BSPathingLocation_ctor_2(&tmpLoc3, locStart), NiPoint3::ZERO);
     pSol = sppath.pPtr; BSTArray_Add_BSPathingNode(&pSol->nodes, BSPathingLocation_ctor_2(&tmpLoc4, locDest), NiPoint3::ZERO);
 
-    EventSource* evSrc = reinterpret_cast<EventSource*>(self->spMovementController.pPtr);
+    EventSource* evSrc = reinterpret_cast<EventSource*>(spMovementController.pPtr);
     EventBase* ev = evSrc->GetEvent(&IMovementSetGoal_TypeString);
     if (ev)
         ev->Dispatch(&sppath, &sprequest);
 
-    bhkWorld* world = self->pParentCell ? TESObjectCELL_GetbhkWorld(self->pParentCell) : 0;
+    bhkWorld* world = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
     bhkCharacterController* character = 0;
     uint32_t mode = 1;
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
@@ -358,7 +358,7 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
     } else {
         mode = 2;
     }
-    bhkUtilFunctions_SetLayer(Actor_GetRoot3D(self), 8);
+    bhkUtilFunctions_SetLayer(Actor_GetRoot3D(this), 8);
     if (character) {
         if (mode == 0)
             hknpBSWorld_unmarkForRead(character);

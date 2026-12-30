@@ -73,12 +73,12 @@ inline BSFaceGenNiNode* GetFaceNodeSkinned(Actor& actor)
 
 // AIProcess::GetFaceAnimationData
 // src: PC_PDB_2019 0x140e703c0
-BSFaceGenAnimationData* AIProcess_GetFaceAnimationData(AIProcess* process, Actor& arActor)
+BSFaceGenAnimationData*AIProcess::GetFaceAnimationData(Actor& arActor)
 {
     BSFaceGenAnimationData* animationData;
-    if (process->pMiddleHigh)
+    if (pMiddleHigh)
     {
-        if (BSFaceGenAnimationData* cachedData = process->pMiddleHigh->pFaceAnimationData)
+        if (BSFaceGenAnimationData* cachedData = pMiddleHigh->pFaceAnimationData)
             animationData = cachedData;
         else
         {
@@ -87,7 +87,7 @@ BSFaceGenAnimationData* AIProcess_GetFaceAnimationData(AIProcess* process, Actor
             BSFaceGenAnimationData* nodeData = faceNode
                 ? NiPointer<BSFaceGenAnimationData>().AttachToEmpty(faceNode->GetAnimationData())
                 : NiPointer<BSFaceGenAnimationData>().AttachToEmpty(nullptr);
-            animationData = process->pMiddleHigh->pFaceAnimationData = nodeData;
+            animationData = pMiddleHigh->pFaceAnimationData = nodeData;
         }
     }
     else

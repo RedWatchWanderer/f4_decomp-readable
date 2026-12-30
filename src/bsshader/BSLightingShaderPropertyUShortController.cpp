@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "BSTArray.h"
+#include "types/BSLightingShaderPropertyUShortController.h"
 
 // @f4 0x1428c4ef0
 namespace ns_BSLightingShaderPropertyUShortController_CreateClone {
@@ -339,16 +340,16 @@ void BSLightingShaderPropertyUShortController_Update(BSLightingShaderPropertyUSh
 }
 
 // @f4 0x1428c5210
-namespace ns_BSLightingShaderPropertyUShortController_InitSDM {
+
 extern uint32_t BSLightingShaderPropertyUShortController_uiUShortOffsetTableA;
 extern uint32_t BSLightingShaderPropertyUShortController_uiUShortOffsetTableA_1;
 
-void BSLightingShaderPropertyUShortController_InitSDM()
+void BSLightingShaderPropertyUShortController::InitSDM()
 {
     BSLightingShaderPropertyUShortController_uiUShortOffsetTableA >>= 1;
     BSLightingShaderPropertyUShortController_uiUShortOffsetTableA_1 = 0x7fffffff;
 }
-}   // namespace ns_BSLightingShaderPropertyUShortController_InitSDM
+
 
 // @f4 0x1428c5230
 namespace ns_BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType {

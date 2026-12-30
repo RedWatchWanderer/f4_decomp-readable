@@ -67,7 +67,7 @@ int InitializeModuleCallbacks() {
 }
 
 // @f4 0x141c4d590
-namespace ns_NiEulerRotKey_RegisterSupportedFunctions {
+
 // A callback slot in a dispatch table.
 typedef void (*Handler)();
 
@@ -86,7 +86,7 @@ void NiEulerRotKey_FillDerivedVals();
 void NiEulerRotKey_Insert();
 
 // Registers the handlers for one pair of types.
-void NiEulerRotKey_RegisterSupportedFunctions(int first, int second)
+void NiEulerRotKey::RegisterSupportedFunctions(int first, int second)
 {
     NiAnimationKey_ms_interps[first][second] = NiEulerRotKey_Interpolate;
     NiAnimationKey_ms_curves[first][second] = 0;
@@ -96,7 +96,7 @@ void NiEulerRotKey_RegisterSupportedFunctions(int first, int second)
     NiAnimationKey_ms_interpd2s[first][second] = 0;
     NiAnimationKey_ms_inserts[first][second] = NiEulerRotKey_Insert;
 }
-}   // namespace ns_NiEulerRotKey_RegisterSupportedFunctions
+
 
 // @f4 0x141c4d750
 namespace ns_NiEulerRotKey_LoadBinary {
@@ -161,7 +161,6 @@ namespace ns_NiEulerRotKey_SaveToStream {
 class NiAnimationKey;
 typedef void (*SaveFunction)(NiStream&, NiAnimationKey*, unsigned int);
 extern "C" SaveFunction NiAnimationKey_ms_saves[];
-
 
 
 template <class T>
@@ -258,7 +257,6 @@ void NiEulerRotKey::SaveBinary(NiStream& stream, NiAnimationKey* pkKey)
 
 // @f4 0x141c4da20
 namespace ns_NiEulerRotKey_Copy {
-
 
 
 struct NiEulerRotKey : NiRotKey {
@@ -750,7 +748,6 @@ void NiEulerRotKey_CleanUp(SlotTable* table)
 }
 
 // @f4 0x141c4e200
-
 
 
 extern void (*NiAnimationKey_ms_deletes[])(void*); // src: PDB 1.10.155

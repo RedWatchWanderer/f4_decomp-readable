@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 
-class NiPoint3;
+
 // @f4 0x141b8f6d0
 extern float real_7f7fffff;
 extern "C" __declspec(dllimport) int __cdecl _isnan(double);
@@ -30,10 +30,10 @@ bool NiPoint3::IsOk() const
 extern float DEG_360_NiPoint3;
 
 
-float NiPoint3_GetZAngleFromVector(const NiPoint3* object)
+float NiPoint3::GetZAngleFromVector() const
 {
-    float angle = object->GetUnclampedZAngleFromVector();
-    if (object->x != 0.0f || object->y != 0.0f) {
+    float angle = GetUnclampedZAngleFromVector();
+    if (x != 0.0f || y != 0.0f) {
         angle = fmodf(angle, DEG_360_NiPoint3);
         if (angle < 0.0f)
             angle += DEG_360_NiPoint3;
@@ -76,7 +76,7 @@ float NiPoint3::GetUnclampedZAngleFromVector() const
 // @f4 0x141b8fa80
 extern void* NiMalloc_uint64(size_t bytes);
 
-unsigned* NiPoint3_InitSqrtTable()
+unsigned*NiPoint3::InitSqrtTable()
 {
     unsigned* table = static_cast<unsigned*>(NiMalloc_uint64(256 * sizeof(unsigned)));
     float sample;

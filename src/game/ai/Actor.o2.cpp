@@ -321,7 +321,7 @@ void Actor::DoRemovePerk(BGSPerk* arg, bool flag)
 }   // namespace ns_Actor_DoRemovePerk
 
 // @f4 0x140da68e0
-namespace ns_Actor_BlockHit {
+
 // Registers a transient action-data record with the process-wide action table.
 // src: RTTI (TESActionData / BGSActionData vtables)
 extern "C" {
@@ -360,13 +360,13 @@ struct ActionData {
     int unk58;
 };
 
-void Actor_BlockHit(Actor* self)
+void Actor::BlockHit()
 {
-    void* p = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(self);
+    void* p = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(this);
     float fz = 0.0f;
     ActionData data;
     int zero = 0;
-    ActionInput_ctor(&data, zero + 2, self, *(void**)((char*)p + 0x220), zero, *(int*)&fz);
+    ActionInput_ctor(&data, zero + 2, this, *(void**)((char*)p + 0x220), zero, *(int*)&fz);
     BSFixedString_ctor(&data.unk28);
     BSFixedString_ctor(&data.unk30);
     TESActionData tes;
@@ -383,7 +383,7 @@ void Actor_BlockHit(Actor* self)
     BSFixedString_dtor(&data.unk28);
     ActionInput_dtor(&data);
 }
-}   // namespace ns_Actor_BlockHit
+
 
 // @f4 0x140da69c0
 namespace ns_Actor_Recoil {
@@ -1240,7 +1240,7 @@ ret1:
 }
 
 // @f4 0x140da87d0
-namespace ns_Actor_SetLastSeenTime {
+
 struct GameClock;
 
 struct BGSEncounterZone
@@ -1258,29 +1258,29 @@ BGSEncounterZone* TESObjectREFR_GetEncounterZone(Actor* actor);
 bool TESObjectREFR_GetRefRespawns(Actor* actor);
 void BGSLocation_SetRefMetaDataSeenTime(uint32_t formId, int32_t updateTime);
 
-void Actor_SetLastSeenTime(Actor* actor, unsigned int updateTime)
+void Actor::SetLastSeenTime(unsigned int updateTime)
 {
     if (updateTime == -1)
     {
-        actor->iLastSeenTime = Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
+        iLastSeenTime = Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
     }
     else
     {
-        actor->iLastSeenTime = updateTime;
+        iLastSeenTime = updateTime;
     }
 
-    if (TESObjectREFR_HasLocationRefType(actor, 0))
+    if (TESObjectREFR_HasLocationRefType(this, 0))
     {
-        int32_t recordedTime = actor->iLastSeenTime;
-        BGSEncounterZone* location = TESObjectREFR_GetEncounterZone(actor);
-        if ((location && (location->Data_cFlags & 1)) || !TESObjectREFR_GetRefRespawns(actor))
+        int32_t recordedTime = iLastSeenTime;
+        BGSEncounterZone* location = TESObjectREFR_GetEncounterZone(this);
+        if ((location && (location->Data_cFlags & 1)) || !TESObjectREFR_GetRefRespawns(this))
         {
             recordedTime = -1;
         }
-        BGSLocation_SetRefMetaDataSeenTime(actor->iFormID, recordedTime);
+        BGSLocation_SetRefMetaDataSeenTime(iFormID, recordedTime);
     }
 }
-}   // namespace ns_Actor_SetLastSeenTime
+
 
 // @f4 0x140da8850
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -3539,7 +3539,6 @@ struct DetectionFormulaData
 bool GatherDetectionFormulaData(Actor& arActor, Actor& arTarget, DetectionFormulaData& arData, int aiFlag); // GatherDetectionFormulaData
 
 
-
 float Actor::CalculateDetectionRange(Actor& arTarget, float afDetectionLevel)
 {
     float fRange = -3.402823466e+38f;
@@ -4081,8 +4080,8 @@ void Actor::SetFlying(bool flying)
 }   // namespace ns_Actor_SetFlying
 
 // @f4 0x140dad340
-namespace ns_Actor_GetFlightLandingRequestType {
-class Actor;
+
+
 // The pathing request object: vtable slot 0 deletes it, slot 1 returns the
 // request kind, the refcount sits at +0x08 and the payload id at +0x170.
 // src: reasoned name
@@ -4115,10 +4114,10 @@ inline void ReleasePathObject(PathObject* pObject)
 
 // Returns the fly-land request id when the context resolves to one, else 0.
 // src: reasoned name
-int32_t Actor_GetFlightLandingRequestType(Actor* pContext)
+int32_t Actor::GetFlightLandingRequestType()
 {
     PathObject* pObject = NULL;
-    ActorMover_GetCurrentRequest(Actor_GetCurrentActorMover(pContext), &pObject);
+    ActorMover_GetCurrentRequest(Actor_GetCurrentActorMover(this), &pObject);
 
     int32_t iResult = 0;
     if (pObject != NULL)
@@ -4134,7 +4133,7 @@ int32_t Actor_GetFlightLandingRequestType(Actor* pContext)
 
     return iResult;
 }
-}   // namespace ns_Actor_GetFlightLandingRequestType
+
 
 // @f4 0x140dadae0
 namespace ns_Actor_InitItemImpl {
@@ -7000,8 +6999,8 @@ float Actor::CalculateCachedForwardLength() const
 }   // namespace ns_Actor_CalculateCachedForwardLength
 
 // @f4 0x140db0e90
-namespace ns_Actor_PrecalculateCachedValues {
-class Actor;
+
+
 // Actor_PrecalculateCachedValues: Actor::PrecalculateCachedValues  // src: PDB 1.10.155
 
 void Actor_CalculateCachedRadius(void* actor);
@@ -7020,23 +7019,23 @@ struct CachedValuesVTable
     void (*ownerIsNPC)(void* actor);
 };
 
-void Actor_PrecalculateCachedValues(Actor* actor)
+void Actor::PrecalculateCachedValues()
 {
-    Actor_CalculateCachedRadius(actor);
-    Actor_CalculateCachedWidth(actor);
-    Actor_CalculateCachedLength(actor);
-    Actor_CalculateCachedForwardLength(actor);
-    Actor_CalculateCachedDPS(actor);
-    Actor_CalculateCachedEyeLevel(actor);
+    Actor_CalculateCachedRadius(this);
+    Actor_CalculateCachedWidth(this);
+    Actor_CalculateCachedLength(this);
+    Actor_CalculateCachedForwardLength(this);
+    Actor_CalculateCachedDPS(this);
+    Actor_CalculateCachedEyeLevel(this);
 
-    CachedValuesVTable* vtable = *(CachedValuesVTable**)actor;
-    vtable->ownerIsNPC(actor);
-    vtable = *(CachedValuesVTable**)actor;
-    vtable->ownerIsUndead(actor);
-    vtable = *(CachedValuesVTable**)actor;
-    vtable->inCombatantFaction(actor);
+    CachedValuesVTable* vtable = *(CachedValuesVTable**)this;
+    vtable->ownerIsNPC(this);
+    vtable = *(CachedValuesVTable**)this;
+    vtable->ownerIsUndead(this);
+    vtable = *(CachedValuesVTable**)this;
+    vtable->inCombatantFaction(this);
 }
-}   // namespace ns_Actor_PrecalculateCachedValues
+
 
 // @f4 0x140db0f00
 namespace ns_Actor_SetAllowWarpOnFailureInDialogue {
@@ -11361,16 +11360,16 @@ void Actor::FreezeGraphLocomotionChannel()
 }   // namespace ns_Actor_FreezeGraphLocomotionChannel
 
 // @f4 0x140db7a10
-namespace ns_Actor_GetFreezeGraphLocomotionEvents {
-class Actor;
+
+
 extern "C" {
     bool AIProcess_GetFreezeGraphLocomotionEvents(void* param_rcx);
 }
 
-bool Actor_GetFreezeGraphLocomotionEvents(const Actor* self)
+bool Actor::GetFreezeGraphLocomotionEvents() const
 {
 
-    void* ptr = *(void* *)&((fields::Actor *)self)->pCurrentProcess;
+    void* ptr = *(void* *)&((fields::Actor *)this)->pCurrentProcess;
 
     if (ptr != nullptr)
     {
@@ -11382,7 +11381,7 @@ bool Actor_GetFreezeGraphLocomotionEvents(const Actor* self)
 
     return false;
 }
-}   // namespace ns_Actor_GetFreezeGraphLocomotionEvents
+
 
 // @f4 0x140db7a60
 namespace ns_Actor_ResetTweenerReferenceFrame {
@@ -16153,7 +16152,6 @@ extern "C" {
 }
 
 
-
 struct HeadTrackerVtbl
 {
     char pad[8];
@@ -19154,8 +19152,6 @@ enum hknpCharacterStateType : __int32
     HK_CHARACTER_USER_STATE_1 = 0x6
 };
 }
-
-
 
 
 // src: PDB 1.10.155

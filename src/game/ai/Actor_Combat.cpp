@@ -2070,7 +2070,6 @@ extern "C" unsigned char NiPoint3_ZERO[];
 struct NiNode;
 
 
-
 struct BoneBasePointer {
     NiAVObject* m_pObject;
 }; // src: PDB 1.10.155
@@ -4869,8 +4868,8 @@ bool Actor::Actor_IsDeferredKill()
 }   // namespace ns_Actor_IsDeferredKill
 
 // @f4 0x140e03ec0
-namespace ns_Actor_DoCombatSpellApply {
-class Actor;
+
+
 class TESObjectREFR;
 // addr: 0x140e03ec0
 // src: reasoned name from call targets
@@ -5000,7 +4999,7 @@ public:
     virtual int GetType();
 };
 
-void Actor_DoCombatSpellApply(Actor* self, MagicItem& spell, TESObjectREFR* target)
+void Actor::DoCombatSpellApply(MagicItem& spell, TESObjectREFR* target)
 {
     bool isDisease = spell.GetType() == 1;
     bool apply = true;
@@ -5023,9 +5022,9 @@ void Actor_DoCombatSpellApply(Actor* self, MagicItem& spell, TESObjectREFR* targ
             p.pSuccessCallback = (void*)CombatSpellApplySuccessCallback;
         }
     }
-    TESObjectREFR_QuickRelease_MagicUtilities(self, p);
+    TESObjectREFR_QuickRelease_MagicUtilities(this, p);
 }
-}   // namespace ns_Actor_DoCombatSpellApply
+
 
 // @f4 0x140e03f90
 namespace ns_Actor_IsAttackReady {
@@ -5268,7 +5267,6 @@ public:
 };
 
 
-
 // The shared zero point and zero aim angles the game keeps for defaults.
 extern NiPoint2 NiPoint2_ZERO;
 extern NiPoint3 NiPoint3_ZERO;
@@ -5472,7 +5470,6 @@ struct EquippedWeapon {
     unsigned int index;
     EquippedItemData* data;
 };
-
 
 
 struct LocalAIProcess;
@@ -8502,8 +8499,6 @@ public:
 };
 
 
-
-
 extern BGSEquipIndex BGSEquipIndex_INVALID;   // the invalid equip index
 
 // The data kept with an equipped item (its value at 0x38 is the one this lambda compares).  src: offsets used here
@@ -8831,8 +8826,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
-
-
 
 
 extern BGSEquipIndex BGSEquipIndex_INVALID;   // the invalid equip index
@@ -9209,8 +9202,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
-
-
 
 
 extern BGSEquipIndex BGSEquipIndex_INVALID;   // the invalid equip index
@@ -11190,11 +11181,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -12861,8 +12848,6 @@ public:
         return m_bodies[id.m_serialAndIndex];
     }
 };
-
-
 
 
 enum SIT_SLEEP_STATE

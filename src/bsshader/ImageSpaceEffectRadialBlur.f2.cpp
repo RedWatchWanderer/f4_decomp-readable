@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "shared/Viewport.h"
+#include "types/ImageSpaceEffectRadialBlur.h"
 
 // @f4 0x142899fb0
 struct GlobalData
@@ -66,7 +67,7 @@ struct ProjectionCamera {
 };
 extern ProjectionCamera *ImageSpaceEffectRadialBlur_pWorldCamera;
 
-void ImageSpaceEffectRadialBlur_GetBoundParams(const NiBound &sphere, NiPoint2 &result, float &screenRadius) {
+void ImageSpaceEffectRadialBlur::GetBoundParams(const NiBound &sphere, NiPoint2 &result, float &screenRadius) {
     float x = sphere.x, y = sphere.y, z = sphere.z;
     bool behind = false;
     ProjectionMatrix matrix = ImageSpaceEffectRadialBlur_pWorldCamera->getTransform();

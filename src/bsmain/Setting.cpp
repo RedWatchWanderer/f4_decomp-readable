@@ -401,14 +401,13 @@ uint32_t TypedValue::Setting_DataSize() const
 }
 
 // @f4 0x141c92250
-namespace ns_Setting_IsPrefSetting {
-class Setting;
 
-bool Setting_IsPrefSetting(const Setting*)
+
+bool Setting::IsPrefSetting()
 {
     return false;
 }
-}   // namespace ns_Setting_IsPrefSetting
+
 
 // @f4 0x141c92260
 namespace ns_SettingHandlerMap_QSettingEventHandlers {

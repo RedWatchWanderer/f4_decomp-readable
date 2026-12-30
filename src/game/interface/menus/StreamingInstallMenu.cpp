@@ -14,6 +14,7 @@
 #include "shared/MessageData.h"
 #include "types/IUIMessageData.h"
 #include "types/ControlMap.h"
+#include "types/StreamingInstallMenu.h"
 
 // @f4 0x140bc58b0
 namespace ns_StreamingInstallMenu_dtor {
@@ -532,18 +533,18 @@ void CallRequestRefreshInstallProgress(void* target)
 }
 
 // @f4 0x140bc5fb0
-namespace ns_StreamingInstallMenu_OpenStreamingInstallMenu {
+
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 void* InterfaceStrings_QStreamingInstallMenu();
 void UIMessageQueue_AddMessage(void*, void*, int);
 
-void StreamingInstallMenu_OpenStreamingInstallMenu()
+void StreamingInstallMenu::OpenStreamingInstallMenu()
 {
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(value, InterfaceStrings_QStreamingInstallMenu(), 1);
 }
-}   // namespace ns_StreamingInstallMenu_OpenStreamingInstallMenu
+
 
 // @f4 0x140bc5fe0
 namespace ns_StreamingInstallMenu_OnThreadVideoLoaded {

@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "shared/Form.h"
 #include "types/SubtitleInfo.h"
+#include "types/SubtitleManager.h"
 
 // @f4 0x1412b2ed0
 namespace ns_SubtitleManager_lambda_3917b636_operator_call {
@@ -131,32 +132,32 @@ uint32_t SubtitleManager_GetDialogueSubtitlesEnabled()
 }
 
 // @f4 0x1412b3480
-namespace ns_SubtitleManager_SetGeneralSubtitlesEnabled {
+
 extern char bGeneralSubtitles_G;
 extern uint8_t bGeneralSubtitles_G_uValue_str;
 void SettingHandlerMap_SettingUpdated(void *object);
 
-void SubtitleManager_SetGeneralSubtitlesEnabled(void *, bool value) {
+void SubtitleManager::SetGeneralSubtitlesEnabled(bool value) {
   void *global = &bGeneralSubtitles_G;
   bGeneralSubtitles_G_uValue_str = value;
   SettingHandlerMap_SettingUpdated(global);
 }
-}   // namespace ns_SubtitleManager_SetGeneralSubtitlesEnabled
+
 
 // @f4 0x1412b34a0
-namespace ns_SubtitleManager_SetDialogueSubtitlesEnabled {
-class SubtitleManager;
+
+
 void SettingHandlerMap_SettingUpdated(char*);
 extern char bDialogueSubtitles_G[];
 extern uint8_t bDialogueSubtitles_G_uValue_str;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void SubtitleManager_SetDialogueSubtitlesEnabled(SubtitleManager* self, bool abFlag)
+void SubtitleManager::SetDialogueSubtitlesEnabled(bool abFlag)
 {
     bDialogueSubtitles_G_uValue_str = abFlag;
     SettingHandlerMap_SettingUpdated(bDialogueSubtitles_G);
 }
-}   // namespace ns_SubtitleManager_SetDialogueSubtitlesEnabled
+
 
 // @f4 0x1412b3900
 namespace ns_SubtitleManager_lambda_e9c973e3_operator_call {

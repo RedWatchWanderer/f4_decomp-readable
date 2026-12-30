@@ -1797,8 +1797,6 @@ ObjectRefHandle Actor::Actor_GetRiderHandle()
 namespace ns_Actor_GetMount {
 
 
-
-
 class ExtraDataList {
 public:
     bool HasType(unsigned char aeType) const {
@@ -1835,8 +1833,6 @@ public:
 
     T* pObject;
 };
-
-
 
 
 class RefrInteraction;
@@ -2298,7 +2294,7 @@ bool Actor::Dismount(INTERACTION_EXIT aeExitType)
 }   // namespace ns_Actor_Dismount
 
 // @f4 0x140e0f810
-namespace ns_Actor_GetControllingActor_NiPointer {
+
 // Game/Actor.cpp
 
 class RefrInteraction;
@@ -2345,18 +2341,18 @@ namespace TESObjectREFR_GetInteraction
 
 // src: PC_PDB_2019 0x140e0f810
 // Actor::GetControllingActor
-bool Actor_GetControllingActor_NiPointer(Actor* apThis, NiPointer<Actor>& arspActor)
+bool Actor::GetControllingActor(NiPointer<Actor>& arspActor)
 {
     BSTSmartPointerRefrInteraction spInteraction;
-    if (!TESObjectREFR_GetInteraction::QGetInteraction(apThis, spInteraction))
-        arspActor = apThis;
+    if (!TESObjectREFR_GetInteraction::QGetInteraction(this, spInteraction))
+        arspActor = this;
     else if (!spInteraction || spInteraction->QInteractionKind() == 1)
-        arspActor = apThis;
+        arspActor = this;
     else
         spInteraction->GetTargetAsActor(arspActor);
     return arspActor != 0;
 }
-}   // namespace ns_Actor_GetControllingActor_NiPointer
+
 
 // @f4 0x140e0faa0
 namespace ns_Actor_HandleFailedInteractionPackage {

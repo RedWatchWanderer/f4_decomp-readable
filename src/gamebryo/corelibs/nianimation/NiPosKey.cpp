@@ -7,7 +7,7 @@
 #include "types/NiPosKey.h"
 
 // @f4 0x141c2e480
-namespace ns_NiPosKey_RegisterLoader {
+
 typedef void (*Handler_141c2e480)();
 
 extern uint8_t bRegistered_NiPosKey;
@@ -38,7 +38,7 @@ extern uint8_t NiPosKey_InterpolateD2[];
 extern uint8_t NiPosKey_FillDerivedVals_address[];
 
 // Fills the dispatch tables once; returns 1 when this call did the setup.
-int NiPosKey_RegisterLoader()
+int NiPosKey::RegisterLoader()
 {
     if (bRegistered_NiPosKey)
         return 0;
@@ -58,7 +58,7 @@ int NiPosKey_RegisterLoader()
     NiAnimationKey_ms_fillderived_6 = NiPosKey_FillDerivedVals_address;
     return 1;
 }
-}   // namespace ns_NiPosKey_RegisterLoader
+
 
 // @f4 0x141c2e550
 namespace ns_NiPosKey_RegisterSupportedFunctions {

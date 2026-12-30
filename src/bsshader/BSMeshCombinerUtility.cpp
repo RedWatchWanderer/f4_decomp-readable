@@ -10,9 +10,10 @@
 #include "types/MemoryManager.h"
 #include "shared/BSEventFlag.h"
 #include "types/BSComputeShader.h"
+#include "types/BSMeshCombinerUtility.h"
 
 // @f4 0x14285a090
-namespace ns_BSMeshCombinerUtility_TryScrapAlloc {
+
 void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
@@ -22,7 +23,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Allocates sixteen-byte aligned memory: small sizes come from the pool's allocator, large ones directly from the pool.
-void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t size)
+void*BSMeshCombinerUtility::TryScrapAlloc(uint32_t size)
 {
     if (size < 0x100000) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -35,7 +36,7 @@ void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t size)
     }
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 16, true);
 }
-}   // namespace ns_BSMeshCombinerUtility_TryScrapAlloc
+
 
 // @f4 0x14285a120
 namespace ns_BSMeshCombinerUtility_TryScrapFree {
