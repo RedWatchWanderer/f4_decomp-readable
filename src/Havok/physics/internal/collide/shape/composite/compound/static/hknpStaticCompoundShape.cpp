@@ -809,7 +809,7 @@ namespace hkcdGsk {
         uint8_t m_vertexIds[4];
         uint8_t m_dimAb;
 
-        __forceinline void initEmpty()
+        __forceinline void init()
         {
             *reinterpret_cast<uint32_t*>(m_vertexIds) = 0;
             m_dimAb = 0x41;
@@ -855,7 +855,7 @@ static __forceinline const hkcdVertex* AllocScaledVerts(const hknpShapeQueryInfo
     return scaled;
 }
 
-static __forceinline void FreeScaledVerts(const hkcdVertex* verts, int numVerts)
+static __forceinline void hkDeallocateStack(const hkcdVertex* verts, int numVerts)
 {
     int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -871,7 +871,7 @@ extern "C" const float real_3fb33333;
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
 
-static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
+static __forceinline void dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
                                     const hkVector4f& a2, const hkVector4f& b2, hkVector4f& dotsOut)
 {
     hkVector4f c0; c0.setMul(a0, b0);
@@ -945,7 +945,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         hkVector4f c2; c2.setCross(e2, d2);
 
         hkVector4f dots;
-        Dot3_3vs3(c0, n, c1, n, c2, n, dots);
+        dot3_3vs3(c0, n, c1, n, c2, n, dots);
 
         hkVector4f closest;
         if (lo.less(dots).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
@@ -954,8 +954,8 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
             hkSimdFloat32 t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(nd, nn);
             closest.setSubMul(p, n, t);
         } else {
-            hkVector4f lens; Dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
-            hkVector4f proj; Dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
+            hkVector4f lens; dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
+            hkVector4f proj; dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
             hkVector4f t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(proj, lens);
             t.setClamped(t, lo, hi);
 
@@ -1001,7 +1001,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
-        cache.initEmpty();
+        cache.init();
         input.m_aTb = queryToTarget;
         hkcdGsk::GetClosestPointOutput output;
         int status = hkcdGsk::getClosestPoint(vertsB, numB, vertsA, numA, input, &cache, output);
@@ -1017,10 +1017,10 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
     }
 
     if (targetShapeInfo.m_shapeIsScaled) {
-        FreeScaledVerts(vertsB, numB);
+        hkDeallocateStack(vertsB, numB);
     }
     if (queryShapeInfo.m_shapeIsScaled) {
-        FreeScaledVerts(vertsA, numA);
+        hkDeallocateStack(vertsA, numA);
     }
 
     if (hit) {
@@ -1061,7 +1061,7 @@ extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
-    void Append(int index, int numBits)
+    void appendSubKey(int index, int numBits)
     {
         int newSize = size + numBits;
         key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
@@ -1133,7 +1133,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpStaticCompoundShape(Walker* que
         queryTriangleShape->filterInfo = targetShape->filterInfo;
 
         hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
-        triangleShapeInfo.path.Append(i, queryEms->keyBits);
+        triangleShapeInfo.path.appendSubKey(i, queryEms->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
         childQuery.shape = queryTriangleShape;
@@ -1170,7 +1170,7 @@ struct hkTransformf {
 };
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
+inline void _mulTransformTransform(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
@@ -1327,7 +1327,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpStaticCompoundShape(hknpCollision
         queryChildToTarget.hkTransformf_setMul(queryToTarget, queryChild.m_transform);
 
         hkTransformf queryChildToWorld;
-        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
+        _mulTransformTransform(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
 
         const hknpShape* childShape = queryChild.m_shape;
         hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
@@ -1673,7 +1673,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -1683,7 +1683,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -1699,7 +1699,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -1712,7 +1712,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -1789,7 +1789,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -1799,7 +1799,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -1815,7 +1815,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -1828,7 +1828,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -1905,7 +1905,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -1915,7 +1915,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -1931,7 +1931,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -1944,7 +1944,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -2021,7 +2021,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -2031,7 +2031,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -2047,7 +2047,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -2060,7 +2060,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -2131,7 +2131,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -2141,7 +2141,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -2157,7 +2157,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -2170,7 +2170,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -2241,7 +2241,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -2251,7 +2251,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -2267,7 +2267,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -2280,7 +2280,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -2351,7 +2351,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -2361,7 +2361,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -2377,7 +2377,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -2390,7 +2390,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -2503,7 +2503,7 @@ struct hkcdTreeQueries
         hkAabb m_smallestNonHitAabb;
 
         template <class NodeContext>
-        __forceinline hkBool32 overlaps(const NodeContext& child)
+        __forceinline hkBool32 processNode(const NodeContext& child)
         {
             const hknpStaticCompoundShapeKeyMask* mask = m_query->m_shapeKeyMask;
             if (mask && !mask->isInstanceEnabled(child.m_nodeIndex))
@@ -2524,8 +2524,8 @@ struct hkcdTreeQueries
             template <class NodeContext>
             static __forceinline int call(Query& q, const NodeContext* c)
             {
-                const hkBool32 first = q.overlaps(c[0]);
-                const hkBool32 second = q.overlaps(c[1]);
+                const hkBool32 first = q.processNode(c[0]);
+                const hkBool32 second = q.processNode(c[1]);
                 return (first ? PROCESS_FIRST : PROCESS_NEITHER) | (second ? PROCESS_SECOND : PROCESS_NEITHER);
             }
         };
@@ -2763,7 +2763,7 @@ struct hkcdTreeQueries
         hkSimdFloat32 m_maxDistanceSquared;
         int m_closerChild;
 
-        __forceinline hkSimdFloat32 distanceSquared(const hkAabb& bounds) const
+        __forceinline hkSimdFloat32 AabbAabbDistanceSquared(const hkAabb& bounds) const
         {
             hkVector4f minimum, maximum, nearest, separation;
             minimum.setSub(bounds.m_min, m_halfExtents);
@@ -2796,8 +2796,8 @@ typename hkcdTreeQueries<Stack, StackSize, Flags>::IfProcessChildrenResult
 hkcdTreeQueries<Stack, StackSize, Flags>::IfProcessChildren<Wrapper, Tree>::call(Wrapper& q,
                                                                              const NodeContext* c)
 {
-    const hkSimdFloat32 firstDistance = q.distanceSquared(c->m_children[0].m_bounds);
-    const hkSimdFloat32 secondDistance = q.distanceSquared(c->m_children[1].m_bounds);
+    const hkSimdFloat32 firstDistance = q.AabbAabbDistanceSquared(c->m_children[0].m_bounds);
+    const hkSimdFloat32 secondDistance = q.AabbAabbDistanceSquared(c->m_children[1].m_bounds);
     const int first = !firstDistance.isGreater(q.m_maxDistanceSquared)
         ? (hknpStaticCompoundShapeKeyMask::isNodeEnabled(q.m_query->getShapeKeyMask(),
                                                         c->m_children[0].m_nodeIndex) ? FIRST : NONE)
@@ -3582,7 +3582,7 @@ struct hknpCompoundShapeInternals
 };
 
 // Private stand-in: the ray-vs-AABB slab test of the AABB cast (entry clamped at 0, exit at the early-out fraction).
-__forceinline bool hkcdIntersectRayAabbStandIn(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
+__forceinline bool hkcdIntersectRayAabb(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
     hkSimdReal& entryOut)
 {
     hkVector4 d[2];
@@ -3687,8 +3687,8 @@ struct hkcdTreeQueries
             aabbs[1].m_max.setAdd(c1.m_aabb.m_max, m_halfExtent);
 
             hkSimdReal entry0, entry1;
-            const int hit0 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c0) ? 1 : 0) : 0;
-            const int hit1 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c1) ? 2 : 0) : 0;
+            const int hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c0) ? 1 : 0) : 0;
+            const int hit1 = hkcdIntersectRayAabb(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c1) ? 2 : 0) : 0;
             const int result = hit0 | hit1;
             if (result == 3)
             {
@@ -4506,7 +4506,7 @@ struct hkcdTreeQueries
         hkSimdFloat32 m_maxDistanceSquared;
         int m_closerChild;
 
-        __forceinline hkSimdFloat32 distanceSquared(const hkAabb& bounds) const
+        __forceinline hkSimdFloat32 AabbAabbDistanceSquared(const hkAabb& bounds) const
         {
             hkVector4f minimum, maximum, nearest, separation;
             minimum.setSub(bounds.m_min, m_halfExtents);
@@ -4542,8 +4542,8 @@ int
 hkcdTreeQueries<Stack, StackSize, Flags>::IfProcessChildren<Wrapper, Tree>::Member::call(Wrapper& q,
                                                                              const NodeContext* children)
 {
-    const hkSimdFloat32 firstDistance = q.distanceSquared(children->m_children[0].m_bounds);
-    const hkSimdFloat32 secondDistance = q.distanceSquared(children->m_children[1].m_bounds);
+    const hkSimdFloat32 firstDistance = q.AabbAabbDistanceSquared(children->m_children[0].m_bounds);
+    const hkSimdFloat32 secondDistance = q.AabbAabbDistanceSquared(children->m_children[1].m_bounds);
     const int first = !firstDistance.isGreater(q.m_maxDistanceSquared)
         ? (hknpStaticCompoundShapeKeyMask::isNodeEnabled(q.m_query->getShapeKeyMask(),
                                                         children->m_children[0].m_nodeIndex) ? FIRST : NONE)
@@ -5815,7 +5815,7 @@ struct hknpShapeQueryInfo {
     hkVector4f m_shapeScale;
     hkVector4f m_shapeScaleOffset;
 
-    __forceinline void getTransformWithScale(const hkTransformf& T, hkTransformf& out) const
+    __forceinline void setTransformWithScale(const hkTransformf& T, hkTransformf& out) const
     {
         __m128 s = m_shapeScale.m_quad;
         __m128 sx = _mm_shuffle_ps(s, s, _MM_SHUFFLE(0, 0, 0, 0));
@@ -5948,7 +5948,7 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::getClosestPoi
                          queryToTarget, queryAndTargetSwapped, collector);
 
     hkTransformf queryToTargetScaled;
-    queryShapeInfo.getTransformWithScale(queryToTarget, queryToTargetScaled);
+    queryShapeInfo.setTransformWithScale(queryToTarget, queryToTargetScaled);
 
     hkAabb queryAabb;
     query.m_shape->calcAabb(queryToTargetScaled, queryAabb);
@@ -6197,7 +6197,7 @@ struct hknpCompoundShapeInternals
 };
 
 // Private stand-in: the ray-vs-AABB slab test of the AABB cast (entry clamped at 0, exit at the early-out fraction).
-__forceinline bool hkcdIntersectRayAabbStandIn(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
+__forceinline bool hkcdIntersectRayAabb(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
     hkSimdReal& entryOut)
 {
     hkVector4 d[2];
@@ -6335,8 +6335,8 @@ int AabbCastWrapperFiltered::processChildren<hknpStaticCompoundShapeTree, hknpSt
     aabbs[1].m_max.setAdd(c1.m_aabb.m_max, m_halfExtent);
 
     hkSimdReal entry0, entry1;
-    const int hit0 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c0) ? 1 : 0) : 0;
-    const int hit1 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c1) ? 2 : 0) : 0;
+    const int hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c0) ? 1 : 0) : 0;
+    const int hit1 = hkcdIntersectRayAabb(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c1) ? 2 : 0) : 0;
     const int result = hit0 | hit1;
     if (result == 3)
     {
@@ -6387,7 +6387,7 @@ struct hknpCompoundShapeInternals
 };
 
 // Private stand-in: the ray-vs-AABB slab test of the AABB cast (entry clamped at 0, exit at the early-out fraction).
-__forceinline bool hkcdIntersectRayAabbStandIn(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
+__forceinline bool hkcdIntersectRayAabb(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
     hkSimdReal& entryOut)
 {
     hkVector4 d[2];
@@ -6515,8 +6515,8 @@ int AabbCastWrapperUnscaled::processChildren<hknpStaticCompoundShapeTree, hknpSt
     aabbs[1].m_max.setAdd(children[1].m_aabb.m_max, m_halfExtent);
 
     hkSimdReal entry0, entry1;
-    const hkBool32 hit0 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
-    const hkBool32 hit1 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1);
+    const hkBool32 hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
+    const hkBool32 hit1 = hkcdIntersectRayAabb(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1);
     const int result = hit0 | (hit1 ? 2 : 0);
     if (result == 3)
     {
@@ -7438,7 +7438,7 @@ public:
     };
 };
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -7550,7 +7550,7 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     const hkVector4f zeroVec = hkVector4f::getConstant<HK_QUADREAL_0>();
     const hkSimdFloat32 zeroFrac = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
@@ -7918,7 +7918,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -7954,11 +7954,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -8103,7 +8103,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -8534,7 +8534,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -8570,11 +8570,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -8719,7 +8719,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -9138,7 +9138,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -9153,7 +9153,7 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
+__forceinline void _setTransformedInversePos(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
     hkVector4f c0 = rotation.getColumn<0>();
@@ -9174,11 +9174,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -9190,7 +9190,7 @@ __forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& loca
     localHalfExtents.setAdd(xExtent, yExtent);
     localHalfExtents.add(zExtent);
     hkVector4f localCenter;
-    hkTransformedInversePosStandIn(localCenter, localToWorld, center);
+    _setTransformedInversePos(localCenter, localToWorld, center);
     aabbOut.m_max.setAdd(localCenter, localHalfExtents);
     localHalfExtents.setNeg<4>(localHalfExtents);
     aabbOut.m_min.setAdd(localHalfExtents, localCenter);
@@ -9323,7 +9323,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -9740,7 +9740,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -9755,7 +9755,7 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
+__forceinline void _setTransformedInversePos(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
     hkVector4f c0 = rotation.getColumn<0>();
@@ -9776,11 +9776,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -9792,7 +9792,7 @@ __forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& loca
     localHalfExtents.setAdd(xExtent, yExtent);
     localHalfExtents.add(zExtent);
     hkVector4f localCenter;
-    hkTransformedInversePosStandIn(localCenter, localToWorld, center);
+    _setTransformedInversePos(localCenter, localToWorld, center);
     aabbOut.m_max.setAdd(localCenter, localHalfExtents);
     localHalfExtents.setNeg<4>(localHalfExtents);
     aabbOut.m_min.setAdd(localHalfExtents, localCenter);
@@ -9924,7 +9924,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -10431,7 +10431,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPo
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -10442,7 +10442,7 @@ __forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, con
     out.getTranslation().add(a.getTranslation());
 }
 
-__forceinline void setMulInverseMulTransform(hkTransformf& out, const hkTransformf& bTa, const hkTransformf& bTc)
+__forceinline void _setMulInverseMul(hkTransformf& out, const hkTransformf& bTa, const hkTransformf& bTc)
 {
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
     const hkVector4f* src = reinterpret_cast<const hkVector4f*>(&bTc);
@@ -10486,15 +10486,15 @@ __forceinline void setMulInverseMulTransform(hkTransformf& out, const hkTransfor
 template <bool USE_MASK>
 struct ClosestMaskHelper {
     template <typename QUERY, typename NODE_CONTEXT>
-    static __forceinline bool allowLeaf(QUERY*, const NODE_CONTEXT&) { return true; }
+    static __forceinline bool filterNode(QUERY*, const NODE_CONTEXT&) { return true; }
     template <typename QUERY>
-    static __forceinline const hknpShapeKeyMask* getChildMask(QUERY*, hkInt32) { return nullptr; }
+    static __forceinline const hknpShapeKeyMask* getInstanceMask(QUERY*, hkInt32) { return nullptr; }
 };
 
 template <>
 struct ClosestMaskHelper<true> {
     template <typename QUERY, typename NODE_CONTEXT>
-    static __forceinline bool allowLeaf(QUERY* q, const NODE_CONTEXT& leaf) {
+    static __forceinline bool filterNode(QUERY* q, const NODE_CONTEXT& leaf) {
         if (q->m_shapeKeyMask != nullptr) {
             const hkInt32 index = leaf.m_index;
             if (((q->m_shapeKeyMask->m_enabledBits[index / 32] >> (index % 32)) & 1) == 0) {
@@ -10504,7 +10504,7 @@ struct ClosestMaskHelper<true> {
         return true;
     }
     template <typename QUERY>
-    static __forceinline const hknpShapeKeyMask* getChildMask(QUERY* q, hkInt32 instanceId) {
+    static __forceinline const hknpShapeKeyMask* getInstanceMask(QUERY* q, hkInt32 instanceId) {
         if (q->m_shapeKeyMask != nullptr) {
             return q->m_shapeKeyMask->m_childMasks[instanceId];
         }
@@ -10553,7 +10553,7 @@ __forceinline void processClosestLeaf(
     const NODE_CONTEXT& leaf,
     hkSimdFloat32& maxDistanceSquaredOut)
 {
-    if (!ClosestMaskHelper<USE_MASK>::allowLeaf(q, leaf)) {
+    if (!ClosestMaskHelper<USE_MASK>::filterNode(q, leaf)) {
         return;
     }
 
@@ -10586,14 +10586,14 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     hknpShapeQueryInfo childInfo;
     childInfo = *q->m_targetShapeInfo;
     childInfo.m_parentShape = q->m_shape;
     childInfo.m_shapeKeyPath = path;
     childInfo.m_shapeToWorld = &childToWorld;
-    childInfo.m_shapeKeyMask = ClosestMaskHelper<USE_MASK>::getChildMask(q, instanceId);
+    childInfo.m_shapeKeyMask = ClosestMaskHelper<USE_MASK>::getInstanceMask(q, instanceId);
 
     const hkUint32 flags = instance.getFlags();
     childInfo.m_convexRadius = childShape->m_convexRadius;
@@ -10617,7 +10617,7 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToQuery;
-    setMulInverseMulTransform(childToQuery, instance.m_transform, q->m_queryToTarget);
+    _setMulInverseMul(childToQuery, instance.m_transform, q->m_queryToTarget);
 
     q->m_queryContext->m_dispatcher->getClosestPoints(
         q->m_queryContext,
@@ -10718,7 +10718,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -11027,7 +11027,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -11084,7 +11084,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -11185,7 +11185,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -11217,7 +11217,7 @@ __forceinline hkBool processRayCastLeafKeepGoing(RAYCAST* rc, const NODE_CONTEXT
             const hknpShape* childShape = instance.m_shape;
             hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
             hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-            path.append(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
+            path.appendSubKey(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
 
             bool allowed = true;
             if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
@@ -11326,7 +11326,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -11635,7 +11635,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -11692,7 +11692,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -11790,7 +11790,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -12237,7 +12237,7 @@ public:
     };
 };
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -12349,7 +12349,7 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     const hkVector4f zeroVec = hkVector4f::getConstant<HK_QUADREAL_0>();
     const hkSimdFloat32 zeroFrac = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
@@ -12830,7 +12830,7 @@ public:
     };
 };
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -12942,7 +12942,7 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     const hkVector4f zeroVec = hkVector4f::getConstant<HK_QUADREAL_0>();
     const hkSimdFloat32 zeroFrac = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
@@ -13281,7 +13281,7 @@ namespace hkAabbUtil
 {
 void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFloat32& extraRadius, hkAabb& aabbOut);
 
-__forceinline void _transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -13401,7 +13401,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkAabbUtil::_transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            hkAabbUtil::transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -13772,7 +13772,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -13808,11 +13808,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -13944,7 +13944,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -14308,7 +14308,7 @@ namespace hkAabbUtil
 {
 void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFloat32& extraRadius, hkAabb& aabbOut);
 
-__forceinline void _transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -14428,7 +14428,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkAabbUtil::_transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            hkAabbUtil::transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -14787,7 +14787,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -14823,11 +14823,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -14958,7 +14958,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -15311,7 +15311,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -15326,7 +15326,7 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
+__forceinline void _setTransformedInversePos(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
     hkVector4f c0 = rotation.getColumn<0>();
@@ -15347,11 +15347,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -15363,7 +15363,7 @@ __forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& loca
     localHalfExtents.setAdd(xExtent, yExtent);
     localHalfExtents.add(zExtent);
     hkVector4f localCenter;
-    hkTransformedInversePosStandIn(localCenter, localToWorld, center);
+    _setTransformedInversePos(localCenter, localToWorld, center);
     aabbOut.m_max.setAdd(localCenter, localHalfExtents);
     localHalfExtents.setNeg<4>(localHalfExtents);
     aabbOut.m_min.setAdd(localHalfExtents, localCenter);
@@ -15464,7 +15464,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -15887,7 +15887,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copy of the prelude's hkMatrix3f::_setTranspose body, used by hkAabbUtil::transformAabbIntoLocalSpace below.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -15902,11 +15902,11 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -16038,7 +16038,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -16420,7 +16420,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -16435,7 +16435,7 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
+__forceinline void _setTransformedInversePos(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
     hkVector4f c0 = rotation.getColumn<0>();
@@ -16456,11 +16456,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -16472,7 +16472,7 @@ __forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& loca
     localHalfExtents.setAdd(xExtent, yExtent);
     localHalfExtents.add(zExtent);
     hkVector4f localCenter;
-    hkTransformedInversePosStandIn(localCenter, localToWorld, center);
+    _setTransformedInversePos(localCenter, localToWorld, center);
     aabbOut.m_max.setAdd(localCenter, localHalfExtents);
     localHalfExtents.setNeg<4>(localHalfExtents);
     aabbOut.m_min.setAdd(localHalfExtents, localCenter);
@@ -16573,7 +16573,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -16983,7 +16983,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copy of the prelude's hkMatrix3f::_setTranspose body, used by hkAabbUtil::transformAabbIntoLocalSpace below.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -16998,11 +16998,11 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -17134,7 +17134,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -17327,7 +17327,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
@@ -17649,7 +17649,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPo
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -17660,7 +17660,7 @@ __forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, con
     out.getTranslation().add(a.getTranslation());
 }
 
-__forceinline void setMulInverseMulTransform(hkTransformf& out, const hkTransformf& bTa, const hkTransformf& bTc)
+__forceinline void _setMulInverseMul(hkTransformf& out, const hkTransformf& bTa, const hkTransformf& bTc)
 {
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
     const hkVector4f* src = reinterpret_cast<const hkVector4f*>(&bTc);
@@ -17704,15 +17704,15 @@ __forceinline void setMulInverseMulTransform(hkTransformf& out, const hkTransfor
 template <bool USE_MASK>
 struct ClosestMaskHelper {
     template <typename QUERY, typename NODE_CONTEXT>
-    static __forceinline bool allowLeaf(QUERY*, const NODE_CONTEXT&) { return true; }
+    static __forceinline bool filterNode(QUERY*, const NODE_CONTEXT&) { return true; }
     template <typename QUERY>
-    static __forceinline const hknpShapeKeyMask* getChildMask(QUERY*, hkInt32) { return nullptr; }
+    static __forceinline const hknpShapeKeyMask* getInstanceMask(QUERY*, hkInt32) { return nullptr; }
 };
 
 template <>
 struct ClosestMaskHelper<true> {
     template <typename QUERY, typename NODE_CONTEXT>
-    static __forceinline bool allowLeaf(QUERY* q, const NODE_CONTEXT& leaf) {
+    static __forceinline bool filterNode(QUERY* q, const NODE_CONTEXT& leaf) {
         if (q->m_shapeKeyMask != nullptr) {
             const hkInt32 index = leaf.m_index;
             if (((q->m_shapeKeyMask->m_enabledBits[index / 32] >> (index % 32)) & 1) == 0) {
@@ -17722,7 +17722,7 @@ struct ClosestMaskHelper<true> {
         return true;
     }
     template <typename QUERY>
-    static __forceinline const hknpShapeKeyMask* getChildMask(QUERY* q, hkInt32 instanceId) {
+    static __forceinline const hknpShapeKeyMask* getInstanceMask(QUERY* q, hkInt32 instanceId) {
         if (q->m_shapeKeyMask != nullptr) {
             return q->m_shapeKeyMask->m_childMasks[instanceId];
         }
@@ -17771,7 +17771,7 @@ __forceinline void processClosestLeaf(
     const NODE_CONTEXT& leaf,
     hkSimdFloat32& maxDistanceSquaredOut)
 {
-    if (!ClosestMaskHelper<USE_MASK>::allowLeaf(q, leaf)) {
+    if (!ClosestMaskHelper<USE_MASK>::filterNode(q, leaf)) {
         return;
     }
 
@@ -17785,7 +17785,7 @@ __forceinline void processClosestLeaf(
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *q->m_targetShapeFilterData;
     hknpShapeKeyPath path = q->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), q->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), q->m_shape->m_numShapeKeyBits);
 
     if (q->m_queryContext->m_shapeTagCodec != nullptr) {
         q->m_targetShapeTagCodec->decode(
@@ -17804,14 +17804,14 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     hknpShapeQueryInfo childInfo;
     childInfo = *q->m_targetShapeInfo;
     childInfo.m_parentShape = q->m_shape;
     childInfo.m_shapeKeyPath = path;
     childInfo.m_shapeToWorld = &childToWorld;
-    childInfo.m_shapeKeyMask = ClosestMaskHelper<USE_MASK>::getChildMask(q, instanceId);
+    childInfo.m_shapeKeyMask = ClosestMaskHelper<USE_MASK>::getInstanceMask(q, instanceId);
 
     const hkUint32 flags = instance.getFlags();
     childInfo.m_convexRadius = childShape->m_convexRadius;
@@ -17835,7 +17835,7 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToQuery;
-    setMulInverseMulTransform(childToQuery, instance.m_transform, q->m_queryToTarget);
+    _setMulInverseMul(childToQuery, instance.m_transform, q->m_queryToTarget);
 
     q->m_queryContext->m_dispatcher->getClosestPoints(
         q->m_queryContext,
@@ -17920,7 +17920,7 @@ struct hknpShapeKeyPath {
         m_key = 0xffffffffu;
     }
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
@@ -18242,7 +18242,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPo
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -18378,7 +18378,7 @@ __forceinline void processClosestLeaf(
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *q->m_targetShapeFilterData;
     hknpShapeKeyPath path = q->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), q->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), q->m_shape->m_numShapeKeyBits);
 
     if (q->m_queryContext->m_shapeTagCodec != nullptr) {
         q->m_targetShapeTagCodec->decode(
@@ -18397,7 +18397,7 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     hknpShapeQueryInfo childInfo;
     childInfo = *q->m_targetShapeInfo;
@@ -18834,7 +18834,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPo
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -18889,15 +18889,15 @@ __forceinline void setMulInverseMulTransform(hkTransformf& out, const hkTransfor
 template <bool USE_MASK>
 struct ClosestMaskHelper {
     template <typename QUERY, typename NODE_CONTEXT>
-    static __forceinline bool allowLeaf(QUERY*, const NODE_CONTEXT&) { return true; }
+    static __forceinline bool filterNode(QUERY*, const NODE_CONTEXT&) { return true; }
     template <typename QUERY>
-    static __forceinline const hknpShapeKeyMask* getChildMask(QUERY*, hkInt32) { return nullptr; }
+    static __forceinline const hknpShapeKeyMask* getInstanceMask(QUERY*, hkInt32) { return nullptr; }
 };
 
 template <>
 struct ClosestMaskHelper<true> {
     template <typename QUERY, typename NODE_CONTEXT>
-    static __forceinline bool allowLeaf(QUERY* q, const NODE_CONTEXT& leaf) {
+    static __forceinline bool filterNode(QUERY* q, const NODE_CONTEXT& leaf) {
         if (q->m_shapeKeyMask != nullptr) {
             const hkInt32 index = leaf.m_index;
             if (((q->m_shapeKeyMask->m_enabledBits[index / 32] >> (index % 32)) & 1) == 0) {
@@ -18907,7 +18907,7 @@ struct ClosestMaskHelper<true> {
         return true;
     }
     template <typename QUERY>
-    static __forceinline const hknpShapeKeyMask* getChildMask(QUERY* q, hkInt32 instanceId) {
+    static __forceinline const hknpShapeKeyMask* getInstanceMask(QUERY* q, hkInt32 instanceId) {
         if (q->m_shapeKeyMask != nullptr) {
             return q->m_shapeKeyMask->m_childMasks[instanceId];
         }
@@ -18956,7 +18956,7 @@ __forceinline void processClosestLeaf(
     const NODE_CONTEXT& leaf,
     hkSimdFloat32& maxDistanceSquaredOut)
 {
-    if (!ClosestMaskHelper<USE_MASK>::allowLeaf(q, leaf)) {
+    if (!ClosestMaskHelper<USE_MASK>::filterNode(q, leaf)) {
         return;
     }
 
@@ -18989,14 +18989,14 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     hknpShapeQueryInfo childInfo;
     childInfo = *q->m_targetShapeInfo;
     childInfo.m_parentShape = q->m_shape;
     childInfo.m_shapeKeyPath = path;
     childInfo.m_shapeToWorld = &childToWorld;
-    childInfo.m_shapeKeyMask = ClosestMaskHelper<USE_MASK>::getChildMask(q, instanceId);
+    childInfo.m_shapeKeyMask = ClosestMaskHelper<USE_MASK>::getInstanceMask(q, instanceId);
 
     const hkUint32 flags = instance.getFlags();
     childInfo.m_convexRadius = childShape->m_convexRadius;
@@ -19429,7 +19429,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPo
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -19584,7 +19584,7 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     hknpShapeQueryInfo childInfo;
     childInfo = *q->m_targetShapeInfo;
@@ -19717,7 +19717,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
@@ -20026,7 +20026,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -20083,7 +20083,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -20184,7 +20184,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -20216,7 +20216,7 @@ __forceinline hkBool processRayCastLeafKeepGoing(RAYCAST* rc, const NODE_CONTEXT
             const hknpShape* childShape = instance.m_shape;
             hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
             hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-            path.append(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
+            path.appendSubKey(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
 
             bool allowed = true;
             if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
@@ -20323,7 +20323,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -20632,7 +20632,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -20689,7 +20689,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -20787,7 +20787,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -20898,7 +20898,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
@@ -21153,7 +21153,7 @@ public:
 typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::RayCast<1> StaticRayCast;
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -21208,7 +21208,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -21288,7 +21288,7 @@ __forceinline void processRayCastLeaf(StaticRayCast* rc, const StaticNodeContext
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -21397,7 +21397,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -21706,7 +21706,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -21763,7 +21763,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -21861,7 +21861,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -22299,7 +22299,7 @@ public:
     };
 };
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -22411,7 +22411,7 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     const hkVector4f zeroVec = hkVector4f::getConstant<HK_QUADREAL_0>();
     const hkSimdFloat32 zeroFrac = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
@@ -22893,7 +22893,7 @@ public:
     };
 };
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     hkVector4UtilImpl<hkFloat32>::rotatePoints(a.getRotation(), &b.getColumn(0), 4, &out.getColumn(0));
     out.getTranslation().add(a.getTranslation());
@@ -23034,7 +23034,7 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     const hkVector4f zeroVec = hkVector4f::getConstant<HK_QUADREAL_0>();
     const hkSimdFloat32 zeroFrac = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
@@ -23205,7 +23205,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -23514,7 +23514,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -23571,7 +23571,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -23669,7 +23669,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -23788,7 +23788,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -24097,7 +24097,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -24154,7 +24154,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -24252,7 +24252,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -24697,7 +24697,7 @@ public:
     };
 };
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -24795,7 +24795,7 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     const hkVector4f zeroVec = hkVector4f::getConstant<HK_QUADREAL_0>();
     const hkSimdFloat32 zeroFrac = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
@@ -25293,7 +25293,7 @@ public:
     };
 };
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -25392,7 +25392,7 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     const hkVector4f zeroVec = hkVector4f::getConstant<HK_QUADREAL_0>();
     const hkSimdFloat32 zeroFrac = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
@@ -25725,7 +25725,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -25763,11 +25763,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -25897,7 +25897,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -26337,7 +26337,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -26373,11 +26373,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -26525,7 +26525,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -26923,7 +26923,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -26961,11 +26961,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -27094,7 +27094,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -27523,7 +27523,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -27559,11 +27559,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -27711,7 +27711,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -28097,7 +28097,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -28135,11 +28135,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -28268,7 +28268,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -28693,7 +28693,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -28729,11 +28729,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -28881,7 +28881,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -29264,7 +29264,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -29302,11 +29302,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -29435,7 +29435,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -29849,7 +29849,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -29864,7 +29864,7 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
+__forceinline void _setTransformedInversePos(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
     hkVector4f c0 = rotation.getColumn<0>();
@@ -29885,11 +29885,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -29901,7 +29901,7 @@ __forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& loca
     localHalfExtents.setAdd(xExtent, yExtent);
     localHalfExtents.add(zExtent);
     hkVector4f localCenter;
-    hkTransformedInversePosStandIn(localCenter, localToWorld, center);
+    _setTransformedInversePos(localCenter, localToWorld, center);
     aabbOut.m_max.setAdd(localCenter, localHalfExtents);
     localHalfExtents.setNeg<4>(localHalfExtents);
     aabbOut.m_min.setAdd(localHalfExtents, localCenter);
@@ -30036,7 +30036,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -30554,7 +30554,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPo
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -30609,15 +30609,15 @@ __forceinline void setMulInverseMulTransform(hkTransformf& out, const hkTransfor
 template <bool USE_MASK>
 struct ClosestMaskHelper {
     template <typename QUERY, typename NODE_CONTEXT>
-    static __forceinline bool allowLeaf(QUERY*, const NODE_CONTEXT&) { return true; }
+    static __forceinline bool filterNode(QUERY*, const NODE_CONTEXT&) { return true; }
     template <typename QUERY>
-    static __forceinline const hknpShapeKeyMask* getChildMask(QUERY*, hkInt32) { return nullptr; }
+    static __forceinline const hknpShapeKeyMask* getInstanceMask(QUERY*, hkInt32) { return nullptr; }
 };
 
 template <>
 struct ClosestMaskHelper<true> {
     template <typename QUERY, typename NODE_CONTEXT>
-    static __forceinline bool allowLeaf(QUERY* q, const NODE_CONTEXT& leaf) {
+    static __forceinline bool filterNode(QUERY* q, const NODE_CONTEXT& leaf) {
         if (q->m_shapeKeyMask != nullptr) {
             const hkInt32 index = leaf.m_index;
             if (((q->m_shapeKeyMask->m_enabledBits[index / 32] >> (index % 32)) & 1) == 0) {
@@ -30627,7 +30627,7 @@ struct ClosestMaskHelper<true> {
         return true;
     }
     template <typename QUERY>
-    static __forceinline const hknpShapeKeyMask* getChildMask(QUERY* q, hkInt32 instanceId) {
+    static __forceinline const hknpShapeKeyMask* getInstanceMask(QUERY* q, hkInt32 instanceId) {
         if (q->m_shapeKeyMask != nullptr) {
             return q->m_shapeKeyMask->m_childMasks[instanceId];
         }
@@ -30676,7 +30676,7 @@ __forceinline void processClosestLeaf(
     const NODE_CONTEXT& leaf,
     hkSimdFloat32& maxDistanceSquaredOut)
 {
-    if (!ClosestMaskHelper<USE_MASK>::allowLeaf(q, leaf)) {
+    if (!ClosestMaskHelper<USE_MASK>::filterNode(q, leaf)) {
         return;
     }
 
@@ -30709,14 +30709,14 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     hknpShapeQueryInfo childInfo;
     childInfo = *q->m_targetShapeInfo;
     childInfo.m_parentShape = q->m_shape;
     childInfo.m_shapeKeyPath = path;
     childInfo.m_shapeToWorld = &childToWorld;
-    childInfo.m_shapeKeyMask = ClosestMaskHelper<USE_MASK>::getChildMask(q, instanceId);
+    childInfo.m_shapeKeyMask = ClosestMaskHelper<USE_MASK>::getInstanceMask(q, instanceId);
 
     const hkUint32 flags = instance.getFlags();
     childInfo.m_convexRadius = childShape->m_convexRadius;
@@ -31153,7 +31153,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPo
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -31308,7 +31308,7 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     hknpShapeQueryInfo childInfo;
     childInfo = *q->m_targetShapeInfo;
@@ -31445,7 +31445,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, hkUint8 numBits) {
+    __forceinline void appendSubKey(hkUint32 key, hkUint8 numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -31754,7 +31754,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -31811,7 +31811,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -31912,7 +31912,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -31944,7 +31944,7 @@ __forceinline hkBool processRayCastLeafKeepGoing(RAYCAST* rc, const NODE_CONTEXT
             const hknpShape* childShape = instance.m_shape;
             hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
             hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-            path.append(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
+            path.appendSubKey(static_cast<hkUint32>(instanceId), compound->m_numShapeKeyBits);
 
             bool allowed = true;
             if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
@@ -32058,7 +32058,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, hkUint8 numBits) {
+    __forceinline void appendSubKey(hkUint32 key, hkUint8 numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -32367,7 +32367,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -32424,7 +32424,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -32522,7 +32522,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -32648,7 +32648,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, hkUint8 numBits) {
+    __forceinline void appendSubKey(hkUint32 key, hkUint8 numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -32957,7 +32957,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -33014,7 +33014,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -33112,7 +33112,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -33456,7 +33456,7 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -33575,7 +33575,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -34817,7 +34817,7 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -34936,7 +34936,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -35365,7 +35365,7 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -35501,7 +35501,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -36293,7 +36293,7 @@ struct hknpShapeInstance {
   unsigned short m_shapeTag, m_destructionTag;
   unsigned char m_padding[30];
 
-  __forceinline void getTransformToWorld(const hkTransformf &parentToWorld,
+  __forceinline void _mulTransformTransform(const hkTransformf &parentToWorld,
                                          hkTransformf &childToWorld) const {
     const hkRotationf rotation = parentToWorld.getRotation();
     for (int i = 3; i >= 0; --i)
@@ -36432,7 +36432,7 @@ public:
       }
 
       hkTransformf childToWorld;
-      instance.getTransformToWorld(*m_targetShapeInfo->m_shapeToWorld, childToWorld);
+      instance._mulTransformTransform(*m_targetShapeInfo->m_shapeToWorld, childToWorld);
       hknpShapeCastQuery childQuery = *m_query;
       hkVector4f direction;
       direction._setRotatedInverseDir(instance.getTransform().getRotation(),
@@ -37795,7 +37795,7 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -38084,7 +38084,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -39580,7 +39580,7 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -39869,7 +39869,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -41369,7 +41369,7 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -41658,7 +41658,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -42578,7 +42578,7 @@ struct hkcdTreeQueries {
       }
     }
     template <typename NODE_CONTEXT>
-    __forceinline hkUint32 processChildren(const NODE_CONTEXT *children) const {
+    __forceinline hkUint32 call(const NODE_CONTEXT *children) const {
       return (processNode(children[0]) ? 1 : 0) |
              (processNode(children[1]) ? 2 : 0);
     }
@@ -42603,7 +42603,7 @@ void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(
         if (tree.isInternal(context)) {
           typename TREE::NodeContext children[2];
           tree.fetchChildren(context, children);
-          const hkUint32 mask = query.processChildren(children);
+          const hkUint32 mask = query.call(children);
           if (mask) {
             switch (mask) {
             case 1:
@@ -43807,7 +43807,7 @@ __forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
     out.setColumn<2>(c2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -44096,7 +44096,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -45725,7 +45725,7 @@ public:
 
 // Q14: hkTransformf::_setMul is not in the kit. Same column loop as the kit's _setMulInverseMul; the rotation is read
 // once before the loop (the game loads aTb's three columns ahead of the loop and its translation after it).
-__forceinline void hkTransformSetMulStandIn(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const hkRotationf aRb = aTb.getRotation();
     int i = 3;
@@ -45784,7 +45784,7 @@ struct hknpCompoundShapeInternals
         }
 
         template <typename NODE_CONTEXT>
-        __forceinline void processLeaf(const NODE_CONTEXT& leaf, const hkAabb& aabb, hkSimdReal& distanceSquared)
+        __forceinline void processLeaf(const NODE_CONTEXT& leaf, const hkAabb& aabb, hkSimdReal& AabbAabbDistanceSquared)
         {
             if (!isNodeEnabled(leaf))
             {
@@ -45832,7 +45832,7 @@ struct hknpCompoundShapeInternals
             }
 
             hkTransformf childToWorld;
-            hkTransformSetMulStandIn(childToWorld, *m_targetShapeInfo->m_shapeToWorld, instance.getTransform());
+            _mulTransformTransform(childToWorld, *m_targetShapeInfo->m_shapeToWorld, instance.getTransform());
 
             hknpShapeQueryInfo childInfo(*m_targetShapeInfo);
             childInfo.m_parentShape = m_shape;
@@ -45863,7 +45863,7 @@ struct hknpCompoundShapeInternals
                 childInfo, queryToChild, m_queryAndTargetSwapped, m_collector);
 
             hkSimdReal distance; distance.setMax(hkSimdReal::getConstant<HK_QUADREAL_0>(), m_collector->getEarlyOutHitFraction());
-            distanceSquared.setMul(distance, distance);
+            AabbAabbDistanceSquared.setMul(distance, distance);
             }
         }
 
@@ -45924,7 +45924,7 @@ struct hkcdTreeQueries
     struct ClosestFromAabbWrapper : public BaseWrapper<QUERY>
     {
         template <typename NODE_CONTEXT>
-        __forceinline hkSimdReal distanceSquared(const NODE_CONTEXT& context) const
+        __forceinline hkSimdReal AabbAabbDistanceSquared(const NODE_CONTEXT& context) const
         {
             hkVector4 emin; emin.setSub(context.m_aabb.m_min, m_extents);
             hkVector4 emax; emax.setAdd(context.m_aabb.m_max, m_extents);
@@ -45940,14 +45940,14 @@ struct hkcdTreeQueries
             {
                 return 0;
             }
-            return distanceSquared(context).isLessEqual(m_distanceSquared);
+            return AabbAabbDistanceSquared(context).isLessEqual(m_distanceSquared);
         }
 
         template <typename TREE, typename NODE_CONTEXT>
         __forceinline int processChildren(const NODE_CONTEXT* children)
         {
-            const hkSimdReal d0 = distanceSquared(children[0]);
-            const hkSimdReal d1 = distanceSquared(children[1]);
+            const hkSimdReal d0 = AabbAabbDistanceSquared(children[0]);
+            const hkSimdReal d1 = AabbAabbDistanceSquared(children[1]);
             const int mask = ((d0.isLessEqual(m_distanceSquared) && this->m_query->isNodeEnabled(children[0])) ? 1 : 0) |
                 ((d1.isLessEqual(m_distanceSquared) && this->m_query->isNodeEnabled(children[1])) ? 2 : 0);
             if (mask == 3)
@@ -46598,7 +46598,7 @@ public:
 };
 
 // hkcdRay::setOriginDirection: direction.w holds the fraction; invDirection.w the direction sign mask.
-__forceinline void hkcdRaySetOriginDirection(hkcdRay& ray, hkVector4Parameter origin, hkVector4Parameter direction, hkSimdRealParameter fraction)
+__forceinline void setOriginDirection(hkcdRay& ray, hkVector4Parameter origin, hkVector4Parameter direction, hkSimdRealParameter fraction)
 {
     hkVector4 dir; dir.setXYZ_W(direction, fraction);
     dir.zeroIfTrue(dir.equalZero());
@@ -46610,7 +46610,7 @@ __forceinline void hkcdRaySetOriginDirection(hkcdRay& ray, hkVector4Parameter or
 }
 
 // Private copy of hkTransformf::setMul (out of line at 0x141507a10).
-__forceinline void hkTransformSetMulStandIn(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const hkRotationf rot = aTb.getRotation();
     for (int i = 3; i >= 0; i--)
@@ -46762,7 +46762,7 @@ struct hknpCompoundShapeInternals
                 hkVector4 invScale; invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
 
                 hkTransform instanceToWorld;
-                hkTransformSetMulStandIn(instanceToWorld, *m_targetShapeInfo->m_shapeToWorld, instance.getTransform());
+                _mulTransformTransform(instanceToWorld, *m_targetShapeInfo->m_shapeToWorld, instance.getTransform());
 
                 hknpRayCastQuery localQuery = *m_query;
                 {
@@ -46770,7 +46770,7 @@ struct hknpCompoundShapeInternals
                     origin.mul(invScale);
                     hkVector4 direction; direction._setRotatedInverseDir(instance.getTransform().getRotation(), m_query->m_ray.m_direction);
                     direction.mul(invScale);
-                    hkcdRaySetOriginDirection(localQuery.m_ray, origin, direction, m_collector->m_earlyOutHitFraction);
+                    setOriginDirection(localQuery.m_ray, origin, direction, m_collector->m_earlyOutHitFraction);
                 }
 
                 hkTransform identity; identity = hkTransform::getIdentity();
@@ -47579,7 +47579,7 @@ public:
 };
 
 // hkcdRay::setOriginDirection: direction.w holds the fraction; invDirection.w the direction sign mask.
-__forceinline void hkcdRaySetOriginDirection(hkcdRay& ray, hkVector4Parameter origin, hkVector4Parameter direction, hkSimdRealParameter fraction)
+__forceinline void setOriginDirection(hkcdRay& ray, hkVector4Parameter origin, hkVector4Parameter direction, hkSimdRealParameter fraction)
 {
     hkVector4 dir; dir.setXYZ_W(direction, fraction);
     dir.zeroIfTrue(dir.equalZero());
@@ -47591,7 +47591,7 @@ __forceinline void hkcdRaySetOriginDirection(hkcdRay& ray, hkVector4Parameter or
 }
 
 // Private copy of hkTransformf::setMul (out of line at 0x141507a10).
-__forceinline void hkTransformSetMulStandIn(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const hkRotationf rot = aTb.getRotation();
     for (int i = 3; i >= 0; i--)
@@ -47744,7 +47744,7 @@ struct hknpCompoundShapeInternals
                 hkVector4 invScale; invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
 
                 hkTransform instanceToWorld;
-                hkTransformSetMulStandIn(instanceToWorld, *m_targetShapeInfo->m_shapeToWorld, instance.getTransform());
+                _mulTransformTransform(instanceToWorld, *m_targetShapeInfo->m_shapeToWorld, instance.getTransform());
 
                 hknpRayCastQuery localQuery = *m_query;
                 {
@@ -47752,7 +47752,7 @@ struct hknpCompoundShapeInternals
                     origin.mul(invScale);
                     hkVector4 direction; direction._setRotatedInverseDir(instance.getTransform().getRotation(), m_query->m_ray.m_direction);
                     direction.mul(invScale);
-                    hkcdRaySetOriginDirection(localQuery.m_ray, origin, direction, m_collector->m_earlyOutHitFraction);
+                    setOriginDirection(localQuery.m_ray, origin, direction, m_collector->m_earlyOutHitFraction);
                 }
 
                 hkTransform identity; identity = hkTransform::getIdentity();
@@ -48531,7 +48531,7 @@ public:
 };
 
 // hkcdRay::setOriginDirection: direction.w holds the fraction; invDirection.w the direction sign mask.
-__forceinline void hkcdRaySetOriginDirection(hkcdRay& ray, hkVector4Parameter origin, hkVector4Parameter direction, hkSimdRealParameter fraction)
+__forceinline void setOriginDirection(hkcdRay& ray, hkVector4Parameter origin, hkVector4Parameter direction, hkSimdRealParameter fraction)
 {
     hkVector4 dir; dir.setXYZ_W(direction, fraction);
     dir.zeroIfTrue(dir.equalZero());
@@ -48543,7 +48543,7 @@ __forceinline void hkcdRaySetOriginDirection(hkcdRay& ray, hkVector4Parameter or
 }
 
 // Private copy of hkTransformf::setMul (out of line at 0x141507a10).
-__forceinline void hkTransformSetMulStandIn(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const hkRotationf rot = aTb.getRotation();
     for (int i = 3; i >= 0; i--)
@@ -48695,7 +48695,7 @@ struct hknpCompoundShapeInternals
                 hkVector4 invScale; invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
 
                 hkTransform instanceToWorld;
-                hkTransformSetMulStandIn(instanceToWorld, *m_targetShapeInfo->m_shapeToWorld, instance.getTransform());
+                _mulTransformTransform(instanceToWorld, *m_targetShapeInfo->m_shapeToWorld, instance.getTransform());
 
                 hknpRayCastQuery localQuery = *m_query;
                 {
@@ -48703,7 +48703,7 @@ struct hknpCompoundShapeInternals
                     origin.mul(invScale);
                     hkVector4 direction; direction._setRotatedInverseDir(instance.getTransform().getRotation(), m_query->m_ray.m_direction);
                     direction.mul(invScale);
-                    hkcdRaySetOriginDirection(localQuery.m_ray, origin, direction, m_collector->m_earlyOutHitFraction);
+                    setOriginDirection(localQuery.m_ray, origin, direction, m_collector->m_earlyOutHitFraction);
                 }
 
                 hkTransform identity; identity = hkTransform::getIdentity();
@@ -51099,9 +51099,9 @@ void hknpStaticCompoundShapeKeyMask_operator_delete(void* p)
 // @f4 0x141570ac0
 namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign {
 // Reference: saved FNV hkserverprocesshandler.cpp PtrArray::copyFromArray; target uses global allocator and eight-byte elements.
-struct hkMemoryAllocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void _bufFree(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* _bufAlloc(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct Array {unsigned __int64* data;int count,capacity;Array& hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign(const Array&);};
-Array& Array::hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<unsigned __int64>(n);capacity=n;}int n=a.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
+Array& Array::hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc._bufFree(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc._bufAlloc<unsigned __int64>(n);capacity=n;}int n=a.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign
 
 // @f4 0x141570b90
@@ -51425,7 +51425,7 @@ hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapac
 
 // src: Havok (hkArrayUtil::copy)
 template <class T>
-inline void Copy(T* dst, const T* src, int n)
+inline void constructWithArray(T* dst, const T* src, int n)
 {
     for (int i = 0; i < n; ++i)
         dst[i] = src[i];
@@ -51458,7 +51458,7 @@ void LocalHkArrayBase<T>::_append(hkMemoryAllocator& alloc, const T* a, int numt
     int newsize = m_size + numtoinsert;
     if (newsize > getCapacity())
         _reserve(alloc, newsize);
-    Copy(m_data + m_size, a, numtoinsert);
+    constructWithArray(m_data + m_size, a, numtoinsert);
     m_size = newsize;
 }
 
@@ -51913,7 +51913,7 @@ Entry* hkArrayBase_expandOne_DynamicStorage6_Slot(Array* array, void* alloc)
 namespace ns_hkArrayBase_unsigned_int64_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
-template<class T> inline void ConstructWithCopy(T* destination, int count, const T& value) {
+template<class T> inline void constructWithCopy(T* destination, int count, const T& value) {
  for(int i=0; i<count; ++i) destination[i]=value;
 }
 struct Allocator;
@@ -51924,7 +51924,7 @@ struct Array {
 };
 void Array::hkArrayBase_unsigned_int64_pushBack(Allocator& alloc, const Element& t) {
  if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
+ constructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_unsigned_int64_pushBack
@@ -52135,7 +52135,7 @@ hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapac
 
 // src: Havok (hkArrayUtil::construct with a fill value)
 template <class T>
-inline void Construct(T* p, int n, const T& fill)
+inline void constructWithCopy(T* p, int n, const T& fill)
 {
     for (int i = 0; i < n; ++i)
         p[i] = fill;
@@ -52162,7 +52162,7 @@ void LocalHkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, const T& fil
         int newCapacity = (n < capacity2) ? capacity2 : n;
         hkArrayUtil_reserve(alloc, this, newCapacity, sizeof(T));
     }
-    Construct(m_data + m_size, n - m_size, fill);
+    constructWithCopy(m_data + m_size, n - m_size, fill);
     m_size = n;
 }
 
@@ -55641,7 +55641,7 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -55779,7 +55779,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {
@@ -56211,7 +56211,7 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
@@ -56349,7 +56349,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {

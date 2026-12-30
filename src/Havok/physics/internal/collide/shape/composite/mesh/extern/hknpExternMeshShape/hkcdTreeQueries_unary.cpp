@@ -475,7 +475,7 @@ struct hkcdTreeQueries {
       nearBox.m_max.setSelect(below, nearBox.m_max, upper);
       return both.allAreSet<hkVector4ComparisonMask::MASK_XYZ>();
     }
-    template <typename NODE_CONTEXT> __forceinline hkUint32 processChildren(const NODE_CONTEXT *children) {
+    template <typename NODE_CONTEXT> __forceinline hkUint32 call(const NODE_CONTEXT *children) {
       return (testChild(children[0], m_nearMissAabb) ? 1 : 0) |
              (testChild(children[1], m_nearMissAabb) ? 2 : 0);
     }
@@ -499,7 +499,7 @@ void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(const TREE &t
         if (tree.isInternal(context)) {
           typename TREE::NodeContext children[2];
           tree.fetchChildren(context, children);
-          const hkUint32 mask = query.processChildren(children);
+          const hkUint32 mask = query.call(children);
           if (mask) {
             switch (mask) {
             case 1:

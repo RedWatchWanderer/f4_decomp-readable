@@ -173,7 +173,7 @@ namespace hkcdGsk {
         uint8_t m_vertexIds[4];
         uint8_t m_dimAb;
 
-        __forceinline void initEmpty()
+        __forceinline void init()
         {
             *reinterpret_cast<uint32_t*>(m_vertexIds) = 0;
             m_dimAb = 0x41;
@@ -219,7 +219,7 @@ static __forceinline const hkcdVertex* AllocScaledVerts(const hknpShapeQueryInfo
     return scaled;
 }
 
-static __forceinline void FreeScaledVerts(const hkcdVertex* verts, int numVerts)
+static __forceinline void hkDeallocateStack(const hkcdVertex* verts, int numVerts)
 {
     int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -235,7 +235,7 @@ extern "C" const float real_3fb33333;
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
 
-static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
+static __forceinline void dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
                                     const hkVector4f& a2, const hkVector4f& b2, hkVector4f& dotsOut)
 {
     hkVector4f c0; c0.setMul(a0, b0);
@@ -309,7 +309,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         hkVector4f c2; c2.setCross(e2, d2);
 
         hkVector4f dots;
-        Dot3_3vs3(c0, n, c1, n, c2, n, dots);
+        dot3_3vs3(c0, n, c1, n, c2, n, dots);
 
         hkVector4f closest;
         if (lo.less(dots).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
@@ -318,8 +318,8 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
             hkSimdFloat32 t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(nd, nn);
             closest.setSubMul(p, n, t);
         } else {
-            hkVector4f lens; Dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
-            hkVector4f proj; Dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
+            hkVector4f lens; dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
+            hkVector4f proj; dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
             hkVector4f t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(proj, lens);
             t.setClamped(t, lo, hi);
 
@@ -365,7 +365,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
-        cache.initEmpty();
+        cache.init();
         input.m_aTb = queryToTarget;
         hkcdGsk::GetClosestPointOutput output;
         int status = hkcdGsk::getClosestPoint(vertsB, numB, vertsA, numA, input, &cache, output);
@@ -381,10 +381,10 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
     }
 
     if (targetShapeInfo.m_shapeIsScaled) {
-        FreeScaledVerts(vertsB, numB);
+        hkDeallocateStack(vertsB, numB);
     }
     if (queryShapeInfo.m_shapeIsScaled) {
-        FreeScaledVerts(vertsA, numA);
+        hkDeallocateStack(vertsA, numA);
     }
 
     if (hit) {
@@ -425,7 +425,7 @@ extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
-    void Append(int index, int numBits)
+    void appendSubKey(int index, int numBits)
     {
         int newSize = size + numBits;
         key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
@@ -497,7 +497,7 @@ void hknpClosestPointFuncs_externMeshVsShape_InternalhknpCompressedMeshShapeInte
         queryTriangleShape->filterInfo = targetShape->filterInfo;
 
         hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
-        triangleShapeInfo.path.Append(i, queryEms->keyBits);
+        triangleShapeInfo.path.appendSubKey(i, queryEms->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
         childQuery.shape = queryTriangleShape;
@@ -525,7 +525,7 @@ struct hkTransformf {
 };
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
+inline void _mulTransformTransform(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
@@ -686,7 +686,7 @@ void hknpClosestPointFuncs_compoundVsShape_InternalhknpCompressedMeshShapeIntern
         queryChildToTarget.hkTransformf_setMul(queryToTarget, queryChild.m_transform);
 
         hkTransformf queryChildToWorld;
-        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
+        _mulTransformTransform(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
 
         const hknpShape* childShape = queryChild.m_shape;
         hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
@@ -959,7 +959,7 @@ static __forceinline void setDiv12ZeroP(hkVector4f& self, hkVector4fParameter a,
     hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
     self.m_quad = _mm_andnot_ps(equalsZero, e);
 }
-static __forceinline void closestPointOnTriangleRef(
+static __forceinline void hkcdPointTriangleProject(
     const hkVector4f& p,
     const hkcdVertex* targetVerts,
     hkVector4f& closestPoint,
@@ -1046,7 +1046,7 @@ static __forceinline bool sphereVsTriangleStep(
     p.addMul(curBToA.getColumn<2>(), qv0.getComponent<2>());
     p.add(curBToA.getTranslation());
     hkVector4f closestPoint;
-    closestPointOnTriangleRef(p, targetVerts, closestPoint, zero);
+    hkcdPointTriangleProject(p, targetVerts, closestPoint, zero);
     hkVector4f normalInA;
     normalInA.setSub(p, closestPoint);
     const hkSimdFloat32 len2 = normalInA.lengthSquared<3>();
@@ -1544,7 +1544,7 @@ extern "C" void hknpClosestPointFuncs_compoundVsShape_InternalhknpCompressedMesh
     hknpCollisionQueryCollector* collector);
 
 template <typename T>
-static inline void hkSwap(T& a, T& b) {
+static inline void swap(T& a, T& b) {
     T t = a;
     a = b;
     b = t;
@@ -1587,7 +1587,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompressedMeshSha
         !queryAndTargetSwapped,
         &flippedCollector);
 
-    hkSwap(queryContext->m_queryTriangle, queryContext->m_targetTriangle);
+    swap(queryContext->m_queryTriangle, queryContext->m_targetTriangle);
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompressedMeshShapeInternals
 

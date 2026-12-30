@@ -565,7 +565,7 @@ namespace hknpCompressedMeshShapeInternals
 		typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext NodeContext;
 
 		// The data run (shape tag) of a primitive: binary search down to a few runs, then a linear scan.
-		__forceinline const hknpCompressedMeshShapeTreeDataRun* findDataRun(int primitiveIndex) const
+		__forceinline const hknpCompressedMeshShapeTreeDataRun* getPrimitiveData(int primitiveIndex) const
 		{
 			const hknpCompressedMeshShapeTreeDataRun* runs = m_primitiveDataRuns;
 			const hknpCompressedMeshShapeTreeDataRun* found = 0;
@@ -687,7 +687,7 @@ namespace hknpCompressedMeshShapeInternals
 
 				if (m_queryContext->m_shapeTagCodec)
 				{
-					const hkUint16 shapeTag = findDataRun(primitiveIndex)->m_value;
+					const hkUint16 shapeTag = getPrimitiveData(primitiveIndex)->m_value;
 					hknpQueryFilterData targetShapeFilterData = *m_targetShapeFilterData;
 					m_shapeTagCodec->decode(shapeTag, hknpCollisionQueryType::QUERY_AABB, m_targetShapeInfo->m_body,
 						m_targetShapeInfo->m_rootShape, m_shape, shapeKey, 0, &targetShapeFilterData);

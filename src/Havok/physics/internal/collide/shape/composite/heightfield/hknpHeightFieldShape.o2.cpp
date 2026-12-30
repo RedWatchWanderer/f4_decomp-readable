@@ -1707,7 +1707,7 @@ namespace hknpHeightFieldShapeUtils
     }
 
     // Puts the vector with the larger x component first.
-    __forceinline void sortPair(hkVector4& a, hkVector4& b)
+    __forceinline void sortByX(hkVector4& a, hkVector4& b)
     {
         const hkVector4 oldA = a;
         const hkVector4 oldB = b;
@@ -1720,11 +1720,11 @@ namespace hknpHeightFieldShapeUtils
     // Sorts four vectors by their x component, largest first.
     __forceinline void sortDescending(hkVector4& a, hkVector4& b, hkVector4& c, hkVector4& d)
     {
-        sortPair(a, c);
-        sortPair(b, d);
-        sortPair(a, b);
-        sortPair(c, d);
-        sortPair(b, c);
+        sortByX(a, c);
+        sortByX(b, d);
+        sortByX(a, b);
+        sortByX(c, d);
+        sortByX(b, c);
     }
 
     template <int N>
@@ -2149,7 +2149,7 @@ namespace hknpHeightFieldShapeUtils
         hkReal m_minDistSq;
     };
 
-    __forceinline void hselAN(hkVector4f& out, const hkVector4fComparison& c, const hkVector4f& t, const hkVector4f& f)
+    __forceinline void setSelect(hkVector4f& out, const hkVector4fComparison& c, const hkVector4f& t, const hkVector4f& f)
     {
         __m128 a = _mm_and_ps(c.m_mask, t.m_quad);
         __m128 b = _mm_andnot_ps(c.m_mask, f.m_quad);
@@ -2179,25 +2179,25 @@ namespace hknpHeightFieldShapeUtils
         hkVector4Comparison quadrant01; quadrant01.set(hkVector4ComparisonMask::MASK_Z);
 
         hkAabb child00;
-        hselAN(child00.m_min, quadrant00, mid, aabb.m_min);
+        setSelect(child00.m_min, quadrant00, mid, aabb.m_min);
         child00.m_max.m_quad = _mm_or_ps(_mm_and_ps(quadrant00.m_mask, aabb.m_max.m_quad), _mm_andnot_ps(quadrant00.m_mask, mid.m_quad));
         child00.m_min.setComponent<1>(minY.getComponent<0>());
         child00.m_max.setComponent<1>(maxY.getComponent<0>());
 
         hkAabb child10;
-        hselAN(child10.m_min, quadrant10, mid, aabb.m_min);
+        setSelect(child10.m_min, quadrant10, mid, aabb.m_min);
         child10.m_max.m_quad = _mm_or_ps(_mm_and_ps(quadrant10.m_mask, aabb.m_max.m_quad), _mm_andnot_ps(quadrant10.m_mask, mid.m_quad));
         child10.m_min.setComponent<1>(minY.getComponent<1>());
         child10.m_max.setComponent<1>(maxY.getComponent<1>());
 
         hkAabb child11;
-        hselAN(child11.m_min, quadrant11, mid, aabb.m_min);
+        setSelect(child11.m_min, quadrant11, mid, aabb.m_min);
         child11.m_max.m_quad = _mm_or_ps(_mm_and_ps(quadrant11.m_mask, aabb.m_max.m_quad), _mm_andnot_ps(quadrant11.m_mask, mid.m_quad));
         child11.m_min.setComponent<1>(minY.getComponent<2>());
         child11.m_max.setComponent<1>(maxY.getComponent<2>());
 
         hkAabb child01;
-        hselAN(child01.m_min, quadrant01, mid, aabb.m_min);
+        setSelect(child01.m_min, quadrant01, mid, aabb.m_min);
         child01.m_max.m_quad = _mm_or_ps(_mm_and_ps(quadrant01.m_mask, aabb.m_max.m_quad), _mm_andnot_ps(quadrant01.m_mask, mid.m_quad));
         child01.m_min.setComponent<1>(minY.getComponent<3>());
         child01.m_max.setComponent<1>(maxY.getComponent<3>());
@@ -2835,7 +2835,7 @@ namespace hknpHeightFieldShapeUtils
         return a.getComponent<0>().less(b.getComponent<0>());
     }
 
-    static __forceinline void sortPairDesc(hkVector4f& a, hkVector4f& b)
+    static __forceinline void sortByX(hkVector4f& a, hkVector4f& b)
     {
         const hkVector4f va = a;
         const hkVector4f vb = b;
@@ -2910,12 +2910,12 @@ namespace hknpHeightFieldShapeUtils
         {
             hkVector4f& s0 = sortKeys[0];
             hkVector4f& s2 = sortKeys[2];
-            sortPairDesc(s0, s2);
+            sortByX(s0, s2);
         }
-        sortPairDesc(sortKeys[1], sortKeys[3]);
-        sortPairDesc(sortKeys[0], sortKeys[1]);
-        sortPairDesc(sortKeys[2], sortKeys[3]);
-        sortPairDesc(sortKeys[1], sortKeys[2]);
+        sortByX(sortKeys[1], sortKeys[3]);
+        sortByX(sortKeys[0], sortKeys[1]);
+        sortByX(sortKeys[2], sortKeys[3]);
+        sortByX(sortKeys[1], sortKeys[2]);
 
         for (int i = 0; i < 4; ++i)
         {

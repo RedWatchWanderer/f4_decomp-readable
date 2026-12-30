@@ -17,15 +17,15 @@ namespace hkAlgorithm {
     }
 }
 
-static inline void getBoxCenter(const hkAabb16& box, unsigned int* center) {
+static inline void getCenter(const hkAabb16& box, unsigned int* center) {
     center[0] = (box.m_max[0] >> 1) + (box.m_min[0] >> 1);
     center[1] = (box.m_max[1] >> 1) + (box.m_min[1] >> 1);
     center[2] = (box.m_max[2] >> 1) + (box.m_min[2] >> 1);
 }
-static inline void getBoxExtent(const hkAabb16& box, unsigned int* extent) {
+static inline void getExtent(const hkAabb16& box, unsigned int* extent) {
     for (int k = 0; k < 3; ++k) extent[k] = box.m_max[k] - box.m_min[k];
 }
-static inline void expandCenterBounds(hkAabb16& box, const unsigned int* point) {
+static inline void includePoint(hkAabb16& box, const unsigned int* point) {
     for (int k = 0; k < 3; ++k) {
         const unsigned short value = static_cast<unsigned short>(point[k]);
         box.m_max[k] = box.m_max[k] > value ? box.m_max[k] : value;
@@ -37,7 +37,7 @@ static inline void expandCenterBounds(hkAabb16& box, const unsigned int* point) 
 }
 
 // src: PC_PDB_2019 OptimizeStruct<unsigned int,unsigned int,hkAabb16>
-static inline void emptyCenterBounds(hkAabb16& box) {
+static inline void setEmpty(hkAabb16& box) {
     box.m_min[0] = box.m_min[1] = box.m_min[2] = 0xffff;
     box.m_key = 0;
     box.m_max[0] = box.m_max[1] = box.m_max[2] = 0;
@@ -51,26 +51,26 @@ static __forceinline int splitInto2(const hkAabb16* volumes, int* idxArray, int 
     hkLong j = startIdx + numObjs - 1;
     do {
         unsigned int low[3];
-        getBoxCenter(volumes[idxArray[i]], low);
+        getCenter(volumes[idxArray[i]], low);
         while (low[axis] <= mid) {
             ++i;
             ++split;
-            expandCenterBounds(childCSpace[0], low);
-            getBoxCenter(volumes[idxArray[i]], low);
+            includePoint(childCSpace[0], low);
+            getCenter(volumes[idxArray[i]], low);
         }
         unsigned int high[3];
-        getBoxCenter(volumes[idxArray[j]], high);
+        getCenter(volumes[idxArray[j]], high);
         while (high[axis] > mid) {
             --j;
-            expandCenterBounds(childCSpace[1], high);
-            getBoxCenter(volumes[idxArray[j]], high);
+            includePoint(childCSpace[1], high);
+            getCenter(volumes[idxArray[j]], high);
         }
         if (i >= j) break;
         const int previous = idxArray[i];
         idxArray[i] = idxArray[j];
         idxArray[j] = previous;
-        expandCenterBounds(childCSpace[0], high);
-        expandCenterBounds(childCSpace[1], low);
+        includePoint(childCSpace[0], high);
+        includePoint(childCSpace[1], low);
         ++i;
         --j;
         ++split;
@@ -181,11 +181,11 @@ int hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::buildInternal(
                 continue;
             }
             __declspec(align(16)) hkAabb16 childCSpace[2];
-            emptyCenterBounds(childCSpace[0]);
-            emptyCenterBounds(childCSpace[1]);
+            setEmpty(childCSpace[0]);
+            setEmpty(childCSpace[1]);
             unsigned int center[3], extent[3];
-            getBoxCenter(os.m_centerSpace, center);
-            getBoxExtent(os.m_centerSpace, extent);
+            getCenter(os.m_centerSpace, center);
+            getExtent(os.m_centerSpace, extent);
             int axis = extent[0] < extent[1] ? 1 : 0;
             if (extent[axis] < extent[2]) axis = 2;
 

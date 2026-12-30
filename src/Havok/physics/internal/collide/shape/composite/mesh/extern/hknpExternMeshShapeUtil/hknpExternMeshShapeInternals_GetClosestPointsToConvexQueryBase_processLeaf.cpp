@@ -311,7 +311,7 @@ static __forceinline void divideOrZero(hkVector4f& out, const hkVector4f& x, con
     out.zeroIfTrue(zeroMask);
 }
 
-static __forceinline void closestOnTriangle(const hkVector4f& p, const hkcdVertex* v, hkVector4f& closest) {
+static __forceinline void hkcdPointTriangleProject(const hkVector4f& p, const hkcdVertex* v, hkVector4f& closest) {
     hkVector4f lo, hi;
     lo.setXYZ_W(g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_38_m128_f32_0);
     hi.setXYZ_W(g_vectorfConstants_3_m128_f32_0, g_vectorfConstants_33_m128_f32_0);
@@ -400,7 +400,7 @@ static __forceinline void getClosestPointsWithScale(
     } else {
         hkVector4f p, closest, dir;
         p._setTransformedPos(transform, query[0]);
-        closestOnTriangle(p, target, closest);
+        hkcdPointTriangleProject(p, target, closest);
         dir.setSub(p, closest);
         hkSimdFloat32 d = dir.normalizeWithLength<3>() - radiusSum;
         if (d.isLess(distance)) {

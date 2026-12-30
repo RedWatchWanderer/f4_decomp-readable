@@ -105,7 +105,7 @@ class hkBlockStreamBase {
         LinkedRange *m_next;
         LinkedRange() : m_next(0) {}
 
-        __forceinline void append(LinkedRange *range) {
+        __forceinline void appendPersistentRange(LinkedRange *range) {
             if (!m_numElements)
                 *this = *range;
             else {
@@ -150,7 +150,7 @@ class hknpCsAbstractJacGrid {
   public:
     int m_stride, m_size;
     char *m_ranges;
-    __forceinline const hknpCsJacRange *getEntry(int index) const {
+    __forceinline const hknpCsJacRange *at(int index) const {
         return reinterpret_cast<const hknpCsJacRange *>(m_ranges + index * m_stride);
     }
 };
@@ -183,7 +183,7 @@ class hknpCommandGrid : public hkArray<hkBlockStreamBase::LinkedRange> {
             else {
                 Entry *copy = static_cast<Entry *>(writer.reserve(sizeof(Entry)));
                 *copy = range;
-                head.append(copy);
+                head.appendPersistentRange(copy);
                 writer.advance(sizeof(Entry));
             }
         }
@@ -232,7 +232,7 @@ void hknpStepConstraintJacobianProcess(const hknpSimulationThreadContext &tl, in
     }
     int linkIndex = hknpSpaceSplitter_s_cellPairToLinkIdlookup[hkUint8(cellB + 1)][hkUint8(cellA + 1)];
     tl.beginCommands();
-    const hknpCsJacRange *jacRange = solverStepInfo->m_jacGrids[gridIndex]->getEntry(gridEntryIndex);
+    const hknpCsJacRange *jacRange = solverStepInfo->m_jacGrids[gridIndex]->at(gridEntryIndex);
     const hknpIdxRange &motionEntryA = solverStepInfo->m_motionGridEntriesStart[cellA];
     const hknpIdxRange &motionEntryB = solverStepInfo->m_motionGridEntriesStart[cellB];
     hknpConstraintSolver *const *constraintSolvers = tl.m_modifierManager->m_constraintSolvers;
@@ -462,7 +462,7 @@ namespace hkBlockStreamBase
     struct __declspec(align(16)) LinkedRange : public Range
     {
         LinkedRange* m_next;
-        __forceinline void append(LinkedRange* range)
+        __forceinline void appendPersistentRange(LinkedRange* range)
         {
             if (!m_numElements)
             {
@@ -502,7 +502,7 @@ public:
             typedef hkBlockStreamBase::LinkedRange LinkedRange;
             LinkedRange* link = static_cast<LinkedRange*>(writer.reserve(sizeof(LinkedRange)));
             *link = range;
-            entry.append(link);
+            entry.appendPersistentRange(link);
             writer.advance(sizeof(LinkedRange));
         }
     }

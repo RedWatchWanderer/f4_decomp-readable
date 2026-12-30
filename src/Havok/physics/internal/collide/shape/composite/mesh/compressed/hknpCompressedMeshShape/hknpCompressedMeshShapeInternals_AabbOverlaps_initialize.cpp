@@ -85,7 +85,7 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
         int m_sectionIndex;
 
         // Name inferred from the mesh bounds and quantization factors.
-        static void getCodecParameters(const hkAabb& domain, CodecParameters& params)
+        static void setupParameters(const hkAabb& domain, CodecParameters& params)
         {
             hkVector4f invBitScales;
             invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
@@ -105,7 +105,7 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
             m_dataRuns = 0;
             m_numPackedVertices = 0;
             m_cachedSectionIndex = m_sectionIndex = -1;
-            getCodecParameters(mesh->m_domain, m_meshParams);
+            setupParameters(mesh->m_domain, m_meshParams);
         }
     };
 

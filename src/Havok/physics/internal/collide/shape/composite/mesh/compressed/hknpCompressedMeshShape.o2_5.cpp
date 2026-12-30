@@ -35,7 +35,7 @@ struct hkcdRayQueryFlags
         ENABLE_EXTRA_TRIANGLE_BEVELPLANES = 1 << 3
     };
 
-    static __forceinline void extractFlag(hkFlags<Enum, hkUint32> flags, Enum flag, hkVector4fComparison& out)
+    static __forceinline void isFlagSet(hkFlags<Enum, hkUint32> flags, Enum flag, hkVector4fComparison& out)
     {
         // All lanes when the flag is set, none otherwise.
         out.set((hkVector4ComparisonMask::Mask)((hkUint32(-hkInt32(flags.get(flag))) >> 4) & hkVector4ComparisonMask::MASK_XYZW));
@@ -128,7 +128,7 @@ __forceinline hkcdRayCastResult hkcdRayCastSphere(const hkcdRay& ray, hkVector4f
                                                   hkSimdFloat32* hitFractionInOut, hkVector4f* normalOut,
                                                   hkFlags<hkcdRayQueryFlags::Enum, hkUint32> flags)
 {
-    hkVector4fComparison insideHits; hkcdRayQueryFlags::extractFlag(flags, hkcdRayQueryFlags::ENABLE_INSIDE_HITS, insideHits);
+    hkVector4fComparison insideHits; hkcdRayQueryFlags::isFlagSet(flags, hkcdRayQueryFlags::ENABLE_INSIDE_HITS, insideHits);
 
     const hkVector4f& dir = ray.m_direction;
     hkVector4f rayToSphere; rayToSphere.setSub(ray.m_origin, spherePosAndRadius);
@@ -181,7 +181,7 @@ hkcdRayCastResult hkcdRayCastCapsule(const hkcdRay& rayIn, hkVector4fParameter v
                                      hkVector4f* __restrict normalOut, hkcdRayCastCapsuleHitType* __restrict hitTypeOut,
                                      hkFlags<hkcdRayQueryFlags::Enum, hkUint32> flags)
 {
-    hkVector4fComparison insideHits; hkcdRayQueryFlags::extractFlag(flags, hkcdRayQueryFlags::ENABLE_INSIDE_HITS, insideHits);
+    hkVector4fComparison insideHits; hkcdRayQueryFlags::isFlagSet(flags, hkcdRayQueryFlags::ENABLE_INSIDE_HITS, insideHits);
     hkcdRay ray = rayIn;
 
     // A ray of zero length hits nothing.

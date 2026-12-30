@@ -85,7 +85,7 @@ typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext TreeN
 // src: aabb/hkaabb.inl:45 hkAabb::overlapsUpdateSmallestNonExtraHitAabb (HK_FORCE_INLINE)
 // SSE bodies: hkssevector4.inl:201 (lessEqual), :373 (setMin), :378 (setMax), :249 (setSelect);
 //             hkssevector4comparison.inl:39 (setAnd), :190 (allAreSet)
-__forceinline hkBool32 AabbOverlapsUpdateSmallestNonExtraHitAabb(
+__forceinline hkBool32 overlapsUpdateSmallestNonExtraHitAabb(
     const hkAabb& thisAabb, const hkAabb& other, hkAabb& smallestNonHitAabbInOut)
 {
     hkVector4fComparison mincomp = thisAabb.m_min.lessEqual(other.m_max);
@@ -136,7 +136,7 @@ struct hkcdTreeQueries
             {
                 return 0;
             }
-            return AabbOverlapsUpdateSmallestNonExtraHitAabb(
+            return overlapsUpdateSmallestNonExtraHitAabb(
                 this->m_aabb, node.m_aabb, this->m_nearMissAabb);
         }
     };
@@ -236,7 +236,7 @@ typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext TreeN
 // src: aabb/hkaabb.inl:45 hkAabb::overlapsUpdateSmallestNonExtraHitAabb (HK_FORCE_INLINE)
 // SSE bodies: hkssevector4.inl:201 (lessEqual), :373 (setMin), :378 (setMax), :249 (setSelect);
 //             hkssevector4comparison.inl:39 (setAnd), :190 (allAreSet)
-__forceinline hkBool32 AabbOverlapsUpdateSmallestNonExtraHitAabb(
+__forceinline hkBool32 overlapsUpdateSmallestNonExtraHitAabb(
     const hkAabb& thisAabb, const hkAabb& other, hkAabb& smallestNonHitAabbInOut)
 {
     hkVector4fComparison mincomp = thisAabb.m_min.lessEqual(other.m_max);
@@ -287,7 +287,7 @@ struct hkcdTreeQueries
             {
                 return 0;
             }
-            return AabbOverlapsUpdateSmallestNonExtraHitAabb(
+            return overlapsUpdateSmallestNonExtraHitAabb(
                 this->m_aabb, node.m_aabb, this->m_nearMissAabb);
         }
     };

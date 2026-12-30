@@ -669,7 +669,7 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 class hkLifoAllocator
 {
 public:
-	static void free(void* p, int numBytes)
+	static void hkDeallocateStack(void* p, int numBytes)
 	{
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -709,7 +709,7 @@ public:
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::hkDeallocateStack(m_pData, m_iSize * (int)sizeof(T));
 	}
 };
 

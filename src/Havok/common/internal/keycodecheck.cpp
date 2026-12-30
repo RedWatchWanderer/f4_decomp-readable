@@ -22,7 +22,7 @@ extern const char str_Product_hknp_Key_Code_is_invalid_or_is_f[]; // the invalid
 extern const char str_Product_hknp_Key_Code_has_expired_or_is[]; // the expired-key message string
 
 // ours: reads one hexadecimal digit (inlined by the compiler at its call sites, as in the game)
-static inline int hexDigit(char c) {
+static inline int hexCharToInt(char c) {
     if (c >= '0' && c <= '9') {
         return c - '0';
     }
@@ -44,7 +44,7 @@ static inline const char* findChar(const char* s, char c) {
 }
 
 // ours: a 64-bit absolute value (inlined by the compiler at its call sites, as in the game)
-static inline int64_t hkAbs64(int64_t v) {
+static inline int64_t abs(int64_t v) {
     return v < 0 ? -v : v;
 }
 
@@ -61,20 +61,20 @@ extern "C" int hknpProcessFlyingColors(hkBool& flyingColors) {
     if (keycode[0] == '0' && keycode[1] == 'x') {
         clientHash = 0xffffffffu;
         rawVal = 0xffffffffu;
-        int digit = hexDigit(keycode[2]);
+        int digit = hexCharToInt(keycode[2]);
         const char* cursor = keycode + 3;
         while (digit >= 0) {
             rawVal = rawVal * 16 + digit;
-            digit = hexDigit(*cursor++);
+            digit = hexCharToInt(*cursor++);
         }
 
         char sep = cursor[-1];
         if (sep == ':' || (sep == '-' && cursor[0] == '0' && cursor[1] == 'x')) {
-            digit = hexDigit(cursor[2]);
+            digit = hexCharToInt(cursor[2]);
             cursor += 3;
             while (digit >= 0) {
                 clientHash = clientHash * 16 + digit;
-                digit = hexDigit(*cursor++);
+                digit = hexCharToInt(*cursor++);
             }
             keyValid = (rawVal != 0 && clientHash != 0);
         }
@@ -142,7 +142,7 @@ extern "C" int hknpProcessFlyingColors(hkBool& flyingColors) {
     int64_t totalDays = static_cast<int64_t>(days) + daysBeforeMonth[date[1] - 1] + (date[2] - 1);
     int64_t totalFromStr = (totalDays * 86400) >> 8;
 
-    if (hkAbs64(totalFromStr - static_cast<int64_t>(expiryVal)) > 1012) {
+    if (abs(totalFromStr - static_cast<int64_t>(expiryVal)) > 1012) {
         hkErrorMessage(str_Product_hknp_Key_Code_has_expired_or_is);
         return 2;
     }

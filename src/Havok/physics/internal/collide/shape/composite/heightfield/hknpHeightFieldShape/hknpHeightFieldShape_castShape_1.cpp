@@ -322,7 +322,7 @@ struct QuadTreeWalker
 extern "C" void QuadTreeWalker_1_0_ctor(QuadTreeWalker*, const hknpHeightFieldShape*, const hkVector4f&, const hkVector4f&);
 
 // Intersect three slabs with [0, fraction]. On return, fraction holds the entry time.
-static __forceinline hkBool32 intersectRayAabb(const hkcdRay& ray, const hkAabb& expanded, hkSimdFloat32& fraction)
+static __forceinline hkBool32 hkcdIntersectRayAabb(const hkcdRay& ray, const hkAabb& expanded, hkSimdFloat32& fraction)
 {
     hkAabb relative;
     relative.m_min.setSub(expanded.m_min, ray.m_origin);
@@ -352,7 +352,7 @@ static __forceinline hkSimdFloat32 extractHeight(hkVector4fComparison mask, hkVe
     return hkSimdFloat32::convert(lane);
 }
 
-static __forceinline void sortFartherFirst(hkVector4f& a, hkVector4f& b)
+static __forceinline void sortByX(hkVector4f& a, hkVector4f& b)
 {
     const hkVector4f left = a, right = b;
     const hkVector4fComparison swap = left.getComponent<0>().less(right.getComponent<0>());
@@ -398,17 +398,17 @@ static __forceinline void descend(QuadTreeNode* stack, int& count, const hkAabb&
         aabbWs.m_min.sub(halfExtents);
 
         hkSimdFloat32 fraction = earlyOut;
-        hkBool32 hit = intersectRayAabb(ray, aabbWs, fraction);
+        hkBool32 hit = hkcdIntersectRayAabb(ray, aabbWs, fraction);
         entries[i].setAll(fraction);
         entries[i].setInt24W(hit ? i : 8);
     }
 
     // Push farther children first so that the LIFO walk visits nearer cells first.
-    sortFartherFirst(entries[0], entries[2]);
-    sortFartherFirst(entries[1], entries[3]);
-    sortFartherFirst(entries[0], entries[1]);
-    sortFartherFirst(entries[2], entries[3]);
-    sortFartherFirst(entries[1], entries[2]);
+    sortByX(entries[0], entries[2]);
+    sortByX(entries[1], entries[3]);
+    sortByX(entries[0], entries[1]);
+    sortByX(entries[2], entries[3]);
+    sortByX(entries[1], entries[2]);
     for (int j = 0; j < 4; ++j)
     {
         const int idx = entries[j].getInt16W();
@@ -511,7 +511,7 @@ template<> void hknpHeightFieldShape_castShape<1>(hknpCollisionQueryContext* que
             hkAabbUtil::calcAabb(targetToWorld, expAabb, aabbWs);
             aabbWs.m_max.add(rayHalfExtents);
             aabbWs.m_min.sub(rayHalfExtents);
-            if (!intersectRayAabb(ray, aabbWs, earlyOut))
+            if (!hkcdIntersectRayAabb(ray, aabbWs, earlyOut))
                 continue;
         }
 

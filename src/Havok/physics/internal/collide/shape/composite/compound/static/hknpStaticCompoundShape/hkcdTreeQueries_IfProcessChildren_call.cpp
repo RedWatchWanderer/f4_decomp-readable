@@ -47,7 +47,7 @@ struct hknpCompoundShapeInternals
 };
 
 // Private stand-in: the ray-vs-AABB slab test of the AABB cast (entry clamped at 0, exit at the early-out fraction).
-__forceinline bool hkcdIntersectRayAabbStandIn(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
+__forceinline bool hkcdIntersectRayAabb(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
     hkSimdReal& entryOut)
 {
     hkVector4 d[2];
@@ -152,8 +152,8 @@ struct hkcdTreeQueries
             aabbs[1].m_max.setAdd(c1.m_aabb.m_max, m_halfExtent);
 
             hkSimdReal entry0, entry1;
-            const int hit0 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c0) ? 1 : 0) : 0;
-            const int hit1 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c1) ? 2 : 0) : 0;
+            const int hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c0) ? 1 : 0) : 0;
+            const int hit1 = hkcdIntersectRayAabb(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1) ? (hknpIsInstanceEnabledStandIn(*this->m_query, c1) ? 2 : 0) : 0;
             const int result = hit0 | hit1;
             if (result == 3)
             {

@@ -97,7 +97,7 @@ extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
 static __forceinline int swap16(int i) { return (i & 0xfffffffc) - (i & 3) + 3; }
 static __forceinline int swap32(int i) { return (i & 0xfffffffe) - (i & 1) + 1; }
 
-static __forceinline int findLeaf(const MeshTree::Section* tree, int data)
+static __forceinline int findLeafByValue(const MeshTree::Section* tree, int data)
 {
     for (int i = 0; i < tree->m_nodes.getSize(); ++i) {
         const hkcdStaticTree::Codec3Axis4& node = tree->m_nodes[i];
@@ -125,7 +125,7 @@ static __forceinline void decode32(const hkUint32* packed, const hkVector4f& ori
     out.m_quad = _mm_add_ps(_mm_mul_ps(_mm_cvtepi32_ps(xyz), scale.m_quad), origin.m_quad);
 }
 
-static __forceinline void decode64(const hkUint64* packed, const hkVector4f& origin, const hkVector4f& scale, hkVector4f& out)
+static __forceinline void decode(const hkUint64* packed, const hkVector4f& origin, const hkVector4f& scale, hkVector4f& out)
 {
     const __m128i v = _mm_castpd_si128(_mm_load_sd(reinterpret_cast<const double*>(packed)));
     const __m128i maskZ = hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskZ, maskY = hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskY, maskX = hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskX;
@@ -182,7 +182,7 @@ void MeshTree::CustomGeometryConverter::appendCustomPrimitiveToGeometry(const Me
         if (primitive.getType() == MeshTree::Primitive::CUSTOM)
             decoder.m_section->getNodeAabb(decoder.m_primitives[primitiveIndex].m_indices[1], aabb);
         else
-            decoder.m_section->getNodeAabb(findLeaf(decoder.m_section, primitiveIndex), aabb);
+            decoder.m_section->getNodeAabb(findLeafByValue(decoder.m_section, primitiveIndex), aabb);
 
         origin = aabb.m_min;
         maximum = aabb.m_max;
@@ -201,11 +201,11 @@ void MeshTree::CustomGeometryConverter::appendCustomPrimitiveToGeometry(const Me
         int i = 0;
         for (; i < numVertices - 1; i += 2) {
             hkVector4f* out = &vertices[i];
-            decode64(&packed[i], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, out[0]);
-            decode64(&packed[i + 1], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, out[1]);
+            decode(&packed[i], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, out[0]);
+            decode(&packed[i + 1], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, out[1]);
         }
         for (; i < numVertices; ++i) {
-            decode64(&packed[i], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, vertices[i]);
+            decode(&packed[i], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, vertices[i]);
         }
     } break;
     case 1: {

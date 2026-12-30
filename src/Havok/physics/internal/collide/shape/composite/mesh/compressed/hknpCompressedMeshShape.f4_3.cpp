@@ -208,7 +208,7 @@ public:
         else
             m_section->getNodeAabb(findNode(primitiveIndex), bounds);
     }
-		__forceinline void getVertex(int index, hkVector4f& vertexOut) const
+		__forceinline void decodeVertex(int index, hkVector4f& vertexOut) const
 		{
 			if (index >= m_firstSharedIndex)
 			{
@@ -226,7 +226,7 @@ public:
 		}
 
 		template <int N>
-		static __forceinline int getSwappedIndex(hkUint32 i) { return int((i & ~(N-1)) + (N-1) - (i & (N-1))); }
+		static __forceinline int fetchIndex(hkUint32 i) { return int((i & ~(N-1)) + (N-1) - (i & (N-1))); }
 
 		static __forceinline void decodeVertex16(hkUint32 packed, hkVector4fParameter offset, hkVector4fParameter scale, hkcdVertex& vertexOut)
 		{
@@ -268,12 +268,12 @@ public:
 					int i = 0;
 					for (; i < count - 1; i += 2)
 					{
-						hkcdPackedVertexCodec::decode(data32[getSwappedIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
-						hkcdPackedVertexCodec::decode(data32[getSwappedIndex<2>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
+						hkcdPackedVertexCodec::decode(data32[fetchIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
+						hkcdPackedVertexCodec::decode(data32[fetchIndex<2>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
 					}
 					for (; i < count; ++i)
 					{
-						hkcdPackedVertexCodec::decode(data32[getSwappedIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
+						hkcdPackedVertexCodec::decode(data32[fetchIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
 					}
 				}
 				break;
@@ -288,12 +288,12 @@ public:
 					int i = 0;
 					for (; i < count - 1; i += 2)
 					{
-						decodeVertex16(data16[getSwappedIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
-						decodeVertex16(data16[getSwappedIndex<4>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
+						decodeVertex16(data16[fetchIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
+						decodeVertex16(data16[fetchIndex<4>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
 					}
 					for (; i < count; ++i)
 					{
-						decodeVertex16(data16[getSwappedIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
+						decodeVertex16(data16[fetchIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
 					}
 				}
 				break;
@@ -344,10 +344,10 @@ int hknpCompressedMeshShapeInternals::decodePrimitiveVertices(MeshDecoder& decod
     float convexRadius = m_convexRadius;
     if (primitiveType != Primitive::CUSTOM) {
         const Primitive& primitive = decoder.m_primitives[primitiveIndex];
-        decoder.getVertex(primitive.m_indices[0], vertexBuffer[0]);
-        decoder.getVertex(primitive.m_indices[1], vertexBuffer[1]);
-        decoder.getVertex(primitive.m_indices[2], vertexBuffer[2]);
-        decoder.getVertex(primitive.m_indices[3], vertexBuffer[3]);
+        decoder.decodeVertex(primitive.m_indices[0], vertexBuffer[0]);
+        decoder.decodeVertex(primitive.m_indices[1], vertexBuffer[1]);
+        decoder.decodeVertex(primitive.m_indices[2], vertexBuffer[2]);
+        decoder.decodeVertex(primitive.m_indices[3], vertexBuffer[3]);
         vertexBuffer[0].setInt24W(0);
         vertexBuffer[1].setInt24W(1);
         vertexBuffer[2].setInt24W(2);

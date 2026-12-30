@@ -132,7 +132,7 @@ struct hknpShapeQueryInfo
     {
         unsigned m_key;
         int m_size;
-        unsigned getKey(unsigned subKey, int bits) const
+        unsigned makeKey(unsigned subKey, int bits) const
         {
             const int size = m_size + bits;
             return (((subKey + 1) << (sizeof(unsigned) * 8 - size)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size]);
@@ -326,8 +326,8 @@ void hknpHeightFieldShape_queryAabb_1(hknpCollisionQueryContext* queryContext, c
     while (const QuadTreeWalkerStackElement* leaf = quadTreeWalker.next(intAabb, nmp))
     {
         unsigned primitiveKey0 = (leaf->m_z << (targetShape->m_numBitsX + 1)) + 2 * leaf->m_x;
-        unsigned targetShapeKey0 = targetShapeInfo.m_shapeKeyPath.getKey(primitiveKey0, targetShape->m_numShapeKeyBits);
-        unsigned targetShapeKey1 = targetShapeInfo.m_shapeKeyPath.getKey(primitiveKey0 + 1, targetShape->m_numShapeKeyBits);
+        unsigned targetShapeKey0 = targetShapeInfo.m_shapeKeyPath.makeKey(primitiveKey0, targetShape->m_numShapeKeyBits);
+        unsigned targetShapeKey1 = targetShapeInfo.m_shapeKeyPath.makeKey(primitiveKey0 + 1, targetShape->m_numShapeKeyBits);
         if (queryContext->m_shapeTagCodec)
         {
             const hknpShapeTagCodec* shapeTagCodec = queryContext->m_shapeTagCodec;

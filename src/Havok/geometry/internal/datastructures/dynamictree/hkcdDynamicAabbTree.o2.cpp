@@ -53,7 +53,7 @@ template <int fixed, class Metric, class Node> struct DynamicStorage : Metric {
         m_firstFree = reinterpret_cast<const unsigned *>(&m_nodes[index])[0];
         return index;
     }
-    Node *node(unsigned index) { return m_nodes.begin() + index; }
+    Node *getNode(unsigned index) { return m_nodes.begin() + index; }
 };
 struct DynamicStorage32 : DynamicStorage<0, AnisotropicMetric, CodecRawUint> {};
 template <class Storage> struct Tree : Storage {
@@ -64,22 +64,22 @@ template <class Storage> struct Tree : Storage {
                                       const hkAabb &leafAabb) {
         if (insertionPoint) {
             unsigned branchIndex = allocateNode();
-            CodecRawUint *newParent = node(branchIndex);
-            CodecRawUint *sibling = node(insertionPoint);
+            CodecRawUint *newParent = getNode(branchIndex);
+            CodecRawUint *sibling = getNode(insertionPoint);
             unsigned left;
             while ((left = sibling->m_children[0]) != 0) {
                 MetricData metric;
                 metric.m_center.setAdd(leafAabb.m_max, leafAabb.m_min);
                 metric.m_extent.setSub(leafAabb.m_max, leafAabb.m_min);
-                CodecRawUint *children[2] = {node(left), node(sibling->m_children[1])};
+                CodecRawUint *children[2] = {getNode(left), getNode(sibling->m_children[1])};
                 sibling->m_aabb.includeAabb(leafAabb);
                 sibling = children[metricSelect(metric, children[0], children[1])];
             }
             unsigned parent = static_cast<unsigned>(newParent - m_nodes.begin());
             if (sibling->m_parent) {
-                unsigned side = node(sibling->m_parent)->m_children[1] ==
+                unsigned side = getNode(sibling->m_parent)->m_children[1] ==
                                 static_cast<unsigned>(sibling - m_nodes.begin());
-                node(sibling->m_parent)->m_children[side] = parent;
+                getNode(sibling->m_parent)->m_children[side] = parent;
             } else {
                 m_root = parent;
             }
@@ -87,17 +87,17 @@ template <class Storage> struct Tree : Storage {
             newParent->m_children[0] = static_cast<unsigned>(sibling - m_nodes.begin());
             newParent->m_children[1] = leafIndex;
             sibling->m_parent = parent;
-            node(leafIndex)->m_parent = parent;
+            getNode(leafIndex)->m_parent = parent;
             hkAabb mergedAabb = sibling->m_aabb;
             mergedAabb.includeAabb(leafAabb);
             newParent->m_aabb = mergedAabb;
         } else {
             m_root = leafIndex;
-            node(leafIndex)->m_parent = 0;
+            getNode(leafIndex)->m_parent = 0;
         }
     }
     __forceinline void internalInsert(unsigned leafIndex, unsigned insertionPoint) {
-        const hkAabb leafAabb = node(leafIndex)->m_aabb;
+        const hkAabb leafAabb = getNode(leafIndex)->m_aabb;
         internalInsert(leafIndex, insertionPoint, leafAabb);
     }
 
@@ -108,7 +108,7 @@ template <class Storage>
 template <class T>
 __forceinline unsigned Tree<Storage>::insert(const hkAabb &aabb, T data) {
     unsigned leaf = allocateNode();
-    CodecRawUint *added = node(leaf);
+    CodecRawUint *added = getNode(leaf);
     added->m_children[0] = 0;
     added->m_children[1] = data;
     added->m_aabb = aabb;
@@ -132,7 +132,7 @@ hkUint32 hkcdDynamicAabbTree::insert(const hkAabb& aabb, hkUint32 id)
 {
     Tree* tree = m_treePtr;
     unsigned leaf = tree->allocateNode();
-    hkcdDynamicTree::CodecRawUint* added = tree->node(leaf);
+    hkcdDynamicTree::CodecRawUint* added = tree->getNode(leaf);
     added->m_children[0] = 0;
     added->m_children[1] = id;
     added->m_aabb = aabb;

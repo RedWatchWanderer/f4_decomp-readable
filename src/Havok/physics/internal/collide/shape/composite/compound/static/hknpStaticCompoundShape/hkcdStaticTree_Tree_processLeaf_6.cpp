@@ -376,7 +376,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPo
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -531,7 +531,7 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     hknpShapeQueryInfo childInfo;
     childInfo = *q->m_targetShapeInfo;

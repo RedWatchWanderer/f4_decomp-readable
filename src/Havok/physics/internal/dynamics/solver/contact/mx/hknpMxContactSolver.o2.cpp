@@ -661,7 +661,7 @@ public:
     // Q14: Inline the four-mode builder and its friction helper. Only the cached build runs here.
     // Q14: Keep the separate restricted builder outputs and build configuration used in the sibling templates.
     template <int MODE>
-    static __forceinline void __cdecl buildInjectedManifold(
+    static __forceinline void __cdecl _buildContactJacobianForSingleManifold(
         const hknpSimulationThreadContext* tl,
         const hknpSolverInfo& solverInfo,
         const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly,
@@ -1026,7 +1026,7 @@ static __forceinline void __cdecl hknpContactSolverSetup_buildFrictionJacobian(
 
 // Adapted from the builder at 0x1417b1240. The inline helper name is ours.
 template <int MODE>
-__forceinline void __cdecl hknpMxContactSolverSetup::buildInjectedManifold(
+__forceinline void __cdecl hknpMxContactSolverSetup::_buildContactJacobianForSingleManifold(
     const hknpSimulationThreadContext* tl,
     const hknpSolverInfo& solverInfo,
     const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly,
@@ -1610,7 +1610,7 @@ void hknpMxContactSolver::injectJacobian(hknpCsContactJacInjector* injector, uns
         cache->setContactJacobian(injector->m_sorter.m_jacWriter->m_currentBlock, injector->m_mxJacobian);
     }
 
-    hknpMxContactSolverSetup::buildInjectedManifold<hknpMxContactSolverSetup::BUILD_USING_CACHE>(
+    hknpMxContactSolverSetup::_buildContactJacobianForSingleManifold<hknpMxContactSolverSetup::BUILD_USING_CACHE>(
         tl, solverInfo, manifoldCache, manifold, &injector->m_buildConfig,
         cdBodyA, 0, cdBodyB, 0, injector->m_mxJacobian, injector->m_mxJacobianOnPpu,
         injector->m_indexOfManifoldInJacobian, cache);

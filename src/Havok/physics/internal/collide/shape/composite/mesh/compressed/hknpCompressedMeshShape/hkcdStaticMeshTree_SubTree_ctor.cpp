@@ -22,7 +22,7 @@ namespace hkcdDynamicTree
     struct Tree : Storage
     {
         // src: reasoned from the right-sibling search after visiting a leaf
-        static hkUlong nextAfterLeaf(const CodecRawUlong* nodes, hkUlong child, hkUlong root)
+        static hkUlong nextRightNode(const CodecRawUlong* nodes, hkUlong child, hkUlong root)
         {
             hkUlong parent = nodes[child].m_parent;
             while (parent != root && nodes[parent].m_right == child)
@@ -47,7 +47,7 @@ namespace hkcdDynamicTree
             {
                 return nodes[current].m_left;
             }
-            return nextAfterLeaf(nodes, current, root);
+            return nextRightNode(nodes, current, root);
         }
 
         // src: PC_PDB_2019 0x1415e14a0

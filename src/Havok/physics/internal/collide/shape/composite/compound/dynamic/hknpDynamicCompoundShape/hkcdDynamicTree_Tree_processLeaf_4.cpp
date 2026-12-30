@@ -54,7 +54,7 @@ struct hknpShapeKeyPath {
         m_key = 0xffffffffu;
     }
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
@@ -376,7 +376,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPo
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -471,7 +471,7 @@ __forceinline void processClosestLeaf(
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *q->m_targetShapeFilterData;
     hknpShapeKeyPath path = q->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), q->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), q->m_shape->m_numShapeKeyBits);
 
     if (q->m_queryContext->m_shapeTagCodec != nullptr) {
         q->m_targetShapeTagCodec->decode(
@@ -490,7 +490,7 @@ __forceinline void processClosestLeaf(
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *q->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     hknpShapeQueryInfo childInfo;
     childInfo = *q->m_targetShapeInfo;

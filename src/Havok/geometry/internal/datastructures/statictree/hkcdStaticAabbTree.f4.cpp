@@ -294,13 +294,13 @@ struct DynamicStorage
 
     hkResult reserveNodes(int count);
 
-    void clearStorage()
+    void releaseAll()
     {
         m_nodes.clearAndDeallocate();
         m_firstFree = 0;
     }
 
-    hkUint32 allocNode()
+    hkUint32 allocateNode()
     {
         if (!m_firstFree) {
             reserveNodes(1);
@@ -326,7 +326,7 @@ class Tree : public Storage
 public:
     void clear()
     {
-        this->clearStorage();
+        this->releaseAll();
         m_path = 0;
         m_root = 0;
         m_numLeaves = 0;
@@ -364,7 +364,7 @@ void Tree<Storage>::copyTo(Destination& output) const
             const typename Storage::Node& srcPtr = this->getNode(srcIndex);
             const hkUint32 dstParent = parents[srcIndex];
             const hkAabb bounds = srcPtr.m_aabb;
-            const hkUint32 copied = output.allocNode();
+            const hkUint32 copied = output.allocateNode();
             typename Destination::Node& dstNode = output.getNode(copied);
             dstNode.m_parent = dstParent;
             dstNode.m_aabb = bounds;

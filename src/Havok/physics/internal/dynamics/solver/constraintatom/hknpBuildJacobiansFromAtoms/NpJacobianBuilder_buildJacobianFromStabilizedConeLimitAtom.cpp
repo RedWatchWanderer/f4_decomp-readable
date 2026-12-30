@@ -17,7 +17,7 @@ extern const __m128 d1_hknpBuildJacobiansFromAtoms;
 extern const __m128 d0_hknpBuildJacobiansFromAtoms;
 extern const __m128 e1_hknpBuildJacobiansFromAtoms;
 extern const __m128 e0_hknpBuildJacobiansFromAtoms;
-__forceinline static __m128 __cdecl coneAtan(const __m128 &inX) {
+__forceinline static __m128 __cdecl quadAtan(const __m128 &inX) {
   __m128 x = inX;
   __m128 sign = _mm_and_ps(*(__m128 *)hkMath::hkSse_signMask, x);
   __m128 xabs = _mm_andnot_ps(*(__m128 *)hkMath::hkSse_signMask, x);
@@ -50,7 +50,7 @@ __forceinline static __m128 __cdecl coneAtan2(const __m128 &y,
   __m128 xIsNeg = _mm_cmplt_ps(x, _mm_setzero_ps());
   __m128 ySign = _mm_and_ps(*(__m128 *)hkMath::hkSse_signMask, y);
   __m128 ratio = _mm_div_ps(y, x);
-  __m128 z = coneAtan(ratio);
+  __m128 z = quadAtan(ratio);
   z = _mm_andnot_ps(_mm_or_ps(xIsZero, yIsZero), z);
   __m128 wx = _mm_and_ps(xIsNeg, *(__m128 *)hkMath::hkSse_pi);
   wx = _mm_xor_ps(wx, ySign);

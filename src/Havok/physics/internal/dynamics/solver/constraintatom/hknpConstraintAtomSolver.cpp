@@ -2160,7 +2160,7 @@ public:
 };
 }
 
-static __forceinline void multiplySymmetric(const hkVector4f& diag, const hkVector4f& offDiag,
+static __forceinline void _multiply(const hkVector4f& diag, const hkVector4f& offDiag,
                                             const hkVector4f& v, hkVector4f& result)
 {
     result.setMul(diag, v);
@@ -2199,9 +2199,9 @@ public:
         ultimateStrength.m_diag = m_ultimateStrengthDiag;
         ultimateStrength.m_offDiag = m_ultimateStrengthOffDiag;
         yieldStrength.m_offDiag = m_yieldStrengthOffDiag;
-        multiplySymmetric(yieldStrength.m_diag, yieldStrength.m_offDiag, direction, yield);
+        _multiply(yieldStrength.m_diag, yieldStrength.m_offDiag, direction, yield);
         yield.setAbs(yield);
-        multiplySymmetric(ultimateStrength.m_diag, ultimateStrength.m_offDiag, direction, ultimate);
+        _multiply(ultimateStrength.m_diag, ultimateStrength.m_offDiag, direction, ultimate);
         ultimate.setAbs(ultimate);
         const hkSimdFloat32 zero = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
         hkSimdFloat32 ratio;
@@ -2213,7 +2213,7 @@ public:
     }
 };
 
-static __forceinline void solveBounded(const hkSymmetricMatrix3f& K, const hkVector4f& error,
+static __forceinline void _solve(const hkSymmetricMatrix3f& K, const hkVector4f& error,
                                        const hkVector4f& limit, hkVector4f& impulse)
 {
     hkVector4f diagAbs, offAbs;
@@ -2255,7 +2255,7 @@ static __forceinline void solveBounded(const hkSymmetricMatrix3f& K, const hkVec
     inverse.m_diag.setMul(invDiag, invDet);
     inverse.m_offDiag.setMul(invOff, invDet);
     hkVector4f current;
-    multiplySymmetric(inverse.m_diag, inverse.m_offDiag, error, current);
+    _multiply(inverse.m_diag, inverse.m_offDiag, error, current);
 
     hkVector4f inverseDiagonal, lower;
     inverseDiagonal.setReciprocal<HK_ACC_FULL, HK_DIV_SET_ZERO>(K.m_diag);
@@ -2316,7 +2316,7 @@ void solveDeformableLinConstraint<hknpVelocityAccumulator>(const hkQTransform& c
     vLinError.mul(schema.getErp());
 
     hkVector4f vAngImpulseA, vAngImpulseB;
-    solveBounded(K, vLinError, vMaxLinImpulse, vLinError);
+    _solve(K, vLinError, vMaxLinImpulse, vLinError);
     const hkSimdFloat32 y = vLinError.getComponent<1>();
     const hkSimdFloat32 x = vLinError.getComponent<0>();
     const hkSimdFloat32 z = vLinError.getComponent<2>();

@@ -102,7 +102,7 @@ static __forceinline void childBounds(const hkAabb& aabb, const hkVector4f& cent
   child.m_max.setComponent<1>(maxY.getComponent<I>());
 }
 
-static __forceinline int intersectBundle(const hkcdRay& ray, const hkAabb& box0, const hkAabb& box1,
+static __forceinline int hkcdIntersectRayBundleAabb(const hkcdRay& ray, const hkAabb& box0, const hkAabb& box1,
                                          const hkAabb& box2, const hkAabb& box3,
                                          const hkSimdFloat32& fraction) {
   hkVector4f nearTime0, nearTime1, nearTime2, nearTime3, farTime0, farTime1, farTime2, farTime3;
@@ -192,7 +192,7 @@ descendQuadTreeWithRay(QuadTreeWalkerStackElement* stack, int* stackSize, const 
   childBounds<3>(aabb, center, mask3, minY, maxY, box3);
 
   // Push the far child first and at most one of the two side children.
-  const int hits = intersectBundle(ray, box0, box1, box2, box3, earlyOutHitFraction);
+  const int hits = hkcdIntersectRayBundleAabb(ray, box0, box1, box2, box3, earlyOutHitFraction);
   if (hits & 4)
     pushChild(stack, *stackSize, box2, level, x, z, rotOffset - 1, rotOffset - 2);
   if (hits & 2)

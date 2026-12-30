@@ -551,7 +551,7 @@ struct hknpJacobianHeaderSchema {
   hkpSolverResults *m_solverResultInMainMemory;
   ConstraintId m_constraintId;
   ImmediateConstraintId m_immediateConstraintId;
-  void setHeaderType() {
+  void setType() {
     // The first word also serves as the schema's floating-point tag.
     *reinterpret_cast<float *>(this) += 1.1920928955078125e-7f;
     m_typeLittleEndian = 1;
@@ -569,7 +569,7 @@ static __forceinline hknpJacobianHeaderSchema *_buildHeaderSchema(
       reinterpret_cast<hknpJacobianHeaderSchema *>(out.m_jacobianSchemas.val());
   const hknpConstraint::Flags &flags = constraint->m_flags;
   hkpConstraintRuntime *runtime = out.m_constraintRuntime;
-  header->setHeaderType();
+  header->setType();
   header->m_constraintId =
       flags.anyIsSet(hknpConstraint::IMMEDIATE) ? ConstraintId::invalid() : constraint->m_id;
   header->m_solverResultInMainMemory = reinterpret_cast<hkpSolverResults *>(runtime);

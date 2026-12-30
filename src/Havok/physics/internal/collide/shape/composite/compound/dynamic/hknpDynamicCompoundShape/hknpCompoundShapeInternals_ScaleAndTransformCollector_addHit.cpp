@@ -11,7 +11,7 @@
 extern __m128 hkMath_hkSse_floatThree;    // 1.5  (rsqrt Newton constant)
 extern __m128 hkMath_hkSse_floatHalf;    // 0.5  (rsqrt Newton constant)
 
-__forceinline void hkNormalize3(hkVector4f& value)
+__forceinline void normalize(hkVector4f& value)
 {
     __m128 n2 = _mm_mul_ps(value.m_quad, value.m_quad);
     __m128 len2 = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(n2, n2, 0x55), _mm_shuffle_ps(n2, n2, 0)), _mm_shuffle_ps(n2, n2, 0xaa));
@@ -69,7 +69,7 @@ void hknpCompoundShapeInternals_Target<TR>::ScaleAndTransformCollector::addHit(h
     hit.m_position._setTransformedPos(*m_transform, hit.m_position);
     hit.m_normal.mul(m_invScale);
     hit.m_normal._setRotatedDir(m_transform->getRotation(), hit.m_normal);
-    hkNormalize3(hit.m_normal);
+    normalize(hit.m_normal);
     m_childCollector->addHit(hit);
     m_field10.m_quad = m_childCollector->m_field10.m_quad;
 }

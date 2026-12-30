@@ -855,7 +855,7 @@ struct hkVector4Comparison {
     void setAnd(const hkVector4Comparison& a, const hkVector4Comparison& b) {
         m_mask = _mm_and_ps(a.m_mask, b.m_mask);
     }
-    bool anySetXYZ() const {
+    bool anyIsSet() const {
         return (_mm_movemask_ps(m_mask) & 0x7) != 0;
     }
     hkBool32 allSetXYZ() const {
@@ -900,7 +900,7 @@ struct hkAabb {
     }
     bool isEmpty() const {
         hkVector4Comparison cmp = m_max.less(m_min);
-        return cmp.anySetXYZ();
+        return cmp.anyIsSet();
     }
     hkBool32 overlapsUpdateSmallestNonExtraHitAabb(const hkAabb& other, hkAabb& smallestNonHitAabbInOut) const {
         hkVector4Comparison mincomp = m_min.lessEqual(other.m_max);
@@ -1046,7 +1046,7 @@ struct hkVector4Comparison {
     void setAnd(const hkVector4Comparison& a, const hkVector4Comparison& b) {
         m_mask = _mm_and_ps(a.m_mask, b.m_mask);
     }
-    bool anySetXYZ() const {
+    bool anyIsSet() const {
         return (_mm_movemask_ps(m_mask) & 0x7) != 0;
     }
     hkBool32 allSetXYZ() const {
@@ -1091,7 +1091,7 @@ struct hkAabb {
     }
     bool isEmpty() const {
         hkVector4Comparison cmp = m_max.less(m_min);
-        return cmp.anySetXYZ();
+        return cmp.anyIsSet();
     }
     hkBool32 overlapsUpdateSmallestNonExtraHitAabb(const hkAabb& other, hkAabb& smallestNonHitAabbInOut) const {
         hkVector4Comparison mincomp = m_min.lessEqual(other.m_max);
@@ -1289,7 +1289,7 @@ class hknpHeightFieldShape : public hknpShape {
                               hknpCollisionQueryCollector *);
 };
 
-static inline void scaledTransform(hkTransformf &result, const hkTransformf &base,
+static inline void setTransformWithScale(hkTransformf &result, const hkTransformf &base,
                                    const hknpShapeQueryInfo &info) {
     result.getColumn(0).setMul(info.m_shapeScale.getComponent<0>(), base.getColumn(0));
     result.getColumn(1).setMul(info.m_shapeScale.getComponent<1>(), base.getColumn(1));
@@ -1351,7 +1351,7 @@ void hknpHeightFieldShape::castShapeImpl(
     hkAabb intAabb;
     {
         hkTransformf queryToTargetWithScale;
-        scaledTransform(queryToTargetWithScale, queryToTarget, queryShapeInfo);
+        setTransformWithScale(queryToTargetWithScale, queryToTarget, queryShapeInfo);
         hkAabb localQueryAabb;
         query.m_shape->calcAabb(queryToTargetWithScale, localQueryAabb);
         localQueryAabb.expandBy(aabbExpansion);
@@ -1375,8 +1375,8 @@ void hknpHeightFieldShape::castShapeImpl(
     } else {
         hkVector4f invScale;
         hkTransformf queryToWorldWithScale, targetToWorldWithScale;
-        scaledTransform(queryToWorldWithScale, *queryShapeInfo.m_shapeToWorld, queryShapeInfo);
-        scaledTransform(targetToWorldWithScale, *targetShapeInfo.m_shapeToWorld, targetShapeInfo);
+        setTransformWithScale(queryToWorldWithScale, *queryShapeInfo.m_shapeToWorld, queryShapeInfo);
+        setTransformWithScale(targetToWorldWithScale, *targetShapeInfo.m_shapeToWorld, targetShapeInfo);
         hkVector4f queryAabbHalfExtentsWs;
         hkcdRay rayInWorldSpace;
         hkAabb queryAabbWs;
@@ -1995,7 +1995,7 @@ struct hkcdRay
 
 extern const unsigned int hkVector4fComparison_maskToComparison_hknpHeightFieldShape[];
 
-inline void setMask(hkVector4fComparison& c, int mask)
+inline void set(hkVector4fComparison& c, int mask)
 {
     c.m_mask = *(const __m128*)&hkVector4fComparison_maskToComparison_hknpHeightFieldShape[mask << 2];
 }
@@ -2015,10 +2015,10 @@ void createRotationMasks(const hkcdRay& ray, int& rotOffsetOut, hkVector4fCompar
     case 4: rotOffsetOut = 3; break;
     case 0: rotOffsetOut = 0; break;
     }
-    setMask(mask0Out, minMasks[rotOffsetOut]);
-    setMask(mask1Out, minMasks[(rotOffsetOut + 1) & 3]);
-    setMask(mask2Out, minMasks[(rotOffsetOut - 2) & 3]);
-    setMask(mask3Out, minMasks[(rotOffsetOut - 1) & 3]);
+    set(mask0Out, minMasks[rotOffsetOut]);
+    set(mask1Out, minMasks[(rotOffsetOut + 1) & 3]);
+    set(mask2Out, minMasks[(rotOffsetOut - 2) & 3]);
+    set(mask3Out, minMasks[(rotOffsetOut - 1) & 3]);
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_createRotationMasks
 
@@ -2309,7 +2309,7 @@ namespace hkcdGsk {
         uint8_t m_vertexIds[4];
         uint8_t m_dimAb;
 
-        __forceinline void initEmpty()
+        __forceinline void init()
         {
             *reinterpret_cast<uint32_t*>(m_vertexIds) = 0;
             m_dimAb = 0x41;
@@ -2355,7 +2355,7 @@ static __forceinline const hkcdVertex* AllocScaledVerts(const hknpShapeQueryInfo
     return scaled;
 }
 
-static __forceinline void FreeScaledVerts(const hkcdVertex* verts, int numVerts)
+static __forceinline void hkDeallocateStack(const hkcdVertex* verts, int numVerts)
 {
     int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -2371,7 +2371,7 @@ extern "C" const float real_3fb33333;
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
 
-static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
+static __forceinline void dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
                                     const hkVector4f& a2, const hkVector4f& b2, hkVector4f& dotsOut)
 {
     hkVector4f c0; c0.setMul(a0, b0);
@@ -2445,7 +2445,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         hkVector4f c2; c2.setCross(e2, d2);
 
         hkVector4f dots;
-        Dot3_3vs3(c0, n, c1, n, c2, n, dots);
+        dot3_3vs3(c0, n, c1, n, c2, n, dots);
 
         hkVector4f closest;
         if (lo.less(dots).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
@@ -2454,8 +2454,8 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
             hkSimdFloat32 t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(nd, nn);
             closest.setSubMul(p, n, t);
         } else {
-            hkVector4f lens; Dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
-            hkVector4f proj; Dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
+            hkVector4f lens; dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
+            hkVector4f proj; dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
             hkVector4f t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(proj, lens);
             t.setClamped(t, lo, hi);
 
@@ -2501,7 +2501,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
-        cache.initEmpty();
+        cache.init();
         input.m_aTb = queryToTarget;
         hkcdGsk::GetClosestPointOutput output;
         int status = hkcdGsk::getClosestPoint(vertsB, numB, vertsA, numA, input, &cache, output);
@@ -2517,10 +2517,10 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
     }
 
     if (targetShapeInfo.m_shapeIsScaled) {
-        FreeScaledVerts(vertsB, numB);
+        hkDeallocateStack(vertsB, numB);
     }
     if (queryShapeInfo.m_shapeIsScaled) {
-        FreeScaledVerts(vertsA, numA);
+        hkDeallocateStack(vertsA, numA);
     }
 
     if (hit) {
@@ -2561,7 +2561,7 @@ extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
-    void Append(int index, int numBits)
+    void appendSubKey(int index, int numBits)
     {
         int newSize = size + numBits;
         key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
@@ -2633,7 +2633,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* queryC
         queryTriangleShape->filterInfo = targetShape->filterInfo;
 
         hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
-        triangleShapeInfo.path.Append(i, queryEms->keyBits);
+        triangleShapeInfo.path.appendSubKey(i, queryEms->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
         childQuery.shape = queryTriangleShape;
@@ -2655,7 +2655,7 @@ namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape {
 extern void hkTransformf_setMul(hkTransformf* self, const hkTransformf& a, const hkTransformf& b);
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
+inline void _mulTransformTransform(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.getColumn(0).m_quad;
     const __m128 c1 = aTb.getColumn(1).m_quad;
@@ -2816,7 +2816,7 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* queryContext, 
         hkTransformf_setMul(&queryChildToTarget, queryToTarget, queryChild.m_transform);
 
         hkTransformf queryChildToWorld;
-        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
+        _mulTransformTransform(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
 
         const hknpShape* childShape = queryChild.m_shape;
         hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
@@ -2978,7 +2978,7 @@ extern "C" void hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape(
     hknpCollisionQueryCollector* collector);
 
 template <typename T>
-static inline void hkSwap(T& a, T& b) {
+static inline void swap(T& a, T& b) {
     T t = a;
     a = b;
     b = t;
@@ -3021,7 +3021,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape(
         !queryAndTargetSwapped,
         &flippedCollector);
 
-    hkSwap(queryContext->m_queryTriangle, queryContext->m_targetTriangle);
+    swap(queryContext->m_queryTriangle, queryContext->m_targetTriangle);
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape
 
@@ -4712,7 +4712,7 @@ struct HeightCacheT
         return true;
     }
 
-    void set(int x, int z, const hkVector4f* heights, unsigned short shapeTag, unsigned int triangleFlip)
+    void put(int x, int z, const hkVector4f* heights, unsigned short shapeTag, unsigned int triangleFlip)
     {
         int ix = x & 7;
         int iz = z & 7;
@@ -4738,7 +4738,7 @@ struct QuadCollector
         if (!m_cache.get(x, z, heightOut, shapeTagOut, triangleFlipOut))
         {
             m_obj->getQuadInfoAt(x, z, heightOut, shapeTagOut, triangleFlipOut);
-            m_cache.set(x, z, heightOut, *shapeTagOut, *triangleFlipOut);
+            m_cache.put(x, z, heightOut, *shapeTagOut, *triangleFlipOut);
         }
     }
 };
@@ -4920,7 +4920,7 @@ static __forceinline void closestResidual(hkVector4f pa, hkVector4f pb, hkVector
   closest.setSelect(maskC, delta, pc);
 }
 
-static __forceinline void closestOnTriangle(hkVector4f p, const hkVector4f &a, const hkVector4f &b,
+static __forceinline void hkcdPointTriangleProject(hkVector4f p, const hkVector4f &a, const hkVector4f &b,
                                             const hkVector4f &c, hkVector4f &closest) {
   hkVector4f lower, upper;
   lower.setXYZ_W(hkVector4f::getZero(), hkVector4f::getConstant<HK_QUADREAL_MINUS_MAX>());
@@ -5015,7 +5015,7 @@ bool hknpConvexShapeUtil::getClosestPointsToTriangleWithScale(
 
   hkVector4f positionInShape, closest, dir;
   positionInShape._setTransformedPos(queryToTarget, scaledQueryVertex);
-  closestOnTriangle(positionInShape, targetShapeVertices[0], targetShapeVertices[1], targetShapeVertices[2], closest);
+  hkcdPointTriangleProject(positionInShape, targetShapeVertices[0], targetShapeVertices[1], targetShapeVertices[2], closest);
   dir.m_quad = _mm_sub_ps(positionInShape.m_quad, closest.m_quad);
   hkSimdFloat32 distanceSq = dir.lengthSquared<3>();
   if (distanceSq.isLess(collector->m_earlyOutThreshold * collector->m_earlyOutThreshold)) {
@@ -5050,7 +5050,7 @@ namespace ns_hknpMinMaxQuadTree_getMinMax {
 extern __declspec(align(16)) const float hkIntVector_convertU32ToF32_two16[4];
 
 // Each lane is split into two signed-convertible 16-bit halves.
-static __forceinline void ConvertUnsignedLanes(const hkIntVector& vector, hkVector4f& vOut)
+static __forceinline void convertU32ToF32(const hkIntVector& vector, hkVector4f& vOut)
 {
     hkQuadUint hi = _mm_srli_epi32(vector.m_quad, 16);
     hkQuadUint lo = _mm_srli_epi32(_mm_slli_epi32(vector.m_quad, 16), 16);
@@ -5096,10 +5096,10 @@ void hknpMinMaxQuadTree::getMinMax(int level, int x, int z, hkVector4f* __restri
         hkVector4f maxF;
 
         minIntVector.setConvertLowerU16ToU32(minMax);
-        ConvertUnsignedLanes(minIntVector, minF);
+        convertU32ToF32(minIntVector, minF);
         minOut->setAddMul(m_offset, minF, multiplier);
         maxIntVector.setConvertUpperU16ToU32(minMax);
-        ConvertUnsignedLanes(maxIntVector, maxF);
+        convertU32ToF32(maxIntVector, maxF);
         maxOut->setAddMul(m_offset, maxF, multiplier);
 
     }

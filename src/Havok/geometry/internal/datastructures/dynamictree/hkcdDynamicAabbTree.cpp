@@ -292,7 +292,7 @@ static inline int internalIndex(PtrTree* t, unsigned int parent, unsigned int ch
 static inline void replaceChild(PtrTree* t, unsigned int parent, unsigned int oldChild, unsigned int newChild) {
     getNode(t, parent)->m_children[internalIndex(t, parent, oldChild)] = newChild;
 }
-static inline hkBool32 updateContain(PtrTree* t, unsigned int index, const hkAabb& aabb) {
+static inline hkBool32 updateAabbFromChildrenAndCheckContainement(PtrTree* t, unsigned int index, const hkAabb& aabb) {
     Node* n = getNode(t, index);
     hkAabb u;
     u.m_min = getNode(t, n->m_children[0])->m_aabb.m_min;
@@ -333,7 +333,7 @@ void hkcdDynamicAabbTree::remove(unsigned int handle) {
             do {
                 unsigned int newParent = parent->m_parent;
                 unsigned int index = getIndex(tree, parent);
-                if (updateContain(tree, index, aabb))
+                if (updateAabbFromChildrenAndCheckContainement(tree, index, aabb))
                     break;
                 parent = newParent ? getNode(tree, newParent) : 0;
             } while (parent);
@@ -686,7 +686,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -696,7 +696,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -712,7 +712,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -725,7 +725,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -1090,7 +1090,7 @@ template<class Tree> struct WrappedAllPairsQuery {
 };
 
 template<class T> struct hkLocalArray : hkArray<T> {
-    __forceinline void popBackUnchecked() { --this->m_size; }
+    __forceinline void popBack() { --this->m_size; }
     T* m_localMemory;
     int m_initialCapacity;
 };
@@ -1100,7 +1100,7 @@ template<int Capacity, class Slot> struct Dynamic {
     hkLocalArray<Slot> m_stack;
     __forceinline const Slot& pop() {
         const Slot& slot = m_stack.back();
-        m_stack.popBackUnchecked();
+        m_stack.popBack();
         return slot;
     }
     __forceinline void push(const Slot& slot) {
@@ -3514,7 +3514,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -3524,7 +3524,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -3540,7 +3540,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -3553,7 +3553,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -3610,7 +3610,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -3620,7 +3620,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -3636,7 +3636,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -3649,7 +3649,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -3706,7 +3706,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -3716,7 +3716,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -3732,7 +3732,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -3745,7 +3745,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -5648,22 +5648,22 @@ struct hkcdAabbTreeQueries
 template <typename TREE>
 struct WrappedClosestPointQuery
 {
-	__forceinline hkUint32 processLeaf(const typename TREE::NodeContext& leaf, hkVector4Parameter point, hkSimdReal& distanceSquared)
+	__forceinline hkUint32 processLeaf(const typename TREE::NodeContext& leaf, hkVector4Parameter point, hkSimdReal& pointAabbDistanceSquared)
 	{
 		hkVector4 closest = point;
 		hkSimdReal d;
 		if (m_collector)
 		{
-			d = m_collector->processLeaf(leaf.m_node->getLeafData(), leaf.m_aabb, point, closest, distanceSquared);
+			d = m_collector->processLeaf(leaf.m_node->getLeafData(), leaf.m_aabb, point, closest, pointAabbDistanceSquared);
 		}
 		else
 		{
 			leaf.m_aabb.projectPoint(closest, closest);
 			d = closest.distanceToSquared(point);
 		}
-		if (d.isLess(distanceSquared))
+		if (d.isLess(pointAabbDistanceSquared))
 		{
-			distanceSquared = d;
+			pointAabbDistanceSquared = d;
 			m_closestPoint = closest;
 			m_key = leaf.m_node->getLeafData();
 		}
@@ -5727,7 +5727,7 @@ struct hkcdTreeQueries
 	struct ClosestFromPointWrapper : public BaseWrapper<QUERY>
 	{
 		template <typename NODE_CONTEXT>
-		__forceinline hkSimdReal distanceSquared(const NODE_CONTEXT& context) const
+		__forceinline hkSimdReal pointAabbDistanceSquared(const NODE_CONTEXT& context) const
 		{
 			hkVector4 cp; cp.setMax(context.m_aabb.m_min, m_point);
 			cp.setMin(context.m_aabb.m_max, cp);
@@ -5737,14 +5737,14 @@ struct hkcdTreeQueries
 		template <typename NODE_CONTEXT>
 		__forceinline bool processNode(const NODE_CONTEXT& context)
 		{
-			return distanceSquared(context).isLessEqual(m_distanceSquared) != 0;
+			return pointAabbDistanceSquared(context).isLessEqual(m_distanceSquared) != 0;
 		}
 
 		template <typename TREE, typename NODE_CONTEXT>
 		__forceinline int processChildren(const NODE_CONTEXT* children)
 		{
-			const hkSimdReal d0 = distanceSquared(children[0]);
-			const hkSimdReal d1 = distanceSquared(children[1]);
+			const hkSimdReal d0 = pointAabbDistanceSquared(children[0]);
+			const hkSimdReal d1 = pointAabbDistanceSquared(children[1]);
 			const int mask = ((d0.isLessEqual(m_distanceSquared) && this->m_query->isNodeEnabled(children[0])) ? 1 : 0) | ((d1.isLessEqual(m_distanceSquared) && this->m_query->isNodeEnabled(children[1])) ? 2 : 0);
 			if (mask == 3)
 			{
@@ -6586,7 +6586,7 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int32_t numByte
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int32_t numBytes);
 }
 
-static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
+static __forceinline void* fastBlockAlloc(hkLifoAllocator* alloc, int32_t numBytes) {
     uint8_t* p = alloc->cur;
     uint8_t* next = p + numBytes;
     if (alloc->slabSize >= numBytes && next <= alloc->end) {
@@ -6596,7 +6596,7 @@ static __forceinline void* FastBlockAlloc(hkLifoAllocator* alloc, int32_t numByt
     return hkLifoAllocator_allocateFromNewSlab(alloc, numBytes);
 }
 
-static __forceinline void FastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
+static __forceinline void fastBlockFree(hkLifoAllocator* alloc, void* p, int32_t numBytes) {
     int32_t aligned = (numBytes + 0xf) & ~0xf;
     if (numBytes <= alloc->slabSize && (uint8_t*)p + aligned == alloc->cur && alloc->firstNonLifoEnd != p) {
         alloc->cur = (uint8_t*)p;
@@ -6612,7 +6612,7 @@ __forceinline DynamicStack::DynamicStack(int32_t cap) {
     initialCapacity = cap;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t bytes = (cap * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
-    Slot* p = (Slot*)FastBlockAlloc(alloc, bytes);
+    Slot* p = (Slot*)fastBlockAlloc(alloc, bytes);
     data = p;
     initialStorage = p;
     capacityAndFlags = (uint32_t)cap | 0x80000000u;
@@ -6625,7 +6625,7 @@ __forceinline DynamicStack::~DynamicStack() {
     }
     int32_t bytes = (initialCapacity * (int32_t)sizeof(Slot) + 0x7f) & ~0x7f;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    FastBlockFree(alloc, init, bytes);
+    fastBlockFree(alloc, init, bytes);
     size = 0;
     int32_t capFlags = (int32_t)capacityAndFlags;
     if (capFlags >= 0) {
@@ -6992,7 +6992,7 @@ static inline int internalIndex(PtrTree* t, unsigned int parent, unsigned int ch
 static inline void replaceChild(PtrTree* t, unsigned int parent, unsigned int oldChild, unsigned int newChild) {
     getNode(t, parent)->m_children[internalIndex(t, parent, oldChild)] = newChild;
 }
-static inline hkBool32 updateContain(PtrTree* t, unsigned int index, const hkAabb& aabb) {
+static inline hkBool32 updateAabbFromChildrenAndCheckContainement(PtrTree* t, unsigned int index, const hkAabb& aabb) {
     Node* n = getNode(t, index);
     hkAabb u;
     u.m_min = getNode(t, n->m_children[0])->m_aabb.m_min;
@@ -7022,7 +7022,7 @@ unsigned int Tree<DynamicStorage32>::internalRemove(unsigned int leafIndex) {
             do {
                 unsigned int newParent = parent->m_parent;
                 unsigned int index = getIndex(t, parent);
-                if (updateContain(t, index, aabb))
+                if (updateAabbFromChildrenAndCheckContainement(t, index, aabb))
                     return index;
                 parent = newParent ? getNode(t, newParent) : 0;
             } while (parent);
@@ -7198,7 +7198,7 @@ static inline int internalIndex(PtrTree* t, unsigned int parent, unsigned int ch
 static inline void replaceChild(PtrTree* t, unsigned int parent, unsigned int oldChild, unsigned int newChild) {
     getNode(t, parent)->m_children[internalIndex(t, parent, oldChild)] = newChild;
 }
-static inline hkBool32 updateContain(PtrTree* t, unsigned int index, const hkAabb& aabb) {
+static inline hkBool32 updateAabbFromChildrenAndCheckContainement(PtrTree* t, unsigned int index, const hkAabb& aabb) {
     Node* n = getNode(t, index);
     hkAabb u;
     u.m_min = getNode(t, n->m_children[0])->m_aabb.m_min;
@@ -7281,7 +7281,7 @@ void Tree<DynamicStorage32>::optimizeIncremental(int passes, int lookahead) {
                         do {
                             unsigned int newParent = parent->m_parent;
                             unsigned int index = getIndex(t, parent);
-                            if (updateContain(t, index, aabb)) {
+                            if (updateAabbFromChildrenAndCheckContainement(t, index, aabb)) {
                                 insertionPoint = index;
                                 goto removed;
                             }
@@ -7779,7 +7779,7 @@ static inline int internalIndex(PtrTree* t, unsigned int parent, unsigned int ch
 static inline void replaceChild(PtrTree* t, unsigned int parent, unsigned int oldChild, unsigned int newChild) {
     getNode(t, parent)->m_children[internalIndex(t, parent, oldChild)] = newChild;
 }
-static inline hkBool32 updateContain(PtrTree* t, unsigned int index, const hkAabb& aabb) {
+static inline hkBool32 updateAabbFromChildrenAndCheckContainement(PtrTree* t, unsigned int index, const hkAabb& aabb) {
     Node* n = getNode(t, index);
     hkAabb u;
     u.m_min = getNode(t, n->m_children[0])->m_aabb.m_min;
@@ -7810,7 +7810,7 @@ void Tree<DynamicStorage32>::remove(unsigned int leaf) {
             do {
                 unsigned int newParent = parent->m_parent;
                 unsigned int index = getIndex(t, parent);
-                if (updateContain(t, index, aabb))
+                if (updateAabbFromChildrenAndCheckContainement(t, index, aabb))
                     break;
                 parent = newParent ? getNode(t, newParent) : 0;
             } while (parent);

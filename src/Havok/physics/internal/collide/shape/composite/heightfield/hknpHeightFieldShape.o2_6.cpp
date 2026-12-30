@@ -291,7 +291,7 @@ namespace hknpHeightFieldShapeUtils
     };
 
     // Puts the vector with the larger x component first.
-    __forceinline void sortPair(hkVector4& a, hkVector4& b)
+    __forceinline void sortByX(hkVector4& a, hkVector4& b)
     {
         const hkVector4 tmp = a;
         hkVector4Comparison mask;
@@ -343,11 +343,11 @@ namespace hknpHeightFieldShapeUtils
         }
 
         // Farthest child first, so that the nearest one is on top of the stack.
-        sortPair(distances[0], distances[2]);
-        sortPair(distances[1], distances[3]);
-        sortPair(distances[0], distances[1]);
-        sortPair(distances[2], distances[3]);
-        sortPair(distances[1], distances[2]);
+        sortByX(distances[0], distances[2]);
+        sortByX(distances[1], distances[3]);
+        sortByX(distances[0], distances[1]);
+        sortByX(distances[2], distances[3]);
+        sortByX(distances[1], distances[2]);
 
         for (int i = 0; i < 4; i++)
         {

@@ -1058,7 +1058,7 @@ struct CodecRawUlong {
 struct Tree {
     CodecRawUlong* m_nodes;
 
-    hkUint64 nextNode(hkUint64 root, hkUint64 cur) const {
+    hkUint64 nextLeftNode(hkUint64 root, hkUint64 cur) const {
         if (!cur) return 0;
         if ((int)m_nodes[cur].m_left != 0) {
             return m_nodes[cur].m_left;
@@ -1088,7 +1088,7 @@ void Tree::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_collectNodes(h
         hkUint64 cur = m_nodes[node].m_left;
         while (cur) {
             indices.pushBack(cur);
-            cur = nextNode(node, cur);
+            cur = nextLeftNode(node, cur);
         }
     }
 }
@@ -2637,7 +2637,7 @@ struct Codec3Axis4
 {
     hkUint32 m_packed;
 
-    int getRightChildOffset() const { return reinterpret_cast<const hkUint8*>(&m_packed)[3] & 0xfe; }
+    int getDelta() const { return reinterpret_cast<const hkUint8*>(&m_packed)[3] & 0xfe; }
 
     static void unpack(const hkAabb& parent, const Codec3Axis4& left, const Codec3Axis4& right,
                        hkAabb& leftBounds, hkAabb& rightBounds);
@@ -2711,7 +2711,7 @@ template <>
 void Tree<DynamicStorage4>::fetchChildren(const NodeContext& context, NodeContext* children, bool) const
 {
     children[0].m_index = context.m_index + 1;
-    children[1].m_index = context.m_node->getRightChildOffset() + context.m_index;
+    children[1].m_index = context.m_node->getDelta() + context.m_index;
     children[0].m_node = &m_nodes[children[0].m_index];
     children[1].m_node = &m_nodes[children[1].m_index];
     Codec3Axis4::unpack(context.m_aabb, *children[0].m_node, *children[1].m_node, children[0].m_aabb, children[1].m_aabb);
@@ -3033,7 +3033,7 @@ public:
         __forceinline Index getParent(Index i) const { return this->getNode(i).m_parent; }
 
         // Number of ancestors of a node.
-        __forceinline int getDepth(Index i) const
+        __forceinline int getLevel(Index i) const
         {
             int depth = 0;
             for (Index p = i; getParent(p); p = getParent(p))
@@ -3096,7 +3096,7 @@ public:
         {
             __forceinline void append(const Tree& tree, Index leaf)
             {
-                const int height = tree.getDepth(leaf) - m_baseDepth;
+                const int height = tree.getLevel(leaf) - m_baseDepth;
                 m_height = hkMath::max2(m_height, height);
             }
 
@@ -3116,7 +3116,7 @@ int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getHeight(Index n
     collector.m_height = 0;
     if (node)
     {
-        collector.m_baseDepth = getDepth(node);
+        collector.m_baseDepth = getLevel(node);
         collectLeavesWithCollector(node, collector);
     }
     return collector.m_height;
@@ -3299,7 +3299,7 @@ namespace hkcdStaticTree
 	{
 		static void unpack(const hkAabb& parent, const Codec3Axis& codec, hkAabb& aabbOut);
 
-		int getRightOffset() const { return m_data & 0xfe; }
+		int getDelta() const { return m_data & 0xfe; }
 
 		unsigned char m_xyz[3];
 		unsigned char m_data;
@@ -3332,7 +3332,7 @@ namespace hkcdStaticTree
 				hkAabb childAabb;
 				int childrenIndex[2];
 				childrenIndex[0] = currentNode + 1;
-				childrenIndex[1] = currentNode + this->m_nodes[currentNode].getRightOffset();
+				childrenIndex[1] = currentNode + this->m_nodes[currentNode].getDelta();
 				int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 				Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
 				currentNode = nextNode;
@@ -3811,7 +3811,7 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
         int m_sectionIndex;
 
         // Name inferred from the mesh bounds and quantization factors.
-        static void getCodecParameters(const hkAabb& domain, CodecParameters& params)
+        static void setupParameters(const hkAabb& domain, CodecParameters& params)
         {
             hkVector4f invBitScales;
             invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
@@ -3831,7 +3831,7 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
             m_dataRuns = 0;
             m_numPackedVertices = 0;
             m_cachedSectionIndex = m_sectionIndex = -1;
-            getCodecParameters(mesh->m_domain, m_meshParams);
+            setupParameters(mesh->m_domain, m_meshParams);
         }
     };
 

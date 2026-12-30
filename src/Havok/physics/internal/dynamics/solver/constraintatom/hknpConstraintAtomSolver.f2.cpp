@@ -29,7 +29,7 @@ public:
     const unsigned char* m_currentByteLocation;
     int m_numElementsToRead;
     int m_numElementsToReadInThisBlock;
-    const unsigned char* advance(int size) {
+    const unsigned char* advanceAndAccessNext(int size) {
         if (--m_numElementsToReadInThisBlock > 0) {
             const unsigned char* next = m_currentByteLocation + size;
             m_currentByteLocation = next;
@@ -204,7 +204,7 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
     while (com)
     {
         const int tempsCount = *reinterpret_cast<const int*>(tempsReader.m_currentByteLocation);
-        const float* __restrict rhs = reinterpret_cast<const float*>(tempsReader.advance(4));
+        const float* __restrict rhs = reinterpret_cast<const float*>(tempsReader.advanceAndAccessNext(4));
         const ConstraintHeader* __restrict header = reinterpret_cast<const ConstraintHeader*>(com);
         const unsigned char* schemasEnd = com + 16 * header->m_sizeInQuads;
         const unsigned int idA = header->m_solverIdA;
@@ -430,8 +430,8 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
         {
             fireConstraintExport(tl, constraintAtomFlags, constraintId, immId, solverExport);
         }
-        tempsReader.advance(tempsCount * 4);
-        com = schemaReader.advance(int(schemasEnd - com));
+        tempsReader.advanceAndAccessNext(tempsCount * 4);
+        com = schemaReader.advanceAndAccessNext(int(schemasEnd - com));
     }
 }
 }   // namespace ns_hknpConstraintAtomSolver_exportImpl

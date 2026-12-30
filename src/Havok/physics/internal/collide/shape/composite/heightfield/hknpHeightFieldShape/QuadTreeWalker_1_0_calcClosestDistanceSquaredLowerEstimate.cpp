@@ -195,7 +195,7 @@ template <int WorldSpace, int Cache> struct QuadTreeWalker {
   struct QuadCollector {
     const hknpHeightFieldShape *shape;
     QuadInfo quad;
-    inline void get(int x, int z) {
+    inline void gatherHeightsAndInfo(int x, int z) {
       shape->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
     }
   } m_collector;
@@ -225,7 +225,7 @@ bool QuadTreeWalker<1, 0>::calcClosestDistanceSquaredLowerEstimate(const hkVecto
     NodeType nodeEval;
     if (node.m_level == 0) {
       if (node.m_x < m_shape->m_intSizeX && node.m_z < m_shape->m_intSizeZ) {
-        m_collector.get(node.m_x, node.m_z);
+        m_collector.gatherHeightsAndInfo(node.m_x, node.m_z);
         m_quad.m_heights = m_collector.quad.m_heights;
         m_quad.m_shapeTag = m_collector.quad.m_shapeTag;
         m_quad.m_flip = m_collector.quad.m_flip;

@@ -2240,7 +2240,7 @@ public:
 };
 
 // src: Havok SDK hkcdRay.inl. Normalize signed zero before computing reciprocals.
-static inline void setRayDirection(hkcdRay& ray, hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
+static inline void hkcdRay_setDirection(hkcdRay& ray, hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
 {
     hkVector4f zero; zero.setZero();
     hkVector4f directionV;
@@ -2406,7 +2406,7 @@ namespace
                 directionInBody.setAdd(prod0, prod1);
                 directionInBody.add(prod2);
 
-                setRayDirection(m_query.m_ray, directionInBody, m_maxFraction);
+                hkcdRay_setDirection(m_query.m_ray, directionInBody, m_maxFraction);
                 m_query.m_ray.m_origin = originInBody;
 
                 const hknpShape* targetShape = body.m_shape;
@@ -2537,7 +2537,7 @@ void hknpHybridBroadPhase::castShape(const hknpShapeCastQuery& query, const hkRo
     hkVector4f intDirection;
     intSpaceUtil.transformDirectionIntoIntSpace(direction, intDirection);
     hkcdRay intRay;
-    setRayDirection(intRay, intDirection, hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+    hkcdRay_setDirection(intRay, intDirection, hkSimdFloat32::getConstant<HK_QUADREAL_0>());
     intRay.m_origin = intOrigin;
 
     for (hkUint8 i = 0; i < m_numLayers; i++)
@@ -2562,7 +2562,7 @@ namespace ns_hknpHybridBroadPhase_getClosestPoints {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/Aabb16/hkAabb16.h (shared layout + getKey helper)
-static inline void hkAabb16_getKey(const hkAabb16& a, unsigned int& key) { key = (a.m_key1 << 16) | a.m_key; }
+static inline void getKey(const hkAabb16& a, unsigned int& key) { key = (a.m_key1 << 16) | a.m_key; }
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/IntSpaceUtil/hkIntSpaceUtil.h (the one used member)
 class hkIntSpaceUtil
@@ -3105,7 +3105,7 @@ namespace
                 }
 
                 unsigned int targetBodyId;
-                hkAabb16_getKey(aabb16, targetBodyId);
+                getKey(aabb16, targetBodyId);
                 const hknpBody* body = &m_bodies[targetBodyId];
                 const hknpBody* queryBody = m_query.m_body;
 
@@ -5282,7 +5282,7 @@ public:
     // One vector per spatial component, with one AABB in each SIMD lane.
     struct Coordinates4 { hkVector4f x, y, z; };
 
-    static __forceinline hkBool32 visitLeaf(const Tree::LeafData* leaf, RayCastVisitor& visitor);
+    static __forceinline hkBool32 visit(const Tree::LeafData* leaf, RayCastVisitor& visitor);
     static __forceinline void traverse(const Tree* tree, unsigned int rootIdx,
         const hkcdRay& rayInTreeSpace, RayCastVisitor& visitor);
     static __forceinline void castShape(const hknpShape* shape, hknpCollisionQueryContext* context,
@@ -5299,7 +5299,7 @@ public:
     }
 
     // Q14: nearest enters as a cutoff and returns the entry fraction for ordering the children.
-    static __forceinline hkBool32 intersectAabb(const hkcdRay& rayInTreeSpace,
+    static __forceinline hkBool32 hkcdIntersectRayAabb(const hkcdRay& rayInTreeSpace,
         const hkAabb& bounds, hkSimdFloat32& nearest)
     {
         const hkSimdFloat32 limit = nearest;
@@ -5384,14 +5384,14 @@ __forceinline void hkcdRay_setDirection(hkVector4fParameter direction, hkSimdFlo
     ray->m_invDirection = invDirection;
 }
 
-static __forceinline void hkcdRay_setOriginDirection(hkcdRay& ray, hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
+static __forceinline void setOriginDirection(hkcdRay& ray, hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
 {
     hkcdRay_setDirection(direction, fraction, &ray);
     ray.m_origin = origin;
 }
 
 // The 16-bit limits are unsigned. The fourth word in each limit is a key, not a spatial coordinate.
-static __forceinline void unpackAabb(const hkAabb16& volume, hkAabb& bounds)
+static __forceinline void convertIntToFloatAabbIntSpace(const hkAabb16& volume, hkAabb& bounds)
 {
     hkIntVector packed, lo, hi;
     packed.load<4>(reinterpret_cast<const hkUint32*>(&volume));
@@ -5415,7 +5415,7 @@ __forceinline void hknpHybridBroadPhaseUtils::castShape(const hknpShape* shape, 
     monitorEvent(stream, "Et");
 }
 
-__forceinline hkBool32 hknpHybridBroadPhaseUtils::visitLeaf(const Tree::LeafData* leaf, RayCastVisitor& visitor)
+__forceinline hkBool32 hknpHybridBroadPhaseUtils::visit(const Tree::LeafData* leaf, RayCastVisitor& visitor)
 {
     hknpShapeQueryInfo targetInfo;
     hknpQueryFilterData filterData;
@@ -5512,7 +5512,7 @@ __forceinline hkBool32 hknpHybridBroadPhaseUtils::visitLeaf(const Tree::LeafData
                         origin._setTransformedInversePos(body->m_transform, visitor.m_rayStartPoint);
                         hkVector4f direction;
                         direction._setRotatedInverseDir(body->m_transform.getRotation(), visitor.m_rayDirection);
-                        hkcdRay_setOriginDirection(visitor.m_targetQuery.m_ray, origin, direction, visitor.m_hitFraction);
+                        setOriginDirection(visitor.m_targetQuery.m_ray, origin, direction, visitor.m_hitFraction);
 
                         // Q14: keep the shape and filter inputs local until the virtual codec call.
                         const hknpShape* shape = body->m_shape;
@@ -5562,12 +5562,12 @@ __forceinline void hknpHybridBroadPhaseUtils::traverse(const Tree* tree, unsigne
                 const Tree::Node* node0 = &tree->m_nodeManager.m_nodes[child0];
                 const Tree::Node* node1 = &tree->m_nodeManager.m_nodes[child1];
 
-                hkAabb bounds0; unpackAabb(node0->m_volume, bounds0);
-                hkAabb bounds1; unpackAabb(node1->m_volume, bounds1);
+                hkAabb bounds0; convertIntToFloatAabbIntSpace(node0->m_volume, bounds0);
+                hkAabb bounds1; convertIntToFloatAabbIntSpace(node1->m_volume, bounds1);
                 hkSimdFloat32 near0 = visitor.m_hitFraction;
-                const hkBool32 hit0 = intersectAabb(rayInTreeSpace, bounds0, near0);
+                const hkBool32 hit0 = hkcdIntersectRayAabb(rayInTreeSpace, bounds0, near0);
                 hkSimdFloat32 near1 = visitor.m_hitFraction;
-                const hkBool32 hit1 = intersectAabb(rayInTreeSpace, bounds1, near1);
+                const hkBool32 hit1 = hkcdIntersectRayAabb(rayInTreeSpace, bounds1, near1);
 
                 if (hit0 & hit1)
                 {
@@ -5597,7 +5597,7 @@ __forceinline void hknpHybridBroadPhaseUtils::traverse(const Tree* tree, unsigne
             else
             {
                 const Tree::LeafData* leaf = &tree->m_leafDatas[node->m_leafData.m_leafArrayIdx];
-                if (visitLeaf(leaf, visitor))
+                if (visit(leaf, visitor))
                     return;
             }
 
@@ -5873,7 +5873,7 @@ public:
 };
 
 // Havok 2014.1.0 SDK: Common/Base/Types/Geometry/Aabb16/hkAabb16.inl:28-31
-static __forceinline void hkAabb16_getKey(const hkAabb16& aabb, hkUint32& key) // hkAabb16.inl:28
+static __forceinline void getKey(const hkAabb16& aabb, hkUint32& key) // hkAabb16.inl:28
 {
     key = (aabb.m_key1 << 16) | aabb.m_key;
 }
@@ -5896,7 +5896,7 @@ static __forceinline void hkcdRay_setDirection(hkVector4fParameter direction, hk
     ray->m_invDirection = invDirection;
 }
 
-static __forceinline void hkcdRay_setOriginDirection(hkcdRay& ray, hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction) // hkcdRay.inl:32
+static __forceinline void setOriginDirection(hkcdRay& ray, hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction) // hkcdRay.inl:32
 {
     hkcdRay_setDirection(direction, fraction, &ray);
     ray.m_origin = origin;
@@ -6388,7 +6388,7 @@ __declspec(align(16)) struct ShapeCastVisitor // src: PC_PDB_2019 (0x350)
             }
 
             unsigned int targetBodyId;
-            hkAabb16_getKey(aabb, targetBodyId);
+            getKey(aabb, targetBodyId);
             const hknpBody* body = &m_bodies[targetBodyId];
 
             const hknpBody* queryBody = m_localQuery.m_body;
@@ -6413,7 +6413,7 @@ __declspec(align(16)) struct ShapeCastVisitor // src: PC_PDB_2019 (0x350)
             queryStartTargetSpace._setTransformedInversePos(body->m_transform, m_queryStartPoint);
             hkVector4f queryDirTargetSpace;
             queryDirTargetSpace._setRotatedInverseDir(body->m_transform.getRotation(), m_queryDirection);
-            hkcdRay_setOriginDirection(m_localQuery.m_ray, queryStartTargetSpace, queryDirTargetSpace, m_hitFraction);
+            setOriginDirection(m_localQuery.m_ray, queryStartTargetSpace, queryDirTargetSpace, m_hitFraction);
 
             const hknpShape* targetShape = body->m_shape;
             targetShapeFilterData.setFromBody(*body);
@@ -6843,7 +6843,7 @@ public:
     // Each vector holds one axis for four adjacent boxes.
     struct Coordinates4 { hkVector4f x, y, z; };
 
-    static __forceinline hkBool32 visitLeaf(const Tree::LeafData* leaf, RayCastVisitor& visitor);
+    static __forceinline hkBool32 visit(const Tree::LeafData* leaf, RayCastVisitor& visitor);
     static __forceinline void castShape(const hknpShape* shape, hknpCollisionQueryContext* context,
         const hknpRayCastQuery& query, const hknpQueryFilterData& filterData,
         const hknpShapeQueryInfo& targetInfo, hknpCollisionQueryCollector* hitCollector);
@@ -6929,7 +6929,7 @@ static __forceinline void hkcdRay_setDirection(hkVector4fParameter direction,
     ray->m_invDirection = invDirection;
 }
 
-static __forceinline void hkcdRay_setOriginDirection(hkcdRay& ray,
+static __forceinline void setOriginDirection(hkcdRay& ray,
     hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
 {
     hkcdRay_setDirection(direction, fraction, &ray);
@@ -6937,7 +6937,7 @@ static __forceinline void hkcdRay_setOriginDirection(hkcdRay& ray,
 }
 
 // The fourth lane of each packed endpoint contains part of the body key.
-static __forceinline void unpackAabb(const hkAabb16& volume, hkAabb& bounds)
+static __forceinline void convertIntToFloatAabbIntSpace(const hkAabb16& volume, hkAabb& bounds)
 {
     hkIntVector packed, lo, hi;
     packed.load<4>(reinterpret_cast<const hkUint32*>(&volume));
@@ -6978,7 +6978,7 @@ __forceinline hkBool32 hknpHybridBroadPhaseUtils::visitBody(RayCastVisitor& visi
         origin._setTransformedInversePos(body->m_transform, visitor.m_rayStartPoint);
         hkVector4f direction;
         direction._setRotatedInverseDir(body->m_transform.getRotation(), visitor.m_rayDirection);
-        hkcdRay_setOriginDirection(visitor.m_targetQuery.m_ray, origin, direction, visitor.m_hitFraction);
+        setOriginDirection(visitor.m_targetQuery.m_ray, origin, direction, visitor.m_hitFraction);
 
         const hknpShape* shape = body->m_shape;
         fillInfo(targetInfo, body, shape);
@@ -7007,7 +7007,7 @@ __forceinline void hknpHybridBroadPhaseUtils::fillInfo(hknpShapeQueryInfo& targe
     targetInfo.m_shapeConvexRadius = shape->m_convexRadius;
 }
 
-__forceinline hkBool32 hknpHybridBroadPhaseUtils::visitLeaf(const Tree::LeafData* leaf, RayCastVisitor& visitor)
+__forceinline hkBool32 hknpHybridBroadPhaseUtils::visit(const Tree::LeafData* leaf, RayCastVisitor& visitor)
 {
     hknpShapeQueryInfo targetInfo;
     hknpQueryFilterData filterData;
@@ -7124,7 +7124,7 @@ __forceinline hkBool32 hknpHybridBroadPhaseUtils::visitLeaf(const Tree::LeafData
 // src: Havok 2014.1.0 SDK Geometry/Internal/Algorithms/Intersect/hkcdIntersectRayAabb.inl:14-75
 // Q14: Pass the current limit by value and keep the entry fraction as the output.
 // The two child tests share a limit until one of the leaves updates the visitor.
-static __forceinline hkBool32 intersectAabb(const hkcdRay& rayInTreeSpace, const hkAabb& bounds,
+static __forceinline hkBool32 hkcdIntersectRayAabb(const hkcdRay& rayInTreeSpace, const hkAabb& bounds,
     hkSimdFloat32 limit, hkSimdFloat32& nearest)
 {
     hkAabb relative;
@@ -7170,13 +7170,13 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::castRay<RayCastVi
                 const Node* node1 = &tree->m_nodeManager.m_nodes[child1];
 
                 hkAabb bounds0;
-                unpackAabb(node0->m_volume, bounds0);
+                convertIntToFloatAabbIntSpace(node0->m_volume, bounds0);
                 hkAabb bounds1;
-                unpackAabb(node1->m_volume, bounds1);
+                convertIntToFloatAabbIntSpace(node1->m_volume, bounds1);
                 hkSimdFloat32 near0;
-                const hkBool32 hit0 = intersectAabb(rayInTreeSpace, bounds0, visitor.m_hitFraction, near0);
+                const hkBool32 hit0 = hkcdIntersectRayAabb(rayInTreeSpace, bounds0, visitor.m_hitFraction, near0);
                 hkSimdFloat32 near1;
-                const hkBool32 hit1 = intersectAabb(rayInTreeSpace, bounds1, visitor.m_hitFraction, near1);
+                const hkBool32 hit1 = hkcdIntersectRayAabb(rayInTreeSpace, bounds1, visitor.m_hitFraction, near1);
 
                 if (hit0 & hit1)
                 {
@@ -7206,7 +7206,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::castRay<RayCastVi
             else
             {
                 const LeafData* leaf = &tree->m_leafDatas[node->m_leafData.m_leafArrayIdx];
-                if (hknpHybridBroadPhaseUtils::visitLeaf(leaf, visitor))
+                if (hknpHybridBroadPhaseUtils::visit(leaf, visitor))
                     break;
             }
 
@@ -7229,7 +7229,7 @@ namespace ns_hknpHybridAabbTree_closestPoint_ClosestPointVisitor {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/Aabb16/hkAabb16.h (shared layout + getKey helper)
-static inline void hkAabb16_getKey(const hkAabb16& a, unsigned int& key) { key = (a.m_key1 << 16) | a.m_key; }
+static inline void getKey(const hkAabb16& a, unsigned int& key) { key = (a.m_key1 << 16) | a.m_key; }
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/IntSpaceUtil/hkIntSpaceUtil.h (the one used member)
 class hkIntSpaceUtil
@@ -7685,7 +7685,7 @@ namespace
                 }
 
                 unsigned int targetBodyId;
-                hkAabb16_getKey(aabb16, targetBodyId);
+                getKey(aabb16, targetBodyId);
                 const hknpBody* body = &m_bodies[targetBodyId];
                 const hknpBody* queryBody = m_query.m_body;
 
@@ -7807,7 +7807,7 @@ namespace ns_hknpHybridAabbTree_closestPoint_PointQueryVisitor {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/Aabb16/hkAabb16.h (shared layout + getKey helper)
-static inline void hkAabb16_getKey(const hkAabb16& a, unsigned int& key) { key = (a.m_key1 << 16) | a.m_key; }
+static inline void getKey(const hkAabb16& a, unsigned int& key) { key = (a.m_key1 << 16) | a.m_key; }
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/IntSpaceUtil/hkIntSpaceUtil.h (the one used member)
 class hkIntSpaceUtil
@@ -8153,7 +8153,7 @@ public:
 };
 
 // src: Havok 2014.1.0 SDK, Geometry/Internal/Algorithms/Distance/hkcdDistancePointAabb.inl
-inline hkSimdFloat32 hkcdPointAabbDistanceSquared(const hkVector4f& point, const hkAabb& aabb)
+inline hkSimdFloat32 hkcdPointAaabbDistanceSquared(const hkVector4f& point, const hkAabb& aabb)
 {
     hkVector4f clampedPoint;
     clampedPoint.setMin(aabb.m_max, point);
@@ -8250,13 +8250,13 @@ namespace
                 const hkAabb16& aabb16 = leafData.m_aabbs[aabbIndex];
 
                 hkAabb aabb = m_intSpaceUtil.restoreAabb(aabb16);
-                if (hkcdPointAabbDistanceSquared(m_query.m_position, aabb).isGreater(m_maxDistSquared))
+                if (hkcdPointAaabbDistanceSquared(m_query.m_position, aabb).isGreater(m_maxDistSquared))
                 {
                     continue;
                 }
 
                 unsigned int targetBodyId;
-                hkAabb16_getKey(aabb16, targetBodyId);
+                getKey(aabb16, targetBodyId);
                 const hknpBody* body = &m_bodies[targetBodyId];
 
                 if (m_query.m_filter && !m_query.m_filter->isCollisionEnabled(hknpCollisionQueryType::POINT_QUERY, m_query.m_filterData, *body))
@@ -9251,7 +9251,7 @@ static __forceinline void convertIntToFloatAabbIntSpace(const hkAabb16 &box, hkA
     hi.convertS32ToF32(bounds.m_max);
 }
 
-static __forceinline hkBool32 clipSlabs(const hkVector4f &inv, const hkAabb &offsets,
+static __forceinline hkBool32 hkcdRayDirectionAabbIntersect(const hkVector4f &inv, const hkAabb &offsets,
                                         const hkSimdFloat32 &limit, hkSimdFloat32 &fraction) {
     hkVector4f low, high, nearT, farT;
     low.setMul(offsets.m_min, inv);
@@ -9271,7 +9271,7 @@ static __forceinline hkBool32 hkcdIntersectRayAabb(const hkcdRay &ray, const hkA
     hkAabb offsets;
     offsets.m_min.setSub(bounds.m_min, ray.m_origin);
     offsets.m_max.setSub(bounds.m_max, ray.m_origin);
-    return clipSlabs(ray.m_invDirection, offsets, limit, fraction);
+    return hkcdRayDirectionAabbIntersect(ray.m_invDirection, offsets, limit, fraction);
 }
 
 namespace {
@@ -9788,7 +9788,7 @@ class ClosestPointVisitor {
     }
     void setMaxDistance(hkSimdFloat32Parameter dist) { m_maxDistSquared = dist * dist; }
     __forceinline void visit(const BroadPhaseTree::LeafData &leafData);
-    __forceinline void traverse(const BroadPhaseTree *tree, const unsigned &rootIdx,
+    __forceinline void closestPoint(const BroadPhaseTree *tree, const unsigned &rootIdx,
                                 const hkIntSpaceUtil &space, const hkVector4f &point, const hkVector4f &radius);
 };
 __forceinline void ClosestPointVisitor::visit(const BroadPhaseTree::LeafData& leafData) {
@@ -9828,7 +9828,7 @@ __forceinline void ClosestPointVisitor::visit(const BroadPhaseTree::LeafData& le
     }
 }
 
-__forceinline void ClosestPointVisitor::traverse(const BroadPhaseTree *tree, const unsigned &rootIdx,
+__forceinline void ClosestPointVisitor::closestPoint(const BroadPhaseTree *tree, const unsigned &rootIdx,
                                                const hkIntSpaceUtil &space, const hkVector4f &point, const hkVector4f &radius) {
     if (tree->m_rootNodeIdx == 0x7fffffff)
         return;
@@ -9894,7 +9894,7 @@ void hknpHybridBroadPhaseUtils::getClosestPoints(
     hkSimdFloat32 maxDist;
     maxDist.setMin(hkSimdFloat32::fromFloat(query.m_maxDistance), collector->m_earlyOutThreshold);
     visitor.setMaxDistance(maxDist);
-    visitor.traverse(tree, rootIdx, intSpaceUtil, pointInWorldSpace, halfExtentInWorldSpace);
+    visitor.closestPoint(tree, rootIdx, intSpaceUtil, pointInWorldSpace, halfExtentInWorldSpace);
 }
 }   // namespace ns_hknpHybridBroadPhaseUtils_getClosestPoints
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -9906,7 +9906,7 @@ struct hkAabb16 {
         struct { unsigned short m_min[3], m_key, m_max[3], m_key1; };
         unsigned int m_packed[4];
     };
-    bool overlaps(const hkAabb16 &other) const {
+    bool disjoint(const hkAabb16 &other) const {
         unsigned int delta = (m_max[2] - other.m_min[2]) | (other.m_max[2] - m_min[2]) |
             (other.m_packed[2] - m_packed[0]) | (m_packed[2] - other.m_packed[0]);
         return !(delta & 0x80008000u);
@@ -9961,7 +9961,7 @@ void hknpHybridBroadPhaseUtils::queryAabb(const hknpBroadPhase::AabbQuery &query
         hkInplaceArray<int,128> stack;
         for (;;) {
             const BroadPhaseTree::Node &node = tree->m_nodeManager.m_nodes[index];
-            if (query.m_aabb16.overlaps(node.m_volume)) {
+            if (query.m_aabb16.disjoint(node.m_volume)) {
                 if (node.m_children[1] != 0x7fffffff) {
                     int left = node.m_children[0];
                     index = node.m_children[1];
@@ -9980,7 +9980,7 @@ void hknpHybridBroadPhaseUtils::queryAabb(const hknpBroadPhase::AabbQuery &query
         const int count = leafData.m_numAabbs;
         for (int j = 0; j < count; ++j) {
             const hkAabb16 &aabb = leafData.m_aabbs[j];
-            if (aabb.overlaps(query.m_aabb16)) {
+            if (aabb.disjoint(query.m_aabb16)) {
                 const unsigned bodyId = (unsigned(aabb.m_key1) << 16) | aabb.m_key;
                 if (!query.m_collisionFilter || query.m_collisionFilter->isCollisionEnabled(5, query.m_filterData, query.m_bodies[bodyId]))
                     hits.pushBack(hknpBodyId(bodyId));

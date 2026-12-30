@@ -72,7 +72,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, int numBits) {
+    __forceinline void appendSubKey(hkUint32 key, int numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -377,7 +377,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -434,7 +434,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -539,7 +539,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(

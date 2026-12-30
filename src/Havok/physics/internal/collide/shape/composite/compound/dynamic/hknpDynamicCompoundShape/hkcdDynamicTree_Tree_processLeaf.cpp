@@ -386,7 +386,7 @@ public:
     };
 };
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -498,7 +498,7 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
     }
 
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *sc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
 
     const hkVector4f zeroVec = hkVector4f::getConstant<HK_QUADREAL_0>();
     const hkSimdFloat32 zeroFrac = hkSimdFloat32::getConstant<HK_QUADREAL_0>();

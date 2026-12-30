@@ -1600,7 +1600,7 @@ public:
 
 namespace NpJacobianBuilder
 {
-    __forceinline void initHeader(void* sc, int type)
+    __forceinline void setType(void* sc, int type)
     {
         reinterpret_cast<hkReal*>(sc)[0] += 1.192092896e-07f;
         *reinterpret_cast<hkUint8*>(sc) = hkUint8(type);
@@ -1621,7 +1621,7 @@ namespace NpJacobianBuilder
         hkp1dLinearFrictionSchema* s2 = reinterpret_cast<hkp1dLinearFrictionSchema*>(out.m_jacobianSchemas.val());
         out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>(s2 + 1);
         const hkReal f = info.m_maxFrictionForce * in.m_microStepDeltaTime;
-        initHeader(s2, 9);
+        setType(s2, 9);
         s2->m_maxFrictionForce = f;
     }
 
@@ -1645,7 +1645,7 @@ namespace NpJacobianBuilder
         {
             hkpSkipSolverResultsSchema* sc = reinterpret_cast<hkpSkipSolverResultsSchema*>(out.m_jacobianSchemas.val());
             sc->m_numSolverResults = 2;
-            initHeader(sc, 3);
+            setType(sc, 3);
             out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>(sc + 1);
         }
     }

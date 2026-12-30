@@ -1849,7 +1849,7 @@ public:
 extern __declspec(align(16)) const hkUint32 hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask1[4];
 extern __declspec(align(16)) const hkUint32 hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask0[4];
 
-inline void quatToRot(const hkQuaternionf& qi, hkRotationf& rotationOut)
+inline void convertQuaternionToRotation(const hkQuaternionf& qi, hkRotationf& rotationOut)
 {
     const hkQuadFloat32 xyzw = qi.m_vec.m_quad;
     const hkQuadFloat32 xyzw2 = _mm_add_ps(xyzw, xyzw);
@@ -1881,8 +1881,8 @@ inline void quatToRot(const hkQuaternionf& qi, hkRotationf& rotationOut)
 void hknpMxContactSolverSetup::BuildConfig::_init(hknpMotion const * motionA, hknpMotion const * motionB)
 {
     m_mergeFriction = 0;
-    quatToRot(motionA->m_orientation, m_wRmotionA);
-    quatToRot(motionB->m_orientation, m_wRmotionB);
+    convertQuaternionToRotation(motionA->m_orientation, m_wRmotionA);
+    convertQuaternionToRotation(motionB->m_orientation, m_wRmotionB);
     m_numPoints = 1;
     m_previousImpulses = 0.0f;
     m_contactAvgPosition.setZero();

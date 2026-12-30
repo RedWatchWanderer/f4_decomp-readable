@@ -229,7 +229,7 @@ static __forceinline void setDiv12ZeroP(hkVector4f& self, hkVector4fParameter a,
     hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
     self.m_quad = _mm_andnot_ps(equalsZero, e);
 }
-static __forceinline void closestPointOnTriangleRef(
+static __forceinline void hkcdPointTriangleProject(
     const hkVector4f& p,
     const hkcdVertex* targetVerts,
     hkVector4f& closestPoint,
@@ -316,7 +316,7 @@ static __forceinline bool sphereVsTriangleStep(
     p.addMul(curBToA.getColumn<2>(), qv0.getComponent<2>());
     p.add(curBToA.getTranslation());
     hkVector4f closestPoint;
-    closestPointOnTriangleRef(p, targetVerts, closestPoint, zero);
+    hkcdPointTriangleProject(p, targetVerts, closestPoint, zero);
     hkVector4f normalInA;
     normalInA.setSub(p, closestPoint);
     const hkSimdFloat32 len2 = normalInA.lengthSquared<3>();

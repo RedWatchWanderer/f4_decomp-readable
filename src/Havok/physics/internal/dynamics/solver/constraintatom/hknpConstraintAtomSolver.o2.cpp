@@ -53,7 +53,7 @@ extern __declspec(align(16)) const hkUint32 hkVector4UtilImpl_float_convertQuate
 extern __declspec(align(16)) const hkVector4f g_vectorfConstants_29_m128_f32_0;
 extern __declspec(align(16)) const hkUint32 hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask1[4];
 
-static inline void convertQuatToRot(hkQuaternionfParameter qi, hkRotationf& rotationOut)
+static inline void convertQuaternionToRotation(hkQuaternionfParameter qi, hkRotationf& rotationOut)
 {
 	const hkQuadFloat32 xyzw = qi.m_vec.m_quad;
 	const hkQuadFloat32 xyzw2 = _mm_add_ps(xyzw, xyzw);
@@ -82,7 +82,7 @@ static inline void convertQuatToRot(hkQuaternionfParameter qi, hkRotationf& rota
 	rotationOut.setColumn<2>((const hkVector4f&)tmp3);
 }
 
-inline void multiplySymmetric(hkVector4fParameter diag, hkVector4fParameter offDiag, hkVector4fParameter v, hkVector4f& vOut)
+inline void _multiply(hkVector4fParameter diag, hkVector4fParameter offDiag, hkVector4fParameter v, hkVector4f& vOut)
 {
 	hkVector4f vYzx;
 	vYzx.setPermutation<hkVectorPermutation::YZXW>(v);
@@ -118,7 +118,7 @@ inline void computeMaxImpulse(const hkpDeformableAngSchema& schema, hkVector4fPa
 	}
 	yieldImpulse.setAbs(yieldImpulse);
 	hkVector4f ultimateImpulse;
-	multiplySymmetric(ultimateStrengthDiag, ultimateStrengthOffDiag, dir, ultimateImpulse);
+	_multiply(ultimateStrengthDiag, ultimateStrengthOffDiag, dir, ultimateImpulse);
 	ultimateImpulse.setAbs(ultimateImpulse);
 	const hkSimdFloat32& numerator = sinHalfSq;
 	hkSimdFloat32 t;
@@ -130,7 +130,7 @@ inline void computeMaxImpulse(const hkpDeformableAngSchema& schema, hkVector4fPa
 	vMaxImpulseOut.setAddMul(yieldImpulse, ultimateImpulse, t);
 }
 
-inline void computeTransposeMul(const hkMatrix3f& a, const hkMatrix3f& b, hkMatrix3f& out)
+inline void _computeTransposeMul(const hkMatrix3f& a, const hkMatrix3f& b, hkMatrix3f& out)
 {
 	hkVector4f c0, c1, c2;
 	hkVector4UtilImpl<hkFloat32>::dot3_1vs3(b.getColumn<0>(), a.getColumn<0>(), a.getColumn<1>(), a.getColumn<2>(), c0);
@@ -139,7 +139,7 @@ inline void computeTransposeMul(const hkMatrix3f& a, const hkMatrix3f& b, hkMatr
 	out.setCols(c0, c1, c2);
 }
 
-inline void computeEffMassPart(const hkMatrix3f& UT, hkVector4fParameter invMass, hkSymmetricMatrix3f& K)
+inline void _computeInverseBasisTransform(const hkMatrix3f& UT, hkVector4fParameter invMass, hkSymmetricMatrix3f& K)
 {
 	hkVector4f c0;
 	c0.setMul(UT.getColumn<0>(), invMass);
@@ -151,7 +151,7 @@ inline void computeEffMassPart(const hkMatrix3f& UT, hkVector4fParameter invMass
 	hkVector4UtilImpl<hkFloat32>::dot3_3vs3(UT.getColumn<1>(), c0, UT.getColumn<2>(), c1, UT.getColumn<0>(), c2, K.m_offDiag);
 }
 
-inline void solveSymmetric(const hkSymmetricMatrix3f& K, hkVector4fParameter b, hkVector4f& x)
+inline void _solve(const hkSymmetricMatrix3f& K, hkVector4fParameter b, hkVector4f& x)
 {
 	hkVector4f absDiag;
 	absDiag.setAbs(K.m_diag);
@@ -204,7 +204,7 @@ inline void solveSymmetric(const hkSymmetricMatrix3f& K, hkVector4fParameter b, 
 
 	hkSymmetricMatrix3f inv;
 	inv.setMul(invDet, adjugate);
-	multiplySymmetric(inv.m_diag, inv.m_offDiag, b, x);
+	_multiply(inv.m_diag, inv.m_offDiag, b, x);
 }
 
 inline void applyLocalAngularImpulse(hknpVelocityAccumulator* acc, hkVector4fParameter impulse)
@@ -311,8 +311,8 @@ namespace hknpAtomSolverFunctions
 			hkQuaternionf offsetFromCoreB;
 			offsetFromCoreB.setInverse(coreFromOffsetB);
 			hkRotationf lB;
-			convertQuatToRot(offsetFromCoreB, lB);
-			computeTransposeMul(lB, P3, UBT);
+			convertQuaternionToRotation(offsetFromCoreB, lB);
+			_computeTransposeMul(lB, P3, UBT);
 			UBT._mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
 		}
 
@@ -325,23 +325,23 @@ namespace hknpAtomSolverFunctions
 			hkQuaternionf offsetFromCoreA;
 			offsetFromCoreA.setInverse(coreFromOffsetA);
 			hkRotationf lA;
-			convertQuatToRot(offsetFromCoreA, lA);
-			computeTransposeMul(lA, PT, UAT);
+			convertQuaternionToRotation(offsetFromCoreA, lA);
+			_computeTransposeMul(lA, PT, UAT);
 			UAT._mul(-hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
 		}
 
 		hkSymmetricMatrix3f K;
 		{
 			hkSymmetricMatrix3f KA;
-			computeEffMassPart(UAT, mA->m_invMasses, KA);
+			_computeInverseBasisTransform(UAT, mA->m_invMasses, KA);
 			hkSymmetricMatrix3f KB;
-			computeEffMassPart(UBT, mB->m_invMasses, KB);
+			_computeInverseBasisTransform(UBT, mB->m_invMasses, KB);
 			K.setAdd(KA, KB);
 		}
 
 		hkVector4f impulse;
 		{
-			solveSymmetric(K, vBias, impulse);
+			_solve(K, vBias, impulse);
 			hkVector4f recipDiag;
 			recipDiag.setReciprocal<HK_ACC_FULL, HK_DIV_SET_ZERO>(K.m_diag);
 			hkVector4f vMinAngImpulse;
@@ -413,7 +413,7 @@ extern __declspec(align(16)) const hkUint32 hkVector4UtilImpl_float_convertQuate
 extern __declspec(align(16)) const hkUint32 hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask1[4];
 
 // Expand the quaternion with the two shared column sign masks.
-static __forceinline void rotationFromQuaternion(const hkQuaternionf &q, hkRotationf &rotation) {
+static __forceinline void convertQuaternionToRotation(const hkQuaternionf &q, hkRotationf &rotation) {
     const hkQuadFloat32 v = q.m_vec.m_quad;
     const hkQuadFloat32 twice = _mm_add_ps(v, v);
     hkQuadFloat32 products = _mm_mul_ps(_mm_shuffle_ps(v, v, _MM_SHUFFLE(1, 0, 0, 1)),
@@ -538,7 +538,7 @@ void solveQuatAngular3D<hknpVelocityAccumulator>(
         hkQuaternionf inv;
         inv.setInverse(lB);
         hkRotationf rotation;
-        rotationFromQuaternion(inv, rotation);
+        convertQuaternionToRotation(inv, rotation);
         _computeTransposeMul(rotation, axes, UBT);
     }
     UBT._mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
@@ -547,7 +547,7 @@ void solveQuatAngular3D<hknpVelocityAccumulator>(
         hkQuaternionf inv;
         inv.setInverse(lA);
         hkRotationf rotation;
-        rotationFromQuaternion(inv, rotation);
+        convertQuaternionToRotation(inv, rotation);
         _computeTransposeMul(rotation, transposed, UAT);
     }
     UAT._mul(-hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());

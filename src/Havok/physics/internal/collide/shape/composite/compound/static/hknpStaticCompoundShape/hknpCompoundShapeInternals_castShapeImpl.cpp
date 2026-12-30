@@ -169,7 +169,7 @@ struct hknpTransformWithScale
 
 // Q14: hkTransformf::_setMulInverseMul (Havok 2014.1 hkTransformf.inl) written out, with the rotation copied for the
 // translation part: the copy decides the register choice of the inlined translation rotate (found by the permuter).
-__forceinline void setMulInverseMul(hkTransformf& out, const hkTransformf& bTa, const hkTransformf& bTc)
+__forceinline void _setMulInverseMul(hkTransformf& out, const hkTransformf& bTa, const hkTransformf& bTc)
 {
     int i = 3;
     do
@@ -289,7 +289,7 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::castShapeImpl
     hknpTransformWithScale queryToTargetWithScale;
     {
         hkTransformf queryToTarget;
-        setMulInverseMul(queryToTarget, *targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
+        _setMulInverseMul(queryToTarget, *targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
         queryToTargetWithScale.setTransformWithScale(queryToTarget, queryShapeInfo.m_shapeScale, queryShapeInfo.m_shapeScaleOffset);
     }
 

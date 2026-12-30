@@ -27,7 +27,7 @@ extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
-    void Append(int index, int numBits)
+    void appendSubKey(int index, int numBits)
     {
         int newSize = size + numBits;
         key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
@@ -96,7 +96,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpHybridBroadPhase(Walker* queryC
         queryTriangleShape->filterInfo = targetShape->filterInfo;
 
         hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
-        triangleShapeInfo.path.Append(i, queryEms->keyBits);
+        triangleShapeInfo.path.appendSubKey(i, queryEms->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
         childQuery.shape = queryTriangleShape;
@@ -119,7 +119,7 @@ class hknpCollisionQueryCollector;
 extern void hkTransformf_setMul(hkTransformf* self, const hkTransformf& a, const hkTransformf& b);
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
+inline void _mulTransformTransform(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.getColumn(0).m_quad;
     const __m128 c1 = aTb.getColumn(1).m_quad;
@@ -275,7 +275,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpHybridBroadPhase(hknpCollisionQue
         hkTransformf_setMul(&queryChildToTarget, queryToTarget, queryChild.m_transform);
 
         hkTransformf queryChildToWorld;
-        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
+        _mulTransformTransform(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
 
         const hknpShape* childShape = queryChild.m_shape;
         hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;

@@ -43,7 +43,7 @@ struct JacAngular {
     hkSimdFloat32 getEffMass() const { return m_angular[0].getComponent<3>(); }
 };
 template <int STATIC_B>
-static __forceinline void applyImpulseBroadcast(const hkVector4f &normal, const JacAngular &aj,
+static __forceinline void applyImpulseBroadscast(const hkVector4f &normal, const JacAngular &aj,
                                                  hkSimdFloat32 impulse, VelocityAccumulator &accum) {
     hkVector4f scale[2];
     scale[0].setMul(impulse, accum.m_invMassA);
@@ -99,7 +99,7 @@ void solveContactNormalsConverge<1, 0, 0, 1, 0>(hknpCsUint8Reader &reader,
                 impulse.setMax(lower, impulse);
                 previous.add(impulse);
                 previous.store<1>(state->normalImpulse(point));
-                applyImpulseBroadcast<0>(jh->m_normal, *angular, impulse, accum);
+                applyImpulseBroadscast<0>(jh->m_normal, *angular, impulse, accum);
             }
         }
     } while (++iteration < 16 && converge.maxDv.isGreaterEqual(hkSimdFloat32::getConstant<HK_QUADREAL_1>()));

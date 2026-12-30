@@ -1273,7 +1273,7 @@ struct hknpStreamContactJacobian {
     hkUint16 m_padding2;
     hknpManifoldCollisionCache* m_manifoldCache;
     typedef hknpStreamContactSolverTypes::JacModHdr JacModHdr;
-    static int modifierSize(hkUint8 modTypes) {
+    static int sizeoOfJacModData(hkUint8 modTypes) {
         return modTypes ? int(sizeof(JacModHdr) + ((modTypes & 1) ? sizeof(hkVector4f) : 0) +
                               ((modTypes & 2) ? sizeof(hkVector4f) : 0) +
                               ((modTypes & 28) ? sizeof(hkVector4f) : 0))
@@ -1282,7 +1282,7 @@ struct hknpStreamContactJacobian {
     static int baseSize(int numPoints) { return (numPoints + 2) * 32; }
     static int sizeOf(int numPoints, hkUint8 frictionType, hkUint8 modTypes) {
         hkLong frictionSize = StreamContactSolver_sizeoOfJacFriction_frictionDataSize[frictionType];
-        int modSize = modifierSize(modTypes);
+        int modSize = sizeoOfJacModData(modTypes);
         int contactSize = baseSize(numPoints);
         return int(contactSize + frictionSize + modSize);
     }
@@ -1483,7 +1483,7 @@ struct hknpStreamContactJacInjector : public hknpCsContactJacInjector
     hkRotationf rotationA;
     hkRotationf rotationB;
 
-    __forceinline void _init(const hknpMotion* motionA, const hknpMotion* motionB)
+    __forceinline void initMotion(const hknpMotion* motionA, const hknpMotion* motionB)
     {
         centerOfMassA = motionA->m_centerOfMassAndMassFactor;
         centerOfMassB = motionB->m_centerOfMassAndMassFactor;
@@ -1507,7 +1507,7 @@ public:
 void hknpStreamContactSolver::initInjector(hknpCsContactJacInjector* injector, const hknpMotion* motionA,
                                            const hknpBody* bodyA, const hknpMotion* motionB, const hknpBody* bodyB)
 {
-    static_cast<hknpStreamContactJacInjector*>(injector)->_init(motionA, motionB);
+    static_cast<hknpStreamContactJacInjector*>(injector)->initMotion(motionA, motionB);
 }
 }   // namespace ns_hknpStreamContactSolver_initInjector
 
@@ -10602,7 +10602,7 @@ struct ImpulseClipper {
   float sumUnclipped, sumClipped;
   unsigned wasClipped;
   bool hasModifier, enableSticky;
-  hkSimdFloat32 clipImpulse(hkSimdFloat32 impulse) {
+  hkSimdFloat32 clipAbove(hkSimdFloat32 impulse) {
     hkSimdFloat32 unclipped = impulse;
     hkSimdFloat32 limit = maxImpulseToAppply;
     wasClipped |= unclipped.isGreater(maxImpulseThreshold);
@@ -10641,7 +10641,7 @@ clipAndStoreImpulse(ImpulseClipper &clipper, hkSimdFloat32 impulse,
     lower = -previous;
   impulse.setMax(lower, impulse);
   if (CLIP) {
-    impulse = clipper.clipImpulse(impulse);
+    impulse = clipper.clipAbove(impulse);
   }
   (impulse + previous).store<1>(storedImpulse);
   return impulse;
@@ -12589,12 +12589,12 @@ struct hknpManifoldCollisionCache
 	hkUint8 m_pad1c[0x04];
 	hknpManifoldSolverInfo m_manifoldSolverInfo; // 0x20
 
-	__forceinline int getNumPoints() const { return m_numContactPointsBits & 0xf; }
+	__forceinline int getPropertyOffset() const { return m_numContactPointsBits & 0xf; }
 
 	__forceinline hkReal* getNormalImpulsesAddress()
 	{
 		const int hasNoImpulses = m_flags & 1;
-		const int pointsSize = ((getNumPoints() * int(sizeof(hkReal)) + 15) & ~15) * (1 - hasNoImpulses);
+		const int pointsSize = ((getPropertyOffset() * int(sizeof(hkReal)) + 15) & ~15) * (1 - hasNoImpulses);
 		const int offset = pointsSize + (m_sizeInQuads + hasNoImpulses * 4) * 16;
 		return reinterpret_cast<hkReal*>(reinterpret_cast<char*>(this) + offset);
 	}
@@ -13873,7 +13873,7 @@ typedef uint32_t hkUint32;
 
 namespace hkString
 {
-    inline void memClear4(void* dst, int numWords)
+    inline void memSet4(void* dst, int numWords)
     {
         hkUint32* d = static_cast<hkUint32*>(dst);
         for (int i = numWords - 1; i >= 0; i--)
@@ -13898,7 +13898,7 @@ namespace StreamContactSolver
     void SolveStateHdr::init(int numPoints)
     {
         int numBytes = int(sizeof(float)) * numPoints + int(sizeof(float));
-        hkString::memClear4(this, numBytes / 4);
+        hkString::memSet4(this, numBytes / 4);
     }
 }
 }   // namespace ns_StreamContactSolver_SolveStateHdr_init
@@ -14231,7 +14231,7 @@ struct BuildConfig {
 };
 }
 
-static __forceinline void convertQuatToRot(const hkQuaternionf& qi, hkRotationf& rotationOut)
+static __forceinline void convertQuaternionToRotation(const hkQuaternionf& qi, hkRotationf& rotationOut)
 {
     const hkQuadFloat32 xyzw = qi.m_vec.m_quad;
     const hkQuadFloat32 xyzw2 = _mm_add_ps(xyzw, xyzw);
@@ -14273,8 +14273,8 @@ void hknpStreamContactSolverTypes::BuildConfig::initMotion(
 {
     m_comA = motionA->m_centerOfMassAndMassFactor;
     m_comB = motionB->m_centerOfMassAndMassFactor;
-    convertQuatToRot(motionA->m_orientation, m_orientA);
-    convertQuatToRot(motionB->m_orientation, m_orientB);
+    convertQuaternionToRotation(motionA->m_orientation, m_orientA);
+    convertQuaternionToRotation(motionB->m_orientation, m_orientB);
 }
 }   // namespace ns_hknpStreamContactSolverTypes_BuildConfig_initMotion
 
@@ -14387,7 +14387,7 @@ public:
   const char *m_currentByteLocation;
   int m_numElementsToReadInOtherBlocks;
   int m_numElementsToReadInThisBlock;
-  void advance(int size) {
+  void advanceAndAccessNext(int size) {
     if (--m_numElementsToReadInThisBlock > 0)
       m_currentByteLocation += size;
     else
@@ -14427,7 +14427,7 @@ struct hknpStreamContactJacobian {
     indexB = s.indexB;
     cache = s.cache;
   }
-  int modifierSize() const {
+  int sizeoOfJacModData() const {
     unsigned char f = modifierFlags;
     if (!f)
       return 0;
@@ -14446,23 +14446,23 @@ void skipContact(hknpCsUint8Reader &reader,
   hknpStreamContactJacobian hdr_;
   if (!pathContig) {
     hdr_.copyFrom(*jac);
-    reader.advance(sizeof(hdr_));
+    reader.advanceAndAccessNext(sizeof(hdr_));
   }
   const hknpStreamContactJacobian *header = pathContig ? jac : &hdr_;
   for (int i = 0; i < jac->numContactPoints; ++i)
     if (!pathContig)
-      reader.advance(32);
+      reader.advanceAndAccessNext(32);
   if (header->frictionType && !pathContig)
-    reader.advance(144);
+    reader.advanceAndAccessNext(144);
   if (!pathContig) {
     if (header->modifierFlags)
-      reader.advance(header->modifierSize());
+      reader.advanceAndAccessNext(header->sizeoOfJacModData());
   } else {
-    int modifierSize = 0;
+    int sizeoOfJacModData = 0;
     int frictionSize = StreamContactSolver_sizeoOfJacFriction_frictionDataSize[header->frictionType];
-    modifierSize = header->modifierSize();
-    reader.advance((header->numContactPoints + 2) * 32 + frictionSize +
-                   modifierSize);
+    sizeoOfJacModData = header->sizeoOfJacModData();
+    reader.advanceAndAccessNext((header->numContactPoints + 2) * 32 + frictionSize +
+                   sizeoOfJacModData);
   }
 }
 } // namespace StreamContactSolver

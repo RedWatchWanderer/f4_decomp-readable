@@ -29,7 +29,7 @@ struct ImpulseClipper {
     float sumUnclipped, sumClipped;
     unsigned wasClipped;
     bool hasModifier, enableSticky;
-    hkSimdFloat32 clipImpulse(hkSimdFloat32 impulse) {
+    hkSimdFloat32 clipAbove(hkSimdFloat32 impulse) {
         hkSimdFloat32 unclipped = impulse;
         hkSimdFloat32 limit = maxImpulseToAppply;
         wasClipped |= unclipped.isGreater(maxImpulseThreshold);
@@ -67,13 +67,13 @@ static __forceinline hkSimdFloat32 clipAndStoreImpulse(ImpulseClipper &clipper, 
         lower = -previous;
     impulse.setMax(lower, impulse);
     if (CLIP) {
-        impulse = clipper.clipImpulse(impulse);
+        impulse = clipper.clipAbove(impulse);
     }
     (impulse + previous).store<1>(storedImpulse);
     return impulse;
 }
 template <int STATIC_B>
-static __forceinline void applyImpulseBroadcast(const hkVector4f &normal, const JacAngular &aj,
+static __forceinline void applyImpulseBroadscast(const hkVector4f &normal, const JacAngular &aj,
                                                 hkSimdFloat32 impulse, VelocityAccumulator &accum) {
     hkVector4f &angularB = accum.m_angVelB;
     hkVector4f scale[2] = {accum.m_invMassA, accum.m_invMassB};
@@ -118,7 +118,7 @@ void solveContactNormals<1, 0, 0, 1, 1, 0>(hknpCsUint8Reader &reader, const hknp
             hkSimdFloat32 impulse = angular->getEffMass() * dv;
             hkSimdFloat32 applied =
                 clipAndStoreImpulse<1>(clipper, impulse, previous, state->normalImpulse(point));
-            applyImpulseBroadcast<0>(jh->m_normal, *angular, applied, accum);
+            applyImpulseBroadscast<0>(jh->m_normal, *angular, applied, accum);
         }
     }
 }

@@ -6,7 +6,7 @@
 namespace hkcdDynamicTree {
 
 struct AnisotropicMetric {
-    static int selectBranch(hkVector4fParameter extent, hkVector4fParameter center,
+    static int metricSelect(hkVector4fParameter extent, hkVector4fParameter center,
                             const hkAabb& aabbA, const hkAabb& aabbB) {
         hkAabb boxA = aabbA; hkAabb boxB = aabbB;
         hkVector4f sumA; sumA.setAdd(boxA.m_max, boxA.m_min); sumA.sub(center);
@@ -35,7 +35,7 @@ struct DynamicStorage : public Metric {
 
     hkResult reserveNodes(int numNodes);
 
-    hkUint32 getHandle(const Codec* node) const {
+    hkUint32 getIndex(const Codec* node) const {
         return static_cast<hkUint32>(node - m_nodes.begin());
     }
 
@@ -43,12 +43,12 @@ struct DynamicStorage : public Metric {
         return m_nodes.begin() + handle;
     }
 
-    void freeNode(int handle) {
+    void releaseNode(int handle) {
         *reinterpret_cast<hkUint32*>(&m_nodes[handle]) = m_firstFree;
         m_firstFree = static_cast<hkUint32>(handle);
     }
 
-    hkUint32 allocNode() {
+    hkUint32 allocateNode() {
         if (!m_firstFree) {
             reserveNodes(1);
         }
@@ -97,14 +97,14 @@ void hkcdDynamicAabbTree::update(unsigned int handle, const hkAabb& aabb)
         if (parent->m_parent) {
             sibling->m_parent = parent->m_parent;
             hkUint32 gpHandle = parent->m_parent;
-            hkUint32 sibIdx = tree->getHandle(sibling);
+            hkUint32 sibIdx = tree->getIndex(sibling);
             tree->m_nodes.begin()[gpHandle].m_children[tree->m_nodes.begin()[gpHandle].m_children[1] == nodes[handle].m_parent] = sibIdx;
-            tree->freeNode(static_cast<int>(nodes[handle].m_parent));
+            tree->releaseNode(static_cast<int>(nodes[handle].m_parent));
 
             hkcdDynamicTree::CodecRawUint* p = tree->getNode(sibling->m_parent);
             do {
                 hkUint32 parentHandle = p->m_parent;
-                hkUint32 curHandle = tree->getHandle(p);
+                hkUint32 curHandle = tree->getIndex(p);
                 hkcdDynamicTree::CodecRawUint* cur = tree->getNode(curHandle);
                 hkAabb combined = tree->getNode(cur->m_children[0])->m_aabb;
                 combined.includeAabb(tree->getNode(cur->m_children[1])->m_aabb);
@@ -119,8 +119,8 @@ void hkcdDynamicAabbTree::update(unsigned int handle, const hkAabb& aabb)
                 p = parentHandle ? tree->getNode(parentHandle) : 0;
             } while (p);
         } else {
-            tree->freeNode(rootHandle);
-            tree->m_root = tree->getHandle(sibling);
+            tree->releaseNode(rootHandle);
+            tree->m_root = tree->getIndex(sibling);
             sibling->m_parent = 0;
         }
     } else {
@@ -132,7 +132,7 @@ void hkcdDynamicAabbTree::update(unsigned int handle, const hkAabb& aabb)
 
     hkUint32 curRoot = tree->m_root;
     if (curRoot) {
-        hkUint32 newParentHandle = tree->allocNode();
+        hkUint32 newParentHandle = tree->allocateNode();
         hkcdDynamicTree::CodecRawUint* newParent = tree->getNode(newParentHandle);
 
         hkcdDynamicTree::CodecRawUint* node = tree->getNode(curRoot);
@@ -147,21 +147,21 @@ void hkcdDynamicAabbTree::update(unsigned int handle, const hkAabb& aabb)
                 children[0] = tree->getNode(child0);
                 children[1] = tree->getNode(node->m_children[1]);
                 node->m_aabb.includeAabb(leafAabb);
-                node = children[hkcdDynamicTree::AnisotropicMetric::selectBranch(extent, center, children[0]->m_aabb, children[1]->m_aabb)];
+                node = children[hkcdDynamicTree::AnisotropicMetric::metricSelect(extent, center, children[0]->m_aabb, children[1]->m_aabb)];
                 child0 = node->m_children[0];
             } while (child0);
         }
 
-        hkUint32 npHandle = tree->getHandle(newParent);
+        hkUint32 npHandle = tree->getIndex(newParent);
         if (node->m_parent) {
             hkUint32 pHandle = node->m_parent;
-            hkUint32 nodeHandle = tree->getHandle(node);
+            hkUint32 nodeHandle = tree->getIndex(node);
             tree->m_nodes.begin()[pHandle].m_children[tree->m_nodes.begin()[pHandle].m_children[1] == nodeHandle] = npHandle;
         } else {
             tree->m_root = npHandle;
         }
         newParent->m_parent = node->m_parent;
-        newParent->m_children[0] = tree->getHandle(node);
+        newParent->m_children[0] = tree->getIndex(node);
         newParent->m_children[1] = handle;
         node->m_parent = npHandle;
         tree->m_nodes.begin()[handle].m_parent = npHandle;

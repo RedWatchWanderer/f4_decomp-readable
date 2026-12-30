@@ -240,7 +240,7 @@ struct hkFourTransposedPointsf {
     hkVector4f m_x, m_y, m_z;
 };
 
-static __forceinline void unpackBounds(const hkAabb16 *boxes, hkFourTransposedPointsf &low,
+static __forceinline void convert4IntToFloatAabbIntSpaceTransposed(const hkAabb16 *boxes, hkFourTransposedPointsf &low,
                                        hkFourTransposedPointsf &high) {
     hkIntVector a, b, c, d, lo01, hi01, lo23, hi23;
     a.load<4>(reinterpret_cast<const hkUint32 *>(&boxes[0]));
@@ -335,7 +335,7 @@ bool RayCastVisitor::visit(const BroadPhaseTree::LeafData &leafData) {
     int l = hkMath::max2(numNodesInLeaf - 4, 0);
     for (int k = 0; k < numNodesInLeaf; k += 4) {
         hkFourTransposedPointsf lower, upper;
-        unpackBounds(&leafData.m_aabbs[l], lower, upper);
+        convert4IntToFloatAabbIntSpaceTransposed(&leafData.m_aabbs[l], lower, upper);
         int mask = intersectFour(lower, upper, m_rayInTreeSpace, m_hitFraction);
         if (mask) {
             for (int m = 0; m < 4; mask >>= 1, ++m) {

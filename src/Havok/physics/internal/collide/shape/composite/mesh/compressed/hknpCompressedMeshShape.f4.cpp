@@ -1325,7 +1325,7 @@ struct hknpShapeQueryInfo {
   float m_shapeConvexRadius;
   unsigned m_shapeIsScaled, m_shapeScaleMode;
   hkVector4f m_shapeScale, m_shapeScaleOffset;
-  __forceinline void getScaledTransform(const hkTransformf &source,
+  __forceinline void setTransformWithScale(const hkTransformf &source,
                                         hkTransformf &result) const {
     result.getRotation().getColumn<0>().setMul(source.getColumn<0>(),
                                                m_shapeScale.getComponent<0>());
@@ -1508,7 +1508,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToCompressedMesh(
     cmsQuery.m_targetShapeTagCodec = queryContext->m_shapeTagCodec;
     cmsQuery.m_targetShapeFilterData = &targetShapeFilterData;
     cmsQuery.m_queryToTarget = queryToTarget;
-    targetShapeInfo.getScaledTransform(targetToQuery, cmsQuery.m_targetToQuery);
+    targetShapeInfo.setTransformWithScale(targetToQuery, cmsQuery.m_targetToQuery);
     cmsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
     cmsQuery.m_collector = collector;
     hkcdTreeQueries_binary_GetClosestPointsToMeshQueryScaled_DynamicStorage5(false, smtA, smtB, MeshPairStack(), cmsQuery, 0, 0);
@@ -1571,7 +1571,7 @@ struct hknpShapeQueryInfo {
   float m_shapeConvexRadius;
   unsigned m_shapeIsScaled, m_shapeScaleMode;
   hkVector4f m_shapeScale, m_shapeScaleOffset;
-  __forceinline void getScaledTransform(const hkTransformf &source,
+  __forceinline void setTransformWithScale(const hkTransformf &source,
                                         hkTransformf &result) const {
     result.getRotation().getColumn<0>().setMul(source.getColumn<0>(),
                                                m_shapeScale.getComponent<0>());
@@ -1776,7 +1776,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToHeightfield(
       cmsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
       cmsQuery.m_collector = collector;
       hkTransformf heightfieldToWorld;
-      queryShapeInfo.getScaledTransform(*queryShapeInfo.m_shapeToWorld,
+      queryShapeInfo.setTransformWithScale(*queryShapeInfo.m_shapeToWorld,
                                         heightfieldToWorld);
       cmsQuery.m_heightfieldToWorld = heightfieldToWorld;
       cmsQuery.m_worldToHeightfield._setInverse(heightfieldToWorld);
@@ -1800,7 +1800,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToHeightfield(
       cmsQuery.m_targetToQuery = targetToQuery;
       cmsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
       cmsQuery.m_collector = collector;
-      targetShapeInfo.getScaledTransform(targetToQuery,
+      targetShapeInfo.setTransformWithScale(targetToQuery,
                                          cmsQuery.m_targetToQueryWithScale);
       traverse(smt, cmsQuery);
     } else {
@@ -1821,11 +1821,11 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToHeightfield(
       cmsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
       cmsQuery.m_collector = collector;
       hkTransformf heightfieldToWorld;
-      queryShapeInfo.getScaledTransform(*queryShapeInfo.m_shapeToWorld,
+      queryShapeInfo.setTransformWithScale(*queryShapeInfo.m_shapeToWorld,
                                         heightfieldToWorld);
       cmsQuery.m_heightfieldToWorld = heightfieldToWorld;
       cmsQuery.m_worldToHeightfield._setInverse(heightfieldToWorld);
-      targetShapeInfo.getScaledTransform(*targetShapeInfo.m_shapeToWorld,
+      targetShapeInfo.setTransformWithScale(*targetShapeInfo.m_shapeToWorld,
                                          cmsQuery.m_targetToWorldWithScale);
       traverse(smt, cmsQuery);
     }
@@ -7063,7 +7063,7 @@ extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 class hkLifoAllocator
 {
 public:
-	static void free(void* p, int numBytes)
+	static void hkDeallocateStack(void* p, int numBytes)
 	{
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -7107,7 +7107,7 @@ public:
 		if (m_pLocal == this->m_data)
 			this->m_size = 0;
 
-		hkLifoAllocator::free(m_pLocal, m_iLocalSize * (int)sizeof(T));
+		hkLifoAllocator::hkDeallocateStack(m_pLocal, m_iLocalSize * (int)sizeof(T));
 	}
 };
 
@@ -7694,7 +7694,7 @@ extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[], str_Compressio
 static __forceinline int swap16(int i) { return (i & 0xfffffffc) - (i & 3) + 3; }
 static __forceinline int swap32(int i) { return (i & 0xfffffffe) - (i & 1) + 1; }
 
-static __forceinline int findLeaf(const MeshTree::Section* tree, int data)
+static __forceinline int findLeafByValue(const MeshTree::Section* tree, int data)
 {
     for (int i = 0; i < tree->m_nodes.getSize(); ++i) {
         const hkcdStaticTree::Codec3Axis4& node = tree->m_nodes[i];
@@ -7722,7 +7722,7 @@ static __forceinline void decode32(const hkUint32* packed, const hkVector4f& ori
     out.m_quad = _mm_add_ps(_mm_mul_ps(_mm_cvtepi32_ps(xyz), scale.m_quad), origin.m_quad);
 }
 
-static __forceinline void decode64(const hkUint64* packed, const hkVector4f& origin, const hkVector4f& scale, hkVector4f& out)
+static __forceinline void decode(const hkUint64* packed, const hkVector4f& origin, const hkVector4f& scale, hkVector4f& out)
 {
     const __m128i v = _mm_castpd_si128(_mm_load_sd(reinterpret_cast<const double*>(packed)));
     const __m128i maskZ = hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskZ, maskY = hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskY, maskX = hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskX;
@@ -7787,7 +7787,7 @@ void CustomGeometryConverter::appendCustomPrimitiveToGeometry(const MeshTree::De
         if (primitive.getType() == MeshTree::Primitive::CUSTOM)
             decoder.m_section->getNodeAabb(decoder.m_primitives[primitiveIndex].m_indices[1], aabb);
         else
-            decoder.m_section->getNodeAabb(findLeaf(decoder.m_section, primitiveIndex), aabb);
+            decoder.m_section->getNodeAabb(findLeafByValue(decoder.m_section, primitiveIndex), aabb);
 
         origin = aabb.m_min;
         maximum = aabb.m_max;
@@ -7808,11 +7808,11 @@ void CustomGeometryConverter::appendCustomPrimitiveToGeometry(const MeshTree::De
         int i = 0;
         for (; i < numVertices - 1; i += 2) {
             hkVector4f* out = &vertices[i];
-            decode64(&packed[i], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, out[0]);
-            decode64(&packed[i + 1], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, out[1]);
+            decode(&packed[i], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, out[0]);
+            decode(&packed[i + 1], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, out[1]);
         }
         for (; i < numVertices; ++i) {
-            decode64(&packed[i], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, vertices[i]);
+            decode(&packed[i], decoder.m_sharedParms.offset, decoder.m_sharedParms.scale, vertices[i]);
         }
     } break;
     case 1: {
@@ -8711,17 +8711,17 @@ class hknpCompressedMeshShape : public hknpShape
 
 struct SharedCodec
 {
-	static __forceinline int getSwappedIndex(int i) { return i; }
+	static __forceinline int fetchIndex(int i) { return i; }
 	static __forceinline void decode(const hkUint64& packed, const hkcdStaticMeshTreeBase::VertexDecoder& params, hkVector4f& out) { hkcdSharedVertexCodec::decode(packed, params, out); }
 };
 struct Codec32
 {
-	static __forceinline int getSwappedIndex(hkUint32 i) { return int((i & ~hkUint32(1)) - (i & 1) + 1); }
+	static __forceinline int fetchIndex(hkUint32 i) { return int((i & ~hkUint32(1)) - (i & 1) + 1); }
 	static __forceinline void decode(const hkUint32& packed, const hkcdStaticMeshTreeBase::VertexDecoder& params, hkVector4f& out) { hkcdPackedVertexCodec::decode(packed, params.m_offset, params.m_scale, out); }
 };
 struct Codec16
 {
-	static __forceinline int getSwappedIndex(hkUint32 i) { return int((i & ~hkUint32(3)) - (i & 3) + 3); }
+	static __forceinline int fetchIndex(hkUint32 i) { return int((i & ~hkUint32(3)) - (i & 3) + 3); }
 	static __forceinline void decode(hkUint32 packed, const hkcdStaticMeshTreeBase::VertexDecoder& params, hkVector4f& out)
 	{
 		hkIntVector xyz; xyz.set(packed & 0x1f, (packed >> 5) & 0x1f, packed >> 10, 0);
@@ -8740,14 +8740,14 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 {
 	struct Decoder
 	{
-		__forceinline const hkUint16* getCustomPrimitive(int primitiveIndex) const
+		__forceinline const hkUint16* getCustomPrimitiveNumTags(int primitiveIndex) const
 		{
 			return &m_sharedVerticesIndex[m_primitives[primitiveIndex].m_indices[0]];
 		}
 
 		// Index of the i-th N-bit word of a stream of big-endian 64-bit words.
 		template <int N>
-		static __forceinline int getSwappedIndex(hkUint32 i) { return int((i & ~hkUint32(N - 1)) - (i & (N - 1)) + (N - 1)); }
+		static __forceinline int fetchIndex(hkUint32 i) { return int((i & ~hkUint32(N - 1)) - (i & (N - 1)) + (N - 1)); }
 
 		static __forceinline void decodeVertex16(hkUint32 packed, hkVector4fParameter offset, hkVector4fParameter scale, hkVector4f& vertexOut)
 		{
@@ -8802,12 +8802,12 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 					int i = 0;
 					for (; i < count - 1; i += 2)
 					{
-						hkcdPackedVertexCodec::decode(data32[getSwappedIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
-						hkcdPackedVertexCodec::decode(data32[getSwappedIndex<2>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
+						hkcdPackedVertexCodec::decode(data32[fetchIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
+						hkcdPackedVertexCodec::decode(data32[fetchIndex<2>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
 					}
 					for (; i < count; ++i)
 					{
-						hkcdPackedVertexCodec::decode(data32[getSwappedIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
+						hkcdPackedVertexCodec::decode(data32[fetchIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
 					}
 				}
 				break;
@@ -8822,19 +8822,19 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 					int i = 0;
 					for (; i < count - 1; i += 2)
 					{
-						decodeVertex16(data16[getSwappedIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
-						decodeVertex16(data16[getSwappedIndex<4>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
+						decodeVertex16(data16[fetchIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
+						decodeVertex16(data16[fetchIndex<4>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
 					}
 					for (; i < count; ++i)
 					{
-						decodeVertex16(data16[getSwappedIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
+						decodeVertex16(data16[fetchIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
 					}
 				}
 				break;
 
 				default:
 				{
-					if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << "Compression method #" << ((getCustomPrimitive(primitiveIndex)[0] >> 4) & 3) << " not implemented"; if ( hkError::messageError(0x902f09ed, assertBuf, "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\Institute\\2014_1_0\\Source\\Geometry/Internal/DataStructures/StaticMeshTree/hkcdStaticMeshTree.inl", 499) ) { __debugbreak();; } } else;
+					if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << "Compression method #" << ((getCustomPrimitiveNumTags(primitiveIndex)[0] >> 4) & 3) << " not implemented"; if ( hkError::messageError(0x902f09ed, assertBuf, "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\Institute\\2014_1_0\\Source\\Geometry/Internal/DataStructures/StaticMeshTree/hkcdStaticMeshTree.inl", 499) ) { __debugbreak();; } } else;
 				}
 				break;
 			}
@@ -8869,7 +8869,7 @@ class hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape
 // src: PC_PDB_2019 0x1415e17d0
 hknpConvexShape* hknpCompressedMeshShapeInternals::decodeCustomPrimitive(hknpCompressedMeshShapeTreeBase::Decoder& decoder, int primitiveIndex, const hkVector4f& scale, hkUint8* buffer, int bufferSize) const
 {
-		const hkUint16* header = decoder.getCustomPrimitive(primitiveIndex);
+		const hkUint16* header = decoder.getCustomPrimitiveNumTags(primitiveIndex);
 		hkReal convexRadius;
 		if ((header[0] >> 6) & 3)
 		{
@@ -8890,7 +8890,7 @@ hknpConvexShape* hknpCompressedMeshShapeInternals::decodeCustomPrimitive(hknpCom
 			decoder.getPrimitiveAabb(primitiveIndex, aabb);
 		}
 
-		const hkUint16 info = decoder.getCustomPrimitive(primitiveIndex)[0];
+		const hkUint16 info = decoder.getCustomPrimitiveNumTags(primitiveIndex)[0];
 		int numVertices = info >> 8;
 		const int primitiveType = info & 0xf;
 		int numVerticesPadded = HK_NEXT_MULTIPLE_OF(4, numVertices);

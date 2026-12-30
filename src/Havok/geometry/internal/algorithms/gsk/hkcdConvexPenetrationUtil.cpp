@@ -90,7 +90,7 @@ namespace hkcdWingedEdge {
 }
 
 // Sum of the x, y and z products, splatted to every lane.
-inline __m128 DotXYZ(__m128 a, __m128 b)
+inline __m128 dot(__m128 a, __m128 b)
 {
     __m128 product = _mm_mul_ps(a, b);
     __m128 x = _mm_shuffle_ps(product, product, 0x00);
@@ -117,8 +117,8 @@ hkSimdFloat32 hkcdConvexPenetrationUtil::findBestProjection(const hkVector4f& di
     getPointForSimplex(direction, &pA);
     getPointForSimplex(directionNeg, &result);
 
-    __m128 projection = DotXYZ(_mm_sub_ps(pA.m_position.m_quad, from.m_quad), direction.m_quad);
-    __m128 negProjection = DotXYZ(_mm_sub_ps(result.m_position.m_quad, from.m_quad), directionNeg.m_quad);
+    __m128 projection = dot(_mm_sub_ps(pA.m_position.m_quad, from.m_quad), direction.m_quad);
+    __m128 negProjection = dot(_mm_sub_ps(result.m_position.m_quad, from.m_quad), directionNeg.m_quad);
 
     hkSimdFloat32 best;
     best.m_real = _mm_max_ps(projection, negProjection);

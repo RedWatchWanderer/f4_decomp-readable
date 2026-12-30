@@ -923,7 +923,7 @@ beginAngularMotor(hkVector4fParameter axis, const hkpVelocityAccumulator &bodyA,
   motorIn.m_effMass = jac->m_angular[0](3);
 }
 
-static __forceinline void hk1dAngularVelocityMotorCommitJacobian(hkp1dConstraintMotorInfo &info,
+static __forceinline void _hk1dAngularVelocityMotorCommitJacobian(hkp1dConstraintMotorInfo &info,
                                                                  const hkpConstraintQueryIn &in,
                                                                  hkp2AngJacobian *__restrict jac,
                                                                  hkpConstraintQueryOut &out) {
@@ -1011,7 +1011,7 @@ void buildJacobianFromAngMotorAtom<hkpConstraintQueryIn>(const hkpAngMotorConstr
     motorIn.m_deltaTarget = atom.m_targetAngle - previousTargetAngle;
     motorIn.m_positionError = previousTargetAngle - computedAngle;
     hkCalcMotorData(motorImage, &motorIn, &motorOut);
-    hk1dAngularVelocityMotorCommitJacobian(motorOut, in, jac, *out);
+    _hk1dAngularVelocityMotorCommitJacobian(motorOut, in, jac, *out);
   }
   if (atom.m_targetAngle != previousTargetAngle || !initialized) {
     previousTargetAngle = atom.m_targetAngle;

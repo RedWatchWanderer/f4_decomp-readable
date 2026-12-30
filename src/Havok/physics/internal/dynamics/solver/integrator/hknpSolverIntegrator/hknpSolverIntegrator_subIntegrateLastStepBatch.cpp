@@ -25,11 +25,11 @@ static inline void aabb16Copy(hkAabb16& dst, const hkAabb16& src)
     hkIntVector v; v.load<4>((const hkUint32*)&src);
     v.store<4>((hkUint32*)&dst);
 }
-static inline hkBool32 aabb16IsValid(const hkAabb16& a)
+static inline hkBool32 isValid(const hkAabb16& a)
 {
     return a.m_max[0] > a.m_min[0] && a.m_max[1] > a.m_min[1] && a.m_max[2] > a.m_min[2];
 }
-static inline hkBool32 aabb16IsEqual(const hkAabb16& a, const hkAabb16& other)
+static inline hkBool32 isEqual(const hkAabb16& a, const hkAabb16& other)
 {
     hkUint16 diff = hkUint16((other.m_min[0] - a.m_min[0]) | (other.m_min[1] - a.m_min[1]) | (other.m_min[2] - a.m_min[2]) |
                              (a.m_max[0] - other.m_max[0]) | (a.m_max[1] - other.m_max[1]) | (a.m_max[2] - other.m_max[2]));
@@ -430,12 +430,12 @@ static __forceinline void _updateBodies(const hknpSimulationThreadContext* tl,
 
         AlignedAabb16 newAabb16;
         intSpaceUtil.convertAabb(sweptAabb, newAabb16);
-        if (!aabb16IsValid(newAabb16) && tl)
+        if (!isValid(newAabb16) && tl)
         {
             execCommand(tl, hknpBodyCommand(body.m_id, 0xc));
         }
 
-        if (!aabb16IsEqual(body.m_aabb, newAabb16))
+        if (!isEqual(body.m_aabb, newAabb16))
         {
             AlignedAabb16 shapeAabb16;
             intSpaceUtil.convertAabb(shapeAabb, shapeAabb16);

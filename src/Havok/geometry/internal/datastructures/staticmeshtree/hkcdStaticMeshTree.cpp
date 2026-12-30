@@ -91,7 +91,7 @@ public:
         hkArray<uint8_t> m_localLinks;
         hkArray<uint32_t> m_globalLinks;
 
-        bool isQuad(uint32_t key) const {
+        bool getPrimitiveType(uint32_t key) const {
             uint32_t section = key >> 8;
             uint32_t primitive = (key >> 1) & 0x7f;
             const uint8_t* p = &m_localLinks.m_data[m_headers[static_cast<int>(section)].m_baseLocal + primitive * 5];
@@ -115,7 +115,7 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
         if ((header.m_baseGlobal & 1) != 0) {
             const uint32_t* links = &globals[primitive * 4];
             uint32_t edgeData;
-            if (isQuad(e.m_key)) {
+            if (getPrimitiveType(e.m_key)) {
                 if (side == 0 && e.m_idx == 2) {
                     return Edge(e.m_key + 1, 0);
                 }
@@ -131,7 +131,7 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
             }
         } else {
             int keyIdx = static_cast<int>(e.m_idx);
-            if (isQuad(e.m_key)) {
+            if (getPrimitiveType(e.m_key)) {
                 if (side == 0 && e.m_idx == 2) {
                     return Edge(e.m_key + 1, 0);
                 }
@@ -146,7 +146,7 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
                 : (static_cast<uint32_t>(section << 8) | (static_cast<uint32_t>(index) << 1));
             if (lnkKey != 0xffffffffu) {
                 const uint8_t edgeData = static_cast<uint8_t>((locals[4] >> (keyIdx * 2)) & 3);
-                if (isQuad(lnkKey)) {
+                if (getPrimitiveType(lnkKey)) {
                     const uint32_t lnkTriangle = edgeData >> 1;
                     const uint32_t lnkIdx = (edgeData & 1) + lnkTriangle;
                     return Edge(lnkKey | lnkTriangle, lnkIdx);

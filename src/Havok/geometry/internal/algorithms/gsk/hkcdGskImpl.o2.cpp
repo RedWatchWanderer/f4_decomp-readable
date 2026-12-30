@@ -60,7 +60,7 @@ class hkcdConvexPenetrationUtil {
     hkPadSpu<hkVector4f*> m_simplex;
     hkPadSpu<int> m_simplexSize;
 
-    __forceinline void setVertex(int i, const Vertex& v) {
+    __forceinline void addPointToSimplex(int i, const Vertex& v) {
         m_simplex[i] = v.m_position;
         m_pointsAinA[i] = v.m_pointAinA;
         m_pointsBinA[i] = v.m_pointBinX;
@@ -81,7 +81,7 @@ static __forceinline void triangleCross(const hkVector4f* p, hkVector4f& normal)
     normal.setCross(a, b);
 }
 
-static __forceinline void barycentricAtOrigin(const hkVector4f* p, hkVector4f& lambda)
+static __forceinline void calcBarycentricCoordinatesNonDegenerate(const hkVector4f* p, hkVector4f& lambda)
 {
     hkVector4f ab, ac, n;
     ab.setSub(p[1], p[0]);
@@ -121,7 +121,7 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
                 direction = hkVector4f::getConstant<HK_QUADREAL_0100>();
             Vertex p;
             getPointForSimplex(direction, &p);
-            setVertex(0, p);
+            addPointToSimplex(0, p);
             m_simplexSize = 1;
             if (m_simplex[0].lengthSquared<3>().isLessEqual(m_epsTolSqrd)) {
                 const hkSimdFloat32 length = m_simplex[0].length<3>();
@@ -154,9 +154,9 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
             getPointForSimplex(neg, &b);
             delta.setSub(b.m_position, m_simplex[0]);
             if (la.isGreaterEqual(delta.lengthSquared<3>()))
-                setVertex(1, a);
+                addPointToSimplex(1, a);
             else
-                setVertex(1, b);
+                addPointToSimplex(1, b);
             m_simplexSize = 2;
         }
     case 2:
@@ -180,9 +180,9 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
             hkSimdFloat32 da = findBestProjection(a, m_simplex[0], va);
             hkSimdFloat32 db = findBestProjection(b, m_simplex[0], vb);
             if (db.isLess(da))
-                setVertex(2, va);
+                addPointToSimplex(2, va);
             else
-                setVertex(2, vb);
+                addPointToSimplex(2, vb);
             m_simplexSize = 3;
         }
     case 3:
@@ -216,7 +216,7 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
                 output.m_normalInA = triangleNormal;
                 output.m_distance.setZero();
                 hkVector4f lambda;
-                barycentricAtOrigin(m_simplex, lambda);
+                calcBarycentricCoordinatesNonDegenerate(m_simplex, lambda);
                 hkVector4f sA;
                 sA.setMul(lambda.getComponent<0>(), m_pointsAinA[0]);
                 sA.addMul(lambda.getComponent<1>(), m_pointsAinA[1]);
@@ -225,7 +225,7 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
                 gjkStatus = hkcdGsk::CONTACT;
                 return HK_FAILURE;
             }
-            setVertex(3, p);
+            addPointToSimplex(3, p);
             m_simplexSize = 4;
         }
     case 4:

@@ -150,7 +150,7 @@ struct hknpShapeQueryInfo {
     hkVector4f m_shapeScale;
     hkVector4f m_shapeScaleOffset;
 
-    __forceinline void getTransformWithScale(const hkTransformf& T, hkTransformf& out) const
+    __forceinline void setTransformWithScale(const hkTransformf& T, hkTransformf& out) const
     {
         __m128 s = m_shapeScale.m_quad;
         __m128 sx = _mm_shuffle_ps(s, s, _MM_SHUFFLE(0, 0, 0, 0));
@@ -285,7 +285,7 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::getClosestPoi
                          queryToTarget, queryAndTargetSwapped, collector);
 
     hkTransformf queryToTargetScaled;
-    queryShapeInfo.getTransformWithScale(queryToTarget, queryToTargetScaled);
+    queryShapeInfo.setTransformWithScale(queryToTarget, queryToTargetScaled);
 
     hkAabb queryAabb;
     query.m_shape->calcAabb(queryToTargetScaled, queryAabb);

@@ -205,7 +205,7 @@ namespace hkcdSimdTreeUtils
 
 	{
 
-		static __forceinline int compact(hkVector4ComparisonParameter mask, hkIntVector& v)
+		static __forceinline int compactAndCount(hkVector4ComparisonParameter mask, hkIntVector& v)
 
 		{
 
@@ -241,7 +241,7 @@ namespace hkcdSimdTreeUtils
 
 		int m_count;
 
-		__forceinline void process(const hkIntVector& a, const hkIntVector& b, int n)
+		__forceinline void processSimdTreeLeaves(const hkIntVector& a, const hkIntVector& b, int n)
 
 		{
 
@@ -281,11 +281,11 @@ namespace hkcdSimdTreeUtils
 
 		QUERY& m_query;
 
-		__forceinline void process(const hkIntVector& leaves, int n)
+		__forceinline void processSimdTreeLeaves(const hkIntVector& leaves, int n)
 
 		{
 
-			m_query.process(m_operand, leaves, n);
+			m_query.processSimdTreeLeaves(m_operand, leaves, n);
 
 		}
 
@@ -334,7 +334,7 @@ namespace hkcdSimdTreeUtils
 
 			hkIntVector internals = children;
 
-			const int numInternals = COMPACT::compact(mask, internals);
+			const int numInternals = COMPACT::compactAndCount(mask, internals);
 
 			internals.storeNotAligned<4>(stack);
 
@@ -342,11 +342,11 @@ namespace hkcdSimdTreeUtils
 
 			hkIntVector leaves = children;
 
-			const int numLeaves = COMPACT::compact(leafMask, leaves);
+			const int numLeaves = COMPACT::compactAndCount(leafMask, leaves);
 
 			stackSize = stack - stackBase;
 
-			query.process(leaves, numLeaves);
+			query.processSimdTreeLeaves(leaves, numLeaves);
 
 			query.flushIfNeeded();
 
@@ -411,7 +411,7 @@ namespace hkcdSimdTreeUtils
 
 	{
 
-		static __forceinline int compact(hkVector4ComparisonParameter mask, hkIntVector& v)
+		static __forceinline int compactAndCount(hkVector4ComparisonParameter mask, hkIntVector& v)
 
 		{
 
@@ -447,7 +447,7 @@ namespace hkcdSimdTreeUtils
 
 		int m_count;
 
-		__forceinline void process(const hkIntVector& a, const hkIntVector& b, int n)
+		__forceinline void processSimdTreeLeaves(const hkIntVector& a, const hkIntVector& b, int n)
 
 		{
 
@@ -487,11 +487,11 @@ namespace hkcdSimdTreeUtils
 
 		QUERY& m_query;
 
-		__forceinline void process(const hkIntVector& leaves, int n)
+		__forceinline void processSimdTreeLeaves(const hkIntVector& leaves, int n)
 
 		{
 
-			m_query.process(leaves, m_operand, n);
+			m_query.processSimdTreeLeaves(leaves, m_operand, n);
 
 		}
 
@@ -540,7 +540,7 @@ namespace hkcdSimdTreeUtils
 
 			hkIntVector internals = children;
 
-			const int numInternals = COMPACT::compact(mask, internals);
+			const int numInternals = COMPACT::compactAndCount(mask, internals);
 
 			internals.storeNotAligned<4>(stack);
 
@@ -548,11 +548,11 @@ namespace hkcdSimdTreeUtils
 
 			hkIntVector leaves = children;
 
-			const int numLeaves = COMPACT::compact(leafMask, leaves);
+			const int numLeaves = COMPACT::compactAndCount(leafMask, leaves);
 
 			stackSize = stack - stackBase;
 
-			query.process(leaves, numLeaves);
+			query.processSimdTreeLeaves(leaves, numLeaves);
 
 			query.flushIfNeeded();
 
@@ -749,14 +749,14 @@ namespace hkcdSimdTreeUtils
             }
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             sortByMask(data, cmp, out);
             return hkcdSimdTreeUtils_Tables_g_maskToBitCount[cmp.getMask()];
         }
     };
 
-    static __forceinline hkVector4fComparison testAabb(
+    static __forceinline hkVector4fComparison overlaps_aabb_1v4(
         hkVector4fParameter minX, hkVector4fParameter maxX,
         hkVector4fParameter minY, hkVector4fParameter maxY,
         hkVector4fParameter minZ, hkVector4fParameter maxZ,
@@ -798,14 +798,14 @@ namespace hkcdSimdTreeUtils
         minZ.setBroadcast<I>(nodeA.m_lz);
         maxZ.setBroadcast<I>(nodeA.m_hz);
 
-        hkVector4fComparison overlapsAxBs = testAabb(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
+        hkVector4fComparison overlapsAxBs = overlaps_aabb_1v4(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
 
         hkVector4fComparison isB = dataInternalsB;
         hkVector4fComparison overlappingInternalsB; overlappingInternalsB.setAnd(overlapsAxBs, isB);
         hkVector4fComparison overlappingLeavesB; overlappingLeavesB.setAndNot(overlapsAxBs, isB);
 
         hkIntVector compactedB;
-        int numInternals = CompactAndCount::compact(dataValuesB, overlappingInternalsB, compactedB);
+        int numInternals = CompactAndCount::compactAndCount(dataValuesB, overlappingInternalsB, compactedB);
 
         if (dataInternalsA & (1 << I))
         {
@@ -854,18 +854,18 @@ namespace hkcdSimdTreeUtils
                 hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
 
                 hkIntVector nodeChildren;
-                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                int nNodes = CompactAndCount::compactAndCount(children, nodeOv, nodeChildren);
                 nodeChildren.storeNotAligned<4>(stackPtr);
                 stackPtr += nNodes;
 
                 hkIntVector leafChildren;
-                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                int nLeaves = CompactAndCount::compactAndCount(children, leafOv, leafChildren);
                 remaining = stackPtr - stackBase;
                 query.addLeaves(leafIdA4, leafChildren, nLeaves);
             }
 
             hkIntVector leafChildrenB;
-            int numLeaves = CompactAndCount::compact(dataValuesB, overlappingLeavesB, leafChildrenB);
+            int numLeaves = CompactAndCount::compactAndCount(dataValuesB, overlappingLeavesB, leafChildrenB);
             hkUint32 leafIdA2 = dataValuesA.getU32<I>();
             hkIntVector leafIdA4_2;
             leafIdA4_2.setAll(static_cast<int>(leafIdA2));
@@ -982,14 +982,14 @@ namespace hkcdSimdTreeUtils
             }
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             sortByMask(data, cmp, out);
             return hkcdSimdTreeUtils_Tables_g_maskToBitCount[cmp.getMask()];
         }
     };
 
-    static __forceinline hkVector4fComparison testAabb(
+    static __forceinline hkVector4fComparison overlaps_aabb_1v4(
         hkVector4fParameter minX, hkVector4fParameter maxX,
         hkVector4fParameter minY, hkVector4fParameter maxY,
         hkVector4fParameter minZ, hkVector4fParameter maxZ,
@@ -1031,14 +1031,14 @@ namespace hkcdSimdTreeUtils
         minZ.setBroadcast<I>(nodeA.m_lz);
         maxZ.setBroadcast<I>(nodeA.m_hz);
 
-        hkVector4fComparison overlapsAxBs = testAabb(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
+        hkVector4fComparison overlapsAxBs = overlaps_aabb_1v4(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
 
         hkVector4fComparison isB = dataInternalsB;
         hkVector4fComparison overlappingInternalsB; overlappingInternalsB.setAnd(overlapsAxBs, isB);
         hkVector4fComparison overlappingLeavesB; overlappingLeavesB.setAndNot(overlapsAxBs, isB);
 
         hkIntVector compactedB;
-        int numInternals = CompactAndCount::compact(dataValuesB, overlappingInternalsB, compactedB);
+        int numInternals = CompactAndCount::compactAndCount(dataValuesB, overlappingInternalsB, compactedB);
 
         if (dataInternalsA & (1 << I))
         {
@@ -1087,18 +1087,18 @@ namespace hkcdSimdTreeUtils
                 hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
 
                 hkIntVector nodeChildren;
-                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                int nNodes = CompactAndCount::compactAndCount(children, nodeOv, nodeChildren);
                 nodeChildren.storeNotAligned<4>(stackPtr);
                 stackPtr += nNodes;
 
                 hkIntVector leafChildren;
-                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                int nLeaves = CompactAndCount::compactAndCount(children, leafOv, leafChildren);
                 remaining = stackPtr - stackBase;
                 query.addLeaves(leafIdA4, leafChildren, nLeaves);
             }
 
             hkIntVector leafChildrenB;
-            int numLeaves = CompactAndCount::compact(dataValuesB, overlappingLeavesB, leafChildrenB);
+            int numLeaves = CompactAndCount::compactAndCount(dataValuesB, overlappingLeavesB, leafChildrenB);
             hkUint32 leafIdA2 = dataValuesA.getU32<I>();
             hkIntVector leafIdA4_2;
             leafIdA4_2.setAll(static_cast<int>(leafIdA2));
@@ -1215,14 +1215,14 @@ namespace hkcdSimdTreeUtils
             }
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             sortByMask(data, cmp, out);
             return hkcdSimdTreeUtils_Tables_g_maskToBitCount[cmp.getMask()];
         }
     };
 
-    static __forceinline hkVector4fComparison testAabb(
+    static __forceinline hkVector4fComparison overlaps_aabb_1v4(
         hkVector4fParameter minX, hkVector4fParameter maxX,
         hkVector4fParameter minY, hkVector4fParameter maxY,
         hkVector4fParameter minZ, hkVector4fParameter maxZ,
@@ -1264,14 +1264,14 @@ namespace hkcdSimdTreeUtils
         minZ.setBroadcast<I>(nodeA.m_lz);
         maxZ.setBroadcast<I>(nodeA.m_hz);
 
-        hkVector4fComparison overlapsAxBs = testAabb(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
+        hkVector4fComparison overlapsAxBs = overlaps_aabb_1v4(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
 
         hkVector4fComparison isB = dataInternalsB;
         hkVector4fComparison overlappingInternalsB; overlappingInternalsB.setAnd(overlapsAxBs, isB);
         hkVector4fComparison overlappingLeavesB; overlappingLeavesB.setAndNot(overlapsAxBs, isB);
 
         hkIntVector compactedB;
-        int numInternals = CompactAndCount::compact(dataValuesB, overlappingInternalsB, compactedB);
+        int numInternals = CompactAndCount::compactAndCount(dataValuesB, overlappingInternalsB, compactedB);
 
         if (dataInternalsA & (1 << I))
         {
@@ -1320,18 +1320,18 @@ namespace hkcdSimdTreeUtils
                 hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
 
                 hkIntVector nodeChildren;
-                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                int nNodes = CompactAndCount::compactAndCount(children, nodeOv, nodeChildren);
                 nodeChildren.storeNotAligned<4>(stackPtr);
                 stackPtr += nNodes;
 
                 hkIntVector leafChildren;
-                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                int nLeaves = CompactAndCount::compactAndCount(children, leafOv, leafChildren);
                 remaining = stackPtr - stackBase;
                 query.addLeaves(leafIdA4, leafChildren, nLeaves);
             }
 
             hkIntVector leafChildrenB;
-            int numLeaves = CompactAndCount::compact(dataValuesB, overlappingLeavesB, leafChildrenB);
+            int numLeaves = CompactAndCount::compactAndCount(dataValuesB, overlappingLeavesB, leafChildrenB);
             hkUint32 leafIdA2 = dataValuesA.getU32<I>();
             hkIntVector leafIdA4_2;
             leafIdA4_2.setAll(static_cast<int>(leafIdA2));
@@ -1448,14 +1448,14 @@ namespace hkcdSimdTreeUtils
             }
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             sortByMask(data, cmp, out);
             return hkcdSimdTreeUtils_Tables_g_maskToBitCount[cmp.getMask()];
         }
     };
 
-    static __forceinline hkVector4fComparison testAabb(
+    static __forceinline hkVector4fComparison overlaps_aabb_1v4(
         hkVector4fParameter minX, hkVector4fParameter maxX,
         hkVector4fParameter minY, hkVector4fParameter maxY,
         hkVector4fParameter minZ, hkVector4fParameter maxZ,
@@ -1497,14 +1497,14 @@ namespace hkcdSimdTreeUtils
         minZ.setBroadcast<I>(nodeA.m_lz);
         maxZ.setBroadcast<I>(nodeA.m_hz);
 
-        hkVector4fComparison overlapsAxBs = testAabb(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
+        hkVector4fComparison overlapsAxBs = overlaps_aabb_1v4(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
 
         hkVector4fComparison isB = dataInternalsB;
         hkVector4fComparison overlappingInternalsB; overlappingInternalsB.setAnd(overlapsAxBs, isB);
         hkVector4fComparison overlappingLeavesB; overlappingLeavesB.setAndNot(overlapsAxBs, isB);
 
         hkIntVector compactedB;
-        int numInternals = CompactAndCount::compact(dataValuesB, overlappingInternalsB, compactedB);
+        int numInternals = CompactAndCount::compactAndCount(dataValuesB, overlappingInternalsB, compactedB);
 
         if (dataInternalsA & (1 << I))
         {
@@ -1553,18 +1553,18 @@ namespace hkcdSimdTreeUtils
                 hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
 
                 hkIntVector nodeChildren;
-                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                int nNodes = CompactAndCount::compactAndCount(children, nodeOv, nodeChildren);
                 nodeChildren.storeNotAligned<4>(stackPtr);
                 stackPtr += nNodes;
 
                 hkIntVector leafChildren;
-                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                int nLeaves = CompactAndCount::compactAndCount(children, leafOv, leafChildren);
                 remaining = stackPtr - stackBase;
                 query.addLeaves(leafIdA4, leafChildren, nLeaves);
             }
 
             hkIntVector leafChildrenB;
-            int numLeaves = CompactAndCount::compact(dataValuesB, overlappingLeavesB, leafChildrenB);
+            int numLeaves = CompactAndCount::compactAndCount(dataValuesB, overlappingLeavesB, leafChildrenB);
             hkUint32 leafIdA2 = dataValuesA.getU32<I>();
             hkIntVector leafIdA4_2;
             leafIdA4_2.setAll(static_cast<int>(leafIdA2));
@@ -1645,16 +1645,16 @@ namespace hkcdSimdTreeUtils
 
     struct CompactAndCount_SSE42
     {
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
             return static_cast<int>(_mm_popcnt_u32(mask));
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             hkVector4ComparisonMask::Mask mask = cmp.getMask();
-            return compact(data, mask, out);
+            return compactAndCount(data, mask, out);
         }
     };
 
@@ -1699,7 +1699,7 @@ namespace hkcdSimdTreeUtils
         hkVector4fComparison overlappingLeavesB; overlappingLeavesB.setAndNot(overlap, isB);
 
         hkIntVector overlappingInternalsValuesB;
-        int numInternals = CompactAndCount::compact(dataValuesB, overlappingInternalsB, overlappingInternalsValuesB);
+        int numInternals = CompactAndCount::compactAndCount(dataValuesB, overlappingInternalsB, overlappingInternalsValuesB);
 
         if (dataInternalsA & (1 << I))
         {
@@ -1748,18 +1748,18 @@ namespace hkcdSimdTreeUtils
                 hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
 
                 hkIntVector nodeChildren;
-                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                int nNodes = CompactAndCount::compactAndCount(children, nodeOv, nodeChildren);
                 nodeChildren.storeNotAligned<4>(stackPtr);
                 stackPtr += nNodes;
                 remaining = stackPtr - stackBase;
 
                 hkIntVector leafChildren;
-                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                int nLeaves = CompactAndCount::compactAndCount(children, leafOv, leafChildren);
                 query.addLeaves(leafIdA4, leafChildren, nLeaves);
             }
 
             hkIntVector overlappingLeavesValuesB;
-            int numLeaves = CompactAndCount::compact(dataValuesB, overlappingLeavesB, overlappingLeavesValuesB);
+            int numLeaves = CompactAndCount::compactAndCount(dataValuesB, overlappingLeavesB, overlappingLeavesValuesB);
             hkUint32 leafIdA2 = dataValuesA.getU32<I>();
             hkIntVector leafIdA4_2;
             leafIdA4_2.setAll(static_cast<int>(leafIdA2));
@@ -1840,16 +1840,16 @@ namespace hkcdSimdTreeUtils
 
     struct CompactAndCount_SSE42
     {
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
             return static_cast<int>(_mm_popcnt_u32(mask));
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             hkVector4ComparisonMask::Mask mask = cmp.getMask();
-            return compact(data, mask, out);
+            return compactAndCount(data, mask, out);
         }
     };
 
@@ -1894,7 +1894,7 @@ namespace hkcdSimdTreeUtils
         hkVector4fComparison overlappingLeavesB; overlappingLeavesB.setAndNot(overlap, isB);
 
         hkIntVector overlappingInternalsValuesB;
-        int numInternals = CompactAndCount::compact(dataValuesB, overlappingInternalsB, overlappingInternalsValuesB);
+        int numInternals = CompactAndCount::compactAndCount(dataValuesB, overlappingInternalsB, overlappingInternalsValuesB);
 
         if (dataInternalsA & (1 << I))
         {
@@ -1943,18 +1943,18 @@ namespace hkcdSimdTreeUtils
                 hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
 
                 hkIntVector nodeChildren;
-                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                int nNodes = CompactAndCount::compactAndCount(children, nodeOv, nodeChildren);
                 nodeChildren.storeNotAligned<4>(stackPtr);
                 stackPtr += nNodes;
                 remaining = stackPtr - stackBase;
 
                 hkIntVector leafChildren;
-                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                int nLeaves = CompactAndCount::compactAndCount(children, leafOv, leafChildren);
                 query.addLeaves(leafIdA4, leafChildren, nLeaves);
             }
 
             hkIntVector overlappingLeavesValuesB;
-            int numLeaves = CompactAndCount::compact(dataValuesB, overlappingLeavesB, overlappingLeavesValuesB);
+            int numLeaves = CompactAndCount::compactAndCount(dataValuesB, overlappingLeavesB, overlappingLeavesValuesB);
             hkUint32 leafIdA2 = dataValuesA.getU32<I>();
             hkIntVector leafIdA4_2;
             leafIdA4_2.setAll(static_cast<int>(leafIdA2));
@@ -2035,16 +2035,16 @@ namespace hkcdSimdTreeUtils
 
     struct CompactAndCount_SSE42
     {
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
             return static_cast<int>(_mm_popcnt_u32(mask));
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             hkVector4ComparisonMask::Mask mask = cmp.getMask();
-            return compact(data, mask, out);
+            return compactAndCount(data, mask, out);
         }
     };
 
@@ -2089,7 +2089,7 @@ namespace hkcdSimdTreeUtils
         hkVector4fComparison overlappingLeavesB; overlappingLeavesB.setAndNot(overlap, isB);
 
         hkIntVector overlappingInternalsValuesB;
-        int numInternals = CompactAndCount::compact(dataValuesB, overlappingInternalsB, overlappingInternalsValuesB);
+        int numInternals = CompactAndCount::compactAndCount(dataValuesB, overlappingInternalsB, overlappingInternalsValuesB);
 
         if (dataInternalsA & (1 << I))
         {
@@ -2138,18 +2138,18 @@ namespace hkcdSimdTreeUtils
                 hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
 
                 hkIntVector nodeChildren;
-                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                int nNodes = CompactAndCount::compactAndCount(children, nodeOv, nodeChildren);
                 nodeChildren.storeNotAligned<4>(stackPtr);
                 stackPtr += nNodes;
                 remaining = stackPtr - stackBase;
 
                 hkIntVector leafChildren;
-                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                int nLeaves = CompactAndCount::compactAndCount(children, leafOv, leafChildren);
                 query.addLeaves(leafIdA4, leafChildren, nLeaves);
             }
 
             hkIntVector overlappingLeavesValuesB;
-            int numLeaves = CompactAndCount::compact(dataValuesB, overlappingLeavesB, overlappingLeavesValuesB);
+            int numLeaves = CompactAndCount::compactAndCount(dataValuesB, overlappingLeavesB, overlappingLeavesValuesB);
             hkUint32 leafIdA2 = dataValuesA.getU32<I>();
             hkIntVector leafIdA4_2;
             leafIdA4_2.setAll(static_cast<int>(leafIdA2));
@@ -2230,16 +2230,16 @@ namespace hkcdSimdTreeUtils
 
     struct CompactAndCount_SSE42
     {
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
             return static_cast<int>(_mm_popcnt_u32(mask));
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             hkVector4ComparisonMask::Mask mask = cmp.getMask();
-            return compact(data, mask, out);
+            return compactAndCount(data, mask, out);
         }
     };
 
@@ -2284,7 +2284,7 @@ namespace hkcdSimdTreeUtils
         hkVector4fComparison overlappingLeavesB; overlappingLeavesB.setAndNot(overlap, isB);
 
         hkIntVector overlappingInternalsValuesB;
-        int numInternals = CompactAndCount::compact(dataValuesB, overlappingInternalsB, overlappingInternalsValuesB);
+        int numInternals = CompactAndCount::compactAndCount(dataValuesB, overlappingInternalsB, overlappingInternalsValuesB);
 
         if (dataInternalsA & (1 << I))
         {
@@ -2333,18 +2333,18 @@ namespace hkcdSimdTreeUtils
                 hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
 
                 hkIntVector nodeChildren;
-                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                int nNodes = CompactAndCount::compactAndCount(children, nodeOv, nodeChildren);
                 nodeChildren.storeNotAligned<4>(stackPtr);
                 stackPtr += nNodes;
                 remaining = stackPtr - stackBase;
 
                 hkIntVector leafChildren;
-                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                int nLeaves = CompactAndCount::compactAndCount(children, leafOv, leafChildren);
                 query.addLeaves(leafIdA4, leafChildren, nLeaves);
             }
 
             hkIntVector overlappingLeavesValuesB;
-            int numLeaves = CompactAndCount::compact(dataValuesB, overlappingLeavesB, overlappingLeavesValuesB);
+            int numLeaves = CompactAndCount::compactAndCount(dataValuesB, overlappingLeavesB, overlappingLeavesValuesB);
             hkUint32 leafIdA2 = dataValuesA.getU32<I>();
             hkIntVector leafIdA4_2;
             leafIdA4_2.setAll(static_cast<int>(leafIdA2));
@@ -2417,16 +2417,16 @@ namespace hkcdSimdTreeUtils
 
     struct CompactAndCount_SSE42
     {
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
             return static_cast<int>(_mm_popcnt_u32(mask));
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             hkVector4ComparisonMask::Mask mask = cmp.getMask();
-            return compact(data, mask, out);
+            return compactAndCount(data, mask, out);
         }
     };
 
@@ -2455,7 +2455,7 @@ namespace hkcdSimdTreeUtils
         hkUint32* stackPtr = stack;
         {
             hkIntVector internals;
-            int count = CompactAndCount::compact(dataValuesA, mask, internals);
+            int count = CompactAndCount::compactAndCount(dataValuesA, mask, internals);
             internals.storeNotAligned<4>(stackPtr);
             stackPtr += count;
         }
@@ -2486,13 +2486,13 @@ namespace hkcdSimdTreeUtils
             hkVector4fComparison nodeOverlap; nodeOverlap.setAnd(overlap, isNode);
 
             hkIntVector nodeChildren;
-            int numNodes = CompactAndCount::compact(children, nodeOverlap, nodeChildren);
+            int numNodes = CompactAndCount::compactAndCount(children, nodeOverlap, nodeChildren);
             nodeChildren.storeNotAligned<4>(stackPtr);
             stackPtr += numNodes;
             remaining = stackPtr - stack;
 
             hkIntVector leafChildren;
-            int numLeaves = CompactAndCount::compact(children, leafOverlap, leafChildren);
+            int numLeaves = CompactAndCount::compactAndCount(children, leafOverlap, leafChildren);
             query.addLeaves(leafChildren, leafIdB4, numLeaves);
         }
     }
@@ -2560,16 +2560,16 @@ namespace hkcdSimdTreeUtils
 
     struct CompactAndCount_SSE42
     {
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
             return static_cast<int>(_mm_popcnt_u32(mask));
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             hkVector4ComparisonMask::Mask mask = cmp.getMask();
-            return compact(data, mask, out);
+            return compactAndCount(data, mask, out);
         }
     };
 
@@ -2598,7 +2598,7 @@ namespace hkcdSimdTreeUtils
         hkUint32* stackPtr = stack;
         {
             hkIntVector internals;
-            int count = CompactAndCount::compact(dataValuesA, mask, internals);
+            int count = CompactAndCount::compactAndCount(dataValuesA, mask, internals);
             internals.storeNotAligned<4>(stackPtr);
             stackPtr += count;
         }
@@ -2629,13 +2629,13 @@ namespace hkcdSimdTreeUtils
             hkVector4fComparison nodeOverlap; nodeOverlap.setAnd(overlap, isNode);
 
             hkIntVector nodeChildren;
-            int numNodes = CompactAndCount::compact(children, nodeOverlap, nodeChildren);
+            int numNodes = CompactAndCount::compactAndCount(children, nodeOverlap, nodeChildren);
             nodeChildren.storeNotAligned<4>(stackPtr);
             stackPtr += numNodes;
             remaining = stackPtr - stack;
 
             hkIntVector leafChildren;
-            int numLeaves = CompactAndCount::compact(children, leafOverlap, leafChildren);
+            int numLeaves = CompactAndCount::compactAndCount(children, leafOverlap, leafChildren);
             query.addLeaves(leafChildren, leafIdB4, numLeaves);
         }
     }
@@ -2703,16 +2703,16 @@ namespace hkcdSimdTreeUtils
 
     struct CompactAndCount_SSE42
     {
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
             return static_cast<int>(_mm_popcnt_u32(mask));
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             hkVector4ComparisonMask::Mask mask = cmp.getMask();
-            return compact(data, mask, out);
+            return compactAndCount(data, mask, out);
         }
     };
 
@@ -2741,7 +2741,7 @@ namespace hkcdSimdTreeUtils
         hkUint32* stackPtr = stack;
         {
             hkIntVector internals;
-            int count = CompactAndCount::compact(dataValuesA, mask, internals);
+            int count = CompactAndCount::compactAndCount(dataValuesA, mask, internals);
             internals.storeNotAligned<4>(stackPtr);
             stackPtr += count;
         }
@@ -2772,13 +2772,13 @@ namespace hkcdSimdTreeUtils
             hkVector4fComparison nodeOverlap; nodeOverlap.setAnd(overlap, isNode);
 
             hkIntVector nodeChildren;
-            int numNodes = CompactAndCount::compact(children, nodeOverlap, nodeChildren);
+            int numNodes = CompactAndCount::compactAndCount(children, nodeOverlap, nodeChildren);
             nodeChildren.storeNotAligned<4>(stackPtr);
             stackPtr += numNodes;
             remaining = stackPtr - stack;
 
             hkIntVector leafChildren;
-            int numLeaves = CompactAndCount::compact(children, leafOverlap, leafChildren);
+            int numLeaves = CompactAndCount::compactAndCount(children, leafOverlap, leafChildren);
             query.addLeaves(leafChildren, leafIdB4, numLeaves);
         }
     }
@@ -2846,16 +2846,16 @@ namespace hkcdSimdTreeUtils
 
     struct CompactAndCount_SSE42
     {
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
             return static_cast<int>(_mm_popcnt_u32(mask));
         }
 
-        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
         {
             hkVector4ComparisonMask::Mask mask = cmp.getMask();
-            return compact(data, mask, out);
+            return compactAndCount(data, mask, out);
         }
     };
 
@@ -2884,7 +2884,7 @@ namespace hkcdSimdTreeUtils
         hkUint32* stackPtr = stack;
         {
             hkIntVector internals;
-            int count = CompactAndCount::compact(dataValuesA, mask, internals);
+            int count = CompactAndCount::compactAndCount(dataValuesA, mask, internals);
             internals.storeNotAligned<4>(stackPtr);
             stackPtr += count;
         }
@@ -2915,13 +2915,13 @@ namespace hkcdSimdTreeUtils
             hkVector4fComparison nodeOverlap; nodeOverlap.setAnd(overlap, isNode);
 
             hkIntVector nodeChildren;
-            int numNodes = CompactAndCount::compact(children, nodeOverlap, nodeChildren);
+            int numNodes = CompactAndCount::compactAndCount(children, nodeOverlap, nodeChildren);
             nodeChildren.storeNotAligned<4>(stackPtr);
             stackPtr += numNodes;
             remaining = stackPtr - stack;
 
             hkIntVector leafChildren;
-            int numLeaves = CompactAndCount::compact(children, leafOverlap, leafChildren);
+            int numLeaves = CompactAndCount::compactAndCount(children, leafOverlap, leafChildren);
             query.addLeaves(leafChildren, leafIdB4, numLeaves);
         }
     }

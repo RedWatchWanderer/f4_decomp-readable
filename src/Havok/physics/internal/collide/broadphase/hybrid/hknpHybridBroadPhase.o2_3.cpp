@@ -36,7 +36,7 @@ struct ItemArray {
     enum { kNotOwned = 0x80000000 };
 
     // Requests room for count items; count comes back as the room really given.
-    static uint32_t* Allocate(hkMemoryAllocator& heap, int& count)
+    static uint32_t* _bufAlloc(hkMemoryAllocator& heap, int& count)
     {
         int byteCount = count * static_cast<int>(sizeof(uint32_t));
         uint32_t* block = static_cast<uint32_t*>(heap.bufAlloc(byteCount));
@@ -57,7 +57,7 @@ ItemArray* hkArray_hknpBodyId_hkContainerTempAllocator_ctor(ItemArray* array, in
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
     int size = n;
     uint32_t* block = n != 0
-        ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), n)
+        ? ItemArray::_bufAlloc(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), n)
         : 0;
     array->size = size;
     array->data = block;

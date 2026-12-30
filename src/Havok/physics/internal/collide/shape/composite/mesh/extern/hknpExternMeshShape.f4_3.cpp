@@ -56,8 +56,8 @@ template <int N, class Metric, class Codec> struct DynamicStorage : Metric {
         m_firstFree = *reinterpret_cast<const NodeId *>(&m_nodes[int(result)].m_aabb);
         return result;
     }
-    Codec &node(NodeId id) { return m_nodes.begin()[id]; }
-    NodeId id(const Codec *n) const { return NodeId(n - m_nodes.begin()); }
+    Codec &getNode(NodeId getIndex) { return m_nodes.begin()[getIndex]; }
+    NodeId getIndex(const Codec *n) const { return NodeId(n - m_nodes.begin()); }
 };
 struct DynamicStorage32 : DynamicStorage<0, AnisotropicMetric, CodecRawUint> {};
 template <class Storage> struct Tree : Storage {
@@ -72,7 +72,7 @@ template <class Storage> struct Tree : Storage {
     template <class Other> void copyTo(Other &) const;
     __forceinline void insert(const hkAabb &aabb, unsigned data) {
         NodeId leaf = allocateNode();
-        Node &entry = node(leaf);
+        Node &entry = getNode(leaf);
         entry.m_children[0] = 0;
         entry.m_children[1] = data;
         entry.m_aabb = aabb;
@@ -80,37 +80,37 @@ template <class Storage> struct Tree : Storage {
         ++m_numLeaves;
     }
     __forceinline void internalInsert(NodeId leaf, NodeId insertionPoint) {
-        hkAabb bounds = node(leaf).m_aabb;
+        hkAabb bounds = getNode(leaf).m_aabb;
         NodeId root = insertionPoint;
         if (root) {
             NodeId branch = allocateNode();
-            Node *parent = &node(branch);
-            Node *sibling = &node(root);
+            Node *parent = &getNode(branch);
+            Node *sibling = &getNode(root);
             NodeId left;
             while ((left = sibling->m_children[0]) != 0) {
-                Node *children[2] = {&node(left), &node(sibling->m_children[1])};
+                Node *children[2] = {&getNode(left), &getNode(sibling->m_children[1])};
                 sibling->m_aabb.setUnion(sibling->m_aabb, bounds);
                 AnisotropicMetric::MetricData metric(bounds);
                 sibling = children[metricSelect(metric, children[0], children[1]) != 0];
             }
-            NodeId parentId = id(parent);
+            NodeId parentId = getIndex(parent);
             if (sibling->m_parent) {
                 NodeId old = sibling->m_parent;
-                const bool right = node(old).m_children[1] == id(sibling);
-                node(old).m_children[right] = parentId;
+                const bool right = getNode(old).m_children[1] == getIndex(sibling);
+                getNode(old).m_children[right] = parentId;
             } else {
                 m_root = parentId;
             }
             parent->m_parent = sibling->m_parent;
-            parent->m_children[0] = id(sibling);
+            parent->m_children[0] = getIndex(sibling);
             parent->m_children[1] = leaf;
             sibling->m_parent = parentId;
-            node(leaf).m_parent = parentId;
+            getNode(leaf).m_parent = parentId;
             const hkAabb siblingBounds = sibling->m_aabb;
             parent->m_aabb.setUnion(siblingBounds, bounds);
         } else {
             m_root = leaf;
-            node(leaf).m_parent = 0;
+            getNode(leaf).m_parent = 0;
         }
     }
 };

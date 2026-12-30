@@ -78,7 +78,7 @@ struct hkcdTreeQueries
         hkAabb m_smallestNonHitAabb;
 
         template <class NodeContext>
-        __forceinline hkBool32 overlaps(const NodeContext& child)
+        __forceinline hkBool32 processNode(const NodeContext& child)
         {
             const hknpStaticCompoundShapeKeyMask* mask = m_query->m_shapeKeyMask;
             if (mask && !mask->isInstanceEnabled(child.m_nodeIndex))
@@ -99,8 +99,8 @@ struct hkcdTreeQueries
             template <class NodeContext>
             static __forceinline int call(Query& q, const NodeContext* c)
             {
-                const hkBool32 first = q.overlaps(c[0]);
-                const hkBool32 second = q.overlaps(c[1]);
+                const hkBool32 first = q.processNode(c[0]);
+                const hkBool32 second = q.processNode(c[1]);
                 return (first ? PROCESS_FIRST : PROCESS_NEITHER) | (second ? PROCESS_SECOND : PROCESS_NEITHER);
             }
         };

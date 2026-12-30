@@ -211,7 +211,7 @@ struct ImpulseClipper {
     float sumUnclipped, sumClipped;
     unsigned wasClipped;
     bool hasModifier, enableSticky;
-    hkSimdFloat32 clipImpulse(hkSimdFloat32 impulse) {
+    hkSimdFloat32 clipAbove(hkSimdFloat32 impulse) {
         hkSimdFloat32 unclipped = impulse;
         hkSimdFloat32 limit = maxImpulseToAppply;
         wasClipped |= unclipped.isGreater(maxImpulseThreshold);
@@ -249,13 +249,13 @@ static __forceinline hkSimdFloat32 clipAndStoreImpulse(ImpulseClipper &clipper, 
         lower = -previous;
     impulse.setMax(lower, impulse);
     if (CLIP) {
-        impulse = clipper.clipImpulse(impulse);
+        impulse = clipper.clipAbove(impulse);
     }
     (impulse + previous).store<1>(storedImpulse);
     return impulse;
 }
 template <int STATIC_B>
-static __forceinline void applyImpulseBroadcast(const hkVector4f &normal, const JacAngular &aj,
+static __forceinline void applyImpulseBroadscast(const hkVector4f &normal, const JacAngular &aj,
                                                 hkSimdFloat32 impulse, VelocityAccumulator &accum) {
     hkVector4f linVelA = accum.m_linVelA;
     hkVector4f angularVelocityB = accum.m_angVelB;
@@ -307,7 +307,7 @@ void solveContactNormals<1, 0, 0, 1, 1, 1>(hknpCsUint8Reader &reader, const hknp
             hkSimdFloat32 impulse = angular->getEffMass() * dv;
             hkSimdFloat32 applied =
                 clipAndStoreImpulse<1>(clipper, impulse, previous, state->normalImpulse(point));
-            applyImpulseBroadcast<0>(jh->m_normal, *angular, applied, accum);
+            applyImpulseBroadscast<0>(jh->m_normal, *angular, applied, accum);
         }
     }
 }
@@ -379,7 +379,7 @@ static __forceinline void clipAndStoreImpulse(ImpulseClipper &clipper, hkSimdFlo
   impulse.setMax(lower, impulse);
   (old + impulse).store<1>(stored);
 }
-static __forceinline void applyImpulseBroadcast(const hkVector4f &normal, const JacAngular &aj,
+static __forceinline void applyImpulseBroadscast(const hkVector4f &normal, const JacAngular &aj,
                                                  hkSimdFloat32 impulse, VelocityAccumulator &accum) {
   PairVelocities &velocity = accum;
   hkVector4f scaleA;
@@ -417,7 +417,7 @@ void solvePairNormal<1, 1, 0, 1>(const hknpStreamContactJacobian *header, const 
   old0.load<1>(state->normalImpulse(pi));
   hkSimdFloat32 impulse0 = dv0 * aj0[0].getEffMass();
   clipAndStoreImpulse(clipper, impulse0, old0, state->normalImpulse(pi));
-  applyImpulseBroadcast(header->m_normal, aj0[0], impulse0, accum);
+  applyImpulseBroadscast(header->m_normal, aj0[0], impulse0, accum);
   dv1.subMul(impulse0, calcPairDependency(aj0[0], second, accum));
   hkSimdFloat32 old1, checkdv1;
   old1.load<1>(state->normalImpulse(pi + 1));
@@ -426,7 +426,7 @@ void solvePairNormal<1, 1, 0, 1>(const hknpStreamContactJacobian *header, const 
     return;
   hkSimdFloat32 impulse1 = dv1 * second.getEffMass();
   clipAndStoreImpulse(clipper, impulse1, old1, state->normalImpulse(pi + 1));
-  applyImpulseBroadcast(header->m_normal, second, impulse1, accum);
+  applyImpulseBroadscast(header->m_normal, second, impulse1, accum);
 }
 } // namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solvePairNormal_1_1_0_1
@@ -461,7 +461,7 @@ struct ImpulseClipper {
   float sumUnclipped, sumClipped;
   unsigned wasClipped;
   bool hasModifier, enableSticky;
-  hkSimdFloat32 clipImpulse(hkSimdFloat32 unclipped) {
+  hkSimdFloat32 clipAbove(hkSimdFloat32 unclipped) {
     hkSimdFloat32 impulse;
     const hkSimdFloat32 threshold = maxImpulseThreshold;
     wasClipped |= unclipped.isGreater(threshold);
@@ -512,11 +512,11 @@ static __forceinline void clipAndStoreImpulse(ImpulseClipper &clipper, hkSimdFlo
   if (clipper.enableSticky)
     lower = -old;
   impulse.setMax(lower, impulse);
-  impulse = clipper.clipImpulse(impulse);
+  impulse = clipper.clipAbove(impulse);
   (old + impulse).store<1>(stored);
 }
 
-static __forceinline void applyImpulseBroadcast(const hkVector4f &normal, const JacAngular &aj,
+static __forceinline void applyImpulseBroadscast(const hkVector4f &normal, const JacAngular &aj,
                                                  const hkSimdFloat32 &impulse, VelocityAccumulator &accum) {
   PairVelocities &velocity = accum;
   hkVector4f &angularB = accum.m_angVelB;
@@ -558,7 +558,7 @@ void solvePairNormal<0, 1, 1, 1>(const hknpStreamContactJacobian *header, const 
   hkSimdFloat32 old0 = hkSimdFloat32::fromFloat(*state->normalImpulse(pi));
   hkSimdFloat32 impulse0 = dv0 * aj0[0].getEffMass();
   clipAndStoreImpulse(clipper, impulse0, old0, state->normalImpulse(pi));
-  applyImpulseBroadcast(header->m_normal, aj0[0], impulse0, accum);
+  applyImpulseBroadscast(header->m_normal, aj0[0], impulse0, accum);
   dv1.subMul(impulse0, calcPairDependency(aj0[0], aj0[1], accum));
   hkSimdFloat32 old1, checkdv1;
   old1.setFromFloat(*state->normalImpulse(pi + 1));
@@ -568,7 +568,7 @@ void solvePairNormal<0, 1, 1, 1>(const hknpStreamContactJacobian *header, const 
   hkSimdFloat32 impulse1 = dv1 * aj0[1].getEffMass();
   const JacAngular &second = aj0[1];
   clipAndStoreImpulse(clipper, impulse1, old1, state->normalImpulse(pi + 1));
-  applyImpulseBroadcast(header->m_normal, second, impulse1, accum);
+  applyImpulseBroadscast(header->m_normal, second, impulse1, accum);
 }
 } // namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solvePairNormal_0_1_1_1

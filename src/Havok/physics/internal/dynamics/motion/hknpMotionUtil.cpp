@@ -1597,14 +1597,14 @@ extern const hkQuadReal hkVector4UtilImpl_float_convertQuaternionToRotation_nega
 extern const hkQuadReal hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask1;   // sign mask of x, z and w
 
 // Q14: hkIntVector::setConvertF32toS32, using the game's copy of its limit constant
-__forceinline void convertF32toS32(hkIntVector& out, const hkVector4f& v)
+__forceinline void setConvertF32toS32(hkIntVector& out, const hkVector4f& v)
 {
     const __m128 overflow = _mm_cmpge_ps(v.m_quad, hkIntVector_setConvertF32toS32_two31);
     out.m_quad = _mm_xor_si128(_mm_cvttps_epi32(v.m_quad), _mm_castps_si128(overflow));
 }
 
 // Q14: hkIntVector::setConvertF32toU32, using the game's copy of its limit constant
-__forceinline void convertF32toU32(hkIntVector& out, const hkVector4f& vIn)
+__forceinline void setConvertF32toU32(hkIntVector& out, const hkVector4f& vIn)
 {
     __m128 two32 = _mm_add_ps(hkIntVector_setConvertF32toU32_two31, hkIntVector_setConvertF32toU32_two31);
     const __m128 v = vIn.m_quad;
@@ -1751,7 +1751,7 @@ void hknpInternalMotionUtil::integrateBodyAndMotionfterSolverAfterSubStep(hknpBo
     hkVector4f timAngleF; timAngleF.setMul(angle, (const hkVector4f&)hknpMotionUtil_piTo512);
     timAngleF.add((const hkVector4f&)hknpMotionUtil_nearlyOne);
     timAngleF.setMin(timAngleF, (const hkVector4f&)hknpMotionUtil_max255);
-    hkIntVector timAngle; convertF32toU32(timAngle, timAngleF);
+    hkIntVector timAngle; setConvertF32toU32(timAngle, timAngleF);
 
     hkVector4f linLen; linLen.m_quad = _mm_move_ss(_mm_setzero_ps(), linLenSq.m_real);
     linLen.add(hkVector4f::getConstant<HK_QUADREAL_EPS_SQRD>());
@@ -1762,7 +1762,7 @@ void hknpInternalMotionUtil::integrateBodyAndMotionfterSolverAfterSubStep(hknpBo
     timDistanceF.add(angularDistance);
     timDistanceF.mul(solverInfo->m_distanceToLinearTim);
     timDistanceF.add((const hkVector4f&)hknpMotionUtil_nearlyOne);
-    hkIntVector timDistance; convertF32toS32(timDistance, timDistanceF);
+    hkIntVector timDistance; setConvertF32toS32(timDistance, timDistanceF);
     hkIntVector zero; zero.m_quad = _mm_setzero_si128();
     timDistance.setMaxS32(zero, timDistance);
     timDistance.setMinS32((const hkIntVector&)g_intVectorConstants_8_0, timDistance);

@@ -233,7 +233,7 @@ class PointQueryVisitor {
         m_queryContext.m_shapeTagCodec = world.m_shapeTagCodec;
     }
     void setMaxDistance(hkSimdFloat32Parameter distance) { m_maxDistSquared.setMul(distance, distance); }
-    __forceinline hkSimdFloat32 distanceToNode(const hkAabb &box, const hkVector4f &point,
+    __forceinline hkSimdFloat32 hkcdAabbAabbDistanceSquared(const hkAabb &box, const hkVector4f &point,
                                                const hkVector4f &radius) const {
         hkVector4f lo, hi, closest;
         lo.setSub(box.m_min, radius);
@@ -307,8 +307,8 @@ __forceinline void PointQueryVisitor::traverse(const BroadPhaseTree *tree, const
             hkAabb leftBox, rightBox;
             space.restoreNode(leftNode, leftBox);
             space.restoreNode(rightNode, rightBox);
-            const hkSimdFloat32 leftDist = distanceToNode(leftBox, point, radius);
-            const hkSimdFloat32 rightDist = distanceToNode(rightBox, point, radius);
+            const hkSimdFloat32 leftDist = hkcdAabbAabbDistanceSquared(leftBox, point, radius);
+            const hkSimdFloat32 rightDist = hkcdAabbAabbDistanceSquared(rightBox, point, radius);
             const hkBool32 visitLeft = leftDist.isLessEqual(m_maxDistSquared);
             const hkBool32 visitRight = rightDist.isLessEqual(m_maxDistSquared);
             if (visitLeft & visitRight) {
@@ -609,7 +609,7 @@ class PointQueryVisitor {
         m_queryContext.m_shapeTagCodec = world.m_shapeTagCodec;
     }
     void setMaxDistance(hkSimdFloat32Parameter distance) { m_maxDistSquared.setMul(distance, distance); }
-    __forceinline hkSimdFloat32 distanceToNode(const hkAabb &box, const hkVector4f &point,
+    __forceinline hkSimdFloat32 hkcdAabbAabbDistanceSquared(const hkAabb &box, const hkVector4f &point,
                                                const hkVector4f &radius) const {
         hkVector4f lo, hi, closest;
         lo.setSub(box.m_min, radius);
@@ -673,8 +673,8 @@ __forceinline void PointQueryVisitor::traverse(const BroadPhaseTree *tree, const
             hkAabb leftBox, rightBox;
             space.restoreNode(leftNode, leftBox);
             space.restoreNode(rightNode, rightBox);
-            const hkSimdFloat32 leftDist = distanceToNode(leftBox, point, radius);
-            const hkSimdFloat32 rightDist = distanceToNode(rightBox, point, radius);
+            const hkSimdFloat32 leftDist = hkcdAabbAabbDistanceSquared(leftBox, point, radius);
+            const hkSimdFloat32 rightDist = hkcdAabbAabbDistanceSquared(rightBox, point, radius);
             const hkBool32 visitLeft = leftDist.isLessEqual(m_maxDistSquared);
             const hkBool32 visitRight = rightDist.isLessEqual(m_maxDistSquared);
             if (visitLeft & visitRight) {

@@ -263,7 +263,7 @@ void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, const hkSimdFlo
 }
 
 // Private copies of the prelude's hkMatrix3f::_setTranspose and hkVector4f::_setTransformedInversePos bodies.
-__forceinline void hkTransposeStandIn(hkRotationf& out, const hkMatrix3f& s)
+__forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 {
     hkVector4f c0 = s.getColumn<0>();
     hkVector4f c1 = s.getColumn<1>();
@@ -299,11 +299,11 @@ __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTrans
     out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-__forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
+__forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
 {
     hkVector4f halfExtents; aabb.getHalfExtents(halfExtents);
     hkVector4f center; aabb.getCenter(center);
-    hkRotationf worldToLocalRotation; hkTransposeStandIn(worldToLocalRotation, localToWorld.getRotation());
+    hkRotationf worldToLocalRotation; _setTranspose(worldToLocalRotation, localToWorld.getRotation());
     hkVector4f xExtent, yExtent, zExtent;
     xExtent.setMul(worldToLocalRotation.getColumn<0>(), halfExtents.getComponent<0>());
     yExtent.setMul(worldToLocalRotation.getColumn<1>(), halfExtents.getComponent<1>());
@@ -434,7 +434,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkTransformAabbIntoLocalSpaceStandIn(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
         }
         else
         {

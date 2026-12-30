@@ -100,7 +100,7 @@ namespace StreamContactSolver
 		return angularJacobian->m_angular[1].getComponent<3>() - ang.horizontalAdd<3>();
 	}
 
-	inline void normalImpulse(const ImpulseClipper& clipper, const hkReal* impulsePtr, hkSimdReal& impulse)
+	inline void clipBelow(const ImpulseClipper& clipper, const hkReal* impulsePtr, hkSimdReal& impulse)
 	{
 		hkSimdReal accImpulse;
 		accImpulse.load<1>(impulsePtr);
@@ -174,7 +174,7 @@ namespace StreamContactSolver
 		}
 		hkSimdReal impulse;
 		impulse.setMul(getEffMass(angularJacobian), dv);
-		normalImpulse(clipper, &state->firstNormalImpulse + pointIndex, impulse);
+		clipBelow(clipper, &state->firstNormalImpulse + pointIndex, impulse);
 		clipAndStoreImpulse<CLIP>(clipper, &state->firstNormalImpulse + pointIndex, impulse);
 		applyImpulse<SINGLE>(accum, header->m_normal, angularJacobian, impulse);
 	}

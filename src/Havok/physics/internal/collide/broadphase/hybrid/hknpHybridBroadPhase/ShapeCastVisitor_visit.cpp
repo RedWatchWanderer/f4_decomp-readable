@@ -68,7 +68,7 @@ __forceinline void hkcdRay::setOriginDirection(hkVector4fParameter origin, hkVec
 }
 
 // src: Havok 2014.1.0 SDK, Geometry/Internal/Algorithms/Intersect/hkcdIntersectRayAabb.inl (fraction read only, as the game reads it at this call site)
-__forceinline hkBool32 hkcdRayDirectionAabbIntersectReadOnly(hkVector4fParameter rayInvDirection, const hkAabb& aabb, const hkSimdFloat32& fraction)
+__forceinline hkBool32 hkcdRayDirectionAabbIntersect(hkVector4fParameter rayInvDirection, const hkAabb& aabb, const hkSimdFloat32& fraction)
 {
     hkVector4f dNearTemp; dNearTemp.setMul(aabb.m_min, rayInvDirection);
     hkVector4f dFarTemp; dFarTemp.setMul(aabb.m_max, rayInvDirection);
@@ -82,12 +82,12 @@ __forceinline hkBool32 hkcdRayDirectionAabbIntersectReadOnly(hkVector4fParameter
 }
 
 // src: Havok 2014.1.0 SDK, Geometry/Internal/Algorithms/Intersect/hkcdIntersectRayAabb.inl (a read-only fraction form of the ray-box intersection, written here)
-__forceinline hkBool32 hkcdIntersectRayAabbReadOnly(const hkcdRay& ray, const hkAabb& aabb, const hkSimdFloat32& fraction)
+__forceinline hkBool32 hkcdIntersectRayAabb(const hkcdRay& ray, const hkAabb& aabb, const hkSimdFloat32& fraction)
 {
     hkAabb relAabb;
     relAabb.m_min.setSub(aabb.m_min, ray.m_origin);
     relAabb.m_max.setSub(aabb.m_max, ray.m_origin);
-    return hkcdRayDirectionAabbIntersectReadOnly(ray.m_invDirection, relAabb, fraction);
+    return hkcdRayDirectionAabbIntersect(ray.m_invDirection, relAabb, fraction);
 }
 
 class hkMonitorStream;
@@ -439,7 +439,7 @@ void ShapeCastVisitor::visit(const hknpHybridAabbTree<unsigned int, unsigned int
         nodeAabbInTreeSpace.m_min.sub(m_halfExtentInTreeSpace);
         nodeAabbInTreeSpace.m_max.add(m_halfExtentInTreeSpace);
 
-        if (!hkcdIntersectRayAabbReadOnly(m_rayInTreeSpace, nodeAabbInTreeSpace, m_collector->m_earlyOutThreshold))
+        if (!hkcdIntersectRayAabb(m_rayInTreeSpace, nodeAabbInTreeSpace, m_collector->m_earlyOutThreshold))
         {
             continue;
         }

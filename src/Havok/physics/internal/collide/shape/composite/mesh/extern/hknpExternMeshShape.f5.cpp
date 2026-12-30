@@ -296,7 +296,7 @@ struct hknpShapeKeyPath
 		hkUint32 shifted = ((subKey + 1) << (sizeof(hkUint32) * 8 - newSize)) - 1;
 		return parent | shifted;
 	}
-	__forceinline void push(hkUint32 subKey, int numBits)
+	__forceinline void appendSubKey(hkUint32 subKey, int numBits)
 	{
 		m_key = makeKey(subKey, numBits);
 		m_size += numBits;
@@ -483,7 +483,7 @@ namespace hknpExternMeshShapeInternals
 			hknpShapeQueryInfo targetTriInfo;
 			targetTriInfo.setFromInfo(*m_targetShapeInfo);
 			targetTriInfo.m_parentShape = m_targetShape;
-			targetTriInfo.m_shapeKeyPath.push(leafKey, m_targetShape->getNumShapeKeyBits());
+			targetTriInfo.m_shapeKeyPath.appendSubKey(leafKey, m_targetShape->getNumShapeKeyBits());
 
 			hknpQueryFilterData filterData = *m_targetShapeFilterData;
 			if (m_queryContext->m_shapeTagCodec != 0)

@@ -103,7 +103,7 @@ namespace StreamContactSolver
     __forceinline hkSimdFloat32 el3(const hkVector4f& v) { return v.getComponent<3>(); }
 
     // The relative velocity along an angular row. The w components are zero in the velocities.
-    __forceinline hkSimdFloat32 calcProjVel4(const hkVector4f& angJacA, const hkVector4f& angVelA, const hkVector4f& angJacB,
+    __forceinline hkSimdFloat32 dot2X(const hkVector4f& angJacA, const hkVector4f& angVelA, const hkVector4f& angJacB,
         const hkVector4f& angVelB)
     {
         // Q14: Reduce B plus A for twist. Use dot3X for each linear row.
@@ -777,7 +777,7 @@ hkResult hknpStreamContactSolver::reuseJacobian(const hknpSimulationThreadContex
             jacDir0.m_angular[0], angVelA, jacDir0.m_angular[1], angVelB);
         const hkSimdFloat32 v1 = StreamContactSolver::calcProjVel6(jacDir1.m_linear0, linVelAMinusB,
             jacDir1.m_angular[0], angVelA, jacDir1.m_angular[1], angVelB);
-        const hkSimdFloat32 v2 = StreamContactSolver::calcProjVel4(jacAng.m_angular[1], angVelB,
+        const hkSimdFloat32 v2 = StreamContactSolver::dot2X(jacAng.m_angular[1], angVelB,
             jacAng.m_angular[0], angVelA);
         // Q14: Form the step factor after all projections. Scale each updated RHS and store only W.
         const hkSimdFloat32 frhsFactor = solverInfo.m_frictionRhsFactor * deltaTime;

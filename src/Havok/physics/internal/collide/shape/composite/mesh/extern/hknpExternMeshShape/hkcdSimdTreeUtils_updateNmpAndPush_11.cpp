@@ -30,7 +30,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -122,7 +122,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 11>(node, query, nmp);
+		updateNmp<15 ^ 11>(node, query, nmp);
 		if (11 & 1) { *stack++ = node->getChildData<0>(); }
 		if (11 & 2) { *stack++ = node->getChildData<1>(); }
 		if (11 & 4) { *stack++ = node->getChildData<2>(); }

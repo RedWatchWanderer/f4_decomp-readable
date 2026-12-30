@@ -7,7 +7,7 @@ static __forceinline void getCenter(const hkAabb16 &box, unsigned (&center)[3]) 
     center[2] = (unsigned(box.m_max[2]) >> 1) + (unsigned(box.m_min[2]) >> 1);
 }
 
-static __forceinline void addPoint(hkAabb16 &box, const unsigned (&center)[3]) {
+static __forceinline void includePoint(hkAabb16 &box, const unsigned (&center)[3]) {
     box.m_max[0] = hkMath::max2(box.m_max[0], static_cast<hkUint16>(center[0]));
     box.m_max[1] = hkMath::max2(box.m_max[1], static_cast<hkUint16>(center[1]));
     box.m_max[2] = hkMath::max2(box.m_max[2], static_cast<hkUint16>(center[2]));
@@ -38,7 +38,7 @@ static __forceinline void scanSide(int &cursor, Aabb *leafVolumes, int *&idxArra
     getCenter(leafVolumes[idxArray[cursor]], center);
     while (belongsToSide<Direction>(center[axis], split)) {
         cursor += Direction;
-        addPoint(bounds, center);
+        includePoint(bounds, center);
         getCenter(leafVolumes[idxArray[cursor]], center);
     }
 }
@@ -70,8 +70,8 @@ void splitInto2(const Aabb &centerSpace, Aabb *leafVolumes, int *&idxArray, int 
             if (l >= right)
                 break;
             hkMath::swap(idxArray[l], idxArray[right]);
-            addPoint(leftCSpace, rightCenter);
-            addPoint(rightCSpace, leftCenter);
+            includePoint(leftCSpace, rightCenter);
+            includePoint(rightCSpace, leftCenter);
             ++l;
             --right;
         } while (l <= right);

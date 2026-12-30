@@ -46,7 +46,7 @@ template <class Storage> struct Tree : Storage {
 struct hkcdStaticMeshTreeBase : hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5> {
     struct CodecParameters {
         hkVector4f offset, scale;
-        void setDomain(const hkAabb &domain) {
+        void setupParameters(const hkAabb &domain) {
             scale.setSub(domain.m_max, domain.m_min);
             offset.load<4, HK_IO_SIMD_ALIGNED>(&domain.m_min(0));
             scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
@@ -132,7 +132,7 @@ template <class Config, class DataRun> struct hkcdStaticMeshTree : hkcdStaticMes
             m_primitiveDataRuns = 0;
             m_firstSharedIndex = 0;
             m_sectionIndex = m_nodeSectionIndex = -1;
-            m_sharedParms.setDomain(m_mesh->m_domain);
+            m_sharedParms.setupParameters(m_mesh->m_domain);
         }
         __forceinline void setSection(int index) {
             if (index == m_sectionIndex && index == m_nodeSectionIndex)

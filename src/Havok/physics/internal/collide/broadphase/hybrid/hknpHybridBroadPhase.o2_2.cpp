@@ -107,7 +107,7 @@ extern "C" void hknpClosestPointFuncs_compoundVsShape_hknpHybridBroadPhase(
     hknpCollisionQueryCollector* collector);
 
 template <typename T>
-static inline void hkSwap(T& a, T& b) {
+static inline void swap(T& a, T& b) {
     T t = a;
     a = b;
     b = t;
@@ -150,7 +150,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase(
         !queryAndTargetSwapped,
         &flippedCollector);
 
-    hkSwap(queryContext->m_queryTriangle, queryContext->m_targetTriangle);
+    swap(queryContext->m_queryTriangle, queryContext->m_targetTriangle);
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase
 

@@ -248,7 +248,7 @@ struct hkArray
     T* begin() { return m_data; }
     void clear() { m_size = 0; }
 
-    void _setSize(int n)
+    void _reserve(int n)
     {
         int cap = getCapacity();
         if (cap < n)
@@ -261,7 +261,7 @@ struct hkArray
 
     void setSize(int n, const T& fill)
     {
-        _setSize(n);
+        _reserve(n);
         int old = m_size;
         int diff = n - old;
         T* p = m_data + old;
@@ -559,7 +559,7 @@ extern "C" const unsigned char __ImageBase[];
 const unsigned int firstIndexRva = 0x2dcab80;
 const unsigned int comparisonMaskRva = 0x2dcb6d0;
 
-__forceinline int FirstSetComponent(const __m128& comparison)
+__forceinline int getIndexOfFirstComponentSet(const __m128& comparison)
 {
     const unsigned char* firstIndex = __ImageBase + firstIndexRva;
     // Q14: Load the comparison separately from the empty-child test.
@@ -669,7 +669,7 @@ int hkcdDynamicSimdTree::insertLeaf(int leaf, const hkAabb& aabb, int root, Thre
             _mm_load_si128(reinterpret_cast<const __m128i*>(node->m_data)), _mm_setzero_si128()));
         if (static_cast<bool>(_mm_movemask_ps(empty.m_mask)))
         {
-            childIndex = FirstSetComponent(empty.m_mask);
+            childIndex = getIndexOfFirstComponentSet(empty.m_mask);
             continue;
         }
 
@@ -683,7 +683,7 @@ int hkcdDynamicSimdTree::insertLeaf(int leaf, const hkAabb& aabb, int root, Thre
         const __m128 laneMin = _mm_min_ps(pairMin, _mm_shuffle_ps(pairMin, pairMin, 0xb1));
         hkVector4fComparison nearest;
         nearest.m_mask = _mm_cmple_ps(max_xyz, _mm_shuffle_ps(laneMin, laneMin, 0x00));
-        const int bestChild = FirstSetComponent(nearest.m_mask);
+        const int bestChild = getIndexOfFirstComponentSet(nearest.m_mask);
         const unsigned int currentChildData = node->m_data[bestChild];
         if (currentChildData & 1)
         {

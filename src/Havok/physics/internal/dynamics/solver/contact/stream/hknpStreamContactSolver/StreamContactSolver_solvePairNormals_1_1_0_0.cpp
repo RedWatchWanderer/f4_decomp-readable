@@ -65,7 +65,7 @@ static __forceinline hkSimdFloat32 clipAndStoreImpulse(ImpulseClipper &clipper, 
   (impulse + old).store<1>(stored);
   return impulse;
 }
-static __forceinline void applyImpulseBroadcast(const hkVector4f &normal, const JacAngular &aj,
+static __forceinline void applyImpulseBroadscast(const hkVector4f &normal, const JacAngular &aj,
                                                  const hkSimdFloat32& impulse, VelocityAccumulator &accum) {
   PairVelocities& velocity = accum;
   hkVector4f scaleA;
@@ -89,7 +89,7 @@ static __forceinline void solvePairNormal(const hknpStreamContactJacobian *heade
   hkSimdFloat32 dv1 = calcNormalVelDiff(header, aj0[1], accum);
   hkSimdFloat32 impulse0 =
       clipAndStoreImpulse(clipper, dv0 * aj0[0].getEffMass(), state->normalImpulse(pi));
-  applyImpulseBroadcast(header->m_normal, aj0[0], impulse0, accum);
+  applyImpulseBroadscast(header->m_normal, aj0[0], impulse0, accum);
   dv1.subMul(impulse0, calcPairDependency(aj0, accum));
   hkSimdFloat32 old;
   old.load<1>(state->normalImpulse(pi + 1));
@@ -106,7 +106,7 @@ static __forceinline void solvePairNormal(const hknpStreamContactJacobian *heade
   hkSimdFloat32 total;
   total.setAdd(old, impulse1);
   total.store<1>(state->normalImpulse(pi + 1));
-  applyImpulseBroadcast(header->m_normal, aj0[1], impulse1, accum);
+  applyImpulseBroadscast(header->m_normal, aj0[1], impulse1, accum);
 }
 template <int STATIC_B, int PAIR, int CLIP, int CONVERGE>
 void solvePairNormals(hknpCsUint8Reader &, const hknpStreamContactJacobian *, VelocityAccumulator &,

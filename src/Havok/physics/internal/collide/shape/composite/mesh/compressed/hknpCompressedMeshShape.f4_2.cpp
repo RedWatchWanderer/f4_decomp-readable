@@ -209,7 +209,7 @@ template <class Storage> struct Tree : Storage {
   CodecRawUlong *getNode(hkUlong index, bool useCache = true) {
     return m_nodes.begin() + index;
   }
-  hkUlong next(hkUlong current, hkUlong root) {
+  hkUlong nextLeftNode(hkUlong current, hkUlong root) {
     if (!current)
       return 0;
     if (getNode(current)->isInternal())
@@ -227,7 +227,7 @@ template <class Storage> struct Tree : Storage {
       nodes.pushBack(node);
       if (getNode(node)->isInternal()) {
         for (hkUlong current = getNode(node)->m_children[0]; current;
-             current = next(current, node))
+             current = nextLeftNode(current, node))
           nodes.pushBack(current);
       }
     }

@@ -19,7 +19,7 @@ extern __declspec(align(16)) const hkInt32 e0_hknpBuildJacobiansFromAtoms[4];
 extern __declspec(align(16)) const hkInt32 b1_hknpBuildJacobiansFromAtoms[4];
 extern __declspec(align(16)) const hkInt32 b0_hknpBuildJacobiansFromAtoms[4];
 extern __declspec(align(16)) const hkInt32 d0_hknpBuildJacobiansFromAtoms[4];
-static __forceinline __m128 unitQuadAtan(const __m128& inX)
+static __forceinline __m128 quadAtan(const __m128& inX)
 	{
 
 		__m128 x = inX;
@@ -61,7 +61,7 @@ static __forceinline __m128 unitQuadAtan(const __m128& inX)
 
 		return y0;
 	}
-static __forceinline __m128 unitQuadAtan2(const __m128& y, const __m128& x)
+static __forceinline __m128 quadAtan2(const __m128& y, const __m128& x)
 	{
 		__m128 xIsZero  = _mm_cmpeq_ps(x, _mm_setzero_ps());
 		__m128 yIsZero  = _mm_cmpeq_ps(y, _mm_setzero_ps());
@@ -69,7 +69,7 @@ static __forceinline __m128 unitQuadAtan2(const __m128& y, const __m128& x)
 		__m128 ySign    = _mm_and_ps(*(__m128*)hkMath::hkSse_signMask, y);
 
 		__m128 ratio = _mm_div_ps(y, x);
-		__m128 z = unitQuadAtan( ratio );
+		__m128 z = quadAtan( ratio );
 		z = _mm_andnot_ps(_mm_or_ps(xIsZero,yIsZero), z);
 
 
@@ -91,5 +91,5 @@ static __forceinline __m128 unitQuadAtan2(const __m128& y, const __m128& x)
 // src: PC_PDB_2019 0x1419dda60
 void hkVector4UtilImpl_float_atan2_hknpBuildJacobiansFromAtoms(hkVector4fParameter y, hkVector4fParameter x, hkVector4f& result)
 {
-    result.m_quad = unitQuadAtan2(y.m_quad, x.m_quad);
+    result.m_quad = quadAtan2(y.m_quad, x.m_quad);
 }

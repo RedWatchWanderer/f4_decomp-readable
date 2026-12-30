@@ -65,7 +65,7 @@ struct __declspec(align(16)) LinkedRange
     unsigned short offset, index;
     int count;
     LinkedRange *m_next;
-    void begin(const StreamWriter &w)
+    void setStartPoint(const StreamWriter &w)
     {
         unsigned short byteOffset = static_cast<unsigned short>(w.offset);
         unsigned short elementIndex = static_cast<unsigned short>(w.count);
@@ -176,7 +176,7 @@ void hknpSubIntegrateProcess(const hknpSimulationThreadContext &tl, int iStep, i
     Monitor *monitorStream = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
     monitorStream->timer("TtSubIntegrate");
     int linkIndex = hknpSpaceSplitter::getLinkIdxUnchecked(cellIdx, cellIdx);
-    tl.range.begin(tl.commands->m_writer);
+    tl.range.setStartPoint(tl.commands->m_writer);
     hknpSolverStep solverStep;
     hknpSolverStep_init(&solverStep, *solverStepInfo->info, iStep, iMicroStep);
     const hknpIdxRange &motionEntry = solverStepInfo->cells[cellIdx];
@@ -226,7 +226,7 @@ void hknpSubIntegrateProcess(const hknpSimulationThreadContext &tl, int iStep, i
             ++writer.count;
         }
     }
-    tl.range.begin(tl.commands->m_writer);
+    tl.range.setStartPoint(tl.commands->m_writer);
     char *h = monitorStream->end;
     char *cap = monitorStream->limit;
     monitorStream->timerAt(str_Et, h, cap);

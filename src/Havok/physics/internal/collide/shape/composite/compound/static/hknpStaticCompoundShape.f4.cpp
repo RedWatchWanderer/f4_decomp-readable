@@ -1817,14 +1817,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * 48 + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * 48 + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -1842,7 +1842,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -1852,7 +1852,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * 48);
@@ -2288,7 +2288,7 @@ struct hknpTransformWithScale
 
 // Q14: hkTransformf::_setMulInverseMul (Havok 2014.1 hkTransformf.inl) written out, with the rotation copied for the
 // translation part: the copy decides the register choice of the inlined translation rotate (found by the permuter).
-__forceinline void setMulInverseMul(hkTransformf& out, const hkTransformf& bTa, const hkTransformf& bTc)
+__forceinline void _setMulInverseMul(hkTransformf& out, const hkTransformf& bTa, const hkTransformf& bTc)
 {
     int i = 3;
     do
@@ -2408,7 +2408,7 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::castShapeImpl
     hknpTransformWithScale queryToTargetWithScale;
     {
         hkTransformf queryToTarget;
-        setMulInverseMul(queryToTarget, *targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
+        _setMulInverseMul(queryToTarget, *targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
         queryToTargetWithScale.setTransformWithScale(queryToTarget, queryShapeInfo.m_shapeScale, queryShapeInfo.m_shapeScaleOffset);
     }
 
@@ -2947,7 +2947,7 @@ struct hknpShapeKeyPath {
         , m_size(0)
     {}
 
-    __forceinline void append(hkUint32 key, hkUint8 numBits) {
+    __forceinline void appendSubKey(hkUint32 key, hkUint8 numBits) {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
@@ -3256,7 +3256,7 @@ typedef hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext StaticNodeContext;
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext DynamicNodeContext;
 
-__forceinline void setMulTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
+__forceinline void _mulTransformTransform(hkTransformf& out, const hkTransformf& a, const hkTransformf& b)
 {
     const hkRotationf rot = a.getRotation();
     hkVector4f* dst = reinterpret_cast<hkVector4f*>(&out);
@@ -3313,7 +3313,7 @@ __forceinline void castRayIntoInstance(
     hkVector4f invScale;
     invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
     hkTransformf childToWorld;
-    setMulTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
+    _mulTransformTransform(childToWorld, *rc->m_targetShapeInfo->m_shapeToWorld, instance.m_transform);
     const hknpRayCastQuery* query = rc->m_query;
     hknpCollisionQueryCollector* collector = rc->m_collector;
     hknpRayCastQuery localQuery = *query;
@@ -3418,7 +3418,7 @@ __forceinline void processRayCastLeaf(RAYCAST* rc, const NODE_CONTEXT& leaf)
     const hknpShape* childShape = instance.m_shape;
     hknpQueryFilterData filterData = *rc->m_targetShapeFilterData;
     hknpShapeKeyPath path = rc->m_targetShapeInfo->m_shapeKeyPath;
-    path.append(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
+    path.appendSubKey(static_cast<hkUint32>(instanceId), rc->m_shape->m_numShapeKeyBits);
 
     if (rc->m_queryContext->m_shapeTagCodec != nullptr) {
         rc->m_targetShapeTagCodec->decode(
@@ -4119,14 +4119,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -4144,7 +4144,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -4154,7 +4154,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -4230,14 +4230,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -4255,7 +4255,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -4265,7 +4265,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -4341,14 +4341,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -4366,7 +4366,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -4376,7 +4376,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -4452,14 +4452,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -4477,7 +4477,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -4487,7 +4487,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -4563,14 +4563,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -4588,7 +4588,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -4598,7 +4598,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -4674,14 +4674,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -4699,7 +4699,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -4709,7 +4709,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -4785,14 +4785,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -4810,7 +4810,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -4820,7 +4820,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -4896,14 +4896,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -4921,7 +4921,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -4931,7 +4931,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -5007,14 +5007,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -5032,7 +5032,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -5042,7 +5042,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -5118,14 +5118,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -5143,7 +5143,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -5153,7 +5153,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -5229,14 +5229,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -5254,7 +5254,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -5264,7 +5264,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -5340,14 +5340,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -5365,7 +5365,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -5375,7 +5375,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -5520,7 +5520,7 @@ __forceinline void hkcdRay_setDirection(hkVector4fParameter direction, hkSimdFlo
     ray->m_invDirection = invDirection;
 }
 
-static __forceinline void hkcdRay_setOriginDirection(hkcdRay& ray, hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
+static __forceinline void setOriginDirection(hkcdRay& ray, hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
 {
     hkcdRay_setDirection(direction, fraction, &ray);
     ray.m_origin = origin;
@@ -6172,7 +6172,7 @@ template<class T0> struct hknpCompoundShapeInternals : public T0
                         hkVector4f direction;
                         direction._setRotatedInverseDir(instance.m_transform.getRotation(), m_query->m_ray.m_direction);
                         direction.mul(invScale);
-                        hkcdRay_setOriginDirection(targetChildShapeQuery.m_ray, origin, direction, m_collector->m_earlyOutThreshold);
+                        setOriginDirection(targetChildShapeQuery.m_ray, origin, direction, m_collector->m_earlyOutThreshold);
 
                         hkTransformf identity;
                         identity = hkTransformf::getIdentity();
@@ -6386,14 +6386,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -6411,7 +6411,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -6421,7 +6421,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -6497,14 +6497,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -6522,7 +6522,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -6532,7 +6532,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -6608,14 +6608,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -6633,7 +6633,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -6643,7 +6643,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
@@ -6719,14 +6719,14 @@ struct StackAllocator {
     }
 };
 
-__forceinline Element* allocateStack(int count)
+__forceinline Element* hkAllocateStack(int count)
 {
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
 
-__forceinline void deallocateStack(Element* block, int count)
+__forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -6744,7 +6744,7 @@ struct LocalArray {
     __forceinline LocalArray(int capacity)
         : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
+        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
         capacityAndFlags = capacity | 0x80000000;
         localMemory = data;
     }
@@ -6754,7 +6754,7 @@ struct LocalArray {
         if (localMemory == data) {
             size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
+        hkDeallocateStack(localMemory, initialCapacity);
         size = 0;
         if (capacityAndFlags >= 0) {
             containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));

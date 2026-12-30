@@ -40,7 +40,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -132,7 +132,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 1>(node, query, nmp);
+		updateNmp<15 ^ 1>(node, query, nmp);
 		if (1 & 1) { *stack++ = node->getChildData<0>(); }
 		if (1 & 2) { *stack++ = node->getChildData<1>(); }
 		if (1 & 4) { *stack++ = node->getChildData<2>(); }
@@ -179,7 +179,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -271,7 +271,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 2>(node, query, nmp);
+		updateNmp<15 ^ 2>(node, query, nmp);
 		if (2 & 1) { *stack++ = node->getChildData<0>(); }
 		if (2 & 2) { *stack++ = node->getChildData<1>(); }
 		if (2 & 4) { *stack++ = node->getChildData<2>(); }
@@ -318,7 +318,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -410,7 +410,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 3>(node, query, nmp);
+		updateNmp<15 ^ 3>(node, query, nmp);
 		if (3 & 1) { *stack++ = node->getChildData<0>(); }
 		if (3 & 2) { *stack++ = node->getChildData<1>(); }
 		if (3 & 4) { *stack++ = node->getChildData<2>(); }
@@ -457,7 +457,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -549,7 +549,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 4>(node, query, nmp);
+		updateNmp<15 ^ 4>(node, query, nmp);
 		if (4 & 1) { *stack++ = node->getChildData<0>(); }
 		if (4 & 2) { *stack++ = node->getChildData<1>(); }
 		if (4 & 4) { *stack++ = node->getChildData<2>(); }
@@ -596,7 +596,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -688,7 +688,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 5>(node, query, nmp);
+		updateNmp<15 ^ 5>(node, query, nmp);
 		if (5 & 1) { *stack++ = node->getChildData<0>(); }
 		if (5 & 2) { *stack++ = node->getChildData<1>(); }
 		if (5 & 4) { *stack++ = node->getChildData<2>(); }
@@ -735,7 +735,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -827,7 +827,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 6>(node, query, nmp);
+		updateNmp<15 ^ 6>(node, query, nmp);
 		if (6 & 1) { *stack++ = node->getChildData<0>(); }
 		if (6 & 2) { *stack++ = node->getChildData<1>(); }
 		if (6 & 4) { *stack++ = node->getChildData<2>(); }
@@ -874,7 +874,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -966,7 +966,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 7>(node, query, nmp);
+		updateNmp<15 ^ 7>(node, query, nmp);
 		if (7 & 1) { *stack++ = node->getChildData<0>(); }
 		if (7 & 2) { *stack++ = node->getChildData<1>(); }
 		if (7 & 4) { *stack++ = node->getChildData<2>(); }
@@ -1013,7 +1013,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -1105,7 +1105,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 8>(node, query, nmp);
+		updateNmp<15 ^ 8>(node, query, nmp);
 		if (8 & 1) { *stack++ = node->getChildData<0>(); }
 		if (8 & 2) { *stack++ = node->getChildData<1>(); }
 		if (8 & 4) { *stack++ = node->getChildData<2>(); }
@@ -1152,7 +1152,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -1244,7 +1244,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 9>(node, query, nmp);
+		updateNmp<15 ^ 9>(node, query, nmp);
 		if (9 & 1) { *stack++ = node->getChildData<0>(); }
 		if (9 & 2) { *stack++ = node->getChildData<1>(); }
 		if (9 & 4) { *stack++ = node->getChildData<2>(); }
@@ -1291,7 +1291,7 @@ struct hkcdSimdTree : hkBaseObject
 namespace hkcdSimdTreeUtils
 {
 	template <int MASK>
-	__forceinline void updateNmpImpl(
+	__forceinline void updateNmp(
 		const hkcdSimdTree::Node* node,
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
@@ -1383,7 +1383,7 @@ namespace hkcdSimdTreeUtils
 		const hkcdSimdTree::TransposedAabb* __restrict query,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15 ^ 10>(node, query, nmp);
+		updateNmp<15 ^ 10>(node, query, nmp);
 		if (10 & 1) { *stack++ = node->getChildData<0>(); }
 		if (10 & 2) { *stack++ = node->getChildData<1>(); }
 		if (10 & 4) { *stack++ = node->getChildData<2>(); }

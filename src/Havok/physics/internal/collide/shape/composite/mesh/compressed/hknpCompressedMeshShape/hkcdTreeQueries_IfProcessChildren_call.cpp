@@ -29,7 +29,7 @@ namespace hknpCompressedMeshShapeInternals
 }
 
 // Private stand-in: the ray-vs-AABB slab test of the AABB cast (entry clamped at 0, exit at the early-out fraction).
-__forceinline bool hkcdIntersectRayAabbStandIn(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
+__forceinline bool hkcdIntersectRayAabb(const hkcdRay& ray, const hkAabb& aabb, const hkSimdReal& earlyOutHitFraction,
     hkSimdReal& entryOut)
 {
     hkVector4 d[2];
@@ -124,8 +124,8 @@ struct hkcdTreeQueries
             aabbs[1].m_max.setAdd(children[1].m_aabb.m_max, m_halfExtent);
 
             hkSimdReal entry0, entry1;
-            const hkBool32 hit0 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
-            const hkBool32 hit1 = hkcdIntersectRayAabbStandIn(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1);
+            const hkBool32 hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
+            const hkBool32 hit1 = hkcdIntersectRayAabb(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1);
             const int result = hit0 | (hit1 ? 2 : 0);
             if (result == 3)
             {

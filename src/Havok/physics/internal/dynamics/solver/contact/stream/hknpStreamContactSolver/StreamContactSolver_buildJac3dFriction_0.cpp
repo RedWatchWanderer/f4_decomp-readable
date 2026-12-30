@@ -231,7 +231,7 @@ namespace StreamContactSolver
     }
 
     template <int NUM_DYN>
-    __forceinline void calcAngEffMass(const hkVector4f& jacA, const hkVector4f& invInertiaA,
+    __forceinline void calcEffMass(const hkVector4f& jacA, const hkVector4f& invInertiaA,
         const hkVector4f& jacB, const hkVector4f& invInertiaB, const hkSimdFloat32& effMassFactor, hkSimdFloat32& jacEffm)
     {
         hkVector4f a; a.setMul(jacA, jacA); a.zeroComponent<3>();
@@ -263,7 +263,7 @@ namespace StreamContactSolver
         }
         angA.store<4>(reinterpret_cast<hkReal*>(jacAngA));
         angB.store<4>(reinterpret_cast<hkReal*>(jacAngB));
-        calcAngEffMass<NUM_DYN>(angA, invInertiaA, angB, invInertiaB, effMassFactor, jacEffm);
+        calcEffMass<NUM_DYN>(angA, invInertiaA, angB, invInertiaB, effMassFactor, jacEffm);
     }
 
     __forceinline void calcFrictCenter(const hknpManifold* manifold, hkVector4f& center)

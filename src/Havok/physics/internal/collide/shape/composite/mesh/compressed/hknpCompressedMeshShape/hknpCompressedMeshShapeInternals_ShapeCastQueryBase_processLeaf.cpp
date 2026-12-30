@@ -240,7 +240,7 @@ struct hkcdStaticMeshTreeBase::Section : public hkcdStaticTree::Tree<hkcdStaticT
 	hkUint8 m_layerData;
 	hkUint8 m_unusedData;
 
-	__forceinline int getNumDataRuns() const { return m_dataRuns & 0xff; }
+	__forceinline int getCount() const { return m_dataRuns & 0xff; }
 };
 
 struct hknpCompressedMeshShapeTree
@@ -652,7 +652,7 @@ namespace hknpCompressedMeshShapeInternals
 
 		enum { CUSTOM_SPHERE = 0, CUSTOM_CAPSULE = 1, CUSTOM_CONVEX = 2 };
 
-		__forceinline void getVertex(int index, hkVector4f& vertexOut) const
+		__forceinline void decodeVertex(int index, hkVector4f& vertexOut) const
 		{
 			if (index >= m_firstSharedIndex)
 			{
@@ -665,14 +665,14 @@ namespace hknpCompressedMeshShapeInternals
 			hkcdSharedVertexCodec::decode(m_sharedVertices[m_sharedVerticesIndex[index]], m_sharedDecoder.m_offset, m_sharedDecoder.m_scale, vertexOut);
 		}
 
-		__forceinline const hkUint16* getCustomPrimitive(int primitiveIndex) const
+		__forceinline const hkUint16* getCustomPrimitiveNumTags(int primitiveIndex) const
 		{
 			return &m_sharedVerticesIndex[m_primitives[primitiveIndex].m_indices[0]];
 		}
 
 		// Index of the i-th N-bit word of a stream of big-endian 64-bit words.
 		template <int N>
-		static __forceinline int getSwappedIndex(hkUint32 i) { return int((i & ~hkUint32(N - 1)) - (i & (N - 1)) + (N - 1)); }
+		static __forceinline int fetchIndex(hkUint32 i) { return int((i & ~hkUint32(N - 1)) - (i & (N - 1)) + (N - 1)); }
 
 		static __forceinline void decodeVertex16(hkUint32 packed, hkVector4fParameter offset, hkVector4fParameter scale, hkcdVertex& vertexOut)
 		{
@@ -682,7 +682,7 @@ namespace hknpCompressedMeshShapeInternals
 		}
 
 		// Decodes up to maxVertices vertices of a custom primitive; a quantized format is relative to the primitive's AABB.
-		__forceinline int decodeCustomPrimitiveVertices(int primitiveIndex, const hkAabb& aabb, int maxVertices, hkcdVertex* __restrict verticesOut) const
+		__forceinline int getCustomPrimitiveVertices(int primitiveIndex, const hkAabb& aabb, int maxVertices, hkcdVertex* __restrict verticesOut) const
 		{
 			const int customIndex = m_primitives[primitiveIndex].m_indices[0];
 			const hkUint16 info = m_sharedVerticesIndex[customIndex];
@@ -716,12 +716,12 @@ namespace hknpCompressedMeshShapeInternals
 					int i = 0;
 					for (; i < count - 1; i += 2)
 					{
-						hkcdPackedVertexCodec::decode(data32[getSwappedIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
-						hkcdPackedVertexCodec::decode(data32[getSwappedIndex<2>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
+						hkcdPackedVertexCodec::decode(data32[fetchIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
+						hkcdPackedVertexCodec::decode(data32[fetchIndex<2>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
 					}
 					for (; i < count; ++i)
 					{
-						hkcdPackedVertexCodec::decode(data32[getSwappedIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
+						hkcdPackedVertexCodec::decode(data32[fetchIndex<2>(i)], offset, decoder.m_scale, verticesOut[i]);
 					}
 				}
 				break;
@@ -736,19 +736,19 @@ namespace hknpCompressedMeshShapeInternals
 					int i = 0;
 					for (; i < count - 1; i += 2)
 					{
-						decodeVertex16(data16[getSwappedIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
-						decodeVertex16(data16[getSwappedIndex<4>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
+						decodeVertex16(data16[fetchIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
+						decodeVertex16(data16[fetchIndex<4>(i + 1)], offset, decoder.m_scale, verticesOut[i + 1]);
 					}
 					for (; i < count; ++i)
 					{
-						decodeVertex16(data16[getSwappedIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
+						decodeVertex16(data16[fetchIndex<4>(i)], offset, decoder.m_scale, verticesOut[i]);
 					}
 				}
 				break;
 
 				default:
 				{
-					if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << "Compression method #" << ((getCustomPrimitive(primitiveIndex)[0] >> 4) & 3) << " not implemented"; if ( hkError::messageError(0x902f09ed, assertBuf, "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\Institute\\2014_1_0\\Source\\Geometry/Internal/DataStructures/StaticMeshTree/hkcdStaticMeshTree.inl", 499) ) { __debugbreak();; } } else;
+					if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << "Compression method #" << ((getCustomPrimitiveNumTags(primitiveIndex)[0] >> 4) & 3) << " not implemented"; if ( hkError::messageError(0x902f09ed, assertBuf, "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\Institute\\2014_1_0\\Source\\Geometry/Internal/DataStructures/StaticMeshTree/hkcdStaticMeshTree.inl", 499) ) { __debugbreak();; } } else;
 				}
 				break;
 			}
@@ -769,9 +769,9 @@ namespace hknpCompressedMeshShapeInternals
 		}
 
 		// Builds the convex shape of a custom primitive in the buffer.
-		__forceinline const hknpShape* buildCustomShape(int primitiveIndex, hkUint8* buffer, hkcdVertex* vertexBuffer) const
+		__forceinline const hknpShape* decodeCustomPrimitive(int primitiveIndex, hkUint8* buffer, hkcdVertex* vertexBuffer) const
 		{
-			const hkUint16* header = getCustomPrimitive(primitiveIndex);
+			const hkUint16* header = getCustomPrimitiveNumTags(primitiveIndex);
 			hkReal radius;
 			if ((header[0] >> 6) & 3)
 			{
@@ -792,7 +792,7 @@ namespace hknpCompressedMeshShapeInternals
 				getPrimitiveAabb(primitiveIndex, aabb);
 			}
 
-			const hkUint16 info = getCustomPrimitive(primitiveIndex)[0];
+			const hkUint16 info = getCustomPrimitiveNumTags(primitiveIndex)[0];
 			int numVertices = info >> 8;
 			const int shapeType = info & 0xf;
 			int numAllocatedVertices = HK_NEXT_MULTIPLE_OF(4, numVertices);
@@ -814,7 +814,7 @@ namespace hknpCompressedMeshShapeInternals
 				vertices = vertexBuffer;
 			}
 
-			decodeCustomPrimitiveVertices(primitiveIndex, aabb, numVertices, vertices);
+			getCustomPrimitiveVertices(primitiveIndex, aabb, numVertices, vertices);
 
 			if (shapeType == CUSTOM_SPHERE)
 			{
@@ -849,12 +849,12 @@ if (numVertices < numAllocatedVertices)
 		}
 
 		// The data run (shape tag) of a primitive: binary search down to a few runs, then a linear scan.
-		__forceinline const hknpCompressedMeshShapeTreeDataRun* findDataRun(int primitiveIndex) const
+		__forceinline const hknpCompressedMeshShapeTreeDataRun* getPrimitiveData(int primitiveIndex) const
 		{
 			const hknpCompressedMeshShapeTreeDataRun* runs = m_primitiveDataRuns;
 			const hknpCompressedMeshShapeTreeDataRun* found = 0;
 			int lo = 0;
-			int hi = m_section->getNumDataRuns() - 1;
+			int hi = m_section->getCount() - 1;
 			int n = hi - lo + 1;
 			while (n > 4)
 			{
@@ -904,10 +904,10 @@ if (numVertices < numAllocatedVertices)
 			const hknpShape* shape;
 			if (isTriangleOrQuad)
 			{
-				getVertex(primitive.m_indices[0], vertices[0]);
-				getVertex(primitive.m_indices[1], vertices[1]);
-				getVertex(primitive.m_indices[2], vertices[2]);
-				getVertex(primitive.m_indices[3], vertices[3]);
+				decodeVertex(primitive.m_indices[0], vertices[0]);
+				decodeVertex(primitive.m_indices[1], vertices[1]);
+				decodeVertex(primitive.m_indices[2], vertices[2]);
+				decodeVertex(primitive.m_indices[3], vertices[3]);
 				hknpTriangleShape* triangle = m_queryContext->m_targetTriangle;
 				triangle->setVertices(vertices[0], vertices[1], vertices[2], vertices[3]);
 				triangle->m_convexRadius = m_shape->m_convexRadius;
@@ -925,10 +925,10 @@ if (numVertices < numAllocatedVertices)
 			}
 			else
 			{
-				shape = buildCustomShape(primitiveIndex, shapeBuffer, customVertices);
+				shape = decodeCustomPrimitive(primitiveIndex, shapeBuffer, customVertices);
 			}
 
-			const hkUint16 shapeTag = findDataRun(primitiveIndex)->m_value;
+			const hkUint16 shapeTag = getPrimitiveData(primitiveIndex)->m_value;
 			for (int i = 0; i < numShapes; ++i)
 			{
 				const hknpShapeKey key = (hknpShapeKey(m_sectionIndex) << 8) | (primitiveIndex << 1) | i;

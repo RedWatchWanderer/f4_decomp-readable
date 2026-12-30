@@ -574,7 +574,7 @@ static __forceinline void __cdecl hknpContactSolverSetup_buildFrictionJacobian(
 // Q14: Keep the full build template and instantiate only the cache rebuild.
 // src: PC_PDB_2019 0x141922650
 template <int MODE>
-static __forceinline void __cdecl buildBaseContactJacobian(
+static __forceinline void __cdecl _buildContactJacobianForSingleManifold(
     const hknpSimulationThreadContext* tl,
     const hknpSolverInfo& solverInfo,
     const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly,
@@ -1014,7 +1014,7 @@ void __cdecl hknpMxContactSolverSetup::buildContactJacobianForSingleManifold(
     hknpMxContactJacobianBase<1>* __restrict mxJacobianOnPpu,
     int indexOfManifoldInJacobian)
 {
-    buildBaseContactJacobian<MODE>(
+    _buildContactJacobianForSingleManifold<MODE>(
         tl, solverInfo, collisionCache, manifold, buildConfig,
         cdBodyA, solverSumVelAStream, cdBodyB, solverSumVelBStream,
         mxJacobian, mxJacobianOnPpu, indexOfManifoldInJacobian);

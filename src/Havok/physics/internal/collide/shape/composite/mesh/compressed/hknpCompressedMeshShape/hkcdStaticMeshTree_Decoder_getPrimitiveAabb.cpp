@@ -32,7 +32,7 @@ public:
     {
     public:
         // Private stand-in: index of the leaf node that holds the given primitive, or -1.
-        __forceinline int findLeafStandIn(int primitiveIndex) const
+        __forceinline int findLeafByValue(int primitiveIndex) const
         {
             for (int i = 0; i < this->m_nodes.getSize(); i++)
             {
@@ -90,5 +90,5 @@ void hkcdStaticMeshTreeCms::Decoder::getPrimitiveAabb(int localIndex, hkAabb& aa
         m_tree->getNodeAabb(m_primitives[localIndex].m_indices[1], aabbOut);
         return;
     }
-    m_tree->getNodeAabb(m_tree->findLeafStandIn(localIndex), aabbOut);
+    m_tree->getNodeAabb(m_tree->findLeafByValue(localIndex), aabbOut);
 }

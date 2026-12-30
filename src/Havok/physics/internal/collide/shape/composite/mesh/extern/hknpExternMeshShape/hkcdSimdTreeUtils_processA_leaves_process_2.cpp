@@ -66,7 +66,7 @@ struct hknpShapeKeyPath
 	hkUint32 m_key;
 	int m_size;
 
-	__forceinline hkUint32 append(hkUint32 subKey, int numBits) const
+	__forceinline hkUint32 makeKey(hkUint32 subKey, int numBits) const
 	{
 		int newSize = numBits + m_size;
 		hkUint32 parent = m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size];
@@ -171,7 +171,7 @@ namespace hknpExternMeshShapeInternals
 
 		__forceinline void processSimdTreeLeaf(hkUint32 leafKey)
 		{
-			hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.append(leafKey, m_shape->m_numShapeKeyBits);
+			hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(leafKey, m_shape->m_numShapeKeyBits);
 			if (m_queryContext->m_shapeTagCodec != 0)
 			{
 				hknpQueryFilterData filterData = *m_targetShapeFilterData;

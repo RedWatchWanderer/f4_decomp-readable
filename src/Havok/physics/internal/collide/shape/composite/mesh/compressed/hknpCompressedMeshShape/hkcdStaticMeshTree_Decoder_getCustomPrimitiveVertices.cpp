@@ -582,17 +582,17 @@ class hknpCompressedMeshShape : public hknpShape
 
 struct SharedCodec
 {
-	static __forceinline int getSwappedIndex(int i) { return i; }
+	static __forceinline int fetchIndex(int i) { return i; }
 	static __forceinline void decode(const hkUint64& packed, const hkcdStaticMeshTreeBase::VertexDecoder& params, hkVector4f& out) { hkcdSharedVertexCodec::decode(packed, params, out); }
 };
 struct Codec32
 {
-	static __forceinline int getSwappedIndex(hkUint32 i) { return int((i & ~hkUint32(1)) - (i & 1) + 1); }
+	static __forceinline int fetchIndex(hkUint32 i) { return int((i & ~hkUint32(1)) - (i & 1) + 1); }
 	static __forceinline void decode(const hkUint32& packed, const hkcdStaticMeshTreeBase::VertexDecoder& params, hkVector4f& out) { hkcdPackedVertexCodec::decode(packed, params.m_offset, params.m_scale, out); }
 };
 struct Codec16
 {
-	static __forceinline int getSwappedIndex(hkUint32 i) { return int((i & ~hkUint32(3)) - (i & 3) + 3); }
+	static __forceinline int fetchIndex(hkUint32 i) { return int((i & ~hkUint32(3)) - (i & 3) + 3); }
 	static __forceinline void decode(hkUint32 packed, const hkcdStaticMeshTreeBase::VertexDecoder& params, hkVector4f& out)
 	{
 		hkIntVector xyz; xyz.set(packed & 0x1f, (packed >> 5) & 0x1f, packed >> 10, 0);
@@ -618,7 +618,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 
 		// Index of the i-th N-bit word of a stream of big-endian 64-bit words.
 		template <int N>
-		static __forceinline int getSwappedIndex(hkUint32 i) { return int((i & ~hkUint32(N - 1)) - (i & (N - 1)) + (N - 1)); }
+		static __forceinline int fetchIndex(hkUint32 i) { return int((i & ~hkUint32(N - 1)) - (i & (N - 1)) + (N - 1)); }
 
 		static __forceinline void decodeVertex16(hkUint32 packed, hkVector4fParameter offset, hkVector4fParameter scale, hkVector4f& vertexOut)
 		{
@@ -633,12 +633,12 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 			int i = 0;
 			for (; i < numVertices - 1; i += 2)
 			{
-				CODEC::decode(data[CODEC::getSwappedIndex(i)], params, verticesOut[i]);
-				CODEC::decode(data[CODEC::getSwappedIndex(i + 1)], params, verticesOut[i + 1]);
+				CODEC::decode(data[CODEC::fetchIndex(i)], params, verticesOut[i]);
+				CODEC::decode(data[CODEC::fetchIndex(i + 1)], params, verticesOut[i + 1]);
 			}
 			for (; i < numVertices; ++i)
 			{
-				CODEC::decode(data[CODEC::getSwappedIndex(i)], params, verticesOut[i]);
+				CODEC::decode(data[CODEC::fetchIndex(i)], params, verticesOut[i]);
 			}
 		}
 

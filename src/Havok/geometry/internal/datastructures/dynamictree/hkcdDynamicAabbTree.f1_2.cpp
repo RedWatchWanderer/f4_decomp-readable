@@ -68,7 +68,7 @@ static inline int internalIndex(PtrTree* t, unsigned int parent, unsigned int ch
 static inline void replaceChild(PtrTree* t, unsigned int parent, unsigned int oldChild, unsigned int newChild) {
     getNode(t, parent)->m_children[internalIndex(t, parent, oldChild)] = newChild;
 }
-static inline hkBool32 updateContain(PtrTree* t, unsigned int index, const hkAabb& aabb) {
+static inline hkBool32 updateAabbFromChildrenAndCheckContainement(PtrTree* t, unsigned int index, const hkAabb& aabb) {
     Node* n = getNode(t, index);
     hkAabb u;
     u.m_min = getNode(t, n->m_children[0])->m_aabb.m_min;
@@ -95,7 +95,7 @@ unsigned int Tree<DynamicStorage32>::internalRemove(unsigned int leafIndex, cons
             do {
                 unsigned int newParent = parent->m_parent;
                 unsigned int index = getIndex(t, parent);
-                if (updateContain(t, index, aabb))
+                if (updateAabbFromChildrenAndCheckContainement(t, index, aabb))
                     return index;
                 parent = newParent ? getNode(t, newParent) : 0;
             } while (parent);

@@ -893,7 +893,7 @@ typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node hknpHybri
 
 // Copy-constructs n elements in place (Havok's hkArrayUtil::construct).
 template <class T>
-inline void hkConstructElements(T* p, int n, const T& t)
+inline void constructWithCopy(T* p, int n, const T& t)
 {
 	for (int i = 0; i < n; ++i)
 		p[i] = t;
@@ -919,7 +919,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 {
 	if (m_size == (m_capacityAndFlags & CAPACITY_MASK))
 		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	hkConstructElements(m_data + m_size, 1, t);
+	constructWithCopy(m_data + m_size, 1, t);
 	m_size++;
 }
 

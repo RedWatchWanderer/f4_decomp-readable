@@ -49,7 +49,7 @@ static inline bool closerToFirstEdge(hkVector4Parameter oldDots, hkVector4Parame
 }
 
 // src: SDK hkSimdFloat32::setClamped, including its behavior on unordered inputs.
-static __forceinline void clampSegment(hkSimdReal& result, hkSimdRealParameter x, hkSimdRealParameter lower, hkSimdRealParameter upper)
+static __forceinline void setClamped(hkSimdReal& result, hkSimdRealParameter x, hkSimdRealParameter lower, hkSimdRealParameter upper)
 {
     const hkQuadFloat32 mask = _mm_cmplt_ps(x.m_real, upper.m_real);
     const hkQuadFloat32 capped = _mm_andnot_ps(mask, upper.m_real);
@@ -100,7 +100,7 @@ static __forceinline hkSimdReal hkcdClosestPointSegmentSegment(const hkVector4& 
     hkSimdReal rInvD1 = R; rInvD1.mul(invD1);
     hkSimdReal s1InvD1 = S1; s1InvD1.mul(invD1);
     hkSimdReal t = S1 * D2; t.subMul(S2, R);
-    clampSegment(t, t, hkSimdReal::getConstant<HK_QUADREAL_0>(), denom);
+    setClamped(t, t, hkSimdReal::getConstant<HK_QUADREAL_0>(), denom);
     t = t * invDenom;
     t.setSelect(denom.lessEqual(eps), hkSimdReal::getConstant<HK_QUADREAL_1>(), t);
     hkSimdReal u = t * (R * invD2); u.sub(S2 * invD2);

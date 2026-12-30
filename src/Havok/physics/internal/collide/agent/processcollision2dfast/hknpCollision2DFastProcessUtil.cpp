@@ -1324,7 +1324,7 @@ struct hknpGskCollisionCache : hknpCollisionCache {
   unsigned short m_shapeBmaterialId;
   unsigned m_propertyOffsets, m_separatingNormal;
 
-  int propertyAreaOffset() const { return m_scratch.m_propertyOffsetDiv16 * 16; }
+  int getPropertiesBufferOffset() const { return m_scratch.m_propertyOffsetDiv16 * 16; }
   int propertySizeForRounding() const { return (m_propertyOffsets & 15) * 4 + 15; }
 };
 
@@ -1343,7 +1343,7 @@ struct hknpManifoldCollisionCache : hknpGskCollisionCache {
   float *getImpulsesApplied(int sizeForRounding) {
     int full = m_propertyKeysUsed & 1;
     int partial = sizeForRounding & ~15;
-    int offset = propertyAreaOffset() + (1 - full) * partial + full * 64;
+    int offset = getPropertiesBufferOffset() + (1 - full) * partial + full * 64;
     return reinterpret_cast<float *>(hkAddByteOffset(this, offset));
   }
   float *getDistanceOffsets(int sizeForRounding, hkLong stride) {
@@ -1467,7 +1467,7 @@ namespace ns_hkVector4UtilImpl_float_setXAtVectorMax {
 class hkVector4f
 {
 public:
-    HK_FORCE_INLINE void setPermutationZWZW(const hkVector4f& v) { m_quad = _mm_movehl_ps(v.m_quad, v.m_quad); }
+    HK_FORCE_INLINE void setPermutation(const hkVector4f& v) { m_quad = _mm_movehl_ps(v.m_quad, v.m_quad); }
     template <int I>
     HK_FORCE_INLINE void setBroadcast(const hkVector4f& v) { m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I)); }
     HK_FORCE_INLINE void setMax(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_max_ps(a.m_quad, b.m_quad); }
@@ -1488,7 +1488,7 @@ public:
 class hkIntVector
 {
 public:
-    HK_FORCE_INLINE void setPermutationZWZW(const hkIntVector& v) { m_quad = _mm_shuffle_epi32(v.m_quad, _MM_SHUFFLE(3, 2, 3, 2)); }
+    HK_FORCE_INLINE void setPermutation(const hkIntVector& v) { m_quad = _mm_shuffle_epi32(v.m_quad, _MM_SHUFFLE(3, 2, 3, 2)); }
     template <int I>
     HK_FORCE_INLINE void setBroadcast(const hkIntVector& v) { m_quad = _mm_shuffle_epi32(v.m_quad, _MM_SHUFFLE(I, I, I, I)); }
     HK_FORCE_INLINE void setSelect(const hkVector4fComparison& comp, const hkIntVector& trueValue, const hkIntVector& falseValue)
@@ -1510,15 +1510,15 @@ template <>
 void hkVector4UtilImpl<float>::setXAtVectorMax(const hkVector4f& check, hkIntVector& iVinOut, hkVector4f& v0InOut, hkVector4f& v1InOut)
 {
     // X/Y against Z/W
-    hkVector4f checkZW; checkZW.setPermutationZWZW(check);
+    hkVector4f checkZW; checkZW.setPermutation(check);
     const hkVector4fComparison cmpZW = checkZW.greater(check);
     hkVector4f maxXY; maxXY.setMax(checkZW, check);
 
-    hkIntVector ivZW; ivZW.setPermutationZWZW(iVinOut);
+    hkIntVector ivZW; ivZW.setPermutation(iVinOut);
     hkIntVector ivXY; ivXY.setSelect(cmpZW, ivZW, iVinOut);
-    hkVector4f v0ZW; v0ZW.setPermutationZWZW(v0InOut);
+    hkVector4f v0ZW; v0ZW.setPermutation(v0InOut);
     hkVector4f v0XY; v0XY.setSelect(cmpZW, v0ZW, v0InOut);
-    hkVector4f v1ZW; v1ZW.setPermutationZWZW(v1InOut);
+    hkVector4f v1ZW; v1ZW.setPermutation(v1InOut);
     hkVector4f v1XY; v1XY.setSelect(cmpZW, v1ZW, v1InOut);
 
     // X against Y

@@ -2061,7 +2061,7 @@ public:
 // Q14: INFERRED: the name; hknpModifierManager::getCombinedBodyFlagsSafe adds the global flags to this result.
 // Q14: the flags pass through objects of their own on the way; how the original wrote it is not known
 template <typename CDBODY>
-static __forceinline hknpCollisionFlags getCombinedBodyFlags(const CDBODY& a, const CDBODY& b)
+static __forceinline hknpCollisionFlags _getCombinedBodyFlags(const CDBODY& a, const CDBODY& b)
 {
     const hkFlags<void, int> bodyFlags((a.m_body ? a.m_body->m_flags.get() : 0) | (b.m_body ? b.m_body->m_flags.get() : 0));
     const hkFlags<void, int> materialFlags((a.m_material ? a.m_material->m_flags.get() : 0) | (b.m_material ? b.m_material->m_flags.get() : 0));
@@ -2105,7 +2105,7 @@ public:
     __forceinline hknpCollisionFlags getCombinedBodyFlagsSafe(const hknpCdBodyBase& a, const hknpCdBodyBase& b) const
     {
         hknpCollisionFlags flags;
-        flags.setAll(getCombinedBodyFlags(a, b).get() | m_globalBodyFlags.get());
+        flags.setAll(_getCombinedBodyFlags(a, b).get() | m_globalBodyFlags.get());
         return flags;
     }
 };
