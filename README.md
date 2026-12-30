@@ -16,7 +16,7 @@ The project was run on [f4decomp.com](https://f4decomp.com), after the same work
 
 - Functions matched: 273,058 of 273,101.
 - Bytes matched: 39,782,651 of 39,784,765.
-- Listed in this repository: 269,826 functions in 15,037 files. The others in the count are small pieces the compiler makes from their parent
+- Listed in this repository: 269,826 functions in 15,000 files. The others in the count are small pieces the compiler makes from their parent
   function (cleanup code and thunks) and have no source of their own.
 
 The 43 functions still missing are pieces nobody has been able to write as normal source, mostly linker stubs and code from Microsoft's runtime library.
