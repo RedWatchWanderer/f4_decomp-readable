@@ -46,6 +46,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "fields/AIProcess.h"
 #include "AIProcess.h"
+#include "types/CommandedActorData.h"
 
 // @f4 0x140e6e770
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
@@ -7735,9 +7736,9 @@ float AIProcess_QTorchEvalTimer(const EffectHandle* handle)
 namespace ns_AIProcess_ModTorchEvalTimer {
 extern float appTimer_fDelta;
 
-void AIProcess_ModTorchEvalTimer(uint64_t self)
+void AIProcess_ModTorchEvalTimer(AIProcess* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pMiddleHigh);
     if (!(value1 == 0)) {
         const float value2 = *reinterpret_cast<const float*>(value1 + 0x444);
         const float value3 = appTimer_fDelta;
@@ -13700,9 +13701,9 @@ class AIProcess;
 extern "C" void ActiveEffect_Dispel(void* self, uint32_t flags);
 extern "C" void AIProcess_RemoveCommandedActor(void* self, void* arg);
 
-extern "C" void AIProcess_DispelCommandedActor(AIProcess* self, void* arg)
+extern "C" void AIProcess_DispelCommandedActor(AIProcess* self, CommandedActorData* arg)
 {
-    void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 8);
+    void* inner = arg->pActiveEffect;
     if (inner != nullptr) {
         ActiveEffect_Dispel(inner, 0);
     }
@@ -13712,15 +13713,14 @@ extern "C" void AIProcess_DispelCommandedActor(AIProcess* self, void* arg)
 
 // @f4 0x140e7c950
 namespace ns_AIProcess_ProcessNotify {
-class AIProcess;
 class Actor;
 extern "C" void AIProcess_SetTargetForPackage(void* self);
 extern "C" void AIProcess_AddToProcedureIndexRunning(void* self, void* a, uint32_t b);
 
 extern "C" void AIProcess_ProcessNotify(AIProcess* self, Actor* a)
 {
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8) != nullptr
-        && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xBC) == 0) {
+    if (self->pMiddleHigh != nullptr
+        && self->hTarget.iBits == 0) {
         AIProcess_SetTargetForPackage(self);
     }
     AIProcess_AddToProcedureIndexRunning(self, a, 1);
@@ -14165,9 +14165,9 @@ bool AIProcess::UncullWeapons(WEAPON_CULL_TYPE type)
 namespace ns_AIProcess_StartDeferredKillTimer {
 extern float fBetaDeferredKillTimer_uValue_str;
 
-void AIProcess_StartDeferredKillTimer(uint64_t self)
+void AIProcess_StartDeferredKillTimer(AIProcess* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pMiddleHigh);
     if (value1 == 0) {
         return;
     }

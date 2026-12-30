@@ -11,6 +11,7 @@
 #include "types/BGSKeyword.h"
 #include "types/NiRTTI.h"
 #include "types/BSFurnitureMarkerNode.h"
+#include "types/NiStream.h"
 
 // @f4 0x141cc6620
 namespace ns_BSFurnitureMarkerUtils_InitSDM {
@@ -70,14 +71,14 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSFurnitureMarker_LoadBinary(uint64_t self, uint64_t aStream)
+uint64_t BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
 {
     uint32_t outputValue1;
     NiPoint3_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aStream + 0x398);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141cc6750_31*>(value2)->Invoke(self + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(aStream + 0x398);
+    const uint64_t value6 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
     outputValue1 = 0;
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc6750_58*>(value6)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
@@ -109,15 +110,15 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSFurnitureMarker_SaveBinary(uint64_t self, uint64_t aStream)
+uint64_t BSFurnitureMarker_SaveBinary(uint64_t self, NiStream* aStream)
 {
     uint32_t outputValue1;
     NiPoint3_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aStream + 0x3a0);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141cc67d0_31*>(value2)->Invoke(self + 0x18, 4);
     outputValue1 = 0;
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(aStream + 0x3a0);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc67d0_58*>(value7)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult3);
     return callResult3;

@@ -7176,7 +7176,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_TESForm()
 
 // @f4 0x140158790
 namespace ns_BSVMLoadTask_PostProcess {
-class BSVMLoadTask;
 extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
@@ -7189,7 +7188,7 @@ extern "C" void BSVMLoadTask_PostProcess(BSVMLoadTask* self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x40);
+    void* ptr = self->pBuffer;
     ScrapHeap_Deallocate(heap, ptr);
 }
 }   // namespace ns_BSVMLoadTask_PostProcess

@@ -768,11 +768,11 @@ void IMovementState_GetCCRotation(void* source, void* record);
 
 // Lets the object's source (+0x10) fill the record's part at +0x30, completes the record with IMovementState_GetCCRotation and sets
 // its float at +0x3C to 1.
-void MovementStateTweener_MakeActorCCXform(char* object, char* record)
+void MovementStateTweener_MakeActorCCXform(char* object, NiTransform* record)
 {
-    (*reinterpret_cast<Source**>(object + 0x10))->Fill(record + 0x30);
+    (*reinterpret_cast<Source**>(object + 0x10))->Fill(reinterpret_cast<char*>(record) + 0x30);
     IMovementState_GetCCRotation(*reinterpret_cast<Source**>(object + 0x10), record);
-    *reinterpret_cast<float*>(record + 0x3C) = 1.0f;
+    record->m_fScale = 1.0f;
 }
 }   // namespace ns_MovementStateTweener_MakeActorCCXform
 

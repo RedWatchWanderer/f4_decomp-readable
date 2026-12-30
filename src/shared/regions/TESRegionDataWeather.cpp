@@ -8,6 +8,7 @@
 #include "shared/Member10_Object.h"
 #include "types/TESWeatherList.h"
 #include "types/WeatherEntry.h"
+#include "types/TESRegionData.h"
 
 // @f4 0x140290900
 namespace ns_TESRegionDataWeather_ctor {
@@ -87,20 +88,20 @@ uint64_t TESWeatherList_CopyComponent(uint64_t, uint64_t, uint32_t);
 
 extern unsigned char TESRegionDataWeather_vftable[];
 
-uint64_t TESRegionDataWeather_ctor_TESRegionData(uint64_t self, uint64_t aData)
+uint64_t TESRegionDataWeather_ctor_TESRegionData(uint64_t self, const TESRegionData* aData)
 {
     TESRegionData_ctor_2();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESRegionDataWeather_vftable);
     TESWeatherList_ctor(self + 0x10);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(aData + 0x8);
+    const uint8_t value4 = aData->bOverride;
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(aData + 0xa);
+    const uint8_t value6 = aData->cPriority;
     *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_41*>(aData)->Invoke();
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_41*>(reinterpret_cast<uint64_t>(aData))->Invoke();
     if (static_cast<uint32_t>(callResult3) != 3) {
         return self;
     }
-    TESWeatherList_CopyComponent(self + 0x10, aData + 0x10, 0);
+    TESWeatherList_CopyComponent(self + 0x10, reinterpret_cast<uint64_t>(aData) + 0x10, 0);
     return self;
 }
 }   // namespace ns_TESRegionDataWeather_ctor_TESRegionData

@@ -8525,7 +8525,7 @@
 },
 {
 "address":"0x140f3fd10",
-"symbol":"?PathingStreamLoadGame_DoReadNumericID_bool@ns_PathingStreamLoadGame_DoReadNumericID_bool@@YAE_K00@Z",
+"symbol":"?PathingStreamLoadGame_DoReadNumericID_bool@ns_PathingStreamLoadGame_DoReadNumericID_bool@@YAEPEAVPathingStreamLoadGame@@_K1@Z",
 "size":28
 },
 {
@@ -9380,7 +9380,7 @@
 },
 {
 "address":"0x140f42980",
-"symbol":"?PlayerControls_ProcessEvent_MenuModeChangeEvent@ns_PlayerControls_ProcessEvent_MenuModeChangeEvent@@YAI_K0@Z",
+"symbol":"?PlayerControls_ProcessEvent_MenuModeChangeEvent@ns_PlayerControls_ProcessEvent_MenuModeChangeEvent@@YAI_KPEBVMenuModeChangeEvent@@@Z",
 "size":37
 },
 {

@@ -3517,14 +3517,14 @@ struct CombatPathRequestLanding {
     float fSearchRadius;
 };
 
-extern "C" CombatPathRequestLanding* CombatPathRequestLanding_ctor_TESObjectREFR(CombatPathRequestLanding* self, void* apLandingRef, float afHeading, uint32_t aeLandingType, float afSearchRadius)
+extern "C" CombatPathRequestLanding* CombatPathRequestLanding_ctor_TESObjectREFR(CombatPathRequestLanding* self, TESObjectREFR* apLandingRef, float afHeading, uint32_t aeLandingType, float afSearchRadius)
 {
     self->spRequest = nullptr;
     (&self->hLandingRef)[0] = 0;
     self->fHeading = afHeading;
     self->fSearchRadius = afSearchRadius;
     self->eLandingType = aeLandingType;
-    if (apLandingRef != nullptr && (*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(apLandingRef) + 0x28) & 0x3FF) == 0) {
+    if (apLandingRef != nullptr && (apLandingRef->m_uiRefCount & 0x3FF) == 0) {
         (&self->hLandingRef)[0] = BSUntypedPointerHandle_21_5_hNull;
         return self;
     }
@@ -5097,7 +5097,6 @@ class BSUntypedPointerHandle
 public:
     uint32_t uiHandle;   // name is a guess
 };
-
 
 
 class BGSWorldLocation

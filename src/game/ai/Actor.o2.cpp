@@ -651,11 +651,11 @@ public:
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-void Actor_AddFollower(uint64_t self, uint64_t apFollower, float afIntendedDistance)
+void Actor_AddFollower(uint64_t self, Actor* apFollower, float afIntendedDistance)
 {
     uint32_t outputValue1;
-    if (!(apFollower == 0)) {
-        const uint32_t value101 = *reinterpret_cast<const uint32_t*>(apFollower + 0x28);
+    if (!(reinterpret_cast<uint64_t>(apFollower) == 0)) {
+        const uint32_t value101 = apFollower->m_uiRefCount;
         if (!((value101 & 0x3ff) != 0)) {
             const uint32_t value301 = BSUntypedPointerHandle_21_5_hNull;
             outputValue1 = value301;
@@ -7039,13 +7039,11 @@ void Actor::PrecalculateCachedValues()
 
 // @f4 0x140db0f00
 namespace ns_Actor_SetAllowWarpOnFailureInDialogue {
-class Actor;
 extern "C" void* IMovementSetWarp_TypeString;
 
 extern "C" void Actor_SetAllowWarpOnFailureInDialogue(Actor* self, bool flag)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* inner = *reinterpret_cast<void**>(p + 0x318);
+    void* inner = self->spMovementController.pPtr;
     void** vt = *reinterpret_cast<void***>(inner);
     void* result = reinterpret_cast<void* (*)(void*, void*)>(vt[3])(inner, &IMovementSetWarp_TypeString);
     if (result != nullptr) {
@@ -10323,13 +10321,11 @@ void Actor::SwitchRace(TESRace* apRace, bool abTemporary, bool abCastPermanentMa
 
 // @f4 0x140db6d20
 namespace ns_Actor_SetHasChargenSkeleton {
-class Actor;
 extern "C" void AIProcess_Set3DUpdateFlag(void* self, int32_t id);
 
 extern "C" void Actor_SetHasChargenSkeleton(Actor* self, bool enable, bool notify)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    uint32_t flags = *reinterpret_cast<uint32_t*>(base + 0x440);
+    uint32_t flags = self->uiMoreFlags;
     uint8_t current = static_cast<uint8_t>((flags >> 5) & 1);
     if (enable == current) {
         return;
@@ -10339,11 +10335,11 @@ extern "C" void Actor_SetHasChargenSkeleton(Actor* self, bool enable, bool notif
     } else {
         flags &= 0xFFFFFFDFU;
     }
-    *reinterpret_cast<uint32_t*>(base + 0x440) = flags;
+    self->uiMoreFlags = flags;
     if (notify == 0) {
         return;
     }
-    void* target = *reinterpret_cast<void**>(base + 0x300);
+    void* target = self->pCurrentProcess;
     if (target == nullptr) {
         return;
     }
@@ -11385,7 +11381,6 @@ bool Actor::GetFreezeGraphLocomotionEvents() const
 
 // @f4 0x140db7a60
 namespace ns_Actor_ResetTweenerReferenceFrame {
-class Actor;
 extern "C" void* IMovementSetTweener_TypeString;
 
 struct VTable_140db7a60 {
@@ -11397,7 +11392,7 @@ struct VTable_140db7a60 {
 
 extern "C" void Actor_ResetTweenerReferenceFrame(Actor* self)
 {
-    void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x318);
+    void* obj = self->spMovementController.pPtr;
     if (obj == nullptr) {
         return;
     }
@@ -12289,7 +12284,6 @@ extern "C" uint32_t Actor_GetProcessLevel(const Actor* rcx)
 
 // @f4 0x140db8da0
 namespace ns_Actor_ClearTweenerData {
-class Actor;
 extern "C" void* IMovementSetTweener_TypeString;
 
 struct VTable {
@@ -12301,7 +12295,7 @@ struct VTable {
 
 extern "C" void Actor_ClearTweenerData(Actor* self)
 {
-    void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x318);
+    void* obj = self->spMovementController.pPtr;
     if (obj == nullptr) {
         return;
     }
@@ -16924,17 +16918,16 @@ float Actor_DoGetMovementPitch(char* self)
 
 // @f4 0x140dc3410
 namespace ns_Actor_DoGetLookingLocation {
-extern "C" void Actor_DoGetLookingLocation(void* self, void* out)
+extern "C" void Actor_DoGetLookingLocation(void* self, NiPoint3* out)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint8_t* o = reinterpret_cast<uint8_t*>(out);
-    *reinterpret_cast<uint32_t*>(o) = *reinterpret_cast<uint32_t*>(p - 0x58);
-    *reinterpret_cast<uint32_t*>(o + 4) = *reinterpret_cast<uint32_t*>(p - 0x54);
-    *reinterpret_cast<uint32_t*>(o + 8) = *reinterpret_cast<uint32_t*>(p - 0x50);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(out)) = *reinterpret_cast<uint32_t*>(p - 0x58);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(out) + 4) = *reinterpret_cast<uint32_t*>(p - 0x54);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(out) + 8) = *reinterpret_cast<uint32_t*>(p - 0x50);
     void** vtable = *reinterpret_cast<void***>(p);
     typedef float (*FUN_VTABLE_FUNC)(void*);
     float result = reinterpret_cast<FUN_VTABLE_FUNC>(vtable[0x80 / 8])(p);
-    *reinterpret_cast<float*>(o + 8) = result + *reinterpret_cast<float*>(o + 8);
+    out->z = result + out->z;
 }
 }   // namespace ns_Actor_DoGetLookingLocation
 
@@ -18375,14 +18368,13 @@ bool Actor_GetBehaviorRootNameReplacement(Actor* actor, void* argument)
 
 // @f4 0x140dc4940
 namespace ns_Actor_GetBehaviorRootData {
-struct Actor;
 bool TESObjectREFR_GetBehaviorRootData(Actor *actor);
 bool AIProcess_GetSubGraphRootData(void *process, unsigned char action, void *result, bool flag);
 
 bool Actor_GetBehaviorRootData(Actor *actor, bool action, void *result)
 {
     if (TESObjectREFR_GetBehaviorRootData(actor)) {
-        void *process = *reinterpret_cast<void **>(reinterpret_cast<char *>(actor) + 0x300);
+        void *process = actor->pCurrentProcess;
         if (process && AIProcess_GetSubGraphRootData(process, action, result, false))
             return true;
     }

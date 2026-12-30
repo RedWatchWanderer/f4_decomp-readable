@@ -9158,9 +9158,9 @@ bool TESObjectREFR_IsDragonLandMarker(uint64_t self)
 namespace ns_TESObjectREFR_IsDragonCrashMarker {
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-bool TESObjectREFR_IsDragonCrashMarker(uint64_t self)
+bool TESObjectREFR_IsDragonCrashMarker(const TESObjectREFR* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->data.pObjectReference);
     const uint64_t callResult1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0xe0);
     return value1 == value3;
@@ -9179,9 +9179,9 @@ bool TESObjectREFR_DoesFloat(const TESObjectREFR*)
 namespace ns_TESObjectREFR_GetInteraction {
 uint64_t ExtraDataList_GetInteraction(uint64_t);
 
-bool TESObjectREFR_GetInteraction(uint64_t self, uint64_t arspOut)
+bool TESObjectREFR_GetInteraction(const TESObjectREFR* self, uint64_t arspOut)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->spExtraList.pPtr);
     ExtraDataList_GetInteraction(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arspOut);
     return value3 != static_cast<uint64_t>(0);
@@ -21543,9 +21543,9 @@ bool TESObjectREFR::GetDismembermentAppliedTo3D(int32_t part)
 namespace ns_TESObjectREFR_GetCauseofDeath {
 uint64_t ExtraDataList_GetDismembermentExtra(uint64_t);
 
-uint32_t TESObjectREFR_GetCauseofDeath(uint64_t self)
+uint32_t TESObjectREFR_GetCauseofDeath(TESObjectREFR* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->spExtraList.pPtr);
     const uint64_t callResult1 = ExtraDataList_GetDismembermentExtra(value1);
     if (!(callResult1 == 0)) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x40);

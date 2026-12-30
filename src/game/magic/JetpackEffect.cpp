@@ -12,6 +12,8 @@
 #include "TESObjectREFR.h"
 #include "types/BGSAction.h"
 #include "MagicTarget.h"
+#include "types/JetpackEffect.h"
+#include "types/MenuModeChangeEvent.h"
 
 // @f4 0x140c60640
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
@@ -176,9 +178,9 @@ void JetpackEffect_Revert(char* self)
 namespace ns_JetpackEffect_ProcessEvent {
 uint64_t JetpackEffect_JetpackStop(uint64_t);
 
-uint32_t JetpackEffect_ProcessEvent(uint64_t self, uint64_t arEvt)
+uint32_t JetpackEffect_ProcessEvent(uint64_t self, const MenuModeChangeEvent* arEvt)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arEvt + 0x8);
+    const uint8_t value1 = arEvt->bEnteringMenuMode;
     if (value1 == 0) {
         return 0;
     }
@@ -416,7 +418,6 @@ void JetpackEffect_Finish(JetpackEffect* effect)
 
 // @f4 0x140c61050
 namespace ns_JetpackEffect_RegisterHandlers {
-class JetpackEffect;
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* self, void* arg);
 extern "C" void* TESObjectREFR_pPlayerRefr;
@@ -424,7 +425,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer
 
 extern "C" void JetpackEffect_RegisterHandlers(JetpackEffect* self)
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x58);
+    void* p = self->pTarget;
     if (p != nullptr) {
         void* r = MagicTarget_GetTargetAsActor(p);
         if (r != nullptr && r == TESObjectREFR_pPlayerRefr) {

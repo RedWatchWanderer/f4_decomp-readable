@@ -103,6 +103,7 @@
 #include "types/CombatController.h"
 #include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
 #include "shared/OwnedObject.h"
+#include "types/CombatBehaviorEnableBlackboardFlag.h"
 
 // @f4 0x14116cc70
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -765,12 +766,12 @@ void CombatBehaviorEnableBlackboardFlag::Enter()
 namespace ns_CombatBehaviorEnableBlackboardFlag_Exit {
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-void CombatBehaviorEnableBlackboardFlag_Exit(uint64_t self)
+void CombatBehaviorEnableBlackboardFlag_Exit(CombatBehaviorEnableBlackboardFlag* self)
 {
     const uint64_t value251 = CombatBehaviorController_pCurrentThread;
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(value251 + 0x158);
     const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value291 + 0x68);
-    const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value401 = reinterpret_cast<uint64_t>(self->pFlag);
     const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value401 + 0x8);
     const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value361 + 0x58);
     *reinterpret_cast<uint32_t*>(value461 + 0x48) = (*reinterpret_cast<const uint32_t*>(value461 + 0x48) & (~value431));
@@ -1967,7 +1968,6 @@ void CombatBehaviorFindValidLocation::LoadGame(void* source)
 
 // @f4 0x14116f990
 namespace ns_CombatDisableActionController_ctor {
-class Actor;
 extern "C" void* NiRefObject_vftable;
 extern "C" void* CombatDisableActionController_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
@@ -1987,7 +1987,7 @@ extern "C" CombatDisableActionController* CombatDisableActionController_ctor(Com
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     self->vtable = &CombatDisableActionController_vftable;
     Actor_GetActorHandle(arg, &self->unk10);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arg) + 0x43C) |= 0x300000U;
+    arg->uiFlags |= 0x300000U;
     return self;
 }
 }   // namespace ns_CombatDisableActionController_ctor
@@ -3327,8 +3327,6 @@ struct CombatPath
 {
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindValidLocation* vtbl;
 };
-
-
 
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindValidLocation flags);
@@ -9009,8 +9007,6 @@ public:
 };
 
 
-
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
@@ -9262,7 +9258,6 @@ public:
 };
 
 
-
 class CombatPathingGoalPolicyReturnToCombatArea {
 public:
     CombatPathingGoalPolicyReturnToCombatArea() : m20(0) {}
@@ -9290,7 +9285,6 @@ public:
     NullPtr_ target;
     float radius;
 };
-
 
 
 template <class Base, class Request, class Destination>
@@ -14789,7 +14783,6 @@ void CombatPath_Fail(CombatPath* path);
 void CombatPath_dtor(CombatPath* path);
 
 
-
 // Path specialised for one request and destination type.
 template <class Base, class Request, class Destination>
 class CombatPathT : public Base
@@ -16425,13 +16418,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 
-
-
 class CombatPathingGoalPolicyReturnToCombatArea;
-
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -16515,10 +16502,6 @@ class CombatPath;
 class CombatPathingGoalPolicyReturnToCombatArea;
 
 
-
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorMisc_8(void* memory);  // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>'s constructor; returns the new object
 
@@ -16592,12 +16575,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 
-
-
 class CombatPathingGoalPolicyReturnToCombatArea;
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -16746,9 +16724,6 @@ class CombatPath;
 
 
 class CombatPathingGoalPolicyReturnToCombatArea;
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)

@@ -579,20 +579,20 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-float BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float afWindAngle, uint64_t arWindVectorOut)
+float BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float afWindAngle, NiPoint3* arWindVectorOut)
 {
     const float value61 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arWindVectorOut) = value61;
+    arWindVectorOut->x = value61;
     const float value291 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>(arWindVectorOut + 0x4) = value291;
+    arWindVectorOut->y = value291;
     const float value551 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>(arWindVectorOut + 0x8) = value551;
+    arWindVectorOut->z = value551;
     const float callResult691 = cosf_2(afWindAngle, afWindAngle, value551, value291);
-    *reinterpret_cast<float*>(arWindVectorOut) = (callResult691 * afWindMagnitude);
+    arWindVectorOut->x = (callResult691 * afWindMagnitude);
     const float callResult851 = sinf_2(afWindAngle);
-    const float value991 = *reinterpret_cast<const float*>(arWindVectorOut + 0x8);
-    *reinterpret_cast<float*>(arWindVectorOut + 0x4) = (callResult851 * afWindMagnitude);
-    *reinterpret_cast<float*>(arWindVectorOut + 0x8) = (afWindMagnitude * value991);
+    const float value991 = arWindVectorOut->z;
+    arWindVectorOut->y = (callResult851 * afWindMagnitude);
+    arWindVectorOut->z = (afWindMagnitude * value991);
     return (callResult851 * afWindMagnitude);
 }
 }   // namespace ns_BGSShaderParticleGeometryData_GetWindVector

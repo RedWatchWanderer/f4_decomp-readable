@@ -279,15 +279,14 @@ void BSTreeManager::SetTreesEnabled(bool value) { bTreesEnabled = value; }
 
 // @f4 0x140696120
 namespace ns_BSTreeManager_UpdateBranchAnimations {
-class BSTreeManager;
 class BSTreeNode;
 class TESObjectTREE;
 struct BaseTreeData;
 extern "C" void UpdateBranchAnimations_Impl(void* self, void* a2, void* a3, void* a4, float a5);
 
-extern "C" void BSTreeManager_UpdateBranchAnimations(void* self, void* apTreeNode, void* apTreeRef, void* apBaseData)
+extern "C" void BSTreeManager_UpdateBranchAnimations(const BSTreeManager* self, void* apTreeNode, void* apTreeRef, void* apBaseData)
 {
-    float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x78);
+    float value = self->fWindStrength;
     void* r10 = apBaseData;
     void* p20 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apBaseData) + 0x20);
     void* p8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r10) + 8);
@@ -647,7 +646,6 @@ public:
         return m_pEntry[0] == rhs.m_pEntry[0] && m_pEntry[1] == rhs.m_pEntry[1] && m_pEntry[2] == rhs.m_pEntry[2];
     }
 };
-
 
 
 template <class T, class F, class A, class V>
@@ -1759,7 +1757,6 @@ void NiPointerBSTreeNodeArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, 
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Remove {
 
 
-
 // BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>
 struct NiPointerBSLeafAnimNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
     void Remove(uint32_t index, uint32_t count);  // BSTArray::Remove  // src: modding community (Buffout 4 PDB)
@@ -1791,7 +1788,6 @@ void NiPointerBSLeafAnimNodeArray::Remove(uint32_t index, uint32_t count)
 
 // @f4 0x140698ab0
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Remove {
-
 
 
 // BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>

@@ -2772,7 +2772,6 @@ extern RegistrationTarget atexit_Actor_Load3D_cc;
 extern RegistrationTarget atexit_Actor_Load3D_ctp;
 
 
-
 struct Vtable {
     uint64_t unk00[0x458 / 8];
     void* (*unk458)(Actor* actor, bool arg);
@@ -2920,7 +2919,6 @@ void ExtraHolder::Actor_GetRoot3D()
 // @f4 0x140d6fd40
 
 
-
 struct FlagHolder
 {
     uint8_t value;
@@ -2955,7 +2953,6 @@ void Actor::ClearCached3DData()
 // src: PC_PDB_2019 0x140d6fdc0
 
 
-
 extern void* BGSBodyPartData_pPlayerBodyPartData;
 extern void* TESObjectREFR_pPlayerRefr;
 extern void* BGSBodyPartData_pDefaultBodyPartData;
@@ -2980,7 +2977,6 @@ BGSBodyPartData* Actor::GetBodyPartData() const
 // @f4 0x140d6fef0
 namespace ns_Actor_CollectAllKeywords {
 template <class T> class BSScrapArray;
-
 
 
 // src: PC_PDB_2019 TESActorBaseData flags seen through TESNPC
@@ -6668,7 +6664,6 @@ public:
 };
 
 
-
 class ActorPackage
 {
 public:
@@ -6693,7 +6688,6 @@ public:
     HighProcessData* pHigh;              // +10
     ActorPackage CurrentPackage;         // +18
 };
-
 
 
 class TESRace
@@ -7316,7 +7310,6 @@ uint8_t Actor_GetIntimidatedbyPlayer(uint64_t self)
 
 // @f4 0x140d73660
 namespace ns_Actor_SetIntimidatedbyPlayer {
-class Actor;
 extern "C" int32_t AIProcess_iCurrentGameYear;
 extern "C" int8_t AIProcess_cCurrentGameDay;
 extern "C" int32_t iAINumberDaysToStayIntimidated_uValue_str;
@@ -7324,8 +7317,7 @@ extern "C" int32_t AIProcess_eCurrentGameMonth;
 
 extern "C" void Actor_SetIntimidatedbyPlayer(Actor* self, bool flag)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<uint32_t*>(p + 0x43C) &= 0xFFFFFBFFU;
+    self->uiFlags &= 0xFFFFFBFFU;
     if (flag != 0) {
         int32_t edx = AIProcess_iCurrentGameYear;
         int32_t eax = AIProcess_cCurrentGameDay;
@@ -7334,9 +7326,9 @@ extern "C" void Actor_SetIntimidatedbyPlayer(Actor* self, bool flag)
         edx |= AIProcess_eCurrentGameMonth;
         edx <<= 9;
         edx |= eax;
-        *reinterpret_cast<uint32_t*>(p + 0x3A8) = edx;
+        self->iIntimidateBribeDayStamp = edx;
     } else {
-        *reinterpret_cast<uint32_t*>(p + 0x3A8) = 0x7FFFFFFF;
+        self->iIntimidateBribeDayStamp = 0x7FFFFFFF;
     }
 }
 }   // namespace ns_Actor_SetIntimidatedbyPlayer
@@ -8440,7 +8432,6 @@ struct ExtraDataList {
     uint8_t data08[0x18];
     BSReadWriteLock lock20;
 };
-
 
 
 struct Actor {
@@ -19424,8 +19415,6 @@ protected:
 };
 
 
-
-
 // src: PC_PDB_2019 (Actor layout); the race flags are named for their use here.
 class TESRace {
     uint64_t unidentified000;
@@ -25006,7 +24995,6 @@ public:
 };
 
 
-
 class AIProcess {
 public:
   float GetAwarePlayerTimer() const;
@@ -27503,7 +27491,6 @@ LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
 namespace ns_Actor_IsSkinnedToDismemberedLimb {
 // addr: 0x140d9cd20
 // src: reasoned; PC_PDB_2019 0x140d9cd20 (Actor::IsSkinnedToDismemberedLimb, param acSegmentIndex)
-
 
 
 // BGSBodyPartData::GetBodyPart
@@ -30129,7 +30116,6 @@ class Actor;
 class TESBoundObject;
 
 
-
 class Actor
 {
 public:
@@ -30360,7 +30346,6 @@ class TESBoundObject;
 class ExtraDataList;
 
 
-
 // The actor base of a placed actor (TESNPC), trimmed to what this function reads.
 class TESNPC
 {
@@ -30461,8 +30446,6 @@ namespace BGSBodyPartDefs
         LIMB_HEAD = 1
     };
 }
-
-
 
 
 class BSUtilities

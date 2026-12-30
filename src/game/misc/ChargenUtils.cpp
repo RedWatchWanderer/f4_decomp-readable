@@ -514,9 +514,9 @@ uint64_t BGSCharacterTint_Entries_CopyFrom(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-void BGSChargenUtils_CopyToNPC(uint64_t self, uint64_t arCopyTo)
+void BGSChargenUtils_CopyToNPC(BGSChargenUtils* self, uint64_t arCopyTo)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pTargetNPC);
     if (!(value1 == 0)) {
         TESNPC_CopyMorphAndHeadDataFromNPC(arCopyTo, value1);
         const uint64_t value3 = pPlayer_2;
@@ -1799,9 +1799,9 @@ void BGSChargenUtils::RandomizeHead()
 namespace ns_BGSChargenUtils_GetFacialBoneRegionCount {
 uint64_t TESActorBase_GetSex(uint64_t);
 
-uint32_t BGSChargenUtils_GetFacialBoneRegionCount(uint64_t self)
+uint32_t BGSChargenUtils_GetFacialBoneRegionCount(const BGSChargenUtils* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pTargetNPC);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x1b8);
     const uint64_t callResult1 = TESActorBase_GetSex(value1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)))) * 8) + 0x698);
@@ -1819,13 +1819,12 @@ uint32_t BGSChargenUtils_GetFacialBoneRegionCount(uint64_t self)
 
 // @f4 0x140cadd70
 namespace ns_BGSChargenUtils_GetFacialBoneRegionID {
-class BGSChargenUtils;
 extern "C" uint32_t TESActorBase_GetSex(void* self);
 extern "C" void* TESRace_GetFacialBoneRegionByIndex(void* self, uint32_t a, uint32_t b);
 
-extern "C" int BGSChargenUtils_GetFacialBoneRegionID(void* self, uint32_t arg)
+extern "C" int BGSChargenUtils_GetFacialBoneRegionID(const BGSChargenUtils* self, uint32_t arg)
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x60);
+    void* p = self->pTargetNPC;
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x1b8);
     uint32_t v = TESActorBase_GetSex(p);
     void* r = TESRace_GetFacialBoneRegionByIndex(q, v, arg);

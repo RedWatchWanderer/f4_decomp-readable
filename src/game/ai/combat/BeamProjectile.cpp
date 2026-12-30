@@ -631,7 +631,6 @@ void BeamProjectile_Revert(void)
 
 // @f4 0x140fa5810
 namespace ns_BeamProjectile_ScaleBeam3D {
-class BeamProjectile;
 class NiAVObject;
 extern "C" float BeamProjectile_FindBeamLength(void* self);
 extern "C" void ScaleBeamUtil_ScaleYRotation(void* self, float value);
@@ -640,7 +639,7 @@ extern "C" void BeamProjectile_ScaleBeam3D(BeamProjectile* self, NiAVObject* par
 {
     float result = BeamProjectile_FindBeamLength(self);
     if (result > 0.0f && param != nullptr) {
-        float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x220);
+        float value = self->fRange;
         value /= result;
         ScaleBeamUtil_ScaleYRotation(param, value);
     }
@@ -709,11 +708,7 @@ float BeamProjectile::FindBeamLength(NiAVObject* __formal)
 namespace ns_BeamProjectile_lambda_bd5d6023_operator_call {
 
 
-
-
-
 struct BSProceduralGeomEvent;
-
 
 
 class BSProceduralLightningController : public NiTimeController {
@@ -910,7 +905,6 @@ public:
         int m_iRadius;
     };                    // 0xc
 };
-
 
 
 // src: PC_PDB_2019 (BSGeometry; only the model bound is used here)
@@ -1650,11 +1644,7 @@ void hkRefPtr_hknpBSWorld_operator_assign_BeamProjectile(SharedObject** slot, Sh
 namespace ns_RegisterProceduralGeomFunctor_operator_call {
 
 
-
-
-
 struct BSProceduralGeomEvent;
-
 
 
 class BSProceduralLightningController : public NiTimeController {

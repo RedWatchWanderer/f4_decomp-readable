@@ -195,7 +195,6 @@ enum CONDITION_PARAM_TYPE {
 class TESFile;
 
 
-
 class MagicItem : public TESForm {
 };
 
@@ -327,8 +326,6 @@ enum SCRIPT_PARAM_TYPE
 };
 
 
-
-
 extern "C" SCRIPT_FUNCTION scriptFunctions_2[];
 
 
@@ -374,9 +371,9 @@ bool TESParameters::Compare(const FUNCTION_DATA& arFuncData, const FUNCTION_DATA
 namespace ns_TESParameters_GetParamCount {
 extern unsigned char scriptFunctions_0_sParamCount[];
 
-uint32_t TESParameters_GetParamCount(uint64_t arFuncData)
+uint32_t TESParameters_GetParamCount(const FUNCTION_DATA* arFuncData)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arFuncData);
+    const uint16_t value1 = arFuncData->iFunction;
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(reinterpret_cast<uintptr_t>(scriptFunctions_0_sParamCount) + ((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4) + static_cast<uint64_t>(static_cast<uint32_t>(value1)) + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4)) * 8));
     return static_cast<uint32_t>(value2);
 }

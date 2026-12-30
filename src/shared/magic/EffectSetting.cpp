@@ -1831,21 +1831,19 @@ void EffectSetting::CheckConditions()
 
 // @f4 0x1400700b0
 namespace ns_EffectSetting_IsAssociatedItemLoaded {
-class EffectSetting;
 
 uint32_t EffectSetting_IsAssociatedItemLoaded(EffectSetting* setting)
 {
-    return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a4) > 0;
+    return setting->iAssociatedItemLoadedCount > 0;
 }
 }   // namespace ns_EffectSetting_IsAssociatedItemLoaded
 
 // @f4 0x1400700d0
 namespace ns_EffectSetting_IsAssociatedItemQueued {
-class EffectSetting;
 
 uint32_t EffectSetting_IsAssociatedItemQueued(EffectSetting* setting)
 {
-    return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a4) < 0;
+    return setting->iAssociatedItemLoadedCount < 0;
 }
 }   // namespace ns_EffectSetting_IsAssociatedItemQueued
 
@@ -1901,21 +1899,19 @@ int EffectSetting::QueueAssociatedItemFinished()
 
 // @f4 0x140070190
 namespace ns_EffectSetting_IsEffectLoaded {
-class EffectSetting;
 
 uint32_t EffectSetting_IsEffectLoaded(EffectSetting* setting)
 {
-    return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a0) > 0;
+    return setting->iEffectLoadedCount > 0;
 }
 }   // namespace ns_EffectSetting_IsEffectLoaded
 
 // @f4 0x1400701b0
 namespace ns_EffectSetting_IsEffectQueued {
-class EffectSetting;
 
 uint32_t EffectSetting_IsEffectQueued(EffectSetting* setting)
 {
-    return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a0) < 0;
+    return setting->iEffectLoadedCount < 0;
 }
 }   // namespace ns_EffectSetting_IsEffectQueued
 

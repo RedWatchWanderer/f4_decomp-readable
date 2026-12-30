@@ -379,12 +379,12 @@ uint64_t AIProcess_SetSandboxLocation(uint64_t, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 
-uint64_t BGSProcedureSandboxExecState_CleanUp(uint64_t self, uint64_t arContext)
+uint64_t BGSProcedureSandboxExecState_CleanUp(BGSProcedureSandboxExecState* self, uint64_t arContext)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
     const uint64_t callResult1 = BGSSceneFillerSingleton_UnRegisterSceneFiller(value2, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x70);
+    const uint64_t value4 = reinterpret_cast<uint64_t>(self->pProcedureExecState);
     if (value4 == 0) {
         return callResult1;
     }

@@ -78,6 +78,7 @@
 #include "types/BSXFlags.h"
 #include "types/LOADED_CELL_DATA.h"
 #include "types/BSShaderManager.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1403cefd0
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -11803,9 +11804,9 @@ void BSTScrapSet_GetIsElement(void)
 
 // @f4 0x1403dafc0
 namespace ns_NiCamera_GetLODAdjust {
-float NiCamera_GetLODAdjust(const void* self)
+float NiCamera_GetLODAdjust(const NiCamera* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x194);
+    return self->m_fLODAdjust;
 }
 }   // namespace ns_NiCamera_GetLODAdjust
 

@@ -4817,9 +4817,9 @@ int DetectionState::QVisualDetectionLevel() {
 
 // @f4 0x1404deb20
 namespace ns_Actor_QVoiceTimer {
-float Actor_QVoiceTimer(const void* self)
+float Actor_QVoiceTimer(const Actor* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x38c);
+    return self->fVoiceTimer;
 }
 }   // namespace ns_Actor_QVoiceTimer
 

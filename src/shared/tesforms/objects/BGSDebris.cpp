@@ -102,7 +102,6 @@ void BGSDebrisData::BGSDebrisData_SetFileName( const char* str )
 
 // @f4 0x1402ead10
 namespace ns_BGSDebrisData_Copy {
-struct BGSDebrisData;
 extern "C" void BGSDebrisData_SetFileName(void* self, void* ptr);
 
 extern "C" void BGSDebrisData_Copy(BGSDebrisData* self, BGSDebrisData* other)
@@ -113,7 +112,7 @@ extern "C" void BGSDebrisData_Copy(BGSDebrisData* self, BGSDebrisData* other)
     uint8_t* dst = reinterpret_cast<uint8_t*>(self);
     uint8_t* src = reinterpret_cast<uint8_t*>(other);
     dst[0x51] = src[0x51];
-    BGSDebrisData_SetFileName(self, *reinterpret_cast<void**>(src + 0x48));
+    BGSDebrisData_SetFileName(self, other->pFileName);
     dst[0x52] = src[0x52];
 }
 }   // namespace ns_BGSDebrisData_Copy

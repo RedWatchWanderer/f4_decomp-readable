@@ -30,6 +30,7 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "hknpSolverInfo.h"
 #include "types/RagdollFurnitureModifier.h"
+#include "types/HavokFileStreambufReader.h"
 
 // @f4 0x140633160
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -432,9 +433,9 @@ public:
     virtual uint64_t Invoke(uint64_t, int64_t) = 0;
 };
 
-uint64_t HavokFileStreambufReader_read(uint64_t self, uint64_t apBuf, uint64_t aiBytes)
+uint64_t HavokFileStreambufReader_read(HavokFileStreambufReader* self, uint64_t apBuf, uint64_t aiBytes)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pFile);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
@@ -1064,11 +1065,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -1092,11 +1089,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -1120,11 +1113,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -1339,11 +1328,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1443,11 +1428,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 extern void HavokError_dtor(hkReferencedObject* self);   // the class's destructor, out of line
@@ -1846,11 +1827,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 class hknpModifier
@@ -1885,7 +1862,6 @@ public:
 
     static void easyFree(hkMemoryAllocator& a, void* p);
 };
-
 
 
 class HavokError {
@@ -2833,7 +2809,6 @@ void hkSingleton<hkError>::replaceInstance(hkError* p)
 
 // @f4 0x140635cb0
 namespace ns_hkSingleton_hkFileSystem_replaceInstance {
-
 
 
 class hkFileSystem : public hkReferencedObject {};

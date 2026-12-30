@@ -14,6 +14,7 @@
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
 #include "types/AutoMemContext.h"
+#include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x140007240
 namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor {
@@ -220,16 +221,14 @@ bool BGSAIWorldLocationInteriorCell_GetPreferSoftPathing()
 // @f4 0x140007420
 namespace ns_BGSAIWorldLocationInteriorCell_SaveGame {
 class BGSAIWorldLocationInteriorCell;
-class BGSSaveFormBuffer;
 extern "C" {
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* buffer, const void* value, uint32_t flags);
 void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t capacity);
 }
 
-void BGSAIWorldLocationInteriorCell_SaveGame(const void* self, void* buffer)
+void BGSAIWorldLocationInteriorCell_SaveGame(const void* self, BGSSaveFormBuffer* buffer)
 {
     const unsigned char* source = static_cast<const unsigned char*>(self);
-    unsigned char* stream = static_cast<unsigned char*>(buffer);
 
     BGSSaveGameBuffer_SaveFormID_TESForm(buffer, *reinterpret_cast<const void* const*>(source + 0x08), 0);
 
@@ -237,12 +236,12 @@ void BGSAIWorldLocationInteriorCell_SaveGame(const void* self, void* buffer)
     const float y = *reinterpret_cast<const float*>(source + 0x14);
     const float z = *reinterpret_cast<const float*>(source + 0x18);
 
-    uint32_t& size = *reinterpret_cast<uint32_t*>(stream + 0x14);
+    uint32_t& size = buffer->iBufferPosition;
     const uint32_t newSize = size + 12;
-    if (newSize > *reinterpret_cast<const uint32_t*>(stream + 0x10))
+    if (newSize > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
 
-    unsigned char* data = *reinterpret_cast<unsigned char**>(stream + 0x08);
+    unsigned char* data = *reinterpret_cast<unsigned char**>(reinterpret_cast<char*>(buffer) + 0x08);
     float* destination = reinterpret_cast<float*>(data + size);
     destination[0] = x;
     destination[1] = y;

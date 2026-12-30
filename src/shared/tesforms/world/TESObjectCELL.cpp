@@ -17912,9 +17912,9 @@ namespace ns_AttachTo {
 extern "C" void BSPortalGraph_DetachAlwaysRenderChild(void* a, void* b, void* c);
 extern "C" void TESObjectCELL_QueueAttachChild(void* a, void* b, void* c);
 
-extern "C" void AttachTo(void* apCell, void* apRef, void* apNewParent, void* apChild, void* apPortalGraph)
+extern "C" void AttachTo(void* apCell, void* apRef, void* apNewParent, NiAVObject* apChild, void* apPortalGraph)
 {
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apChild) + 0x28) != apNewParent) {
+    if (apChild->m_pkParent != apNewParent) {
         BSPortalGraph_DetachAlwaysRenderChild(apPortalGraph, apChild, apNewParent);
         TESObjectCELL_QueueAttachChild(apRef, apNewParent, nullptr);
     }

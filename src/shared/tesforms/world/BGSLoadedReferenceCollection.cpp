@@ -180,7 +180,7 @@ struct FindObjectIterator {
     float fSearchRadius;
 };
 
-extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIterator* self, uint32_t a, void* r8, void* r9, float f)
+extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIterator* self, uint32_t a, TESObjectREFR* r8, void* r9, float f)
 {
     self->eFormType = a;
     uint64_t zero = 0;
@@ -197,7 +197,7 @@ extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIt
     (&self->SearchCenter_z)[0] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(r9) + 8);
     self->fSearchRadius = f;
     uint32_t eax;
-    if (r8 != nullptr && (*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(r8) + 0x28) & 0x3ffU) == 0) {
+    if (r8 != nullptr && (r8->m_uiRefCount & 0x3ffU) == 0) {
         eax = BSUntypedPointerHandle_21_5_hNull;
     } else {
         uint32_t out;
@@ -736,8 +736,6 @@ public:
     char padF0[0x100 - 0xf0];
 
 };
-
-
 
 
 class BGSLoadedReferenceCollection

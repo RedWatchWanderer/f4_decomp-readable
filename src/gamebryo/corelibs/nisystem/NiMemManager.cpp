@@ -28,7 +28,7 @@ bool NiMemManager::VerifyAddress(const void* pvMemory)  // NiMemManager::VerifyA
 
 // @f4 0x141b3f410
 void *NiMemManager_ctor(NiMemManager* object) {
-  *reinterpret_cast<uint64_t *>(object) = 0;
+  object->m_pkAllocator = 0;
   return object;
 }
 

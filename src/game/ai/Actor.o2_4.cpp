@@ -29,6 +29,7 @@
 #include "types/bhkWorld.h"
 #include "types/bhkCharacterStateChangeEvent.h"
 #include "types/Calendar.h"
+#include "types/TESFaction.h"
 
 // @f4 0x140deabc0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
@@ -1527,11 +1528,10 @@ bool Actor_GetVampireFeed(const Actor*)
 
 // @f4 0x140deb8b0
 namespace ns_TESFaction_GetVendorFaction {
-class TESFaction;
 // src: reasoned name (a flag test: bit 14 of the uint32_t at offset 0x58; its real name is not known yet).
-uint8_t TESFaction_GetVendorFaction(const void* object)
+uint8_t TESFaction_GetVendorFaction(const TESFaction* object)
 {
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x58) & 0x4000) != 0;
+    return (object->data.iFlags & 0x4000) != 0;
 }
 }   // namespace ns_TESFaction_GetVendorFaction
 

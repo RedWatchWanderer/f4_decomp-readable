@@ -21,6 +21,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "types/PathingStreamLoadGame.h"
 
 // @f4 0x140f3fa20
 namespace ns_PathingStreamLoadGame_ctor {
@@ -282,9 +283,9 @@ bool PathingStreamLoadGame_DoReadNumericID_PathingStreamSaveLoadGame(PathingStre
 namespace ns_PathingStreamLoadGame_DoReadNumericID_bool {
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t);
 
-uint8_t PathingStreamLoadGame_DoReadNumericID_bool(uint64_t self, uint64_t arRetID, uint64_t arbSavedNonNull)
+uint8_t PathingStreamLoadGame_DoReadNumericID_bool(PathingStreamLoadGame* self, uint64_t arRetID, uint64_t arbSavedNonNull)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->apLoadGameBuffer);
     const uint64_t callResult1 = BGSLoadGameBuffer_LoadFormID(value1);
     *reinterpret_cast<uint8_t*>(arbSavedNonNull) = static_cast<uint8_t>(callResult1);
     return 1;

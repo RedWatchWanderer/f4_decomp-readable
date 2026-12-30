@@ -95,12 +95,12 @@ public:
 
 extern __declspec(thread) uint8_t TESDataHandler_bSaveLoad;
 
-void BGSModelMaterialSwap_ClearDataComponent(uint64_t self)
+void BGSModelMaterialSwap_ClearDataComponent(BGSModelMaterialSwap* self)
 {
     TESModel_ClearDataComponent();
     const uint8_t value381 = TESDataHandler_bSaveLoad;
     if (!(value381 != 0)) {
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t value441 = reinterpret_cast<uint64_t>(self->pSwapForm);
         if (!(value441 == 0)) {
             const uint32_t value531 = *reinterpret_cast<const uint32_t*>(value441 + 0x10);
             if (!((static_cast<uint8_t>((value531 >> 14)) & 1) == 0)) {
@@ -109,7 +109,7 @@ void BGSModelMaterialSwap_ClearDataComponent(uint64_t self)
             }
         }
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+    self->pSwapForm = 0;
 }
 }   // namespace ns_BGSModelMaterialSwap_ClearDataComponent
 

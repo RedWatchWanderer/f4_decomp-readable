@@ -15,6 +15,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
+#include "types/NiParticles.h"
 
 // @f4 0x141bb6a10
 namespace ns_NiParticles_CopyMembers {
@@ -64,41 +65,41 @@ public:
 
 extern uint64_t IRendererResourceManager_pInstance;
 
-void NiParticles_CopyMembers(uint64_t self, uint64_t pDest)
+void NiParticles_CopyMembers(NiParticles* self, NiParticles* pDest)
 {
     BSGeometry_CopyMembers();
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0x168);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(pDest + 0x148);
-    *reinterpret_cast<uint16_t*>(pDest + 0x168) = static_cast<uint16_t>(static_cast<uint32_t>(value2));
-    const uint16_t value5 = *reinterpret_cast<const uint16_t*>(self + 0x16a);
-    *reinterpret_cast<uint16_t*>(pDest + 0x16a) = static_cast<uint16_t>(static_cast<uint32_t>(value5));
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(self + 0x16c);
-    *reinterpret_cast<uint16_t*>(pDest + 0x16c) = static_cast<uint16_t>(static_cast<uint32_t>(value7));
-    const uint16_t value9 = *reinterpret_cast<const uint16_t*>(self + 0x16e);
-    *reinterpret_cast<uint16_t*>(pDest + 0x16e) = static_cast<uint16_t>(static_cast<uint32_t>(value9));
+    const uint16_t value2 = self->sFarFadeBegin;
+    const uint64_t value3 = reinterpret_cast<uint64_t>(pDest->pRendererData);
+    pDest->sFarFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(value2));
+    const uint16_t value5 = self->sFarFadeEnd;
+    pDest->sFarFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(value5));
+    const uint16_t value7 = self->sNearFadeBegin;
+    pDest->sNearFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(value7));
+    const uint16_t value9 = self->sNearFadeEnd;
+    pDest->sNearFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(value9));
     if (value3 == 0) {
-        const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self + 0x148);
+        const uint64_t value11 = reinterpret_cast<uint64_t>(self->pRendererData);
         if (value11 == 0) {
             return;
         }
         const uint64_t value12 = IRendererResourceManager_pInstance;
         const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value12)->Invoke(value11);
-        const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x148);
-        const uint64_t callResult3 = BSGeometry_SetRendererData(pDest, value15);
+        const uint64_t value15 = reinterpret_cast<uint64_t>(self->pRendererData);
+        const uint64_t callResult3 = BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value15);
         return;
     }
     const uint64_t value11 = IRendererResourceManager_pInstance;
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_63*>(value11)->Invoke(value3);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(self + 0x148);
+    const uint64_t value14 = reinterpret_cast<uint64_t>(self->pRendererData);
     if (value14 == 0) {
         return;
     }
     const uint64_t value15 = IRendererResourceManager_pInstance;
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->Invoke(value14);
-    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x148);
-    BSGeometry_SetRendererData(pDest, value18);
+    const uint64_t value18 = reinterpret_cast<uint64_t>(self->pRendererData);
+    BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value18);
     return;
 }
 }   // namespace ns_NiParticles_CopyMembers
@@ -252,7 +253,6 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
 // @f4 0x141bb6c50
 namespace ns_NiParticles_LinkObject {
 // src: PC_PDB_2019 0x141bb6c50
-
 
 
 class NiObject : public NiRefObject {};
@@ -434,7 +434,6 @@ public:
 
     unsigned char unknown008[0x8];
 };
-
 
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are

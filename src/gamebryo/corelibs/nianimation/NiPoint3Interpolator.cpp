@@ -9,10 +9,10 @@
 #include "NiPointer.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiPosData.h"
+#include "types/NiPoint3Interpolator.h"
 
 // @f4 0x141c42a00
 namespace ns_NiPoint3Interpolator_CopyMembers {
-
 
 
 class NiPoint3Interpolator;
@@ -285,7 +285,6 @@ private:
 static_assert(sizeof(NiKeyBasedInterpolator) == 24, "layout");
 
 
-
 template <class T>
 class NiPointer
 {
@@ -340,24 +339,24 @@ extern float NiInterpolator_INVALID_POINT3;
 extern float NiInterpolator_INVALID_POINT3_y;
 extern float NiInterpolator_INVALID_POINT3_z;
 
-uint64_t NiPoint3Interpolator_ctor_NiPosData(uint64_t self, uint64_t pkPoint3Data)
+uint64_t NiPoint3Interpolator_ctor_NiPosData(NiPoint3Interpolator* self, uint64_t pkPoint3Data)
 {
     NiKeyBasedInterpolator_ctor();
-    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPoint3Interpolator_vftable);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = reinterpret_cast<uintptr_t>(NiPoint3Interpolator_vftable);
     const float value3 = NiInterpolator_INVALID_POINT3;
-    *reinterpret_cast<float*>(self + 0x18) = value3;
+    self->m_kPoint3Value.x = value3;
     const float value5 = NiInterpolator_INVALID_POINT3_y;
-    *reinterpret_cast<float*>(self + 0x1c) = value5;
+    self->m_kPoint3Value.y = value5;
     const float value7 = NiInterpolator_INVALID_POINT3_z;
-    *reinterpret_cast<uint64_t*>(self + 0x28) = pkPoint3Data;
-    *reinterpret_cast<float*>(self + 0x20) = value7;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self) + 0x28) = pkPoint3Data;
+    self->m_kPoint3Value.z = value7;
     if (pkPoint3Data == 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
-        return self;
+        self->m_uiLastIdx = 0;
+        return reinterpret_cast<uint64_t>(self);
     }
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pkPoint3Data)->value);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
-    return self;
+    self->m_uiLastIdx = 0;
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_NiPoint3Interpolator_ctor_NiPosData
 

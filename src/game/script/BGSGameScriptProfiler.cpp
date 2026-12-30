@@ -24,6 +24,7 @@
 #include "shared/StringHandle.h"
 #include "types/BSLog.h"
 #include "types/ScrapHeap.h"
+#include "types/BSTimer.h"
 
 // @f4 0x1413422f0
 namespace ns_GameScript_Profiler_dtor {
@@ -3398,10 +3399,10 @@ uint64_t BSTimer_GetHighPrecisionTime();
 
 extern uint64_t BSTimer_uiFrequency;
 
-uint64_t BSTimer_GetHighPrecisionTickCountMicroseconds(uint64_t self)
+uint64_t BSTimer_GetHighPrecisionTickCountMicroseconds(const BSTimer* self)
 {
     const uint64_t callResult91 = BSTimer_GetHighPrecisionTime();
-    const uint64_t value161 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value161 = self->iHighPrecisionInitTime;
     const uint64_t value261 = BSTimer_uiFrequency;
     return (((callResult91 - value161) * 0xf4240) / value261);
 }

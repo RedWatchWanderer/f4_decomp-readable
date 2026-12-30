@@ -143727,7 +143727,7 @@
 },
 {
 "address":"0x140007420",
-"symbol":"?BGSAIWorldLocationInteriorCell_SaveGame@ns_BGSAIWorldLocationInteriorCell_SaveGame@@YAXPEBXPEAX@Z",
+"symbol":"?BGSAIWorldLocationInteriorCell_SaveGame@ns_BGSAIWorldLocationInteriorCell_SaveGame@@YAXPEBXPEAVBGSSaveFormBuffer@@@Z",
 "size":136
 },
 {
@@ -214963,7 +214963,7 @@
 },
 {
 "address":"0x1406f4490",
-"symbol":"?BGSProcedureSandboxExecState_CleanUp@ns_BGSProcedureSandboxExecState_CleanUp@@YA_K_K0@Z",
+"symbol":"?BGSProcedureSandboxExecState_CleanUp@ns_BGSProcedureSandboxExecState_CleanUp@@YA_KPEAVBGSProcedureSandboxExecState@@_K@Z",
 "size":82
 },
 {

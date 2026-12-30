@@ -11,6 +11,8 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiRTTI.h"
 #include "types/NiExtraDataContainer.h"
+#include "types/BSRangeNode.h"
+#include "types/NiStream.h"
 
 // @f4 0x141cbfcc0
 namespace ns_BSRangeNode_CreateClone {
@@ -115,25 +117,25 @@ public:
 };
 uint64_t BSRangeNode_SetCurrent(uint64_t, uint32_t);
 
-uint64_t BSRangeNode_LoadBinary(uint64_t self, uint64_t arStream)
+uint64_t BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
 {
     uint8_t outputValue1;
     NiNode_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_32*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint8_t value6 = outputValue1;
-    *reinterpret_cast<uint8_t*>(self + 0x142) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
+    self->cMin = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    const uint64_t value8 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
     const uint8_t value12 = outputValue1;
-    *reinterpret_cast<uint8_t*>(self + 0x143) = static_cast<uint8_t>(static_cast<uint32_t>(value12));
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
+    self->cMax = static_cast<uint8_t>(static_cast<uint32_t>(value12));
+    const uint64_t value14 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_86*>(value14)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult4);
     const uint8_t value18 = outputValue1;
-    const uint64_t callResult5 = BSRangeNode_SetCurrent(self, static_cast<uint32_t>(value18));
+    const uint64_t callResult5 = BSRangeNode_SetCurrent(reinterpret_cast<uint64_t>(self), static_cast<uint32_t>(value18));
     return callResult5;
 }
 }   // namespace ns_BSRangeNode_LoadBinary

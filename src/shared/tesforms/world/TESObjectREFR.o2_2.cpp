@@ -63,6 +63,7 @@
 #include "types/BSPortal.h"
 #include "types/GetBestLightFunctor.h"
 #include "types/ExtraDismemberedLimbs.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x140426410
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -1158,11 +1159,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -4135,7 +4132,6 @@ class Items : public BaseFormComponent {
 }
 
 
-
 // src: PC_PDB_2019 0x1404298a0
 class TESBoundObject : public TESObject {
 public:
@@ -4166,7 +4162,6 @@ class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
 };
-
 
 
 // src: modding community
@@ -11412,9 +11407,9 @@ void bhkCharacterController_SetPitchAngle(void* self, float value)
 
 // @f4 0x14042ef60
 namespace ns_BSFadeNode_SetPreviousMaxAlpha {
-void BSFadeNode_SetPreviousMaxAlpha(void* self, float value)
+void BSFadeNode_SetPreviousMaxAlpha(BSFadeNode* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1b4) = value;
+    self->fPreviousMaxA = value;
 }
 }   // namespace ns_BSFadeNode_SetPreviousMaxAlpha
 

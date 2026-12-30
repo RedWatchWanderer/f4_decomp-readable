@@ -341,7 +341,6 @@ public:
 class TESWorldSpace;
 
 
-
 // The key of a cell: its column and row, sixteen bits each.
 inline unsigned int CellKey(int cellX, int cellY)
 {
@@ -1443,9 +1442,9 @@ bool FindFormID_Ref::FindFormID(uint32_t id) const
 namespace ns_CallInitItem {
 uint64_t TESForm_InitItem(uint64_t);
 
-uint32_t CallInitItem(uint64_t arFormData)
+uint32_t CallInitItem(const ConstructFormData* arFormData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arFormData);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arFormData->pForm);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
     if ((static_cast<uint8_t>((value2 >> 3)) & 1) != 0) {
         return 1;
@@ -7171,7 +7170,6 @@ struct Unknown_Functor {
 
 // BSTArrayBase::SetAllocSize.  src: f4decomp_symbols.json
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
 
 
 // A BSTArray<ConstructFormData, BSTArrayHeapAllocator>.

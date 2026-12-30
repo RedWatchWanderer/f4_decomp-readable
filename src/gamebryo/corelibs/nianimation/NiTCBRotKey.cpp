@@ -10,6 +10,7 @@
 #include "shared/NiQuaternion.h"
 #include "types/NiRotKey.h"
 #include "types/NiTCBRotKey.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c53fc0
 namespace ns_NiTCBRotKey_RegisterLoader {
@@ -212,16 +213,16 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiTCBRotKey_SaveBinary(uint64_t stream, uint64_t pkKey)
+uint64_t NiTCBRotKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 {
     NiRotKey_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(pkKey + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t value6 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(pkKey + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t value10 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->Invoke(pkKey + 0x1c, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
     return callResult4;

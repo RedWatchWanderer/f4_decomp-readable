@@ -296,21 +296,21 @@ struct MemoryHeap {
     uint32_t iPageSize;
 };
 
-extern "C" void MemoryHeap_DecommitPages(MemoryHeap* self, uint8_t* obj)
+extern "C" void MemoryHeap_DecommitPages(MemoryHeap* self, HeapBlock* obj)
 {
-    uint64_t rax = *reinterpret_cast<uint64_t*>(obj);
+    uint64_t rax = obj->uiMemSize;
     uint32_t r8d = self->iPageSize;
-    uint8_t* rcx = obj + 0x3f;
+    uint8_t* rcx = reinterpret_cast<unsigned char*>(obj) + 0x3f;
     uint32_t r9d = ~(r8d - 1);
     rax &= 0x1fffffffffffffffULL;
     rcx += r8d;
-    uint8_t* rdx = obj + 0x20;
+    uint8_t* rdx = reinterpret_cast<unsigned char*>(obj) + 0x20;
     rcx = reinterpret_cast<uint8_t*>(reinterpret_cast<uintptr_t>(rcx) & r9d);
     rdx += rax;
     rdx = reinterpret_cast<uint8_t*>(reinterpret_cast<uintptr_t>(rdx) & r9d);
     if (rcx < rdx) {
         VirtualFree(rcx, static_cast<size_t>(rdx - rcx), 0x4000);
-        *reinterpret_cast<uint64_t*>(obj) |= 0x2000000000000000ULL;
+        obj->uiMemSize |= 0x2000000000000000ULL;
     }
 }
 }   // namespace ns_MemoryHeap_DecommitPages

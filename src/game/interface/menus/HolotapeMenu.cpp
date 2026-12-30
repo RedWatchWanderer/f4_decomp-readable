@@ -28,6 +28,7 @@
 #include "BSSoundHandle.h"
 #include "BSFixedString.h"
 #include "types/HolotapeMenu.h"
+#include "types/ButtonEvent.h"
 
 // @f4 0x140b81d00
 namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
@@ -694,7 +695,6 @@ void HolotapeMenu_ShowHolotapeInTerminal(void* object)
 
 // @f4 0x140b83250
 namespace ns_HolotapeMenu_CanHandleWhenDisabled {
-class ButtonEvent;
 class HolotapeMenu;
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void atexit_atonexit(void* self);
@@ -703,14 +703,14 @@ extern "C" uint32_t UserEvents_QJump_local_static_guard;
 extern "C" uint64_t UserEvents_QJump_JumpStr;
 extern "C" uint8_t atexit_UserEvents_QJump_JumpStr;
 
-extern "C" bool HolotapeMenu_CanHandleWhenDisabled(HolotapeMenu* unused, void* obj)
+extern "C" bool HolotapeMenu_CanHandleWhenDisabled(HolotapeMenu* unused, const ButtonEvent* obj)
 {
     if ((UserEvents_QJump_local_static_guard & 1U) == 0) {
         UserEvents_QJump_local_static_guard |= 1U;
         BSFixedString_ctor_char(&UserEvents_QJump_JumpStr, "Jump");
         atexit_atonexit(&atexit_UserEvents_QJump_JumpStr);
     }
-    return *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 0x28) == UserEvents_QJump_JumpStr;
+    return reinterpret_cast<uint64_t>(obj->strUserEvent.pData) == UserEvents_QJump_JumpStr;
 }
 }   // namespace ns_HolotapeMenu_CanHandleWhenDisabled
 
@@ -732,9 +732,6 @@ namespace ns_HolotapeMenu_ClearSounds {
 // src: PC_PDB_2019 0x140b834d0
 // HolotapeMenu::ClearSounds
 // Releases every registered sound handle and frees the menu's sound list.
-
-
-
 
 
 // The menu base: nothing here is used by the sound list, only its extent matters.

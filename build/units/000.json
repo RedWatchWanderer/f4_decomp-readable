@@ -149190,7 +149190,7 @@
 },
 {
 "address":"0x1416106f0",
-"symbol":"?BoundAnimationData_AttachToSingleton@ns_BoundAnimationData_AttachToSingleton@@YAX_K@Z",
+"symbol":"?BoundAnimationData_AttachToSingleton@ns_BoundAnimationData_AttachToSingleton@@YAXPEAVBoundAnimationData@@@Z",
 "size":49
 },
 {

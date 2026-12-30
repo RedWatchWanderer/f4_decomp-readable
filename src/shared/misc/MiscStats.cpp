@@ -65,7 +65,7 @@ extern unsigned __int64 MiscStatsA;
 extern unsigned MiscStatsA_iSize;
 
 // Sets the value of an existing misc statistic, returning the stored value.  // src: PDB 1.10.155
-int MiscStatManager__SetVal(void* astrID, int aiVal)
+int MiscStatManager__SetVal(const BSFixedString* astrID, int aiVal)
 {
     int foundValue = -1;
 
@@ -81,7 +81,7 @@ int MiscStatManager__SetVal(void* astrID, int aiVal)
             do
             {
                 unsigned __int64 offset = 32ULL * index;
-                if (*reinterpret_cast<void**>(&pBuffer[offset]) == *reinterpret_cast<void**>(astrID))
+                if (*reinterpret_cast<void**>(&pBuffer[offset]) == astrID->pData)
                 {
                     *reinterpret_cast<int*>(&pBuffer[offset + 0x10]) = aiVal;
                     pBuffer = reinterpret_cast<char*>(MiscStatsA);

@@ -167,7 +167,6 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
 
-
 extern "C" void ResponseListWrapper_ClearResponseList(ResponseListWrapper* self)
 {
     TESResponse* node = self->pHead;
@@ -1231,12 +1230,12 @@ struct FORM_GROUP {
     uint32_t GroupData_iFormID;
 };
 
-void TESTopicInfo_CreateGroupData(uint64_t self, FORM* typed2, FORM_GROUP* typed3)
+void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* typed2, FORM_GROUP* typed3)
 {
     if (!(reinterpret_cast<uintptr_t>(typed2) == 0)) {
         typed2->form = 0;
         if (!(reinterpret_cast<uintptr_t>(typed3) == 0)) {
-            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+            const uint64_t value401 = reinterpret_cast<uint64_t>(self->pParentTopic);
             if (!(value401 == 0)) {
                 const uint32_t value491 = typed3->GroupData_iFormID;
                 if (!(value491 == 0)) {
@@ -4411,7 +4410,6 @@ namespace BSCRC32
 }
 
 
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -6334,8 +6332,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
-
 
 
 // The result of a speech challenge.  src: modding community (Buffout 4 PDB, name)

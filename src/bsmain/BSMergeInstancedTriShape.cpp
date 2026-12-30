@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "fields/BSFadeNode.h"
 #include "types/BSTriShape.h"
+#include "types/BSMergeInstancedTriShape.h"
 
 // @f4 0x141cd7c60
 namespace ns_BSMergeInstancedTriShape_CopyMembers {
@@ -18,29 +19,29 @@ uint64_t BSGraphics_Renderer_IncRef_StructuredBuffer(uint64_t, uint64_t);
 
 extern unsigned char BSGraphics_gRenderer[];
 
-uint64_t BSMergeInstancedTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
+uint64_t BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, uint64_t pkDest)
 {
     const uint64_t callResult1 = BSTriShape_CopyMembers();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x170);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
     if (value2 == 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x178);
+        const uint64_t value3 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
         if (value3 == 0) {
             return callResult1;
         }
         const uint64_t callResult2 = BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value3);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x178);
+        const uint64_t value5 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
         *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value5;
         return value5;
     }
     const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x170);
+    const uint64_t value4 = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
     *reinterpret_cast<uint64_t*>(pkDest + 0x170) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x178);
+    const uint64_t value6 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
     if (value6 == 0) {
         return value4;
     }
     BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x178);
+    const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
     *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value8;
     return value8;
 }

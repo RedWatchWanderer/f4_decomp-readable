@@ -27498,7 +27498,7 @@
 },
 {
 "address":"0x1404deb20",
-"symbol":"?Actor_QVoiceTimer@ns_Actor_QVoiceTimer@@YAMPEBX@Z",
+"symbol":"?Actor_QVoiceTimer@ns_Actor_QVoiceTimer@@YAMPEBVActor@@@Z",
 "size":9
 },
 {
@@ -33483,7 +33483,7 @@
 },
 {
 "address":"0x1404ee250",
-"symbol":"?SCRIPT_WORD_ctor@ns_SCRIPT_WORD_ctor@@YA_K_K@Z",
+"symbol":"?SCRIPT_WORD_ctor@ns_SCRIPT_WORD_ctor@@YA_KPEAUSCRIPT_WORD@@@Z",
 "size":59
 },
 {
@@ -57192,7 +57192,7 @@
 },
 {
 "address":"0x140551750",
-"symbol":"?UI_ToggleMenuSystemVisible@ns_UI_ToggleMenuSystemVisible@@YAX_K@Z",
+"symbol":"?UI_ToggleMenuSystemVisible@ns_UI_ToggleMenuSystemVisible@@YAXPEAVUI@@@Z",
 "size":17
 },
 {
@@ -138500,7 +138500,7 @@
 },
 {
 "address":"0x14038fc60",
-"symbol":"?BGSShaderParticleGeometryData_GetWindVector@ns_BGSShaderParticleGeometryData_GetWindVector@@YAMMM_K@Z",
+"symbol":"?BGSShaderParticleGeometryData_GetWindVector@ns_BGSShaderParticleGeometryData_GetWindVector@@YAMMMPEAVNiPoint3@@@Z",
 "size":125
 },
 {
@@ -154040,7 +154040,7 @@
 },
 {
 "address":"0x1403dafc0",
-"symbol":"?NiCamera_GetLODAdjust@ns_NiCamera_GetLODAdjust@@YAMPEBX@Z",
+"symbol":"?NiCamera_GetLODAdjust@ns_NiCamera_GetLODAdjust@@YAMPEBVNiCamera@@@Z",
 "size":9
 },
 {
@@ -160795,7 +160795,7 @@
 },
 {
 "address":"0x1403f73d0",
-"symbol":"?TESObjectREFR_IsDragonCrashMarker@ns_TESObjectREFR_IsDragonCrashMarker@@YA_N_K@Z",
+"symbol":"?TESObjectREFR_IsDragonCrashMarker@ns_TESObjectREFR_IsDragonCrashMarker@@YA_NPEBVTESObjectREFR@@@Z",
 "size":34
 },
 {
@@ -160805,7 +160805,7 @@
 },
 {
 "address":"0x1403f74a0",
-"symbol":"?TESObjectREFR_GetInteraction@ns_TESObjectREFR_GetInteraction@@YA_N_K0@Z",
+"symbol":"?TESObjectREFR_GetInteraction@ns_TESObjectREFR_GetInteraction@@YA_NPEBVTESObjectREFR@@_K@Z",
 "size":35
 },
 {
@@ -161675,7 +161675,7 @@
 },
 {
 "address":"0x140409ab0",
-"symbol":"?TESObjectREFR_GetCauseofDeath@ns_TESObjectREFR_GetCauseofDeath@@YAI_K@Z",
+"symbol":"?TESObjectREFR_GetCauseofDeath@ns_TESObjectREFR_GetCauseofDeath@@YAIPEAVTESObjectREFR@@@Z",
 "size":37
 },
 {
@@ -171098,7 +171098,7 @@
 },
 {
 "address":"0x14042ef60",
-"symbol":"?BSFadeNode_SetPreviousMaxAlpha@ns_BSFadeNode_SetPreviousMaxAlpha@@YAXPEAXM@Z",
+"symbol":"?BSFadeNode_SetPreviousMaxAlpha@ns_BSFadeNode_SetPreviousMaxAlpha@@YAXPEAVBSFadeNode@@M@Z",
 "size":9
 },
 {
@@ -190781,7 +190781,7 @@
 },
 {
 "address":"0x14047fce0",
-"symbol":"?TESObjectREFR_GetMapMarkerName@ns_TESObjectREFR_GetMapMarkerName@@YA_K_K@Z",
+"symbol":"?TESObjectREFR_GetMapMarkerName@ns_TESObjectREFR_GetMapMarkerName@@YA_KPEAVTESObjectREFR@@@Z",
 "size":45
 },
 {
@@ -190901,7 +190901,7 @@
 },
 {
 "address":"0x140480c40",
-"symbol":"?TESObjectREFR_GetBaseLocationRefType@ns_TESObjectREFR_GetBaseLocationRefType@@YA_K_K@Z",
+"symbol":"?TESObjectREFR_GetBaseLocationRefType@ns_TESObjectREFR_GetBaseLocationRefType@@YA_KPEBVTESObjectREFR@@@Z",
 "size":40
 },
 {

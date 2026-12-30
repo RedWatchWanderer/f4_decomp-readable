@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "havok_base.h"
 #include "shared/hkbEventProperty.h"
+#include "hkbContext.h"
 
 // @f4 0x141f63b90
 namespace ns_BSCyclicBlendTransitionGenerator_ctor {
@@ -592,11 +593,11 @@ struct hkbGenerator {
     uint8_t m_type;
 };
 
-extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(BSCyclicBlendTransitionGenerator* self, void* arContext, hkbGenerator* apGenerator)
+extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(BSCyclicBlendTransitionGenerator* self, const hkbContext* arContext, hkbGenerator* apGenerator)
 {
-    void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arContext) + 8);
+    void* rcx = arContext->m_rootBehavior;
     if (rcx == nullptr) {
-        void* rax = *reinterpret_cast<void**>(arContext);
+        void* rax = arContext->m_character;
         rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x80);
         if (rcx == nullptr) {
             goto fail;

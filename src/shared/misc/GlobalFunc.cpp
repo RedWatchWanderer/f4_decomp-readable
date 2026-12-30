@@ -32,6 +32,7 @@
 #include "types/NiNode.h"
 #include "types/NiSwitchNode.h"
 #include "types/NiTextKeyExtraData.h"
+#include "types/NiFrustumPlanes.h"
 
 // @f4 0x1401ce9f0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -304,7 +305,6 @@ struct NiTimeController : NiObject
     NiAVObject* target;
     NiTimeController* next;
 };
-
 
 
 struct NiAVObject : NiObject
@@ -1651,7 +1651,6 @@ namespace ns_RecurseAndGetObjectByIndexInSceneGraph {
 class NiNode;
 
 
-
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
@@ -2769,18 +2768,18 @@ NiAlphaProperty* NiAlphaProperty_ctor(NiAlphaProperty* apThis)
 namespace ns_NiFrustumPlanes_ctor {
 uint64_t NiPlane_ctor(uint64_t);
 
-uint64_t NiFrustumPlanes_ctor(uint64_t self)
+uint64_t NiFrustumPlanes_ctor(NiFrustumPlanes* self)
 {
-    uint64_t loopValue1 = self;
+    uint64_t loopValue1 = reinterpret_cast<uint64_t>(self);
     uint32_t loopValue2 = 5;
     do {
         NiPlane_ctor(loopValue1);
         loopValue1 = (loopValue1 + 16);
         loopValue2 = (loopValue2 - 1);
     } while (static_cast<int32_t>(loopValue2) >= 0);
-    *reinterpret_cast<uint32_t*>(self + 0x60) = 0x3f;
-    *reinterpret_cast<uint32_t*>(self + 0x64) = 0x3f;
-    return self;
+    self->m_uiActivePlanes = 0x3f;
+    self->m_uiBasePlaneStates = 0x3f;
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_NiFrustumPlanes_ctor
 
@@ -3150,8 +3149,6 @@ RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, RefCou
 
 // @f4 0x1401d17b0
 namespace ns_CullChildMarkersFunctor_operator_call_GlobalFunc {
-
-
 
 
 struct NiAVObject

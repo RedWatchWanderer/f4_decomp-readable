@@ -95,6 +95,8 @@
 #include "types/BGSSaveLoadFormHeader.h"
 #include "types/ExtraLinkedRef.h"
 #include "types/ExtraFactionChanges.h"
+#include "types/ExtraAmmo.h"
+#include "types/ExtraLastFinishedSequence.h"
 
 // @f4 0x1400b7040
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -5654,14 +5656,14 @@ uint64_t BSFixedString_ctor_char(uint64_t);
 
 extern unsigned char ExtraLastFinishedSequence_vftable[];
 
-uint64_t ExtraLastFinishedSequence_ctor(uint64_t self)
+uint64_t ExtraLastFinishedSequence_ctor(ExtraLastFinishedSequence* self)
 {
-    *reinterpret_cast<uint8_t*>(self + 0x12) = 0x40;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraLastFinishedSequence_vftable);
-    BSFixedString_ctor_char((self + 0x18));
-    return self;
+    self->cEtype = 0x40;
+    self->pNext = 0;
+    self->usFlags = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = reinterpret_cast<uintptr_t>(ExtraLastFinishedSequence_vftable);
+    BSFixedString_ctor_char((reinterpret_cast<uint64_t>(self) + 0x18));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_ExtraLastFinishedSequence_ctor
 
@@ -7255,9 +7257,9 @@ void ExtraFactionChanges::AddFactionChanges(const BSTArray<FACTION_RANK, BSTArra
 
 // @f4 0x1400bda20
 namespace ns_ExtraAmmo_CompareImpl {
-bool ExtraAmmo_CompareImpl(char* apA, char* apB)
+bool ExtraAmmo_CompareImpl(const ExtraAmmo* apA, char* apB)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(apB + 0x18) != apA->uiCount;
 }
 }   // namespace ns_ExtraAmmo_CompareImpl
 

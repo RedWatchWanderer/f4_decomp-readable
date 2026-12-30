@@ -31,6 +31,7 @@
 #include "types/PackageSchedule.h"
 #include "types/BGSMessage.h"
 #include "types/MagicCaster.h"
+#include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x1400ad5b0
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -9908,7 +9909,6 @@ void* PoolAlloc(Pool* pool)
 
 // @f4 0x1400b5790
 namespace ns_BGSSaveGameBuffer_SaveData_char {
-class BGSSaveGameBuffer;
 extern "C" {
 void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t capacity);
 void BGSSaveGameBuffer_SaveDataEndian(void* buffer, const uint8_t* source, uint32_t count,
@@ -9916,20 +9916,19 @@ void BGSSaveGameBuffer_SaveDataEndian(void* buffer, const uint8_t* source, uint3
 }
 
 // src: reasoned name
-void BGSSaveGameBuffer_SaveData_char(void* buffer, const uint8_t* source, uint32_t count,
+void BGSSaveGameBuffer_SaveData_char(BGSSaveGameBuffer* buffer, const uint8_t* source, uint32_t count,
                  uint32_t growth)
 {
     if (count == 1) {
         const uint8_t value = *source;
-        uint8_t* const fields = static_cast<uint8_t*>(buffer);
-        uint32_t& size = *reinterpret_cast<uint32_t*>(fields + 0x14);
+        uint32_t& size = buffer->iBufferPosition;
         const uint32_t newSize = size + 1;
-        if (newSize > *reinterpret_cast<const uint32_t*>(fields + 0x10)) {
+        if (newSize > buffer->iBufferSize) {
             BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
         }
 
         const uint32_t index = size;
-        uint8_t* const data = *reinterpret_cast<uint8_t**>(fields + 0x08);
+        uint8_t* const data = *reinterpret_cast<uint8_t**>(reinterpret_cast<char*>(buffer) + 0x08);
         data[index] = value;
         size = newSize;
     } else {

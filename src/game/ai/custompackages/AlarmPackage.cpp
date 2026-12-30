@@ -37,6 +37,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/Crime.h"
+#include "types/AlarmPackage.h"
 
 // @f4 0x140f4fea0
 namespace ns_AlarmPackage_lambda_3917b636_operator_call {
@@ -759,7 +760,6 @@ public:
 };
 
 
-
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* reader, void* destination, uint32_t size, uint32_t align);
 void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* reader, uint32_t* value);
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer* reader);
@@ -896,18 +896,17 @@ uint8_t* InitializeAlarmPackage(uint8_t* fields) {
 
 // @f4 0x140f51070
 namespace ns_AlarmPackage_ctor_Crime {
-class AlarmPackage;
 class Crime;
 extern void TESPackage_ctor(void *package);
 extern const void *const AlarmPackage_vftable[];
 
 // src: RTTI AlarmPackage; reasoned initialization of its optional reference.
-void *InitializeAlarmPackage(void *package, Crime* reference) {
+void *InitializeAlarmPackage(AlarmPackage* package, Crime* reference) {
   TESPackage_ctor(package);
-  uint8_t *data = static_cast<uint8_t *>(package);
-  *reinterpret_cast<const void *const **>(data) = AlarmPackage_vftable;
-  *reinterpret_cast<void **>(data + 0xC8) = 0;
-  *reinterpret_cast<void **>(data + 0xD0) = 0;
+  uint8_t *data = reinterpret_cast<uint8_t *>(package);
+  *reinterpret_cast<const void *const **>(reinterpret_cast<char*>(package)) = AlarmPackage_vftable;
+  package->Crimes.m_item = 0;
+  package->Crimes.m_pkNext = 0;
   if (reference)
     *reinterpret_cast<void **>(data + 0xC8) = reference;
   data[0xD8] = 0;
@@ -1287,7 +1286,6 @@ __forceinline MemoryManager& GetMemoryManager()
 }
 
 
-
 // src: PC_PDB_2019
 namespace PackageNS
 {
@@ -1570,9 +1568,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
 void BSSimpleList_Crime_RemoveAll(void*, int, int) throw();
-
-
-
 
 
 __declspec(noalias) void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle*, NiPointer<Actor>&) throw();

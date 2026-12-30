@@ -8,6 +8,7 @@
 #include "shared/Color.h"
 #include "BSPathingLocation.h"
 #include "IMovementInterface.h"
+#include "NiTransform.h"
 
 // @f4 0x1424cb200
 namespace ns_IMovementState_GetDirectionVector {
@@ -325,18 +326,18 @@ struct IMovementState {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Fill(void* target);
-    void GetCCTransform(char* record);
+    void GetCCTransform(NiTransform* record);
 };
 
 void IMovementState_GetCCRotation(IMovementState* object, void* record);
 
 // Lets the object fill the record's part at +0x30, completes the record with IMovementState_GetCCRotation and sets its float at
 // +0x3C to 1.
-void IMovementState::GetCCTransform(char* record)
+void IMovementState::GetCCTransform(NiTransform* record)
 {
-    Fill(record + 0x30);
+    Fill(reinterpret_cast<char*>(record) + 0x30);
     IMovementState_GetCCRotation(this, record);
-    *reinterpret_cast<float*>(record + 0x3C) = 1.0f;
+    record->m_fScale = 1.0f;
 }
 }   // namespace ns_IMovementState_GetCCTransform
 

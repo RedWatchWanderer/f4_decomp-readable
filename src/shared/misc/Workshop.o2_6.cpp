@@ -72,7 +72,7 @@ extern "C" void Workshop_GetEmbeddedNavmesh(TESObjectREFR* self, void* arg)
     if (self == nullptr) {
         return;
     }
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xE0);
+    void* p = self->data.pObjectReference;
     if (p != nullptr) {
         void* r = BGSNavmeshableObject_GetAsNavmeshableObject(p);
         if (r != nullptr) {

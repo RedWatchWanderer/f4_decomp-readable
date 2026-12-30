@@ -46,6 +46,7 @@
 #include "types/EquippedItem.h"
 #include "BSFixedString.h"
 #include "shared/BGSDefaultObjectManager.h"
+#include "types/MenuModeChangeEvent.h"
 
 // @f4 0x140f421e0
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
@@ -403,9 +404,9 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
 namespace ns_PlayerControls_ProcessEvent_MenuModeChangeEvent {
 uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
-uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t self, uint64_t arEvent)
+uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t self, const MenuModeChangeEvent* arEvent)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arEvent + 0x8);
+    const uint8_t value1 = arEvent->bEnteringMenuMode;
     if (!(value1 == 0)) {
         PlayerControls_SetupHeldStatesForForceRelease((self + 0xffffffffffffffe8ULL));
         return 0;
@@ -659,7 +660,6 @@ public:
     BSFixedString() throw();
     ~BSFixedString() throw();
 };
-
 
 
 class ActionInput {

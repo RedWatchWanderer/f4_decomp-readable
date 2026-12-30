@@ -9634,24 +9634,24 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, uint64_t kStream)
+uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStream* kStream)
 {
     BSLightingShaderMaterialBase_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(value2)->Invoke(self + 0xd8, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t value6 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_55*>(value6)->Invoke(self + 0xdc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t value10 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_76*>(value10)->Invoke(self + 0xe0, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t value14 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_97*>(value14)->Invoke(self + 0xe4, 4);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(kStream + 0x8);
+    const uint32_t value18 = kStream->m_BSStreamHeader.uiVersion;
     if (!(value18 <= 0x4a)) {
-        const uint64_t value19 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+        const uint64_t value19 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
         const uint64_t value20 = *reinterpret_cast<const uint64_t*>(value19);
         const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->Invoke(self + 0xe8, 4);
         *reinterpret_cast<uint64_t*>(value19 + 0x8) = (*reinterpret_cast<const uint64_t*>(value19 + 0x8) + callResult6);

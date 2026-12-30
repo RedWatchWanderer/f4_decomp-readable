@@ -44,6 +44,7 @@
 #include "types/BSVirtualPathingNode.h"
 #include "types/BSPathingNode.h"
 #include "types/BSTAlignedScrapArrayAllocatorBase.h"
+#include "types/ExpiredNavmeshesReadLock.h"
 
 // @f4 0x14248c370
 namespace ns_BSScrapNavmeshInfoPath_ctor {
@@ -1088,15 +1089,15 @@ uint64_t BSReadWriteLock_LockForRead(uint64_t);
 
 extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-void ExpiredNavmeshesReadLock_Lock(uint64_t self)
+void ExpiredNavmeshesReadLock_Lock(ExpiredNavmeshesReadLock* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self);
+    const uint8_t value1 = self->bLocked;
     if (value1 != 0) {
         return;
     }
     const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
     BSReadWriteLock_LockForRead((value2 + 0x30));
-    *reinterpret_cast<uint8_t*>(self) = 1;
+    self->bLocked = 1;
     return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Lock
@@ -1107,15 +1108,15 @@ uint64_t BSPathing_UnlockExpiredNavMeshesForRead(uint64_t);
 
 extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-void ExpiredNavmeshesReadLock_Unlock(uint64_t self)
+void ExpiredNavmeshesReadLock_Unlock(ExpiredNavmeshesReadLock* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self);
+    const uint8_t value1 = self->bLocked;
     if (value1 == 0) {
         return;
     }
     const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
     BSPathing_UnlockExpiredNavMeshesForRead(value2);
-    *reinterpret_cast<uint8_t*>(self) = 0;
+    self->bLocked = 0;
     return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Unlock

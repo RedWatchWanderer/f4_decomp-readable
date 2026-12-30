@@ -635,8 +635,6 @@ namespace ns_BGSScenePhase_EndPhase {
 // Forward declarations
 
 
-
-
 // BGSScene — pParentQuest at offset 0xa8
 class TESQuest;
 
@@ -712,7 +710,6 @@ void MarkIndexedFormListEntry(uint32_t formID, uint32_t index) {
 
 // @f4 0x14059f720
 namespace ns_BGSScenePhase_CheckStartConditions {
-class BGSScene;
 class BGSScenePhase;
 extern "C" void* pPlayer_2;
 extern "C" void ConditionCheckParams_ctor_TESForm(void* self, void* a2, void* a3, void* a4);
@@ -722,7 +719,7 @@ extern "C" void BGSScenePhase_CheckStartConditions(void* self, BGSScene* obj)
 {
     void* r9;
     if (obj != nullptr) {
-        r9 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8);
+        r9 = obj->pParentQuest;
     } else {
         r9 = nullptr;
     }

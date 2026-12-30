@@ -14111,7 +14111,7 @@
 },
 {
 "address":"0x1424cb6d0",
-"symbol":"?GetCCTransform@IMovementState@ns_IMovementState_GetCCTransform@@QEAAXPEAD@Z",
+"symbol":"?GetCCTransform@IMovementState@ns_IMovementState_GetCCTransform@@QEAAXPEAVNiTransform@@@Z",
 "size":55
 },
 {
@@ -57589,7 +57589,7 @@
 },
 {
 "address":"0x14254e250",
-"symbol":"?MovementStateTweener_MakeActorCCXform@ns_MovementStateTweener_MakeActorCCXform@@YAXPEAD0@Z",
+"symbol":"?MovementStateTweener_MakeActorCCXform@ns_MovementStateTweener_MakeActorCCXform@@YAXPEADPEAVNiTransform@@@Z",
 "size":60
 },
 {
@@ -213319,7 +213319,7 @@
 },
 {
 "address":"0x142841120",
-"symbol":"?BSLeafAnimNode_QFrequency@ns_BSLeafAnimNode_QFrequency@@YAMPEBX@Z",
+"symbol":"?BSLeafAnimNode_QFrequency@ns_BSLeafAnimNode_QFrequency@@YAMPEBVBSLeafAnimNode@@@Z",
 "size":9
 },
 {
@@ -213374,7 +213374,7 @@
 },
 {
 "address":"0x1428411d0",
-"symbol":"?BSLeafAnimNode_QReferenceAmplitude@ns_BSLeafAnimNode_QReferenceAmplitude@@YAMPEBX@Z",
+"symbol":"?BSLeafAnimNode_QReferenceAmplitude@ns_BSLeafAnimNode_QReferenceAmplitude@@YAMPEBVBSLeafAnimNode@@@Z",
 "size":9
 },
 {
@@ -224788,7 +224788,7 @@
 },
 {
 "address":"0x1427be690",
-"symbol":"?SetupTexturesLightingShader@ns_BSShaderData_SetupTexturesLightingShader@@YAI_K0@Z",
+"symbol":"?SetupTexturesLightingShader@ns_BSShaderData_SetupTexturesLightingShader@@YAIPEAVBSShaderData@@_K@Z",
 "size":90
 },
 {
@@ -225043,7 +225043,7 @@
 },
 {
 "address":"0x1427ca010",
-"symbol":"?BSEffectShaderProperty_SetBaseColor_NiColorA@ns_BSEffectShaderProperty_SetBaseColor_NiColorA@@YAI_K0@Z",
+"symbol":"?BSEffectShaderProperty_SetBaseColor_NiColorA@ns_BSEffectShaderProperty_SetBaseColor_NiColorA@@YAIPEAVBSEffectShaderProperty@@_K@Z",
 "size":32
 },
 {
@@ -231232,7 +231232,7 @@
 "functions":[
 {
 "address":"0x1427bc430",
-"symbol":"?BSShaderProperty_SetAlpha@@YAM_KM@Z",
+"symbol":"?BSShaderProperty_SetAlpha@@YAMPEAVBSShaderProperty@@M@Z",
 "size":46
 },
 {

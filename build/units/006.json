@@ -71892,7 +71892,7 @@
 },
 {
 "address":"0x140c608b0",
-"symbol":"?JetpackEffect_ProcessEvent@ns_JetpackEffect_ProcessEvent@@YAI_K0@Z",
+"symbol":"?JetpackEffect_ProcessEvent@ns_JetpackEffect_ProcessEvent@@YAI_KPEBVMenuModeChangeEvent@@@Z",
 "size":35
 },
 {
@@ -87557,7 +87557,7 @@
 },
 {
 "address":"0x140c7d810",
-"symbol":"?ActiveEffectReferenceEffectController_GetScale@ns_ActiveEffectReferenceEffectController_GetScale@@YAM_K@Z",
+"symbol":"?ActiveEffectReferenceEffectController_GetScale@ns_ActiveEffectReferenceEffectController_GetScale@@YAMPEBVActiveEffectReferenceEffectController@@@Z",
 "size":80
 },
 {
@@ -98855,7 +98855,7 @@
 },
 {
 "address":"0x140c8a890",
-"symbol":"?ValueModifierEffect_ctor_ActorValueInfo@ns_ValueModifierEffect_ctor_ActorValueInfo@@YA_K_K0000@Z",
+"symbol":"?ValueModifierEffect_ctor_ActorValueInfo@ns_ValueModifierEffect_ctor_ActorValueInfo@@YA_K_K00PEAVEffectItem@@0@Z",
 "size":92
 },
 {
@@ -111410,7 +111410,7 @@
 },
 {
 "address":"0x140cacdd0",
-"symbol":"?BGSChargenUtils_CopyToNPC@ns_BGSChargenUtils_CopyToNPC@@YAX_K0@Z",
+"symbol":"?BGSChargenUtils_CopyToNPC@ns_BGSChargenUtils_CopyToNPC@@YAXPEAVBGSChargenUtils@@_K@Z",
 "size":95
 },
 {
@@ -111510,7 +111510,7 @@
 },
 {
 "address":"0x140cadd20",
-"symbol":"?BGSChargenUtils_GetFacialBoneRegionCount@ns_BGSChargenUtils_GetFacialBoneRegionCount@@YAI_K@Z",
+"symbol":"?BGSChargenUtils_GetFacialBoneRegionCount@ns_BGSChargenUtils_GetFacialBoneRegionCount@@YAIPEBVBGSChargenUtils@@@Z",
 "size":64
 },
 {
@@ -185107,7 +185107,7 @@
 },
 {
 "address":"0x141347cf0",
-"symbol":"?BSTimer_GetHighPrecisionTickCountMicroseconds@ns_BSTimer_GetHighPrecisionTickCountMicroseconds@@YA_K_K@Z",
+"symbol":"?BSTimer_GetHighPrecisionTickCountMicroseconds@ns_BSTimer_GetHighPrecisionTickCountMicroseconds@@YA_KPEBVBSTimer@@@Z",
 "size":39
 },
 {

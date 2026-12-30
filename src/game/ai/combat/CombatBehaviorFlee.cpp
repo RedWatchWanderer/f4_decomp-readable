@@ -458,14 +458,14 @@ float CombatState_GetUnreachableTargetDistance(uint64_t, uint32_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-float CombatBehaviorContextHide_Enter(uint64_t self)
+float CombatBehaviorContextHide_Enter(CombatBehaviorContextHide* self)
 {
     const uint64_t value331 = CombatBehaviorController_pCurrentThread;
     const uint64_t value371 = *reinterpret_cast<const uint64_t*>(value331 + 0x158);
     const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371 + 0x68);
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value441 + 0x48);
     const float callResult541 = CombatState_GetUnreachableTargetDistance(value481, 0);
-    *reinterpret_cast<float*>(self + 0x18) = callResult541;
+    self->fUnreachableTargetDistance = callResult541;
     return callResult541;
 }
 }   // namespace ns_CombatBehaviorContextHide_Enter
@@ -2308,8 +2308,6 @@ struct CombatPath
 };
 
 
-
-
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCover flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCover flags);
 bool TESObjectREFR_IsCellAttached(Actor* source);
@@ -2387,8 +2385,6 @@ struct CombatPath
 {
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee* vtbl;
 };
-
-
 
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee flags);
@@ -3017,7 +3013,6 @@ struct SmartPtr {
         }
     }
 };
-
 
 
 struct Request {

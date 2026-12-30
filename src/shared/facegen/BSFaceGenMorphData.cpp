@@ -593,7 +593,6 @@ void BSFaceGenBaseMorphExtraData::AllocateBaseVerts()
 
 // @f4 0x140684280
 namespace ns_BSFaceGenBaseMorphExtraData_FreeBaseVerts {
-class BSFaceGenBaseMorphExtraData;
 extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -601,7 +600,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" void BSFaceGenBaseMorphExtraData_FreeBaseVerts(BSFaceGenBaseMorphExtraData* self)
 {
-    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
+    void* ptr = self->pBaseVerts;
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

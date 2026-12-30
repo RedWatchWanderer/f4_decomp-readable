@@ -37,6 +37,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESConditionItem.h"
 #include "types/BGSKeyword.h"
+#include "types/QuestTargetArray.h"
 
 // @f4 0x140577150
 namespace ns_BGSQuestObjective_lambda_3917b636_operator_call {
@@ -137,13 +138,13 @@ uint64_t BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor();
 
 extern uint32_t uQuestTargetRepathInterval_uValue_str;
 
-uint64_t QuestTargetArray_ctor(uint64_t self)
+uint64_t QuestTargetArray_ctor(QuestTargetArray* self)
 {
     BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor();
     const uint64_t callResult2 = GetTickCount64();
     const uint32_t value3 = uQuestTargetRepathInterval_uValue_str;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult2);
-    return self;
+    self->uiNextRepath = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult2);
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_QuestTargetArray_ctor
 
@@ -151,13 +152,13 @@ uint64_t QuestTargetArray_ctor(uint64_t self)
 namespace ns_QuestTargetArray_CheckRepath {
 extern uint32_t uQuestTargetRepathInterval_uValue_str;
 
-uint8_t QuestTargetArray_CheckRepath(uint64_t self)
+uint8_t QuestTargetArray_CheckRepath(QuestTargetArray* self)
 {
     const uint64_t callResult1 = GetTickCount64();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value2 = self->uiNextRepath;
     if (!(callResult1 < value2)) {
         const uint32_t value3 = uQuestTargetRepathInterval_uValue_str;
-        *reinterpret_cast<uint64_t*>(self + 0x18) = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult1);
+        self->uiNextRepath = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult1);
         return 1;
     }
     return 0;

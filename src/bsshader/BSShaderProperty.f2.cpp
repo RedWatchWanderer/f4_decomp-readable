@@ -6,26 +6,26 @@
 // @f4 0x1427bc430
 extern float real_3f800000;
 
-float BSShaderProperty_SetAlpha(uint64_t self, float afAlpha)
+float BSShaderProperty_SetAlpha(BSShaderProperty* self, float afAlpha)
 {
-    const float value1 = *reinterpret_cast<const float*>(self + 0x28);
+    const float value1 = self->fAlpha;
     const float value51 = real_3f800000;
     if (value1 < value51) {
         if (!(afAlpha < value51)) {
-            *reinterpret_cast<uint32_t*>(self + 0x2c) = 0x7fffffff;
+            self->iLastRenderPassState = 0x7fffffff;
         }
     } else {
         if (afAlpha < value51) {
-            *reinterpret_cast<uint32_t*>(self + 0x2c) = 0x7fffffff;
+            self->iLastRenderPassState = 0x7fffffff;
         } else {
             if (!(value1 >= value51)) {
                 if (!(afAlpha < value51)) {
-                    *reinterpret_cast<uint32_t*>(self + 0x2c) = 0x7fffffff;
+                    self->iLastRenderPassState = 0x7fffffff;
                 }
             }
         }
     }
-    *reinterpret_cast<float*>(self + 0x28) = afAlpha;
+    self->fAlpha = afAlpha;
     return value51;
 }
 

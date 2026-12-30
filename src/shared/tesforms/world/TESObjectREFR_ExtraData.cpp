@@ -3206,9 +3206,9 @@ uint64_t MapMarkerData_GetLocationName(uint64_t);
 
 extern unsigned char str_empty[];
 
-uint64_t TESObjectREFR_GetMapMarkerName(uint64_t self)
+uint64_t TESObjectREFR_GetMapMarkerName(TESObjectREFR* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->spExtraList.pPtr);
     const uint64_t callResult1 = ExtraDataList_GetMapMarkerData(value1);
     if (!(callResult1 == 0)) {
         return MapMarkerData_GetLocationName(callResult1);
@@ -4253,9 +4253,9 @@ unsigned __int64 TESObjectREFR_GetSpawnContainer(Object* apThis, unsigned __int6
 namespace ns_TESObjectREFR_GetBaseLocationRefType {
 uint64_t TESForm_GetFormComponent_2(uint64_t, uint32_t);
 
-uint64_t TESObjectREFR_GetBaseLocationRefType(uint64_t self)
+uint64_t TESObjectREFR_GetBaseLocationRefType(const TESObjectREFR* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->data.pObjectReference);
     const uint64_t callResult1 = TESForm_GetFormComponent_2(value1, 0x524c4643);
     if (!(callResult1 == 0)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);

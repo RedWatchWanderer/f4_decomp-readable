@@ -477,9 +477,9 @@ public:
     virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
 };
 
-uint32_t SetupTexturesLightingShader(uint64_t self, uint64_t apShaderProp)
+uint32_t SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x1d0);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x1d0);
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
     const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value171 + 0x78);
     if (!(value241 == value101)) {
@@ -496,7 +496,7 @@ uint32_t SetupTexturesLightingShader(uint64_t self, uint64_t apShaderProp)
         }
     }
     const uint64_t value661 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
-    const uint32_t value701 = *reinterpret_cast<const uint32_t*>(self + 0x1d8);
+    const uint32_t value701 = self->eClampMode;
     *reinterpret_cast<uint32_t*>(value661 + 0x70) = value701;
     return value701;
 }
@@ -4770,10 +4770,10 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float 
 
 // @f4 0x1427ca010
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA {
-uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(uint64_t self, uint64_t aBaseColor)
+uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aBaseColor);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pMaterial);
     *reinterpret_cast<uint32_t*>(value2 + 0x48) = value1;
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
     *reinterpret_cast<uint32_t*>(value2 + 0x4c) = value4;

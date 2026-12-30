@@ -1940,7 +1940,6 @@ TESNPC* TESNPC_GetRootFaceNPC_2(TESNPC* node)
 
 // @f4 0x1405b37d0
 namespace ns_TESNPC_ComputeSpectatorOverrideInteruptPackage {
-class Actor;
 class TESNPC;
 extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataList);
 extern "C" void* ExtraAliasInstanceArray_FindSpectatorOverrideInteruptPackage(void* extraData, void* ref);
@@ -1948,7 +1947,7 @@ extern "C" void* TESNPC_ComputePackage(void* self, void* ref, void* extra);
 
 extern "C" void* TESNPC_ComputeSpectatorOverrideInteruptPackage(TESNPC* self, Actor* ref)
 {
-    void* extra = ExtraDataList_GetExtraAliasInstanceArray(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ref) + 0x100));
+    void* extra = ExtraDataList_GetExtraAliasInstanceArray(ref->spExtraList.pPtr);
     if (extra != nullptr) {
         void* result = ExtraAliasInstanceArray_FindSpectatorOverrideInteruptPackage(extra, ref);
         if (result != nullptr) {
@@ -1981,7 +1980,6 @@ void TESNPC_ComputeCorpseOverrideInteruptPackage(int64_t self,int64_t apActor)
 
 // @f4 0x1405b3890
 namespace ns_TESNPC_ComputeGuardWarnOverrideInteruptPackage {
-class Actor;
 extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataList);
 extern "C" void* ExtraAliasInstanceArray_FindGuardWarnOverrideInteruptPackage(void* extraData, void* ref);
 extern "C" void TESNPC_ComputePackage(void* self, void* ref, void* arg);
@@ -1994,7 +1992,7 @@ struct TESNPC {
 
 extern "C" void TESNPC_ComputeGuardWarnOverrideInteruptPackage(TESNPC* self, Actor* ref)
 {
-    void* extra = ExtraDataList_GetExtraAliasInstanceArray(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ref) + 0x100));
+    void* extra = ExtraDataList_GetExtraAliasInstanceArray(ref->spExtraList.pPtr);
     if (extra != nullptr) {
         if (ExtraAliasInstanceArray_FindGuardWarnOverrideInteruptPackage(extra, ref) != nullptr) {
             return;
@@ -6605,10 +6603,10 @@ extern uint64_t sPronounObjMale_uValue_str;
 extern uint64_t sPronounFemale_uValue_str;
 extern uint64_t sPronounMale_uValue_str;
 
-uint64_t TESNPC_GetTextForParsedSubTag(uint64_t self, uint64_t aSubTag)
+uint64_t TESNPC_GetTextForParsedSubTag(uint64_t self, const BSFixedString* aSubTag)
 {
     uint64_t result;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(aSubTag);
+    const uint64_t value41 = reinterpret_cast<uint64_t>(aSubTag->pData);
     const uint64_t value71 = PronounSubTag;
     if (!(value41 != value71)) {
         const uint64_t callResult161 = TESActorBase_GetSex();
@@ -9521,7 +9519,6 @@ public:
 
 } // namespace Template
 } // namespace BGSMod
-
 
 
 class TESObject : public TESForm {};

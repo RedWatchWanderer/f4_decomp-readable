@@ -60,6 +60,7 @@
 #include "fields/SubgraphAndOffsetDBData.h"
 #include "types/ScrapHeap.h"
 #include "types/ClipGeneratorData.h"
+#include "types/BoundAnimationData.h"
 
 // @f4 0x14160e020
 // Returns the string "Meshes\\AnimTextData\\AnimationOffsets".  src: STRING "Meshes\\AnimTextData\\AnimationOffsets"
@@ -614,7 +615,6 @@ public:
 };
 
 
-
 class AnimationClipDataSingleton : public BSTEventSink<AnimationDataSetupEvent>, public BSTEventSink<AnimationDataCleanupEvent>,
                                     public BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>
 {
@@ -886,19 +886,19 @@ uint64_t AnimationClipDataSingleton_AddAnimationOffsetData(uint64_t, uint64_t, u
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
-void BoundAnimationData_AttachToSingleton(uint64_t self)
+void BoundAnimationData_AttachToSingleton(BoundAnimationData* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x35);
+    const uint8_t value1 = self->bBindingsAddedToSingleton;
     if (value1 != 0) {
         return;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
     if (value2 == 0) {
-        *reinterpret_cast<uint8_t*>(self + 0x35) = 1;
+        self->bBindingsAddedToSingleton = 1;
         return;
     }
-    AnimationClipDataSingleton_AddAnimationOffsetData(value2, self + 0x28, self);
-    *reinterpret_cast<uint8_t*>(self + 0x35) = 1;
+    AnimationClipDataSingleton_AddAnimationOffsetData(value2, reinterpret_cast<uint64_t>(self) + 0x28, reinterpret_cast<uint64_t>(self));
+    self->bBindingsAddedToSingleton = 1;
     return;
 }
 }   // namespace ns_BoundAnimationData_AttachToSingleton

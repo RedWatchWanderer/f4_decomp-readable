@@ -12,6 +12,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "types/NiOBBRoot.h"
 #include "types/NiCollisionObject.h"
+#include "types/NiCollisionData.h"
 
 // @f4 0x141bdffb0
 namespace ns_NiCollisionData_CopyMembers {
@@ -29,19 +30,19 @@ public:
 };
 uint64_t NiCollisionData_SetModelSpaceABV(uint64_t, uint64_t);
 
-uint64_t NiCollisionData_CopyMembers(uint64_t self, uint64_t pkDest)
+uint64_t NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkDest)
 {
     NiCollisionObject_CopyMembers();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x30);
-    *reinterpret_cast<uint32_t*>(pkDest + 0x30) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x34);
-    *reinterpret_cast<uint32_t*>(pkDest + 0x34) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint32_t value2 = self->m_ePropagationMode;
+    pkDest->m_ePropagationMode = value2;
+    const uint32_t value4 = self->m_eCollisionMode;
+    pkDest->m_eCollisionMode = value4;
+    const uint64_t value6 = reinterpret_cast<uint64_t>(self->m_pkModelABV);
     if (value6 == 0) {
         return static_cast<uint64_t>(value4);
     }
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2d*>(value6)->Invoke();
-    const uint64_t callResult3 = NiCollisionData_SetModelSpaceABV(pkDest, callResult2);
+    const uint64_t callResult3 = NiCollisionData_SetModelSpaceABV(reinterpret_cast<uint64_t>(pkDest), callResult2);
     return callResult3;
 }
 }   // namespace ns_NiCollisionData_CopyMembers

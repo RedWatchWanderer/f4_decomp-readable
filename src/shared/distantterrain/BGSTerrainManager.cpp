@@ -1595,9 +1595,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBttDB;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
-uint64_t BGSTerrainManager_RunUpdate(uint64_t self, uint64_t apNode, uint64_t aViewPos, uint64_t apCurrentCell, uint64_t abUpdateVisibility)
+uint64_t BGSTerrainManager_RunUpdate(uint64_t self, BGSTerrainNode* apNode, uint64_t aViewPos, uint64_t apCurrentCell, uint64_t abUpdateVisibility)
 {
-    BGSTerrainNode_Update(apNode, aViewPos, apCurrentCell, (static_cast<uint8_t>(abUpdateVisibility) != 0) ? 0xa7 : 0x87);
+    BGSTerrainNode_Update(reinterpret_cast<uint64_t>(apNode), aViewPos, apCurrentCell, (static_cast<uint8_t>(abUpdateVisibility) != 0) ? 0xa7 : 0x87);
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     reinterpret_cast<DispatchInterface_42*>(value2)->Invoke();
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSBttDB;
@@ -1605,7 +1605,7 @@ uint64_t BGSTerrainManager_RunUpdate(uint64_t self, uint64_t apNode, uint64_t aV
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     reinterpret_cast<DispatchInterface_5c*>(value8)->Invoke();
     const uint64_t callResult5 = BGSTerrainManager_SetupActiveCullState(self);
-    *reinterpret_cast<uint32_t*>(apNode + 0x40) = (*reinterpret_cast<const uint32_t*>(apNode + 0x40) & 0xffffefffu);
+    apNode->uiNodeState = (apNode->uiNodeState & 0xffffefffu);
     return callResult5;
 }
 }   // namespace ns_BGSTerrainManager_RunUpdate

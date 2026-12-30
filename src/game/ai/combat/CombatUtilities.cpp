@@ -2307,12 +2307,11 @@ bool Actor::CombatUtilities_IsActorUsingMelee() {
 
 // @f4 0x1410b2080
 namespace ns_CombatUtilities_IsActorUsingRanged {
-class Actor;
 extern "C" void AIProcess_ForEachEquippedItem_lambda_a35ff238(void* self, uint8_t flag, void* out);
 
 extern "C" uint8_t CombatUtilities_IsActorUsingRanged(Actor* self)
 {
-    void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x300);
+    void* obj = self->pCurrentProcess;
     uint8_t result = 0;
     if (obj != nullptr) {
         void* inner = &result;
@@ -2330,7 +2329,6 @@ struct Actor;
 struct DetectionProcess;
 struct Reference;
 struct PlayerTargeting;
-
 
 
 struct Reference
@@ -3757,12 +3755,6 @@ public:
 };
 
 
-
-
-
-
-
-
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
@@ -4230,12 +4222,6 @@ public:
     operator DirectX::XMVECTOR() const { return _mm_load_ps(&x); }
 
 };
-
-
-
-
-
-
 
 
 class BSActiveGraphIfInactiveEvent;
@@ -5005,8 +4991,6 @@ float CombatUtilities_CalculateItemAttackRange(void* apAttacker, void* apTarget)
 class TESWorldSpace;
 
 
-
-
 struct AttackRangeLambda1
 {
     bool bFlag;
@@ -5475,14 +5459,14 @@ uint64_t CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfS
 
 extern float real_7f7fffff;
 
-float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(uint64_t arStartLocation, uint64_t arEndLocation, uint64_t arIntersection)
+float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocation* arStartLocation, uint64_t arEndLocation, BSPathingLocation* arIntersection)
 {
     const uint64_t callResult1 = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
     if (!(static_cast<uint8_t>(callResult1) != 0)) {
-        const float value2 = *reinterpret_cast<const float*>(arStartLocation);
-        const float value3 = *reinterpret_cast<const float*>(arStartLocation + 0x4);
-        const float value4 = *reinterpret_cast<const float*>(arIntersection + 0x4);
-        const float value5 = *reinterpret_cast<const float*>(arIntersection);
+        const float value2 = arStartLocation->Location.x;
+        const float value3 = arStartLocation->Location.y;
+        const float value4 = arIntersection->Location.y;
+        const float value5 = arIntersection->Location.x;
         return (((value3 - value4) * (value3 - value4)) + ((value2 - value5) * (value2 - value5)));
     }
     const float value2 = real_7f7fffff;
@@ -6741,7 +6725,6 @@ unsigned int AddUnique_BSFastNavmeshEdgeHandle_lambda_8437e6a0_BSScrapArrayAlloc
 
 // @f4 0x1410bb790
 namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_a324ea0d_BSScrapArrayAllocator {
-
 
 
 template <class T, class Allocator>
@@ -8875,7 +8858,6 @@ namespace BSContainer
 }
 
 
-
 class CombatRange
 {
 public:
@@ -9170,7 +9152,6 @@ namespace BSContainer
         Continue = 1
     };
 }
-
 
 
 struct StaticAvoidNodeArray : public BSTArrayHeapAllocator, public BSTArrayBase

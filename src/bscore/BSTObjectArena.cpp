@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141b13790
 
@@ -44,7 +45,6 @@ void BSTObjectArenaHeapAlloc_Deallocate(void*, void* block)
 
 // @f4 0x141b13830
 namespace ns_BSTObjectArenaScrapAllocBase_ctor {
-struct BSTObjectArenaScrapAllocBase;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
@@ -57,7 +57,7 @@ void* BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* apArg1)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pScrapHeap = result;
     return apArg1;
 }
 }   // namespace ns_BSTObjectArenaScrapAllocBase_ctor

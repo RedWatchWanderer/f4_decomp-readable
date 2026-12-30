@@ -5229,7 +5229,6 @@ uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t self, uint64_t arg
 
 // @f4 0x140f2cf60
 namespace ns_IdleResultMovementData_ctor_MovementControllerNPC {
-struct IdleResultMovementData;
 extern "C" void IdleMovementData_ctor_MovementControllerNPC(void* self, void* other);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -5239,7 +5238,7 @@ extern "C" void* IdleResultMovementData_ctor_MovementControllerNPC(IdleResultMov
     uint8_t* src = reinterpret_cast<uint8_t*>(other);
     IdleMovementData_ctor_MovementControllerNPC(self, other);
     BSFixedString_ctor_2(dst + 0xD0, src + 0xD0);
-    *reinterpret_cast<uint32_t*>(dst + 0xD8) = *reinterpret_cast<uint32_t*>(src + 0xD8);
+    self->IdleFormID = *reinterpret_cast<uint32_t*>(src + 0xD8);
     return self;
 }
 }   // namespace ns_IdleResultMovementData_ctor_MovementControllerNPC

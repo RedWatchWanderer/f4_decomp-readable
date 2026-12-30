@@ -44,6 +44,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ReferenceEffect.h"
 #include "types/ScrapHeap.h"
+#include "types/Sky.h"
 
 // @f4 0x14064c340
 namespace ns_Sky_ctor {
@@ -887,23 +888,21 @@ extern "C" void Sky_ReleaseWeatherOverride(Sky_ReleaseWeatherOverride_Target* se
 
 // @f4 0x140651cb0
 namespace ns_Sky_DetermineDefaultWeather {
-class Sky;
 extern "C" void* TESWeatherList_GetRandomWeather(void* self);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
 extern "C" void* Sky_DetermineDefaultWeather(Sky* self, bool force)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (*reinterpret_cast<void**>(p + 0x58) == nullptr || force != 0) {
-        void* obj = *reinterpret_cast<void**>(p + 0x40);
+    if (self->pDefaultWeather == nullptr || force != 0) {
+        void* obj = self->pCurrentClimate;
         void* result = TESWeatherList_GetRandomWeather(reinterpret_cast<uint8_t*>(obj) + 0x50);
-        *reinterpret_cast<void**>(p + 0x58) = result;
+        *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x58) = result;
     }
-    if (*reinterpret_cast<void**>(p + 0x58) == nullptr) {
+    if (self->pDefaultWeather == nullptr) {
         void* result = TESForm_GetFormByNumericID(0x15E);
-        *reinterpret_cast<void**>(p + 0x58) = result;
+        *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x58) = result;
     }
-    return *reinterpret_cast<void**>(p + 0x58);
+    return self->pDefaultWeather;
 }
 }   // namespace ns_Sky_DetermineDefaultWeather
 

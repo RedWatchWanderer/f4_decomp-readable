@@ -26,6 +26,7 @@
 #include "types/BGSEquipSlot.h"
 #include "TESObjectREFR.h"
 #include "types/OwnedCameraEffectController.h"
+#include "types/ActiveEffectReferenceEffectController.h"
 
 // @f4 0x140c7ce20
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1127,15 +1128,15 @@ uint64_t EffectSetting_IsHitEffectArtScaleOverridden(uint64_t);
 
 extern float real_3f800000;
 
-float ActiveEffectReferenceEffectController_GetScale(uint64_t self)
+float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReferenceEffectController* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pEffect);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
     if (!((static_cast<uint8_t>((value2 >> 12)) & 1) == 0)) {
         const uint64_t callResult1 = ActiveEffect_QEffectSetting(value1);
         const uint64_t callResult2 = EffectSetting_IsHitEffectArtScaleOverridden(callResult1);
         if (!(static_cast<uint8_t>(callResult2) != 0)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            const uint64_t value5 = reinterpret_cast<uint64_t>(self->pEffect);
             const uint64_t callResult3 = ActiveEffect_QEffectSetting(value5);
             const float value7 = *reinterpret_cast<const float*>(callResult3 + 0x128);
             return value7;

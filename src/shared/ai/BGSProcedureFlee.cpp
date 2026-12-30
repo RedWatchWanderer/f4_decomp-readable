@@ -118,7 +118,6 @@ struct Record {
 };
 
 
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -1571,7 +1570,6 @@ public:
 };
 
 
-
 // src: RTTI (PathingRequest)
 class PathingRequest : public BSPathingRequest
 {
@@ -1837,7 +1835,6 @@ class IPackageDataAIWorldLocationHandleBase
 public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
-
 
 
 // src: PC_PDB_2019 (CustomActorPackageData)
@@ -2477,7 +2474,7 @@ struct BGSProcedureFleeExecState {
 extern "C" void BGSProcedureFleeExecState_SetTeleportDoor(BGSProcedureFleeExecState* self, TESObjectREFR* obj)
 {
     uint32_t value;
-    if (obj != nullptr && (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x28) & 0x3FF) == 0) {
+    if (obj != nullptr && (obj->m_uiRefCount & 0x3FF) == 0) {
         value = BSUntypedPointerHandle_21_5_hNull;
     } else {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value);
@@ -3260,7 +3257,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureFleeParamTypes>::BGSProce
 // @f4 0x1406d7fa0
 namespace ns_BGSProcedureFlee_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureFlee)
-
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);

@@ -2454,9 +2454,9 @@ void BSTScatterTableKernel_NoOpFunctor_TriShape()
 
 // @f4 0x142841120
 namespace ns_BSLeafAnimNode_QFrequency {
-float BSLeafAnimNode_QFrequency(const void* self)
+float BSLeafAnimNode_QFrequency(const BSLeafAnimNode* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1c8);
+    return self->fLeafFrequency;
 }
 }   // namespace ns_BSLeafAnimNode_QFrequency
 
@@ -2568,9 +2568,9 @@ void* AutoBuffer::QPtr() {
 
 // @f4 0x1428411d0
 namespace ns_BSLeafAnimNode_QReferenceAmplitude {
-float BSLeafAnimNode_QReferenceAmplitude(const void* self)
+float BSLeafAnimNode_QReferenceAmplitude(const BSLeafAnimNode* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1c4);
+    return self->fLeafAmplitudeRefr;
 }
 }   // namespace ns_BSLeafAnimNode_QReferenceAmplitude
 

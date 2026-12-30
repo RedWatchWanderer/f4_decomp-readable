@@ -23,6 +23,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/RefCounted.h"
 #include "types/CombatController.h"
+#include "types/UI.h"
 
 // @f4 0x1405516e0
 namespace ns_BSTArrayInternal_SwapItems_Swap_BSPointerHandle {
@@ -107,10 +108,10 @@ void CombatDebugManager_ToggleDebug()
 
 // @f4 0x140551750
 namespace ns_UI_ToggleMenuSystemVisible {
-void UI_ToggleMenuSystemVisible(uint64_t self)
+void UI_ToggleMenuSystemVisible(UI* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x248);
-    *reinterpret_cast<uint8_t*>(self + 0x248) = static_cast<uint8_t>(value1 == 0);
+    const uint8_t value1 = self->bMenuSystemVisible;
+    self->bMenuSystemVisible = static_cast<uint8_t>(value1 == 0);
 }
 }   // namespace ns_UI_ToggleMenuSystemVisible
 

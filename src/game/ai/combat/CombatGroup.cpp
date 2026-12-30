@@ -126,14 +126,14 @@ struct CombatActor {
     uint32_t Flags;
 };
 
-extern "C" CombatActor* CombatActor_ctor(CombatActor* self, void* arg)
+extern "C" CombatActor* CombatActor_ctor(CombatActor* self, Actor* arg)
 {
     self->hActor = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     self->fWeightedDPS = 0xbf800000U;
     self->fCombatStrength = 0xbf800000U;
     self->Flags = 0;
-    if (arg != nullptr && (*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arg) + 0x28) & 0x3ff) == 0) {
+    if (arg != nullptr && (arg->m_uiRefCount & 0x3ff) == 0) {
         self->hActor = BSUntypedPointerHandle_21_5_hNull;
         return self;
     }
@@ -922,14 +922,14 @@ extern float real_7f7fffff;
 extern float AITimer_fTimer;
 extern unsigned char pCombatSearchLocationScoreArray[];
 
-float CombatSearchLocation_GetScore(uint64_t self)
+float CombatSearchLocation_GetScore(const CombatSearchLocation* self)
 {
-    const float value1 = *reinterpret_cast<const float*>(self + 0x20);
+    const float value1 = self->fTimeStamp.fTimeStamp;
     const float value2 = real_ff7fffff;
     if (!(!(value1 > value2))) {
         const float value3 = real_7f7fffff;
         if (!(value1 >= value3)) {
-            const int32_t value4 = *reinterpret_cast<const int32_t*>(self + 0x1c);
+            const int32_t value4 = self->eType;
             const float value5 = AITimer_fTimer;
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pCombatSearchLocationScoreArray) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8));
             const float value7 = *reinterpret_cast<const float*>(value6 + 0x8);

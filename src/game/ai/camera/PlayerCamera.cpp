@@ -4008,7 +4008,6 @@ void PlayerCamera::GetCameraTarget()
 
 // @f4 0x14124d2f0
 namespace ns_PlayerCamera_SetCameraTarget {
-class Actor;
 class PlayerCamera;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* out);
@@ -4018,7 +4017,7 @@ extern "C" void PlayerCamera_SetCameraTarget(PlayerCamera* self, Actor* arg)
     if (arg == nullptr) {
         return;
     }
-    if ((*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arg) + 0x28) & 0x3FF) == 0) {
+    if ((arg->m_uiRefCount & 0x3FF) == 0) {
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x64) = BSUntypedPointerHandle_21_5_hNull;
         return;
     }
@@ -4728,7 +4727,6 @@ class TESCameraState;
 struct IdleInputEvent;
 
 
-
 // src: RTTI; reference count is inferred from intrusive release
 struct BSIntrusiveRefCounted
 {
@@ -4816,8 +4814,6 @@ private:
             items[i].~T();
     }
 };
-
-
 
 
 // src: PC_PDB_2019 member type; handle value is inferred from its representation

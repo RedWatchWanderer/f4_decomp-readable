@@ -976,7 +976,7 @@
 },
 {
 "address":"0x1401d11f0",
-"symbol":"?NiFrustumPlanes_ctor@ns_NiFrustumPlanes_ctor@@YA_K_K@Z",
+"symbol":"?NiFrustumPlanes_ctor@ns_NiFrustumPlanes_ctor@@YA_KPEAVNiFrustumPlanes@@@Z",
 "size":81
 },
 {
@@ -12764,7 +12764,7 @@
 },
 {
 "address":"0x1401e11e0",
-"symbol":"?MiscStatManager__SetVal@ns_MiscStatManager_SetVal@@YAHPEAXH@Z",
+"symbol":"?MiscStatManager__SetVal@ns_MiscStatManager_SetVal@@YAHPEBVBSFixedString@@H@Z",
 "size":115
 },
 {
@@ -76599,7 +76599,7 @@
 },
 {
 "address":"0x14074b440",
-"symbol":"?BSNavmeshCoverEdge_QContinuous_uint@ns_BSNavmeshCoverEdge_QContinuous_uint@@YAI_K0@Z",
+"symbol":"?BSNavmeshCoverEdge_QContinuous_uint@ns_BSNavmeshCoverEdge_QContinuous_uint@@YAIPEBVBSNavmeshCoverEdge@@_K@Z",
 "size":19
 },
 {
@@ -122986,7 +122986,7 @@
 },
 {
 "address":"0x140290990",
-"symbol":"?TESRegionDataWeather_ctor_TESRegionData@ns_TESRegionDataWeather_ctor_TESRegionData@@YA_K_K0@Z",
+"symbol":"?TESRegionDataWeather_ctor_TESRegionData@ns_TESRegionDataWeather_ctor_TESRegionData@@YA_K_KPEBVTESRegionData@@@Z",
 "size":108
 },
 {
@@ -159194,7 +159194,7 @@
 },
 {
 "address":"0x14056b870",
-"symbol":"?BGSBaseAlias_ctor_BGSLocAlias@ns_BGSBaseAlias_ctor_BGSLocAlias@@YA_K_K@Z",
+"symbol":"?BGSBaseAlias_ctor_BGSLocAlias@ns_BGSBaseAlias_ctor_BGSLocAlias@@YA_KPEAVBGSBaseAlias@@@Z",
 "size":59
 },
 {
@@ -165069,12 +165069,12 @@
 },
 {
 "address":"0x1405772b0",
-"symbol":"?QuestTargetArray_ctor@ns_QuestTargetArray_ctor@@YA_K_K@Z",
+"symbol":"?QuestTargetArray_ctor@ns_QuestTargetArray_ctor@@YA_KPEAVQuestTargetArray@@@Z",
 "size":50
 },
 {
 "address":"0x1405772f0",
-"symbol":"?QuestTargetArray_CheckRepath@ns_QuestTargetArray_CheckRepath@@YAE_K@Z",
+"symbol":"?QuestTargetArray_CheckRepath@ns_QuestTargetArray_CheckRepath@@YAEPEAVQuestTargetArray@@@Z",
 "size":58
 },
 {
@@ -194207,7 +194207,7 @@
 },
 {
 "address":"0x1405bb1b0",
-"symbol":"?TESNPC_GetTextForParsedSubTag@ns_TESNPC_GetTextForParsedSubTag@@YA_K_K0@Z",
+"symbol":"?TESNPC_GetTextForParsedSubTag@ns_TESNPC_GetTextForParsedSubTag@@YA_K_KPEBVBSFixedString@@@Z",
 "size":344
 },
 {
@@ -220402,7 +220402,7 @@
 },
 {
 "address":"0x140620cb0",
-"symbol":"?TESTopicInfo_CreateGroupData@ns_TESTopicInfo_CreateGroupData@@YAX_KPEAUFORM@@PEAUFORM_GROUP@1@@Z",
+"symbol":"?TESTopicInfo_CreateGroupData@ns_TESTopicInfo_CreateGroupData@@YAXPEAVTESTopicInfo@@PEAUFORM@@PEAUFORM_GROUP@1@@Z",
 "size":180
 },
 {

@@ -32,6 +32,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/LOADED_REF_DATA.h"
+#include "types/bhkAutoWorldMark.h"
 
 // @f4 0x140056dc0
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
@@ -1184,10 +1185,10 @@ uint64_t hknpBSWorld_markForRead(uint64_t);
 
 extern __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
 
-uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(uint64_t self, uint64_t apWorld, uint64_t aeMark)
+uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(bhkAutoWorldMark* self, uint64_t apWorld, uint64_t aeMark)
 {
-    *reinterpret_cast<uint64_t*>(self) = apWorld;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = static_cast<uint32_t>(aeMark);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = apWorld;
+    self->eMark = static_cast<uint32_t>(aeMark);
     const uint8_t value411 = bhkAutoWorldMark_UseEmptyMarks;
     if (!(value411 != 0)) {
         if (!(apWorld == 0)) {
@@ -1198,10 +1199,10 @@ uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(uint64_t self, uint64_t apWorld, uint
             }
         }
     } else {
-        *reinterpret_cast<uint64_t*>(self) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0x8) = 2;
+        self->pWorld = 0;
+        self->eMark = 2;
     }
-    return self;
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_bhkAutoWorldMark_ctor_hknpBSWorld
 

@@ -1051,9 +1051,9 @@ extern "C" void PipboyMapData_PopulateDoors(void* self, void* arg);
 extern "C" void* PipboyMapData_LocalMarkerKeySC;
 extern "C" void* PipboyMapData_DoorMarkersKeySC;
 
-extern "C" int32_t PipboyMapData_ProcessEvent_BGSActorCellEvent(void* self, void* arg)
+extern "C" int32_t PipboyMapData_ProcessEvent_BGSActorCellEvent(void* self, const BGSActorCellEvent* arg)
 {
-    if (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(arg) + 8) == 0) {
+    if (arg->eType == 0) {
         void* a = PipboyObject_GetMember_PipboyObject(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x40), &PipboyMapData_LocalMarkerKeySC);
         void* b = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(a, &PipboyMapData_DoorMarkersKeySC);
         PipboyMapData_PopulateDoors(reinterpret_cast<uint8_t*>(self) - 0xA8, b);

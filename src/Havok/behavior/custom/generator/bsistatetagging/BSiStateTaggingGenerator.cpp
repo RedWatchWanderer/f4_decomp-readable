@@ -16,6 +16,7 @@
 #include "shared/hkbEventBase.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkbStateListener.h"
+#include "types/BSiStateTaggingStateListener.h"
 
 // @f4 0x14171c540
 namespace ns_BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -487,14 +488,14 @@ public:
 
 extern uint64_t IiStateTaggingListenerSingleton_pInstance;
 
-void BSiStateTaggingStateListener_onEnterImplementation(uint64_t self, uint64_t arContext, uint64_t arStateMachine)
+void BSiStateTaggingStateListener_onEnterImplementation(BSiStateTaggingStateListener* self, uint64_t arContext, uint64_t arStateMachine)
 {
     const uint64_t value1 = IiStateTaggingListenerSingleton_pInstance;
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x14);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t value2 = self->m_iPriority;
+    const uint32_t value4 = self->m_iStateToSetAs;
     reinterpret_cast<DispatchInterface_22*>(value1)->Invoke(arContext, arStateMachine, value4, value2);
     return;
 }
@@ -511,14 +512,14 @@ public:
 
 extern uint64_t IiStateTaggingListenerSingleton_pInstance;
 
-void BSiStateTaggingStateListener_onExitImplementation(uint64_t self, uint64_t arContext, uint64_t arStateMachine)
+void BSiStateTaggingStateListener_onExitImplementation(BSiStateTaggingStateListener* self, uint64_t arContext, uint64_t arStateMachine)
 {
     const uint64_t value1 = IiStateTaggingListenerSingleton_pInstance;
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x14);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t value2 = self->m_iPriority;
+    const uint32_t value4 = self->m_iStateToSetAs;
     reinterpret_cast<DispatchInterface_22*>(value1)->Invoke(arContext, arStateMachine, value4, value2);
     return;
 }
@@ -809,11 +810,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -837,11 +834,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -865,11 +858,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -893,11 +882,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -921,11 +906,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -949,11 +930,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -977,11 +954,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1008,11 +981,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1323,7 +1292,6 @@ namespace ns_hkbGenerator_accessSyncInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
-
 
 
 class hkbGeneratorSyncInfo
@@ -1724,7 +1692,6 @@ void hkbNode::setInternalStateUser(const hkbContext& context, const hkReferenced
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
 
 
 class hkArrayUtil

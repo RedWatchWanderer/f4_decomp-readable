@@ -1859,8 +1859,6 @@ namespace ns_Workshop_SetIsWorkshopItem {
 // write it below, then check with `python3 f4check.py starter.cpp --pack .`
 
 
-
-
 extern BGSKeyword* Workshop_WorkshopItemKeyword_pForm;
 
 namespace Workshop
@@ -2187,7 +2185,6 @@ namespace ns_Workshop_IsRecalculateResourcesQueued {
 // src: reasoned
 
 
-
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* a_lock) throw();
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* a_lock) throw();
 
@@ -2265,7 +2262,6 @@ bool MatchesStoredReferenceHandle(TESObjectREFR* reference)
 
 // @f4 0x1401f6170
 namespace ns_Workshop_CalculatePowerRating {
-
 
 
 // Reference-counted list of extras attached to a reference.  src: PDB 1.10.155
@@ -2505,7 +2501,6 @@ class BSPointerHandle
 public:
     Handle kHandle;
 };
-
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer)
@@ -3050,7 +3045,7 @@ extern "C" void Workshop_ExtraData_AddDeletedItem_TESObjectREFR(void* self, TESO
     if (p != nullptr) {
         p = TESObjectREFR_GetOriginalObjectReference(obj);
     } else {
-        p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xE0);
+        p = obj->data.pObjectReference;
     }
     uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x14);
     Workshop_ExtraData_AddDeletedItem_uint(self, value, 1);
@@ -3259,7 +3254,6 @@ public:
 };
 
 
-
 template <class T, class BlockAllocator>
 class BSTArray : protected BlockAllocator, public BSTArrayBase
 {
@@ -3358,7 +3352,6 @@ struct Unknown_Functor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
 
 
 // The end marker of an empty scatter table.
@@ -3926,7 +3919,6 @@ namespace ns_Workshop_WorkshopMenuNode_CheckForValidChildren {
 inline ENUM_FORM_ID GetFormTypeOf(const TESForm* apForm) { return static_cast<ENUM_FORM_ID>(apForm->cFormType); }
 
 
-
 // A form list: only its forms (PC_PDB_2019 layout: ArrayOfForms at 0x20, its size at 0x30).
 class BGSListForm : public TESForm
 {
@@ -4161,7 +4153,6 @@ enum { MAX_PATH_LENGTH = 260 };
 
 extern "C" __declspec(dllimport) errno_t __cdecl strncpy_s(char* apDest, size_t auiDestSize, const char* apSrc, size_t auiCount);
 extern "C" __declspec(dllimport) errno_t __cdecl strcat_s(char* apDest, size_t auiDestSize, const char* apSrc);
-
 
 
 namespace Workshop {
@@ -5511,7 +5502,7 @@ namespace ns_SplineUtils_GetEndPointsForSpline {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void ExtraDataList_ForEachPowerLink_lambda_f072903c(void* self, void* args);
 
-extern "C" void SplineUtils_GetEndPointsForSpline(void* self, uint32_t* out1, unsigned int& out2, uint32_t* out3, uint64_t arLinkType1)
+extern "C" void SplineUtils_GetEndPointsForSpline(const TESObjectREFR* self, uint32_t* out1, unsigned int& out2, uint32_t* out3, uint64_t arLinkType1)
 {
     uint32_t value = BSUntypedPointerHandle_21_5_hNull;
     uint64_t args[4];
@@ -5521,7 +5512,7 @@ extern "C" void SplineUtils_GetEndPointsForSpline(void* self, uint32_t* out1, un
     args[2] = reinterpret_cast<uint64_t>(out3);
     *out1 = BSUntypedPointerHandle_21_5_hNull;
     args[3] = arLinkType1;
-    void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x100);
+    void* target = self->spExtraList.pPtr;
     ExtraDataList_ForEachPowerLink_lambda_f072903c(target, args);
 }
 }   // namespace ns_SplineUtils_GetEndPointsForSpline
@@ -9105,7 +9096,6 @@ namespace BGSInventoryListEvent
 }
 
 
-
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
     public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
@@ -10270,7 +10260,6 @@ namespace ns_Workshop_StartWorkshop {
 // workbench handle, makes sure the workbench carries its workshop extra data, then notifies the workshop systems.
 
 
-
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock); // lock for read
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock); // unlock read
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // lock for write
@@ -10303,7 +10292,6 @@ public:
 private:
     BSReadWriteLock* m_lock;
 };
-
 
 
 bool BaseExtraList_HasExtra(BaseExtraList* list, uint8_t type);
@@ -10704,7 +10692,6 @@ void UpdatePlacementItemTransl(NiPoint3 const& arTransl, ContextData const& arCo
 }
 
 
-
 struct TESObjectREFR : TESForm
 {
     BSHandleRefObject handleRef;  // 0x20
@@ -11035,7 +11022,6 @@ struct WorkshopMenuNode {
 struct BSPointerHandleSmartPointer {
     TESObjectREFR* m_pObject;
 };
-
 
 
 extern "C" WorkshopMenuNode Workshop_WireNode;  // Workshop::WireNode

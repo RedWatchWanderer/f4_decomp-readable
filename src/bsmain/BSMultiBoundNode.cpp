@@ -28,6 +28,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/BSMultiBound.h"
+#include "types/BSMultiBoundNode.h"
 
 // @f4 0x141cd84e0
 namespace ns_BSMultiBoundNode_CopyMembers {
@@ -72,10 +73,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t BSMultiBoundNode_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arCloneData)
+uint32_t BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, uint64_t arCloneData)
 {
     BSNiNode_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x140);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x140);
     const uint64_t callResult421 = reinterpret_cast<DispatchInterface141cd84e0_2a*>(value291)->Invoke(arCloneData);
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(pDest + 0x140);
     if (!(value481 == callResult421)) {
@@ -91,7 +92,7 @@ uint32_t BSMultiBoundNode_CopyMembers(uint64_t self, uint64_t pDest, uint64_t ar
             }
         }
     }
-    const uint32_t value931 = *reinterpret_cast<const uint32_t*>(self + 0x148);
+    const uint32_t value931 = self->CullingMode;
     *reinterpret_cast<uint32_t*>(pDest + 0x148) = value931;
     return value931;
 }
@@ -203,7 +204,6 @@ class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class NiStream;
-
 
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are

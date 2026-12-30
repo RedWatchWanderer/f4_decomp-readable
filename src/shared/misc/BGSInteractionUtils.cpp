@@ -140,13 +140,13 @@ namespace ns_InteractionUtils_InteractionData_ctor {
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t InteractionUtils_InteractionData_ctor(uint64_t self, uint64_t arIdleToPlayC, uint64_t arDynamicAnimationFilenameC, uint64_t arIdentifierC)
+uint64_t InteractionUtils_InteractionData_ctor(uint64_t self, uint64_t arIdleToPlayC, uint64_t arDynamicAnimationFilenameC, const SubgraphIdentifier* arIdentifierC)
 {
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
     BSTArrayBase_ctor((self + 0x18));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arIdentifierC);
+    const uint64_t value5 = arIdentifierC->ulIdentifier;
     *reinterpret_cast<uint64_t*>(self + 0x20) = value5;
     BSFixedString_ctor_2(self + 0x28, arDynamicAnimationFilenameC);
     *reinterpret_cast<uint64_t*>(self + 0x30) = arIdleToPlayC;
@@ -6087,7 +6087,6 @@ protected:
     hkUint16 m_size;
     hkUint16 m_offset;
 };
-
 
 
 class __declspec(align(16)) hknpConvexShape : public hknpShape

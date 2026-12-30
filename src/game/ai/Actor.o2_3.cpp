@@ -46,6 +46,7 @@
 #include "types/MovementMessageActorCollision.h"
 #include "types/CombatAnimationEvent.h"
 #include "types/BGSKeyword.h"
+#include "ActorPackage.h"
 
 // @f4 0x140dde260
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -4195,7 +4196,6 @@ namespace ns_BSTScatterTableEntry_ctor_BSResponse {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 
-
 struct Target {
     BSFixedString str;
     RefCounted* ptr;
@@ -8189,7 +8189,6 @@ class BSPointerHandle : public Handle {
 class Actor;
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the null handle
-
 
 
 // src: modding community (NiPointer<T>)
@@ -13925,21 +13924,19 @@ uint32_t ActorState::ActorState_GetAllowedToFly() const
 
 // @f4 0x140dea910
 namespace ns_ActorPackage_GetAllowsSwim {
-class ActorPackage;
 // src: reasoned name (a flag test: bit 18 of the uint32_t at offset 0x24; its real name is not known yet).
-uint8_t ActorPackage_GetAllowsSwim(const void* object)
+uint8_t ActorPackage_GetAllowsSwim(const ActorPackage* object)
 {
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x24) & 0x40000) != 0;
+    return (object->iModifiedPackageFlag & 0x40000) != 0;
 }
 }   // namespace ns_ActorPackage_GetAllowsSwim
 
 // @f4 0x140dea920
 namespace ns_ActorPackage_GetAlwaysSneak {
-class ActorPackage;
 // src: reasoned name (a flag test: bit 17 of the uint32_t at offset 0x24; its real name is not known yet).
-uint8_t ActorPackage_GetAlwaysSneak(const void* object)
+uint8_t ActorPackage_GetAlwaysSneak(const ActorPackage* object)
 {
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x24) & 0x20000) != 0;
+    return (object->iModifiedPackageFlag & 0x20000) != 0;
 }
 }   // namespace ns_ActorPackage_GetAlwaysSneak
 

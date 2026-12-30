@@ -447,7 +447,6 @@ extern "C" void PackageList_Copy(PackageList* self, PackageList* node)
 
 // @f4 0x140725ce0
 namespace ns_PackageList_GetIsValidPackage {
-class TESPackage;
 class BSString;
 
 // A form's virtual functions up to slot 58 (vtable offset 0x1D0), which gives its editor id.
@@ -574,7 +573,7 @@ bool PackageList_GetIsValidPackage(TESPackage* package, BSString* message, TESFo
         const uint32_t formID = PackageCheckFormID(package);
         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(message, "Combat override package '%s' (%08X) is invalid",
                       reinterpret_cast<PackageCheckFormVirtuals58*>(package)->GetFormEditorID(), formID);
-    } else if (*reinterpret_cast<void**>(reinterpret_cast<char*>(package) + 0x70)) {
+    } else if (package->pOwnerQuest) {
         const uint32_t formID = PackageCheckFormID(package);
         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(message, "Quest owned package '%s' (%08X) is invalid",
                       reinterpret_cast<PackageCheckFormVirtuals58*>(package)->GetFormEditorID(), formID);

@@ -2801,9 +2801,9 @@ extern "C" void* bhkNPCollisionObject_Getbhk_hknpBSWorld(void* self, void* key);
 extern "C" void NavMeshObstacleManager_AddObstacleToUpdateList(void* self, void* ptr);
 extern "C" void NavMeshObstacleManager_RemoveObstacleFromUpdateList(void* self, void* ptr);
 
-extern "C" void NavMeshObstacleManager_onBodyDeactivatedEvent(NavMeshObstacleManager* self, void* a, uint8_t* b)
+extern "C" void NavMeshObstacleManager_onBodyDeactivatedEvent(NavMeshObstacleManager* self, const hknpEventHandlerInput* a, uint8_t* b)
 {
-    void* result = bhkNPCollisionObject_Getbhk_hknpBSWorld(*static_cast<void**>(a), b + 8);
+    void* result = bhkNPCollisionObject_Getbhk_hknpBSWorld(a->m_world, b + 8);
     if (result != nullptr) {
         if (b[0xc] != 0) {
             NavMeshObstacleManager_AddObstacleToUpdateList(self, result);
@@ -3677,7 +3677,6 @@ public:
 };
 
 
-
 // An obstacle on the navmeshes; only the fields up to the bounds.  src: PC_PDB_2019 BSNavmeshObstacleData
 class BSNavmeshObstacleData : public NiRefObject {
 public:
@@ -4027,7 +4026,6 @@ public:
     Unknown_ScrapAllocator allocator;
     BSTArrayBase base;
 };
-
 
 
 // An obstacle on the navmeshes.  src: PC_PDB_2019 BSNavmeshObstacleData

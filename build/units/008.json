@@ -4108,7 +4108,7 @@
 "functions":[
 {
 "address":"0x1429765f0",
-"symbol":"?BSLines_CopyMembers@ns_BSLines_CopyMembers@@YAI_K0@Z",
+"symbol":"?BSLines_CopyMembers@ns_BSLines_CopyMembers@@YAIPEAVBSLines@@0@Z",
 "size":131
 },
 {
@@ -14426,12 +14426,12 @@
 },
 {
 "address":"0x141bb2520",
-"symbol":"?NiBound_LoadBinary@ns_NiBound_LoadBinary@@YA_K_K0@Z",
+"symbol":"?NiBound_LoadBinary@ns_NiBound_LoadBinary@@YA_K_KPEAVNiStream@@@Z",
 "size":62
 },
 {
 "address":"0x141bb2570",
-"symbol":"?NiBound_SaveBinary@ns_NiBound_SaveBinary@@YA_K_K0@Z",
+"symbol":"?NiBound_SaveBinary@ns_NiBound_SaveBinary@@YA_K_KPEAVNiStream@@@Z",
 "size":62
 }
 ],
@@ -29600,7 +29600,7 @@
 "functions":[
 {
 "address":"0x141bb6a10",
-"symbol":"?NiParticles_CopyMembers@ns_NiParticles_CopyMembers@@YAX_K0@Z",
+"symbol":"?NiParticles_CopyMembers@ns_NiParticles_CopyMembers@@YAXPEAVNiParticles@@0@Z",
 "size":159
 },
 {

@@ -1013,15 +1013,15 @@ uint64_t BSFixedString_ctor_char(uint64_t, uint32_t);
 
 extern unsigned char BGSBaseAlias_vftable[];
 
-uint64_t BGSBaseAlias_ctor_BGSLocAlias(uint64_t self)
+uint64_t BGSBaseAlias_ctor_BGSLocAlias(BGSBaseAlias* self)
 {
-    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSBaseAlias_vftable);
-    BSFixedString_ctor_char((self + 8), 0);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = 0xffffffffu;
-    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = 0;
-    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(0);
-    return self;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = reinterpret_cast<uintptr_t>(BGSBaseAlias_vftable);
+    BSFixedString_ctor_char((reinterpret_cast<uint64_t>(self) + 8), 0);
+    self->uiAliasID = 0xffffffffu;
+    self->pOwningQuest = 0;
+    self->uiFlags = 0;
+    self->eFillType = static_cast<uint16_t>(0);
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BGSBaseAlias_ctor_BGSLocAlias
 

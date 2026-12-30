@@ -238,13 +238,12 @@ bool BSSoundHandle::IsEnvelopeLoop()
 // @f4 0x141ac8310
 namespace ns_BSSoundHandle_SetSoundCategory {
 class BSISoundCategory;
-class BSSoundHandle;
 extern "C" void* BSAudioManager_QInstance(void* self);
 extern "C" void BSAudioManager_SetSoundCategory(void* a, uint32_t b, void* c, uint16_t d);
 
 extern "C" void BSSoundHandle_SetSoundCategory(BSSoundHandle* self, void* apCategory, uint16_t ausTransitionOver)
 {
-    uint32_t id = *reinterpret_cast<uint32_t*>(self);
+    uint32_t id = self->iSoundID;
     if (id == 0xFFFFFFFFU || apCategory == nullptr) {
         return;
     }

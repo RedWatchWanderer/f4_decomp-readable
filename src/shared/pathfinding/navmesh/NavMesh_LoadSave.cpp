@@ -24,6 +24,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESObjectCELL.h"
 #include "types/FORM.h"
+#include "types/BSNavmeshCoverEdge.h"
 
 // @f4 0x140749cb0
 // src: RTTI .?AVNavMesh@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
@@ -185,7 +186,6 @@ bool NavMesh_SavesBefore_FORM(const NavMesh*)
 // @f4 0x140749ea0
 namespace ns_NavMesh_CreateGroupData {
 struct Context;
-
 
 
 struct FORM_GROUP
@@ -1135,10 +1135,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSTArray_ushort()
 namespace ns_BSNavmeshCoverEdge_QContinuous_uint {
 extern unsigned char BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[];
 
-uint32_t BSNavmeshCoverEdge_QContinuous_uint(uint64_t self, uint64_t auiDirection)
+uint32_t BSNavmeshCoverEdge_QContinuous_uint(const BSNavmeshCoverEdge* self, uint64_t auiDirection)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) + ((static_cast<uint64_t>(static_cast<uint32_t>(auiDirection)) + static_cast<uint64_t>(static_cast<uint32_t>(auiDirection))) * 8));
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x4);
+    const uint32_t value2 = self->uiData;
     return (value1 & value2);
 }
 }   // namespace ns_BSNavmeshCoverEdge_QContinuous_uint

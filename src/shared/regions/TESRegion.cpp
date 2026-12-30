@@ -1226,14 +1226,13 @@ void* TESRegion::TESRegion_SelectWeather()
 
 // @f4 0x14028b850
 namespace ns_TESRegion_UsesWeather {
-class TESRegion;
 class TESWeather;
 extern "C" void* TESRegionDataList_Find(void* self, uint32_t type);
 extern "C" bool TESWeatherList_UsesWeather(void* self, void* arg);
 
-extern "C" bool TESRegion_UsesWeather(void* self, void* arg)
+extern "C" bool TESRegion_UsesWeather(const TESRegion* self, void* arg)
 {
-    void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20);
+    void* obj = self->pDataList;
     if (obj != nullptr) {
         void* result = TESRegionDataList_Find(obj, 3);
         if (result != nullptr) {

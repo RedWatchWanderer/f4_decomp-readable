@@ -2019,13 +2019,13 @@ void BSCullingProcess_AppendNonAccum(BSCullingProcess*)
 
 // @f4 0x141cce570
 namespace ns_BSCullingProcess_PushCullMode {
-uint32_t BSCullingProcess_PushCullMode(uint64_t self, uint64_t aeType)
+uint32_t BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x184);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x158);
-    *reinterpret_cast<uint32_t*>(self + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
-    *reinterpret_cast<uint32_t*>(self + 0x184) = (*reinterpret_cast<const uint32_t*>(self + 0x184) + 1);
-    *reinterpret_cast<uint32_t*>(self + 0x158) = static_cast<uint32_t>(aeType);
+    const uint32_t value1 = self->iCTStackIndex;
+    const uint32_t value2 = self->kCullMode;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
+    self->iCTStackIndex = (self->iCTStackIndex + 1);
+    self->kCullMode = static_cast<uint32_t>(aeType);
     return value2;
 }
 }   // namespace ns_BSCullingProcess_PushCullMode
@@ -2175,7 +2175,6 @@ public:
 	virtual void V43();
 	virtual void WithinFrustum(void*, BSCullingProcess*);
 };
-
 
 
 void BSCullingProcess_TestBaseVisibility_BSMultiBound(BSCullingProcess* apThis, BSMultiBound& apArg1)
