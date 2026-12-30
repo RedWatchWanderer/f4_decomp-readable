@@ -220,7 +220,6 @@ void MagicCaster::Update(float afDelta) {
 }   // namespace ns_MagicCaster_Update
 
 // @f4 0x140c65ca0
-namespace ns_MagicCaster_ExplodeHitBody {
 // Applies a hit impulse to the rigid body struck at a Havok contact point, pushing it away
 // from a centre point with a strength derived from the attacker's settings.
 
@@ -336,7 +335,6 @@ void MagicCaster_ExplodeHitBody(void* self, ContactPoint* contact, void* space, 
         }
     }
 }
-}   // namespace ns_MagicCaster_ExplodeHitBody
 
 // @f4 0x140c65f00
 namespace ns_MagicCaster_CheckWillKill {

@@ -52,7 +52,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x140c52310
-namespace ns_ActorMagicCaster_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -66,10 +65,8 @@ PairB220* ActorMagicCaster_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_ActorMagicCaster_lambda_3763db3e_ctor
 
 // @f4 0x140c52330
-namespace ns_ActorMagicCaster_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -92,17 +89,14 @@ bool HolderStub::ActorMagicCaster_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_ActorMagicCaster_lambda_3763db3e_operator_call
 
 // @f4 0x140c52370
-namespace ns_ActorMagicCaster_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ActorMagicCaster_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ActorMagicCaster_lambda_3917b636_ctor
 
 // @f4 0x140c52380
 namespace ns_ActorMagicCaster_lambda_3917b636_operator_call {
@@ -2104,7 +2098,6 @@ void ActorMagicCaster::SetSkipCheckCast() {
 }   // namespace ns_ActorMagicCaster_SetSkipCheckCast
 
 // @f4 0x140c54020
-namespace ns_ActorMagicCaster_GetReleaseAction {
 // One row of the id table: a 16-byte record whose first word is the id.
 // src: reasoned name
 struct IdTableEntry {
@@ -2134,7 +2127,6 @@ void* GetIndexedValue(TableHolder* self)
 
     return NULL;
 }
-}   // namespace ns_ActorMagicCaster_GetReleaseAction
 
 // @f4 0x140c54070
 namespace ns_ActorMagicCaster_GetReleaseEvent {
@@ -2640,7 +2632,6 @@ void* ActorMagicCaster_LoadReticuleController(char* rcx)
 }   // namespace ns_ActorMagicCaster_LoadReticuleController
 
 // @f4 0x140c54400
-namespace ns_ActorMagicCaster_ReAddLight {
 void ShadowSceneNode_AddLight_BSLight(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -2651,7 +2642,6 @@ void ActorMagicCaster_ReAddLight(char* self, char* arShadowSceneNode)
         ShadowSceneNode_AddLight_BSLight(arShadowSceneNode, value1);
     }
 }
-}   // namespace ns_ActorMagicCaster_ReAddLight
 
 // @f4 0x140c54420
 namespace ns_ActorMagicCaster_PrepareSound {
@@ -3258,7 +3248,6 @@ void ApplyResultToBlocks(MethodOwner* pThis, TargetBlock* pA, TargetBlock* pB)
 }   // namespace ns_ActorMagicCaster_PostChangeAnimationManager
 
 // @f4 0x140c54850
-namespace ns_ActorMagicCaster_InitializeAnimationGraphVariables {
 uint64_t BShkbAnimationGraph_SetVariableImpl_bool(uint64_t, uint64_t, bool);
 
 extern unsigned char FixedStrings_strRightGraphName[];
@@ -3277,7 +3266,6 @@ uint8_t ActorMagicCaster_InitializeAnimationGraphVariables(uint64_t self, uint64
     BShkbAnimationGraph_SetVariableImpl_bool(value5, reinterpret_cast<uintptr_t>(FixedStrings_strLeftGraphName), value4 == 0);
     return 1;
 }
-}   // namespace ns_ActorMagicCaster_InitializeAnimationGraphVariables
 
 // @f4 0x140c548b0
 extern const unsigned char BSAnimationGraphChannel_vftable[];
@@ -4688,7 +4676,6 @@ MagicItemDataCollector::~MagicItemDataCollector()
 }   // namespace ns_MagicItemDataCollector_dtor
 
 // @f4 0x140c55da0
-namespace ns_RefAttachTechniqueInput_dtor {
 // src: reasoned name. A part embedded at +0x40 that is handled first.
 class EmbeddedPart330 {
 public:
@@ -4711,7 +4698,6 @@ void PartOwner330::RefAttachTechniqueInput_dtor()
     part.BSFixedString_dtor();
     BSAttachTechniques_AttachTechniqueInput_dtor();
 }
-}   // namespace ns_RefAttachTechniqueInput_dtor
 
 // @f4 0x140c55dc0
 namespace ns_ReticuleController_dtor {
@@ -5203,7 +5189,6 @@ uint32_t BSTArray_AddUninitialized_MagicSystem(SmallArray* self)
 }   // namespace ns_BSTArray_AddUninitialized_MagicSystem
 
 // @f4 0x140c56370
-namespace ns_ReticuleController_CheckUpdate {
 struct TimedInlineWordArray {
   uint32_t capacityFlags;
   union Storage {
@@ -5226,10 +5211,8 @@ bool AcceptTimedFirstKey(TimedInlineWordArray *object, uint32_t key) {
   }
   return false;
 }
-}   // namespace ns_ReticuleController_CheckUpdate
 
 // @f4 0x140c563c0
-namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Clear {
 // BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
 
@@ -5262,7 +5245,6 @@ void SmallArray_140c563c0::BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapA
         base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Clear
 
 // @f4 0x140c56410
 namespace ns_BSTArray_DestructItems_MagicSystem {
@@ -5729,7 +5711,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }
 
 // @f4 0x142a94500
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActorMagicCaster {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -5742,7 +5723,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActorMagicCaster
 
 // @f4 0x142a94550
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicCaster {
@@ -5847,7 +5827,6 @@ void init_DEG_1_ActorMagicCaster()
 }   // namespace ns_init_DEG_1_ActorMagicCaster
 
 // @f4 0x142a94600
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMagicCaster {
 extern unsigned char EmptyIdentifierSC_ActorMagicCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5855,7 +5834,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorMagicCaster()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorMagicCaster, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMagicCaster
 
 // @f4 0x142a94610
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorMagicCaster {
