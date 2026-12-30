@@ -11346,7 +11346,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() : uiType(0), pValue(0) { *reinterpret_cast<unsigned int*>(&uiType) = 0; }
+        Variable() : uiType(0), pValue(0) { *&uiType = 0; }
         Variable(const Variable& arRhs) : uiType(0), pValue(0)
         {
             *reinterpret_cast<unsigned int*>(&uiType) = 0;
@@ -12428,8 +12428,8 @@ extern __declspec(noalias) void BSTScatterTableBase_ForEachImpl_AttachedScript_P
 void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(const BSTCommonStaticMessageQueue<SuspendedStack, 128>* apQueue, PreSaveFunctor* apFunctor)
 {
     const SuspendedStack* pBase = reinterpret_cast<const SuspendedStack*>(apQueue->QueueBuffer);
-    unsigned int uiHead = *reinterpret_cast<const unsigned int*>(apQueue->QueueBuffer);
-    unsigned int uiTail = *reinterpret_cast<const unsigned int*>(apQueue->QueueBuffer + 4);
+    unsigned int uiHead = *apQueue->QueueBuffer;
+    unsigned int uiTail = *(apQueue->QueueBuffer + 4);
     for (unsigned int i = uiHead; i != uiTail; i = (i + 1) & 127)
     {
         if (pBase[i].pFuncCallQuery.GetPtr())

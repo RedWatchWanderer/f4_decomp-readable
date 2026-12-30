@@ -691,7 +691,7 @@ public:
         do {
             previous = observed;
             next = previous + 0x1000;
-            observed = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), next, previous);
+            observed = _InterlockedCompareExchange(&uiFlags, next, previous);
         } while (observed != previous);
         return next >> 12;
     }
@@ -702,7 +702,7 @@ public:
         do {
             previous = observed;
             next = previous - 0x1000;
-            observed = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), next, previous);
+            observed = _InterlockedCompareExchange(&uiFlags, next, previous);
         } while (observed != previous);
         return next >> 12;
     }

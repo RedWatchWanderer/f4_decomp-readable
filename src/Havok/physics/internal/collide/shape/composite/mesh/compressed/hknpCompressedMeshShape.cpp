@@ -11203,7 +11203,7 @@ public:
     void fastBlockFree(void* p, int numBytes) {
         int rounded = (numBytes + 0xf) & ~0xf;
         if (numBytes <= m_slabSize &&
-            static_cast<char*>(p) + rounded == static_cast<char*>(m_cur) &&
+            static_cast<char*>(p) + rounded == m_cur &&
             m_firstNonLifoEnd != p) {
             m_cur = p;
         } else {
@@ -21094,7 +21094,7 @@ uint32_t hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScal
 
     v2 = _mm_max_ps(g_vectorfConstants_2_m128_f32_0, *(__m128 *)(*(int64_t *)(self + 0xe0) + 0x10));
     s48 = _mm_mul_ps(v2, v2);
-    hkAabbUtil_calcAabb_hkTransformf(*(uint8_t **)(*(int64_t *)(self + 0xd8) + 0x20),(uint8_t *)node,s28);
+    hkAabbUtil_calcAabb_hkTransformf(*(uint8_t **)(*(int64_t *)(self + 0xd8) + 0x20),node,s28);
     calcClosestDistanceSquaredLowerEstimateWithScale = hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale (*(uint8_t **)(self + 0xb0),(uint8_t *)(self + 0x1b0), (uint8_t *)(self + 0x1f0),s28,(uint8_t *)&s48,s38);
     return calcClosestDistanceSquaredLowerEstimateWithScale;
 }
@@ -21922,7 +21922,7 @@ uint32_t hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScal
 
     v2 = _mm_max_ps(g_vectorfConstants_2_m128_f32_0, *(__m128 *)(*(int64_t *)(self + 0xe0) + 0x10));
     s48 = _mm_mul_ps(v2, v2);
-    hkAabbUtil_calcAabb_hkTransformf(*(uint8_t **)(*(int64_t *)(self + 0xd8) + 0x20),(uint8_t *)node,s28);
+    hkAabbUtil_calcAabb_hkTransformf(*(uint8_t **)(*(int64_t *)(self + 0xd8) + 0x20),node,s28);
     calcClosestDistanceSquaredLowerEstimateWithScale = hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale (*(uint8_t **)(self + 0xb0),(uint8_t *)(self + 0x1b0), (uint8_t *)(self + 0x1f0),s28,(uint8_t *)&s48,s38);
     return calcClosestDistanceSquaredLowerEstimateWithScale;
 }
@@ -52812,7 +52812,7 @@ void* hkcdSimdTree_dtor(hkcdSimdTree* apArg1)
     apArg1->m_nodes_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)reinterpret_cast<unsigned char*>(&hkContainerHeapAllocator_s_alloc))->unk20(apArg1->m_nodes_m_data, (value & 0x3fffffff) * 0x70);
+        ((Object2*)&hkContainerHeapAllocator_s_alloc)->unk20(apArg1->m_nodes_m_data, (value & 0x3fffffff) * 0x70);
     }
     apArg1->m_nodes_m_data = 0;
     apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
@@ -53697,7 +53697,7 @@ KeyMask* KeyMask_ScalarDeletingDestructor(KeyMask* self, int flags)
     self->m0 = hkBaseObject_vftable;
     if ((flags & 1) != 0)
     {
-        Object3* result2 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(self, 0x20);
     }
     return self;
@@ -54455,7 +54455,7 @@ public:
             {
                 oldValue = m_memSizeAndRefCount;
                 newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
                                                  static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
             if ((newValue & 0xffff) == 0)
             {
@@ -56880,7 +56880,7 @@ HashSlotCopy* hkArrayBase_reserve_Quad(HashTableCopy* table, HashSlotCopy* slot,
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)((LocalHashSlot*)slot), key, (HashTable*)((LocalHashTable*)table), capacity, 0xc);
+        hkArrayUtil_reserve((HashSlot*)(slot), key, (HashTable*)(table), capacity, 0xc);
     }
     else
     {
@@ -59355,7 +59355,7 @@ public:
             {
                 oldValue = m_memSizeAndRefCount;
                 newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
                                                  static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
             if ((newValue & 0xffff) == 0)
             {

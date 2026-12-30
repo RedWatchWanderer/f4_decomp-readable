@@ -2500,7 +2500,7 @@ void VATS::CreateVATSLight()
             value5 = 0;
         }
         Object2* result4 = (Object2*)(ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, value5, 1));
-        if ((void*)spVATSLight != (void*)result4)
+        if (spVATSLight != (void*)result4)
         {
             BSLight* value8 = spVATSLight;
             if (result4 != 0)
@@ -5521,7 +5521,7 @@ int BSTArray_ForEach_lambda_373211b8(Object* apArg1, Object3* apArg2)
         value2 = (uint8_t*)apArg1->m0 + ((unsigned __int64)(unsigned int)apArg1->m10) * 8;
     }
     value6 = (Object2*)value;
-    if ((void*)value != (void*)value2)
+    if (value != value2)
     {
         value3 = apArg1->m10;
         cur = (Object2*)value;
@@ -5534,7 +5534,7 @@ int BSTArray_ForEach_lambda_373211b8(Object* apArg1, Object3* apArg2)
                 goto L_89;
             }
             cur = (Object2*)((uint8_t*)cur + 0x8);
-        } while (((void*)(cur)) != (void*)value2);
+        } while (((void*)(cur)) != value2);
         value6 = cur;
     }
     { ret_p2 = 1; goto exit_p2; }

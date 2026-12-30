@@ -605,7 +605,7 @@ void hkbCpuBehaviorJob::addSpuJob(hkJobQueue& jobQueue, hkbBehaviorGraph::Genera
     const int nextNodeIndex = data.m_nodeIndex + numNodes;
 
     job->m_behaviorGenerateData = &data;
-    job->m_tracksTemplate = const_cast<hkbGeneratorOutput::Tracks*>(data.m_output.m_tracks);
+    job->m_tracksTemplate = data.m_output.m_tracks;
     job->m_intermediateOutputTracksBufferCpu = data.m_outputTracksBuffer;
     job->m_intermediateOutputTracksBufferOffsetCpu = data.m_outputTracksBufferOffset;
     job->m_numIntermediateOutputsCpu = data.m_behaviorGraph.m_numIntermediateOutputs;

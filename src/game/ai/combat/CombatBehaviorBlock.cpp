@@ -1552,7 +1552,7 @@ void* CombatBehaviorTree_CreateContext_CombatBehaviorContextBlock(void* apArg1, 
     if (rbx)
     {
         CombatBehaviorTreeNode_ctor(rbx);
-        *(void**)rbx = (void*)CombatBehaviorTreeCreateContextNode2_vftable_CombatBehaviorContextBlock;
+        *(void**)rbx = CombatBehaviorTreeCreateContextNode2_vftable_CombatBehaviorContextBlock;
         *(void**)((char*)rbx + 0x28) = *(void**)apArg1;
         *(int*)((char*)rbx + 0x30) = *(int*)apArg2;
         return rbx;

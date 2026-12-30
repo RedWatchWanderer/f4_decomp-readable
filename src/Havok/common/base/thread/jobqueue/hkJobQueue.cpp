@@ -1271,7 +1271,7 @@ DynamicData* hkJobQueue_DynamicData_scalar_deleting_dtor(DynamicData* object, ui
         hkQueue_hkJobQueue_JobQueueEntry_dtor(reinterpret_cast<Handle*>(--node));
 
     if ((flags & 1) && object) {
-        ThreadState* state = (ThreadState*)TlsGetValue((*reinterpret_cast<uint32_t*>(&hkMemoryRouter_s_memoryRouter)));
+        ThreadState* state = (ThreadState*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         state->manager->unk10(object, 0x220);
     }
 

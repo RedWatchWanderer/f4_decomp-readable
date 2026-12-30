@@ -5138,7 +5138,7 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(Cls* self)
     void* rbx = self->unk08;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rbx)->refCount) == 0) {
-            BSTScatterTableBase_KillTable_CustomEventTargets(reinterpret_cast<uint8_t*>(rbx) + 0x10, reinterpret_cast<void*>(BSTScatterTableKernel_NoOpFunctor_CustomEventTargets), 1);
+            BSTScatterTableBase_KillTable_CustomEventTargets(reinterpret_cast<uint8_t*>(rbx) + 0x10, BSTScatterTableKernel_NoOpFunctor_CustomEventTargets, 1);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
@@ -5182,7 +5182,7 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_CustomEventTargets(Cls* sel
     CustomEventTargets* rbx = self->ref;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
-            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(reinterpret_cast<uint8_t*>(rbx) + 0x10, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy), true);
+            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(reinterpret_cast<uint8_t*>(rbx) + 0x10, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }

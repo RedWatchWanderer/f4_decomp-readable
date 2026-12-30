@@ -566,7 +566,7 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
     int aggression = (int)self->GetActorValue(*pAggressionInfo);
     if (aggression == -1 || apActor == self)
         return false;
-    Actor* pOwner = (GetActorFlag(self, 26) && !Actor_IsAngryWithPlayer(self)) ? (PlayerCharacter*)pPlayer
+    Actor* pOwner = (GetActorFlag(self, 26) && !Actor_IsAngryWithPlayer(self)) ? pPlayer
                     : GetMoreFlag(self, 16)                          ? (Actor*)GetCommandingActor(self)
                                                                      : 0;
     AIProcess* playerProcess = pPlayer->pCurrentProcess;
@@ -589,7 +589,7 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
     }
     {
         NiPointer<Actor> spowner = GetCommandingActor(apActor);
-        Actor* pTargetOwner = GetActorFlag(apActor, 26) && !Actor_IsAngryWithPlayer(apActor) ? (PlayerCharacter*)pPlayer
+        Actor* pTargetOwner = GetActorFlag(apActor, 26) && !Actor_IsAngryWithPlayer(apActor) ? pPlayer
                                                                                    : (Actor*)spowner;
         if (pTargetOwner)
             return GetShouldAttackActor(self, pTargetOwner, acAttacked);

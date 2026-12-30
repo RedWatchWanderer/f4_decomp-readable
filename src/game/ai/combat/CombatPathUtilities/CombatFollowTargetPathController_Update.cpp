@@ -352,7 +352,7 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
             }
             else
             {
-                IMovementState* state = static_cast<ActorState*>(ptarget);
+                IMovementState* state = ptarget;
                 typedef float (*GetCurSpeedFn)(IMovementState*);
                 float curSpeed = (*reinterpret_cast<GetCurSpeedFn**>(state))[7](state);
                 if (curSpeed < fCombatFollowTargetStationarySpeedThreshold_uValue_str)

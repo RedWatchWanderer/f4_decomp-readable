@@ -1752,7 +1752,7 @@ void *AppendResetPointerPair(void *owner, const PairedPointers &value) {
   uint8_t *record = std_Tree_buy_Buynode0_char_double(owner);
   PairedPointers *pair = reinterpret_cast<PairedPointers *>(record + 0x20);
   *(record + 0x18) = false;
-  *reinterpret_cast<bool *>(record + 0x19) = false;
+  *(record + 0x19) = false;
   new (pair) PairedPointers(value);
   return record;
 }
@@ -3202,7 +3202,7 @@ void*& std_map_operator_index(OrderedMap* map, const uint64_t& key)
     MapNode* node = std_Tree_buy_Buynode0_char_double(map);
     node->color = 0;
     node->sentinel = false;
-    new (&node->entry) MapEntry(newKey, static_cast<void*>(0));
+    new (&node->entry) MapEntry(newKey, 0);
 
     MapNode* inserted;
     std_Tree_Insert_hint_char_double(map, &inserted, hint, node->entry, node);

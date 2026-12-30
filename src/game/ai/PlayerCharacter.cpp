@@ -2483,7 +2483,7 @@ extern "C" bool PlayerCharacter_GetVampireFeed(PlayerCharacter* self)
     uint8_t al = self->b0dfe;
     if ((al & 1) != 0 || (self->b0dfd & 0x80) != 0 || (al & 2) != 0) {
         void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pCurrentProcess) + 0x20);
-        if (p != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x24) == 0x25) {
+        if (p != nullptr && *(reinterpret_cast<uint8_t*>(p) + 0x24) == 0x25) {
             return true;
         }
     }
@@ -2804,7 +2804,7 @@ void PlayerCharacter::InitiateWalkThroughDoor(TESObjectREFR* apArg2)
     unsigned char tmp2[24];
     if (apArg2 != 0)
     {
-        Object* result = (Object*)Actor_QMovementControllerNPC(this);
+        Object* result = Actor_QMovementControllerNPC(this);
         MovementControllerNPC_SetAIDriven(result->m0);
         Actor_StopSprinting(this);
         BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
@@ -2814,7 +2814,7 @@ void PlayerCharacter::InitiateWalkThroughDoor(TESObjectREFR* apArg2)
         BGSOpenCloseForm_SetOpenState(pWalkThroughDoor, 1, 0);
         AIProcess_SetRunOncePackage(pCurrentProcess, 0, this);
         AIProcess_ClearActionHeadTrackTarget(pCurrentProcess, this, 0);
-        Object4* result8 = (Object4*)TESPackage_CreatePackage(6);
+        Object4* result8 = TESPackage_CreatePackage(6);
         result8->m20 |= 6;
         PackageLocation_ctor(tmp);
         PackageLocation_SetLocType(tmp, 0);
@@ -3173,7 +3173,7 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
         if (0 == result)
         {
             TESObjectREFR_DisableInputForPlayer(this, "InitiateCannibalPackage", 0xde5);
-            Object* result3 = (Object*)Actor_QMovementControllerNPC(this);
+            Object* result3 = Actor_QMovementControllerNPC(this);
             MovementControllerNPC_SetAIDriven(result3->m0);
             Actor_StopSprinting(this);
             BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
@@ -3186,7 +3186,7 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             Actor_SetRotation(this, &tmp2);
             AIProcess_SetRunOncePackage(this->m300, 0, this);
             AIProcess_ClearActionHeadTrackTarget(this->m300, this, 0);
-            Object5* result11 = (Object5*)TESPackage_CreatePackage(0x26);
+            Object5* result11 = TESPackage_CreatePackage(0x26);
             result11->m20 |= 6;
             PackageLocation_ctor(tmp3);
             PackageLocation_SetLocType(tmp3, 0);
@@ -6260,7 +6260,7 @@ extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 class VATS {
 public:
     void QuitVATSPlayback(bool a, bool b, bool c);
-    int GetMode() const { return *(const int*)((const char*)this + 0x40); }
+    int GetMode() const { return *(const int*)(this + 0x40); }
 };
 
 class TESObjectREFR : public TESForm {
@@ -6675,7 +6675,7 @@ void PlayerCharacter::PlayerSleep()
     float v4;
     float v5;
 
-    ((Actor *)((uint8_t *)self))->InterruptCast(false);
+    ((Actor *)(self))->InterruptCast(false);
     v1 = iSecondsToSleepPerUpdate_uValue_str;
     v5 = (float)iSecondsToSleepPerUpdate_uValue_str;
     v3 = ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->GetTimeScale();
@@ -6703,12 +6703,12 @@ void PlayerCharacter::PlayerSleep()
         else {
             ((MagicTarget *)((uint8_t *)(self + 0x110)))->UpdateTarget(v3);
         }
-        ((Actor *)((uint8_t *)self))->RestoreHealth(v3);
-        ((Actor *)((uint8_t *)self))->RestoreCondition(v3);
+        ((Actor *)(self))->RestoreHealth(v3);
+        ((Actor *)(self))->RestoreCondition(v3);
     }
     ((Sky *)(*(uint8_t **)(tes_2 + 0x98)))->Update(appTimer_fDelta);
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateTheCrimeList();
-    ((Actor *)((uint8_t *)self))->UpdateMagic(v3);
+    ((Actor *)(self))->UpdateMagic(v3);
     ((Main *)(appMain))->HandlePlayerWaitSleep(v3);
     if (*(uint32_t *)(self + 0xb6c) > v1) {
         *(uint32_t *)(self + 0xb6c) = *(uint32_t *)(self + 0xb6c) - v1;
@@ -9855,7 +9855,7 @@ void PlayerCharacter::PlayerCharacter_RemoveQuestObjectives(TESQuest* apQuest)
     {
         if (iter->pObjective->pQuest == apQuest)
         {
-            uint32_t uiIndex = (uint32_t)(iter.pItem - (BGSInstancedQuestObjective*)rArray.data);
+            uint32_t uiIndex = (uint32_t)(iter.pItem - rArray.data);
             rArray.Remove(uiIndex);
             iter = QuestObjectiveArray::iterator(rArray, uiIndex);
         }
@@ -10233,7 +10233,7 @@ bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *arSkel
     struct { uint8_t f0[264]; char *f1; uint32_t f2; } m_s148;
 
     v7 = false;
-    v3 = ((char *)(((TESObjectREFR *)((uint8_t *)self))->GetModel()));
+    v3 = ((char *)(((TESObjectREFR *)(self))->GetModel()));
     m_s388.f1 = (char *)0x0;
     m_s388.f2 = 0;
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(m_s388.f0,v3,0);
@@ -10246,13 +10246,13 @@ bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *arSkel
     }
     BSFixedString_ctor((uint8_t *)(&home_20));
     if ((uint16_t)m_s388.f2 == 0xffff) {
-        v4 = strlen((const char *)m_s388.f1);
+        v4 = strlen(m_s388.f1);
     }
     else {
         v4 = (uint64_t)(uint16_t)m_s388.f2;
     }
     if ((int)v4 != 0) {
-        v3 = ((char *)(BGSAnimationSystemUtils::GetProjectForActor(*(Actor const *)((uint8_t *)self))));
+        v3 = ((char *)(BGSAnimationSystemUtils::GetProjectForActor(*(Actor const *)(self))));
         v1 = FilePathUtilities_SplitPath(v3,m_s268.f0,m_s148.f0);
         if (v1) {
             if (m_s268.f1 != (char *)0x0) {
@@ -10279,7 +10279,7 @@ LAB:
                             if (m_s4a8.f1 != (char *)0x0) {
                                 v3 = m_s4a8.f1;
                             }
-                            FilePathUtilities_Join((char *)(strPlayerCharacterBehavior1stPGraphPathAddition_uValue_str),v3,(uint8_t *)m_s4a8.f0);
+                            FilePathUtilities_Join((char *)(strPlayerCharacterBehavior1stPGraphPathAddition_uValue_str),v3,m_s4a8.f0);
                             v3 = "";
                             if (m_s4a8.f1 != (char *)0x0) {
                                 v3 = m_s4a8.f1;
@@ -10293,7 +10293,7 @@ LAB:
                             if (m_s4a8.f1 != (char *)0x0) {
                                 v3 = m_s4a8.f1;
                             }
-                            FilePathUtilities_NormPath(v3,(uint8_t *)m_s4a8.f0,true);
+                            FilePathUtilities_NormPath(v3,m_s4a8.f0,true);
                             v3 = "";
                             if (m_s4a8.f1 != (char *)0x0) {
                                 v3 = m_s4a8.f1;
@@ -10314,10 +10314,10 @@ LAB:
                 if (m_s388.f1 != (char *)0x0) {
                     v3 = m_s388.f1;
                 }
-                v1 = FilePathUtilities_SplitPath(v3,(uint8_t *)m_s388.f0,m_s148.f0);
+                v1 = FilePathUtilities_SplitPath(v3,m_s388.f0,m_s148.f0);
                 if (v1) {
                     if ((uint16_t)m_s4a8.f2 == 0xffff) {
-                        v4 = strlen((const char *)m_s4a8.f1);
+                        v4 = strlen(m_s4a8.f1);
                     }
                     else {
                         v4 = (uint64_t)(uint16_t)m_s4a8.f2;
@@ -10338,7 +10338,7 @@ LAB:
                         if (m_s148.f1 != (char *)0x0) {
                             v6 = m_s148.f1;
                         }
-                        FilePathUtilities_Join(v6,v3,(uint8_t *)m_s4a8.f0);
+                        FilePathUtilities_Join(v6,v3,m_s4a8.f0);
                     }
                 }
             } while(true);
@@ -13789,7 +13789,7 @@ extern "C" void PlayerCharacter_SetAIControlledPackage(PlayerCharacter* self, bo
         void* p = Actor_QMovementControllerNPC(self);
         MovementControllerNPC_SetAIDriven(*reinterpret_cast<void**>(p));
         Actor_StopSprinting(self);
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_PlayerControls) + 0x88) = 0;
+        *(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_PlayerControls) + 0x88) = 0;
     } else {
         TESObjectREFR_ReenableInputForPlayer();
         void* p = Actor_QMovementControllerNPC(self);
@@ -13926,7 +13926,7 @@ Actor * PlayerCharacter::GetBumpedActor()
     struct { uint8_t *v; } w_v5;
 
     w_v5.v = (uint8_t *)0x0;
-    v3 = ((uint8_t *)(((Actor *)((uint8_t *)self))->GetCharController()));
+    v3 = ((uint8_t *)(((Actor *)(self))->GetCharController()));
     if (v3 != (uint8_t *)0x0) {
         v3 = ((uint8_t *)(((bhkCharacterController *)(v3))->GetBumpedCharacterController()));
         if (v3 != (uint8_t *)0x0) {
@@ -13940,7 +13940,7 @@ Actor * PlayerCharacter::GetBumpedActor()
             }
         }
     }
-    return (Actor *)((uint8_t *)w_v5.v);
+    return (Actor *)(w_v5.v);
 }
 }   // namespace ns_PlayerCharacter_GetBumpedActor
 
@@ -21861,7 +21861,7 @@ struct RumorArray
 void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 {
     if (apInfo != nullptr) {
-        RumorArray* array = (RumorArray*)((uint8_t*)this + 0x9d8);
+        RumorArray* array = (RumorArray*)(this + 0x9d8);
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
         uint32_t value = ((LocalTESTopicInfo*)apInfo)->infoId;
         uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 4);
@@ -22501,7 +22501,7 @@ extern "C" void BSTEventSource_PerkPointIncreaseEvent_Notify(void* a, void* b);
 
 extern "C" void PlayerCharacter_SetPerkCount(PlayerCharacter* self, uint8_t value)
 {
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0xCF1) = value;
+    *(reinterpret_cast<uint8_t*>(self) + 0xCF1) = value;
     void* p = BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
     uint8_t local = value;
     if (p == nullptr) {

@@ -1255,7 +1255,7 @@ void InventoryUserUIUtils_PopulateItemCardInfo(__int64 obj, __int64 obj2, __int6
     __int64 value;
     __int64 ptr3;
     if ((*(int*)(obj2 + 8) & 143) == 9) {
-        Scaleform_GFx_Value_ObjectInterface_RemoveElements(*(__int64*)obj2, *(__int64*)((char*)obj2 + 0x10), 0, (unsigned int)-1);
+        Scaleform_GFx_Value_ObjectInterface_RemoveElements(*(__int64*)obj2, *(__int64*)(obj2 + 0x10), 0, (unsigned int)-1);
     }
     __int64 ptr = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, obj);
     __int64 ptr2 = ptr;
@@ -4028,7 +4028,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
     uint64_t t36;
     uint64_t t37;
     t0 = *(uint64_t*)(self);
-    *(uint64_t*)((uint8_t*)l48) = (uint64_t)0;
+    *(uint64_t*)(l48) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l48 + 0x8) = 0;
     if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x98) == arEntry)) {
         t1 = *(uint64_t*)(self + 0x8);
@@ -4096,18 +4096,18 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
     t35 = *(uint32_t*)((uint8_t*)l48 + 0x8);
     if (((t35 & 0x8f) != 0)) {
         t36 = *(uint64_t*)((uint8_t*)l48 + 0x10);
-        t37 = *(uint64_t*)((uint8_t*)l48);
-        *(uint64_t*)((uint8_t*)l28) = (uint64_t)0;
+        t37 = *(uint64_t*)(l48);
+        *(uint64_t*)(l28) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l28 + 0x8) = 2;
         *(uint8_t*)((uint8_t*)l28 + 0x10) = (uint8_t)0x1;
         Scaleform_GFx_Value_ObjectInterface_SetMember((uint8_t*)t37, (uint8_t*)t36, str_bestInClass, ((uint8_t*)l28), (((t35 & 0x8f) == 0xa) != 0));
         if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)l28 + 0x8) >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)((uint8_t*)l28), ((uint8_t*)l28), (uint8_t*)*(uint64_t*)((uint8_t*)l28 + 0x10));
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)(l28), ((uint8_t*)l28), (uint8_t*)*(uint64_t*)((uint8_t*)l28 + 0x10));
         }
     }
     *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10)) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10)) + 1);
     if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)l48 + 0x8) >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0)) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)((uint8_t*)l48), ((uint8_t*)l48), (uint8_t*)*(uint64_t*)((uint8_t*)l48 + 0x10));
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)(l48), ((uint8_t*)l48), (uint8_t*)*(uint64_t*)((uint8_t*)l48 + 0x10));
     }
     return 1;
 }
@@ -6677,7 +6677,7 @@ void InventoryUserUIInterface::RemoveEntries(const RemovalFunctor& arRemovalFunc
             event.value = removedCount;
             BSTEventSource_InvInterfaceStateChangeEvent_Notify(this, &event);
 
-            uint32_t index = (uint32_t)(((char*)current - (char*)this->StackedEntriesA.data) >> 5);
+            uint32_t index = (uint32_t)(((char*)current - this->StackedEntriesA.data) >> 5);
             BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Remove(&this->StackedEntriesA, index, 1);
             if (this->StackedEntriesA.size == 0) {
                 current = nullptr;

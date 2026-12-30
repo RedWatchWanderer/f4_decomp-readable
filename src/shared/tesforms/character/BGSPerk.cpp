@@ -1660,7 +1660,7 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
             value4 = (uint8_t*)apThis->PerkEntries_pBuffer + ((unsigned __int64)(unsigned int)apThis->PerkEntries_iSize) * 8;
         }
         Object2* value7 = (Object2*)value2;
-        if ((void*)value2 != (void*)value4)
+        if (value2 != value4)
         {
             Object2* cur = (Object2*)value2;
             do
@@ -1670,7 +1670,7 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
                     cur->m0->vf6(apThis);
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
-            } while (((void*)(cur)) != (void*)value4);
+            } while (((void*)(cur)) != value4);
             value7 = cur;
         }
         tmp = apThis->m80;
@@ -2930,7 +2930,7 @@ void ClearArray_BGSPerkEntry_BSTArrayHeapAllocator(Object* apArg1, unsigned char
         value3 = (uint8_t*)apArg1->m0 + ((unsigned __int64)(unsigned int)apArg1->m10) * 8;
     }
     Object2* value5 = (Object2*)value;
-    if ((void*)value != (void*)value3)
+    if (value != value3)
     {
         Object2* cur = (Object2*)value;
         do
@@ -2940,7 +2940,7 @@ void ClearArray_BGSPerkEntry_BSTArrayHeapAllocator(Object* apArg1, unsigned char
                 cur->m0->vf3(1);
             }
             cur = (Object2*)((uint8_t*)cur + 0x8);
-        } while (((void*)(cur)) != (void*)value3);
+        } while (((void*)(cur)) != value3);
         value5 = cur;
     }
     if (apArg1->m0 != 0)

@@ -390,7 +390,7 @@ class NiNode : public NiAVObject
 public:
     NiAVObject* GetAt(unsigned int i) const
     {
-        return m_kChildren.GetSize() <= i ? static_cast<NiAVObject*>(0) : static_cast<NiAVObject*>(m_kChildren.GetAt(i));
+        return m_kChildren.GetSize() <= i ? 0 : static_cast<NiAVObject*>(m_kChildren.GetAt(i));
     }
 
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;   // 0x120

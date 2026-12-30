@@ -80,11 +80,11 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
                     char s218 [512];
                     uint8_t s2c8[32];
                     hkErrStream_ctor(s2c8,(uint8_t *)(s218),0x200);
-                    hkOstream_operator_shl_char_2((uint8_t *)s2c8,"Capturing simulation state to memory stream.");
+                    hkOstream_operator_shl_char_2(s2c8,"Capturing simulation state to memory stream.");
                     hkError_messageReport(-1,s218,"hkVisualDebugger.cpp",200);
                     hkErrStream_dtor(s2c8);
                 }
-                hkVisualDebugger_createClient(self,(uint8_t *)0x0,(uint8_t *)this_02,(uint8_t *)this_00);
+                hkVisualDebugger_createClient(self,(uint8_t *)0x0,this_02,this_00);
                 hkReferencedObject_removeReference(this_00);
                 hkReferencedObject_removeReference(this_02);
                 {
@@ -95,7 +95,7 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
                     char s218 [512];
                     uint8_t s2c8[32];
                     hkErrStream_ctor(s2c8,(uint8_t *)(s218),0x200);
-                    hkOstream_operator_shl_char_2((uint8_t *)s2c8,m_s2a8.m_string.m_data);
+                    hkOstream_operator_shl_char_2(s2c8,m_s2a8.m_string.m_data);
                     hkError_messageReport(-1,s218,"hkVisualDebugger.cpp",0xd5);
                     hkErrStream_dtor(s2c8);
                 }
@@ -114,7 +114,7 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
                     char s218 [512];
                     uint8_t s2c8[32];
                     hkErrStream_ctor(s2c8,(uint8_t *)(s218),0x200);
-                    hkOstream_operator_shl_char_2((uint8_t *)s2c8,"Could not create memory stream for writing.");
+                    hkOstream_operator_shl_char_2(s2c8,"Could not create memory stream for writing.");
                     hkError_messageReport(-1,s218,"hkVisualDebugger.cpp",0xdc);
                     hkErrStream_dtor(s2c8);
                 }

@@ -122,7 +122,7 @@ Item* Slots::bnet_InternalUser_GetMasterAccountId()
 // @f4 0x1425df960
 namespace ns_bnet_InternalUser_GetSessionExternalAccountInfo {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalUser_GetSessionExternalAccountInfo(Obj* self) { return (Obj*)((char*)self + 0xd78); }
+Obj* bnet_InternalUser_GetSessionExternalAccountInfo(Obj* self) { return (Obj*)(self + 0xd78); }
 }   // namespace ns_bnet_InternalUser_GetSessionExternalAccountInfo
 
 // @f4 0x1425df980

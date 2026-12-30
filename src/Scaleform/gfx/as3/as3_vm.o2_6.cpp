@@ -97,7 +97,7 @@ static inline void ReleaseLocal(LocalObject* object)
 static inline void ReleaseHandle(HandleObject* object)
 {
     uint32_t count = object->refCount;
-    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)object); }
+    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object); }
 }
 
 void Scaleform::GFx::AS3::AvmDisplayObj::OnRemoved(bool flag)
@@ -3617,14 +3617,14 @@ __int64 Scaleform_GFx_AS3_VSBase_PopBack(__int64 obj)
     __int64 result = value & 31;
     if ((char)(unsigned char)result > 9) {
         if (((unsigned char)(value >> 9) & 1) != 0) {
-            ptr2 = *(__int64*)((char*)ptr + 8);
+            ptr2 = *(__int64*)(ptr + 8);
             *(int*)ptr2 -= 1;
             if (*(int*)ptr2 == 0) {
                 ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(ptr2);
             }
             *(int*)ptr &= -544;
             *(__int64*)(ptr + 8) = 0;
-            *(__int64*)((char*)ptr + 0x10) = 0;
+            *(__int64*)(ptr + 0x10) = 0;
             *(__int64*)(ptr + 0x18) = 0;
             *(__int64*)obj += (__int64)-32;
             return (int)(__int64)(unsigned int)0;
@@ -9806,7 +9806,7 @@ bool VMAbcFile::RegisterScrips(bool param)
             ReleaseRef(result);
             return false;
         }
-        Scaleform_GFx_AS3_VM_RegisterGlobalObject((Object*)vm, (void*)held);
+        Scaleform_GFx_AS3_VM_RegisterGlobalObject((Object*)vm, held);
         Scaleform_HashSetBase_Set_Instances(&globalObjects, &globalObjects, &held);
         LocalGC* stable = held;
         Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript_InitUserDefinedClassTraits(stable);
@@ -14089,7 +14089,7 @@ void Scaleform_ArrayBase_RemoveAt_WeakPtr(PtrArray* array, uint64_t index)
     {
         if (--*(int*)item == 0)
         {
-            void* manager = (*reinterpret_cast<void**>(&Scaleform_Memory_pGlobalHeap));
+            void* manager = (*&Scaleform_Memory_pGlobalHeap);
             void** vtable = *(void***)manager;
             ((void (*)(void*, void*))vtable[12])(manager, item);
         }
@@ -14758,7 +14758,7 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int value, __int
         value7 = value4;
         ptr2 = value5 + (value6 << 5);
         if (*(__int64*)ptr2 != -2) {
-            if ((*(int*)((char*)ptr2 + 8) & value3) == value4) {
+            if ((*(int*)(ptr2 + 8) & value3) == value4) {
                 again:
                 value8 = *(int*)(ptr2 + 8);
                 if ((value8 & value3) == value4) {
@@ -14780,7 +14780,7 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int value, __int
                             objectIndexInChain = Scaleform_GFx_AS3_EventChains_FindObjectIndexInChain(obj, ptr5, value2, value10);
                             if (objectIndexInChain != -1) {
                                 ptr6 = *(__int64*)ptr5;
-                                ptr7 = *(__int64*)((char*)ptr6 + objectIndexInChain * 8);
+                                ptr7 = *(__int64*)(ptr6 + objectIndexInChain * 8);
                                 ptr8 = ptr6 + (objectIndexInChain << 3);
                                 if (ptr7 != 0) {
                                     *(int*)ptr7 -= 1;
@@ -20607,7 +20607,7 @@ extern Object3* Scaleform_Memory_pGlobalHeap;
 void Scaleform_AutoPtr_Reset_ArrayPOD(Object* apArg1, void* apArg2, unsigned char apArg3)
 {
     void* value3 = apArg1->m0;
-    if ((void*)apArg1->m0 != apArg2)
+    if (apArg1->m0 != apArg2)
     {
         void* value2 = apArg1->m0;
         if (apArg1->m0 != 0 && apArg1->m8 != 0)
@@ -20778,7 +20778,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(void*, void*
 void Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_Reset(Object* apArg1, void* apArg2, unsigned char apArg3)
 {
     void* value3 = apArg1->m0;
-    if ((void*)apArg1->m0 != apArg2)
+    if (apArg1->m0 != apArg2)
     {
         void* value2 = apArg1->m0;
         if (apArg1->m0 != 0 && apArg1->m8 != 0)
@@ -21937,7 +21937,7 @@ void Scaleform_ArrayDataCC_Resize(uint8_t *self,uint64_t newSize)
     int64_t v5;
 
     v2 = *(uint64_t *)(self + 8);
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323((uint8_t *)self,self,newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(self,self,newSize);
     if (newSize > v2) {
         v4 = (int64_t *)(*(int64_t *)self + v2 * 8);
         for (v5 = newSize - v2; v5 != 0; v5 = v5 + -1) {

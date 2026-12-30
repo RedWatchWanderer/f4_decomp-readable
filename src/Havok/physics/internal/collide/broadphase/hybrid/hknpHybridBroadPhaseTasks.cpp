@@ -358,14 +358,14 @@ void hknpHBPUpdateTreeTask::process()
     if (hasThread > 0)
     {
         cur = result2->m8;
-        if (cur < (Object2*)result2->m18)
+        if (cur < result2->m18)
         {
             cur->m0 = str_TtPhysics;
             cur->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
         }
         cur = result2->m8;
-        if (cur < (Object2*)result2->m18)
+        if (cur < result2->m18)
         {
             cur->m0 = str_TtCollide;
             cur->m8 = (int)__rdtsc();
@@ -373,14 +373,14 @@ void hknpHBPUpdateTreeTask::process()
         }
     }
     cur = result2->m8;
-    if (cur < (Object2*)result2->m18)
+    if (cur < result2->m18)
     {
         cur->m0 = str_TtBroadPhase;
         cur->m8 = (int)__rdtsc();
         result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
     }
-    void* tree = *(void* *)&((fields::hknpHBPUpdateTreeTask *)this)->m_context;
-    int32_t index = ((fields::hknpHBPUpdateTreeTask *)this)->m_treeIndex;
+    void* tree = *(void* *)&(this)->m_context;
+    int32_t index = (this)->m_treeIndex;
     uint8_t* table = *(uint8_t**)((uint8_t*)tree + 8);
     void* body = *(void**)(table + index * 8 + 0x10);
     if (*(int*)((uint8_t*)body + 0x28) > 0)
@@ -399,7 +399,7 @@ void hknpHBPUpdateTreeTask::process()
     }
     cur = result2->m8;
     void* limit = result2->m18;
-    if (cur < (Object2*)limit)
+    if (cur < limit)
     {
         cur->m0 = str_Et;
         cur->m8 = (int)__rdtsc();
@@ -408,14 +408,14 @@ void hknpHBPUpdateTreeTask::process()
     if (hasThread > 0)
     {
         cur = result2->m8;
-        if (cur < (Object2*)limit)
+        if (cur < limit)
         {
             cur->m0 = str_Et;
             cur->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
         }
         cur = result2->m8;
-        if (cur < (Object2*)result2->m18)
+        if (cur < result2->m18)
         {
             cur->m0 = str_Et;
             cur->m8 = (int)__rdtsc();

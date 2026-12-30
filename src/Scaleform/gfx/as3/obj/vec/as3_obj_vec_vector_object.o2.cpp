@@ -5773,7 +5773,7 @@ RefCounted** Scaleform_ArrayBase_Pop_Ptr(Object* array, RefCounted** __restrict 
 
     uint64_t oldSize = array->size;
     uint64_t newSize = oldSize - 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH((void*)array, (void*)array->capacity, newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(array, (void*)array->capacity, newSize);
 
     if (newSize > oldSize)
     {
@@ -7099,7 +7099,7 @@ void Vector_String::PushBack(ASStringNode* item)
     if (!flag48)
     {
         Queue* queue = &this->queue;
-        Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH((void*)queue, (void*)queue->unk18, queue->size + 1);
+        Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(queue, (void*)queue->unk18, queue->size + 1);
         uint64_t index = queue->size - 1;
         ASStringNode** slot = reinterpret_cast<ASStringNode**>(queue->data) + index;
         if (slot != 0)
@@ -7549,7 +7549,7 @@ void Scaleform_GFx_AS3_VectorBase_PushBackUnsafe(Container* container, void* sou
     uint64_t count = container->unk30;
     Object* array = &container->array;
 
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH((void*)array, (void*)count, index);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(array, (void*)count, index);
 
     RefCounted** slot = array->data + (array->size - 1);
     if (slot != 0)

@@ -12720,7 +12720,7 @@ extern "C" void* BSTArray_Actor_BSScrapArrayAllocator_end(SourceStruct* self, vo
     } else {
         void* base = self->field_0x08;
         uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *(void**)dest = static_cast<void*>(static_cast<uint8_t*>(base) + offset);
+        *(void**)dest = (static_cast<uint8_t*>(base) + offset);
     }
 
     return dest;

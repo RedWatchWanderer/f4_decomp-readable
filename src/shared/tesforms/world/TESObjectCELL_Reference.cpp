@@ -1537,7 +1537,7 @@ bool TESObjectCELL::AddDecalRef(
         BSTArray<uint32_t, BSTArrayHeapAllocator>* refs = &m_pLoadedData->ReferencesA;
         BSTArrayBase* pbase = (BSTArrayBase*)((char*)refs + 0x10);
         uint32_t cap = refs->capacity;
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)refs);
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(refs);
         uint32_t index = pbase->AddUninitialized(functor, cap, 4);
         if (index != (uint32_t)-1) {
             uint32_t* p = (uint32_t*)refs->data + index;

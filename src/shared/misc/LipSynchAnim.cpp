@@ -3750,7 +3750,7 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases(void* base)
 {
     char* p = (char*)base + 0x100;
     void* local = p;
-    BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c((char*)p + 0x2600, &local);
+    BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(p + 0x2600, &local);
 }
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases
 

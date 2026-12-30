@@ -311,7 +311,7 @@ void ActiveEffectList::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
         }
         else
         {
-            uint64_t index = ((uint8_t*)iter - (uint8_t*)DataA.data) >> 3;
+            uint64_t index = ((uint8_t*)iter - DataA.data) >> 3;
             BSTArray_Remove_ActiveEffect(&DataA, (uint32_t)index, 1);
             iter = (&DataA.size)[0] == 0 ? 0 : (void**)((uint8_t*)DataA.data + (uint64_t)(uint32_t)index * 8);
         }
@@ -4051,7 +4051,7 @@ void MagicTarget_AdjustResistedEffects(char* self, uint64_t arAffectedAV)
     out1 = arAffectedAV;
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
     if (result2 != 0) {
-        *reinterpret_cast<uint8_t*>((result2 + 0x18)) += 1;
+        *((result2 + 0x18)) += 1;
         BSTArray_ForEach_lambda_4204faf8(result2, &out1);
         *((result2 + 0x18)) -= 1;
     }
@@ -5351,7 +5351,7 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
             AlchemyItem* pDrug = (AlchemyItem*)pEffect->pSpell;
             MagicTarget* pTarget = pEffect->pTarget;
             pEffect->uiFlags |= 0x80000000;
-            if (pTarget == (MagicTarget*)pPlayer_2 && pDrug->unresolved_vfunc_103() == 7 && pTarget->IsLastEffect(pDrug, pEffect))
+            if (pTarget == pPlayer_2 && pDrug->unresolved_vfunc_103() == 7 && pTarget->IsLastEffect(pDrug, pEffect))
             {
                 if (!(pDrug->unresolved_vfunc_103() == 7 && pTarget->IsAddicted(pDrug)))
                 {
@@ -7357,13 +7357,13 @@ int BSTArray_ForEach_lambda_1b8a4bc1(Object* apArg1, Object3* apArg2)
         value2 = (uint8_t*)apArg1->m0 + ((unsigned __int64)(unsigned int)apArg1->m10) * 8;
     }
     int result = 1;
-    if ((void*)value != (void*)value2)
+    if (value != value2)
     {
         Object2* cur = (Object2*)value;
         do
         {
             int value5;
-            if (cur->m0 != 0 && ActiveEffect_QEffectSetting(cur->m0) == (void*)apArg2->m8->m0)
+            if (cur->m0 != 0 && ActiveEffect_QEffectSetting(cur->m0) == apArg2->m8->m0)
             {
                 value5 = 1;
             }
@@ -7378,7 +7378,7 @@ int BSTArray_ForEach_lambda_1b8a4bc1(Object* apArg1, Object3* apArg2)
                 break;
             }
             cur = (Object2*)((uint8_t*)cur + 0x8);
-        } while (((void*)(cur)) != (void*)value2);
+        } while (((void*)(cur)) != value2);
     }
     return result;
 }
@@ -11271,7 +11271,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordFor
                     if (r != nullptr) {
                         ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
                         BSTArray_ForEach_KeywordDispelFunctor(r, arg);
-                        --*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x18);
+                        --*(reinterpret_cast<uint8_t*>(r) + 0x18);
                     }
                 }
             }
@@ -11289,9 +11289,9 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordFor
             void** vtbl2 = *reinterpret_cast<void***>(q);
             void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl2[7])(q);
             if (r2 != nullptr) {
-                ++*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r2) + 0x18);
+                ++*(reinterpret_cast<uint8_t*>(r2) + 0x18);
                 BSTArray_ForEach_KeywordDispelFunctor(r2, arg);
-                --*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r2) + 0x18);
+                --*(reinterpret_cast<uint8_t*>(r2) + 0x18);
             }
         }
     }
@@ -12066,7 +12066,7 @@ uint32_t KeywordDispelFunctor_operator_call_BGSKeyword(char* arg0, char* arg1)
                 if (result6 != 0) {
                     *((result6 + 0x18)) += 1;
                     BSTArray_ForEach_KeywordDispelFunctor(result6, arg0);
-                    *reinterpret_cast<uint8_t*>((result6 + 0x18)) -= 1;
+                    *((result6 + 0x18)) -= 1;
                 }
             }
         }
@@ -12189,7 +12189,7 @@ uint32_t StartSpellHelpers_SpellEffectGatherFunctor_operator_call(char* arg0, ch
         char* value2 = *reinterpret_cast<char**>((arg0 + 0x18));
         char* value3 = *reinterpret_cast<char**>((value1 + 0x48));
         if (value3 == value2) {
-            uint8_t value4 = *reinterpret_cast<uint8_t*>((value1 + 0x86));
+            uint8_t value4 = *((value1 + 0x86));
             if ((value4 & 1) == 0) {
                 BSTArray_Add_ActiveEffect(arg0, arg1, value1);
             }
@@ -12669,7 +12669,7 @@ uint32_t EnchantmentItem_IsExtendDuration(char* self)
     };
     char* value1 = *reinterpret_cast<char**>(self);
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[128](self);
-    uint8_t value3 = *reinterpret_cast<uint8_t*>((result2 + 0x4));
+    uint8_t value3 = *((result2 + 0x4));
     uint32_t value4 = reinterpret_cast<const Bits2*>((result2 + 0x4))->flag & 1;
     return value4;
 }

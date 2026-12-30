@@ -1607,10 +1607,10 @@ void NonDialogSubCategory_SetCategoryFrequency()
 void NonDialogSubCategory_SetCategoryMute(char* self, uint8_t abMuted, uint8_t abExclusive)
 {
     if (abExclusive != 0) {
-        *reinterpret_cast<uint8_t*>((self + 0x1E)) = abMuted;
+        *((self + 0x1E)) = abMuted;
         return;
     }
-    *reinterpret_cast<uint8_t*>((self + 0x1F)) = abMuted;
+    *((self + 0x1F)) = abMuted;
 }
 
 // @f4 0x140c9fbc0
@@ -1618,10 +1618,10 @@ void NonDialogSubCategory_SetCategoryMute(char* self, uint8_t abMuted, uint8_t a
 void NonDialogSubCategory_SetCategoryPaused(char* self, uint8_t abPaused, uint8_t abExclusive)
 {
     if (abExclusive != 0) {
-        *reinterpret_cast<uint8_t*>((self + 0x1C)) = abPaused;
+        *((self + 0x1C)) = abPaused;
         return;
     }
-    *reinterpret_cast<uint8_t*>((self + 0x1D)) = abPaused;
+    *((self + 0x1D)) = abPaused;
 }
 
 // @f4 0x140c9fbd0

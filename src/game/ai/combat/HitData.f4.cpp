@@ -579,7 +579,7 @@ STAGGER_MAGNITUDE HitData::CalculateStagger(Actor *apAggressor,
     stagger = CombatFormulas::CalcAttackStagger(
         apAggressor, apTarget,
         attackShield.object
-            ? static_cast<const BGSObjectInstance &>(attackShield)
+            ? attackShield
             : static_cast<const BGSObjectInstance &>(Weapon));
     if (stagger > kNone && apTarget->GetBlocking() &&
         !apTarget->IgnoreBlock()) {

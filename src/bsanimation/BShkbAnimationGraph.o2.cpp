@@ -5955,7 +5955,7 @@ uint32_t __fastcall BSTArray_Add_PushedSpeedContourInfo(char* self, char* aValue
         if (elem) {
             *reinterpret_cast<uint64_t*>(elem) = *reinterpret_cast<uint64_t*>(aValue);
             BSFixedString_ctor_2(elem + 8, aValue + 8);
-            *reinterpret_cast<uint8_t*>(elem + 0x10) = *reinterpret_cast<uint8_t*>(aValue + 0x10);
+            *(elem + 0x10) = *(aValue + 0x10);
         }
     }
     return idx;

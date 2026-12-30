@@ -522,7 +522,7 @@ void AbstractHeap_TryAndDefragment(__int64 obj, __int64 obj2)
             if (((unsigned char)value & 1) != 0) {
                 value = AbstractHeap_MergeFreeBlocks(obj, ptr2, ptr);
                 ptr = ptr2;
-                ptr2 = *(__int64*)((char*)ptr2 + 8);
+                ptr2 = *(__int64*)(ptr2 + 8);
                 if (ptr2 != 0) goto again;
             }
         }

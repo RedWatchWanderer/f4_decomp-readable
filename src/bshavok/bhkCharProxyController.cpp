@@ -2356,7 +2356,7 @@ void bhkCharProxyController_FinishMoveImpl(bhkCharProxyController *holder, const
     if (inner == 0)
         return;
 
-    bhkWorld_RegisterCharacterForNextUpdate(inner, (char *)holder - 0x10 != 0 ? (void *)holder : 0);
+    bhkWorld_RegisterCharacterForNextUpdate(inner, (char *)holder - 0x10 != 0 ? holder : 0);
 }
 }   // namespace ns_bhkCharProxyController_FinishMoveImpl
 
@@ -3469,9 +3469,9 @@ uint32_t BSTArray_Add_DeferredHkObjectInteractionsCmd(uint8_t* self, uint8_t* aV
     uint32_t addUninitialized;
     t0 = *(uint32_t*)(self + 0x8);
     *(uint64_t*)((uint8_t*)l18 + 0x8) = (uint64_t)self;
-    *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
+    *(uint64_t*)(l18) = (uint64_t)BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)((uint64_t)self + (uint64_t)0x10), ((uint8_t*)l18), t0, 0x18);
-    *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayBase_IAllocatorFunctor_vftable;
+    *(uint64_t*)(l18) = (uint64_t)BSTArrayBase_IAllocatorFunctor_vftable;
     if ((addUninitialized != 0xffffffffu)) {
         if (((*(uint64_t*)(self) + (((uint64_t)addUninitialized + ((uint64_t)addUninitialized * (uint64_t)2)) * (uint64_t)8)) != (uint64_t)0)) {
             bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor((uint8_t*)(*(uint64_t*)(self) + (((uint64_t)addUninitialized + ((uint64_t)addUninitialized * (uint64_t)2)) * (uint64_t)8)), aValue);

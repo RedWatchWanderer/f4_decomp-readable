@@ -469,7 +469,7 @@ public:
 // Sets the position, converts it to 1/256 fixed point and moves the object from the old fixed position to the new one.
 void Rasterizer::Scaleform_Render_Rasterizer_LineTo(float x, float y)
 {
-    FixedPosition* position = (FixedPosition*)((char*)this + 0x2c0);
+    FixedPosition* position = (FixedPosition*)(this + 0x2c0);
     position->x = x;
     position->y = y;
     int32_t newX = (int32_t)(x * 256.0f);

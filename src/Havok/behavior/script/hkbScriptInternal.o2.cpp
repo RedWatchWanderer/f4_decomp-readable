@@ -11220,7 +11220,7 @@ void hkbInternal_hks_Preprocessor_dtor(Preprocessor* self)
     self->vtable = &hkbInternal_hks_Preprocessor_vftable;
     if (buffer != 0)
     {
-        void* allocator = *(void**)((uint8_t*)self->unk08 + 0x10);
+        void* allocator = *(void**)(self->unk08 + 0x10);
         hkbInternal_hks_MemoryManager_release(allocator, buffer, self->bufferCount << 3, 0x23);
         self->buffer = 0;
     }
@@ -12977,7 +12977,7 @@ int Preprocessor::onIncomingAction(Action e)
             void* zero = nullptr;
             p->m_f608 = zero;
             p->m_f610 = zero;
-            ((VectorView*)stmt)->m_writePtr = zero;
+            (stmt)->m_writePtr = zero;
             stmt->m_countCap = 0;
             stmt->m_lastSlot = nullptr;
             stmt->m_field620 = p;

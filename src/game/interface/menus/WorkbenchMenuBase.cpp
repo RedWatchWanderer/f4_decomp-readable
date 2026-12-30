@@ -2199,7 +2199,7 @@ uint32_t BSTTupleBGSPerkUintArray::Add(BSTTupleBGSPerkUint&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSPerkUint));
-    new (&static_cast<BSTTupleBGSPerkUint*>(data)[index]) BSTTupleBGSPerkUint(static_cast<BSTTupleBGSPerkUint&&>(item));
+    new (&static_cast<BSTTupleBGSPerkUint*>(data)[index]) BSTTupleBGSPerkUint(item);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Add_WorkbenchMenuBase

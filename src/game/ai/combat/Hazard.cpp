@@ -1809,7 +1809,7 @@ bool TESDataHandler_IsFormIDCreated(void* registry, int index);
 
 bool Hazard::IsEditorCreated()
 {
-    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Hazard *)this)->iFormID);
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&(this)->iFormID);
 }
 
 

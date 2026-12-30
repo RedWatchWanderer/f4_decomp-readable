@@ -9802,7 +9802,7 @@ extern "C" void BSTSmallArray_SubGraphData_1_dtor(BSTSmallArray_SubGraphData_1_d
 {
     void* data;
     if ((self->flags & 0x80000000U) != 0) {
-        data = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(self) + 8);
+        data = (reinterpret_cast<uint8_t*>(self) + 8);
     } else {
         data = self->data;
     }

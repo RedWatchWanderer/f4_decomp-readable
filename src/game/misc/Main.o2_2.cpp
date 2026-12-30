@@ -512,9 +512,9 @@ extern float appTimer_fDelta;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void Main_OnIdle_GeneralUpdate(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x1D0));
+    uint8_t value1 = *((self + 0x1D0));
     if (value1 == 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0x2A));
+        uint8_t value2 = *((self + 0x2A));
         if (value2 == 0) {
             char* value3 = Main_spWorldRoot;
             float value4 = appTimer_fDelta;
@@ -593,9 +593,9 @@ extern char* tes_2;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void Main_OnIdle_AI(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x1D0));
+    uint8_t value1 = *((self + 0x1D0));
     if (value1 == 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0x2A));
+        uint8_t value2 = *((self + 0x2A));
         if (value2 == 0) {
             char* value3 = tes_2;
             char* result4 = TES_GetSkyCell(value3);
@@ -3496,7 +3496,7 @@ extern "C" const char str_ChangedDLC_WarnReset[];
 extern "C" void CheckForNewlyInstalledDLC()
 {
     void* mgr = BSGameDataSystemUtility_QInstance();
-    if (*reinterpret_cast<char*>(reinterpret_cast<uint8_t*>(mgr) + 0x671) == 0) {
+    if (*(reinterpret_cast<uint8_t*>(mgr) + 0x671) == 0) {
         return;
     }
     void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -3509,7 +3509,7 @@ extern "C" void CheckForNewlyInstalledDLC()
     }
     MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_ChangedDLC_WarnReset, nullptr, 0x14, true);
     void* mgr2 = BSGameDataSystemUtility_QInstance();
-    *reinterpret_cast<char*>(reinterpret_cast<uint8_t*>(mgr2) + 0x671) = 0;
+    *(reinterpret_cast<uint8_t*>(mgr2) + 0x671) = 0;
 }
 }   // namespace ns_CheckForNewlyInstalledDLC
 
@@ -5686,7 +5686,7 @@ char* SettingT_INISettingCollection_ctor_uchar(char* self, char* apID, uint8_t a
 {
     *reinterpret_cast<char**>((self + 0x10)) = apID;
     *reinterpret_cast<uint32_t*>((self + 0x8)) = 0;
-    *reinterpret_cast<uint8_t*>((self + 0x8)) = acValue;
+    *((self + 0x8)) = acValue;
     *reinterpret_cast<char**>(self) = SettingT_INISettingCollection_vftable;
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x63;
@@ -5995,7 +5995,7 @@ char* BSAudioInit_ctor(char* self)
     *reinterpret_cast<uint32_t*>((self + 0x40)) = 0xFFFFFFFF;
     *reinterpret_cast<uint32_t*>((self + 0x44)) = 0x3F800000;
     *reinterpret_cast<uint16_t*>((self + 0x48)) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint8_t*>((self + 0x4A)) = static_cast<uint8_t>(0);
+    *((self + 0x4A)) = static_cast<uint8_t>(0);
     return self;
 }
 }   // namespace ns_BSAudioInit_ctor
@@ -7268,7 +7268,7 @@ struct SmallArr {
     };
     uint32_t size;
 
-    void* Data() { return local ? (void*)inlineBuf : buf; }
+    void* Data() { return local ? inlineBuf : buf; }
     void Clear();
 };
 
@@ -8137,11 +8137,11 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTValueEvent_HUDSubtitleDisplayData_dtor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
+    uint8_t value1 = *((self + 0x10));
     if (value1 != 0) {
         BSFixedStringCS_dtor((self + 0x8));
         BSFixedStringCS_dtor(self);
-        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
+        *((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_BSTValueEvent_HUDSubtitleDisplayData_dtor
@@ -8941,7 +8941,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void HUDSubtitleDisplayEvent_dtor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
+    uint8_t value1 = *((self + 0x10));
     if (value1 != 0) {
         BSFixedStringCS_dtor((self + 0x8));
         BSFixedStringCS_dtor(self);
@@ -9103,7 +9103,7 @@ static inline void DestroyArr(PtrArr* a)
 {
     ClearArr(a);
     BSTArrayBase_dtor((BSTArrayBase*)a);
-    BSTArrayHeapAllocator_dtor((BSTArrayHeapAllocator*)a);
+    BSTArrayHeapAllocator_dtor(a);
 }
 
 void Explosion_Manager_dtor(Manager* apArg1)
@@ -9676,7 +9676,7 @@ bool PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSetControllerFunctor
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(apArg2, &tmp);
     if (tmp != 0)
     {
-        Object* result2 = (Object*)Actor_QMovementControllerNPC(tmp);
+        Object* result2 = Actor_QMovementControllerNPC(tmp);
         Object2* value4 = result2->m0;
         if (result2->m0 != 0)
         {
@@ -9722,10 +9722,10 @@ namespace ns_Scaleform_GFx_CharEvent_default_ctor_closure {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void Scaleform_GFx_CharEvent_default_ctor_closure(char* arg0)
 {
-    *reinterpret_cast<uint8_t*>((arg0 + 0x4)) = 0x0;
+    *((arg0 + 0x4)) = 0x0;
     *reinterpret_cast<uint32_t*>(arg0) = 0x1D;
     *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = 0x0;
-    *reinterpret_cast<uint8_t*>((arg0 + 0xC)) = 0x0;
+    *((arg0 + 0xC)) = 0x0;
 }
 }   // namespace ns_Scaleform_GFx_CharEvent_default_ctor_closure
 

@@ -821,7 +821,7 @@ void* Scaleform_Render_TreeText_GetDocView(uintptr_t address) {
 
 // @f4 0x1423f21d0
 struct Obj { char m_pad[1]; };
-Obj* Scaleform_Render_Text_DocView_GetFilters(Obj* self) { return (Obj*)((char*)self + 0xe0); }
+Obj* Scaleform_Render_Text_DocView_GetFilters(Obj* self) { return (Obj*)(self + 0xe0); }
 
 // @f4 0x1423f21e0
 namespace ns_Scaleform_Render_TreeText_GetFilters {

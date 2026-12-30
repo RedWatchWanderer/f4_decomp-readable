@@ -395,7 +395,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
             (!Actor_ShouldBeRagdolled(self) || CV(pController)->GetBody())) {
             __declspec(align(16)) NiPoint3A refAngle;
             _mm_store_ps(&refAngle.x, _mm_load_ps(&self->data.Angle.x));
-            if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == 6 && MagicTarget_FindEffect(static_cast<MagicTarget*>(self), 0x30, true))
+            if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == 6 && MagicTarget_FindEffect(self, 0x30, true))
                 refAngle.x = 0.0f;
             MoveData md(refAngle, deltaMove, afDeltaTime, abDefer);
             if (!bPlayer) {
@@ -476,7 +476,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 if (!bhkCharacterController_IsRBController(pController)) {
                     __declspec(align(16)) NiPoint3A rot;
                     _mm_store_ps(&rot.x, _mm_load_ps(&self->data.Angle.x));
-                    if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == 6 && MagicTarget_FindEffect(static_cast<MagicTarget*>(self), 0x30, true))
+                    if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == 6 && MagicTarget_FindEffect(self, 0x30, true))
                         rot.x = 0.0f;
                     _mm_store_ps(&deltaMove.x, _mm_mul_ps(GetUpDownwardVelocity, vHk2BSScaleSC_Actor));
                     SubscribeControllerToWorld(*pController);

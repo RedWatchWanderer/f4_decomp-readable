@@ -275,7 +275,7 @@ bool SysAllocStatic::Free(void* ptr, UPInt size, UPInt alignment)
     {
         HeapPT::TreeSeg* seg = (HeapPT::TreeSeg*)Segments[i];
         if (ptr >= seg->Buffer &&
-            (UByte*)ptr <  seg->Buffer + seg->Size)
+            ptr <  seg->Buffer + seg->Size)
         {
             Scaleform_HeapPT_AllocLite_Free(pAllocator, seg, ptr, size, alignment);
             return true;

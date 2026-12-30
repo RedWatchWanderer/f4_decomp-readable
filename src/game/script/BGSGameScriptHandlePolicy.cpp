@@ -3770,7 +3770,7 @@ uint32_t GameScript_HandlePromoteFunctor_operator_call(char* arg0, char* arg1, u
         return 1;
     }
     uint8_t result1 = GameScript_ReleaseObject(arg1);
-    *reinterpret_cast<uint8_t*>(arg3) = result1;
+    *arg3 = result1;
     return 1;
 }
 }   // namespace ns_GameScript_HandlePromoteFunctor_operator_call
@@ -5282,7 +5282,7 @@ void GameScript_AddUniqueIDVisitor_WriteDataImpl(char* self, void* p1, char* arS
     uint32_t v2 = *reinterpret_cast<uint32_t*>((self + 0x18));
     char* v3 = *reinterpret_cast<char**>((arStack + 0x18));
     ExtraDataList_SetUniqueID(v3, v1, v2);
-    *reinterpret_cast<uint8_t*>((self + 0x1E)) = 0x1;
+    *((self + 0x1E)) = 0x1;
 }
 
 // @f4 0x142ad2730

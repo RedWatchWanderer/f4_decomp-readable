@@ -5712,7 +5712,7 @@ extern "C" void ModManager_DoLinkedLogin()
     BSPlatform_BSBethesdaPlatform_Logout(BSTSingletonSDMBase_pinstanceS_BSPlatform);
     ModManager_ShowSpinnerText("$Logging you in...");
     void* obj = BSSystemUtility_QInstance();
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8) = reinterpret_cast<void*>(&ModManager_SteamAuthLoginCallback);
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8) = &ModManager_SteamAuthLoginCallback;
     void* obj2 = BSSystemUtility_QInstance();
     BSSystemUtility_AuthenticateUser(obj2);
 }
@@ -7749,7 +7749,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_Mod
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -10823,7 +10823,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_MainMenu_ModManag
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -10856,7 +10856,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_Mod
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }

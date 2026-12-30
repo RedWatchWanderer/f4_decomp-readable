@@ -6224,7 +6224,7 @@ __int64 Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(__int64 obj
     *(int*)(obj + 0x28) = value;
     *(int*)(obj + 0x2c) = value2;
     *(__int64*)obj = (__int64)Scaleform_Render_DICommand_ColorTransform_vftable;
-    _mm_storeu_ps((float*)((char*)obj + 0x30), *(__m128*)obj4);
+    _mm_storeu_ps((float*)(obj + 0x30), *(__m128*)obj4);
     _mm_storeu_ps((float*)(obj + 0x40), *(__m128*)(obj4 + 0x10));
     return obj;
 }
@@ -13060,7 +13060,7 @@ void Scaleform_Render_DrawableImage_Noise(DrawableImage* obj, uint32_t randomSee
     if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&context, obj))
     {
         DICommandQueue* alloc = obj->allocator;
-        Context* entry = (Context*)Scaleform_Render_DICommandQueue_allocCommandFromPage((void*)alloc, 0x28, (void*)&alloc->unk70);
+        Context* entry = (Context*)Scaleform_Render_DICommandQueue_allocCommandFromPage(alloc, 0x28, (void*)&alloc->unk70);
         if (entry != 0)
         {
             entry->header = reinterpret_cast<const ContextVtable*>(&Scaleform_Render_DICommand_vftable);

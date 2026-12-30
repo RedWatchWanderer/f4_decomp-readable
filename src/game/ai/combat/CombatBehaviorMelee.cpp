@@ -1904,7 +1904,7 @@ void* CombatBehaviorTree_CreateContext_CombatBehaviorContextMelee_ATTACK_TYPE(vo
     if (rbx)
     {
         CombatBehaviorTreeNode_ctor(rbx);
-        *(void**)rbx = (void*)CombatBehaviorTreeCreateContextNode2_vftable;
+        *(void**)rbx = CombatBehaviorTreeCreateContextNode2_vftable;
         *(void**)((char*)rbx + 0x28) = *(void**)apArg1;
         *(int*)((char*)rbx + 0x30) = *(int*)apArg2;
         return rbx;

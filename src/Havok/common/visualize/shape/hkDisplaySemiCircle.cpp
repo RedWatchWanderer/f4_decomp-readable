@@ -107,13 +107,13 @@ hkDisplaySemiCircle::hkDisplaySemiCircle()
     m_memSizeAndRefCount = (uint32_t)0xffff0001;
     m_type = (uint32_t)0x5;
     m_geometry = 0;
-    ((void**)this)[0] = (void*)hkDisplayGeometry_vftable;
+    ((void**)this)[0] = hkDisplayGeometry_vftable;
     unk20 = g_vectorfConstants_29_m128_f32_0;
     unk30 = g_vectorfConstants_30_m128_f32_0;
     unk40 = g_vectorfConstants_31_m128_f32_0;
     unk50 = _mm_setzero_ps();
     m_normal.unk00 = _mm_setzero_ps();
-    ((void**)this)[0] = (void*)hkDisplaySemiCircle_vftable;
+    ((void**)this)[0] = hkDisplaySemiCircle_vftable;
     m_thetaMin = 0.0f;
     m_thetaMax = 0.0f;
     m_radius = 0.0f;

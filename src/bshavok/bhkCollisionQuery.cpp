@@ -147,17 +147,17 @@ uint64_t* bhkCollisionQuery_RequestQuery(uint64_t* a1, int64_t a2)
   i3 = 7;
   u1 = 0xffffffffffffffff;
   if (((uint32_t)(*(uint32_t*)(a2 + 0x44) & 7) == 0) && (ullRayCastRequestedEnd - ullRayCastRequestedBegin < 0x100)) {
-    bhkCollisionQueryRequest_operator_assign((uint8_t*)RayCastRequestA + (ullRayCastRequestedEnd & 0xff) * 0x50, (void*)a2);
+    bhkCollisionQueryRequest_operator_assign(RayCastRequestA + (ullRayCastRequestedEnd & 0xff) * 0x50, (void*)a2);
     u1 = ullRayCastRequestedEnd++;
     i3 = 0;
   }
   else if (((uint32_t)(*(uint32_t*)(a2 + 0x44) & 7) == 1) && (ullShapeCastRequestedEnd - ullShapeCastRequestedBegin < 0x100)) {
-    bhkCollisionQueryRequest_operator_assign((uint8_t*)ShapeCastRequestA + (ullShapeCastRequestedEnd & 0xff) * 0x50, (void*)a2);
+    bhkCollisionQueryRequest_operator_assign(ShapeCastRequestA + (ullShapeCastRequestedEnd & 0xff) * 0x50, (void*)a2);
     u1 = ullShapeCastRequestedEnd++;
     i3 = 1;
   }
   else if (((uint32_t)(*(uint32_t*)(a2 + 0x44) & 7) == 2) && (ullClosestRequestedEnd - ullClosestRequestedBegin < 0x100)) {
-    bhkCollisionQueryRequest_operator_assign((uint8_t*)ClosestRequestA + (ullClosestRequestedEnd & 0xff) * 0x50, (void*)a2);
+    bhkCollisionQueryRequest_operator_assign(ClosestRequestA + (ullClosestRequestedEnd & 0xff) * 0x50, (void*)a2);
     u1 = ullClosestRequestedEnd++;
     i3 = 2;
   }

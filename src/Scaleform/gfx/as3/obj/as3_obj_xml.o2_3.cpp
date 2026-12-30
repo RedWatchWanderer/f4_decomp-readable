@@ -1941,7 +1941,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -4539,7 +4539,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -6128,7 +6128,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*, Object*);
 
 void* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName_Set(Object3* apArg1, Object* apArg2)
 {
-    if ((void*)apArg2 != (void*)apArg1)
+    if (apArg2 != (void*)apArg1)
     {
         if (apArg2->m0 != 0)
         {
@@ -6189,7 +6189,7 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*, Object*);
 
 void* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_Set(Object3* apArg1, Object* apArg2)
 {
-    if ((void*)apArg2 != (void*)apArg1)
+    if (apArg2 != (void*)apArg1)
     {
         if (apArg2->m0 != 0)
         {
@@ -6250,7 +6250,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*, Object*);
 
 void* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_Set(Object3* apArg1, Object* apArg2)
 {
-    if ((void*)apArg2 != (void*)apArg1)
+    if (apArg2 != (void*)apArg1)
     {
         if (apArg2->m0 != 0)
         {
@@ -6311,7 +6311,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*, Object*);
 
 void* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLAttr_Set(Object3* apArg1, Object* apArg2)
 {
-    if ((void*)apArg2 != (void*)apArg1)
+    if ((void*)apArg2 != apArg1)
     {
         if (apArg2->m0 != 0)
         {
@@ -7221,7 +7221,7 @@ void ClassClass::SetupPrototype()
         result = (Object3*)(Scaleform_GFx_AS3_VM_MakeObject(t1, &tmp));
     }
     void* value10 = result->m0;
-    if ((void*)result->m0 != (void*)pPrototype)
+    if (result->m0 != pPrototype)
     {
         void* value9 = result->m0;
         if (pPrototype != 0)
@@ -12834,7 +12834,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -14008,7 +14008,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -17846,7 +17846,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }

@@ -424,7 +424,7 @@ bool Actor::AddSpell(SpellItem* apSpellIn)
 
         BSTSmallArrayHeapAllocator<8>* alloc = &AddedSpellsA;
         scratch.array[0] = (void*)&BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-        scratch.array[1] = (void*)alloc;
+        scratch.array[1] = alloc;
         unsigned int index = BSTArrayBase_AddUninitialized(
             &alloc->array,
             &*(BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >*)scratch.array,
@@ -440,7 +440,7 @@ bool Actor::AddSpell(SpellItem* apSpellIn)
 
         unsigned int formType = ((unsigned int (__thiscall *)(MagicItem*))apSpellIn->m_vtable[0x338 / 8])(apSpellIn);
         if (formType == 0xb) {
-            BGSNewVoicePowerEvent_ctor(scratch.event, (TESObjectREFR*)this, (TESForm*)apSpellIn);
+            BGSNewVoicePowerEvent_ctor(scratch.event, this, apSpellIn);
             BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSNewVoicePowerEvent_uiIndex, scratch.event);
             return true;
         }
@@ -935,7 +935,7 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
             float a;
             if (av)
             {
-                float cur = ((const ActorValueOwner*)((const char*)this - 0xb8))->GetValue(av);
+                float cur = ((const ActorValueOwner*)(this - 0xb8))->GetValue(av);
                 a = CombatFormulas::CalcResistedPercentage(*av, apEffect->GetMagnitude(), cur);
             }
             else
@@ -944,7 +944,7 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
             const ActorValueInfo* av2 = apEffect->pEffectSetting->GetResistanceVariable();
             if (av2)
             {
-                float cur = ((const ActorValueOwner*)((const char*)this - 0xb8))->GetValue(av2);
+                float cur = ((const ActorValueOwner*)(this - 0xb8))->GetValue(av2);
                 b = CombatFormulas::CalcResistedPercentage(*av2, apEffect->GetMagnitude(), cur);
             }
             return b * a;
@@ -1698,7 +1698,7 @@ struct SmallAllocator16 {
     void *heap;
     unsigned char buffer[16];
   };
-  void *GetData() { return local ? static_cast<void *>(buffer) : heap; }
+  void *GetData() { return local ? buffer : heap; }
 };
 
 class SmallUIntArray : public SmallAllocator16, public BSTArrayBase {
@@ -2844,7 +2844,7 @@ void Actor::CastPermanentMagic(bool abActorBase, bool abEvery)
 
                     visitor.spellFunc = (void**)&pcaster;
                     visitor.source = (void**)&psource;
-                    visitor.vftable = (void*)this;
+                    visitor.vftable = this;
                     BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_0143ac9f(enchantments, &visitor);
                 }
             }
@@ -3814,7 +3814,7 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int index, MagicItem* ptr)
         void** vtbl = *reinterpret_cast<void***>(r);
         void* r2 = reinterpret_cast<void*(*)(void*, int)>(vtbl[7])(r, 0);
         if (r2 != nullptr) {
-            if ((*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r2) + 0x38) & 1) != 0) {
+            if ((*(reinterpret_cast<uint8_t*>(r2) + 0x38) & 1) != 0) {
                 Actor_DoSetSelectedSpell(self, 0, ptr);
                 Actor_DoSetSelectedSpell(self, 1, ptr);
                 return;
@@ -5963,7 +5963,7 @@ void Actor::HandleKillBlowRecharge(Actor* apTarget, TESBoundObject* apItemUsed,
                                     this, &targetInstance, &itemInstance, &fsoulPct);
 
     ActorValueInfo const* resource = MagicUtilities::GetAssociatedResource(
-        (MagicItem const*)apEnchantment, aeWhichHand);
+        apEnchantment, aeWhichHand);
 
     if (fsoulPct > 0.0f && resource) {
         void** vtbl = *(void***)((char*)this + 0x58);
@@ -7016,7 +7016,7 @@ bool AddTarget_IfGhostIgnoreSpell(void* apArg1, Object* apArg2)
             }
         }
         uint32_t value7;
-        if ((void*)apArg1 == (void*)TESObjectREFR_pPlayerRefr)
+        if (apArg1 == TESObjectREFR_pPlayerRefr)
         {
             unsigned char result4 = MagicItem_IsPermanent(apArg2);
             value7 = (result4 == 0);

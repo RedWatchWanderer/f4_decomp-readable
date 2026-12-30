@@ -612,7 +612,7 @@ extern "C" void hkbBehaviorQueryUtils_getActiveEventsAndVariables(const hkbBehav
         if (!behavior->m_isLinked || clone->isValid(0, err)) {
             tempMap.clear();
             clone->getActiveEvents(tempMap);
-            hkbUtils::applyIdMap((const hkbSymbolIdMap*)subBehavior->m_eventIdMap, tempMap, eventMap, false);
+            hkbUtils::applyIdMap(subBehavior->m_eventIdMap, tempMap, eventMap, false);
             tempMap.clear();
             clone->getActiveVariables(tempMap);
             hkbUtils::applyIdMap(subBehavior->m_variableIdMap, tempMap, varMap, false);

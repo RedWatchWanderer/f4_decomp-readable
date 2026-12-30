@@ -2984,7 +2984,7 @@ uint8_t * BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveAt(uint8_t *self, u
     struct { uint64_t v; } w_v1;
 
     w_v1.v = (*a3 - *(int64_t *)(self + 8)) >> 3;
-    RemoveArrayItems((ArrayOwner *)((uint8_t *)self), (uint32_t)w_v1.v, 1);
+    RemoveArrayItems((ArrayOwner *)(self), (uint32_t)w_v1.v, 1);
     if (*(int *)(self + 0x18) == 0) {
         *(int64_t *)a1 = 0;
         return a1;

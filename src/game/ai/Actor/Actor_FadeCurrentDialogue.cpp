@@ -61,7 +61,7 @@ void Actor::FadeCurrentDialogue()
                 }
                 if (*(char *)(BSTSingletonSDMBase_pinstanceS_MenuTopicManager + 0x55) != '\0') {
                     ::DialogueMenuUtils::HideButtons();
-                    ((::TESObjectREFR *)((uint8_t *)self))->SetSceneDialogueActionsComplete();
+                    ((::TESObjectREFR *)(self))->SetSceneDialogueActionsComplete();
                     return;
                 }
             }
@@ -72,7 +72,7 @@ void Actor::FadeCurrentDialogue()
                 *(uint8_t *)(pPlayer_2 + 0xe00) = *(uint8_t *)(pPlayer_2 + 0xe00) & 0xdf;
                 *(uint8_t *)(BSTSingletonSDMBase_pinstanceS_MenuTopicManager + 0x53) = 1;
             }
-            ((::TESObjectREFR *)((uint8_t *)self))->SetSceneDialogueActionsComplete();
+            ((::TESObjectREFR *)(self))->SetSceneDialogueActionsComplete();
         }
     }
     return;

@@ -4393,7 +4393,7 @@ void std_Func_class_dtor_GridAdjacencyMapNode(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -4426,7 +4426,7 @@ void std_Func_class_dtor_GridConnection(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -12590,7 +12590,7 @@ void* PowerUtils_PowerGrid_FindRadiatorToPowerItem(void* self, void* arRefr)
         __debugbreak();
     }
 
-    ((void**)impl)[0] = (void*)std_Func_impl_vftable_lambda_1e2e2f32;
+    ((void**)impl)[0] = std_Func_impl_vftable_lambda_1e2e2f32;
     impl->capture = capture;
 
     FuncClass fn;
@@ -13060,7 +13060,7 @@ float PowerUtils_PowerGrid_GetConditionalCapacity(void* self, const void* arGene
         __debugbreak();
     }
 
-    ((void**)impl)[0] = (void*)std_Func_impl_vftable_lambda_054c0f92;
+    ((void**)impl)[0] = std_Func_impl_vftable_lambda_054c0f92;
     impl->capture = capture;
 
     FuncClass fn;
@@ -14528,7 +14528,7 @@ void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* apArg2)
 
     if (tmp.m18 != 0)
     {
-        result2 = tmp.m18->vf4(((void*)tmp.m18 != (void*)&tmp));
+        result2 = tmp.m18->vf4((tmp.m18 != (void*)&tmp));
     }
 
     sub = (Object3*)&apArg2->m8;

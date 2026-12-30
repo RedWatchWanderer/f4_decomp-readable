@@ -380,7 +380,7 @@ namespace BSScript
             const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>* QMemberFunctions() const
             {
                 return reinterpret_cast<const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>*>(
-                    reinterpret_cast<const char*>(this) + uiMemberFunctionOffset);
+                    this + uiMemberFunctionOffset);
             }
 
             BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>* QMemberFunctions()

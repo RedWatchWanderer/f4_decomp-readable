@@ -255,7 +255,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
 
     AutoPathingLocation locStart;
     AutoPathingLocation locDest;
-    TESObjectCELL* cell = reinterpret_cast<TESObjectCELL*>(pParentCell);
+    TESObjectCELL* cell = pParentCell;
     if (cell && TestFlagBit32(cell->iFormFlags, 13)) {
         AIProcess_Access* p = reinterpret_cast<AIProcess_Access*>(pCurrentProcess);
         if (p) {

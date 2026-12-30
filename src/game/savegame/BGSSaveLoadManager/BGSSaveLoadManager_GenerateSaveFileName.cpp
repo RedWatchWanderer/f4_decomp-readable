@@ -361,7 +361,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
     }
 
     TESWorldSpace* worldSpace = TESObjectREFR_GetWorldSpace(pPlayer_2);
-    TESForm* form = worldSpace ? static_cast<TESForm*>(worldSpace) : static_cast<TESForm*>(pPlayer_2->pParentCell);
+    TESForm* form = worldSpace ? worldSpace : static_cast<TESForm*>(pPlayer_2->pParentCell);
     const char* editorID = form->GetFormEditorID();
 
     char pplayTimeString[260];

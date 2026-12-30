@@ -481,7 +481,7 @@ bool TESObjectSTAT::Load(TESFile* file)
             break;
         }
         case CHUNK_PRPS:
-            BGSPropertySheet::Load(static_cast<BGSPropertySheet*>(this), file);
+            BGSPropertySheet::Load(this, file);
             break;
         case CHUNK_FTYP: {
             uint32_t formID = 0;

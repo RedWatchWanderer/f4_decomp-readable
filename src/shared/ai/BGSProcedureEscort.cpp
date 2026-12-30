@@ -2465,7 +2465,7 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215Array::Add(BSPointerHandle
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleActorBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(static_cast<BSPointerHandleActorBSUntypedPointerHandle215&&>(item));
+    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(item);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSProcedureEscort

@@ -626,7 +626,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
         bDampenOrientation = false;
         if (bLastFrameMoving && BSAngleWrapAndAbs(arLastFrameMovement_WSC.z - arLastFrameOrientation_WSC.z) > fAngleEpsilon)
         {
-            desiredXYMovementVector_WS.EulerAngles = static_cast<const NiPoint3&>(lastFrameMovementVector_WS.EulerAngles);
+            desiredXYMovementVector_WS.EulerAngles = lastFrameMovementVector_WS.EulerAngles;
             desiredXYMovementVector_WS.fSpeed = 0.0f;
             bUpdateOrientation = false;
             arOutOrientation_WS.z = arLastFrameOrientation_WSC.z;
@@ -665,7 +665,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
             else if (!bDesiredMoving)
             {
                 if (fYawDifference > fAngleEpsilon)
-                    desiredXYMovementVector_WS.EulerAngles = static_cast<const NiPoint3&>(lastFrameXYMovementVector_WS.EulerAngles);
+                    desiredXYMovementVector_WS.EulerAngles = lastFrameXYMovementVector_WS.EulerAngles;
             }
         }
     }
@@ -681,7 +681,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
                 if (bLastFrameMoving)
                 {
                     arOutOrientation_WS.z = fLastFrameYaw;
-                    desiredXYMovementVector_WS.EulerAngles = static_cast<const NiPoint3&>(lastFrameXYMovementVector_WS.EulerAngles);
+                    desiredXYMovementVector_WS.EulerAngles = lastFrameXYMovementVector_WS.EulerAngles;
                     desiredXYMovementVector_WS.fSpeed = 0.0f;
                     bUpdateOrientation = false;
                 }
@@ -694,7 +694,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
         }
         else if (!bLastFrameMoving)
         {
-            lastFrameXYMovementVector_WS.EulerAngles = static_cast<const NiPoint3&>(desiredXYMovementVector_WS.EulerAngles);
+            lastFrameXYMovementVector_WS.EulerAngles = desiredXYMovementVector_WS.EulerAngles;
         }
     }
 
@@ -722,7 +722,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
             if (BSAngleWrapAndAbs(fDesiredYaw - lastFrameXYMovementVector_WS.EulerAngles.z) >= fMaxAngleToCrossBlendS_uValue_str * DEG_TO_RAD_MovementHandlerAgentStandard
                 && arOutMovementVector_WS.fSpeed < fMinMovingSpeed)
             {
-                arOutMovementVector_WS.EulerAngles = static_cast<const NiPoint3&>(desiredXYMovementVector_WS.EulerAngles);
+                arOutMovementVector_WS.EulerAngles = desiredXYMovementVector_WS.EulerAngles;
                 arOutMovementVector_WS.fSpeed = fMinMovingSpeed;
             }
         }
@@ -748,7 +748,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
             // Q14: aligned stand-in type for the temporary (see AlignedPoint3A)
             arOutOrientation_WS = AlignedPoint3A(NiPoint3(0.0f, 0.0f, dampedYawVelocity * arUpdateData.fTimeDelta + arLastFrameOrientation_WSC.z));
             if (!bInterfaceControlled)
-                arOutMovementVector_WS.EulerAngles = static_cast<const NiPoint3&>(arOutOrientation_WS);
+                arOutMovementVector_WS.EulerAngles = arOutOrientation_WS;
         }
     }
 

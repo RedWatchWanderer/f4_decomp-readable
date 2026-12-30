@@ -858,7 +858,7 @@ struct HeapObject {
 static void freeBlock(void* block)
 {
     HeapObject* heap = *(HeapObject**)&Scaleform_Memory_pGlobalHeap;
-    ((HeapVtable*)heap->vftable)->freeMemory(heap, block);
+    (heap->vftable)->freeMemory(heap, block);
 }
 
 struct GFxArray {

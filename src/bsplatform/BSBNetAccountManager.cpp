@@ -8479,7 +8479,7 @@ void std_Func_class_dtor_BSBNetAccountManager(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -9704,7 +9704,7 @@ extern "C" void __fastcall MemoryManager_UpdateInitState(unsigned char* cbuffer,
 void* __thiscall std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_char_BSBNetAccountManager(void* thisptr, int a2)
 {
     // set vtable pointer at start of object
-    *((void**)thisptr) = (void*)std_Func_base_vftable_BSPlatform_BNetResult_uint64_16;
+    *((void**)thisptr) = std_Func_base_vftable_BSPlatform_BNetResult_uint64_16;
 
     // test a2 & 1: if bit 0 clear, skip deallocation (same as je to end)
     if ((a2 & 1) == 0) {
@@ -14281,7 +14281,7 @@ void std_Func_class_Tidy_BSBNetAccountManager(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }

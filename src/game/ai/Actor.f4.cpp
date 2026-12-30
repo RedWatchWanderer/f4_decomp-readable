@@ -9564,7 +9564,7 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
     MemoryContextScope ctx0(0x6d);
     if ((apTarget != (uint8_t *)0x0) && (pParentCell2 = (*(char (**)(uint8_t *, uint64_t))(*(int64_t *)apTarget + 0x600))(apTarget,0), pParentCell2 != '\0')) {
         v5 = TESObjectCELL_GetLocation(*(uint8_t * *)&((fields::Actor *)self)->pParentCell);
-        BGSDiscoverDeadBodyEvent_ctor(s68,(uint8_t *)self,(uint8_t *)apTarget,v5);
+        BGSDiscoverDeadBodyEvent_ctor(s68,self,apTarget,v5);
         this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
         BGSStoryEventManager_AddEvent(this_00,BGSDiscoverDeadBodyEvent_uiIndex,s68);
         if (!((*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference == (uint8_t *)0x0) || (v6 = TESNPC_ComputeCorpseOverrideInteruptPackage(*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference,self), v6 == (uint8_t *)0x0))) {
@@ -9572,7 +9572,7 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
             TESPackage_InitializeChosenPackage(v6,self);
             AIProcess_SetCurrentPackage(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess,v6,self);
             if ((v6[0x24] == (uint8_t)0x12) && (v3 = *(int64_t *)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x28), v3 != 0)) {
-                v7 = TESObjectREFR_GetHandle((uint8_t *)apTarget,(uint8_t *)(&home_10));
+                v7 = TESObjectREFR_GetHandle(apTarget,(uint8_t *)(&home_10));
                 BGSPackageDataList_RemapInterruptData((uint8_t *)(v3 + 8),1,1,(uint64_t)v7);
             }
         }
@@ -9581,14 +9581,14 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
             *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 0x400006;
             PackageLocation_ctor(s40);
             PackageLocation_SetLocType(s40,0);
-            PackageLocation_SetLocReference(s40,(uint8_t *)apTarget);
+            PackageLocation_SetLocReference(s40,apTarget);
             PackageLocation_SetRadius(s40,100);
             TESPackage_SetPackageLocation(v6,s40);
-            PackageTarget_ctor((uint8_t *)s58);
+            PackageTarget_ctor(s58);
             TESPackage_SetPackageTarget(v6,s58);
             *(uint32_t *)(v6 + 0xc0) = 0x10;
             PackageTarget_SetTargType(*(uint8_t **)(v6 + 0x40),0);
-            PackageTarget_SetTargReference(*(uint8_t **)(v6 + 0x40),(uint8_t *)apTarget);
+            PackageTarget_SetTargReference(*(uint8_t **)(v6 + 0x40),apTarget);
             TESPackage_SetIsCreated(v6,true);
             AIProcess_ComputeLastTimeProcessed(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess);
             if (*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20) != (uint8_t *)0x0) {
@@ -19148,13 +19148,13 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         ((TESPackage *)(v6))->SetPackType((PTYPE)(0x23));
         *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 6;
         PackageLocation_ctor(s40);
-        ((PackageLocation *)(s40))->SetLocReference((TESObjectREFR *)((uint8_t *)a1));
+        ((PackageLocation *)(s40))->SetLocReference((TESObjectREFR *)(a1));
         ((TESPackage *)(v6))->SetPackageLocation((PackageLocation const *)(s40));
-        InitializeFields0And8And10((uint8_t *)s58);
+        InitializeFields0And8And10(s58);
         ((TESPackage *)(v6))->SetPackageTarget((PackageTarget *)(s58));
         *(uint32_t *)(v6 + 0xc0) = 0x29;
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargType((PACK_TARG_TYPE)(0));
-        ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargReference((TESObjectREFR *)((uint8_t *)a1));
+        ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargReference((TESObjectREFR *)(a1));
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargValue(0);
         if (v2 != 0) {
             if (bit_21(*(uint32_t *)(v2 + 0x20))) {
@@ -30748,13 +30748,13 @@ void Actor::InitiateClearMountPosition()
         this_00 = ((uint8_t *)(TESPackage::CreatePackage((PTYPE)(0x2b))));
         *(uint32_t *)(this_00 + 0x20) = *(uint32_t *)(this_00 + 0x20) & 0xfffffff9;
         PackageLocation_ctor(s30);
-        ((PackageLocation *)(s30))->SetLocReference((TESObjectREFR *)((uint8_t *)self));
+        ((PackageLocation *)(s30))->SetLocReference((TESObjectREFR *)(self));
         ((TESPackage *)(this_00))->SetPackageLocation((PackageLocation const *)(s30));
-        InitializeFields0And8And10((uint8_t *)s48);
+        InitializeFields0And8And10(s48);
         ((TESPackage *)(this_00))->SetPackageTarget((PackageTarget *)(s48));
         *(uint32_t *)(this_00 + 0xc0) = 0x20;
         ((PackageTarget *)(*(uint8_t **)(this_00 + 0x40)))->SetTargType((PACK_TARG_TYPE)(0));
-        ((PackageTarget *)(*(uint8_t **)(this_00 + 0x40)))->SetTargReference((TESObjectREFR *)((uint8_t *)self));
+        ((PackageTarget *)(*(uint8_t **)(this_00 + 0x40)))->SetTargReference((TESObjectREFR *)(self));
         if (*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20) != (uint8_t *)0x0) {
             ((TESPackage *)(this_00))->CopyAllFlags((TESPackage *)(*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20)));
         }

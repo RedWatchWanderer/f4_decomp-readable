@@ -12623,7 +12623,7 @@ uint32_t BSTTupleIntIntArray::Add(BSTTupleIntInt&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleIntInt));
-    new (&static_cast<BSTTupleIntInt*>(data)[index]) BSTTupleIntInt(static_cast<BSTTupleIntInt&&>(item));
+    new (&static_cast<BSTTupleIntInt*>(data)[index]) BSTTupleIntInt(item);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_Add

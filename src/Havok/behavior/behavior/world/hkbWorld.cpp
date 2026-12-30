@@ -543,11 +543,11 @@ void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg
     m_previousTimestep = apArg2;
 
     tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
-    if ((void*)tls->m8 < (void*)tls->m18)
+    if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
-        entry->m0 = (void*)str_LthkbWorld_stepMultithreaded;
-        entry->m10 = (void*)str_Stbegin;
+        entry->m0 = str_LthkbWorld_stepMultithreaded;
+        entry->m10 = str_Stbegin;
         stamp = __rdtsc();
         entry->m8 = (int)stamp;
         tls->m8 = (Object3*)((uint8_t*)entry + 0x18);
@@ -556,10 +556,10 @@ void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg
     hkbWorld_beginStepMultithreaded(this, apArg2);
 
     tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
-    if ((void*)tls->m8 < (void*)tls->m18)
+    if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
-        entry->m0 = (void*)str_Ststage1;
+        entry->m0 = str_Ststage1;
         stamp = __rdtsc();
         entry->m8 = (int)stamp;
         tls->m8 = (Object3*)((uint8_t*)entry + 0x10);
@@ -569,8 +569,8 @@ void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg
     more = hkbWorld_getMoreJobsMultithreaded(this, apArg3);
     if (more != 0)
     {
-        void* stage2 = (void*)str_Ststage2;
-        void* stage3 = (void*)str_Ststage3;
+        void* stage2 = str_Ststage2;
+        void* stage3 = str_Ststage3;
         do
         {
             apArg4.processJobQueue(apArg3, 15);
@@ -581,7 +581,7 @@ void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg
             {
                 tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
                 entry = tls->m8;
-                if ((void*)entry < (void*)tls->m18)
+                if (entry < tls->m18)
                 {
                     entry->m0 = stage2;
                     stamp = __rdtsc();
@@ -593,7 +593,7 @@ void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg
             {
                 tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
                 entry = tls->m8;
-                if ((void*)entry < (void*)tls->m18)
+                if (entry < tls->m18)
                 {
                     entry->m0 = stage3;
                     stamp = __rdtsc();
@@ -606,7 +606,7 @@ void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg
     }
 
     tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
-    if ((void*)tls->m8 < (void*)tls->m18)
+    if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
         entry->m0 = str_lt;

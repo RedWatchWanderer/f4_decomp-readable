@@ -113,7 +113,7 @@ public:
     void* AllocAutoHeap(const void* owner,size_t size,const AllocInfo* info) {
         typedef void* (*Allocate)(MemoryHeap*,const void*,size_t,const AllocInfo*);
         const void* const* methods=*reinterpret_cast<const void* const* const*>(this);
-        return reinterpret_cast<Allocate>(const_cast<void*>(methods[14]))(this,owner,size,info);
+        return reinterpret_cast<Allocate>(methods[14])(this,owner,size,info);
     }
 };
 template<class T,int Stat> class RefCountBase {

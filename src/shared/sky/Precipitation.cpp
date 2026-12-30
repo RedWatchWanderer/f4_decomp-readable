@@ -377,7 +377,7 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* apArg2)
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
         Object5* value3 = value1->m320;
-        if ((void*)value3 != (void*)value2)
+        if (value3 != (void*)value2)
         {
             Object5* value4 = value3;
             if (value2 != 0)
@@ -576,7 +576,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     {
         value8 = 0;
     }
-    if ((void*)apThis->m40 != (void*)value8)
+    if (apThis->m40 != (void*)value8)
     {
         NiCamera* value10 = apThis->m40;
         if (value8 != 0)
@@ -606,7 +606,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
         Object4* result10 = (Object4*)(BSShaderAccumulator_ctor(result9, 0x63));
         value15 = result10;
     }
-    if ((void*)apThis->m48 != (void*)value15)
+    if ((void*)apThis->m48 != value15)
     {
         BSShaderAccumulator* value17 = apThis->m48;
         if (value15 != 0)

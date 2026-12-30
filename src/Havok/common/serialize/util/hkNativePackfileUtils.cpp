@@ -111,7 +111,7 @@ Object5* hkNativePackfileUtils_load(void* apArg1, int apArg2, void* apArg3)
     tmp.m8 = result;
     void* result3 = hkNativePackfileUtils_load_2(apArg1, apArg2, tmp.m0, result, apArg3);
     Object* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object5* result5 = (Object5*)result4->m58->vf1(0x30);
+    Object5* result5 = result4->m58->vf1(0x30);
     Object5* value11;
     if (result5 != 0)
     {
@@ -446,7 +446,7 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
     } else {
         hkString_memSet(((uint8_t*)l48), ((uint32_t)a1 | 0xffffffffu), 0x40);
         t0 = *(uint32_t*)(a1);
-        *(uint32_t*)((uint8_t*)l48) = 0x57e0e057;
+        *(uint32_t*)(l48) = 0x57e0e057;
         *(uint32_t*)((uint8_t*)l48 + 0x4) = 0x10c0c010;
         *(uint8_t*)((uint8_t*)l48 + 0x28) = (uint8_t)0x0;
         *(uint32_t*)((uint8_t*)l48 + 0x38) = 0;

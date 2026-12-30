@@ -132,13 +132,13 @@ extern char* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void SitWaitMenu_OnMenuStackChanged(char* self)
 {
     IMenu_OnMenuStackChanged();
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0x61));
+    uint8_t value2 = *((self + 0x61));
     SitWaitMenu_UpdateSitWaitVisibility(self);
-    uint8_t value4 = *reinterpret_cast<uint8_t*>((self + 0x61));
+    uint8_t value4 = *((self + 0x61));
     if (value2 != value4) {
         char* value5 = BSTSingletonSDMBase_pinstanceS_ControlMap;
         ControlMap_SetInputContext(value5, 0x12, value4);
-        uint8_t value7 = *reinterpret_cast<uint8_t*>((self + 0x61));
+        uint8_t value7 = *((self + 0x61));
         uint32_t value8 = value7 != 0 ? 0x12 : 0x22;
         *reinterpret_cast<uint32_t*>((self + 0x68)) = value8;
     }

@@ -1168,7 +1168,7 @@ public:
 BGSConveyorBelt::ConveyorBelt::ConveyorBelt()
 {
     unk08 = 0;
-    ((void**)this)[0] = (void*)BGSConveyorBelt_ConveyorBelt_vftable;
+    ((void**)this)[0] = BGSConveyorBelt_ConveyorBelt_vftable;
     spSurfVel.unk00 = 0;
     BSFixedString_ctor(&Target);
     (&LinVelLS.unk00)[0] = xmm_00000000000000003f80000000000000;

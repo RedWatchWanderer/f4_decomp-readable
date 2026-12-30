@@ -205,13 +205,13 @@ bool BSFile::ChangeBufferSize(unsigned __int64 auiNewSize)
     }
     MemoryContextScope ctx0(0xb);
     if ((self[0x1a9] == (uint8_t)0x0) && (*(int64_t *)(self + 0x198) == 0)) {
-        ((NiFile *)((uint8_t *)self))->NiFile::Seek(0, NiFile_ms_iSeekSet);
+        ((NiFile *)(self))->NiFile::Seek(0, NiFile_ms_iSeekSet);
     }
     else {
         *(uint64_t *)(self + 0x28) = 0;
         *(uint64_t *)(self + 8) = 0;
     }
-    ((NiFile *)((uint8_t *)self))->Flush();
+    ((NiFile *)(self))->Flush();
     if (((self[0x1a9] != (uint8_t)0x0) || (*(int64_t *)(self + 0x198) != 0)) && (0x400000 < v3)) {
         ((BSFile *)(self))->Prefetch(0, v3, 1);
         v2 = uiTESStandardBufferSize;

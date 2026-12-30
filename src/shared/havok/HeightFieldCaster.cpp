@@ -995,9 +995,9 @@ extern "C" {
 static __forceinline __m128 quadRsqrt23(const __m128& r)
 {
     const __m128 e = _mm_rsqrt_ps(r);
-    const __m128 he = _mm_mul_ps(e, *reinterpret_cast<const __m128*>(&hkMath_hkSse_floatHalf));
+    const __m128 he = _mm_mul_ps(e, *&hkMath_hkSse_floatHalf);
     const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
-    return _mm_mul_ps(he, _mm_sub_ps(*reinterpret_cast<const __m128*>(&hkMath_hkSse_floatThree), ree));
+    return _mm_mul_ps(he, _mm_sub_ps(*&hkMath_hkSse_floatThree, ree));
 }
 
 static __forceinline hkSimdFloat32 rsqrt23SetZero(const hkSimdFloat32& r)
@@ -6322,7 +6322,7 @@ public:
 
 unsigned char hknpShape::getNumShapeKeyBits() const
 {
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 0x12);
+    return *(reinterpret_cast<const char*>(this) + 0x12);
 }
 }   // namespace ns_hknpShape_getNumShapeKeyBits
 

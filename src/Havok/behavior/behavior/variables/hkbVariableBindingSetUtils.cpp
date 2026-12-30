@@ -1174,7 +1174,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy(hk
     if (readMode)
     {
         hkbVariableBounds* entries = object->m_variableBounds;
-        int8_t value = (int8_t)*(uint8_t*)buffer;
+        int8_t value = (int8_t)*buffer;
         if (entries != 0 && index < object->m_numMinMaxVariableValues)
         {
             int8_t minValue = (int8_t)entries[index].minValue;

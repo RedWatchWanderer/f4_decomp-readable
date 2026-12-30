@@ -146,7 +146,7 @@ void bhkThreadMemoryRouter::Init()
     {
         bhkThreadMemoryRouter_LockS.Lock();
         if (eMemFlags & hkMemorySystem::FLAG_PERSISTENT)
-            static_cast<bhkMemoryRouterAccess&>(Router).setUserData(&ThreadMemory);
+            Router.setUserData(&ThreadMemory);
         hkMemorySystem& system = hkMemorySystem::getInstance();
         system.threadInit(Router, Name, eMemFlags);
         hkBaseSystem::initThread(&Router);

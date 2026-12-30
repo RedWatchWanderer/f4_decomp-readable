@@ -2418,14 +2418,14 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_LoadGame(void*, Ar
 	CombatBehaviorStack_CheckBuffer(apArg1, v0);
 	unsigned int v1 = apArg1->uc;
 	apArg1->uc = v0;
-	Blob1* v2 = (Blob1*)((char*)apArg1->u0 + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apArg1->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 	v2->u0 = 0xff7fffff;
 	v2->u4 = 0xff7fffff;
 	v2->u8 = 0xff7fffff;
 	}
-	Blob2* u1202 = (Blob2*)((char*)apArg1->u0 + (unsigned __int64)apArg1->u120);
+	Blob2* u1202 = (Blob2*)(apArg1->u0 + (unsigned __int64)apArg1->u120);
 	AITimer_LoadGame(u1202, auiArg2);
 	AITimeStamp_LoadGame(&u1202->k8, auiArg2);
 }

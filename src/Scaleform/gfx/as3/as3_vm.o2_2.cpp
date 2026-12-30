@@ -8468,10 +8468,10 @@ struct MovieRoot {
 // src: PC_PDB_2019 0x14207f2b0
 void MovieRoot::AddToExtensionContexts(ExtensionContext* pExtensionContext)
 {
-    AutoPtr* ext = (AutoPtr*)((char*)this + 0x498);
+    AutoPtr* ext = (AutoPtr*)(this + 0x498);
     uint64_t index = 0;
     if (ext->ptr == 0) {
-        void** obj = *(void***)((char*)this + 0x10);
+        void** obj = *(void***)(this + 0x10);
         Allocator* heap = (Allocator*)*(void**)((char*)obj + 0x40);
         Scaleform_AutoPtr_operator_assign_fl_external(ext, CreateArray(heap));
     }

@@ -311,7 +311,7 @@ void* NiBillboardNode_CreateObject()
     if (obj)
     {
         NiNode_ctor(obj, 0);
-        ((void**)obj)[0] = (void*)NiBillboardNode_vftable;
+        ((void**)obj)[0] = NiBillboardNode_vftable;
         *(uint16_t*)((uint8_t*)obj + 0x140) = 1;
         return obj;
     }

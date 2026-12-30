@@ -618,8 +618,8 @@ class VSBase {
 public:
     Value& Top0() const { return *pCurrent; }
     Value& Top1() const { return *(pCurrent - 1); }
-    __forceinline void PushBack(const Value& v) { ++pCurrent; ::new (static_cast<void*>(pCurrent)) Value(v); }   // Q14: 14512 B without
-    void PushBackNRC(Value& v) { ++pCurrent; ::new (static_cast<void*>(pCurrent)) Value(v, Value::NotRefCounted); }
+    __forceinline void PushBack(const Value& v) { ++pCurrent; ::new (pCurrent) Value(v); }   // Q14: 14512 B without
+    void PushBackNRC(Value& v) { ++pCurrent; ::new (pCurrent) Value(v, Value::NotRefCounted); }
     __forceinline void PopBack() { pCurrent->~Value(); --pCurrent; }   // Q14: 13440 B without
     __forceinline void PopBack2() { PopBack(); PopBack(); }   // Q14: 13448 B without
     void PopBack(unsigned int num) { while (num--) { PopBack(); } }

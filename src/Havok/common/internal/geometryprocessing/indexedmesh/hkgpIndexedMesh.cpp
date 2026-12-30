@@ -3210,7 +3210,7 @@ struct Owner {
 Page* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(Owner* owner)
 {
     Node* tail = 0;
-    Page* page = (*reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)).table->allocate(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc), 0x620);
+    Page* page = (*reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)).table->allocate(&hkContainerHeapAllocator_s_alloc, 0x620);
     if (page)
     {
         for (int i = 31; i >= 0; --i) {
@@ -4397,7 +4397,7 @@ HashSlotCopy* hkArray_reserve_hkgpIndexedMeshDefinitions(HashTableCopy* table, H
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc), reinterpret_cast<LocalHashTable*>((HashTable*)table), capacity, 8);
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), &hkContainerHeapAllocator_s_alloc, reinterpret_cast<LocalHashTable*>((HashTable*)table), capacity, 8);
     }
     else
     {

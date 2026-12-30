@@ -151,7 +151,7 @@ extern uint8_t * BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
 
 inline uint32_t decref_17(int64_t v1, uint8_t * v2, uint8_t * v3)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v2);
+    uint32_t count = _InterlockedDecrement((long *)&*v2);
     if (count == 0) {
         (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v3 + 8))(v3,v1);
     }
@@ -198,7 +198,7 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
         *(uint8_t **)(v1 + 0x50) = v3;
         if (v2 != (uint8_t *)0x0) {
             v3 = v2 + 8;
-            if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
+            if (_InterlockedDecrement((long *)&*v3) == 0) {
                 (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,v1);
             }
         }
@@ -216,7 +216,7 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
         *(uint8_t **)(v1 + 0x60) = v3;
         if (v2 != (uint8_t *)0x0) {
             v3 = v2 + 8;
-            if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
+            if (_InterlockedDecrement((long *)&*v3) == 0) {
                 (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,v1);
             }
         }
@@ -924,7 +924,7 @@ extern "C" void BSDistantObjectInstanceRenderer_CreateRenderPass(BSDistantObject
     self->pPass = rcx;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rcx) + 8) = BSDFPrePassShader_pInstance;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self->pPass) + 0x48) = edi;
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self->pPass) + 0x4c) = 0;
+    *(reinterpret_cast<uint8_t*>(self->pPass) + 0x4c) = 0;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_CreateRenderPass
 

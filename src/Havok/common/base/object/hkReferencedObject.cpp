@@ -40,7 +40,7 @@ void hkReferencedObject::removeReferences(const hkReferencedObject* const* objec
     for (int i = 0; i < numObjects; ++i) {
         const hkReferencedObject* obj = *reinterpret_cast<const hkReferencedObject* const*>(cur);
         if (obj->m_memSizeAndFlags != 0) {
-            long* refCountPtr = const_cast<long*>(&obj->m_memSizeAndRefCount);
+            long* refCountPtr = &obj->m_memSizeAndRefCount;
             long oldVal;
             long newVal;
             do {

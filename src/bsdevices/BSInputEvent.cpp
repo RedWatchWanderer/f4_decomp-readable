@@ -587,7 +587,7 @@ InputEvent* BSInputEventQueue::BSInputEventQueue_GetQueueHead(uint32_t& arTimeCo
 
     InputEvent* cur = pQueueHead;
     while (ShouldAdvance(cur, &arTimeCount))
-        cur = (InputEvent*)cur->pNext;
+        cur = cur->pNext;
 
     arTimeCount = uiCount;
 

@@ -2214,9 +2214,9 @@ unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, Arg1* ap
 	v2 = (Type2_0*)r1;
 	if (!(unsigned int)r1)
 	{
-	Type2_0* v1 = (Type2_0*)apThis->p0;
+	Type2_0* v1 = apThis->p0;
 	apThis->p0->p0 = apArg1;
-	v2 = (Type2_0*)v1;
+	v2 = v1;
 	}
 	return !apThis->p0->p0;
 }
@@ -2263,9 +2263,9 @@ unsigned int BSClothUtils_lambda_0e919126_operator_call(Object* apThis, Arg1* ap
 	v2 = (Type3_0*)r1;
 	if (!(unsigned int)r1)
 	{
-	Type3_0* v1 = (Type3_0*)apThis->p0;
+	Type3_0* v1 = apThis->p0;
 	apThis->p0->p0 = apArg1;
-	v2 = (Type3_0*)v1;
+	v2 = v1;
 	}
 	return !apThis->p0->p0;
 }
@@ -3270,7 +3270,7 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* a
     mask = 0;
     hclBuffer_ctor(apArg1);
     int64_t mask2;
-    *(void**)apArg1 = (void*)BSClothUtils_BSTriShapeBuffer_vftable;
+    *(void**)apArg1 = BSClothUtils_BSTriShapeBuffer_vftable;
     (&apArg1->m110)[0] = (Object4*)(apArg2);
     if (0 != apArg2)
     {

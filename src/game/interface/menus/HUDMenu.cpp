@@ -682,7 +682,7 @@ bool HUDMenu::OnHUDMessage(const HUDData& arHUDData)
     }
 
     if (messageType == HUDCRC32_HDT_UPDATE_HUD_OPACITY) {
-        void* renderer = Interface3D_Renderer_GetByName(*(const BSFixedString*)((uint8_t*)this + 0x48));
+        void* renderer = Interface3D_Renderer_GetByName(*(const BSFixedString*)(this + 0x48));
         if (renderer)
             *(float*)((uint8_t*)renderer + 0x48) = fHUDOpacity_uValue_str;
         return true;
@@ -751,7 +751,7 @@ struct HUDMenu
     const ListenerArray& Listeners() const
     {
         return *reinterpret_cast<const ListenerArray*>(
-            reinterpret_cast<const unsigned char*>(this) + 0x200);
+            this + 0x200);
     }
 };
 
@@ -1355,8 +1355,8 @@ void PowerArmorGeometry_dtor(__int64 obj)
     __int64 ptr7;
     int interlockedDecrement3;
     *(__int64*)obj = (__int64)PowerArmorGeometry_vftable_SimpleAnimationGraphManagerHolder;
-    *(__int64*)((char*)obj + 0x18) = (__int64)PowerArmorGeometry_vftable_PreloadPowerArmor;
-    *(__int64*)((char*)obj + 0x20) = (__int64)PowerArmorGeometry_vftable_ExitPowerArmor;
+    *(__int64*)(obj + 0x18) = (__int64)PowerArmorGeometry_vftable_PreloadPowerArmor;
+    *(__int64*)(obj + 0x20) = (__int64)PowerArmorGeometry_vftable_ExitPowerArmor;
     value = *(int*)S47_HUDMenu;
     flag = (unsigned char)((unsigned char)value & 1);
     if (flag == 0) {
@@ -1401,7 +1401,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     BSTEventSource_ExitPowerArmor_Event_UnregisterSink(value16, value15);
     ptr = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spdbHUDRain_m_pObject;
     if (ptr != 0) {
-        ptr5 = (__int64)(int*)((char*)ptr + 8);
+        ptr5 = (__int64)(int*)(ptr + 8);
         interlockedDecrement = _InterlockedDecrement((long*)ptr5);
         if (interlockedDecrement == 0) {
             *(__int64*)ptr;
@@ -1411,7 +1411,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     ptr2 = obj + 320;
     index = *(__int64*)ptr2;
     if (index != 0) {
-        value17 = *(int*)((char*)ptr2 + 0x10);
+        value17 = *(int*)(ptr2 + 0x10);
         if (value17 != 0) {
             count = value17;
             do {
@@ -1423,7 +1423,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
         }
         value19 = ptr2;
         BSTArrayHeapAllocator_Deallocate(value19);
-        *(int*)((char*)ptr2 + 0x10) = 0;
+        *(int*)(ptr2 + 0x10) = 0;
     }
     value20 = ptr2 + 16;
     BSTArrayBase_dtor(value20);
@@ -1437,7 +1437,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     BSTArrayHeapAllocator_dtor(value24);
     ptr3 = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPipboyPAGlass_m_pObject;
     if (ptr3 != 0) {
-        ptr6 = (__int64)(int*)((char*)ptr3 + 8);
+        ptr6 = (__int64)(int*)(ptr3 + 8);
         interlockedDecrement2 = _InterlockedDecrement((long*)ptr6);
         if (interlockedDecrement2 == 0) {
             *(__int64*)ptr3;
@@ -1446,14 +1446,14 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     ptr4 = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPADashDials_m_pObject;
     if (ptr4 != 0) {
-        ptr7 = (__int64)(int*)((char*)ptr4 + 8);
+        ptr7 = (__int64)(int*)(ptr4 + 8);
         interlockedDecrement3 = _InterlockedDecrement((long*)ptr7);
         if (interlockedDecrement3 == 0) {
             *(__int64*)ptr4;
             ((VObject3*)ptr4)->Unk_01();
         }
     }
-    *(__int64*)((char*)obj + 0xc0) = (__int64)BSTValueEventSink_CurrentRadiationSourceCount_vftable;
+    *(__int64*)(obj + 0xc0) = (__int64)BSTValueEventSink_CurrentRadiationSourceCount_vftable;
     value25 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
     if (value25 != 0) {
         value26 = obj + 192;
@@ -1463,8 +1463,8 @@ void PowerArmorGeometry_dtor(__int64 obj)
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadiationSourceCount_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadiationSourceCount_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    *(__int64*)((char*)obj + 0xc0) = (__int64)BSTEventSink_CurrentRadiationSourceCount_vftable;
-    *(__int64*)((char*)obj + 0xa0) = (__int64)BSTValueEventSink_CurrentRadsPercentOfLethal_vftable;
+    *(__int64*)(obj + 0xc0) = (__int64)BSTEventSink_CurrentRadiationSourceCount_vftable;
+    *(__int64*)(obj + 0xa0) = (__int64)BSTValueEventSink_CurrentRadsPercentOfLethal_vftable;
     value28 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
     if (value28 != 0) {
         value29 = obj + 160;
@@ -1474,8 +1474,8 @@ void PowerArmorGeometry_dtor(__int64 obj)
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadsPercentOfLethal_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadsPercentOfLethal_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    *(__int64*)((char*)obj + 0xa0) = (__int64)BSTEventSink_CurrentRadsPercentOfLethal_vftable;
-    *(__int64*)((char*)obj + 0x80) = (__int64)BSTValueEventSink_CurrentRadsDisplayMagnitude_vftable;
+    *(__int64*)(obj + 0xa0) = (__int64)BSTEventSink_CurrentRadsPercentOfLethal_vftable;
+    *(__int64*)(obj + 0x80) = (__int64)BSTValueEventSink_CurrentRadsDisplayMagnitude_vftable;
     value31 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
     if (value31 != 0) {
         value32 = obj + 128;
@@ -1485,8 +1485,8 @@ void PowerArmorGeometry_dtor(__int64 obj)
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadsCount_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadsCount_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    *(__int64*)((char*)obj + 0x80) = (__int64)BSTEventSink_CurrentRadsDisplayMagnitude_vftable;
-    *(__int64*)((char*)obj + 0x68) = (__int64)BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
+    *(__int64*)(obj + 0x80) = (__int64)BSTEventSink_CurrentRadsDisplayMagnitude_vftable;
+    *(__int64*)(obj + 0x68) = (__int64)BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
     value34 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
     if (value34 != 0) {
         value35 = obj + 104;
@@ -1496,8 +1496,8 @@ void PowerArmorGeometry_dtor(__int64 obj)
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->PlayerReloaded_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->PlayerReloaded_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    *(__int64*)((char*)obj + 0x68) = (__int64)BSTEventSink_PlayerWeaponReloadEvent_vftable;
-    *(__int64*)((char*)obj + 0x48) = (__int64)BSTValueEventSink_PlayerAmmoCountEvent_vftable;
+    *(__int64*)(obj + 0x68) = (__int64)BSTEventSink_PlayerWeaponReloadEvent_vftable;
+    *(__int64*)(obj + 0x48) = (__int64)BSTValueEventSink_PlayerAmmoCountEvent_vftable;
     value37 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
     if (value37 != 0) {
         value38 = obj + 72;
@@ -1507,8 +1507,8 @@ void PowerArmorGeometry_dtor(__int64 obj)
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->NextAmmoCount_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->NextAmmoCount_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    *(__int64*)((char*)obj + 0x48) = (__int64)BSTEventSink_PlayerAmmoCountEvent_vftable;
-    *(__int64*)((char*)obj + 0x30) = (__int64)BSTValueEventSink_PipboyLightEvent_vftable;
+    *(__int64*)(obj + 0x48) = (__int64)BSTEventSink_PlayerAmmoCountEvent_vftable;
+    *(__int64*)(obj + 0x30) = (__int64)BSTValueEventSink_PipboyLightEvent_vftable;
     value40 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
     if (value40 != 0) {
         value41 = obj + 48;
@@ -1518,9 +1518,9 @@ void PowerArmorGeometry_dtor(__int64 obj)
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->PipboySpotLightEvent_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->PipboySpotLightEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    *(__int64*)((char*)obj + 0x30) = (__int64)BSTEventSink_PipboyLightEvent_vftable;
-    *(__int64*)((char*)obj + 0x20) = (__int64)BSTEventSink_ExitPowerArmor_Event_vftable;
-    *(__int64*)((char*)obj + 0x18) = (__int64)BSTEventSink_PreloadPowerArmor_Event_vftable;
+    *(__int64*)(obj + 0x30) = (__int64)BSTEventSink_PipboyLightEvent_vftable;
+    *(__int64*)(obj + 0x20) = (__int64)BSTEventSink_ExitPowerArmor_Event_vftable;
+    *(__int64*)(obj + 0x18) = (__int64)BSTEventSink_PreloadPowerArmor_Event_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = 0;
     SimpleAnimationGraphManagerHolder_dtor(obj);
 }
@@ -1926,7 +1926,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 {
 	Local8 kLocal8;
 	Local10 kLocal10;
-	NiNode* pf02 = (NiNode*)spPipboyPAGlass;
+	NiNode* pf02 = spPipboyPAGlass;
 	if (pf02)
 	{
 	pf02->SetAppCulled(1);
@@ -1943,7 +1943,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	BSAnimationGraphManager_RemoveDependentManager(kLocal10.p0, &kLocal8);
 	}
 	}
-	Type6_0* v1 = (Type6_0*)kLocal8.p0;
+	Type6_0* v1 = kLocal8.p0;
 	if (v1)
 	{
 	if (!_InterlockedDecrement(&v1->u8))
@@ -1951,7 +1951,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	v1->V0(1);
 	}
 	}
-	Type4_0* v2 = (Type4_0*)kLocal10.p0;
+	Type4_0* v2 = kLocal10.p0;
 	if (v2)
 	{
 	if (!_InterlockedDecrement(&v2->u8))
@@ -1967,7 +1967,7 @@ namespace ns_PowerArmorGeometry_GetPipboyPAGeometry {
     struct PowerArmorGeometry { char m_pad[1];
     PowerArmorGeometry* GetPipboyPAGeometry();
 };
-PowerArmorGeometry* PowerArmorGeometry::GetPipboyPAGeometry() { return (PowerArmorGeometry*)((char*)this + 0xf0); }
+PowerArmorGeometry* PowerArmorGeometry::GetPipboyPAGeometry() { return (PowerArmorGeometry*)(this + 0xf0); }
 }   // namespace ns_PowerArmorGeometry_GetPipboyPAGeometry
 
 // @f4 0x14127ac80
@@ -2694,7 +2694,7 @@ extern "C" HUDLocationText* HUDLocationText_ctor(HUDLocationText* self)
     self->vtable50 = &HUDLocationText_vftable_BSTEventSink;
     void** p = &self->ThrottleA_pHead;
     p[0] = nullptr;
-    p[1] = reinterpret_cast<void*>(p);
+    p[1] = p;
     p[2] = nullptr;
     p[3] = nullptr;
     p[4] = nullptr;
@@ -9039,7 +9039,7 @@ void BSTArrayHeapAllocator_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTValueEventSink_BSTEventValueData_dtor_ExplosiveIndicatorResultEvent(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x18));
+    uint8_t value1 = *((self + 0x18));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
         if (value2 != 0) {
@@ -9048,7 +9048,7 @@ void BSTValueEventSink_BSTEventValueData_dtor_ExplosiveIndicatorResultEvent(char
         }
         BSTArrayBase_dtor((self + 0x10));
         BSTArrayHeapAllocator_dtor(self);
-        *reinterpret_cast<uint8_t*>((self + 0x18)) = 0;
+        *((self + 0x18)) = 0;
     }
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_ExplosiveIndicatorResultEvent

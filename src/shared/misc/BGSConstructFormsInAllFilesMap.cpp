@@ -727,7 +727,7 @@ extern "C" void BGSConstructedForms_AddFormData(BGSConstructedForms* self, void*
         return;
     }
     uint8_t* inner = static_cast<uint8_t*>(*arg);
-    uint8_t type = *reinterpret_cast<uint8_t*>(inner + 0x1a);
+    uint8_t type = *(inner + 0x1a);
     if (type == 0x3f || type == 0x4a) {
         BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk18, arg);
     } else {

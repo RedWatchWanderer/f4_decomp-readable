@@ -128,7 +128,7 @@ struct Array_TES_dtor : BSTArrayHeapAllocator, BSTArrayBase {
     {
         Clear();
         BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
-        BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(this));
+        BSTArrayHeapAllocator_dtor(this);
     }
 };
 

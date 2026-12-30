@@ -1486,9 +1486,9 @@ extern "C" int PipboyStatusData_ProcessEvent_MenuOpenCloseEvent(PipboyStatusData
     if (key->MenuName == v) {
         uint8_t b = key->bOpening;
         void* obj = PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(self->pPendingRegistersA_pBuffer, &PipboyStatusData_IsInVatsKeySC);
-        if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x18) != b) {
+        if (*(reinterpret_cast<uint8_t*>(obj) + 0x18) != b) {
             void** vt = *reinterpret_cast<void***>(obj);
-            *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x18) = b;
+            *(reinterpret_cast<uint8_t*>(obj) + 0x18) = b;
             reinterpret_cast<void(*)(void*)>(vt[5])(obj);
         }
     }
@@ -2607,7 +2607,7 @@ uint32_t PipboyStatusData_lambda_bf5eea74_operator_call(char* self, char* arItem
 {
     char* value1 = *reinterpret_cast<char**>(arItem);
     char* value2 = *reinterpret_cast<char**>((self + 0x8));
-    uint8_t value3 = *reinterpret_cast<uint8_t*>((value1 + 0x1A));
+    uint8_t value3 = *((value1 + 0x1A));
     uint32_t value4 = *reinterpret_cast<uint32_t*>(value2);
     if (value3 == 0x1D) {
         char* value5 = *reinterpret_cast<char**>((value1 + 0x1E0));
@@ -2618,7 +2618,7 @@ uint32_t PipboyStatusData_lambda_bf5eea74_operator_call(char* self, char* arItem
             uint32_t value9 = *reinterpret_cast<uint32_t*>((value1 + 0x14));
             if (value9 != value8) {
                 char* value10 = *reinterpret_cast<char**>((self + 0x10));
-                *reinterpret_cast<uint8_t*>(value10) = 1;
+                *value10 = 1;
                 return 0;
             }
             return 1;

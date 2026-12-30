@@ -2239,7 +2239,7 @@ struct Object3 {
 
 static inline Object3* ConstructImpl(Object3* impl, AnimationEventArguments* tmp)
 {
-    ((void**)impl)[0] = (void*)std_Func_impl_vftable_AnimationEventArguments;
+    ((void**)impl)[0] = std_Func_impl_vftable_AnimationEventArguments;
     ((void**)impl)[1] = tmp->pSender;
     BSFixedString_ctor_2((uint8_t*)impl + 0x10, &tmp->sEventName);
     ((void**)impl)[3] = tmp->rVM;

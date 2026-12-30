@@ -3770,7 +3770,7 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel(uint8_t *se
     uint8_t *this_00;
 
     stack_uiSize = *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
-    ((CombatBehaviorStack *)((uint8_t *)apThread))->CheckBuffer(stack_uiSize + 0x28U);
+    ((CombatBehaviorStack *)(apThread))->CheckBuffer(stack_uiSize + 0x28U);
     stack_uiSize2 = ((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
     ((fields::CombatBehaviorThread *)apThread)->Stack_uiSize = stack_uiSize + 0x28U;
     this_00 = (uint8_t *)((uint64_t)stack_uiSize2 + *(int64_t *)apThread);

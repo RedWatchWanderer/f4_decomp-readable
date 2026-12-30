@@ -3520,7 +3520,7 @@ bool TextMeshProvider::generatePackedMesh(VertexOutput* verOut, const TextMeshLa
     {
         if (glyphCount >= GlyphChunkSize)
         {
-            verOut->SetVertices(0, glyphOffset * 4, a8 ? (void*)verA8 : (void*)verC32, GlyphChunkSize * 4);
+            verOut->SetVertices(0, glyphOffset * 4, a8 ? verA8 : (void*)verC32, GlyphChunkSize * 4);
             verOut->SetIndices(0, glyphOffset * 6, indices, GlyphChunkSize * 6);
             glyphCount = 0;
             glyphOffset += GlyphChunkSize;
@@ -3562,7 +3562,7 @@ bool TextMeshProvider::generatePackedMesh(VertexOutput* verOut, const TextMeshLa
 
     if (glyphCount)
     {
-        verOut->SetVertices(0, glyphOffset * 4, a8 ? (void*)verA8 : (void*)verC32, glyphCount * 4);
+        verOut->SetVertices(0, glyphOffset * 4, a8 ? verA8 : (void*)verC32, glyphCount * 4);
         verOut->SetIndices(0, glyphOffset * 6, indices, glyphCount * 6);
     }
     else

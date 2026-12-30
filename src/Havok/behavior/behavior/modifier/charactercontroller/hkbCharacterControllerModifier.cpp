@@ -48,7 +48,7 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier()
 {
     hkbNode_ctor_hkbNodeType(this, (hkbNodeType)0x42);
     m_enable_m_bool = (uint8_t)0x1;
-    ((void**)this)[0] = (void*)hkbCharacterControllerModifier_vftable;
+    ((void**)this)[0] = hkbCharacterControllerModifier_vftable;
     m_controlData.unk00 = (uint32_t)0x3f800000;
     (&m_controlData.unk04)[0] = (uint32_t)0x3f800000;
     m_controlData.unk08 = 0;

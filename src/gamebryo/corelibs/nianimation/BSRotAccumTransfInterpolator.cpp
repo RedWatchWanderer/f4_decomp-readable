@@ -32,9 +32,9 @@ __int64 BSRotAccumTransfInterpolator_LinkObject(__int64 obj)
         result = (unsigned int)*(unsigned short*)(ptr + 0x10);
         ptr2 = *(__int64*)(ptr + 0x28);
         if ((unsigned int)result != 0) {
-            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fW = (unsigned int)*(int*)((char*)ptr2 + 4);
-            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fX = (unsigned int)*(int*)((char*)ptr2 + 8);
-            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fY = (unsigned int)*(int*)((char*)ptr2 + 0xc);
+            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fW = (unsigned int)*(int*)(ptr2 + 4);
+            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fX = (unsigned int)*(int*)(ptr2 + 8);
+            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fY = (unsigned int)*(int*)(ptr2 + 0xc);
             result = (unsigned int)*(int*)(ptr2 + 0x10);
             *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fZ = (unsigned int)result;
         }

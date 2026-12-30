@@ -119,13 +119,13 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
         ((::TESPackage *)(v7))->SetPackType((::PTYPE)(0x22));
         *(uint32_t *)(v7 + 0x20) = *(uint32_t *)(v7 + 0x20) | 6;
         PackageLocation_ctor(s158);
-        ((::PackageLocation *)(s158))->SetLocReference((::TESObjectREFR *)((uint8_t *)this_00));
+        ((::PackageLocation *)(s158))->SetLocReference((::TESObjectREFR *)(this_00));
         ((::TESPackage *)(v7))->SetPackageLocation((::PackageLocation const *)(s158));
-        ::InitializeFields0And8And10((uint8_t *)s138);
+        ::InitializeFields0And8And10(s138);
         ((::TESPackage *)(v7))->SetPackageTarget((::PackageTarget *)(s138));
         *(uint32_t *)(v7 + 0xc0) = 0x28;
         ((::PackageTarget *)(*(uint8_t **)(v7 + 0x40)))->SetTargType((::PACK_TARG_TYPE)(0));
-        ((::PackageTarget *)(*(uint8_t **)(v7 + 0x40)))->SetTargReference((::TESObjectREFR *)((uint8_t *)this_00));
+        ((::PackageTarget *)(*(uint8_t **)(v7 + 0x40)))->SetTargReference((::TESObjectREFR *)(this_00));
         ((::PackageTarget *)(*(uint8_t **)(v7 + 0x40)))->SetTargValue(0);
         *(uint32_t *)(v7 + 0x20) = *(uint32_t *)(v7 + 0x20) & 0xff7fffff;
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ComputeLastTimeProcessed();

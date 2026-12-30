@@ -141,7 +141,7 @@ public:
     }
 
 private:
-    bool IsLocal() const { return static_cast<const void*>(pImplementation) == static_cast<const void*>(&Space); }
+    bool IsLocal() const { return pImplementation == static_cast<const void*>(&Space); }
 
     void Tidy()
     {

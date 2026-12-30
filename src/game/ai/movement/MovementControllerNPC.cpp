@@ -7752,7 +7752,7 @@ struct OptWarpToMessageArray
 bool BSTArray_OptWarpToMessage_BSScrapArrayAllocator_InitialReserve(OptWarpToMessageArray* this_, unsigned int aiReserveSize)
 {
     OptWarpToMessageArrayFunctor functor;
-    functor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.pAllocator = &this_->allocator;
     return BSTArrayBase_InitialReserve(&this_->base, &functor, aiReserveSize, 0x40u);
 }
@@ -7786,7 +7786,7 @@ extern "C" {
 
 void BSTArray_MoveItems_MovementMessage(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)self;
+    void* param_rax = self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;

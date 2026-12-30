@@ -2644,7 +2644,7 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorResetResour
 	unsigned int v1 = this->uiSize;
 	Arg1 kResult(this, v1);
 	this->uiSize = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)((char*)this->pBuffer + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)v1);
 	if (v2)
 	{
 	CombatBehaviorResetResource_ctor(v2, auiArg2);
@@ -3650,7 +3650,7 @@ struct Object5
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorAvoidThreat(CombatBehaviorStack* apArg1)
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x30)));
+    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x30)));
     if (sub->m10 != 0)
     {
         Object3* value2 = sub->m10;
@@ -3796,7 +3796,7 @@ struct Object5
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorDodgeThreat(CombatBehaviorStack* apArg1)
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x28)));
+    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x28)));
     if (sub->m10 != 0)
     {
         Object3* value2 = sub->m10;
@@ -3863,7 +3863,7 @@ struct Object5
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorEvadeThreat(CombatBehaviorStack* apArg1)
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x18)));
+    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x18)));
     if (sub->m10 != 0)
     {
         Object3* value2 = sub->m10;
@@ -14319,7 +14319,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorImmediateFallbackSe
 	v2->uc = 0;
 	v2->f8 = v3;
 	}
-	Blob2* u1202 = (Blob2*)((char*)apArg1->u0 + (unsigned __int64)apArg1->u120);
+	Blob2* u1202 = (Blob2*)(apArg1->u0 + (unsigned __int64)apArg1->u120);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg2, &u1202->k4, 4, 4);
 	AITimer_LoadGame(&u1202->k8, auiArg2);
 }
@@ -14489,7 +14489,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_LoadGame(vo
 	v2->u0 = 0;
 	v2->u8 = 0;
 	}
-	Blob2* u1202 = (Blob2*)((char*)apArg1->u0 + (unsigned __int64)apArg1->u120);
+	Blob2* u1202 = (Blob2*)(apArg1->u0 + (unsigned __int64)apArg1->u120);
 	CombatBehaviorAvoidThreatBase_LoadGame(u1202, auiArg2);
 	AITimer_LoadGame(&u1202->k10, auiArg2);
 }

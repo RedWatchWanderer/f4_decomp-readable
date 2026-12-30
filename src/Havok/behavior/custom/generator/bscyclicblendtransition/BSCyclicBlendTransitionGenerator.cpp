@@ -813,7 +813,7 @@ void hkArray_hkbBlenderGenerator_hkContainerHeapAllocator_clearAndDeallocate(hkA
     {
         void* vtable = (void*)hkContainerHeapAllocator_s_alloc[0];
         void* data = thisPtr->m_data;
-        ((void(__fastcall*)(__int64*, void*, uint32_t))((void**)vtable)[4])((__int64*)hkContainerHeapAllocator_s_alloc, data, (capacityAndFlags & 0x3FFFFFFF) * 8);
+        ((void(__fastcall*)(__int64*, void*, uint32_t))((void**)vtable)[4])(hkContainerHeapAllocator_s_alloc, data, (capacityAndFlags & 0x3FFFFFFF) * 8);
         thisPtr->m_data = nullptr;
         thisPtr->m_capacityAndFlags = 0x80000000;
     }

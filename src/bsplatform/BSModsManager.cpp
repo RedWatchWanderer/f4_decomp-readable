@@ -10304,7 +10304,7 @@ extern "C" void* std_rotate_bnet_Platform(void* dst, void* src, void* end)
     if (dst != src && src != end) {
         std_Rotate_bnet_Platform_int64_bnet_Platform(dst, src, end, 0, 0);
     }
-    uint64_t count = (static_cast<uint8_t*>(end) - static_cast<uint8_t*>(src)) >> 2;
+    uint64_t count = (static_cast<uint8_t*>(end) - src) >> 2;
     return static_cast<uint8_t*>(dst) + count * 4;
 }
 }   // namespace ns_std_rotate_bnet_Platform

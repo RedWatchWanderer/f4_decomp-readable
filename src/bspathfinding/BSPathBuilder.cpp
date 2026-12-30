@@ -2986,7 +2986,7 @@ uint32_t BoolArrayScrap::Add(bool&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(bool));
-    new (&static_cast<bool*>(data)[index]) bool(static_cast<bool&&>(item));
+    new (&static_cast<bool*>(data)[index]) bool(item);
     return index;
 }
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_Add_BSPathBuilder
@@ -3749,7 +3749,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSNavmesh()
 
 // @f4 0x142529d70
 struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_QActorAttributes(Obj* self) { return (Obj*)((char*)self + 0xc0); }
+Obj* BSPathingRequest_QActorAttributes(Obj* self) { return (Obj*)(self + 0xc0); }
 
 // @f4 0x142529d80
 namespace ns_BSPathingRequest_QAllowUnattachedCell {

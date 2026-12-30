@@ -3050,7 +3050,7 @@ void AddToAccumArray(uint64_t apAccumA, uint64_t apNode)
     uint32_t addUninitialized;
     t0 = *(uint32_t*)((uint8_t*)(uint8_t*)apAccumA + 0x8);
     *(uint64_t*)((uint8_t*)l18 + 0x8) = apAccumA;
-    *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(apAccumA + (uint64_t)0x10), ((uint8_t*)l18), t0, 8);
     if ((addUninitialized != 0xffffffffu)) {
         if (((*(uint64_t*)((uint8_t*)(uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
@@ -3184,7 +3184,7 @@ struct RefPointer {
     RefPointer(BSLight* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
+            _InterlockedIncrement(&object->m_uiRefCount);
         }
     }
     BSLight* object;
@@ -3218,7 +3218,7 @@ struct RefPointer {
     RefPointer(BSPortalSharedNode* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
+            _InterlockedIncrement(&object->m_uiRefCount);
         }
     }
     BSPortalSharedNode* object;
@@ -4745,7 +4745,7 @@ namespace ns_NiDirectionalLight_GetWorldDirection {
     struct NiDirectionalLight { char m_pad[1];
     NiDirectionalLight* GetWorldDirection();
 };
-NiDirectionalLight* NiDirectionalLight::GetWorldDirection() { return (NiDirectionalLight*)((char*)this + 0x170); }
+NiDirectionalLight* NiDirectionalLight::GetWorldDirection() { return (NiDirectionalLight*)(this + 0x170); }
 }   // namespace ns_NiDirectionalLight_GetWorldDirection
 
 // @f4 0x142817820
@@ -4753,7 +4753,7 @@ namespace ns_NiPointLight_GetWorldLocation {
     struct NiPointLight { char m_pad[1];
     NiPointLight* GetWorldLocation();
 };
-NiPointLight* NiPointLight::GetWorldLocation() { return (NiPointLight*)((char*)this + 0xa0); }
+NiPointLight* NiPointLight::GetWorldLocation() { return (NiPointLight*)(this + 0xa0); }
 }   // namespace ns_NiPointLight_GetWorldLocation
 
 // @f4 0x142817830
@@ -4834,7 +4834,7 @@ extern "C" {
 
 void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)self;
+    void* param_rax = self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;

@@ -2696,7 +2696,7 @@ public:
 };
 
 void BSAudioManager::BSAudioManager_InvalidateAudioSourceID(unsigned int value) {
-    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(this) + 0x20c) & 1) == 0)
+    if ((*(reinterpret_cast<unsigned char*>(this) + 0x20c) & 1) == 0)
         return;
 
     BSSpinLock_Lock(&MessageSpinLock, 0);
@@ -4745,7 +4745,7 @@ __forceinline bool GetAtEntry(__int64 entry, __int64& value) throw()
 {
     bool valid = entry != 0;
     if (valid)
-        value = *(__int64*)((char*)entry + 8);
+        value = *(__int64*)(entry + 8);
     return valid;
 }
 struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2ce7b_operator_call(__int64 self, unsigned int auiMSID, __int64 apMSound)
@@ -7915,9 +7915,9 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 obj2)
     __int64 ptr7;
     __int64 value8;
     __int64 value9;
-    ptr = *(__int64*)((char*)obj + 8);
-    count = *(int*)((char*)obj + 0x38);
-    cursor = *(__int64*)((char*)obj + 0x30);
+    ptr = *(__int64*)(obj + 8);
+    count = *(int*)(obj + 0x38);
+    cursor = *(__int64*)(obj + 0x30);
     value = ptr + 128;
     if (count != 0) {
         do {
@@ -7928,34 +7928,34 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 obj2)
             --count;
             ptr3 = ptr2 + 288;
             BSCRC32_GenerateCRC_2(value3, value5, 0);
-            ptr4 = *(__int64*)((char*)ptr3 + 0x20);
+            ptr4 = *(__int64*)(ptr3 + 0x20);
             if (ptr4 != 0) {
-                value6 = ((unsigned int)*(int*)((char*)ptr3 + 4) - 1) & (__int64)(unsigned int)(int)value4;
+                value6 = ((unsigned int)*(int*)(ptr3 + 4) - 1) & (__int64)(unsigned int)(int)value4;
                 value7 = value6 + (value6 << 1);
                 ptr5 = ptr4 + (value7 << 3);
-                if (*(__int64*)((char*)ptr4 + value7 * 8 + 16) != 0) {
+                if (*(__int64*)(ptr4 + value7 * 8 + 16) != 0) {
                     ptr6 = 0;
                     again:
                     if (*(int*)ptr5 != (int)value2) {
                         ptr6 = ptr5;
-                        ptr5 = *(__int64*)((char*)ptr5 + 0x10);
-                        if (ptr5 != *(__int64*)((char*)ptr3 + 0x10)) goto again;
+                        ptr5 = *(__int64*)(ptr5 + 0x10);
+                        if (ptr5 != *(__int64*)(ptr3 + 0x10)) goto again;
                         goto done;
                     }
-                    ptr7 = *(__int64*)((char*)ptr5 + 0x10);
-                    value8 = *(__int64*)((char*)ptr3 + 0x10);
-                    value9 = *(__int64*)((char*)ptr5 + 8);
+                    ptr7 = *(__int64*)(ptr5 + 0x10);
+                    value8 = *(__int64*)(ptr3 + 0x10);
+                    value9 = *(__int64*)(ptr5 + 8);
                     if (ptr7 == value8) {
                         if (ptr6 != 0) {
-                            *(__int64*)((char*)ptr6 + 0x10) = value8;
+                            *(__int64*)(ptr6 + 0x10) = value8;
                         }
-                        *(__int64*)((char*)ptr5 + 0x10) = 0;
+                        *(__int64*)(ptr5 + 0x10) = 0;
                     } else {
-                        *(__int64*)((char*)ptr5 + 0x10) = 0;
+                        *(__int64*)(ptr5 + 0x10) = 0;
                         ((Callback)imp_memcpy_s)(ptr5, 24, ptr7, 24);
-                        *(__int64*)((char*)ptr7 + 0x10) = 0;
+                        *(__int64*)(ptr7 + 0x10) = 0;
                     }
-                    *(int*)((char*)ptr3 + 8) += 1;
+                    *(int*)(ptr3 + 8) += 1;
                     if (value9 != 0) {
                         BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_dtor(value9);
                         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
@@ -7968,7 +7968,7 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 obj2)
             done:
             cursor += 4;
             if ((unsigned __int64)cursor >= (unsigned __int64)value) {
-                ptr = *(__int64*)((char*)ptr + 0x80);
+                ptr = *(__int64*)(ptr + 0x80);
                 if (ptr != 0) {
                     cursor = ptr;
                     value = ptr + 128;
@@ -9644,7 +9644,7 @@ bool BSTScatterTableKernel_GetAt_BSAudioManager_7(HashTable* table, Object* buck
             if (previous != 0)
             {
                 if (!_InterlockedDecrement(&previous->uiRefCount))
-                    SyncedSeekInfo_scalar_deleting_dtor((void*)previous, 1);
+                    SyncedSeekInfo_scalar_deleting_dtor(previous, 1);
             }
         }
     }
@@ -13007,7 +13007,7 @@ extern "C" AudioLoadForPlaybackTask* AudioLoadForPlaybackTask_ctor(AudioLoadForP
 {
     uint32_t edx = 0;
     uint32_t eax = 4;
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(arg) + 0xbe) > 0x80) {
+    if (*(reinterpret_cast<uint8_t*>(arg) + 0xbe) > 0x80) {
         edx = eax;
     }
     QueuedFile_ctor(self, edx, 0, 1);
@@ -14797,7 +14797,7 @@ public:
 
     ~SmallArray() throw()
     {
-        void* data = (capacity & 0x80000000) ? (void*)local : heap;
+        void* data = (capacity & 0x80000000) ? local : heap;
         if (data)
         {
             BSTSmallArrayHeapAllocatorCore_Deallocate();
@@ -16520,8 +16520,8 @@ DataOwner* BSTSmallArray_unsigned_int_2_scalar_deleting_dtor(DataOwner* object, 
 
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer)), (OwnedObject*)object, false);
+            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
     }
 
     return object;
@@ -18134,7 +18134,7 @@ class SmallArray : public SmallAllocator
 public:
     ~SmallArray() throw()
     {
-        void* data = (capacity & 0x80000000) ? (void*)local : heap;
+        void* data = (capacity & 0x80000000) ? local : heap;
         if (data)
         {
             BSTSmallArrayHeapAllocatorCore_Deallocate();

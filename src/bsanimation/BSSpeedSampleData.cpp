@@ -240,7 +240,7 @@ bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleStateData(uint3
                         entry->size = 0;
                     }
                     BSTArrayBase_dtor((BSTArrayBase*)entry);
-                    BSTArrayHeapAllocator_dtor((BSTArrayHeapAllocator*)entry);
+                    BSTArrayHeapAllocator_dtor(entry);
                     entry++;
                     count--;
                 } while (count != 0);

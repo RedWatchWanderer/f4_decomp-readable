@@ -1224,7 +1224,7 @@ uint8_t * CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(uint8_t *)
 
 inline uint32_t decref_20(uint8_t * v1, uint8_t * v2)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v2);
+    uint32_t count = _InterlockedDecrement((long *)&*v2);
     if (count == 0) {
         (*(void (**)(uint8_t *))(*(int64_t *)v1 + 8))(v1);
     }
@@ -1241,7 +1241,7 @@ void CombatPathingRequest::LoadGame(BGSLoadGameBuffer * apLoadGameBuffer)
     int64_t s18 [2];
 
     PathingStreamLoadGame_ctor((uint8_t *)s18,a1);
-    ((BSPathingRequest *)((uint8_t *)self))->BSPathingRequest::Read(*(BSPathingStreamRead *)((uint8_t *)s18));
+    ((BSPathingRequest *)(self))->BSPathingRequest::Read(*(BSPathingStreamRead *)(s18));
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (a1,(uint8_t *)(self + 0x140));
     CombatFlagsT_int_LoadGame((uint8_t *)(self + 0x144),a1);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x148), 4, 4);
@@ -1668,7 +1668,7 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
             ptr2 = value2 + index;
             BSPathingLocation_Write(ptr2, value3);
             value4 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
-            f = *(float*)((char*)ptr2 + 0x30);
+            f = *(float*)(ptr2 + 0x30);
             value5 = value4 + 4;
             if (value5 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
                 BGSSaveGameBuffer_ExpandBuffer(obj2, value5);
@@ -1676,14 +1676,14 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
             *(float*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer) = f;
             *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value5;
             value6 = value5 + 4;
-            f2 = *(float*)((char*)ptr2 + 0x38);
+            f2 = *(float*)(ptr2 + 0x38);
             if (value6 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
                 BGSSaveGameBuffer_ExpandBuffer(obj2, value6);
             }
             ptr3 = (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
             value7 = *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer;
             index += 64;
-            *(float*)((char*)ptr3 + value7) = f2;
+            *(float*)(ptr3 + value7) = f2;
             *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value6;
             --count;
         } while (count != 0);
@@ -7129,7 +7129,7 @@ unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 obj, __int
         *(__int64*)obj2 = ((VObject2*)ptr)->Unk_02((int)value3);
     } else {
         *(int*)obj2 = 0;
-        *(int*)((char*)obj2 + 4) = 0;
+        *(int*)(obj2 + 4) = 0;
     }
     ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x30))(obj, obj2 + 8);
     ((Callback)*(__int64*)((char*)*(__int64*)obj + 8))(obj, obj2 + 16);

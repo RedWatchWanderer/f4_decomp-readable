@@ -528,7 +528,7 @@ extern char* pRepairConfirmButtonLabelC;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PowerArmorModMenu_GetBuildConfirmButtonLabel(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x2F0));
+    uint8_t value1 = *((self + 0x2F0));
     if (value1 != 0) {
         char* value2 = pRepairConfirmButtonLabelC;
         return value2;
@@ -1481,7 +1481,7 @@ char* WorkbenchMenuBase_QCurrentModChoiceData();
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PowerArmorModMenu_QCurrentModChoiceData(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x2F0));
+    uint8_t value1 = *((self + 0x2F0));
     if (value1 != 0) {
         return (self + 0x810);
     }

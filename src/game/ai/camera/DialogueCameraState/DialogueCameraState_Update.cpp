@@ -673,7 +673,7 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
                     NiPoint3 playerLoc = Actor_GetLocationOnActor(pPlayer_2);
                     TESObjectREFR* pOther = bPlayerIsSpeaker
                         ? static_cast<TESObjectREFR*>(spDialogueTarget)
-                        : static_cast<TESObjectREFR*>(spDialogueSpeaker);
+                        : spDialogueSpeaker;
                     playerLoc.y -= pOther->data.Location.y; // Q14: y-first subtraction order matches xmm0/xmm1 allocation
                     playerLoc.x -= pOther->data.Location.x;
                     playerLoc.z -= pOther->data.Location.z;

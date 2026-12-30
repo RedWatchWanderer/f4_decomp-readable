@@ -778,7 +778,7 @@ void BSTScatterTableBase_dtor_ushort_BSTScatterTableDefaultKVStorage_BSTScatterT
 struct AllocFunctor {
     void* vtable;    // +0x0
     void* allocator; // +0x8
-    AllocFunctor(void* a) : vtable((void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), allocator(a) {}
+    AllocFunctor(void* a) : vtable(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), allocator(a) {}
 };
 
 struct ZeroPair {
@@ -1656,7 +1656,7 @@ void NavmeshReplaceArray::BSTArray_ConditionalRemove_BuildThread(const RemoveFun
             if (abRemoveFast)
             {
                 uint32_t moveCount = 1;
-                uint32_t index = (uint32_t)(curr.pCurrent - (NavmeshReplacementRecord*)data);
+                uint32_t index = (uint32_t)(curr.pCurrent - data);
                 uint32_t tail = size - index - 1;
                 if (tail < moveCount)
                     moveCount = tail;
@@ -1668,7 +1668,7 @@ void NavmeshReplaceArray::BSTArray_ConditionalRemove_BuildThread(const RemoveFun
             }
             else
             {
-                uint32_t index = (uint32_t)(curr.pCurrent - (NavmeshReplacementRecord*)data);
+                uint32_t index = (uint32_t)(curr.pCurrent - data);
                 if (size == 1)
                 {
                     if (data != 0)
@@ -2545,14 +2545,14 @@ unsigned int BSTArray_Add_InjectedNavmeshRecord(Object* apThis, InjectedNavmeshR
 	{
 	v2->u0 = apArg1->u0;
 	v2->p8 = apArg1->p8;
-	BSPathingCell* v3 = (BSPathingCell*)apArg1->p8;
+	BSPathingCell* v3 = apArg1->p8;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);
 	}
 	v2->u10 = apArg1->u10;
 	v2->p18 = apArg1->p18;
-	NavMesh* p182 = (NavMesh*)apArg1->p18;
+	NavMesh* p182 = apArg1->p18;
 	if (p182)
 	{
 	_InterlockedIncrement(&p182->u30);
@@ -3927,10 +3927,10 @@ void BSNavmeshInfo_RemoveAdjacentDynamicMesh(DWordList* list, uint32_t value)
 
     if (index != ~0u) {
         if (count == 1) {
-            if (((uint32_t*)list->allocator.data) != 0)
+            if ((list->allocator.data) != 0)
                 list->base.size = 0;
         } else {
-            list->base.MoveItems(((uint32_t*)list->allocator.data), index, index + 1,
+            list->base.MoveItems((list->allocator.data), index, index + 1,
                                  count - index - 1, sizeof(uint32_t));
             --list->base.size;
         }
@@ -3949,7 +3949,7 @@ struct Container {
 
 extern "C" void** BSTArray_RemoveAt_DynamicNavmesh(Container* self, void** result, void** range)
 {
-    intptr_t diff = reinterpret_cast<intptr_t>(*reinterpret_cast<uint8_t**>(range))
+    intptr_t diff = reinterpret_cast<intptr_t>(*range)
                   - reinterpret_cast<intptr_t>(*reinterpret_cast<uint8_t**>(self));
     int64_t quotient = diff / 48;
     uint32_t index = static_cast<uint32_t>(quotient);
@@ -4007,7 +4007,7 @@ struct Container {
 
 extern "C" void** BSTArray_RemoveFast_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_BSTArrayIterator(Container* self, void** result, void** range)
 {
-    intptr_t diff = reinterpret_cast<intptr_t>(*reinterpret_cast<uint8_t**>(range))
+    intptr_t diff = reinterpret_cast<intptr_t>(*range)
                   - reinterpret_cast<intptr_t>(*reinterpret_cast<uint8_t**>(self));
     int64_t quotient = diff / 48;
     uint32_t index = static_cast<uint32_t>(quotient);

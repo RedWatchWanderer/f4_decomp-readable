@@ -431,7 +431,7 @@ bool BGSLoadGameBuffer_LoadFormID_Hazard_BSUntypedPointerHandle_21_5(void* a_obj
     int id = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
     TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast(
-        TESForm_GetFormByNumericID(id), 0, (const void*)TESForm_RTTI_Type_Descriptor, (const void*)Hazard_RTTI_Type_Descriptor, 0);
+        TESForm_GetFormByNumericID(id), 0, TESForm_RTTI_Type_Descriptor, Hazard_RTTI_Type_Descriptor, 0);
     if (ref && (ref->flags28 & 0x3ff) == 0) {
         *dst = BSUntypedPointerHandle_21_5_hNull_address;
         return ok;
@@ -765,7 +765,7 @@ uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::Add(BSPointerHandl
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleHazardBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleHazardBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleHazardBSUntypedPointerHandle215(static_cast<BSPointerHandleHazardBSUntypedPointerHandle215&&>(item));
+    new (&static_cast<BSPointerHandleHazardBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleHazardBSUntypedPointerHandle215(item);
     return index;
 }
 }   // namespace ns_BSTArray_Add_GuideEffect

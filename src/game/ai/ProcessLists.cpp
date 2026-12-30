@@ -2337,7 +2337,7 @@ class ProcessLists;
 void ProcessLists_TurnOffMovementinHigh();
 
 void ProcessLists_EnableAI(void *object, bool value) {
-  *reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0x214) = value;
+  *(static_cast<char *>(object) + 0x214) = value;
   if (value) {
     return;
   }
@@ -3358,7 +3358,7 @@ void ProcessLists_ResetJobs(void)
             do {
                 ptr3 = *(__int64*)cursor2;
                 if (ptr3 != 0) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr3 + 8));
+                    interlockedDecrement = _InterlockedDecrement((long*)(ptr3 + 8));
                     if (interlockedDecrement == 0) {
                         ((VObject2*)ptr3)->Unk_01();
                     }
@@ -3993,7 +3993,7 @@ void ProcessLists::UpdateGlobalEffects(float afDeltaTime)
         AllocatorFunctor arFunctor;
         arFunctor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         arFunctor.allocator = effects;
-        BSTArrayBase_SetAllocSize((BSTArrayBase*)effects, arFunctor, iAllocSize, iSize, 8u);
+        BSTArrayBase_SetAllocSize(effects, arFunctor, iAllocSize, iSize, 8u);
     }
 
     uint32_t lockCount = this->GlobalEffectsLock.lockCount;
@@ -5580,7 +5580,7 @@ void ProcessLists_ForOneMovementController(const ProcessLists* apArg1, unsigned 
     if (result != 0 && result->m1a == 0x41)
     {
         _InterlockedIncrement((long*)&result->m28);
-        Object2* result2 = (Object2*)Actor_QMovementControllerNPC(result);
+        Object2* result2 = Actor_QMovementControllerNPC(result);
         Object3* value4 = result2->m0;
         if (result2->m0 != 0)
         {
@@ -6380,7 +6380,7 @@ static __forceinline void DecRefCount(uint8_t *obj)
 
 inline uint32_t decref_38(int64_t * v2, int64_t * v5)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v2);
+    uint32_t count = _InterlockedDecrement((long *)&*v2);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v5 + 8))(v5);
     }
@@ -6611,7 +6611,7 @@ void ProcessLists_lambda_50f535b0_operator_call(JobListSlot* arActor, const TESO
     if (oldActor != newActor)
     {
         if (newActor != nullptr)
-            _InterlockedIncrement(&((Actor*)newActor)->m_uiRefCount);
+            _InterlockedIncrement(&(newActor)->m_uiRefCount);
         data->spActor = newActor;
 
         if (oldActor != nullptr)
@@ -12194,7 +12194,7 @@ int ChangeProcessLevelFunctor_operator_call(Context* context, Topic** handle)
         Topic* found = candidate->marker == 0x41 ? candidate : 0;
         if (found != 0)
         {
-            _InterlockedIncrement(reinterpret_cast<long*>(&found->ref.refCount));
+            _InterlockedIncrement(&found->ref.refCount);
             if (context->flag21)
                 Actor_SetLastSeenTime(found, 0xffffffffu);
 
@@ -12230,14 +12230,14 @@ int ChangeProcessLevelFunctor_operator_call(Context* context, Topic** handle)
             {
                 if (found != TESObjectREFR_pPlayerRefr)
                 {
-                    _InterlockedIncrement(reinterpret_cast<long*>(&found->ref.refCount));
+                    _InterlockedIncrement(&found->ref.refCount);
                     foundRef.topic = found;
                     BSTArray_Actor_BSScrapArrayAllocator_Add_NiPointer_Actor(context, &foundRef);
                 }
             }
 
             TopicRefCounted* ref = &found->ref;
-            uint32_t previous = _InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->refCount), -1) - 1;
+            uint32_t previous = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
             if ((previous & 0x3ff) == 0)
                 ((void (*)(TopicRefCounted*))ref->vtable[1])(ref);
         }
@@ -12935,7 +12935,7 @@ uint32_t TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefDataArraySc
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefData));
-    new (&static_cast<TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefData*>(data)[index]) TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefData(static_cast<TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefData&&>(item));
+    new (&static_cast<TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefData*>(data)[index]) TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefData(item);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_Actor_bhkNPCollisionObject_BSScrapArrayAllocator_Add
@@ -13813,7 +13813,7 @@ void BSTArray_Clear_SyncQueueObj(RefCountedArray* array, bool freeMemory)
             RefCountedObject** entry = static_cast<RefCountedObject**>(array->allocator.data);
             do {
                 RefCountedObject* object = *entry;
-                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+                if (object && _InterlockedDecrement(&object->refCount) == 0) {
                     object->DeleteThis(1);
                 }
                 ++entry;
@@ -14914,7 +14914,7 @@ struct RefArray {
 
 static inline void Release(RefCounted* object)
 {
-    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+    if (object && _InterlockedDecrement(&object->refCount) == 0)
         object->Destroy(1);
 }
 
@@ -15100,7 +15100,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveAt(const EntryIterator& a_where)
 {
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
+	uint32_t index = (uint32_t)(a_where.m_entry - data);
 	BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Remove(index, 1);
 	if (size == 0)
 		return EntryIterator(0);
@@ -15188,7 +15188,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& a_where)
 {
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
+	uint32_t index = (uint32_t)(a_where.m_entry - data);
 	BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_uint(index, 1);
 	if (size == 0)
 		return EntryIterator(0);

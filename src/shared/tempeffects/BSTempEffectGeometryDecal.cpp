@@ -1030,7 +1030,7 @@ public:
 
     void DecRefCount()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
 

@@ -1202,7 +1202,7 @@ int VATSMenu_lambda_518534b9_operator_call(bool** out, Node* node)
 {
     *(*out) =
         (node->m_flag1c && VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(node, true)) ? 1 : 0;
-    int result = *reinterpret_cast<char*>(*out) == 0;
+    int result = *(*out) == 0;
     return result;
 }
 }   // namespace ns_VATSMenu_lambda_518534b9_operator_call
@@ -1771,7 +1771,7 @@ struct ActionInfo {
 void SetVATSCommandValues(VATSCommand& arCommand, const ActionInfo& arAction)
 {
     const ObjectRefHandle& target =
-        arAction.spTarget ? ObjectRefHandle(static_cast<const ObjectRefHandle&>(arAction.spTarget->GetHandle()))
+        arAction.spTarget ? ObjectRefHandle(arAction.spTarget->GetHandle())
                           : ObjectRefHandle();
     VATS::InitializeCommand(arCommand, target, arAction.eAction);
 
@@ -2082,7 +2082,7 @@ void VatsMenuObj::StartPlayback()
         long oldCount = _InterlockedExchangeAdd((long*)&ref->refCount, -1);
         if (((oldCount - 1) & 0x3ff) == 0)
         {
-            void** vt = (void**)ref->vtable;
+            void** vt = ref->vtable;
             return ((void (__stdcall*)(RefCounted*))vt[1])(ref);
         }
     }
@@ -2706,8 +2706,8 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apA
         BSFixedString_ctor_char(&UserEvents_QLook_LookStr, "Look");
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }
-    Object2* result3 = (Object2*)apArg2->QUserEvent();
-    if ((void*)result3->m0 != (void*)UserEvents_QLook_LookStr)
+    Object2* result3 = apArg2->QUserEvent();
+    if (result3->m0 != UserEvents_QLook_LookStr)
     {
         if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
         {
@@ -2715,12 +2715,12 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apA
             BSFixedString_ctor_char(&UserEvents_QChangePart_ChangePartStr, "ChangePart");
             atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
         }
-        Object2* result6 = (Object2*)apArg2->QUserEvent();
-        if ((void*)result6->m0 != (void*)UserEvents_QChangePart_ChangePartStr)
+        Object2* result6 = apArg2->QUserEvent();
+        if (result6->m0 != UserEvents_QChangePart_ChangePartStr)
         {
-            Object3* result7 = (Object3*)UserEvents_QCursor(UserEvents_QChangePart_ChangePartStr);
-            Object2* result8 = (Object2*)apArg2->QUserEvent();
-            if ((void*)result8->m0 != (void*)result7->m0 && apArg2->eEventType != 0)
+            Object3* result7 = UserEvents_QCursor(UserEvents_QChangePart_ChangePartStr);
+            Object2* result8 = apArg2->QUserEvent();
+            if (result8->m0 != result7->m0 && apArg2->eEventType != 0)
             {
                 return false;
             }
@@ -5151,7 +5151,7 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, __int64 aP1)
     }
     v1048 = (__int64)(*(__int64*)((char*)(aP1)));
     if (v1048 != (__int64)0) {
-        if (_InterlockedDecrement((long*)((char*)v1048 + 8)) == 0) {
+        if (_InterlockedDecrement((long*)(v1048 + 8)) == 0) {
             ((vc0*)(v1048))->s1();
         }
     }
@@ -7547,7 +7547,7 @@ struct lambda_eef387d645cbda73c6cac67e00eaf5b4 {
             return;
         unsigned uiNew = BSTArray_Add_BGSBodyPart(&menu->partInfos, &arPart, pObj);
         BSTSmartPointer<VatsEffectTarget> spTarget(new VatsEffectTarget(0));
-        spTarget->HighlightPart(((BGSBodyPart*)menu->partInfos[uiNew].pPart)->uiPart);
+        spTarget->HighlightPart((menu->partInfos[uiNew].pPart)->uiPart);
         spTarget->AddTargetObject(*pspRoot);
         menu->partInfos[uiNew].spVatsEffectTarget = spTarget;
     }
@@ -8173,12 +8173,12 @@ VATSMenuPrivate::ActionInfoArray* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallAr
 {
     self->core.uiAllocSize = 0;
     self->core.uiUsingInternalBuffer = 1;
-    BSTArrayBase_ctor(static_cast<BSTArrayBase*>(self));
+    BSTArrayBase_ctor(self);
 
     VATSMenuPrivate::ActionInfoArrayFunctor functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_vftable;
     functor.allocator = self;
-    BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(self), &functor, aCopy->size, sizeof(VATSMenuPrivate::ActionInfo));
+    BSTArrayBase_InitialReserve(self, &functor, aCopy->size, sizeof(VATSMenuPrivate::ActionInfo));
 
     const VATSMenuPrivate::ActionInfo* p = aCopy->size == 0 ? nullptr : (aCopy->core.uiUsingInternalBuffer ? reinterpret_cast<const VATSMenuPrivate::ActionInfo*>(aCopy->buffer.internalBytes) : aCopy->buffer.pExternal);
     const VATSMenuPrivate::ActionInfo* pEnd = aCopy->size == 0 ? nullptr : (aCopy->core.uiUsingInternalBuffer ? reinterpret_cast<const VATSMenuPrivate::ActionInfo*>(aCopy->buffer.internalBytes) : aCopy->buffer.pExternal) + aCopy->size;
@@ -8188,7 +8188,7 @@ VATSMenuPrivate::ActionInfoArray* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallAr
         VATSMenuPrivate::ActionInfoArrayFunctor addFunctor;
         addFunctor.vftable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_vftable;
         addFunctor.allocator = self;
-        uint32_t index = BSTArrayBase_AddUninitialized(static_cast<BSTArrayBase*>(self), &addFunctor, self->core.uiAllocSize, sizeof(VATSMenuPrivate::ActionInfo));
+        uint32_t index = BSTArrayBase_AddUninitialized(self, &addFunctor, self->core.uiAllocSize, sizeof(VATSMenuPrivate::ActionInfo));
         addFunctor.vftable = pBaseVftable;
 
         if (index != 0xFFFFFFFF) {
@@ -8537,10 +8537,10 @@ char* VATSMenuPrivate_ActionInfo_ctor(char* self, char* arg1)
     *reinterpret_cast<uint32_t*>((self + 0x28)) = value12;
     uint32_t value13 = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
     *reinterpret_cast<uint32_t*>((self + 0x2C)) = value13;
-    uint8_t value14 = *reinterpret_cast<uint8_t*>((arg1 + 0x30));
-    *reinterpret_cast<uint8_t*>((self + 0x30)) = value14;
+    uint8_t value14 = *((arg1 + 0x30));
+    *((self + 0x30)) = value14;
     uint8_t value15 = *reinterpret_cast<uint8_t*>((arg1 + 0x31));
-    *reinterpret_cast<uint8_t*>((self + 0x31)) = value15;
+    *((self + 0x31)) = value15;
     return self;
 }
 }   // namespace ns_VATSMenuPrivate_ActionInfo_ctor
@@ -8664,7 +8664,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base);           // BSTArrayBase's destruct
 
 void BSTArray_float_BSTSmallArrayHeapAllocator_64_dtor(SmallArray* array)
 {
-    void* data = (array->flags & 0x80000000) ? static_cast<void*>(array->storage.local) : array->storage.heap;
+    void* data = (array->flags & 0x80000000) ? array->storage.local : array->storage.heap;
     if (data) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(array);
         array->base.size = 0;
@@ -8915,7 +8915,7 @@ namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -8955,7 +8955,7 @@ namespace ns_BSTSmallArray_float_16_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -9076,7 +9076,7 @@ namespace ns_BSTSmallArray_bool_26_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -9449,9 +9449,9 @@ Handle* BSTSmartPointer_operator_assign_VatsEffectTarget(Handle* handle, Handle*
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->refCount));
+            _InterlockedIncrement(&incoming->refCount);
         handle->pointer = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
+        if (previous && _InterlockedDecrement(&previous->refCount) == 0) {
             VatsEffectTarget_dtor(previous);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10887,7 +10887,7 @@ namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -11267,7 +11267,7 @@ namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12057,7 +12057,7 @@ public:
 struct BSTSmallArrayVATSMenuPrivate_ActionInfo3ArraySmall2944 : BSTSmallArrayHeapAllocator<2944>, BSTArrayBase {
     void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
@@ -12639,7 +12639,7 @@ struct Collector
         : hints(0),
           vtablePtr((void**)hknpAllHitsCollector_vftable),
           capacity((int32_t)0x8000000a),
-          data((void*)hits)
+          data(hits)
     {
     }
 };
@@ -13368,7 +13368,7 @@ public:
 
 struct ItemArray : BSTSmallArrayHeapAllocator<0xb80>, BSTArrayBase
 {
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 
     void BSTArray_DestructItems_3_2944(uint32_t index, uint32_t count);
     void BSTArray_RemoveFast_BSTSmallArray(uint32_t index, uint32_t count);

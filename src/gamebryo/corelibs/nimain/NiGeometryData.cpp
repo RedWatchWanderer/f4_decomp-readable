@@ -126,7 +126,7 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
         if (this->m_bSaveVertexData)
         {
             stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-            read = stream->Read((NiPoint3*)this->VertexA, ((uint64_t)((unsigned int)this->m_usVertices * 3)) << 2);
+            read = stream->Read(this->VertexA, ((uint64_t)((unsigned int)this->m_usVertices * 3)) << 2);
             stream->m_uiRead += read;
         }
         else
@@ -333,7 +333,7 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     uint16_t home_20;
     uint32_t  s48;
 
-    ((NiObject *)((uint8_t *)self))->NiObject::SaveBinary(*(NiStream *)(a1));
+    ((NiObject *)(self))->NiObject::SaveBinary(*(NiStream *)(a1));
     v1 = *(int64_t **)(a1 + 0x3a0);
     s48 = 0;
     v2 = (*(int64_t (**)(int64_t *, uint32_t *, uint64_t))(*v1 + 0x30))(v1,&s48,4);

@@ -552,7 +552,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
             bAtDestination = false;
             BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spactorCurrentRequest;
             Actor_GetCurrentPathingRequest(pActor, &spactorCurrentRequest);
-            if (spRequest.ptr && static_cast<void *>(spRequest.ptr) == static_cast<void *>(spactorCurrentRequest.ptr)) {
+            if (spRequest.ptr && spRequest.ptr == static_cast<void *>(spactorCurrentRequest.ptr)) {
                 bPathComplete = Actor_IsPathingComplete(pActor);
                 bPathFailed = Actor_DidPathingFail(pActor);
                 Actor_IsPathValid(pActor);

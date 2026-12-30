@@ -1684,7 +1684,7 @@ void hkbClipGenerator::processAcyclicTriggers(float beginTime, float endTime, hk
                 if (!(getEventInfo(data, eventId).m_flags & 1) && !(beginTime > trigger.m_localTime) && trigger.m_localTime < endTime)
                 {
                     hkbSymbolIdMap* idMap = context.m_behavior->m_eventIdMap;
-                    hkbBehaviorGraph* root = context.m_rootBehavior ? context.m_rootBehavior : static_cast<hkbBehaviorGraph*>(context.m_character->m_behaviorGraph);
+                    hkbBehaviorGraph* root = context.m_rootBehavior ? context.m_rootBehavior : context.m_character->m_behaviorGraph;
                     hkbNode* sender = root->getNodeTemplate(this);
                     hkbEvent event;
                     event.m_id = trigger.m_event.m_id;
@@ -2683,7 +2683,7 @@ void* getDefaultAnimation(void* a1, void* a2)
     if (str != 0)
     {
         *(unsigned __int32*)((char*)str + 8) = 0xffff0001;
-        *(void**)str = (void*)hkaAnimationBinding_vftable;
+        *(void**)str = hkaAnimationBinding_vftable;
         hkStringPtr_ctor((char*)str + 0x10);
         ((unsigned __int64*)str)[3] = 0;
         ((unsigned __int64*)str)[4] = 0;
@@ -4493,9 +4493,9 @@ extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* se
             }
         }
         *reinterpret_cast<void**>(slot + 0x10) = rsi;
-        *reinterpret_cast<uint8_t*>(slot + 0x18) = src->m_relativeToEndOfClip;
-        *reinterpret_cast<uint8_t*>(slot + 0x19) = src->m_acyclic;
-        *reinterpret_cast<uint8_t*>(slot + 0x1a) = src->m_isAnnotation;
+        *(slot + 0x18) = src->m_relativeToEndOfClip;
+        *(slot + 0x19) = src->m_acyclic;
+        *(slot + 0x1a) = src->m_isAnnotation;
     }
     self->size++;
 }

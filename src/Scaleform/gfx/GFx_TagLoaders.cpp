@@ -5846,7 +5846,7 @@ int * Scaleform_GFx_GFx_CreateImageFileResourceHandle(int *a1,uint8_t *a2,uint32
             *(uint32_t *)(self + 0x2c) = 3;
         }
         home_8 = *a3;
-        createImageFileResourceData = Scaleform_GFx_ImageFileResourceCreator_CreateImageFileResourceData((uint8_t *)&m_s38.f0,(uint8_t *)self);
+        createImageFileResourceData = Scaleform_GFx_ImageFileResourceCreator_CreateImageFileResourceData((uint8_t *)&m_s38.f0,self);
         addDataResource = Scaleform_GFx_LoadProcess_AddDataResource(a2,(uint8_t *)(m_s48.f0),(uint8_t)(&home_8),createImageFileResourceData);
         if ((*(int *)addDataResource == 0) && (*(uint8_t **)(addDataResource + 8) != (uint8_t *)0x0)) {
             ((Scaleform::GFx::Resource *)(*(uint8_t **)(addDataResource + 8)))->AddRef();
@@ -5862,7 +5862,7 @@ int * Scaleform_GFx_GFx_CreateImageFileResourceHandle(int *a1,uint8_t *a2,uint32
         if (m_s38.f0 != (int64_t *)0x0) {
             (*(void (**)(int64_t *, uint64_t))(*m_s38.f0 + 0x10))(m_s38.f0,m_s38.f1);
         }
-        ((Scaleform::RefCountNTSImpl *)((uint8_t *)self))->Release();
+        ((Scaleform::RefCountNTSImpl *)(self))->Release();
     }
     return a1;
 }

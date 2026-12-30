@@ -1297,13 +1297,13 @@ void hknpVehicleInstance::simulateVehicle(
     world = m_world;
     bodyIndex = (int64_t)m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess((uint8_t*)m_world + 0x690);
-    groundHolder.value = (uint8_t*)world->m_bodyManager_m_bodies_m_data + bodyIndex * 144;
+    groundHolder.value = world->m_bodyManager_m_bodies_m_data + bodyIndex * 144;
     hknpThreadSafetyCheck_releaseReadAccess((uint8_t*)world + 0x690);
 
     world = m_world;
     groundHolder.value = (uint8_t*)(int64_t)*(const int32_t*)(groundHolder.value + 0x68);
     hknpThreadSafetyCheck_acquireReadAccess((uint8_t*)world + 0x690);
-    groundHolder.value = (uint8_t*)world->m_motionManager_m_motions_m_data + (int64_t)groundHolder.value * 128;
+    groundHolder.value = world->m_motionManager_m_motions_m_data + (int64_t)groundHolder.value * 128;
     hknpThreadSafetyCheck_releaseReadAccess((uint8_t*)world + 0x690);
 
     hknpVehicleInstance_applyDampingToChassisAccumulator(this, deltaTime, frictionParams.chassisAccum, *(const hknpMotion*)groundHolder.value);

@@ -1844,9 +1844,9 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
     if ((apRef != (uint8_t *)0x0) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
         v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
         if (v7) {
-            ((TESObjectCELL *)((uint8_t *)self))->CellRefLockEnter();
+            ((TESObjectCELL *)(self))->CellRefLockEnter();
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
-            ((TESObjectCELL *)((uint8_t *)self))->CellRefLockLeave();
+            ((TESObjectCELL *)(self))->CellRefLockLeave();
             home_18 = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&home_10, (uint8_t *)&home_18);
             v6 = home_18;
@@ -1860,10 +1860,10 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
             if (*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell != (uint8_t *)0x0) {
                 ((TESObjectCELL *)(*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell))->RemoveReference((TESObjectREFR *)(apRef));
             }
-            ((TESObjectCELL *)((uint8_t *)self))->CellRefLockEnter();
+            ((TESObjectCELL *)(self))->CellRefLockEnter();
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
             (*(void (**)(uint8_t *, uint8_t *))(*(int64_t *)apRef + 0x5f8))(apRef,self);
-            ((TESObjectCELL *)((uint8_t *)self))->CellRefLockLeave();
+            ((TESObjectCELL *)(self))->CellRefLockLeave();
             if (!bit_14(((fields::TESObjectREFR *)apRef)->iFormFlags)) {
                 refPersists = TESObjectREFR_GetRefPersists(apRef);
                 if ((refPersists == '\0') && (TESDataHandler_bSaveLoad == '\0')) {

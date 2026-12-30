@@ -65,11 +65,11 @@ namespace BSScript {
 // ABI views of the existing interface slots.
 class IObjectHandlePolicy {
 public:const void* const* pVtable;
- unsigned __int64 GetEmptyHandle(){typedef unsigned __int64(*Method)(IObjectHandlePolicy*);return reinterpret_cast<Method>(const_cast<void*>(pVtable[6]))(this);}
+ unsigned __int64 GetEmptyHandle(){typedef unsigned __int64(*Method)(IObjectHandlePolicy*);return reinterpret_cast<Method>(pVtable[6])(this);}
 };
 class IVirtualMachine {
 public:const void* const* pVtable;
- IObjectHandlePolicy* GetObjectHandlePolicy(){typedef IObjectHandlePolicy*(*Method)(IVirtualMachine*);return reinterpret_cast<Method>(const_cast<void*>(pVtable[51]))(this);}
+ IObjectHandlePolicy* GetObjectHandlePolicy(){typedef IObjectHandlePolicy*(*Method)(IVirtualMachine*);return reinterpret_cast<Method>(pVtable[51])(this);}
 };
 class ObjectBindPolicy {
 public:
@@ -78,7 +78,7 @@ public:
  void GetBoundInfoDiff(unsigned __int64,BSScrapArray<BSTSmartPointer<BoundScript> >&)const;
 protected:
  static unsigned GetBoundInfoSaveSize(const BoundScript*);
- unsigned GetExtraInfoSize(unsigned __int64 handle)const{typedef unsigned(*Method)(const ObjectBindPolicy*,unsigned __int64);return reinterpret_cast<Method>(const_cast<void*>(pVtable[8]))(this,handle);}
+ unsigned GetExtraInfoSize(unsigned __int64 handle)const{typedef unsigned(*Method)(const ObjectBindPolicy*,unsigned __int64);return reinterpret_cast<Method>(pVtable[8])(this,handle);}
 };
 // src: PC_PDB_2019 0x1426e3d10
 unsigned ObjectBindPolicy::GetBoundInfoSize(unsigned __int64 auiCObjHandle)const {

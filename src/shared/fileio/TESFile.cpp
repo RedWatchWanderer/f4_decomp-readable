@@ -1047,7 +1047,7 @@ void TESFile::TESFile_ClearCompileIndex()
 // @f4 0x140130540
 bool TESFile_IsCompiledFile(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x370) != 0xffu;
+    return *(static_cast<const unsigned char*>(self) + 0x370) != 0xffu;
 }
 
 // @f4 0x140130560
@@ -3403,7 +3403,7 @@ uint32_t TESFile::TESFile_GetSmallFile() const
 // @f4 0x140131fa0
 extern "C" void TESFile_AdjustFormIDFileIndex(const uint8_t* self, uint32_t* out)
 {
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(out) + 3) = 0;
+    *(reinterpret_cast<uint8_t*>(out) + 3) = 0;
     uint32_t flags = *reinterpret_cast<const uint32_t*>(self + 0x334);
     flags >>= 9;
     uint8_t bit = static_cast<uint8_t>(flags);
@@ -3412,7 +3412,7 @@ extern "C" void TESFile_AdjustFormIDFileIndex(const uint8_t* self, uint32_t* out
         uint32_t value = *reinterpret_cast<const uint16_t*>(self + 0x372);
         *out |= value << 12;
     } else {
-        uint32_t value = *reinterpret_cast<const uint8_t*>(self + 0x370);
+        uint32_t value = *(self + 0x370);
         *out |= value << 24;
     }
 }

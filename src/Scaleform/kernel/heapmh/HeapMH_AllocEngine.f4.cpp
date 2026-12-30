@@ -337,7 +337,7 @@ size_t Scaleform::HeapMH::AllocEngineMH::GetUsableSize(void* ptr) {
         return Allocator.GetUsableSize(page, ptr);
     Lock::Locker lock(&Scaleform_HeapMH_GlobalRootMH->RootLock);
     const NodeMH* node = Scaleform_HeapMH_GlobalRootMH->HeapTree.FindGrEq(reinterpret_cast<size_t>(ptr));
-    return reinterpret_cast<const char*>(node) - static_cast<const char*>(ptr);
+    return reinterpret_cast<const char*>(node) - ptr;
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetUsableSize
 
@@ -1316,7 +1316,7 @@ void* AllocEngineMH::reallocInNodeNoLock(NodeMH* node, void* oldPtr, UPInt newSi
     void* newPtr = 0;
     UPInt oldAlign = node->GetAlign();
     UPInt nodeSize = NodeMH::GetNodeSize(oldAlign);
-    UPInt oldSize  = (UByte*)node - (UByte*)oldPtr + nodeSize;
+    UPInt oldSize  = (UByte*)node - oldPtr + nodeSize;
     newSize = (newSize + sizeof(void*)-1) & ~UPInt(sizeof(void*)-1);
     newSize += nodeSize;
     if (newSize > oldSize)

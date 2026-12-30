@@ -1456,7 +1456,7 @@ bool BSInputEnableManager_lambda_614d467d_operator_call(Object* apArg1)
     {
         Object4* sub = (Object4*)((uint8_t*)apArg1->m8->m148 + ((unsigned __int64)(unsigned int)apArg1->m0->m0) * 8);
         bool value11 = (sub->m0->m4 <= 1);
-        if ((void*)sub->m0 != (void*)apArg1->m10->m0)
+        if (sub->m0 != apArg1->m10->m0)
         {
             bool value6 = (sub->m0->m4 <= 1);
             void* value7 = sub->m0;

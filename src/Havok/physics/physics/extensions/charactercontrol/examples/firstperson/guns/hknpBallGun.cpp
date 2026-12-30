@@ -466,7 +466,7 @@ void hkQueue_hknpBodyId_setCapacity(__int64 obj, int value)
     unsigned int value16;
     unsigned int value17;
     __int64 value18;
-    unsigned int value2 = *(int*)((char*)obj + 8);
+    unsigned int value2 = *(int*)(obj + 8);
     if ((int)value2 < (int)(unsigned int)value) {
         value3 = *(int*)hkMemoryRouter_s_memoryRouter;
         value4 = value2 + value2;
@@ -475,12 +475,12 @@ void hkQueue_hknpBodyId_setCapacity(__int64 obj, int value)
         if (value6 != 0) {
             value7 = *(__int64*)obj;
             if (value7 != 0) {
-                value8 = *(int*)((char*)obj + 0x14);
+                value8 = *(int*)(obj + 0x14);
                 if (value8 != 0) {
-                    value9 = *(int*)((char*)obj + 0x10);
-                    value10 = *(int*)((char*)obj + 0xc);
+                    value9 = *(int*)(obj + 0x10);
+                    value10 = *(int*)(obj + 0xc);
                     if ((int)value9 <= (int)(unsigned int)value10) {
-                        value11 = *(int*)((char*)obj + 8) - (unsigned int)value10;
+                        value11 = *(int*)(obj + 8) - (unsigned int)value10;
                         hkString_memCpy(value6, value7 + (value10 << 2), value11 << 2);
                         value12 = *(__int64*)obj;
                         value13 = value6 + ((__int64)(int)value11 << 2);
@@ -492,19 +492,19 @@ void hkQueue_hknpBodyId_setCapacity(__int64 obj, int value)
                     }
                     hkString_memCpy(value13, value12, value14);
                 }
-                value15 = *(int*)((char*)obj + 0x14);
-                *(int*)((char*)obj + 0xc) = 0;
-                *(int*)((char*)obj + 0x10) = value15;
+                value15 = *(int*)(obj + 0x14);
+                *(int*)(obj + 0xc) = 0;
+                *(int*)(obj + 0x10) = value15;
             }
         }
-        value16 = *(int*)((char*)obj + 8);
+        value16 = *(int*)(obj + 8);
         if (value16 != 0) {
             value17 = *(int*)hkMemoryRouter_s_memoryRouter;
             value18 = *(__int64*)obj;
             ((VObject2*)*(__int64*)((char*)((Callback)*(__int64*)imp_TlsGetValue)((int)value17) + 0x58))->Unk_02(value18, (int)(value16 << 2));
         }
         *(__int64*)obj = value6;
-        *(int*)((char*)obj + 8) = value5;
+        *(int*)(obj + 8) = value5;
     }
 }
 }   // namespace ns_hkQueue_hknpBodyId_setCapacity

@@ -393,7 +393,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)l30));
     std_basic_string_operator_assign_PipboyCompanionService((self + 0x20), (uint8_t*)r10);
     if ((*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10)) {
-        t11 = *(uint64_t*)((uint8_t*)l88);
+        t11 = *(uint64_t*)(l88);
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
@@ -405,8 +405,8 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     t12 = *(uint64_t*)((uint8_t*)l60 + 0x20);
     *(uint64_t*)((uint8_t*)l88 + 0x18) = (uint64_t)0xf;
     *(uint64_t*)((uint8_t*)l88 + 0x10) = (uint64_t)0;
-    *(uint8_t*)((uint8_t*)l88) = (uint8_t)0x0;
-    *(uint64_t*)((uint8_t*)l60) = (uint64_t)Json_FastWriter_vftable;
+    *(uint8_t*)(l88) = (uint8_t)0x0;
+    *(uint64_t*)(l60) = (uint64_t)Json_FastWriter_vftable;
     if ((t12 >= (uint64_t)0x10)) {
         t13 = *(uint64_t*)((uint8_t*)l60 + 0x8);
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {

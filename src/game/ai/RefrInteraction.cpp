@@ -504,7 +504,7 @@ bool RefrInteraction::GetActor(Object2* apArg2)
     Object3* tmp;
     tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m10, &tmp);
-    if ((void*)apArg2->m0 != (void*)tmp)
+    if (apArg2->m0 != (void*)tmp)
     {
         Actor* value3 = apArg2->m0;
         if (tmp != 0)

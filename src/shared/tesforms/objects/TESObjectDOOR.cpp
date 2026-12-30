@@ -555,7 +555,7 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* file)
         case kMODL:
         case kMODT:
         case kMOSD:
-            TESModel_LoadModelChunk(static_cast<ModelComponent*>(this), file);
+            TESModel_LoadModelChunk(this, file);
             break;
         case kOBND:
             reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, file);
@@ -573,7 +573,7 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* file)
             break;
         }
         case kFULL:
-            TESFullName_LoadFullNameChunk(static_cast<FullNameComponent*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case kOBTE:
         case kOBLT:
@@ -648,7 +648,7 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* file)
         case kDAMC:
         case kDSTD:
         case kDEST:
-            BGSDestructibleObjectForm_LoadChunk(static_cast<Destructible*>(this), file);
+            BGSDestructibleObjectForm_LoadChunk(this, file);
             break;
         case kKSIZ:
             BGSKeywordForm_Load(keywordData, file);
@@ -1960,7 +1960,7 @@ void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
     int tmp2;
     if (apDoor != 0)
     {
-        Object* result = (Object*)TESObjectREFR_GetTeleport(apDoor);
+        Object* result = TESObjectREFR_GetTeleport(apDoor);
         if (result != 0)
         {
             int value2 = result->m8;

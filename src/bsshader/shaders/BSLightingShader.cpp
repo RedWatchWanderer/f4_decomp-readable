@@ -55,7 +55,7 @@ __int64 BSLightingShader_ctor(__int64 obj)
     value = 1;
     *(__int64*)obj = (__int64)BSLightingShader_vftable_NiRefObject;
     count = 31;
-    *(__int64*)((char*)obj + 0x10) = (__int64)BSLightingShader_vftable_BSReloadShaderI;
+    *(__int64*)(obj + 0x10) = (__int64)BSLightingShader_vftable_BSReloadShaderI;
     again:
     value2 = count;
     --count;

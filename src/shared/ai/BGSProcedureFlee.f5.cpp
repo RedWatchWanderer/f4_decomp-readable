@@ -144,8 +144,8 @@ __int64 lambda_fd6042d759cfc159b9459f558d788a84::operator()(
     TESObjectREFR* object = spref;
 
     unsigned int formFlags;
-    abShouldRemove = static_cast<TESObjectREFR*>(spref) == nullptr ||
-                        (formFlags = static_cast<TESObjectREFR*>(spref)->iFormFlags,
+    abShouldRemove = spref == nullptr ||
+                        (formFlags = spref->iFormFlags,
                          (static_cast<unsigned char>(formFlags >> 11) & 1) != 0) ||
                         (procedure->bCheckActor &&
                          reinterpret_cast<IsDeadFunction*>(*reinterpret_cast<void***>(static_cast<TESObjectREFR*>(spref)))[0xc0](

@@ -8228,7 +8228,7 @@ extern "C" void BSTHashMapBase_CopyTo_BSPointerHandle(void* self, void* other)
     if (self == other) {
         return;
     }
-    BSTScatterTableBase_KillTable_PlayerCharacter_2(reinterpret_cast<uint8_t*>(other) + 8, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_PlayerCharacter_2), true);
+    BSTScatterTableBase_KillTable_PlayerCharacter_2(reinterpret_cast<uint8_t*>(other) + 8, &BSTScatterTableKernel_NoOpFunctor_PlayerCharacter_2, true);
     void* tmp = other;
     BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTable(reinterpret_cast<uint8_t*>(self) + 8, &tmp);
 }

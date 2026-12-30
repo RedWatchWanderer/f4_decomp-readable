@@ -896,7 +896,7 @@ const char* EntryOwner::TESFaction_GetRankInsignia(uint32_t index)
     uint32_t i = 0;
     NamedEntry* found = 0;
     SimpleListNode<NamedEntry>* entries =
-        reinterpret_cast<SimpleListNode<NamedEntry>*>(reinterpret_cast<uint8_t*>(this) + 0xE0);
+        reinterpret_cast<SimpleListNode<NamedEntry>*>(this + 0xE0);
     for (SimpleListNode<NamedEntry>* node = entries; node; node = node->next) {
         if (node->IsEmpty())
             break;
@@ -3744,7 +3744,7 @@ OBJECT_TYPE GetObjectType(const TESFactionObjectFactory*)
 
 // @f4 0x1405a7b70
 struct Obj { char m_pad[1]; };
-Obj* TESFaction_GetRankDataList(Obj* self) { return (Obj*)((char*)self + 0xe0); }
+Obj* TESFaction_GetRankDataList(Obj* self) { return (Obj*)(self + 0xe0); }
 
 // @f4 0x1405a7b80
 namespace ns_BSTScatterTableDefaultHashPolicy_TESNPC_Hash {

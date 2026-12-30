@@ -273,17 +273,17 @@ void CombatBehaviorFindObject::SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) co
     else {
         v2 = 0;
     }
-    ((BGSSaveGameBuffer *)((uint8_t *)a1))->SaveVariableSizedValue(v2);
+    ((BGSSaveGameBuffer *)(a1))->SaveVariableSizedValue(v2);
     if (v2 != 0) {
         v3 = (uint64_t)v2;
         do {
             this_00 = (uint8_t *)(*(int64_t *)self + index);
-            ((CombatAcquireObject *)(this_00))->SaveGame((BGSSaveGameBuffer *)((uint8_t *)a1));
-            ((CombatAcquireObject *)(this_00 + 0x30))->SaveGame((BGSSaveGameBuffer *)((uint8_t *)a1));
+            ((CombatAcquireObject *)(this_00))->SaveGame((BGSSaveGameBuffer *)(a1));
+            ((CombatAcquireObject *)(this_00 + 0x30))->SaveGame((BGSSaveGameBuffer *)(a1));
             v1 = *(float *)(this_00 + 0x60);
             v2 = *(int *)(a1 + 0x14) + 4;
             if (v2 > *(uint32_t *)(a1 + 0x10)) {
-                ((BGSSaveGameBuffer *)((uint8_t *)a1))->ExpandBuffer(v2);
+                ((BGSSaveGameBuffer *)(a1))->ExpandBuffer(v2);
             }
             index = index + 0x68;
             *(float *)((uint64_t)*(uint32_t *)(a1 + 0x14) + *(int64_t *)(a1 + 8)) = v1;
@@ -291,7 +291,7 @@ void CombatBehaviorFindObject::SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) co
             v3 = v3 - 1;
         } while (v3 != 0);
     }
-    CombatObjectT_Save_CombatObject((uint8_t *)a1,*(uint8_t **)(self + 0x18));
+    CombatObjectT_Save_CombatObject(a1,*(uint8_t **)(self + 0x18));
     return;
 }
 }   // namespace ns_CombatBehaviorFindObject_SaveGame
@@ -3020,7 +3020,7 @@ struct Object5
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorAcquireFurniture(CombatBehaviorStack* apArg1)
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x40)));
+    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x40)));
     if (sub->m20 != 0)
     {
         Object3* value2 = sub->m20;

@@ -654,7 +654,7 @@ struct ShortSmallArray {
 	uint32_t bLocal : 1;
 	union { void* heap; char buf[8]; };
 	ArrBasePod base;
-	void* QData() { return bLocal ? (void*)buf : heap; }
+	void* QData() { return bLocal ? buf : heap; }
 };
 
 bool BSTArray_CopyTo_ushort_8(const ShortSmallArray* apSrc, ShortSmallArray& arDst) throw();
@@ -3475,7 +3475,7 @@ uint32_t HUDQuickContainerDataModel_lambda_9bc426d7_operator_call(uint64_t self,
     if (((uint8_t)validHandle != (uint8_t)0x0)) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
         t2 = *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x10);
-        *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         *(uint64_t*)((uint8_t*)l18 + 0x8) = t1;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t1 + (uint64_t)0x18), ((uint8_t*)l18), t2, 8);
         if (((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
@@ -12496,7 +12496,7 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
         result = (void*)0;
         if (apArg1->m8 != 0)
         {
-            if ((void*)apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 == (void*)tmp)
             {
                 goto L_94;
             }

@@ -477,7 +477,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
                 {
                     AnimationObject* pObject = Entry(uiIndex);
                     TESObjectANIO* pForm = pObject->pTESAnimObject;
-                    AssignSceneObject(pObject->spLoaded3D, BipedAnim::LoadAndAttachAddOn(pForm ? static_cast<TESModel*>(pForm) : 0, BIPED_NONE, spref, spbipedAnim, 0));
+                    AssignSceneObject(pObject->spLoaded3D, BipedAnim::LoadAndAttachAddOn(pForm ? pForm : 0, BIPED_NONE, spref, spbipedAnim, 0));
                 }
                 if (pClone)
                     delete pClone;

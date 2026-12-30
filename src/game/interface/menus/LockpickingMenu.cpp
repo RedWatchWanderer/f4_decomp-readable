@@ -646,7 +646,7 @@ void LockpickingMenu_ResetLock(char* self)
 {
     float value1 = real_42c80000;
     LockpickingMenu_fPickHealth_S = value1;
-    *reinterpret_cast<uint8_t*>((self + 0x1B2)) = 0;
+    *((self + 0x1B2)) = 0;
     LockpickingMenu_PlayPickIntroAnimation(value1);
     LockpickingMenu_UpdateAnimations(self);
     float value4 = *reinterpret_cast<float*>((self + 0x188));

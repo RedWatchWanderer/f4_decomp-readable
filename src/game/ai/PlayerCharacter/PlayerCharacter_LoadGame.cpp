@@ -618,10 +618,10 @@ inline void AcquireSpinLock(BSSpinLock& aLock)
 {
     unsigned int uiThread = GetCurrentThreadId();
     if (aLock.owningThread == uiThread) {
-        _InterlockedIncrement((const_cast<uint32_t*>(&aLock.lockCount)));
+        _InterlockedIncrement((&aLock.lockCount));
     } else {
         SpinWait wait;
-        while (_InterlockedCompareExchange((const_cast<uint32_t*>(&aLock.lockCount)), 1, 0) != 0)
+        while (_InterlockedCompareExchange((&aLock.lockCount), 1, 0) != 0)
             wait.Wait();
         aLock.owningThread = uiThread;
         _mm_mfence();

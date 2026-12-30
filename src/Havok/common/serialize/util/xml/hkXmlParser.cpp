@@ -767,7 +767,7 @@ void hkTree_Node_dtor(Node* self) {
             oldValue = *refCount;
             unsigned int difference = (oldValue - 1) ^ oldValue;
             newValue = (difference & 0xffff) ^ oldValue;
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(refCount),
+        } while (_InterlockedCompareExchange(refCount,
                      static_cast<long>(newValue), static_cast<long>(oldValue)) !=
                  static_cast<long>(oldValue));
         if (static_cast<unsigned short>(newValue) == 0)

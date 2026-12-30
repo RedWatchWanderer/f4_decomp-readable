@@ -4678,7 +4678,7 @@ int BSDismember_lambda_9eb2dc37_operator_call(Object* apArg1, Object4* apArg2)
     apArg1->m0->m0 = tmp4;
     if (apArg1->m0->m0 != 0)
     {
-        if ((void*)apArg1->m10->m50 != (void*)apArg2)
+        if (apArg1->m10->m50 != (void*)apArg2)
         {
             Object3* value6 = apArg1->m10;
             Object5* value7 = apArg1->m10->m50;

@@ -323,7 +323,7 @@ private:
 typedef BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator> PerkArray;
 static __forceinline PerkArray* Construct(void* apMemory) {
     PerkArray* pArray = static_cast<PerkArray*>(apMemory);
-    BSTArrayHeapAllocator_ctor(static_cast<BSTArrayHeapAllocator*>(pArray));
+    BSTArrayHeapAllocator_ctor(pArray);
     BSTArrayBase_ctor(static_cast<BSTArrayBase*>(pArray));
     pArray->Reserve(4);
     return pArray;

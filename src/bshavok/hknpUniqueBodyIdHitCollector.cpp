@@ -199,7 +199,7 @@ public:
 hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector()
 {
     hknpUniqueBodyIdHitCollector_ctor(this);
-    ((void**)this)[0] = (void*)hknpClosestUniqueBodyIdHitCollector_vftable;
+    ((void**)this)[0] = hknpClosestUniqueBodyIdHitCollector_vftable;
     Center.unk00 = g_vectorfConstants_2_m128_f32_0;
 }
 }   // namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hknpUniqueBodyIdHitCollector

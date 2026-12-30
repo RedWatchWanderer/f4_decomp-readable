@@ -549,7 +549,7 @@ private:
     operator UInt32&() { return VS._1.VUInt; }
     operator UInt32() const { return VS._1.VUInt; }
     operator UPInt() const { return VS._1.VUInt; }
-    operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+    operator Number&() { return VNumber; }
     operator Number() const { return VNumber; }
     operator ASStringNode*() const { return VS._1.VStr; }
     operator Object*() const { return VS._1.VObj; }
@@ -1438,7 +1438,7 @@ namespace TR {
       return true;
     }
     VM& vm = GetVM();
-    const ClassTraits::Traits* ctr = const_cast<SlotInfo&>(si).GetDataType(vm);
+    const ClassTraits::Traits* ctr = si.GetDataType(vm);
     if (ctr == 0) {
       vm.ThrowVerifyError(VM::Error(VM::eClassNotFoundError, vm
         ));

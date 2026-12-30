@@ -1637,12 +1637,12 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
             if (v3 == classType) {
                 this_01 = ((uint8_t *)(((PathingCell *)(this_00))->GetWorldSpace()));
                 if (this_01 != (uint8_t *)0x0) {
-                    ((TESWorldSpace *)(this_01))->GetWaterHeight(*(NiPoint3 const *)((uint8_t *)arLocation), *(float *)(&home_18));
+                    ((TESWorldSpace *)(this_01))->GetWaterHeight(*(NiPoint3 const *)(arLocation), *(float *)(&home_18));
                 }
                 else {
                     this_02 = ((uint8_t *)(((PathingCell *)(this_00))->GetInteriorCell()));
                     if (this_02 != (uint8_t *)0x0) {
-                        TESObjectCELL_GetWaterHeight(this_02,(uint8_t *)arLocation,&home_18, (uint8_t *)0x0);
+                        TESObjectCELL_GetWaterHeight(this_02,arLocation,&home_18, (uint8_t *)0x0);
                     }
                 }
             }
@@ -1651,7 +1651,7 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
     v2 = home_18;
     if (this_00 != (uint8_t *)0x0) {
         v1 = this_00 + 8;
-        if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
+        if (_InterlockedDecrement((long *)&*v1) == 0) {
             ((void (*)(uint8_t *, uint64_t))((vfunc_t *)**(uint64_t **)this_00))(this_00,1);
         }
     }
@@ -1925,10 +1925,10 @@ bool Pathing::GetPathingCell(const TESObjectREFR* apRef, BSTSmartPointer<BSPathi
     kInfo.uiWorldSpaceID = uiWorldSpaceID;
     bool bResult = false;
     if (uiWorldSpaceID) {
-        kInfo.iCellKey = TESWorldSpace::GetKeyForWorldCoord(const_cast<TESObjectREFR*>(apRef)->kPosition);
+        kInfo.iCellKey = TESWorldSpace::GetKeyForWorldCoord(apRef->kPosition);
         bResult = GetPathingCell(kInfo, aspRetCell);
-    } else if (const_cast<TESObjectREFR*>(apRef)->parentCell) {
-        kInfo.iCellKey = const_cast<TESObjectREFR*>(apRef)->parentCell->formID;
+    } else if (apRef->parentCell) {
+        kInfo.iCellKey = apRef->parentCell->formID;
         bResult = GetPathingCell(kInfo, aspRetCell);
     }
     return bResult;
@@ -7273,7 +7273,7 @@ uint32_t BSNavmeshInfoPtrArrayScrap::Add(BSNavmeshInfo*&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSNavmeshInfo*));
-    new (&static_cast<BSNavmeshInfo**>(data)[index]) BSNavmeshInfo*(static_cast<BSNavmeshInfo*&&>(item));
+    new (&static_cast<BSNavmeshInfo**>(data)[index]) BSNavmeshInfo*(item);
     return index;
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_Pathfind

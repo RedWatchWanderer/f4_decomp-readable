@@ -1582,7 +1582,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_long(LongFormatter* p, Msg
 {
     p->pParentFmt = f;
     p->Flags10 = 0;
-    p->Vtbl0 = (void*)Scaleform_Formatter_vftable;
+    p->Vtbl0 = Scaleform_Formatter_vftable;
 
     unsigned char c = p->F26;
     p->F20 &= 0xfffffc21u;
@@ -1599,7 +1599,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_long(LongFormatter* p, Msg
     p->Base |= 0xau;
 
     p->Vtbl0 = Scaleform_LongFormatter_vftable_Formatter;
-    p->Vtbl18 = (void*)Scaleform_LongFormatter_vftable_String;
+    p->Vtbl18 = Scaleform_LongFormatter_vftable_String;
 
     p->F34.b0 = 1;
     p->F34.b1 = 0;
@@ -4849,25 +4849,25 @@ void Scaleform_SwitchFormatter_Convert(__int64 obj)
     __int64 stringDataPtr;
     __int64 ptr2;
     __int64 value3;
-    if (*(unsigned char*)((char*)obj + 0x10) == 0) {
+    if (*(unsigned char*)(obj + 0x10) == 0) {
         value = obj + 24;
         ptr = obj + 40;
         stringDataPtr = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(obj + 32, value);
         if (stringDataPtr >= 0) {
-            ptr2 = *(__int64*)((char*)obj + 0x20) + ((stringDataPtr + (stringDataPtr << 2) + 4) << 3);
+            ptr2 = *(__int64*)(obj + 0x20) + ((stringDataPtr + (stringDataPtr << 2) + 4) << 3);
             if (ptr2 != 0) {
                 if (ptr == 0) goto done2;
-                *(__int64*)ptr = *(__int64*)((char*)ptr2 + 8);
+                *(__int64*)ptr = *(__int64*)(ptr2 + 8);
                 value3 = *(__int64*)(ptr2 + 0x10);
                 goto done;
             }
         }
-        *(__int64*)ptr = *(__int64*)((char*)obj + 0x38);
-        value3 = *(__int64*)((char*)obj + 0x40);
+        *(__int64*)ptr = *(__int64*)(obj + 0x38);
+        value3 = *(__int64*)(obj + 0x40);
         done:
-        *(__int64*)((char*)ptr + 8) = value3;
+        *(__int64*)(ptr + 8) = value3;
         done2:
-        *(unsigned char*)((char*)obj + 0x10) = 1;
+        *(unsigned char*)(obj + 0x10) = 1;
     }
 }
 

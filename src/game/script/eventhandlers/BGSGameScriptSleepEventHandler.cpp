@@ -67,8 +67,8 @@ void* GameScript_SleepEventHandler_ctor(SleepEventHandler* self)
     void* p = (uint8_t*)self + 0x10;
     BSTSingletonSDMBase_pinstanceS_SleepEventHandler = p ? (void*)((uint8_t*)p - 0x10) : 0;
 
-    self->vt0 = (void*)GameScript_SleepEventHandler_vftable_TESSleepStartEvent;
-    (&self->vt8)[0] = (void*)GameScript_SleepEventHandler_vftable_TESSleepStopEvent;
+    self->vt0 = GameScript_SleepEventHandler_vftable_TESSleepStartEvent;
+    (&self->vt8)[0] = GameScript_SleepEventHandler_vftable_TESSleepStopEvent;
     self->spVM.ptr = 0;
     GameScript_Internal_BroadcastEventManager_ctor((uint8_t*)self + 0x20);
     self->spVM = *(BSTSmartPointer*)((uint8_t*)BSTSingletonSDMBase_pinstanceS_GameVM + 0xb0);

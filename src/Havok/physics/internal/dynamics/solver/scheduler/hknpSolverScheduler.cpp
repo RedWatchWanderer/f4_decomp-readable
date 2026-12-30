@@ -55,7 +55,7 @@ __int64 hknpSolverSchedulerTask_process(__int64 obj)
         }
     }
     __int64 ptr5 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
-    hknpSolverScheduler_executeTask((__int64)(int)value3 * 992 + (*(__int64*)((char*)ptr5 + 0x10) + 16), ptr5, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_subStep, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_microStep, (int)value3, obj + 24);
+    hknpSolverScheduler_executeTask((__int64)(int)value3 * 992 + (*(__int64*)(ptr5 + 0x10) + 16), ptr5, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_subStep, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_microStep, (int)value3, obj + 24);
     __int64 ptr6 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
     unsigned int value4 = ((fields::hknpSolverSchedulerTask *)obj)->m_microStep;
     __int64 result = (unsigned int)*(int*)((char*)*(__int64*)(ptr6 + 0x28) + 0xbc) - 1;

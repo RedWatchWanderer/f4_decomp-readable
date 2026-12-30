@@ -453,7 +453,7 @@ Scaleform::Heap::HeapSegment* Scaleform::HeapPT::Bookkeeper::allocSegment(unsign
     segment->pData = (unsigned char*)((char*)segment + tableSize);
 
     segment->pNext = list->pPrev;
-    segment->pPrev.assign((void*)list);
+    segment->pPrev.assign(list);
     list->pPrev->pPrev.value = segment;
     list->pPrev = segment;
     Allocator.InitSegment(segment);

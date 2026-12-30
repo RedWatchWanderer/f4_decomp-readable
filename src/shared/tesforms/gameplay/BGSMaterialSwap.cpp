@@ -1251,7 +1251,7 @@ uint32_t RemoveAllEqual_BGSMaterialSwap(MaterialSwapArray& arArray, BGSMaterialS
         it.ptr = (BGSMaterialSwap**)arArray.data;
     while (it.ptr != (arArray.size == 0 ? 0 : (BGSMaterialSwap**)arArray.data + arArray.size)) {
         if (*it.ptr == arValue) {
-            uint32_t uiIndex = (uint32_t)(it.ptr - (BGSMaterialSwap**)arArray.data);
+            uint32_t uiIndex = (uint32_t)(it.ptr - arArray.data);
             if (arArray.size == 1) {
                 if (arArray.data)
                     arArray.size = 0;

@@ -1030,13 +1030,13 @@ void BSResource_lambda_b53adc36_operator_call(uint8_t* self, uint64_t apPath)
     uint64_t t0;
     uint8_t t1;
     t0 = *(uint64_t*)(self + 0x8);
-    *(uint64_t*)((uint8_t*)l28) = (uint64_t)BSResource_LocationTree_vftable;
+    *(uint64_t*)(l28) = (uint64_t)BSResource_LocationTree_vftable;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = *(uint64_t*)(self);
     *(uint64_t*)((uint8_t*)l28 + 0x18) = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     *(uint8_t*)((uint8_t*)l28 + 0x8) = (uint8_t)0x0;
     BSResource_Archive2_Register((uint8_t*)apPath, ((uint8_t*)l28), (uint8_t*)t0);
     t1 = *(uint8_t*)((uint8_t*)l28 + 0x8);
-    *(uint64_t*)((uint8_t*)l28) = (uint64_t)BSResource_Location_vftable;
+    *(uint64_t*)(l28) = (uint64_t)BSResource_Location_vftable;
     if ((t1 != (uint8_t)0x0)) {
         ((void (*)(uint8_t*))lambda_b53adc36_operator_call_data)(((uint8_t*)l28));
     }
@@ -2642,15 +2642,15 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, 
     __int64 result;
     __int64 ptr2;
     __int64 value2;
-    ptr = *(__int64*)((char*)obj + 0x10);
+    ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((VObject*)ptr)->Unk_07(value, *(__int64*)obj2, *(__int64*)((char*)obj2 + 8));
+        result = ((VObject*)ptr)->Unk_07(value, *(__int64*)obj2, *(__int64*)(obj2 + 8));
         if ((unsigned int)result == 0) return result;
     }
-    ptr2 = *(__int64*)((char*)obj + 0x18);
+    ptr2 = *(__int64*)(obj + 0x18);
     if (ptr2 != 0) {
-        value2 = *(__int64*)((char*)obj2 + 8);
+        value2 = *(__int64*)(obj2 + 8);
         result = ((VObject2*)ptr2)->Unk_07(value, *(__int64*)obj2, value2);
     }
     return result;
@@ -2839,15 +2839,15 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
     __int64 result;
     __int64 ptr2;
     __int64 value2;
-    ptr = *(__int64*)((char*)obj + 0x10);
+    ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((VObject*)ptr)->Unk_06(value, *(__int64*)obj2, *(__int64*)((char*)obj2 + 8));
+        result = ((VObject*)ptr)->Unk_06(value, *(__int64*)obj2, *(__int64*)(obj2 + 8));
         if ((unsigned int)result == 0) return result;
     }
-    ptr2 = *(__int64*)((char*)obj + 0x18);
+    ptr2 = *(__int64*)(obj + 0x18);
     if (ptr2 != 0) {
-        value2 = *(__int64*)((char*)obj2 + 8);
+        value2 = *(__int64*)(obj2 + 8);
         result = ((VObject2*)ptr2)->Unk_06(value, *(__int64*)obj2, value2);
     }
     return result;
@@ -3280,14 +3280,14 @@ struct BSResource_GlobalPaths_ctor {
 BSResource_GlobalPaths_ctor::BSResource_GlobalPaths_ctor()
 {
     (&this->flag)[0] = 0;
-    ((void**)this)[0] = (void*)BSResource_Location_vftable;
+    ((void**)this)[0] = BSResource_Location_vftable;
     void* node = (uint8_t*)this + 0x10;
     if (node != nullptr)
         BSTSingletonSDMBase_pinstanceS_GlobalPaths = (uint8_t*)node - 0x10;
     else
         BSTSingletonSDMBase_pinstanceS_GlobalPaths = nullptr;
     void* array = (uint8_t*)this + 0x18;
-    ((void**)this)[0] = (void*)BSResource_GlobalPaths_vftable;
+    ((void**)this)[0] = BSResource_GlobalPaths_vftable;
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((uint8_t*)array + 0x10);
     *((uint64_t*)((uint8_t*)this + 0x30)) = 0;
@@ -4198,7 +4198,7 @@ LockState* BSReadWriteLock_ctor(void* storage);
 
 void* BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_Create()
 {
-    uint8_t* buffer = (uint8_t*)BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_QBuffer_cBuffer;
+    uint8_t* buffer = BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_QBuffer_cBuffer;
     void* storage = cBuffer_4_BSResource;
     *(void**)BSTSingletonSDMBase_pinstanceS_ExtensionToDB = buffer;
     *BSReadWriteLock_ctor(storage);

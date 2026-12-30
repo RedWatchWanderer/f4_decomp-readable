@@ -6497,7 +6497,7 @@ HashedEdgeValue* hkGeometryProcessing_HashTable_insert_hkGeometryProcessingInter
     Bucket* bucket = &map->buckets[(int32_t)index];
 
     if (bucket->size == (int32_t)(bucket->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(hkContainerHeapAllocator_s_alloc), reinterpret_cast<QwordArray*>(bucket), 0xc);
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, reinterpret_cast<QwordArray*>(bucket), 0xc);
 
     HashedEdgeValue* slot = &bucket->items[bucket->size];
     if (slot != 0)

@@ -51,7 +51,7 @@ extern "C" void* Umbra_ImpShadowCuller_ctor(Cls* self)
     int esi = 7;
     rbx = base + 0x8b78;
     *reinterpret_cast<uint16_t*>(base + 0x86b8) = 0;
-    *reinterpret_cast<uint8_t*>(base + 0x86ba) = 0;
+    *(base + 0x86ba) = 0;
     *reinterpret_cast<uint32_t*>(base + 0x86c0) = 0;
     do {
         Umbra_Matrix4x4_ident(reinterpret_cast<float*>(rbx - 0x4a8));

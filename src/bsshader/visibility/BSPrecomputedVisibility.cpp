@@ -3274,7 +3274,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
     BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x50));
     w_v1.v = *(uint8_t **)(self + 0x48);
     if (w_v1.v != (uint8_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)w_v1.v) == 0) {
+        if (_InterlockedDecrement((long *)&*w_v1.v) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(w_v1.v);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -3284,7 +3284,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
     }
     w_v1.v = *(uint8_t **)(self + 0x40);
     if (w_v1.v != (uint8_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)w_v1.v) == 0) {
+        if (_InterlockedDecrement((long *)&*w_v1.v) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(w_v1.v);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -3292,7 +3292,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
         }
     }
-    IOTask_dtor((uint8_t *)self);
+    IOTask_dtor(self);
     return;
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dtor
@@ -3453,7 +3453,7 @@ void BSPrecomputedVisibility_BackgroundQuery_dtor(BackgroundQuery* objects, uint
 static inline void EnsureAllocator()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
 }
 
 void* BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(BackgroundQuery* objects, uint32_t flags)
@@ -3468,9 +3468,9 @@ void* BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(BackgroundQue
             --object;
             void* second = object->pOcclusionBuffer;
             EnsureAllocator();
-            MemoryManager_Deallocate((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), second, false);
+            MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), second, false);
             EnsureAllocator();
-            MemoryManager_Deallocate((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), object->pBitMask, true);
+            MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), object->pBitMask, true);
             Umbra_Query_dtor(object);
         }
         if (flags & 1)
@@ -3484,7 +3484,7 @@ void* BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(BackgroundQue
     if (flags & 1)
     {
         EnsureAllocator();
-        MemoryManager_Deallocate((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), objects, false);
+        MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), objects, false);
     }
     return objects;
 }
@@ -3753,7 +3753,7 @@ unsigned int BSTArray_Add_CellVisibilityDataRecord(Object* apThis, CellVisibilit
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	CellVisibilityData* v3 = (CellVisibilityData*)apArg1->p0;
+	CellVisibilityData* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
@@ -3862,7 +3862,7 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	NiAVObject* v3 = (NiAVObject*)apArg1->p0;
+	NiAVObject* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);
@@ -4702,7 +4702,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTSetKeyValuePolicy()
 // @f4 0x1427b5930
 namespace ns_BSTObjectArena_PageEnd_BSPreCulledObjects {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSPreCulledObjects(Obj* self) { return (Obj*)((char*)self + 0x2000); }
+Obj* BSTObjectArena_PageEnd_BSPreCulledObjects(Obj* self) { return (Obj*)(self + 0x2000); }
 }   // namespace ns_BSTObjectArena_PageEnd_BSPreCulledObjects
 
 // @f4 0x1427b5940

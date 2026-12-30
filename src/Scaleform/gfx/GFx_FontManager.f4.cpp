@@ -632,7 +632,7 @@ namespace Scaleform
         };
 
         inline FontHandle::FontHandle(FontManager* pmanager, FontResource* pfont, unsigned overridenFontFlags, MovieDef* pdefImpl)
-            : Render::Text::FontHandle(pmanager, pfont->GetFont(), overridenFontFlags), pSourceMovieDef((*reinterpret_cast<const void* const**>(this) = Scaleform_GFx_FontHandle_vftable, (MovieDef*)pdefImpl))
+            : Render::Text::FontHandle(pmanager, pfont->GetFont(), overridenFontFlags), pSourceMovieDef((*reinterpret_cast<const void* const**>(this) = Scaleform_GFx_FontHandle_vftable, pdefImpl))
         {
         }
 

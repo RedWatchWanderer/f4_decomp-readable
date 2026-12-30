@@ -951,10 +951,10 @@ char* HelpMessageManager_Data_ctor(char* self, char* arg1)
     *reinterpret_cast<uint32_t*>((self + 0x30)) = value9;
     uint32_t value10 = *reinterpret_cast<uint32_t*>((arg1 + 0x34));
     *reinterpret_cast<uint32_t*>((self + 0x34)) = value10;
-    uint8_t value11 = *reinterpret_cast<uint8_t*>((arg1 + 0x38));
-    *reinterpret_cast<uint8_t*>((self + 0x38)) = value11;
-    uint8_t value12 = *reinterpret_cast<uint8_t*>((arg1 + 0x39));
-    *reinterpret_cast<uint8_t*>((self + 0x39)) = value12;
+    uint8_t value11 = *((arg1 + 0x38));
+    *((self + 0x38)) = value11;
+    uint8_t value12 = *((arg1 + 0x39));
+    *((self + 0x39)) = value12;
     return self;
 }
 

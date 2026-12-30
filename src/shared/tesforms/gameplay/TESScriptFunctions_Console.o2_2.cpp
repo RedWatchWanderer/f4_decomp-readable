@@ -705,7 +705,7 @@ void std_Func_class_dtor_BSContainer_uint(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -738,7 +738,7 @@ void std_Func_class_dtor_Interface3D(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -771,7 +771,7 @@ void std_Func_class_dtor_char(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -804,7 +804,7 @@ void std_Func_class_dtor_TESScriptFunctions_Console(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -837,7 +837,7 @@ void std_Func_class_dtor_BSScrapArray(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -4277,7 +4277,7 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::Add(BSPointerH
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleActorBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(static_cast<BSPointerHandleActorBSUntypedPointerHandle215&&>(item));
+    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(item);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console
@@ -6191,7 +6191,7 @@ unsigned char BSGraphics_Renderer_GetTextureDegradeLevel(void* unused, void* sel
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xA8.
 uint8_t TESWaterSystem_GetWaterEnabled(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0xA8);
+    return *(static_cast<char*>(object) + 0xA8);
 }
 
 // @f4 0x14054f240
@@ -6660,7 +6660,7 @@ namespace ns_ShadowSceneNode_QEyePosition {
     struct ShadowSceneNode { char m_pad[1];
     ShadowSceneNode* QEyePosition();
 };
-ShadowSceneNode* ShadowSceneNode::QEyePosition() { return (ShadowSceneNode*)((char*)this + 0x30c); }
+ShadowSceneNode* ShadowSceneNode::QEyePosition() { return (ShadowSceneNode*)(this + 0x30c); }
 }   // namespace ns_ShadowSceneNode_QEyePosition
 
 // @f4 0x14054fa10
@@ -6690,7 +6690,7 @@ float BSGraphics_RenderTargetManager_QGetDynamicWidthRatio(void* object)
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xFA5.
 uint8_t BSGraphics_RenderTargetManager_QGetFreezeDynamicResolution(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0xFA5);
+    return *(static_cast<char*>(object) + 0xFA5);
 }
 
 // @f4 0x14054fa50
@@ -7207,7 +7207,7 @@ uint16_t ReadWordAt40A(const uint16_t* fields) {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x248.
 uint8_t UI_QMenuSystemVisible(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x248);
+    return *(static_cast<char*>(object) + 0x248);
 }
 
 // @f4 0x14054fe30
@@ -7228,7 +7228,7 @@ namespace ns_Interface3D_Renderer_QName {
     struct Renderer { char m_pad[1];
     Renderer* QName();
 };
-Renderer* Renderer::QName() { return (Renderer*)((char*)this + 0x208); }
+Renderer* Renderer::QName() { return (Renderer*)(this + 0x208); }
 }   // namespace ns_Interface3D_Renderer_QName
 
 // @f4 0x14054fe50
@@ -7263,7 +7263,7 @@ uint32_t MaskWordAt10EBy1(const uint16_t* fields) {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xFA6.
 uint8_t BSGraphics_RenderTargetManager_QOnlyIncreaseWhenMoving(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0xFA6);
+    return *(static_cast<char*>(object) + 0xFA6);
 }
 
 // @f4 0x14054fee0
@@ -7315,7 +7315,7 @@ extern "C" uint64_t* BSScript_ObjectTypeInfo_QProperties(BSScript_ObjectTypeInfo
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xC4.
 uint8_t BSShaderAccumulator_QRenderDecals(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0xC4);
+    return *(static_cast<char*>(object) + 0xC4);
 }
 
 // @f4 0x14054ff50
@@ -7336,21 +7336,21 @@ void *NiTexture_QRendererTexture(ObjectWithPointer38 *object) { return object->p
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x216.
 uint8_t ProcessLists_QRunAnimations(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x216);
+    return *(static_cast<char*>(object) + 0x216);
 }
 
 // @f4 0x14054ff70
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x215.
 uint8_t ProcessLists_QRunMovement(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x215);
+    return *(static_cast<char*>(object) + 0x215);
 }
 
 // @f4 0x14054ff80
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x214.
 uint8_t ProcessLists_QRunSchedules(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x214);
+    return *(static_cast<char*>(object) + 0x214);
 }
 
 // @f4 0x14054ff90

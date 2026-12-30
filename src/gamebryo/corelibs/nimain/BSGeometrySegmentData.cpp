@@ -1582,7 +1582,7 @@ extern "C" void BSGeometrySegmentData_SetSegmentDisableCount(BSGeometrySegmentDa
     }
     uint8_t* base = static_cast<uint8_t*>(self->pSegments);
     uint64_t off = static_cast<uint64_t>(idx) * 5;
-    *reinterpret_cast<uint8_t*>(base + off * 4 + 0x10) = value;
+    *(base + off * 4 + 0x10) = value;
 }
 }   // namespace ns_BSGeometrySegmentData_SetSegmentDisableCount
 

@@ -4469,7 +4469,7 @@ extern "C" {
 
 void BSTSingletonSDMOpStaticBuffer_GameScript_AnimCallbackMgr_Destroy(void* apPtr)
 {
-    void* param_rdx = (void*)BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks;
+    void* param_rdx = BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks;
     void* param_rcx_adj = (void*)((uint8_t*)apPtr + 0x18);
     uint8_t param_r8b = 1;
 
@@ -4982,7 +4982,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             BSsprintf_char_uint64(tmp, 0x400, "Limiting max chain length to %u - %u is too large", 0x80, apArg1->m8->m0->m0);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
@@ -15394,8 +15394,8 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(Source* source, 
         name = reinterpret_cast<BSFixedString*>(&BSFixedString_QEmptyString_empty);
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(reinterpret_cast<Object*>(name), reinterpret_cast<const char*>(str_empty));
-            atexit_atonexit(reinterpret_cast<uint8_t*>(&atexit_BSFixedString_QEmptyString_empty));
+            BSFixedString_ctor_char(reinterpret_cast<Object*>(name), str_empty);
+            atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
 
@@ -17838,7 +17838,7 @@ extern "C" {
 
 void BSTArray_TESForm_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)self;
+    void* param_rax = self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;

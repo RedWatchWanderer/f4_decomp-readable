@@ -24,7 +24,7 @@ void Scaleform_ArrayDataDH_Append_MovieDataDef(uint8_t *self,uint8_t *other,uint
 
     if (count != 0) {
         v1 = *(int64_t *)(self + 8);
-        Scaleform_ArrayDataBase_ResizeNoConstruct_FrameLabelInfo((uint8_t *)self,*(uint8_t **)(self + 0x18),count + v1);
+        Scaleform_ArrayDataBase_ResizeNoConstruct_FrameLabelInfo(self,*(uint8_t **)(self + 0x18),count + v1);
         this_00 = (uint8_t *)(*(int64_t *)self + v1 * 0x18);
         if (count > 0) {
             v2 = other + 0x10;

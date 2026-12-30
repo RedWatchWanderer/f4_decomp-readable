@@ -1758,7 +1758,7 @@ namespace BSScript
 BSScript::Variable BSScript::TypeTraits<BSScript::Variable>::CreateVarFromValue(BSScript::Variable aValue, BSScript::IVirtualMachine& arVM)
 {
     if (aValue.GetType().GetRawType() == TypeInfo::kVar)
-        return static_cast<Variable&&>(aValue);
+        return aValue;
     Variable kretVal((TypeInfo(TypeInfo::kVar)));
     kretVal.FromVar(aValue);
     return kretVal;

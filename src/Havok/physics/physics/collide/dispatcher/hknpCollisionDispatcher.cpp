@@ -64,31 +64,31 @@ hknpCollisionDispatcher* hknpCollisionDispatcher_ctor(hknpCollisionDispatcher* a
     __int64 cur2 = 5;
     do
     {
-        ((Object2*)((uint8_t*)cur - 0x8))->m0 = (void*)unregisteredCacheCreator;
-        ((Object2*)((uint8_t*)cur - 0x8))->m8 = (void*)unregisteredCacheCreator;
-        ((Object2*)((uint8_t*)cur - 0x8))->m10 = (void*)unregisteredCacheCreator;
-        ((Object2*)((uint8_t*)cur - 0x8))->m18 = (void*)unregisteredCacheCreator;
-        ((Object2*)((uint8_t*)cur - 0x8))->m20 = (void*)unregisteredCacheCreator;
+        ((Object2*)((uint8_t*)cur - 0x8))->m0 = unregisteredCacheCreator;
+        ((Object2*)((uint8_t*)cur - 0x8))->m8 = unregisteredCacheCreator;
+        ((Object2*)((uint8_t*)cur - 0x8))->m10 = unregisteredCacheCreator;
+        ((Object2*)((uint8_t*)cur - 0x8))->m18 = unregisteredCacheCreator;
+        ((Object2*)((uint8_t*)cur - 0x8))->m20 = unregisteredCacheCreator;
         cur = (Object2*)((uint8_t*)cur + 0x28);
         cur2 = cur2 - 1;
     } while ((cur2) != 0);
-    apArg1->m8 = (void*)nullCacheCreator;
-    apArg1->m10 = (void*)nullCacheCreator;
-    apArg1->m30 = (void*)nullCacheCreator;
-    apArg1->m18 = (void*)nullCacheCreator;
-    apArg1->m58 = (void*)nullCacheCreator;
-    apArg1->m20 = (void*)nullCacheCreator;
-    apArg1->m80 = (void*)nullCacheCreator;
-    apArg1->m28 = (void*)nullCacheCreator;
-    apArg1->ma8 = (void*)nullCacheCreator;
-    apArg1->m38 = (void*)hknpGskCollisionCache_construct;
-    apArg1->m40 = (void*)hknpConvexCompositeCollisionCache_construct;
-    apArg1->m60 = (void*)hknpConvexCompositeCollisionCache_construct;
-    apArg1->m68 = (void*)hknpCompositeCompositeCollisionCache_construct;
-    apArg1->m48 = (void*)hknpSignedDistanceFieldCollisionCache_construct;
-    apArg1->m88 = (void*)hknpSignedDistanceFieldCollisionCache_construct;
-    apArg1->m70 = (void*)hknpSignedDistanceFieldCollisionCache_construct;
-    apArg1->m90 = (void*)hknpSignedDistanceFieldCollisionCache_construct;
+    apArg1->m8 = nullCacheCreator;
+    apArg1->m10 = nullCacheCreator;
+    apArg1->m30 = nullCacheCreator;
+    apArg1->m18 = nullCacheCreator;
+    apArg1->m58 = nullCacheCreator;
+    apArg1->m20 = nullCacheCreator;
+    apArg1->m80 = nullCacheCreator;
+    apArg1->m28 = nullCacheCreator;
+    apArg1->ma8 = nullCacheCreator;
+    apArg1->m38 = hknpGskCollisionCache_construct;
+    apArg1->m40 = hknpConvexCompositeCollisionCache_construct;
+    apArg1->m60 = hknpConvexCompositeCollisionCache_construct;
+    apArg1->m68 = hknpCompositeCompositeCollisionCache_construct;
+    apArg1->m48 = hknpSignedDistanceFieldCollisionCache_construct;
+    apArg1->m88 = hknpSignedDistanceFieldCollisionCache_construct;
+    apArg1->m70 = hknpSignedDistanceFieldCollisionCache_construct;
+    apArg1->m90 = hknpSignedDistanceFieldCollisionCache_construct;
     return apArg1;
 }
 }   // namespace ns_hknpCollisionDispatcher_ctor

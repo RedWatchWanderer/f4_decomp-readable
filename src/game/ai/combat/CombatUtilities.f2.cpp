@@ -2423,8 +2423,8 @@ extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* self, void* a
     CombatUtilities_CalculateItemRanges(self, b, &local);
     float result;
     void* rax = *b;
-    if (rax != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rax) + 0x1a) == 0x2b) {
-        uint8_t v = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rax) + 0x2cf);
+    if (rax != nullptr && *(reinterpret_cast<uint8_t*>(rax) + 0x1a) == 0x2b) {
+        uint8_t v = *(reinterpret_cast<uint8_t*>(rax) + 0x2cf);
         uint8_t d = static_cast<uint8_t>(v - 7);
         if ((d & 0xfd) == 0) {
             result = CombatAIFormulas_CalcRangedGunAccurateRange(self, a, b);

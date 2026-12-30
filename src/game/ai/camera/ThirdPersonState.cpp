@@ -1324,7 +1324,7 @@ void ThirdPersonState_Revert(__int64 a0)
     *(uint32_t *)&((fields::ThirdPersonState *)a0)->Rotation_m_fY = (uint32_t)NiQuaternion_IDENTITY_m_fY;
     *(uint32_t *)&((fields::ThirdPersonState *)a0)->Rotation_m_fZ = (uint32_t)NiQuaternion_IDENTITY_m_fZ;
 
-    ShoulderGroup* sh = (ShoulderGroup*)((uint8_t*)a0 + 0x60);
+    ShoulderGroup* sh = (ShoulderGroup*)(a0 + 0x60);
     sh->target.x = NiPoint3_ZERO;
     sh->target.y = NiPoint3_ZERO_y;
     sh->target.z = NiPoint3_ZERO_z;
@@ -1334,20 +1334,20 @@ void ThirdPersonState_Revert(__int64 a0)
 
     uint64_t rotPair = *(uint64_t*)startRot;
     *(uint32_t *)&((fields::ThirdPersonState *)a0)->fPitchZoomOffset = (uint32_t)zero;
-    *(uint64_t*)((uint8_t*)a0 + 0xe8) = zero;
+    *(uint64_t*)(a0 + 0xe8) = zero;
     *(uint32_t *)&((fields::ThirdPersonState *)a0)->fZoomChange = 0x7f7fffff;
-    *(uint64_t*)((uint8_t*)a0 + 0x108) = rotPair;
+    *(uint64_t*)(a0 + 0x108) = rotPair;
 
     uint64_t freeRot = *(uint64_t*)NiPoint2_ZERO;
-    *(uint32_t*)((uint8_t*)a0 + 0x128) = 1;
+    *(uint32_t*)(a0 + 0x128) = 1;
     *(uint32_t *)&((fields::ThirdPersonState *)a0)->fSavedZoomOffset = (uint32_t)zero;
-    *(uint64_t*)((uint8_t*)a0 + 0xc0) = freeRot;
+    *(uint64_t*)(a0 + 0xc0) = freeRot;
     *(uint8_t *)&((fields::ThirdPersonState *)a0)->bAnimatorMode = (uint8_t)zero;
 
     void* bone = *(void* *)&((fields::ThirdPersonState *)a0)->spAnimatedBone_m_pObject;
     if (bone)
     {
-        *(uint64_t*)((uint8_t*)self + 0xe0) = zero;
+        *(uint64_t*)(self + 0xe0) = zero;
         if (_InterlockedDecrement((long*)((uint8_t*)bone + 8)) == 0)
         {
             void** vtable = *(void***)bone;
@@ -1364,21 +1364,21 @@ void ThirdPersonState_Revert(__int64 a0)
 
     BSFixedString_operator_assign((uint8_t*)self + 0xc8, BSFixedString_QEmptyString_empty);
 
-    *(uint32_t*)((uint8_t*)self + 0x38) = (uint32_t)NiQuaternion_IDENTITY;
-    *(uint32_t*)((uint8_t*)self + 0x3c) = (uint32_t)NiQuaternion_IDENTITY_m_fX;
-    *(uint32_t*)((uint8_t*)self + 0x40) = (uint32_t)NiQuaternion_IDENTITY_m_fY;
-    *(uint32_t*)((uint8_t*)self + 0x44) = (uint32_t)NiQuaternion_IDENTITY_m_fZ;
-    ((float*)((uint8_t*)self + 0x78))[0] = NiPoint3_ZERO;
-    ((float*)((uint8_t*)self + 0x7c))[0] = NiPoint3_ZERO_y;
-    ((float*)((uint8_t*)self + 0x80))[0] = NiPoint3_ZERO_z;
+    *(uint32_t*)(self + 0x38) = (uint32_t)NiQuaternion_IDENTITY;
+    *(uint32_t*)(self + 0x3c) = (uint32_t)NiQuaternion_IDENTITY_m_fX;
+    *(uint32_t*)(self + 0x40) = (uint32_t)NiQuaternion_IDENTITY_m_fY;
+    *(uint32_t*)(self + 0x44) = (uint32_t)NiQuaternion_IDENTITY_m_fZ;
+    ((float*)(self + 0x78))[0] = NiPoint3_ZERO;
+    ((float*)(self + 0x7c))[0] = NiPoint3_ZERO_y;
+    ((float*)(self + 0x80))[0] = NiPoint3_ZERO_z;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    *(uint32_t*)((uint8_t*)self + 0x118) = (uint32_t)zero;
-    *(uint32_t*)((uint8_t*)self + 0x11c) = 0x3f800000;
-    *(uint8_t*)((uint8_t*)self + 0x12f) = (uint8_t)zero;
-    *(uint64_t*)((uint8_t*)self + 0x110) = 0x7f7fffff;
-    ((float*)((uint8_t*)self + 0x54))[0] = NiPoint3_ZERO;
-    ((float*)((uint8_t*)self + 0x58))[0] = NiPoint3_ZERO_y;
-    ((float*)((uint8_t*)self + 0x5c))[0] = NiPoint3_ZERO_z;
+    *(uint32_t*)(self + 0x118) = (uint32_t)zero;
+    *(uint32_t*)(self + 0x11c) = 0x3f800000;
+    *(uint8_t*)(self + 0x12f) = (uint8_t)zero;
+    *(uint64_t*)(self + 0x110) = 0x7f7fffff;
+    ((float*)(self + 0x54))[0] = NiPoint3_ZERO;
+    ((float*)(self + 0x58))[0] = NiPoint3_ZERO_y;
+    ((float*)(self + 0x5c))[0] = NiPoint3_ZERO_z;
 }
 }   // namespace ns_ThirdPersonState_Revert
 

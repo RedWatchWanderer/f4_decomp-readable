@@ -97,7 +97,7 @@ public:
 
 hkbProjectStringData::hkbProjectStringData(hkFinishLoadedObjectFlag flag)
 {
-    ((void**)this)[0] = (void*)hkbProjectStringData_vftable;
+    ((void**)this)[0] = hkbProjectStringData_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_animationPath, flag);
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_behaviorPath, flag);
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_characterPath, flag);

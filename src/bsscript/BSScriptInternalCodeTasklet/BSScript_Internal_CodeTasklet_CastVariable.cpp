@@ -190,7 +190,7 @@ public:
     bool IsFloat() const { return VarType.GetRawType() == TypeInfo::kFloat; }
     bool IsBool() const { return VarType.GetRawType() == TypeInfo::kBool; }
     int GetInt() const { return IsInt() ? static_cast<int>(uiValue) : 0; }
-    float GetFloat() const { return VarType.GetRawType() == TypeInfo::kFloat ? reinterpret_cast<const float&>(uiValue) : 0.0f; }
+    float GetFloat() const { return VarType.GetRawType() == TypeInfo::kFloat ? uiValue : 0.0f; }
     bool GetBool() const { return VarType.GetRawType() == TypeInfo::kBool && uiValue != 0; }
     void SetType(const TypeInfo& arType) { VarType = arType; }
     void SetInt(int aiValue)

@@ -623,7 +623,7 @@ extern "C" void BSInstanceGroupPass_Render_BSShaderAccumulator(BSInstanceGroupPa
     if (p == nullptr) {
         return;
     }
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x4c) != aeAccumHint) {
+    if (*(reinterpret_cast<uint8_t*>(p) + 0x4c) != aeAccumHint) {
         return;
     }
     uint32_t count = self->uiVisibleCount;

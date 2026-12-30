@@ -5186,7 +5186,7 @@ void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
         cur3 = (Object2*)value3;
         do
         {
-            if ((void*)cur3->m0 == (void*)name)
+            if (cur3->m0 == name)
             {
                 value7 = cur;
                 goto L_35;

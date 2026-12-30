@@ -73,7 +73,7 @@ void Actor_SetCommandState(uint8_t *self,bool abFlag,bool abWorkShopCommandMode)
             ((::PlayerCharacter *)(pPlayer_2))->SayCommand();
             pPlayer_2[0xe02] = (uint8_t)((uint8_t)pPlayer_2[0xe02] | 8);
         }
-        ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetScriptHeadTrackTarget((::Actor *)(self), (::TESObjectREFR *)((uint8_t *)pPlayer_2));
+        ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetScriptHeadTrackTarget((::Actor *)(self), (::TESObjectREFR *)(pPlayer_2));
         ((::Actor *)(self))->StopMoving(1.0f);
         return;
     }
@@ -90,7 +90,7 @@ void Actor_SetCommandState(uint8_t *self,bool abFlag,bool abWorkShopCommandMode)
         }
         v4 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x7f0)))(self));
         if (v4 == '\0') {
-            ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ProcessGreet((::Actor *)(self), (::DIALOGUE_TYPE)(4), (::DIALOGUE_SUBTYPE)(0x15), (::TESObjectREFR *)((uint8_t *)pPlayer_2), (::BGSDialogueBranch *)((uint8_t *)0x0), false, false, true, false);
+            ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ProcessGreet((::Actor *)(self), (::DIALOGUE_TYPE)(4), (::DIALOGUE_SUBTYPE)(0x15), (::TESObjectREFR *)(pPlayer_2), (::BGSDialogueBranch *)((uint8_t *)0x0), false, false, true, false);
         }
         ((::PlayerCharacter *)(pPlayer_2))->SetActorDoingPlayerCommand((::Actor *)((uint8_t *)0x0));
         return;

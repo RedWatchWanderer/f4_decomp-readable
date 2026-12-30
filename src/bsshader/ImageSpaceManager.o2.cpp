@@ -2092,7 +2092,7 @@ void BSImagespaceShaderCopyStencil::BSImagespaceShaderCopyStencil_Render(RenderG
     ActiveState().SetStencilMode(0, 255);
 
     CopyStencilShaderView* owner = reinterpret_cast<CopyStencilShaderView*>(
-        reinterpret_cast<unsigned char*>(this) - offsetof(CopyStencilShaderView, effect));
+        this - offsetof(CopyStencilShaderView, effect));
     RenderPass pass;
     BSRenderPass_ctor_BSShader(&pass, reinterpret_cast<BSImagespaceShader*>(owner), 0, geometry, 0, false, 0);
     BSBatchRenderer_RenderPassImmediately(&pass, 0, 0);
@@ -2208,7 +2208,7 @@ void BSImagespaceShaderCopyWaterMask::Render(BSTriShape* apGeometry, ImageSpaceE
         }
     }
     BSRenderPass pass;
-    pass.BSRenderPass_ctor_BSShader(static_cast<BSShader*>(this), 0, apGeometry, 0, 0, 0);
+    pass.BSRenderPass_ctor_BSShader(this, 0, apGeometry, 0, 0, 0);
     BSBatchRenderer_RenderPassImmediately(&pass, 0, false);
     {
         RenderPassState& state = CurrentPassState();
@@ -2287,7 +2287,7 @@ void BSImagespaceShaderDownsampleDepth::Render(BSTriShape* apGeometry, ImageSpac
         state = (RenderTargetState*)((unsigned char*)BSGraphics_pDefaultContext + 0x1b70);
     if (state->mode != 2) { state->flags2 |= 4; state->mode = 2; }
 
-    BSRenderPass_ctor_BSShader(&pass, (BSShader*)((unsigned char*)this - 0x118), 0, (BSGeometry*)apGeometry, 0, false, 0);
+    BSRenderPass_ctor_BSShader(&pass, (BSShader*)((unsigned char*)this - 0x118), 0, apGeometry, 0, false, 0);
     BSBatchRenderer_RenderPassImmediately(&pass, 0, false);
     BSRenderPass_dtor(&pass);
 }
@@ -2489,7 +2489,7 @@ void BSImagespaceShaderSSLRRaytracing::BSImagespaceShaderSSLRRaytracing_Render(R
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
 
     SSLRShaderView* owner = reinterpret_cast<SSLRShaderView*>(
-        reinterpret_cast<unsigned char*>(this) - offsetof(SSLRShaderView, effect));
+        this - offsetof(SSLRShaderView, effect));
     RenderPass pass;
     BSRenderPass_ctor_BSShader(&pass, reinterpret_cast<BSImagespaceShader*>(owner), 0, geometry, 0, false, 0);
     BSBatchRenderer_RenderPassImmediately(&pass, 0, 0);
@@ -2901,7 +2901,7 @@ void BSImagespaceShaderVLSSliceStencil::Render(BSTriShape * apGeometry, ImageSpa
     *(uint32_t *)(v2 + 0x98) = 0x43000000;
     *(uint64_t *)(v2 + 0x9c) = 0x44000000;
     *(uint32_t *)(v2 + 0xa4) = 0x3f800000;
-    BSRenderPass_ctor_BSShader(s68,(uint8_t *)(self + -0x118),(uint8_t *)0x0,(uint8_t *)a1,0, '\0',(uint8_t **)0x0);
+    BSRenderPass_ctor_BSShader(s68,(uint8_t *)(self + -0x118),(uint8_t *)0x0,a1,0, '\0',(uint8_t **)0x0);
     BSBatchRenderer::RenderPassImmediately((BSRenderPass *)(s68), 0, false);
     BSRenderPass_dtor(s68);
     return;
@@ -5773,7 +5773,7 @@ bool ImageSpaceEffect_UpdateParams(const BSImagespaceShaderVatsTargetDebug*)
 // @f4 0x142809150
 uint32_t ImageSpaceEffect_UseDynamicResolution(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xa8);
+    return *(static_cast<const unsigned char*>(self) + 0xa8);
 }
 
 // @f4 0x142b4b290

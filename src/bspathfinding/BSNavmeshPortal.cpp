@@ -29,7 +29,7 @@ void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite&
 {
     stream.WriteUInt32(*reinterpret_cast<const uint32_t*>(record));
     stream.WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
-    stream.WriteUInt8(*reinterpret_cast<const uint8_t*>(record + 6));
+    stream.WriteUInt8(*(record + 6));
 }
 
 // @f4 0x14250ffb0

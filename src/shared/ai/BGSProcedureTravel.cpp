@@ -239,7 +239,7 @@ protected:
     bool GetBoolParam(BGSProcessContext& context, unsigned int index) const
     {
         const BGSPackageDataBool* value = static_cast<const BGSPackageDataBool*>(
-            PackageDataArray_GetAt(const_cast<ParameterArray*>(&Parameters), index, const_cast<BGSPackageDataList*>(context.rParams.GetDataList())));
+            PackageDataArray_GetAt(const_cast<ParameterArray*>(&Parameters), index, context.rParams.GetDataList()));
         return value ? value->GetValue() : false;
     }
 
@@ -1402,7 +1402,7 @@ inline bool ProcessLevelFromPackage(const ActorPackage* package)
 void BGSProcedureTravelExecState::UpdateActorSpeed(Actor*** item, float radius)
 {
     Actor* actor = **item;
-    if (reinterpret_cast<TESObjectREFR*>(actor) == TESObjectREFR_pPlayerRefr) {
+    if (actor == TESObjectREFR_pPlayerRefr) {
         return;
     }
     AIProcess* process = *reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(actor) + 0x300);

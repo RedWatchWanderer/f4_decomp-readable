@@ -680,7 +680,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
 
     if (bFaceFleeTarget)
     {
-        TESObjectREFR* pLookAtRef = spfleeToRef ? (TESObjectREFR*)spfleeToRef : (TESObjectREFR*)pavoidRef;
+        TESObjectREFR* pLookAtRef = spfleeToRef ? spfleeToRef : (TESObjectREFR*)pavoidRef;
         if (pLookAtRef)
             rActor.SetLookAtTarget(pLookAtRef->data.Location, real_00800000, real_3f800000, real_3f800000);
     }
@@ -743,7 +743,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
 
         if (spfleeToRef)
         {
-            Actor* pFleeRefActor = ((TESObjectREFR*)spfleeToRef)->cFormType == 0x41 ? (Actor*)(TESObjectREFR*)spfleeToRef : 0;
+            Actor* pFleeRefActor = (spfleeToRef)->cFormType == 0x41 ? (Actor*)(TESObjectREFR*)spfleeToRef : 0;
             if ((bForgetDeadThreats && spfleeToRef->IsDead(false)) || ((uint8_t)(spfleeToRef->iFormFlags >> 11) & 1) != 0 || (pFleeRefActor && (pFleeRefActor->IsInCombat() || !pFleeRefActor->CanMove())))
                 // Q14: the null handle is written through the inline GetHandle(T*) (as at the other three sites), whose by-value
                 // return slot the game reads back after its CreateHandle(0) call

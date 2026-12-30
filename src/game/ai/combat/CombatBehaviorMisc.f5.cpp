@@ -514,7 +514,7 @@ struct ActorSource {
   Actor *direct;
   ActorHandle handle;
   ActorSource(Actor *ptr, ActorKey h) : direct(ptr) {
-    handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : static_cast<const ActorHandle &>(h)).iBits;
+    handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits;
   }
 };
 struct ActorRef {

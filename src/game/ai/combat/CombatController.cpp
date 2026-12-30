@@ -7843,7 +7843,7 @@ struct TargetObject {
 
 TargetObject* CombatDelegate_void_cdecl_CombatPathStateChangeEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
     CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = unk_arg2;
     return self;
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatPathStateChangeEvent_ctor
@@ -7887,7 +7887,7 @@ struct TargetObject {
 
 TargetObject* CombatDelegateBase_ctor_CombatController(TargetObject* self, void* unk_arg1, void* unk_arg2) {
     CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = unk_arg2;
     return self;
 }
 }   // namespace ns_CombatDelegateBase_ctor_CombatController
@@ -8137,7 +8137,7 @@ namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -9421,7 +9421,7 @@ namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

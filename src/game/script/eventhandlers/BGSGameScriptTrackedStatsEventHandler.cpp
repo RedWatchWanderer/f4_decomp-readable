@@ -970,11 +970,11 @@ void StatsEventList::DumpEventInformationToLog(void* apLinePrefix, void* apEvent
         value = (uint8_t*)objects + (((unsigned __int64)(uint32_t)index) << 4);
     }
     Entry* cur = (Entry*)objects;
-    if ((void*)cur != (void*)value)
+    if (cur != value)
     {
         do
         {
-            if ((&cur->object)[0] != 0 && (void*)BSScript_Object_GetHandle(cur->object) == (void*)aObject)
+            if ((&cur->object)[0] != 0 && BSScript_Object_GetHandle(cur->object) == aObject)
             {
                 if (BSFixedString_QLength(aScriptName) == 0 || (BSScript_IsTypeOrParentType(aScriptName, cur->object)) != false)
                 {
@@ -993,7 +993,7 @@ void StatsEventList::DumpEventInformationToLog(void* apLinePrefix, void* apEvent
                 }
             }
             cur = (Entry*)((uint8_t*)cur + 16);
-        } while (((void*)(cur)) != (void*)value);
+        } while (((void*)(cur)) != value);
     }
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_DumpEventInformationToLog

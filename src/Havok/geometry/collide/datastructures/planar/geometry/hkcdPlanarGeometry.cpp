@@ -1331,7 +1331,7 @@ Scratch* hkcdPlanarGeometryPredicates_OrientationCacheBase_12_ctor(Scratch* scra
     {
         int doubled = masked + masked;
         int capacity = doubled > 0x1000 ? doubled : 0x1000;
-        hkArrayUtil_reserve((HashSlot*)&local, reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), (HashTable*)scratch, capacity, 16);
+        hkArrayUtil_reserve((HashSlot*)&local, &hkContainerHeapAllocator_s_alloc, (HashTable*)scratch, capacity, 16);
     }
 
     int index = scratch->count;

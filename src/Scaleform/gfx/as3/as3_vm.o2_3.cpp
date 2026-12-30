@@ -876,7 +876,7 @@ void Scaleform_GFx_AS3_SlotInfo_DestroyPrimitiveMember(int* header, uint8_t* bas
                 if ((flags & 0x3fffff) != 0)
                 {
                     ((LocalRefCounted*)masked)->flags20 = flags - 1;
-                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((RefCounted*)((void*)masked));
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((RefCounted*)(masked));
                 }
             }
         }
@@ -6392,28 +6392,28 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 value, __int64 value2, __int64 obj
     if (obj2 != 0) {
         value4 = ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x38))(obj2);
     }
-    value5 = *(__int64*)((char*)obj + 8);
+    value5 = *(__int64*)(obj + 8);
     index = 0;
     if (value5 != 0) {
         do {
             ptr = *(__int64*)((char*)*(__int64*)obj + index * 8);
             if (obj2 != 0) {
-                if (value4 != ((VObject*)*(__int64*)((char*)ptr + 0x28))->Unk_07()) goto done;
+                if (value4 != ((VObject*)*(__int64*)(ptr + 0x28))->Unk_07()) goto done;
             }
             locals.first = 12;
             locals.third = 0;
             locals.fourth = ptr;
             if (ptr != 0) {
-                *(int*)((char*)ptr + 0x20) = ((unsigned int)*(int*)((char*)ptr + 0x20) + 1) & -1883242497;
+                *(int*)(ptr + 0x20) = ((unsigned int)*(int*)(ptr + 0x20) + 1) & -1883242497;
             }
             Scaleform_GFx_AS3_FindPropertyWith(value, value2, (__int64)&locals, value3, 0);
             if (((unsigned char)ptr & 1) == 0) {
                 if (ptr != 0) {
-                    value6 = *(int*)((char*)ptr + 0x20);
+                    value6 = *(int*)(ptr + 0x20);
                     if ((value6 & 4194303) != 0) {
                         value7 = value6 - 1;
                         value8 = ptr;
-                        *(int*)((char*)ptr + 0x20) = value7;
+                        *(int*)(ptr + 0x20) = value7;
                         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
                     }
                 }
@@ -6885,7 +6885,7 @@ public:
 
     InteractiveObject* GetParent() const
     {
-        return *reinterpret_cast<InteractiveObject* const*>(reinterpret_cast<const char*>(this) +
+        return *reinterpret_cast<InteractiveObject* const*>(this +
                                                              0x38);
     }
 };
@@ -6897,7 +6897,7 @@ public:
 
     InteractiveObject* GetPlayPrev() const
     {
-        return *reinterpret_cast<InteractiveObject* const*>(reinterpret_cast<const char*>(this) +
+        return *reinterpret_cast<InteractiveObject* const*>(this +
                                                              0x98);
     }
 };
@@ -11760,7 +11760,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_ClassTraits(Context* self)
 
     ASStringNode* other = self->other;
     if (--other->refCount == 0)
-        Scaleform_GFx_ASStringNode_ReleaseNode((void*)other);
+        Scaleform_GFx_ASStringNode_ReleaseNode(other);
 
     self->state = -2;
 }
@@ -11819,7 +11819,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_MultinameHash_2(Context* self)
 
     ASStringNode* other = self->other;
     if (--other->refCount == 0)
-        Scaleform_GFx_ASStringNode_ReleaseNode((void*)other);
+        Scaleform_GFx_ASStringNode_ReleaseNode(other);
 
     self->state = -2;
 }
@@ -13716,15 +13716,15 @@ __int64 Scaleform_GFx_AS3_AvmDisplayObj_GetAS3Parent(__int64 obj)
     __int64 value3;
     __int64 ptr3;
     __int64 result;
-    ptr = *(__int64*)((char*)*(__int64*)((char*)obj + 0x18) + 0x38);
+    ptr = *(__int64*)((char*)*(__int64*)(obj + 0x18) + 0x38);
     if (ptr != 0) {
-        value = (unsigned int)*(unsigned char*)((char*)ptr + 0x6d);
-        value2 = ((Callback)*(__int64*)((char*)*(__int64*)((char*)ptr + value * 4) + 8))(ptr + (value << 2), ptr);
+        value = (unsigned int)*(unsigned char*)(ptr + 0x6d);
+        value2 = ((Callback)*(__int64*)((char*)*(__int64*)(ptr + value * 4) + 8))(ptr + (value << 2), ptr);
         if (value2 != 0) {
             if (value2 + -56 != 0) {
-                ptr2 = *(__int64*)((char*)*(__int64*)((char*)obj + 0x18) + 0x38);
+                ptr2 = *(__int64*)((char*)*(__int64*)(obj + 0x18) + 0x38);
                 if (ptr2 != 0) {
-                    value3 = ((VObject*)(ptr2 + ((__int64)(unsigned int)*(unsigned char*)((char*)ptr2 + 0x6d) << 2)))->Unk_01();
+                    value3 = ((VObject*)(ptr2 + ((__int64)(unsigned int)*(unsigned char*)(ptr2 + 0x6d) << 2)))->Unk_01();
                     if (value3 != 0) {
                         ptr3 = value3 + -56;
                         goto done;
@@ -13732,9 +13732,9 @@ __int64 Scaleform_GFx_AS3_AvmDisplayObj_GetAS3Parent(__int64 obj)
                 }
                 ptr3 = 0;
                 done:
-                result = *(__int64*)((char*)ptr3 + 0x10);
+                result = *(__int64*)(ptr3 + 0x10);
                 if (result == 0) {
-                    result = *(__int64*)((char*)ptr3 + 8);
+                    result = *(__int64*)(ptr3 + 8);
                 }
                 if (((unsigned char)result & 1) == 0) goto done2;
                 return result - 1;
@@ -14763,12 +14763,12 @@ __int64 Scaleform_GFx_AS3_GetArrayInd_Multiname(__int64 obj, __int64 obj2)
     __int64 result2;
     unsigned int convert2UInt;
     __int64 result3;
-    unsigned int value = *(int*)((char*)obj2 + 0x10);
+    unsigned int value = *(int*)(obj2 + 0x10);
     __int64 result = obj;
     __int64 ptr = obj2 + 16;
     unsigned int value2 = value & 31;
     if (value2 == 10) {
-        value3 = *(__int64*)((char*)ptr + 0x10);
+        value3 = *(__int64*)(ptr + 0x10);
         aSStringNode = *(unsigned char*)Scaleform_GFx_AS3_GetArrayInd_ASStringNode((__int64)&value4, value3);
         result2 = result;
         *(unsigned char*)result = (unsigned char)aSStringNode;
@@ -17875,7 +17875,7 @@ const ClassTraits::Traits& VM::GetClassTraits(const Value& v) const {
     case 17:
         return *TraitsObject;
     case 9:
-        return *reinterpret_cast<const ClassTraits::Traits*>(v.value.VCTraits);
+        return *v.value.VCTraits;
     default: {
         Object* obj = v.value.VObj;
         if (obj) {
@@ -19290,7 +19290,7 @@ private:
 Scaleform::GFx::AS3::Abc::Code::OpCode Scaleform::GFx::AS3::Tracer::GetCurrOrigOpCode(
     unsigned __int64 opcode_offset) const
 {
-    const unsigned char* const* table = (const unsigned char* const*)((const char*)this + 0x48);
+    const unsigned char* const* table = (const unsigned char* const*)(this + 0x48);
     return (Abc::Code::OpCode)(*table)[opcode_offset];
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_GetCurrOrigOpCode
@@ -20955,7 +20955,7 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*, void*, Object2*);
 static inline void Advance(Object4*& cursor, __int64& index)
 {
     index = index + 1;
-    cursor = (Object4*)((uint8_t*)cursor + 0x40);
+    cursor = (Object4*)(cursor + 0x40);
 }
 
 void Scaleform_GFx_AS3_Object_GetDynamicProperty(Object* apArg1, int apArg2, void* apArg3, Tag)
@@ -21422,7 +21422,7 @@ public:
 
 unsigned char Scaleform::GFx::ButtonRecord::GetFlags() const
 {
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 0x54);
+    return *(reinterpret_cast<const char*>(this) + 0x54);
 }
 }   // namespace ns_Scaleform_GFx_ButtonRecord_GetFlags
 
@@ -21689,7 +21689,7 @@ class VM {
     const ArrayPagedCC<CallFrame, 6, 64, 329>& GetCallStack() const
     {
         return *reinterpret_cast<const ArrayPagedCC<CallFrame, 6, 64, 329>*>(
-            reinterpret_cast<const char*>(this) + 0xe8);
+            this + 0xe8);
     }
 
     VMAppDomain& GetCurrentDomain() const

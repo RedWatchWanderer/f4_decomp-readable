@@ -174,7 +174,7 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
     {
             auto* source = &arData.source;
         char highResLODBuffer[0x104];
-        const char* pModel = const_cast<Mod*>(this)->GetModel();
+        const char* pModel = this->GetModel();
 
         if (abHighResLODModel &&
             (abFirstPerson && BGSMod_Attachment_Mod_GetFirstPersonModel(this, highResLODBuffer, 0x104) && TESModelDB_ExistsIn(highResLODBuffer) ||

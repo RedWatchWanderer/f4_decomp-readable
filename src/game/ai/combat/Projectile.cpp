@@ -3652,7 +3652,7 @@ bool TESDataHandler_IsFormIDCreated(void* registry, int index);
 
 bool Projectile::IsEditorCreated() const
 {
-    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Projectile *)this)->iFormID);
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&(this)->iFormID);
 }
 
 
@@ -5883,7 +5883,7 @@ extern "C" void Projectile_SpawnMuzzleFlash(Projectile* self)
     void* ptr = result;
     if (ptr != nullptr) {
         void* rdi = nullptr;
-        if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(ptr) + 0x1a) == 0x41) {
+        if (*(reinterpret_cast<uint8_t*>(ptr) + 0x1a) == 0x41) {
             rdi = ptr;
         }
         void** vtbl = *reinterpret_cast<void***>(ptr);
@@ -7260,9 +7260,9 @@ extern "C" {
 static __forceinline __m128 quadRsqrt23(const __m128& r)
 {
     const __m128 e = _mm_rsqrt_ps(r);
-    const __m128 he = _mm_mul_ps(e, *reinterpret_cast<const __m128*>(&hkMath_hkSse_floatHalf));
+    const __m128 he = _mm_mul_ps(e, *&hkMath_hkSse_floatHalf);
     const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
-    return _mm_mul_ps(he, _mm_sub_ps(*reinterpret_cast<const __m128*>(&hkMath_hkSse_floatThree), ree));
+    return _mm_mul_ps(he, _mm_sub_ps(*&hkMath_hkSse_floatThree, ree));
 }
 
 static __forceinline hkSimdFloat32 rsqrt23SetZero(const hkSimdFloat32& r)
@@ -7914,8 +7914,8 @@ void Owner::DoUpdate_Projectile(Param* p)
         void* tmp;
         void* a = TESObjectREFR_GetHandle(this, &tmp);
         int id = CELLJobs_AddJobData(p->scale, a, ctx, true);
-        BSJobs_JobList_AddJob(p->first, (void*)UpdateJob, id, 0);
-        BSJobs_JobList_AddJob(p->second, (void*)CELLJobs_PostRenderUpdateJob, id, 0);
+        BSJobs_JobList_AddJob(p->first, UpdateJob, id, 0);
+        BSJobs_JobList_AddJob(p->second, CELLJobs_PostRenderUpdateJob, id, 0);
     } else {
         void* ctx = GetContext();
         void* tmp;
@@ -8326,7 +8326,7 @@ extern "C" int Projectile_lambda_e1a4d50e_operator_call(Projectile_lambda_e1a4d5
 {
     void* p = *param;
     if (p != nullptr) {
-        uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x1A);
+        uint8_t value = *(reinterpret_cast<uint8_t*>(p) + 0x1A);
         if (value == *self->unk00) {
             BSTArray_unsigned_int_BSScrapArrayAllocator_Add(reinterpret_cast<void*>(self->unk08), reinterpret_cast<void*>(self->unk10));
         }
@@ -8613,7 +8613,7 @@ int Projectile_lambda_f0055337_operator_call(Object2* apArg1, Object* apArg2)
             int result2 = apArg2->vf107();
             if (result2 == 1)
             {
-                Object5* result3 = (Object5*)apArg1->m0->m0->vf124(3);
+                Object5* result3 = apArg1->m0->m0->vf124(3);
                 result3->vf2(apArg2, 0, apArg1->m0->m0, 1.0f, 0, 0.0f, 0);
             }
         }
@@ -8867,7 +8867,7 @@ int Projectile_lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNo
                 bDynamic = true;
 
             if (!*self->pbDoneDynamic && bDynamic) {
-                self->pData->spNode = reinterpret_cast<NiAVObject*>(apNode);
+                self->pData->spNode = apNode;
                 self->pData->bFlag = true;
                 BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->pData, *self->pbFlag, (BGSDecalGroup*)*self->ppGroup);
                 *self->pbDoneDynamic = true;

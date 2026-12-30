@@ -1195,12 +1195,12 @@ void BuildABot::UpdateSelectionExcludedMods()
         currentModsAndIndx.pScrapHeap = nullptr;
         currentModsAndIndx.pBuffer = nullptr;
         currentModsAndIndx.uiAllocSize = 0;
-        BSTArrayBase_ctor(static_cast<BSTArrayBase*>(&currentModsAndIndx));
+        BSTArrayBase_ctor(&currentModsAndIndx);
 
         AllocatorFunctorStorage arFunctor;
         arFunctor.vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         arFunctor.pAllocator = &currentModsAndIndx;
-        BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(&currentModsAndIndx), &arFunctor, 0x14u, 0x10u);
+        BSTArrayBase_InitialReserve(&currentModsAndIndx, &arFunctor, 0x14u, 0x10u);
 
         BuildABot_CollectModsUnderNode(reinterpret_cast<void*>(BuildABot_pModRootNode), &currentModsAndIndx);
 
@@ -1253,7 +1253,7 @@ void BuildABot::UpdateSelectionExcludedMods()
             BSScrapArrayAllocator_Deallocate(&currentModsAndIndx);
             currentModsAndIndx.size = 0;
         }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(&currentModsAndIndx));
+        BSTArrayBase_dtor(&currentModsAndIndx);
     }
 }
 }   // namespace ns_BuildABot_UpdateSelectionExcludedMods
@@ -8588,7 +8588,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(int64_t *self,ui
         uint64_t typedKeywordByIndex = BGSKeyword_GetTypedKeywordByIndex(2, t1);
         uint64_t rdx = *(uint64_t*)typedKeywordByIndex;
         uint64_t rax = ((uint64_t(*)(uint64_t))(*(uint64_t*)(rdx + 0x1d0)))(typedKeywordByIndex);
-        int64_t bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((int64_t)((char*)strrchr((char*)rax, 0x5f)), (char*)(*rdi));
+        int64_t bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((int64_t)(strrchr((char*)rax, 0x5f)), (char*)(*rdi));
         if (bGSModelMaterialSwap) {
             uint64_t rax2 = *(uint64_t*)(rdi + 2);
             uint8_t sil = *(uint8_t*)rax2;
@@ -11260,7 +11260,7 @@ uint32_t BuildABotModTreeNodePtrArrayScrap::Add(BuildABot::ModTreeNode*&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BuildABot::ModTreeNode*));
-    new (&static_cast<BuildABot::ModTreeNode**>(data)[index]) BuildABot::ModTreeNode*(static_cast<BuildABot::ModTreeNode*&&>(item));
+    new (&static_cast<BuildABot::ModTreeNode**>(data)[index]) BuildABot::ModTreeNode*(item);
     return index;
 }
 }   // namespace ns_BSTArray_BuildABot_ModTreeNode_BSScrapArrayAllocator_Add
@@ -11337,7 +11337,7 @@ uint32_t BSTTupleHknpBodyIdHknpBodyIdArray::BSTArray_BSTTuple_unsigned_int_unsig
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleHknpBodyIdHknpBodyId));
-    new (&static_cast<BSTTupleHknpBodyIdHknpBodyId*>(data)[index]) BSTTupleHknpBodyIdHknpBodyId(static_cast<BSTTupleHknpBodyIdHknpBodyId&&>(item));
+    new (&static_cast<BSTTupleHknpBodyIdHknpBodyId*>(data)[index]) BSTTupleHknpBodyIdHknpBodyId(item);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_Add_BuildABot
@@ -13448,7 +13448,7 @@ void BSTArray_TESBoundObject_BSScrapArrayAllocator_InsertUninitialized(ScrapArra
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&static_cast<BSTArrayBase&>(*array), allocator, data, capacity, count, 0x8);
+    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, count, 0x8);
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_InsertUninitialized
 
@@ -13468,7 +13468,7 @@ void BSTArray_InsertUninitialized_BGSMod(ScrapArrayForResize* array, uint32_t co
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&static_cast<BSTArrayBase&>(*array), allocator, data, capacity, count, 0x10);
+    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, count, 0x10);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BGSMod
 

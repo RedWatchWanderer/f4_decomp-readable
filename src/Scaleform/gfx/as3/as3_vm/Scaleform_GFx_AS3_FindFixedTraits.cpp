@@ -906,7 +906,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -1814,7 +1814,7 @@ FindFixedTraits(const Traits& t, const ASString& name, const Instances::fl::Name
     const ClassTraits::Traits* result = 0;
     const SlotInfo* si = FindFixedSlot(t, name, ns, index, 0);
     if (si)
-        result = const_cast<SlotInfo*>(si)->GetDataType(t.GetVM());
+        result = si->GetDataType(t.GetVM());
     return result;
 }
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.cpp:1001, AS3::FindFixedTraits
@@ -1860,7 +1860,7 @@ const ClassTraits::Traits* FindFixedTraits(VM& vm, const Traits& t, const Multin
                     }
                     if (found)
                     {
-                        result = const_cast<SlotInfo&>(si).GetDataType(vm);
+                        result = si.GetDataType(vm);
                         break;
                     }
                 }

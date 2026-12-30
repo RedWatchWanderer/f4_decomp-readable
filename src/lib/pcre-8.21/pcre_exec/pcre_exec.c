@@ -693,7 +693,7 @@ pcre_study_data internal_study;
 const pcre_study_data *study;
 
 real_pcre internal_re;
-const real_pcre *external_re = (const real_pcre *)argument_re;
+const real_pcre *external_re = argument_re;
 const real_pcre *re = external_re;
 
  
@@ -770,7 +770,7 @@ if (extra_data != NULL)
   {
   register unsigned int flags = extra_data->flags;
   if ((flags & PCRE_EXTRA_STUDY_DATA) != 0)
-    study = (const pcre_study_data *)extra_data->study_data;
+    study = extra_data->study_data;
   if ((flags & PCRE_EXTRA_MATCH_LIMIT) != 0)
     md->match_limit = extra_data->match_limit;
   if ((flags & PCRE_EXTRA_MATCH_LIMIT_RECURSION) != 0)

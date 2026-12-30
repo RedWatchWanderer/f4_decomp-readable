@@ -3097,7 +3097,7 @@ void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* apArg2)
                 result = cur3->m0->m28->vf107();
                 if (result == 2)
                 {
-                    result2 = (Object6*)MagicItem_GetAVEffect(value4);
+                    result2 = MagicItem_GetAVEffect(value4);
                     if (result2 != 0 && result2->me0 != 0)
                     {
                         result3 = CombatUtilities_GetProjectileMaximumRange(result2->me0, 0.0f);

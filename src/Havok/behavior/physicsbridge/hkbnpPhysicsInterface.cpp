@@ -1811,7 +1811,7 @@ hkbRagdollInterface * hkbnpPhysicsInterface::createRagdollInterface(hkbCharacter
         v3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)((int64_t)v3 + 0x58) + 8)))(*(int64_t **)((int64_t)v3 + 0x58),0x60);
         if (this_00 != (uint8_t *)0x0) {
-            hkbnpPhysicsInterface2 = (uint8_t *)hkbnpRagdollInterface_ctor_hkbnpPhysicsInterface(this_00,self,(uint8_t *)v2);
+            hkbnpPhysicsInterface2 = (uint8_t *)hkbnpRagdollInterface_ctor_hkbnpPhysicsInterface(this_00,self,v2);
             return (hkbRagdollInterface *)(hkbnpPhysicsInterface2);
         }
     }

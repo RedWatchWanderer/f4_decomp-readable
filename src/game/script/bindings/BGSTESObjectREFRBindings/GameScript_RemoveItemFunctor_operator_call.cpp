@@ -219,7 +219,7 @@ BSScript::Variable GameScript::RemoveItemFunctor::operator()()
         TESForm* pitem = TESForm_GetFormByNumericID(uiItemFormID);
         if (pitem)
         {
-            TESObjectREFR* pitemRef = const_cast<TESObjectREFR*>(pitem->IsReference());
+            TESObjectREFR* pitemRef = pitem->IsReference();
             if (pitemRef)
             {
                 if (iCount != 1)

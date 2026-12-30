@@ -7661,7 +7661,7 @@ public:
     __forceinline bool GetAtImpl(const ObjectPtr& arKey, FilterSetPtr& arValue) const
     {
         uint32_t uiHash;
-        BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&arKey), 0);
+        BSCRC32::GenerateCRC(uiHash, *&arKey, 0);
         const Entry* pEntry = GetAt(pEntries, uiHash, arKey);
         const bool bFound = pEntry != 0;
         if (bFound)
@@ -7989,7 +7989,7 @@ public:
     __forceinline bool GetAtImpl(const ObjectPtr& arKey, FilterSetPtr& arValue) const
     {
         uint32_t uiHash;
-        BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&arKey), 0);
+        BSCRC32::GenerateCRC(uiHash, *&arKey, 0);
         const Entry* pEntry = GetAt(pEntries, uiHash, arKey);
         const bool bFound = pEntry != 0;
         if (bFound)

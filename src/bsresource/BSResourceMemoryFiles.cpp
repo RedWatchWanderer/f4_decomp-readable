@@ -128,7 +128,7 @@ extern "C" void BSResource_MemoryFileLocation_dtor(MemoryFileLocation* self)
 {
     self->vtable = &BSResource_MemoryFileLocation_vftable;
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x48);
-    BSTScatterTableBase_KillTable_MemoryFileBuffer(reinterpret_cast<uint8_t*>(self) + 0x18, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_MemoryFileBuffer), true);
+    BSTScatterTableBase_KillTable_MemoryFileBuffer(reinterpret_cast<uint8_t*>(self) + 0x18, &BSTScatterTableKernel_NoOpFunctor_MemoryFileBuffer, true);
     bool flag = self->bMounted != 0;
     self->vtable = &BSResource_Location_vftable;
     if (flag) {
@@ -156,7 +156,7 @@ uint32_t BSResource_MemoryFileLocation_DoCreateStream(uint8_t *self,char *apPath
         bSResourceID = (uint8_t *)BSResource_ID_ctor_char_BSResourceID(s18,apPath);
         EVar1 = BSResource_MemoryFileLocation_CreateStream(self,bSResourceID,arspResult);
         if (EVar1 == 0) {
-            *arpLocation = (uint8_t *)self;
+            *arpLocation = self;
             if (apTraverser != (uint8_t *)0x0) {
                 (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apTraverser + 8)))(apTraverser,apPath,self);
             }

@@ -5598,7 +5598,7 @@ public:
     BSBitReader(unsigned __int64* apPtr, unsigned __int64 auiBitOffset) : pPtr(apPtr), uiBitOffset(auiBitOffset) {}
     unsigned int GetBitPosition(const void* apStart) const
     {
-        return (unsigned int)((const char*)pPtr - (const char*)apStart) * 8 + (unsigned int)uiBitOffset;
+        return (unsigned int)((const char*)pPtr - apStart) * 8 + (unsigned int)uiBitOffset;
     }
     void SetBitPosition(const void* apStart, unsigned int auiBit)
     {

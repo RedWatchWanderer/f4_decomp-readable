@@ -1583,8 +1583,8 @@ char* ProcessObjectsLocal_ctor(char* self, char* apRoot, bool aUndo, bool aWait)
     *reinterpret_cast<char**>(((self + 0x38) - 0x38)) = ProcessObjectsLocal_vftable_TextureUpdateStage;
     *reinterpret_cast<char**>(((self + 0x38) - 0x30)) = ProcessObjectsLocal_vftable_BSShaderProperty;
     BSTextureStreamer_TextureModifyBatch_ctor((self + 0x38));
-    *reinterpret_cast<uint8_t*>((self + 0x50)) = aUndo;
-    *reinterpret_cast<uint8_t*>((self + 0x51)) = aWait;
+    *((self + 0x50)) = aUndo;
+    *((self + 0x51)) = aWait;
     *reinterpret_cast<char**>((self + 0x30)) = apRoot;
     return self;
 }

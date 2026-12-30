@@ -1083,30 +1083,30 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     if (((unsigned char)(unsigned int)(unsigned char)value & 3) != 1) {
         if (((unsigned char)value & 64) == 0) return;
     }
-    value2 = *(__int64*)((char*)obj + 0x20);
+    value2 = *(__int64*)(obj + 0x20);
     ptr = value2 & -4096;
-    ptr2 = *(__int64*)((char*)*(__int64*)((char*)ptr + 0x28) + (__int64)(unsigned int)((value2 - ptr - 56) / 56) * 8 + 40) & -2;
+    ptr2 = *(__int64*)((char*)*(__int64*)(ptr + 0x28) + (__int64)(unsigned int)((value2 - ptr - 56) / 56) * 8 + 40) & -2;
     ptr3 = ptr2 + 160;
     if (*(int*)ptr3 != 0) {
-        if (*(int*)((char*)ptr3 + 4) != 0) {
-            value3 = *(int*)((char*)ptr2 + 0xcc);
-            ptr4 = *(__int64*)((char*)obj + 0x28);
+        if (*(int*)(ptr3 + 4) != 0) {
+            value3 = *(int*)(ptr2 + 0xcc);
+            ptr4 = *(__int64*)(obj + 0x28);
             value4 = (__int64)&value5;
             value5 = value3;
-            Scaleform_Render_HAL_BeginDisplay(*(__int64*)((char*)ptr4 + 0x50), value4, ptr3);
+            Scaleform_Render_HAL_BeginDisplay(*(__int64*)(ptr4 + 0x50), value4, ptr3);
         }
     }
-    value6 = *(__int64*)((char*)obj + 0x80);
-    ptr5 = *(__int64*)((char*)obj + 0x28);
+    value6 = *(__int64*)(obj + 0x80);
+    ptr5 = *(__int64*)(obj + 0x28);
     value7 = (__int64)&locals;
-    ptr6 = *(__int64*)((char*)ptr5 + 0x50);
+    ptr6 = *(__int64*)(ptr5 + 0x50);
     locals.first = value6;
-    locals.second = *(__int64*)((char*)obj + 0x88);
+    locals.second = *(__int64*)(obj + 0x88);
     *(__int64*)ptr6;
     ((VObject*)ptr6)->Unk_20(value7, ptr5);
     if (*(int*)ptr3 != 0) {
-        if (*(int*)((char*)ptr3 + 4) != 0) {
-            Scaleform_Render_HAL_EndDisplay(*(__int64*)((char*)*(__int64*)((char*)obj + 0x28) + 0x50));
+        if (*(int*)(ptr3 + 4) != 0) {
+            Scaleform_Render_HAL_EndDisplay(*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x50));
         }
     }
     return;
@@ -2267,7 +2267,7 @@ void TreeCacheContainer::HandleChanges(unsigned changeBits)
     for(index = 0; index < childCount; index++)
     {
         TreeNode*      pnode0  = pdata->Children.GetAt(index);
-        TreeCacheNode* pcache0 = (TreeCacheNode*)pnode0->GetRenderData();
+        TreeCacheNode* pcache0 = pnode0->GetRenderData();
 
         if (pcache0 == pcache1)
         {
@@ -3261,7 +3261,7 @@ void Scaleform::Render::TreeCacheContainer::UpdateChildSubtree(Scaleform::Render
     uint8_t *this_00;
     uint64_t index;
 
-    ((Scaleform::Render::TreeCacheNode *)((uint8_t *)self))->Scaleform::Render::TreeCacheNode::UpdateChildSubtree((Scaleform::Render::TreeNode::NodeData const *)(a1), depth);
+    ((Scaleform::Render::TreeCacheNode *)(self))->Scaleform::Render::TreeCacheNode::UpdateChildSubtree((Scaleform::Render::TreeNode::NodeData const *)(a1), depth);
     this_00 = (uint8_t *)(a1 + 0x90);
     v4 = *(uint64_t *)(*(int64_t *)(self + 0x78) + 8);
     index = 0;
@@ -3568,37 +3568,37 @@ void Scaleform_Render_VerifyPattern(__int64 obj)
     __int64 value2;
     __int64 ptr6;
     __int64 ptr = *(__int64*)obj;
-    __int64 value = *(__int64*)((char*)obj + 8);
+    __int64 value = *(__int64*)(obj + 8);
     unsigned int index = 0;
     if (ptr != 0) {
         do {
-            ptr2 = *(__int64*)((char*)ptr + 0x38);
+            ptr2 = *(__int64*)(ptr + 0x38);
             ptr3 = ptr;
-            if (*(__int64*)((char*)ptr2 + 0x18) == 0) {
+            if (*(__int64*)(ptr2 + 0x18) == 0) {
                 ptr4 = printf_2((__int64)str_Null_pRoot_in_p_p_node, ptr, ptr2);
             }
             ptr5 = ptr + 8;
             value2 = 0;
             if (*(__int64*)ptr5 != value2) {
                 do {
-                    ptr4 = *(__int64*)((char*)ptr3 + 0x38);
-                    if (*(__int64*)((char*)ptr4 + 0x18) == 0) {
-                        ptr4 = printf_2((__int64)str_Null_pRoot_in_p_p_node_at_chain_loop_d, ptr, *(__int64*)((char*)ptr + 0x38), (int)(unsigned int)value2);
+                    ptr4 = *(__int64*)(ptr3 + 0x38);
+                    if (*(__int64*)(ptr4 + 0x18) == 0) {
+                        ptr4 = printf_2((__int64)str_Null_pRoot_in_p_p_node_at_chain_loop_d, ptr, *(__int64*)(ptr + 0x38), (int)(unsigned int)value2);
                     }
                     ptr3 = *(__int64*)ptr5;
                     value2 = (unsigned int)value2 + 1;
                     ptr5 = ptr3 + 8;
-                } while (*(__int64*)((char*)ptr3 + 8) != 0);
+                } while (*(__int64*)(ptr3 + 8) != 0);
             }
-            if (ptr != *(__int64*)((char*)obj + 8)) {
+            if (ptr != *(__int64*)(obj + 8)) {
                 if (*(__int64*)ptr == 0) {
                     printf_2((__int64)str_Frame_d_Null_NextPattern_after_p_count_d, (int)(unsigned int)BundlePatternFrameId, ptr, (int)index);
-                    ptr6 = *(__int64*)((char*)ptr2 + 0x30);
+                    ptr6 = *(__int64*)(ptr2 + 0x30);
                     ptr4 = printf_2((__int64)str_SourceNode_p_parent_p, ptr2, ptr6);
                     if (ptr6 != 0) {
                         do {
-                            ptr4 = printf_2((__int64)str_p_Depth_d, ptr6, (int)(unsigned int)*(unsigned short*)((char*)ptr6 + 0x48));
-                            ptr6 = *(__int64*)((char*)ptr6 + 0x30);
+                            ptr4 = printf_2((__int64)str_p_Depth_d, ptr6, (int)(unsigned int)*(unsigned short*)(ptr6 + 0x48));
+                            ptr6 = *(__int64*)(ptr6 + 0x30);
                         } while (ptr6 != 0);
                     }
                 }
@@ -4727,7 +4727,7 @@ public:
 struct ChildList {
     ListLink head;
 
-    TreeCacheNode* begin() const { return static_cast<TreeCacheNode*>(head.next); }
+    TreeCacheNode* begin() const { return head.next; }
     TreeCacheNode* end() const { return static_cast<TreeCacheNode*>(const_cast<ListLink*>(&head)); }
 };
 
@@ -4753,7 +4753,7 @@ void TreeCacheContainer::propagateMaskFlag(unsigned int partOfMask) // src: PC_P
         w.bits = low >> 5;
         if (!(w.bits & 1))
             node->propagateMaskFlag(savedMask);
-        node = static_cast<TreeCacheNode*>(node->next);
+        node = node->next;
     }
 }
 

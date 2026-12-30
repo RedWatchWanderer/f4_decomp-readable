@@ -3004,7 +3004,7 @@ extern "C" {
 
 void init_sIngredientFactory() {
     IFormFactory_RegisterFormFactory(0x21, &sIngredientFactory);
-    sIngredientFactory = (void*)ConcreteObjectFormFactory_IngredientItem_33_5_1_vftable;
+    sIngredientFactory = ConcreteObjectFormFactory_IngredientItem_33_5_1_vftable;
     atexit_atonexit(&atexit_sIngredientFactory);
 }
 

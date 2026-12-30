@@ -705,7 +705,7 @@ bool AIProcess::ProcessActivate_High(Actor *actor, bool iterate) // src: PC_PDB_
             const unsigned char forceRun = actor->bForceRun;
             if (forceRun || PackageForcesRun(*actorPackage) ||
                 Queries(actor)->QueryCombatController(actor) || package->type == 0x15)
-                ActorState_DoSetMoveMode(&static_cast<ActorState &>(*actor), 0x80);
+                ActorState_DoSetMoveMode(&(*actor), 0x80);
             return false;
         }
     }

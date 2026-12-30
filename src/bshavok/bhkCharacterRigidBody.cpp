@@ -69,7 +69,7 @@ static inline void HkRemoveReference(void* p)
 
 void hknpBSCharacterRigidBody::setWorld(hknpBSWorld* apArg2)
 {
-    if (m_world != (void*)apArg2)
+    if (m_world != apArg2)
     {
         if (m_world != 0)
         {

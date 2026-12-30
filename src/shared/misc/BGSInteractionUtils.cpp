@@ -3938,7 +3938,7 @@ void InteractionUtils_MarkerData_dtor(TargetObject* self) {
         sub_obj->field_18 = 0;
     }
 
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
+    BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
 }
 
 // @f4 0x1401a0aa0

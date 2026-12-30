@@ -1103,7 +1103,7 @@ float TESObjectREFR_GetReceiverFrequency(uint8_t* self)
     bool currentReceiverData;
     invalidStation = RadioManager_QInvalidStation();
     t1 = real_3f800000;
-    *(uint64_t*)((uint8_t*)l38) = (uint64_t)0;
+    *(uint64_t*)(l38) = (uint64_t)0;
     *(uint8_t*)((uint8_t*)l38 + 0x10) = (uint8_t)0x1; *(uint8_t*)(((uint8_t*)l38 + 0x10) + 1) = (uint8_t)0x0;
     *(float*)((uint8_t*)l38 + 0x8) = 0.0f;
     *(float*)((uint8_t*)l38 + 0xc) = t1;
@@ -4724,7 +4724,7 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
                 ExtraDataList_RemoveLinkedRefChild(*(uint8_t **)(this_00 + 0x100),(uint8_t)(&home_10),0);
                 v1 = ((TESObjectREFR *)(this_00))->GetPermanentlyPersistent();
                 if (!v1) {
-                    ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->DemoteReference((TESObjectREFR *)(this_00), (TESForm *)((uint8_t *)self), false);
+                    ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->DemoteReference((TESObjectREFR *)(this_00), (TESForm *)(self), false);
                 }
             }
             if ((a1 != (uint8_t *)0x0) && ((!bit_14(*(uint32_t *)(a1 + 0x10)) || (*(int64_t *)(a1 + 0xe0) == pSplineEndpointMarker)))) {
@@ -4734,10 +4734,10 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
                 if (!v1) {
                     v1 = ExtraLinkedRef::IsTransientLinkedRefKeyword((BGSKeyword const *)(a2));
                     if (!v1) {
-                        ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->PromoteReference((TESObjectREFR *)(a1), (TESForm *)((uint8_t *)self));
+                        ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->PromoteReference((TESObjectREFR *)(a1), (TESForm *)(self));
                         v1 = ((TESObjectREFR *)(self))->GetPermanentlyPersistent();
                         if (!v1) {
-                            ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->PromoteReference((TESObjectREFR *)(self), (TESForm *)((uint8_t *)self));
+                            ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->PromoteReference((TESObjectREFR *)(self), (TESForm *)(self));
                         }
                     }
                 }
@@ -4746,7 +4746,7 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
             if (!v1) {
                 v1 = ((ExtraDataList *)(*(uint8_t **)(self + 0x100)))->HasExtra('P');
                 if (!v1) {
-                    ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->DemoteReference((TESObjectREFR *)(self), (TESForm *)((uint8_t *)self), false);
+                    ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->DemoteReference((TESObjectREFR *)(self), (TESForm *)(self), false);
                 }
             }
         }

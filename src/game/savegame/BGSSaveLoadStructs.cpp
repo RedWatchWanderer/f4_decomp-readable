@@ -132,7 +132,7 @@ extern uint32_t iSaveGameFormTypeCount;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSSaveLoadFormInfo_GetFormType(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>(self);
+    uint8_t value1 = *self;
     uint8_t value2 = value1 & 0x3f;
     uint32_t value3 = iSaveGameFormTypeCount;
     if (value2 < value3) {

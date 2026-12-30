@@ -1233,23 +1233,23 @@ BSVisit::BSVisitControl BSFlattenedBoneTree_lambda_697500f7_operator_call(
         void* type = ((GetTypeFunction*)apObject->vtable)[2](apObject);
         if (type == BSFlattenedBoneTree_ms_RTTI)
         {
-            int32_t boneCount = *(int32_t*)(((uint8_t*)((uint8_t*)apObject)) + 0x140);
+            int32_t boneCount = *(int32_t*)(((uint8_t*)(apObject)) + 0x140);
             auto t1 = apThis->pBoneTransform;
             uint64_t value = *t1;
 
-            if (value >= ((uint64_t)(*(uint64_t*)(((uint8_t*)((uint8_t*)apObject)) + 0x148))) &&
-                value < ((uint64_t)(*(uint64_t*)(((uint8_t*)((uint8_t*)apObject)) + 0x148))) + (int64_t)boneCount * 0xa0)
+            if (value >= ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) &&
+                value < ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + (int64_t)boneCount * 0xa0)
             {
-                uint64_t index = (value - ((uint64_t)(*(uint64_t*)(((uint8_t*)((uint8_t*)apObject)) + 0x148)))) / 0xa0;
-                if (value == ((uint64_t)(*(uint64_t*)(((uint8_t*)((uint8_t*)apObject)) + 0x148))) + index * 0xa0 + 0x40)
+                uint64_t index = (value - ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)))) / 0xa0;
+                if (value == ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + index * 0xa0 + 0x40)
                 {
                     int32_t iBone = (int32_t)index;
                     if (0 <= iBone)
                     {
-                        if (((uint64_t)(*(uint64_t*)(((uint8_t*)((uint8_t*)apObject)) + 0x148))) + 0x40 + (int64_t)iBone * 0xa0 == value)
+                        if (((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + 0x40 + (int64_t)iBone * 0xa0 == value)
                         {
                             NiAVObject* pBoneObject =
-                                *(NiAVObject**)(((uint64_t)(*(uint64_t*)(((uint8_t*)((uint8_t*)apObject)) + 0x148))) + (int64_t)iBone * 0xa0 + 0x88);
+                                *(NiAVObject**)(((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + (int64_t)iBone * 0xa0 + 0x88);
                             if (0 != pBoneObject)
                             {
                                 BSFlattenedBoneRef* pResult = apThis->pResult;

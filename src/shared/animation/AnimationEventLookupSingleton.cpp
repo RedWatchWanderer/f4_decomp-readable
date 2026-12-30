@@ -3598,11 +3598,11 @@ void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Clear(S* self, bool fre
 {
     uint32_t sign = self->flags >> 31;
     void** f = (void**)((uint8_t*)self + 8);
-    void* data = sign ? (void*)f : *f;
+    void* data = sign ? f : *f;
     if (!data)
         return;
     uint32_t n = self->count;
-    void* p = sign ? (void*)f : *f;
+    void* p = sign ? f : *f;
     if (n) {
         uint64_t cnt = n;
         while (cnt) {

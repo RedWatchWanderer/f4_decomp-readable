@@ -83,7 +83,7 @@ public:
     {
         if (--RefCount == 0)
         {
-            const_cast<TextFormat*>(this)->~TextFormat();
+            this->~TextFormat();
             reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(const_cast<TextFormat*>(this));
         }
     }
@@ -102,7 +102,7 @@ public:
     {
         if (--RefCount == 0)
         {
-            const_cast<ParagraphFormat*>(this)->~ParagraphFormat();
+            this->~ParagraphFormat();
             reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(const_cast<ParagraphFormat*>(this));
         }
     }

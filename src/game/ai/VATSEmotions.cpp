@@ -465,7 +465,7 @@ int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
             Actor_SetFaceToArchetypeExpression(value);
             value3 = (Object3*)value;
         }
-        if ((void*)value3 != (void*)pPlayer_2)
+        if (value3 != pPlayer_2)
         {
             Actor_SetFaceToArchetypeExpression(pPlayer_2);
         }

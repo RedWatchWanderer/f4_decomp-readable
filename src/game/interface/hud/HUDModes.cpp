@@ -1550,7 +1550,7 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize*
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&static_cast<BSTArrayBase&>(*array), allocator, capacity, count, 0x8);
+    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, count, 0x8);
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize
 

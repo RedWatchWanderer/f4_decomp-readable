@@ -2458,8 +2458,8 @@ extern int MemoryManager_Instance_uiinitFence;
 static inline void releaseBlock(void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), block, 0);
+        MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), block, 0);
 }
 
 void* BSScript_StructElement_vector_deleting_dtor(StructElement* data, int flags)

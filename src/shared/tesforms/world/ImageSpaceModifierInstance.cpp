@@ -138,14 +138,14 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModi
 {
     NiObject_ctor(this);
     fStrength = afStrength;
-    *(void**)this = (void*)ImageSpaceModifierInstance_vftable;
+    *(void**)this = ImageSpaceModifierInstance_vftable;
     (&spTarget_m_pObject)[0] = apTarget;
     if (apTarget) {
         _InterlockedIncrement((long*)((uint8_t*)apTarget + 0x8));
     }
     pImageSpaceMod = apMod;
     unk20 = 0;
-    *(void**)this = (void*)ImageSpaceModifierInstanceForm_vftable;
+    *(void**)this = ImageSpaceModifierInstanceForm_vftable;
     pLastImageSpaceMod = 0;
     fLastStrength = 0.0f;
     (&spLastTarget.unk00)[0] = 0;
@@ -291,7 +291,7 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     L_41: ;
     apArg1->m30 = apArg1->m28;
     apArg1->m38 = apArg1->m10;
-    if ((void*)apArg1->m40 != (void*)apArg1->m18)
+    if ((void*)apArg1->m40 != apArg1->m18)
     {
         value3 = apArg1->m18;
         value4 = apArg1->m40;
@@ -317,7 +317,7 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     (*(float*)&apArg1->m10) = apArg4;
     apArg1->m20 = 0;
     (&apArg1->m28)[0] = (Object2*)apArg2;
-    if ((void*)apArg1->m18 != (void*)apArg5)
+    if ((void*)apArg1->m18 != apArg5)
     {
         value7 = apArg1->m18;
         if (apArg5 != 0)
@@ -659,10 +659,10 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 value, float x, 
     __int64 ptr = ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
     if (ptr != 0) {
         ptr2 = ptr;
-        _InterlockedIncrement((long*)((char*)ptr + 8));
+        _InterlockedIncrement((long*)(ptr + 8));
         BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove(tes_2 + 160, (__int64)&ptr2, 0, 0);
         if (ptr2 != 0) {
-            if (_InterlockedDecrement((long*)((char*)ptr + 8)) == 0) {
+            if (_InterlockedDecrement((long*)(ptr + 8)) == 0) {
                 ptr3 = ptr2;
                 *(__int64*)ptr3;
                 ((VObject*)ptr3)->Unk_01();
@@ -672,8 +672,8 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 value, float x, 
     __int64 ptr4 = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
     if (ptr4 != 0) {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = ptr4;
-        *(int*)((char*)ptr4 + 0x24) &= -3;
-        *(int*)((char*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance + 0x24) |= 4;
+        *(int*)(ptr4 + 0x24) &= -3;
+        *(int*)(ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance + 0x24) |= 4;
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = 0;
     }
@@ -681,7 +681,7 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 value, float x, 
     __int64 result = ptr5;
     ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = ptr5;
     if (ptr5 != 0) {
-        *(int*)((char*)ptr5 + 0x24) |= 2;
+        *(int*)(ptr5 + 0x24) |= 2;
         result = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
         *(float*)ImageSpaceModifierInstanceForm_fCrossFadeDuration = x;
     } else {

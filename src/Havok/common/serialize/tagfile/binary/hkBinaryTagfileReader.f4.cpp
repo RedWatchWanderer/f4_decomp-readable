@@ -741,7 +741,7 @@ private:
 
 __forceinline hkDataArray hkDataArray_Value::asArray() const
 {
-	return hkDataArray(const_cast<hkDataArrayImpl*>(m_impl->asArray(m_index)));
+	return hkDataArray(m_impl->asArray(m_index));
 }
 
 namespace

@@ -6351,7 +6351,7 @@ void* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve(Arena* self)
         if (avail)
             self->pAvail = (Page*)avail->next;
         else
-            avail = (Page*)CullingJob_SubGroupScrapHeap_Allocate((void*)BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap, 0x3a78);
+            avail = (Page*)CullingJob_SubGroupScrapHeap_Allocate(BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap, 0x3a78);
 
         if (avail)
         {

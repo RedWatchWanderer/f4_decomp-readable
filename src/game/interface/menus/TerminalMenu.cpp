@@ -1714,7 +1714,7 @@ uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(char* self, char* arItem)
     uint64_t out1;
     char* value1 = *reinterpret_cast<char**>(arItem);
     if (value1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x1A));
+        uint8_t value2 = *((value1 + 0x1A));
         if (value2 == 0x32) {
             char* value3 = *reinterpret_cast<char**>(self);
             *reinterpret_cast<char**>(value3) = value1;
@@ -2334,7 +2334,7 @@ struct Param {
 extern "C" int32_t TerminalMenu_lambda_bab6dcab_operator_call(Obj** self, Param* param)
 {
     void* p = param->unk00;
-    if (p != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x1A) == 0x32) {
+    if (p != nullptr && *(reinterpret_cast<uint8_t*>(p) + 0x1A) == 0x32) {
         if (BGSInventoryItem_IsQuestObject(param, 0)) {
             (*self)->unk260 = 1;
             return 0;
@@ -3343,7 +3343,7 @@ void TerminalMenu_lambda_9adff059_operator_call(char* self, char* arData)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x10));
     char* value2 = *reinterpret_cast<char**>((self + 0x8));
-    uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
+    uint8_t value3 = *value1;
     char* result4 = ExtraLinkedRef_GetReferenceFromData(value2, arData, value3);
     char* value5 = *reinterpret_cast<char**>(arData);
     char* value6 = *reinterpret_cast<char**>(self);
@@ -5168,8 +5168,8 @@ char* HackingGame_WordMapping_ctor_TerminalMenu(char* self, char* arg1)
     BSFixedStringCS_ctor_2(self);
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
     *reinterpret_cast<uint32_t*>((self + 0x8)) = value2;
-    uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0xC));
-    *reinterpret_cast<uint8_t*>((self + 0xC)) = value3;
+    uint8_t value3 = *((arg1 + 0xC));
+    *((self + 0xC)) = value3;
     return self;
 }
 }   // namespace ns_HackingGame_WordMapping_ctor_TerminalMenu
@@ -5481,8 +5481,8 @@ char* HackingGame_WordMapping_operator_assign(char* arg0, char* arg1)
     BSFixedStringCS_operator_assign(arg0);
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
     *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = value2;
-    uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0xC));
-    *reinterpret_cast<uint8_t*>((arg0 + 0xC)) = value3;
+    uint8_t value3 = *((arg1 + 0xC));
+    *((arg0 + 0xC)) = value3;
     return arg0;
 }
 }   // namespace ns_HackingGame_WordMapping_operator_assign

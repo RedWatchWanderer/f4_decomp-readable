@@ -3795,7 +3795,7 @@ uint32_t CharArrayScrap::Add(char&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(char));
-    new (&static_cast<char*>(data)[index]) char(static_cast<char&&>(item));
+    new (&static_cast<char*>(data)[index]) char(item);
     return index;
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_TESFurniture

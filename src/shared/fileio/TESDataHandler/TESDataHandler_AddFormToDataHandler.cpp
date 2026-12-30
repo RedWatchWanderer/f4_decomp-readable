@@ -69,7 +69,7 @@ class TESObjectCELL : public TESForm
 public:
     void AddReference(TESObjectREFR* apRef, bool abDoNotRegister);
 
-    unsigned short CellFlags() const { return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 0x40); } // Q4
+    unsigned short CellFlags() const { return *(reinterpret_cast<const char*>(this) + 0x40); } // Q4
 };
 
 class TES

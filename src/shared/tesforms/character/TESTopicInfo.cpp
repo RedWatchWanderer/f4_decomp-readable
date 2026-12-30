@@ -12231,7 +12231,7 @@ void BSTScatterTableKernel_NoOpFunctor_CHARISMA_CHALLENGE_SUCCESS()
 
 // @f4 0x14062be60
 struct Obj { char m_pad[1]; };
-Obj* TESQuest_QConditionsConst(Obj* self) { return (Obj*)((char*)self + 0x190); }
+Obj* TESQuest_QConditionsConst(Obj* self) { return (Obj*)(self + 0x190); }
 
 // @f4 0x14062be70
 namespace ns_BSTHashMapBase_QContainsKey_TESTopicInfo {

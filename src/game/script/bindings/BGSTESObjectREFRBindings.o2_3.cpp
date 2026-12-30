@@ -2182,7 +2182,7 @@ struct MovableFunction
 
     bool IsLocal() const
     {
-        return static_cast<const void*>(callable) == static_cast<const void*>(inlineStorage);
+        return callable == static_cast<const void*>(inlineStorage);
     }
 
     void Clear()
@@ -2322,7 +2322,7 @@ void std_Func_class_Tidy_ExtraDataList(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }

@@ -9727,7 +9727,7 @@ extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_SaveGame(void* self, void* apThread, void* apSaveGameBuffer)
 {
     uint32_t offset = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0x120);
-    uint8_t* obj = reinterpret_cast<uint8_t*>(*reinterpret_cast<uint8_t**>(apThread)) + offset;
+    uint8_t* obj = (*reinterpret_cast<uint8_t**>(apThread)) + offset;
     AITimer_SaveGame(obj + 8, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(obj));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(obj + 0x10));

@@ -916,7 +916,7 @@ public:
             unsigned int uiEnd = uiPosition + sizeof(uiValue);
             if (uiEnd > uiCapacity)
                 ExpandBuffer(uiEnd);
-            *reinterpret_cast<unsigned char*>(pBuffer + uiPosition) = uiValue;
+            *(pBuffer + uiPosition) = uiValue;
             uiPosition = uiEnd;
         } else {
             SaveDataEndian(apValues, auiLength, sizeof(unsigned char), auiVersion);

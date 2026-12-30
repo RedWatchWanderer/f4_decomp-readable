@@ -3432,7 +3432,7 @@ SimdFloat* hkcdTreeQueries_rayCast(SimdFloat* output, void* tree,
     _mm_store_ps(query.ray.extra.v, _mm_load_ps(ray->extra.v));
 
     LifoAllocator* allocator =
-        (LifoAllocator*)TlsGetValue((*reinterpret_cast<uint32_t*>(&hkMemoryRouter_s_memoryRouter)));
+        (LifoAllocator*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
     uint8_t* top = allocator->stackTop;
     uint8_t* newTop = top + 0xc00;
     if (allocator->slabSize < 0xc00 || newTop > allocator->stackEnd)
@@ -3453,7 +3453,7 @@ SimdFloat* hkcdTreeQueries_rayCast(SimdFloat* output, void* tree,
 
     int32_t freeSize = (stack.capacity * 48 + 127) & ~127;
     LifoAllocator* allocator2 =
-        (LifoAllocator*)TlsGetValue((*reinterpret_cast<uint32_t*>(&hkMemoryRouter_s_memoryRouter)));
+        (LifoAllocator*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
     int32_t alignedSize = (freeSize + 15) & ~15;
     if (freeSize <= allocator2->slabSize &&
         (uint8_t*)current + alignedSize == allocator2->stackTop &&
@@ -3466,7 +3466,7 @@ SimdFloat* hkcdTreeQueries_rayCast(SimdFloat* output, void* tree,
     stack.count = 0;
     if (flags >= 0) {
         int32_t index = flags & 0x3fffffff;
-        (*reinterpret_cast<HitProcessor*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(reinterpret_cast<HitProcessor*>(&hkContainerHeapAllocator_s_alloc), stack.base, index * 48);
+        (*reinterpret_cast<HitProcessor*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(&hkContainerHeapAllocator_s_alloc, stack.base, index * 48);
     }
 
     __m128 d = _mm_load_ps(query.ray.direction.v);

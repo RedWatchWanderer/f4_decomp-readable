@@ -2940,7 +2940,7 @@ void MagicCaster::PlaySound(MagicSystem::SoundID aeID)
         if (handle.IsPlaying()) {
             handle.Stop();
         }
-        handle.SetPosition(reinterpret_cast<const NiPoint3&>(GetCasterStatsObject()->data.Location));
+        handle.SetPosition(GetCasterStatsObject()->data.Location);
         handle.Play();
     }
 }
@@ -3132,9 +3132,9 @@ void MagicCaster::GetDefaultProjectileOrigin(NiPoint3& arResult, TESObjectREFR* 
     }
     NiNode* pnode = GetMagicNode();
     if (pnode) {
-        arResult = reinterpret_cast<const NiPoint3&>(pnode->m_kWorld.m_Translate);
+        arResult = pnode->m_kWorld.m_Translate;
     } else if (apCasterREFR) {
-        arResult = reinterpret_cast<const NiPoint3&>(apCasterREFR->data.Location);
+        arResult = apCasterREFR->data.Location;
     }
 }
 }   // namespace ns_MagicCaster_GetDefaultProjectileOrigin

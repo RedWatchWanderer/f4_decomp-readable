@@ -262,7 +262,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* apArg2, unsigned int apArg3, int a
             {
                 value5 = 0;
             }
-            if ((void*)m_spFloatData != (void*)value5)
+            if (m_spFloatData != (void*)value5)
             {
                 NiFloatData* value7 = m_spFloatData;
                 if (value5 != 0)
@@ -361,7 +361,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* apArg2, unsigned int apArg3, int ap
             {
                 value5 = 0;
             }
-            if ((void*)m_spPoint3Data != (void*)value5)
+            if (m_spPoint3Data != (void*)value5)
             {
                 NiPosData* value7 = m_spPoint3Data;
                 if (value5 != 0)

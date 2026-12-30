@@ -283,7 +283,7 @@ namespace bnet
     {
         Tag kTag;
         return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(UgcBrowseRequest)))
-            UgcBrowseRequest(apSession, &kTag, const_cast<char*>("/ugc-workshop/list"), static_cast<OwnerListener*>(apOwner), apOwner,
+            UgcBrowseRequest(apSession, &kTag, ("/ugc-workshop/list"), static_cast<OwnerListener*>(apOwner), apOwner,
                 static_cast<OwnerContext*>(apOwner), apCallback)));
     }
 }
@@ -2114,7 +2114,7 @@ namespace bnet
     {
         Tag kTag;
         return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(UgcBrowseRequest)))
-            UgcBrowseRequest(apSession, &kTag, const_cast<char*>("/ugc-content/list/followed"), static_cast<OwnerListener*>(apOwner), apOwner,
+            UgcBrowseRequest(apSession, &kTag, ("/ugc-content/list/followed"), static_cast<OwnerListener*>(apOwner), apOwner,
                 static_cast<OwnerContext*>(apOwner), apCallback)));
     }
 }
@@ -2515,7 +2515,7 @@ namespace bnet
     {
         Tag kTag;
         return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(UgcBrowseRequest)))
-            UgcBrowseRequest(apSession, &kTag, const_cast<char*>("/ugc-content/list/subscribe"), static_cast<OwnerListener*>(apOwner), apOwner,
+            UgcBrowseRequest(apSession, &kTag, ("/ugc-content/list/subscribe"), static_cast<OwnerListener*>(apOwner), apOwner,
                 static_cast<OwnerContext*>(apOwner), apCallback)));
     }
 }

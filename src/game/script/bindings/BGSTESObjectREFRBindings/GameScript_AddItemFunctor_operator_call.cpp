@@ -328,7 +328,7 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
         TESForm* pitem = TESForm_GetFormByNumericID(uiItemFormID);
         if (pitem)
         {
-            TESObjectREFR* pitemRef = const_cast<TESObjectREFR*>(pitem->IsReference());
+            TESObjectREFR* pitemRef = pitem->IsReference();
             unsigned short usFlags = 0;
             Actor* pactor = pcontainer->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(pcontainer)) : 0;
             BGSObjectInstance pcurrentWeapon(0, 0);

@@ -4514,7 +4514,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                     if (*(int *)pv == 1) {
                         this_00 = *(uint8_t **)(pv + 1);
                         if (this_00 != (uint8_t *)0x0) {
-                        interlockedDecrement = _InterlockedDecrement((long *)&*(int *)this_00);
+                        interlockedDecrement = _InterlockedDecrement((long *)&*this_00);
                         if (interlockedDecrement == 0) {
                             ((BSScript::BoundScript *)(this_00))->ClearProperties();
                             BSFixedString_dtor((uint8_t *)(this_00 + 8));

@@ -501,7 +501,7 @@ void MovementAgentPathFollowerVirtual::SetNewPath(
 
         if (spRequest.pPtr->spDefaultParameters.pPtr == nullptr)
         {
-            IMovementState* controller = ((MovementAgent*)this)->pMovementState;
+            IMovementState* controller = (this)->pMovementState;
             BSTSmartPointer<IMovementParameters> spmovementParameters;
             spmovementParameters.pPtr = nullptr;
             ((void (__fastcall*)(IMovementState*, BSTSmartPointer<IMovementParameters>*))controller->__vftable[0x90 / 8])(

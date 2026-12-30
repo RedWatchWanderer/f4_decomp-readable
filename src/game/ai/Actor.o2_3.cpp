@@ -3414,7 +3414,7 @@ UintScrapBSTArray* BSTArray_ctor_AnimationSpeedInformationTypes_RequestedSpeed_u
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(array), &functor, count, sizeof(uint32_t));
+    BSTArrayBase_InitialReserve(array, &functor, count, sizeof(uint32_t));
     return array;
 }
 }   // namespace ns_BSTArray_ctor_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
@@ -4393,7 +4393,7 @@ namespace ns_ActorStance_ctor {
 char* ActorStance_ctor(char* self, uint8_t aeStance, uint8_t aeStanceModifier, bool abMirrored)
 {
     *self = aeStance;
-    *reinterpret_cast<uint8_t*>((self + 0x1)) = aeStanceModifier;
+    *((self + 0x1)) = aeStanceModifier;
     *((self + 0x2)) = abMirrored;
     return self;
 }
@@ -4419,7 +4419,7 @@ char* AliasAddPackagesToListFunc_ctor(char* self, char* arListA, char* arCurrent
     *reinterpret_cast<char**>((self + 0x8)) = arListA;
     *reinterpret_cast<char**>((self + 0x10)) = arCurrentPackage;
     *reinterpret_cast<char**>(self) = AliasAddPackagesToListFunc_vftable;
-    *reinterpret_cast<uint8_t*>((self + 0x18)) = 0x0;
+    *((self + 0x18)) = 0x0;
     return self;
 }
 
@@ -4484,7 +4484,7 @@ ActorUtils::ArmorRatingVisitor* ActorUtils_ArmorRatingVisitor_ctor(ActorUtils::A
     BSTArrayBase_ctor(foundArmor);
     foundArmor->size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> arFunctor(foundArmor);
-    BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(foundArmor), &arFunctor, 0x2C, 8);
+    BSTArrayBase_InitialReserve(foundArmor, &arFunctor, 0x2C, 8);
     return self;
 }
 }   // namespace ns_ActorUtils_ArmorRatingVisitor_ctor
@@ -10044,7 +10044,7 @@ static inline void freeObject(void* object)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate((uint64_t*)(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer)), (OwnedObject*)object, false);
+    MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
 }
 
 Object* BSTTuple_scalar_deleting_dtor_BSPathingSolution(Object* object, uint32_t flags)
@@ -12348,7 +12348,7 @@ namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

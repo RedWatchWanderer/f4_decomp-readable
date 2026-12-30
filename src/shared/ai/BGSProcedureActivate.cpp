@@ -187,7 +187,7 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
     t3 = *(uint64_t*)(arContext + 0x8);
-    *(uint64_t*)((uint8_t*)l18) = t2;
+    *(uint64_t*)(l18) = t2;
     *(uint64_t*)((uint8_t*)l18 + 0x8) = t1;
     if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) == (uint64_t)0)) {
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);

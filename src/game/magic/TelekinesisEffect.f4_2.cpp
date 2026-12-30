@@ -1373,7 +1373,7 @@ bool TelekinesisEffect::CreateSpring()
         hknpBSWorld* pWorld = pCollisionObject ? bhkNPCollisionObject_GetWorld(pCollisionObject) : 0;
 
         hknpAllHitsCollector collector;
-        hknpCollisionResult* pInit = const_cast<hknpCollisionResult*>(collector.m_hits.begin());
+        hknpCollisionResult* pInit = collector.m_hits.begin();
         for (int iHitInit = 9; iHitInit >= 0; --iHitInit, ++pInit)
         {
             pInit->m_hitResultLo = 0;

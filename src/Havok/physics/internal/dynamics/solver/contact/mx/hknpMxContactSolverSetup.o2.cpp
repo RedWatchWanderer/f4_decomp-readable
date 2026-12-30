@@ -173,12 +173,12 @@ struct hknpContactPointSolverProperties
 
     inline float* getDistanceOffsets(int numContactPoints)
     {
-        return (float*)hkAddByteOffset(reinterpret_cast<float*>(this), getSizeOfBuffer(numContactPoints));
+        return hkAddByteOffset(reinterpret_cast<float*>(this), getSizeOfBuffer(numContactPoints));
     }
 
     inline float* getPrevFrameRhs(int numContactPoints)
     {
-        return (float*)hkAddByteOffset(reinterpret_cast<float*>(this), getSizeOfBuffer(numContactPoints) * 2);
+        return hkAddByteOffset(reinterpret_cast<float*>(this), getSizeOfBuffer(numContactPoints) * 2);
     }
 };
 
@@ -266,7 +266,7 @@ struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 
     inline hknpContactPointSolverProperties* getSolverProperties() const
     {
-        return (hknpContactPointSolverProperties*)hkAddByteOffset(const_cast<hknpManifoldCollisionCache*>(this), getSolverPropertiesBufferOffset());
+        return (hknpContactPointSolverProperties*)hkAddByteOffset(this, getSolverPropertiesBufferOffset());
     }
 
     inline float* getImpulsesApplied() const

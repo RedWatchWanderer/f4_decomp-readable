@@ -49,7 +49,7 @@ class ActorValueInfo;
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
-    ActorValueInfo* QInvisibility() const { return *(ActorValueInfo* const*)((const char*)this + 0x108); }
+    ActorValueInfo* QInvisibility() const { return *(ActorValueInfo* const*)(this + 0x108); }
 };
 
 class ActorValueOwner {

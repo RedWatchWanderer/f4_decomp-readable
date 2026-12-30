@@ -1329,7 +1329,7 @@ void TESObjectCELL::AttachToWorld(NiNode* apRoot)
     }
     NiNode* node = Load3D();
     cCellState = 7;
-    apRoot->AttachChild(reinterpret_cast<NiAVObject*>(node), true);
+    apRoot->AttachChild(node, true);
     bhkWorld* world = IsInterior() ? spExtraList->GetbhkWorld() : BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pWorld;
     if (world) {
         if (!IsInterior()) {

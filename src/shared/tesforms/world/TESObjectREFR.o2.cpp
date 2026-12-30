@@ -296,9 +296,9 @@ extern "C" {
 static __forceinline __m128 quadRsqrt23(const __m128& r)
 {
     const __m128 e = _mm_rsqrt_ps(r);
-    const __m128 he = _mm_mul_ps(e, *reinterpret_cast<const __m128*>(&hkMath_hkSse_floatHalf));
+    const __m128 he = _mm_mul_ps(e, *&hkMath_hkSse_floatHalf);
     const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
-    return _mm_mul_ps(he, _mm_sub_ps(*reinterpret_cast<const __m128*>(&hkMath_hkSse_floatThree), ree));
+    return _mm_mul_ps(he, _mm_sub_ps(*&hkMath_hkSse_floatThree, ree));
 }
 
 static __forceinline hkSimdFloat32 rsqrt23SetZero(const hkSimdFloat32& r)
@@ -2570,7 +2570,7 @@ extern "C" int TESObjectREFR_lambda_4bdac7d4_operator_call(Callback* self, bhkNP
         ScrapArray* array = self->array;
         uint32_t index = ((BSTArrayBase*)((char*)array + 0x18))->AddUninitialized(
             (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(
-                static_cast<BSScrapArrayAllocator*>(array))), array->capacity, 0x10);
+                array)), array->capacity, 0x10);
         ArrayEntry* item = (ArrayEntry*)array->data + index;
         if (item) {
             item->result = result;
@@ -3831,7 +3831,7 @@ uint32_t TESObjectREFR_lambda_aac15f3f_operator_call(uint64_t self, uint8_t* arS
                                 if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) == *(uint64_t*)((uint8_t*)(uint8_t*)self))) {
                                     if (((uint32_t)inventoryValue == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)))) {
                                         t18 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
-                                        *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                                        *(uint64_t*)(l28) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
                                         *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
                                         h8 = (uint8_t)0x1;
                                         *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)arStack;
@@ -3884,7 +3884,7 @@ uint32_t TESObjectREFR_lambda_aac15f3f_operator_call(uint64_t self, uint8_t* arS
                             if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) == *(uint64_t*)((uint8_t*)(uint8_t*)self))) {
                                 if (((uint32_t)inventoryValue2 == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)))) {
                                     t26 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
-                                    *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                                    *(uint64_t*)(l28) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
                                     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
                                     h8 = (uint8_t)0x1;
                                     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)arStack;
@@ -3934,7 +3934,7 @@ uint32_t TESObjectREFR_lambda_aac15f3f_operator_call(uint64_t self, uint8_t* arS
                         if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) == *(uint64_t*)((uint8_t*)(uint8_t*)self))) {
                             if (((uint32_t)inventoryValue3 == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)))) {
                                 t34 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
-                                *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                                *(uint64_t*)(l28) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
                                 *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
                                 h8 = (uint8_t)0x1;
                                 *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)arStack;
@@ -4329,7 +4329,7 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
             v1041 = 0;
             v1042 = v1025;
             baseSlot = BGSEquipSlot_GetBaseSlot(v1042, v1041);
-            v1056 = *(int*)((char*)v1040 + 1512);
+            v1056 = *(int*)(v1040 + 1512);
             v1057 = (unsigned int)-1;
             v1058 = baseSlot;
             v1059 = (unsigned int)v1007;
@@ -4337,8 +4337,8 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
                 v1060 = (unsigned int)v1007;
                 LocalL:;
                 if (v1057 == (unsigned int)-1) {
-                    v1061 = *(__int64*)((char*)v1040 + 1496);
-                    if (*(__int64*)((char*)v1060 + v1061) == v1058) {
+                    v1061 = *(__int64*)(v1040 + 1496);
+                    if (*(__int64*)(v1060 + v1061) == v1058) {
                         v1057 = v1059;
                     }
                     v1059 = v1059 + 1;
@@ -4357,17 +4357,17 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
     }
     v1064 = v1006->m8;
     v1065 = v1006->m0;
-    v1066 = *(__int64*)((char*)v1064 + 8);
+    v1066 = *(__int64*)(v1064 + 8);
     v1067 = *(__int64*)v1066;
     BipedAnim_SetBipedTorch(v1067, *(__int64*)v1065, (int)v1023);
     v1081 = v1006->m8;
     v1082 = v1007;
-    (&*(unsigned char*)((char*)v1081 + 33))[0] = 1;
+    (&*(unsigned char*)(v1081 + 33))[0] = 1;
     v1083 = v1006->m8;
     v1084 = *(__int64*)v1083;
-    v1085 = (*(unsigned char*)((char*)v1084 + 26) == 65) ? v1084 : v1082;
+    v1085 = (*(unsigned char*)(v1084 + 26) == 65) ? v1084 : v1082;
     if (v1085 != 0) {
-        v1086 = *(__int64*)((char*)v1085 + 768);
+        v1086 = *(__int64*)(v1085 + 768);
         if (v1086 != 0) {
             v1004 = v1006->m0;
             v1087 = (__int64)&lframe;
@@ -4376,8 +4376,8 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
             equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
             v1102 = *(__int64*)equippedItem;
             if (*(__int64*)v1004 == v1102) {
-                v1103 = *(__int64*)((char*)equippedItem + 8);
-                if (*(__int64*)((char*)v1004 + 8) == v1103) goto LCopy;
+                v1103 = *(__int64*)(equippedItem + 8);
+                if (*(__int64*)(v1004 + 8) == v1103) goto LCopy;
             }
             v1104 = (unsigned char)v1007;
             goto LType;
@@ -4390,7 +4390,7 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
     if (t24 != 0) {
         v1105 = *(__int64*)((char*)&lframe + 8);
         if (v1105 != 0) {
-            t27 = (__int64)&*(int*)((char*)v1105 + 8);
+            t27 = (__int64)&*(int*)(v1105 + 8);
             t29 = (int)_InterlockedDecrement((long*)t27);
             if (t29 == 0) {
                 v1107 = 1;
@@ -4400,7 +4400,7 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
     }
     if (v1104 != 0) {
         v1121 = v1006->m0;
-        v1122 = *(__int64*)((char*)v1085 + 768);
+        v1122 = *(__int64*)(v1085 + 768);
         v1123 = v1025;
         v1124 = v1085;
         AIProcess_SetEquippedItem(v1122, v1124, v1121, v1123);
@@ -4648,7 +4648,7 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
             v1041 = 0;
             v1042 = v1025;
             baseSlot = BGSEquipSlot_GetBaseSlot(v1042, v1041);
-            v1056 = *(int*)((char*)v1040 + 1512);
+            v1056 = *(int*)(v1040 + 1512);
             v1057 = (unsigned int)-1;
             v1058 = baseSlot;
             v1059 = (unsigned int)v1007;
@@ -4656,8 +4656,8 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
                 v1060 = (unsigned int)v1007;
                 LocalL:;
                 if (v1057 == (unsigned int)-1) {
-                    v1061 = *(__int64*)((char*)v1040 + 1496);
-                    if (*(__int64*)((char*)v1060 + v1061) == v1058) {
+                    v1061 = *(__int64*)(v1040 + 1496);
+                    if (*(__int64*)(v1060 + v1061) == v1058) {
                         v1057 = v1059;
                     }
                     v1059 = v1059 + 1;
@@ -4676,17 +4676,17 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
     }
     v1064 = v1006->m8;
     v1065 = v1006->m0;
-    v1066 = *(__int64*)((char*)v1064 + 8);
+    v1066 = *(__int64*)(v1064 + 8);
     v1067 = *(__int64*)v1066;
     BipedAnim_SetBipedWeapon(v1067, v1065, (int)v1023);
     v1081 = v1006->m8;
     v1082 = v1007;
-    (&*(unsigned char*)((char*)v1081 + 33))[0] = 1;
+    (&*(unsigned char*)(v1081 + 33))[0] = 1;
     v1083 = v1006->m8;
     v1084 = *(__int64*)v1083;
-    v1085 = (*(unsigned char*)((char*)v1084 + 26) == 65) ? v1084 : v1082;
+    v1085 = (*(unsigned char*)(v1084 + 26) == 65) ? v1084 : v1082;
     if (v1085 != 0) {
-        v1086 = *(__int64*)((char*)v1085 + 768);
+        v1086 = *(__int64*)(v1085 + 768);
         if (v1086 != 0) {
             v1004 = v1006->m0;
             v1087 = (__int64)&lframe;
@@ -4695,8 +4695,8 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
             equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
             v1102 = *(__int64*)equippedItem;
             if (*(__int64*)v1004 == v1102) {
-                v1103 = *(__int64*)((char*)equippedItem + 8);
-                if (*(__int64*)((char*)v1004 + 8) == v1103) goto LCopy;
+                v1103 = *(__int64*)(equippedItem + 8);
+                if (*(__int64*)(v1004 + 8) == v1103) goto LCopy;
             }
             v1104 = (unsigned char)v1007;
             goto LType;
@@ -4709,7 +4709,7 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
     if (t24 != 0) {
         v1105 = *(__int64*)((char*)&lframe + 8);
         if (v1105 != 0) {
-            t27 = (__int64)&*(int*)((char*)v1105 + 8);
+            t27 = (__int64)&*(int*)(v1105 + 8);
             t29 = (int)_InterlockedDecrement((long*)t27);
             if (t29 == 0) {
                 v1107 = 1;
@@ -4719,7 +4719,7 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
     }
     if (v1104 != 0) {
         v1121 = v1006->m0;
-        v1122 = *(__int64*)((char*)v1085 + 768);
+        v1122 = *(__int64*)(v1085 + 768);
         v1123 = v1025;
         v1124 = v1085;
         AIProcess_SetEquippedItem(v1122, v1124, v1121, v1123);
@@ -4750,12 +4750,12 @@ int TESObjectREFR_lambda_3fa7211a_operator_call(__int64 obj, __int64 obj2)
     if (BGSInventoryItem_HasExtra(obj2, 142) != 0) {
         ptr = *(__int64*)obj;
         value = (__int64)&locals;
-        value2 = *(int*)((char*)ptr + 0x10);
+        value2 = *(int*)(ptr + 0x10);
         value3 = ptr + 24;
         value4 = *(__int64*)obj2;
         locals.first = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         locals.second = ptr;
-        ptr2 = *(__int64*)((char*)ptr + 8) + ((__int64)(unsigned int)BSTArrayBase_AddUninitialized(value3, value, value2, 8) << 3);
+        ptr2 = *(__int64*)(ptr + 8) + ((__int64)(unsigned int)BSTArrayBase_AddUninitialized(value3, value, value2, 8) << 3);
         if (ptr2 != 0) {
             *(__int64*)ptr2 = value4;
         }
@@ -7035,7 +7035,7 @@ uint32_t TESObjectREFR_lambda_12f4dc6f_operator_call(LambdaContext* context, Lam
 {
     if (entry) {
         LambdaHolder* holder = context->holder;
-        LambdaStackForm* form = (LambdaStackForm*)entry->form;
+        LambdaStackForm* form = entry->form;
         uint32_t count = entry->count;
         holder->form = form;
         LambdaStackCount* stackCount = holder->count;
@@ -18631,8 +18631,8 @@ unsigned int BGSSaveGameBuffer::SaveSimpleData(Arg1* apArg1)
 	{
 	BGSSaveGameBuffer_ExpandBuffer(this, v0);
 	}
-	Blob2* u142 = (Blob2*)((char*)Buffer + (unsigned __int64)u14);
-	(*(Blob2*)((char*)Buffer + (unsigned __int64)u14)).u0 = apArg1->u0;
+	Blob2* u142 = (Blob2*)(Buffer + (unsigned __int64)u14);
+	(*(Blob2*)(Buffer + (unsigned __int64)u14)).u0 = apArg1->u0;
 	u142->u4 = apArg1->u4;
 	u142->u8 = apArg1->u8;
 	unsigned int v2 = apArg1->uc;

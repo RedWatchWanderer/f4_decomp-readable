@@ -48,7 +48,7 @@ struct bhkCharRigidBodyControllerCinfo {
 extern "C" void* bhkCharRigidBodyControllerCinfo_ctor(bhkCharRigidBodyControllerCinfo* self)
 {
     __assume(self != nullptr);
-    bhkCharRigidBodyControllerCinfo& obj = *static_cast<bhkCharRigidBodyControllerCinfo*>(self);
+    bhkCharRigidBodyControllerCinfo& obj = *self;
     bhkCharacterControllerCinfo_ctor(&obj, true, true);
     new (&obj) bhkCharRigidBodyControllerCinfo(0);
     char* memberBytes = reinterpret_cast<char*>(self) + 0xa0;
@@ -564,7 +564,7 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* apArg2, voi
 {
     StackObj30 tmp;
     Object* result = (Object*)imp_TlsGetValue(hkMonitorStream_m_instance);
-    if (result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = (const char*)str_TtbhkCharRigidBodyController_BetweenPhys;
@@ -593,7 +593,7 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* apArg2, voi
             value9 = value4;
         }
     }
-    if ((void*)result->m8 < result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value10 = result->m8;
         result->m8->m0 = (const char*)str_Et;
@@ -735,7 +735,7 @@ void bhkCharRigidBodyController::AddDynamicBodyContact(ContactPointInfo* record)
         return;
     Object2* array = &data.container->array;
     if (array->count == (array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), array, 0x40);
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x40);
     ContactPointInfo* dest = array->items + array->count;
     if (dest) {
         dest->unk00 = record->unk00;
@@ -1610,8 +1610,8 @@ bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1,
     apArg1->GetBodyIdImpl(&tmp);
     if (tmp != 0x7fffffff)
     {
-        Object2* result2 = (Object2*)apArg1->GetBodyImpl();
-        if ((void*)result2->m48 != (void*)apArg2)
+        Object2* result2 = apArg1->GetBodyImpl();
+        if (result2->m48 != apArg2)
         {
             apArg1->GetBodyIdImpl(&tmp);
             Object3* value4 = apArg1->CharRigidBody_spCharRigidObject;

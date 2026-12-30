@@ -1221,11 +1221,11 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ob
     ptr = *(__int64*)obj;
     value5 = 0;
     result = (unsigned int)value5;
-    ptr2 = ((Callback)*(__int64*)((char*)ptr + 0x10))(obj);
+    ptr2 = ((Callback)*(__int64*)(ptr + 0x10))(obj);
     if (ptr2 != 0) {
         again:
         if (ptr2 != (__int64)BSDebrisNode_ms_RTTI) {
-            ptr2 = *(__int64*)((char*)ptr2 + 8);
+            ptr2 = *(__int64*)(ptr2 + 8);
             if (ptr2 != 0) goto again;
             goto done;
         }
@@ -1238,12 +1238,12 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ob
     done:
     ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x20))(obj);
     if (ptr3 != 0) {
-        if (*(__int64*)((char*)ptr3 + 0x10) != *(__int64*)FixedStrings_strRefAttachNode) {
-            if ((unsigned short)value5 < *(unsigned short*)((char*)ptr3 + 0x132)) {
+        if (*(__int64*)(ptr3 + 0x10) != *(__int64*)FixedStrings_strRefAttachNode) {
+            if ((unsigned short)value5 < *(unsigned short*)(ptr3 + 0x132)) {
                 do {
-                    value7 = *(__int64*)((char*)*(__int64*)((char*)ptr3 + 0x128) + (__int64)(unsigned int)value5 * 8);
+                    value7 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x128) + (__int64)(unsigned int)value5 * 8);
                     spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, value2, (unsigned int)value3, obj2, (unsigned int)value4);
-                    value9 = *(unsigned short*)((char*)ptr3 + 0x132);
+                    value9 = *(unsigned short*)(ptr3 + 0x132);
                     value5 = (unsigned int)value5 + 1;
                     result = result + spawnDebrisAtDebrisNodes;
                 } while ((unsigned int)value5 < value9);
@@ -1490,7 +1490,7 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
                 Object3* result4 = (Object3*)(QueuedFile_ctor(result3, 0 + 5, 0, 1));
                 value5 = result4;
             }
-            if ((void*)pData->spPreloadedReplacementModels != (void*)value5)
+            if ((void*)pData->spPreloadedReplacementModels != value5)
             {
                 DestructibleObjectData* value8 = pData;
                 QueuedFile* value9 = pData->spPreloadedReplacementModels;

@@ -571,6 +571,6 @@ CacheEffect* FilterEffect::Create(TreeCacheNode* node, const State* stateArg, Ca
 	}
     HMatrix     m = node->GetMatrixPool().CreateMatrix(filterAreaMatrix);
     m.SetCxform(filterCx);
-    return new((Scaleform::MemAddressPtr)((void*)node)) FilterEffect(node, m, *(FilterState*)stateArg, next);
+    return new((Scaleform::MemAddressPtr)(node)) FilterEffect(node, m, *(FilterState*)stateArg, next);
 }
 }}

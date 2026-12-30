@@ -939,7 +939,7 @@ void* hkStackTracer_scalar_deleting_dtor(void* object, uint32_t flags)
 {
     hkStackTracer_dtor();
     if ((flags & 1) != 0 && object != 0) {
-        ThreadData* data = (ThreadData*)TlsGetValue((*reinterpret_cast<uint32_t*>(&hkMemoryRouter_s_memoryRouter)));
+        ThreadData* data = (ThreadData*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         data->reporter->unk10(object, 8);
     }
     return object;

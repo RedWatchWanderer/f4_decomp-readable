@@ -750,7 +750,7 @@ public:
   UByte        Format;
   Matrix2F*    GetMatrixPtr()
   {
-    return (Matrix2F*)(((UByte*)this + 16) + Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4[(Format & 15) * 5] * 16);
+    return (Matrix2F*)((this + 16) + Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4[(Format & 15) * 5] * 16);
   }
   Cxform*    GetCxformPtr()
   {

@@ -112,7 +112,7 @@ void* CloakEffect_Instantiate(Actor* actor, MagicItem* magicItem, EffectItem* ef
     {
         ActiveEffect_ctor(obj, actor, magicItem, effectItem);
         *(void**)((uint8_t*)obj + 0x98) = 0;
-        ((void**)obj)[0] = (void*)CloakEffect_vftable;
+        ((void**)obj)[0] = CloakEffect_vftable;
         return obj;
     }
     return obj;

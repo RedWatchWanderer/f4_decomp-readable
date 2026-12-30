@@ -103,7 +103,7 @@ bool NiPSysRotationModifier_Update(__int64 self, float fTime, __int64 pkData, Ta
                 float age = fTime;
                 __int64 floatOff = (__int64)(idx << 2);
                 __int64 infoOff = (__int64)(idx << 5);
-                age = age - *(float*)((uint8_t*)infoOff + pkInfo + 0x14);
+                age = age - *(float*)(infoOff + pkInfo + 0x14);
                 if (!(age >= zeroF))
                 {
                     age = zeroF;

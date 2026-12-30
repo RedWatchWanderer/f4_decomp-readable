@@ -461,7 +461,7 @@ void BGSLargeRefData::PromoteLargeRefsForCell(TESObjectCELL* apCell)
             for (unsigned int i = 0; i < count; ++i) {
                 unsigned int uirefid = (*data)[i].uiRefID;
                 TESForm* pform = TESForm_GetFormByNumericID(uirefid);
-                NiPointer<TESObjectREFR> spref(pform ? const_cast<TESForm*>(pform)->IsReference() : 0);
+                NiPointer<TESObjectREFR> spref(pform ? pform->IsReference() : 0);
                 if (spref && spref->GetFlag3() && spref->GetParentCell() == pskycell) {
                     BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->PromoteReference(spref.m_pObject, apCell);
                     spref->pExtraList->AddLargeRefOwnerCell(apCell);

@@ -595,25 +595,25 @@ void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t self, int64_t arStre
     l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x90), 8));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(0x3a0 + arStream);
-    l2 = (int64_t)((*(vt_t*)(*(int64_t*)pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x98), 4));
+    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x98), 4));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*(int64_t*)pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x9c), 4));
+    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x9c), 4));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*(int64_t*)pl1 + 0x30))((int64_t)pl1, (void*)(self + 0xa0), 4));
+    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0xa0), 4));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*(int64_t*)pl1 + 0x30))((int64_t)pl1, (void*)(self + 0xa4), 4));
+    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0xa4), 4));
     pl1[1] = pl1[1] + l2;
     count = *(int32_t *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*(int64_t*)pl1 + 0x30))((int64_t)pl1, &count, 4));
+    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, &count, 4));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
     uint32_t n = ((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
     void* buf = *(void* *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->pGeomDataIDA;
-    l2 = (int64_t)((*(vt_t*)(*(int64_t*)pl1 + 0x30))((int64_t)pl1, buf, n * 8));
+    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, buf, n * 8));
     pl1[1] = pl1[1] + l2;
     inner.a = (void*)self;
     inner.b = (void*)arStream;
@@ -705,7 +705,7 @@ struct Entry {
 extern "C" int BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(Cls* self, void* apData, uint32_t index)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(vtbl) + 0xa8) != 0) {
+    if (*(reinterpret_cast<uint8_t*>(vtbl) + 0xa8) != 0) {
         BSStaticTriShapeDB_DecRef(apData);
     }
     void** vtbl2 = *reinterpret_cast<void***>(self);

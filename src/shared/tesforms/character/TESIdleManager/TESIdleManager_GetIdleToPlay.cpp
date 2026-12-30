@@ -83,7 +83,7 @@ TESIdleForm* TESIdleManager::GetIdleToPlay(BGSActionData* apActionData) {
         }
         if (pIdle) {
             if (pIdle->data.cFlags & 2) {
-                static_cast<ActionOutput*>(apActionData)->pSequence = pIdle;   // Q14: written through the ActionOutput base, which keeps both stores ahead of the call's argument loads as in the game
+                apActionData->pSequence = pIdle;   // Q14: written through the ActionOutput base, which keeps both stores ahead of the call's argument loads as in the game
                 static_cast<ActionOutput*>(apActionData)->uiSequenceIndex = 0;   // Q14: same base as the line above
                 pIdle = GetIdleForSequence(apActionData, apActionData->spRef, apActionData->spTargetRef);
             }

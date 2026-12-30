@@ -6046,7 +6046,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
                     result3 = (Object5*)(ExtraDataList_GetActivateData(tmp->m100, this));
                     if (result3 != 0)
                     {
-                        result4 = (Object6*)ExtraDataList_GetOrCreateMissingIDExtra(value5->m100);
+                        result4 = ExtraDataList_GetOrCreateMissingIDExtra(value5->m100);
                         result5 = BSTArray_Add_ExtraMissingRefIDs(&result4->m18, iFormID, result3->m4);
                     }
                     result6 = ExtraDataList_RemoveActivateParent(value5->m100, this);
@@ -6095,7 +6095,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
                 if ((((uint8_t)(tmp2->m10 >> 10) & 1)) != 0)
                 {
                     value25 = tmp2;
-                    result11 = (Object6*)ExtraDataList_GetOrCreateMissingIDExtra(tmp2->m100);
+                    result11 = ExtraDataList_GetOrCreateMissingIDExtra(tmp2->m100);
                     result11->m30 = iFormID;
                     value27 = value25;
                 }
@@ -9093,7 +9093,7 @@ void TESObjectREFR::PostKeywordsModified()
     if (IsFurniture() || (pActor && (pActor->QFlag1() || bPowerArmor)))
     {
         spExtraList->RemoveExtra(0xd4);
-        const IKeywordFormBase* pKeywords = bPowerArmor ? static_cast<const IKeywordFormBase*>(PowerArmor::GetDefaultFrameFurniture()) : static_cast<const IKeywordFormBase*>(this);
+        const IKeywordFormBase* pKeywords = bPowerArmor ? PowerArmor::GetDefaultFrameFurniture() : static_cast<const IKeywordFormBase*>(this);
         if (pKeywords)
             spExtraList->CreateFurnitureEntryData(*pKeywords, IO_TASK_PRIORITY_DEFAULT);
     }
@@ -11466,7 +11466,7 @@ void TESObjectREFR::AddLight()
     if (root != nullptr)
     {
         NiAVObject* flagsNode = self->vtbl->getNode(self);
-        BSXFlags* flags = BSXFlags_Find((NiObjectNET*)flagsNode);
+        BSXFlags* flags = BSXFlags_Find(flagsNode);
         uint32_t fv = 0;
         if (flags != nullptr) { fv = flags->flags; fv &= 0x800; }
         if (fv != 0 || clearDynamicFlag)
@@ -22063,16 +22063,16 @@ void TESObjectREFR::UpdateMultiBoundPrimitive()
 {
     NiMatrix3 rot;
     NiMatrix3 rot2;
-    Object2* primitive = (Object2*)ExtraDataList_GetPrimitive(spExtraList_pPtr);
+    Object2* primitive = ExtraDataList_GetPrimitive(spExtraList_pPtr);
     Object5* multibound = (Object5*)primitive;
     if (primitive != 0)
     {
-        Object5* result = (Object5*)ExtraDataList_GetMultiBound(spExtraList_pPtr);
+        Object5* result = ExtraDataList_GetMultiBound(spExtraList_pPtr);
         Object5* value30 = (Object5*)primitive;
         if (result != 0 && primitive->m8 != 2)
         {
             ExtraDataList_SetMultiBound(spExtraList_pPtr, 0);
-            Object3* shape = (Object3*)primitive->vf4((uint8_t*)this + 0xc0);
+            Object3* shape = primitive->vf4((uint8_t*)this + 0xc0);
             shape->vf48((uint8_t*)this + 0xd0);
             int kind = shape->vf40();
             if (kind == 2)
@@ -22080,7 +22080,7 @@ void TESObjectREFR::UpdateMultiBoundPrimitive()
                 NiMatrix3& orientation = *TESObjectREFR_GetOrientation(this, &rot);
                 shape->m40 = orientation;
             }
-            Object5* newMultiBound = (Object5*)ExtraDataList_GetMultiBound(spExtraList_pPtr);
+            Object5* newMultiBound = ExtraDataList_GetMultiBound(spExtraList_pPtr);
             Object5* value26;
             if (newMultiBound != 0)
             {
@@ -22092,7 +22092,7 @@ void TESObjectREFR::UpdateMultiBoundPrimitive()
                 void* memory = operator_new(0x20);
                 if (memory != 0)
                 {
-                    Object6* created = (Object6*)BSMultiBound_ctor(memory);
+                    Object6* created = BSMultiBound_ctor(memory);
                     if (created != 0)
                     {
                         _InterlockedIncrement((long*)&created->m8);
@@ -22102,7 +22102,7 @@ void TESObjectREFR::UpdateMultiBoundPrimitive()
                 ExtraDataList_SetMultiBound(spExtraList_pPtr, newMultiBound);
                 value26 = newMultiBound;
             }
-            if ((void*)value26->m18 != (void*)shape)
+            if ((void*)value26->m18 != shape)
             {
                 Object7* oldShape = value26->m18;
                 _InterlockedIncrement((long*)&shape->m8);
@@ -22125,7 +22125,7 @@ void TESObjectREFR::UpdateMultiBoundPrimitive()
         }
         multibound = value30;
     }
-    Object8* occlusion = (Object8*)ExtraDataList_GetOcclusionShape(spExtraList_pPtr);
+    Object8* occlusion = ExtraDataList_GetOcclusionShape(spExtraList_pPtr);
     if (occlusion != 0)
     {
         occlusion->m10 = data_Location_x;

@@ -1268,8 +1268,8 @@ __forceinline static bool Setup(TESObjectREFR* self, SmartPtr* apArg2)
     {
         void* sink1 = self - 0x48;
         void* sink2 = 0;
-        BSTEventSource_BSActiveGraphIfInactiveEvent_RegisterSink(&graph->m10, sink1 ? (uint8_t*)self - 0x18 : sink2);
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, sink1 ? (uint8_t*)self - 0x10 : sink2);
+        BSTEventSource_BSActiveGraphIfInactiveEvent_RegisterSink(&graph->m10, sink1 ? self - 0x18 : sink2);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, sink1 ? self - 0x10 : sink2);
         return true;
     }
     return false;
@@ -1684,11 +1684,11 @@ uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(uint64_t *self,in
 
   if ((*apBone != 0) && (*apBone != *(int64_t *)*self)) {
 
-    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[1] + 0x1f8)))((uint64_t)((int64_t *)self[1]), (uint64_t)(*(uint32_t *)self[2]))
+    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[1] + 0x1f8)))((uint64_t)(self[1]), (uint64_t)(*(uint32_t *)self[2]))
 
     ;
 
-    (*reinterpret_cast<const StoredCallback2*>((*(int64_t *)self[1] + 0x1d0)))((uint64_t)((int64_t *)self[1]), (uint64_t)(*(uint64_t *)*self), (uint64_t)(0))
+    (*reinterpret_cast<const StoredCallback2*>((*(int64_t *)self[1] + 0x1d0)))((uint64_t)(self[1]), (uint64_t)(*(uint64_t *)*self), (uint64_t)(0))
 
     ;
 
@@ -2347,18 +2347,18 @@ int Object::BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_12e39f4b(Ob
     {
         value2 = (uint8_t*)this->m0 + ((unsigned __int64)(unsigned int)this->m10) * 8;
     }
-    if ((void*)value != (void*)value2)
+    if (value != value2)
     {
         value3 = this->m10;
         cur = (Object2*)value;
         do
         {
-            if (!(cur->m0 == 0 || (void*)cur->m0 == (void*)apArg2->m0->m0))
+            if (!(cur->m0 == 0 || cur->m0 == apArg2->m0->m0))
             {
                 goto L_54;
             }
             cur = (Object2*)((uint8_t*)cur + 0x8);
-        } while (((void*)(cur)) != (void*)value2);
+        } while (((void*)(cur)) != value2);
     }
     { ret_p2 = 1; goto exit_p2; }
     L_54: ;

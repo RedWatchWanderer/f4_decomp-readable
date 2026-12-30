@@ -363,7 +363,7 @@ protected:
 void PlayerDirectionSmoothedChannel<Actor, float>::operator()(
     BSFixedString const&, bool, Actor const& arActorC, float& arfVariableToSet)
 {
-    float direction = const_cast<Actor&>(arActorC).GetDirection();
+    float direction = arActorC.GetDirection();
     float twoPi = TWOPI_ActorAnimationChannels;
     float wrapped = direction;
     if (twoPi >= 0.0f)

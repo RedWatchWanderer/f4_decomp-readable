@@ -1093,7 +1093,7 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(Actor* actor)
         checkedmap_m_ppkHashTable = reinterpret_cast<uint64_t>(buckets);
         memset(buckets, 0, static_cast<size_t>(checkedmap_m_uiHashSize) * 8);
         checkedmap = reinterpret_cast<uint64_t>(&NiTMap_TESForm_bool_vftable);
-        atexit_atonexit(reinterpret_cast<void*>(&atexit_TESActorBaseData_HasCircularTemplateHierarchy_checkedmap));
+        atexit_atonexit(&atexit_TESActorBaseData_HasCircularTemplateHierarchy_checkedmap);
     }
 
     bool found = false;
@@ -1102,7 +1102,7 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(Actor* actor)
         return false;
 
     ++icalldepth;
-    NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(reinterpret_cast<void*>(&checkedmap), actor, true);
+    NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(&checkedmap, actor, true);
 
     bool* resultSlot = &found;
     if (actor->templateForm != 0)
@@ -1145,7 +1145,7 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(Actor* actor)
 
     --icalldepth;
     if (icalldepth == 0)
-        NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(reinterpret_cast<void*>(&checkedmap));
+        NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(&checkedmap);
 
     return found;
 }
@@ -3971,7 +3971,7 @@ extern "C" bool NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_GetAt(Cls*
         do {
             void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8);
             if (reinterpret_cast<bool(*)(Cls*, void*, void*)>(self->vtable[2])(self, key, value)) {
-                *out = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(node) + 0x10);
+                *out = *(reinterpret_cast<uint8_t*>(node) + 0x10);
                 return true;
             }
             node = *reinterpret_cast<void**>(node);

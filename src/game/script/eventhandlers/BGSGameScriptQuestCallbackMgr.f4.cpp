@@ -2789,7 +2789,7 @@ bool GameScript::ScriptWithStage::Save(BSStorage& arkStorage) const
         if (BSStorage_PrepareStreamBuffer(&arkStorage, sizeof(bool)) != BSStorageDefs::kErrorNone)
             return false;
         BSStorageDefs::StreamBuffer* pBuffer = arkStorage.upStreamBuffer.get();
-        *reinterpret_cast<bool*>(pBuffer->pHead) = bStageOnStart;
+        *pBuffer->pHead = bStageOnStart;
         pBuffer->pHead += sizeof(bool);
     }
     else if (arkStorage.Write(sizeof(bool), reinterpret_cast<const unsigned __int8*>(&bStageOnStart)) != BSStorageDefs::kErrorNone)

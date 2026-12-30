@@ -149,7 +149,7 @@ void* NiTriShape_CreateObject()
     if (obj)
     {
         NiTriBasedGeom_ctor(obj);
-        ((void**)obj)[0] = (void*)NiTriShape_vftable;
+        ((void**)obj)[0] = NiTriShape_vftable;
         return obj;
     }
     return obj;
@@ -216,7 +216,7 @@ void* NiTriShape_ctor_NiPoint2_DataFlags(NiTriShape* self, uint16_t count, Ptr a
         data = NiTriShapeData_ctor_NiPoint2_DataFlags(data, count, a, b, c, d, e, f);
     }
     NiTriBasedGeom_ctor_NiTriBasedGeomData(self, data);
-    ((void**)self)[0] = (void*)NiTriShape_vftable;
+    ((void**)self)[0] = NiTriShape_vftable;
     return self;
 }
 }   // namespace ns_NiTriShape_ctor_NiPoint2_DataFlags

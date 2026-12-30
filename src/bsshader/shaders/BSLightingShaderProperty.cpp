@@ -1938,7 +1938,7 @@ int BSLightingShaderUniqueFeatures_GetUniqueFeatureMask(int value) { return valu
 // @f4 0x1427d01b0
 uint32_t BSEffectShaderData_QAlpha(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x83);
+    return *(static_cast<const unsigned char*>(self) + 0x83);
 }
 
 // @f4 0x1427d01c0
@@ -1987,7 +1987,7 @@ int Counted::BSShaderPropertyLightData_QAnyShadowAccumFlag()
 // @f4 0x1427d01e0
 uint32_t BSEffectShaderData_QBaseTextureProjectedUVs(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x80);
+    return *(static_cast<const unsigned char*>(self) + 0x80);
 }
 
 // @f4 0x1427d01f0
@@ -2098,7 +2098,7 @@ uint8_t BSEffectShaderData_QGrayscaleToColor(ByteView7d* self)
 // @f4 0x1427d0250
 uint32_t BSEffectShaderData_QIgnoreBaseGeometryTextureAlpha(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x81);
+    return *(static_cast<const unsigned char*>(self) + 0x81);
 }
 
 // @f4 0x1427d0260
@@ -2137,7 +2137,7 @@ uint8_t BSEffectShaderData_QIgnoreTextureAlpha(ByteView7f* self)
 // @f4 0x1427d0270
 uint32_t BSEffectShaderData_QLighting(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x82);
+    return *(static_cast<const unsigned char*>(self) + 0x82);
 }
 
 // @f4 0x1427d0280
@@ -2222,7 +2222,7 @@ float BSLightingShaderProperty::QSmoothness()
 // @f4 0x1427d02e0
 uint32_t BSShaderAccumulator_QZPrePass(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xb1);
+    return *(static_cast<const unsigned char*>(self) + 0xb1);
 }
 
 // @f4 0x1427d02f0

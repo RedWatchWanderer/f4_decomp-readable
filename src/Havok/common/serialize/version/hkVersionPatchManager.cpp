@@ -1243,7 +1243,7 @@ struct BufferOwner {
 
 void hkSerializeMultiMap_dtor_hkVersionPatchManager(BufferOwner* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc)));
+    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (&hkContainerHeapAllocator_s_alloc));
     hkMapBase_dtor_uint64(&buffer->unk10);
 
     int32_t count = buffer->count;
@@ -1285,7 +1285,7 @@ struct BufferOwner {
 
 void hkSerializeMultiMap_dtor_char(BufferOwner* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc)));
+    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (&hkContainerHeapAllocator_s_alloc));
     hkMapBase_dtor_uint64(&buffer->unk10);
 
     int32_t count = buffer->count;
@@ -1327,7 +1327,7 @@ struct BufferOwner {
 
 void hkSerializeMultiMap_dtor_uint64(BufferOwner* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc)));
+    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (&hkContainerHeapAllocator_s_alloc));
     hkMapBase_dtor_uint64(&buffer->unk10);
 
     int32_t count = buffer->count;
@@ -2594,7 +2594,7 @@ void hkArrayUtil_reserveMore(void*, QwordArray*, uint32_t);
 uint64_t* hkArray_expandOne_char(LocalQwordArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(reinterpret_cast<uint32_t*>(&hkContainerHeapAllocator_s_alloc), reinterpret_cast<QwordArray*>(array), 8);
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, reinterpret_cast<QwordArray*>(array), 8);
 
     uint64_t* slot = &array->data[array->size];
     array->size++;
@@ -2618,7 +2618,7 @@ void hkArrayUtil_reserveMore(void*, QwordArray*, uint32_t);
 uint64_t* hkArray_expandOne_uint64_hkPointerMap(LocalQwordArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(reinterpret_cast<uint32_t*>(&hkContainerHeapAllocator_s_alloc), reinterpret_cast<QwordArray*>(array), 8);
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, reinterpret_cast<QwordArray*>(array), 8);
 
     uint64_t* slot = &array->data[array->size];
     array->size++;

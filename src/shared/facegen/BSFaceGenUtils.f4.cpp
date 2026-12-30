@@ -4405,7 +4405,7 @@ uint8_t * FR2MatrixVTC_float_ctor_BSFaceGenUtils(uint8_t *self,uint8_t *m)
     *(uint32_t *)(self + 0x18) = *(uint32_t *)(m + 0x18);
     *(uint32_t *)(self + 0x1c) = *(uint32_t *)(m + 0x1c);
     MemoryContextScope ctx0(0x4d);
-    std_vector_float_std_allocator_float_resize((uint8_t *)self, (uint64_t)(uint32_t)(*(int *)(self + 0x1c) * *(int *)(self + 0x18)));
+    std_vector_float_std_allocator_float_resize(self, (uint64_t)(uint32_t)(*(int *)(self + 0x1c) * *(int *)(self + 0x18)));
     if (((*(int64_t *)(self + 8) - *(int64_t *)self & 0xfffffffffffffffcU) != 0) && ((*(int64_t *)(m + 8) - *(int64_t *)m & 0xfffffffffffffffcU) != 0)) {
         memcpy((void *)(*(int64_t *)self),(const void *)(*(int64_t *)m), (uint64_t)(uint32_t)(*(int *)(self + 0x1c) * *(int *)(self + 0x18)) << 2);
     }

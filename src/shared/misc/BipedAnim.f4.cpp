@@ -7003,12 +7003,12 @@ const BGSObjectInstanceExtra *AttachModsForBipedObject(BIPED_OBJECT aePart, Acto
           instance = BGSInventoryItem_GetInstanceData(item, findExtra.index);
         BGSObjectInstanceExtra_LoadAndAttach3D(extra, apAttachNode, arArgs, &arActor, apHandleList, abFirstPerson, instance, false);
         if (instance)
-          instance->PostAttach((NiAVObject *)apAttachNode, &arActor);
+          instance->PostAttach(apAttachNode, &arActor);
         if (&arActor != TESObjectREFR_pBackgroundLoadingRef) {
           bhkWorld *world = 0;
           if (arActor.parentCell)
             world = TESObjectCELL_GetbhkWorld(arActor.parentCell);
-          TESObjectREFR_InitModHavok(world, (NiAVObject *)apAttachNode, extra, false);
+          TESObjectREFR_InitModHavok(world, apAttachNode, extra, false);
         }
       }
     }
@@ -7936,7 +7936,7 @@ BSVisit::BSVisitControl DoAdjustSkinComplexion::operator()(NiAVObject* apAVObjec
     {
         NiProperty* pProp = pGeometry->spProperties[1];
         BSLightingShaderProperty* pLightingProperty =
-            (pProp && reinterpret_cast<BSShaderProperty*>(pProp)->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+            (pProp && pProp->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
                 ? reinterpret_cast<BSLightingShaderProperty*>(pProp)
                 : 0;
         if (!pLightingProperty)

@@ -1326,7 +1326,7 @@ uint32_t IntArray::Add(int&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(int));
-    new (&static_cast<int*>(data)[index]) int(static_cast<int&&>(item));
+    new (&static_cast<int*>(data)[index]) int(item);
     return index;
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility

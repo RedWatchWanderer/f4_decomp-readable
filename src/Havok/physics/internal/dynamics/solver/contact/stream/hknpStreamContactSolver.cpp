@@ -7634,9 +7634,9 @@ namespace hkBlockStreamBase
 			m_numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
 			if (m_numElementsToReadInThisBlock > 0)
 			{
-				const char* nextLocation = hkAddByteOffsetConst((const char*)m_currentByteLocation, thisElemSize);
+				const char* nextLocation = hkAddByteOffsetConst(m_currentByteLocation, thisElemSize);
 				m_currentByteLocation = nextLocation;
-				return (const void*)nextLocation;
+				return nextLocation;
 			}
 			else
 			{
@@ -8652,9 +8652,9 @@ namespace hkBlockStreamBase
 			m_numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
 			if (m_numElementsToReadInThisBlock > 0)
 			{
-				const char* nextLocation = hkAddByteOffsetConst((const char*)m_currentByteLocation, thisElemSize);
+				const char* nextLocation = hkAddByteOffsetConst(m_currentByteLocation, thisElemSize);
 				m_currentByteLocation = nextLocation;
-				return (const void*)nextLocation;
+				return nextLocation;
 			}
 			else
 			{

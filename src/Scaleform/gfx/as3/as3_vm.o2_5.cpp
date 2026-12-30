@@ -8874,7 +8874,7 @@ void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_char(Owner_1420b73e0* owner, vo
     ASStringNode* handle = object;
     ++object->refCount;
 
-    Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString((void*)owner, arg, flags, (RefCounted_1420b7370**)&handle);
+    Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString(owner, arg, flags, (RefCounted_1420b7370**)&handle);
 
     ASStringNode* current = handle;
     if (--current->refCount == 0)
@@ -8903,7 +8903,7 @@ uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(uint8_t* self, uint8_t* 
     t0 = *(uint64_t*)(self + 0x28);
     t1 = *(uint64_t*)((uint8_t*)l18 + 0x8);
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
-    t3 = *(uint64_t*)((uint8_t*)l18);
+    t3 = *(uint64_t*)(l18);
     t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x208);
     uint = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2((uint8_t*)t4, (uint8_t*)t3, t1);
     *(uint32_t*)(uint + 0x18) = (*(uint32_t*)(uint + 0x18) + 1);

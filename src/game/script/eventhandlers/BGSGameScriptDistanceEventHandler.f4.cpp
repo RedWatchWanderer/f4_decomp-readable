@@ -1817,7 +1817,7 @@ struct SendEvent {
   SendEvent(const Callback &fn) { reset(fn, Allocator()); }
   ~SendEvent() {
     if (current)
-      current->methods->dispose(current, (void *)current != (void *)storage);
+      current->methods->dispose(current, current != (void *)storage);
   }
 };
 struct ObjectHandlePolicy;

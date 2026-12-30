@@ -3194,7 +3194,7 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
         if (((uint64_t)apTarget != (uint64_t)0)) {
             if (!(afTime >= fCombatAnticipatedLocationMinTime_uValue_str)) {
                 t0 = ((fields::Actor *)apAttacker)->data_Location_y;
-                *(float*)((uint8_t*)l28) = ((fields::Actor *)apAttacker)->data_Location_x;
+                *(float*)(l28) = ((fields::Actor *)apAttacker)->data_Location_x;
                 t1 = ((fields::Actor *)apAttacker)->data_Location_z;
                 *(float*)((uint8_t*)l28 + 0x4) = t0;
                 *(float*)((uint8_t*)l28 + 0x8) = t1;
@@ -3207,7 +3207,7 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
             }
             if (!(afTime >= fCombatAnticipatedLocationMinTime_uValue_str)) {
                 t4 = ((fields::Actor *)apTarget)->data_Location_y;
-                *(float*)((uint8_t*)l38) = ((fields::Actor *)apTarget)->data_Location_x;
+                *(float*)(l38) = ((fields::Actor *)apTarget)->data_Location_x;
                 t5 = ((fields::Actor *)apTarget)->data_Location_z;
                 *(float*)((uint8_t*)l38 + 0x4) = t4;
                 *(float*)((uint8_t*)l38 + 0x8) = t5;
@@ -6756,7 +6756,7 @@ public:
 
 typedef struct {
     bool operator()(const BSFastNavmeshEdgeHandle& a, const BSFastNavmeshEdgeHandle& b) const {
-        return static_cast<const BSFastNavmeshTriHandle&>(a) == static_cast<const BSFastNavmeshTriHandle&>(b);
+        return a == b;
     }
 } Functor;
 

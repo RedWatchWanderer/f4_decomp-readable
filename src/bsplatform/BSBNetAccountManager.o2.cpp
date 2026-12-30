@@ -414,7 +414,7 @@ extern "C" void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_b
         if (next > 0x10) {
             bnet_impl_FixedVector_CopyStaticToDynamic_int_16(self, next);
             std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, value);
-            self->count = (reinterpret_cast<uint8_t*>(self->end) - reinterpret_cast<uint8_t*>(self->begin)) >> 2;
+            self->count = (reinterpret_cast<uint8_t*>(self->end) - self->begin) >> 2;
             return;
         }
         uint32_t* slot = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x1c + next * 4);
@@ -425,7 +425,7 @@ extern "C" void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_b
         return;
     }
     std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, value);
-    self->count = (reinterpret_cast<uint8_t*>(self->end) - reinterpret_cast<uint8_t*>(self->begin)) >> 2;
+    self->count = (reinterpret_cast<uint8_t*>(self->end) - self->begin) >> 2;
 }
 }   // namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back
 

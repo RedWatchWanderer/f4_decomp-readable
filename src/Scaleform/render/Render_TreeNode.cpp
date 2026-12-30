@@ -4974,7 +4974,7 @@ bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(NodeData* self)
 
     if (entry != 0)
     {
-        uint16_t* flags = (uint16_t*)Scaleform_Render_ContextImpl_Entry_getWritableData(entry->table, 0x80);
+        uint16_t* flags = Scaleform_Render_ContextImpl_Entry_getWritableData(entry->table, 0x80);
 
         ((Table*)entry->table)->countSlot = 0;
         flags[5] &= 0xffdf;

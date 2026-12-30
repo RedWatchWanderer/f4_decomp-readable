@@ -369,18 +369,18 @@ __int64 hkMeshVertexBufferUtil_setElementVectorArray_Buffer(__int64 obj, __int64
             *(int*)obj = 1;
             return obj;
         }
-        unsigned int value3 = *(unsigned char*)((char*)obj2 + 0xd);
+        unsigned int value3 = *(unsigned char*)(obj2 + 0xd);
         unsigned int value4 = value3 << 2;
         if ((int)value3 > 4) {
-            hkMeshVertexBufferUtil_stridedZero((void*)(*(__int64*)obj2 + 16), *(int*)((char*)obj2 + 8), (int)(value4 + -16), value);
+            hkMeshVertexBufferUtil_stridedZero((void*)(*(__int64*)obj2 + 16), *(int*)(obj2 + 8), (int)(value4 + -16), value);
         }
-        hkMeshVertexBufferUtil_stridedCopy((void const*)cursor, 16, (void*)*(__int64*)obj2, *(int*)((char*)obj2 + 8), (int)value4, value);
+        hkMeshVertexBufferUtil_stridedCopy((void const*)cursor, 16, (void*)*(__int64*)obj2, *(int*)(obj2 + 8), (int)value4, value);
     } else {
         __int64 ptr = *(__int64*)obj2;
         __m128 scale = g_vectorfConstants_13_m128_f32_0;
         __m128 zero = _mm_setzero_ps();
         if (value > 0) {
-            __int64 stride = *(int*)((char*)obj2 + 8);
+            __int64 stride = *(int*)(obj2 + 8);
             __int64 count = (unsigned int)value;
             do {
                 __m128 v = _mm_mul_ps(_mm_loadu_ps((float*)cursor), scale);
@@ -2607,7 +2607,7 @@ void hkMeshVertexBufferUtil_convertUint8ToInt16(
             dst[i] = src[i];
         }
         dst = (int16_t*)((char*)dst + dstStride);
-        src = (const uint8_t*)((const char*)src + srcStride);
+        src = (const uint8_t*)(src + srcStride);
     }
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertUint8ToInt16

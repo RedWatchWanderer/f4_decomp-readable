@@ -495,7 +495,7 @@ void hkbCharacter_allocateOutput(uint8_t* self)
 {
     uint64_t l38[6];
     uint32_t t0;
-    *(uint64_t*)((uint8_t*)l38) = (uint64_t)1;
+    *(uint64_t*)(l38) = (uint64_t)1;
     *(uint32_t*)((uint8_t*)l38 + 0x14) = 0x15;
     *(uint32_t*)((uint8_t*)l38 + 0x24) = 0x80000000u;
     *(uint64_t*)((uint8_t*)l38 + 0x8) = (uint64_t)0;

@@ -4489,7 +4489,7 @@ bool VirtualMachine::SaveArrays(void* akStorage) {
             BSScript_ICachedErrorMessage_ctor(&ctx);
             ctx.first = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
             BSFixedString* text = reinterpret_cast<BSFixedString*>(&ctx.vm);
-            ctx.second = const_cast<char*>("Unable to write arrays to save game");
+            ctx.second = ("Unable to write arrays to save game");
             BSFixedString_ctor(text);
             reinterpret_cast<ScriptVm*>(this)->postError(&ctx, 2);
             text->~BSFixedString();

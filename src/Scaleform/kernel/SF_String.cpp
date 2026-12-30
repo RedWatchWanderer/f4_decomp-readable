@@ -956,7 +956,7 @@ class MemoryHeap {
 public:
     void* Alloc(size_t size,const AllocInfo* info) {
         typedef void* (*Allocate)(MemoryHeap*,size_t,const AllocInfo*);
-        return reinterpret_cast<Allocate>(const_cast<void*>(methods[10]))(this,size,info);
+        return reinterpret_cast<Allocate>(methods[10])(this,size,info);
     }
 };
 class String {

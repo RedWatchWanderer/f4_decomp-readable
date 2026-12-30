@@ -1862,7 +1862,7 @@ bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, Object2
     }
     if (apArg1->m20->m28 != 0)
     {
-        apArg1->m28->m0 = ((void*)apArg1->m8->m0 == (void*)apArg1->m20->m28);
+        apArg1->m28->m0 = (apArg1->m8->m0 == apArg1->m20->m28);
     }
     else
     {

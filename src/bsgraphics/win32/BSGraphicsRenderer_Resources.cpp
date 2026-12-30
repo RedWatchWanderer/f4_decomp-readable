@@ -760,7 +760,7 @@ extern uint8_t BSGraphics_bEnableDegrades;
 
 bool BSGraphics_Renderer_CanTextureDegrade(const void *unused, const void *object) {
   const char *bytes = static_cast<const char *>(object);
-  uint32_t enabled = *reinterpret_cast<const uint8_t *>(bytes + 0x3f) & 1;
+  uint32_t enabled = *(bytes + 0x3f) & 1;
   if (enabled <= 0 || !BSGraphics_bEnableDegrades) {
     return false;
   }
@@ -769,8 +769,8 @@ bool BSGraphics_Renderer_CanTextureDegrade(const void *unused, const void *objec
   if (first < 0x200 && second < 0x200) {
     return false;
   }
-  if (*reinterpret_cast<const uint8_t *>(bytes + 0x2c) == 1 ||
-      (*reinterpret_cast<const uint8_t *>(bytes + 0x2e) & 1)) {
+  if (*(bytes + 0x2c) == 1 ||
+      (*(bytes + 0x2e) & 1)) {
     return false;
   }
   return true;

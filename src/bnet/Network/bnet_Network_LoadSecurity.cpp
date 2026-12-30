@@ -151,5 +151,5 @@ ModuleHandle SecurityContext::LoadSecurityModule()
     }
 
     functionTable = *table;
-    return static_cast<ModuleHandle&&>(handle);
+    return handle;
 }

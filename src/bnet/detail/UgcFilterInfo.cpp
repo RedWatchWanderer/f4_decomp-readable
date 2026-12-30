@@ -552,13 +552,13 @@ bool Object::bnet_detail_UgcFilterInfo_IsContentNameSet()
 // @f4 0x1426b53a0
 uint32_t bnet_detail_UgcFilterInfo_IsCreationClubContentSet(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1251);
+    return *(static_cast<const unsigned char*>(self) + 0x1251);
 }
 
 // @f4 0x1426b53b0
 uint32_t bnet_detail_UgcFilterInfo_IsCreationClubStudioModsSet(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1253);
+    return *(static_cast<const unsigned char*>(self) + 0x1253);
 }
 
 // @f4 0x1426b53c0

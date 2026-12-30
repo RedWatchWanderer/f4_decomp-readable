@@ -360,7 +360,7 @@ uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* sourceFormat,
     uint32_t esi = quotient;
     if (esi > *count)
         esi = *count;
-    Scaleform_Render_ConvertVertices((void*)sourceFormat, *psource, (void*)destFormat, pdest, esi, pargumentData);
+    Scaleform_Render_ConvertVertices(sourceFormat, *psource, destFormat, pdest, esi, pargumentData);
     uint32_t eax = *sourceFormat;
     eax *= esi;
     *psource += eax;

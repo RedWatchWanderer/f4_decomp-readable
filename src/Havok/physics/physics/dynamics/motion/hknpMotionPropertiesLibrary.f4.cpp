@@ -69,7 +69,7 @@ public:
         {
             new (properties) hknpMotionProperties;
             properties->m_deactivationStrategy = 0xff;
-            reinterpret_cast<int&>(properties->m_flags) = nextFree;
+            properties->m_flags = nextFree;
         }
     };
 

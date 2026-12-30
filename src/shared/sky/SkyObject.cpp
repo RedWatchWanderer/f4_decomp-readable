@@ -185,7 +185,7 @@ void SkyObject::InitSkyObj(Object4* apArg2)
         Object2* result3 = (Object2*)(NiNode_ctor(result2, 0));
         value4 = result3;
     }
-    if ((void*)m8 != (void*)value4)
+    if (m8 != (void*)value4)
     {
         NiNode* value6 = m8;
         if (value4 != 0)

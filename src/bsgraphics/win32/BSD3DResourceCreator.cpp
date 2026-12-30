@@ -768,7 +768,7 @@ void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apArg2, unsigned int 
     eventArray = pEventFlagsA;
     void** eventSlot = &eventArray[0xfff & (1 + exchangeResult)];
     ResetEvent(*eventSlot);
-    (&apArg2->m20)[0] = (void*)eventSlot;
+    (&apArg2->m20)[0] = eventSlot;
     _InterlockedIncrement((long*)&apArg2->m30);
     (&result2->m8)[0] = apArg2->m20;
     auto t5 = (uint8_t*)this;

@@ -2572,7 +2572,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2605,7 +2605,7 @@ void std_Func_class_dtor_BSTArray_uint(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2638,7 +2638,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethe
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2671,7 +2671,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBeth
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2704,7 +2704,7 @@ void std_Func_class_dtor_BSEntitlement(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2737,7 +2737,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_B
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2770,7 +2770,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSB
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2803,7 +2803,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatf
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2836,7 +2836,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPl
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2869,7 +2869,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(Own
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2902,7 +2902,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(Ow
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2935,7 +2935,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(OwnerBl
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -5883,7 +5883,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -5916,7 +5916,7 @@ void std_Func_class_Tidy_BSTArray_uint(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -5949,7 +5949,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethe
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -5982,7 +5982,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBeth
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -6015,7 +6015,7 @@ void std_Func_class_Tidy_BSEntitlement(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -6048,7 +6048,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_B
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -6081,7 +6081,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSB
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -6137,7 +6137,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPl
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -6170,7 +6170,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(Own
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -6203,7 +6203,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(Ow
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -6236,7 +6236,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(OwnerBl
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }

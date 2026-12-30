@@ -2504,7 +2504,7 @@ extern "C" {
 
 void BSTArray_TESPackage_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)self;
+    void* param_rax = self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
@@ -8289,10 +8289,10 @@ namespace ns_PlayerCharacter_SetCommandActorShouldRespond {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PlayerCharacter_SetCommandActorShouldRespond(char* self, bool abTalk)
 {
-    *reinterpret_cast<uint8_t*>((self + 0xE02)) &= 0xF7;
+    *((self + 0xE02)) &= 0xF7;
     uint8_t value1 = abTalk & 1;
     uint8_t value2 = value1 << 3;
-    *reinterpret_cast<uint8_t*>((self + 0xE02)) |= value2;
+    *((self + 0xE02)) |= value2;
 }
 }   // namespace ns_PlayerCharacter_SetCommandActorShouldRespond
 
@@ -11043,7 +11043,7 @@ void dynamic_initializer_for_BGSAttachReferenceEventSource() {
     BSTArrayBase_ctor(AttachReference_BGSAttachReferenceEventSource_pPendingRegistersA_iSize);
     BSTArrayHeapAllocator_ctor(AttachReference_BGSAttachReferenceEventSource_pPendingUnregistersA_pBuffer);
     BSTArrayBase_ctor(AttachReference_BGSAttachReferenceEventSource_pPendingUnregistersA_iSize);
-    *(char*)AttachReference_BGSAttachReferenceEventSource_cNotifying = 0;
+    *AttachReference_BGSAttachReferenceEventSource_cNotifying = 0;
     atexit(atexit_AttachReference_BGSAttachReferenceEventSource);
 }
 }

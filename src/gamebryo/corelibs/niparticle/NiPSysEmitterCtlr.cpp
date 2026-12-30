@@ -1631,7 +1631,7 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* apArg2, int apArg3, unsigned int
             {
                 value5 = 0;
             }
-            if ((void*)m_spBoolData != (void*)value5)
+            if (m_spBoolData != (void*)value5)
             {
                 NiBoolData* value7 = m_spBoolData;
                 if (value5 != 0)
@@ -1729,7 +1729,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* apArg2, unsigned int apArg3, i
             {
                 value5 = 0;
             }
-            if ((void*)m_spFloatData != (void*)value5)
+            if (m_spFloatData != (void*)value5)
             {
                 NiFloatData* value7 = m_spFloatData;
                 if (value5 != 0)

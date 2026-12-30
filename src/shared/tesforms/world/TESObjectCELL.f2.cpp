@@ -243,7 +243,7 @@ bool TESObjectCELL::Load(TESFile* file)
             LoadPattern(file);
             break;
         case 'LLUF':
-            TESFullName_LoadFullNameChunk(static_cast<TESFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case 'LLCX':
             {

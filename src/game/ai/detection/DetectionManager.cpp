@@ -1601,7 +1601,7 @@ bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
         return false;
     }
     Object3* value3 = arElement->m0;
-    if ((void*)apArg1->m0 != (void*)value3->m0)
+    if (apArg1->m0 != (void*)value3->m0)
     {
         void* value4 = value3->m0;
         ActorKnowledge* value5 = apArg1->m0;
@@ -1674,7 +1674,7 @@ bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
         return false;
     }
     Object3* value3 = arElement->m0;
-    if ((void*)apArg1->m0 != (void*)value3->m0)
+    if (apArg1->m0 != (void*)value3->m0)
     {
         void* value4 = value3->m0;
         ActorKnowledge* value5 = apArg1->m0;
@@ -1974,7 +1974,7 @@ void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_SetAllocSize(HeapAr
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&static_cast<BSTArrayBase&>(*array), allocator, capacity, count, 0x8);
+    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, count, 0x8);
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_SetAllocSize
 

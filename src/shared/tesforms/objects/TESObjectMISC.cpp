@@ -391,7 +391,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
             BGSTypedFormValuePair_Load(&properties, file);
             break;
         case 0x44444f4d: case 0x44534f4d: case 0x4c444f4d: case 0x54444f4d:
-            TESModel_LoadModelChunk(static_cast<KeyModel*>(this), file);
+            TESModel_LoadModelChunk(this, file);
             break;
         case 0x44414d56:
             TESForm_LoadVMData(this, file);
@@ -428,7 +428,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
             }
             break;
         case 0x4c4c5546:
-            TESFullName_LoadFullNameChunk(static_cast<TESFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case 0x4d414e59:
             {
@@ -445,13 +445,13 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
             }
             break;
         case 0x4e4f4349:
-            TESTexture_LoadTextureChunk(static_cast<TESTexture*>(this), file);
+            TESTexture_LoadTextureChunk(this, file);
             break;
         case 0x4e525450:
             LoadPattern(file);
             break;
         case 0x4f43494d:
-            BGSMessageIcon_LoadMessageIcon(static_cast<BGSMessageIcon*>(this), file);
+            BGSMessageIcon_LoadMessageIcon(this, file);
             break;
         case 0x50435453:
             TESForm_LoadSoundTagComponent(this, file);
@@ -464,7 +464,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
             }
             break;
         case 0x434d4144: case 0x44545344: case 0x54534544:
-            BGSDestructibleObjectForm_LoadChunk(static_cast<BGSDestructibleObjectForm*>(this), file);
+            BGSDestructibleObjectForm_LoadChunk(this, file);
             break;
         case 0x58494443:
             {
@@ -1226,7 +1226,7 @@ unsigned int __fastcall TESObjectMISC_GetComponentsValue(const TESObjectMISC* th
         ComponentTuple* pEnd;
         if (iSize == 0)
         {
-            pEnd = (ComponentTuple*)nullptr;
+            pEnd = nullptr;
         }
         else
         {

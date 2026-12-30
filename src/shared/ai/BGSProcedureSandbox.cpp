@@ -3061,7 +3061,7 @@ uint32_t IntArrayScrap::Add(int&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(int));
-    new (&static_cast<int*>(data)[index]) int(static_cast<int&&>(item));
+    new (&static_cast<int*>(data)[index]) int(item);
     return index;
 }
 }   // namespace ns_BSTArray_int_BSScrapArrayAllocator_Add
@@ -4258,7 +4258,7 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_QType
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xEA.
 uint8_t BGSProcedureSandboxExecState_QUseOwnedOnly(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0xEA);
+    return *(static_cast<char*>(object) + 0xEA);
 }
 
 // @f4 0x1406fd810

@@ -384,7 +384,7 @@ struct NiMultiTargetTransformController {
 
 void NiMultiTargetTransformController_dtor(NiMultiTargetTransformController* self)
 {
-    ((void**)self)[0] = (void*)NiMultiTargetTransformController_vftable;
+    ((void**)self)[0] = NiMultiTargetTransformController_vftable;
     NiBlendTransformInterpolator* t = self->targets;
     if (t)
     {
@@ -970,7 +970,7 @@ void NiMultiTargetTransformController::ProcessClone(NiCloningProcess& kCloning)
         m_pkBlendInterps[us].ProcessClone(kCloning);
         NiAVObject* pkTarget = m_ppkTargets[us];
         if (pkTarget) {
-            pkDest->m_ppkTargets[us] = (kCloning.m_kCloneMap.GetAt(reinterpret_cast<NiObject*>(pkTarget), pkClone)) ? reinterpret_cast<NiAVObject*>(pkClone) : nullptr;
+            pkDest->m_ppkTargets[us] = (kCloning.m_kCloneMap.GetAt(pkTarget, pkClone)) ? reinterpret_cast<NiAVObject*>(pkClone) : nullptr;
         }
     }
 }
@@ -1165,9 +1165,9 @@ struct ArrayHeader_141c1d170
 
 static inline void ReleaseBlock_141c1d170(void* block)
 {
-    if ((*reinterpret_cast<int*>(&MemoryManager_Instance_uiinitFence)) != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer), (void*)(reinterpret_cast<int*>(&MemoryManager_Instance_uiinitFence)));
-    MemoryManager_Deallocate(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer), block, false);
+    if ((*&MemoryManager_Instance_uiinitFence) != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (void*)(&MemoryManager_Instance_uiinitFence));
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
 void* NiBlendTransformInterpolator_vector_deleting_dtor(NiBlendTransformInterpolator* elements, uint32_t flags)

@@ -346,7 +346,7 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* apArg2, void* apArg3)
     Store* value1 = apArg1;
     IMemoryStoreBase_ctor(value1, value2, value3);
     int zero = 0;
-    *(void**)value1 = (void*)CompactingStore_Store_vftable;
+    *(void**)value1 = CompactingStore_Store_vftable;
     (&value1->m8)[0] = zero;
     (&value1->m10)[0] = (Object2*)(uintptr_t)zero;
     (&value1->m18)[0] = (void*)(uintptr_t)zero;
@@ -1246,7 +1246,7 @@ void CompactingStore::Store::GetHeapStats(HeapStats* apStats, bool abFullBlockIn
     unsigned int blocks = uiNumFreeBlocks + uiNumAllocatedBlocks; // Q14: the total block count, kept for the bytes (362 B with it, 362 B without but the bytes differ; the PDB lists no such local)
 
     apStats->pHeapName = cstoreName_CompactingStore_2;
-    apStats->MemHeapSize = static_cast<unsigned int>(reinterpret_cast<char*>(pStoreEnd) - static_cast<char*>(pAllocBase));
+    apStats->MemHeapSize = static_cast<unsigned int>(reinterpret_cast<char*>(pStoreEnd) - pAllocBase);
     apStats->MemHeapCommitted = static_cast<unsigned int>(committedBytes);
     apStats->iMemAllocatedToBlocks = static_cast<int>(allocated + freeBytes);
     apStats->iNumBlocks = static_cast<int>(blocks);
@@ -1263,7 +1263,7 @@ void CompactingStore::Store::GetHeapStats(HeapStats* apStats, bool abFullBlockIn
     if (!abFullBlockInfo)
         return;
 
-    bool locked = _InterlockedCompareExchange(reinterpret_cast<long*>(&Lock.uiLock), 1, 0) == 0;
+    bool locked = _InterlockedCompareExchange(&Lock.uiLock, 1, 0) == 0;
     if (locked)
         _mm_mfence();
     else if (CurrentThread != GetCurrentThreadId())
@@ -1290,7 +1290,7 @@ void CompactingStore::Store::GetHeapStats(HeapStats* apStats, bool abFullBlockIn
         block += size;
     }
     _mm_mfence();
-    _InterlockedExchange(reinterpret_cast<long*>(&Lock.uiLock), 0);
+    _InterlockedExchange(&Lock.uiLock, 0);
 }
 }   // namespace ns_CompactingStore_Store_GetHeapStats
 
@@ -2134,7 +2134,7 @@ namespace CompactingStore
                         unsigned int uiRemaining = uiFreeSize - (static_cast<unsigned int>(uiHeader) & BLOCK_SIZE_MASK);
                         if (uiRemaining <= uiFreeSize && (uiRemaining == 0 || uiRemaining >= sizeof(FreeBlock)) &&
                             static_cast<unsigned int>(_InterlockedCompareExchange(
-                                reinterpret_cast<long*>(const_cast<unsigned int*>(&pOwner->uiAccessFlags)),
+                                (&pOwner->uiAccessFlags),
                                 static_cast<long>(uiAccess | ACCESS_LOCKED), static_cast<long>(uiAccess))) == uiAccess)
                         {
                             void* pDest = pMoved + 1;
@@ -2504,8 +2504,8 @@ void CompactingStore::Store::ValidateBlocks() const
         if (size & 1) {
             uint64_t owner;
             uint64_t base;
-            valid = (uint8_t*)current >= store->pAllocBase
-                 && (uint8_t*)current <= store->pAllocEnd
+            valid = current >= store->pAllocBase
+                 && current <= store->pAllocEnd
                  && ((owner = (uint64_t)current->prev, base = (uint64_t)store->pStoreBlockMin),
                      (((uint8_t)(owner - base)) & 0xf) == 0)
                  && owner >= base
@@ -2514,8 +2514,8 @@ void CompactingStore::Store::ValidateBlocks() const
                  && (uint8_t*)current + (size & alignMask) <= store->pAllocEnd;
         }
         else {
-            valid = (uint8_t*)current >= store->pAllocBase
-                 && (uint8_t*)current <= store->pAllocEnd
+            valid = current >= store->pAllocBase
+                 && current <= store->pAllocEnd
                  && (size & 3) == 0
                  && size >= 0x18
                  && size <= store->uiFree

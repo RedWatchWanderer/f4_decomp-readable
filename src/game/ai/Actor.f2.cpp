@@ -767,12 +767,12 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
             }
             *(uint64_t *)(self + 0x330) = 0;
         }
-        ((TESObjectREFR *)((uint8_t *)self))->TESObjectREFR::SetParentCell((TESObjectCELL *)(a1));
+        ((TESObjectREFR *)(self))->TESObjectREFR::SetParentCell((TESObjectCELL *)(a1));
         if (a1 != (uint8_t *)0x0) {
             if (!((*(uint8_t **)(self + 0x300) == (uint8_t *)0x0) || (v3 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCharController())), v3 == (uint8_t *)0x0))) {
-                v5 = ((TESObjectREFR *)((uint8_t *)self))->GetRelevantWaterHeight();
+                v5 = ((TESObjectREFR *)(self))->GetRelevantWaterHeight();
                 *(float *)(v3 + 800) = fBS2HkScaleSC_Actor * v5;
-                if (((bit_7(*(uint32_t *)(*(int64_t *)(self + 0x418) + 0x1a0))) && (v2 = ((uint32_t)(((hknpCharacterContext *)((uint8_t *)(v3 + 0x2a0)))->getState())), v2 == 5)) && ((v5 = ((TESObjectREFR *)((uint8_t *)self))->GetRelevantWaterHeight(), v5 == -3.402823466e+38f && (*(int64_t *)(self + 0xf0) != 0)))) {
+                if (((bit_7(*(uint32_t *)(*(int64_t *)(self + 0x418) + 0x1a0))) && (v2 = ((uint32_t)(((hknpCharacterContext *)((uint8_t *)(v3 + 0x2a0)))->getState())), v2 == 5)) && ((v5 = ((TESObjectREFR *)(self))->GetRelevantWaterHeight(), v5 == -3.402823466e+38f && (*(int64_t *)(self + 0xf0) != 0)))) {
                     if (*(uint8_t **)(self + 0xb8) != (uint8_t *)0x0) {
                         TESObjectCELL_GetWaterHeight(*(uint8_t **)(self + 0xb8),(uint8_t *)(self + 0xd0), (float *)(*(int64_t *)(self + 0xf0) + 0x18), (uint8_t *)0x0);
                     }
@@ -783,7 +783,7 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
                 }
             }
             else {
-                if (((!(*(int64_t *)(self + 0xf0) != 0 ? (bool)(*(uint8_t *)(*(int64_t *)(self + 0xf0) + 0x20) & 1) : false)) && (v4 = (*(int64_t (**)(uint8_t *))(*(int64_t *)self + 0x460))(self), v4 != 0)) && ((((this_00 == (uint8_t *)0x0 || (1 < (uint8_t)((char)this_00[0x44] - 7U))) && ((uint8_t)((char)a1[0x44] - 7U) <= 1)) && (v1 = Workshop::IsMovingItem(*(TESObjectREFR *)((uint8_t *)self)), !v1)))) {
+                if (((!(*(int64_t *)(self + 0xf0) != 0 ? (bool)(*(uint8_t *)(*(int64_t *)(self + 0xf0) + 0x20) & 1) : false)) && (v4 = (*(int64_t (**)(uint8_t *))(*(int64_t *)self + 0x460))(self), v4 != 0)) && ((((this_00 == (uint8_t *)0x0 || (1 < (uint8_t)((char)this_00[0x44] - 7U))) && ((uint8_t)((char)a1[0x44] - 7U) <= 1)) && (v1 = Workshop::IsMovingItem(*(TESObjectREFR *)(self)), !v1)))) {
                     (*(void (**)(uint8_t *))(*(int64_t *)self + 0x428))(self);
                 }
             }
@@ -2028,7 +2028,7 @@ struct ResponseKey
 
 struct Process
 {
-    Process* QChild() const { return *(Process* const*)((const char*)this + 0x58); }
+    Process* QChild() const { return *(Process* const*)(this + 0x58); }
 };
 
 extern "C" float Actor_GetHeight(void*);
@@ -2048,12 +2048,12 @@ float Actor_GetSneakHeight(__int64 self, bool abEyeLevel)
         Process* child = proc ? proc->QChild() : NULL;
         if (child != 0)
         {
-            uint32_t flags = *(uint32_t*)((uint8_t*)child + 0x2c);
+            uint32_t flags = *(uint32_t*)(child + 0x2c);
             uint32_t shifted = flags >> 9;
             uint8_t inv = (uint8_t)(~(uint8_t)shifted);
             if ((uint8_t)(inv & 1) == 0)
             {
-                eye = *(float*)((uint8_t*)child + 0x14);
+                eye = *(float*)(child + 0x14);
                 goto haveEye;
             }
         }
@@ -2560,7 +2560,7 @@ void Actor::GetStanceHeights(Unknown_Heights& arHeightArray) const
 // @f4 0x140d86da0
 namespace ns_Actor_GetStanceEyeLevel {
 struct Process {
-    Process* QInner() const { return *(Process* const*)((const char*)this + 0x58); }
+    Process* QInner() const { return *(Process* const*)(this + 0x58); }
 };
 
 float Actor_GetHeight(__int64);
@@ -5512,7 +5512,7 @@ void Actor::DoTriggerPain(bool apArg2, bool apArg3)
                     }
                 }
                 AIProcess_SetVoiceTimer(m300, m474 + fPainDelay_uValue_str, fPainDelay_uValue_str);
-                if ((void*)this == (void*)TESObjectREFR_pPlayerRefr)
+                if (this == TESObjectREFR_pPlayerRefr)
                 {
                     if (apArg3 != 0 && BSTSingletonSDMBase_pinstanceS_VATS->m40 == 0)
                     {

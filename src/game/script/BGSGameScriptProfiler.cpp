@@ -337,7 +337,7 @@ void Profiler::UnregisterStackForProfile(unsigned int auiStackID)
                     if (node2->id == auiStackID)
                     {
                         BSLogEntry* nextNode = node2->next;
-                        if (nextNode == (BSLogEntry*)pListEnd)
+                        if (nextNode == pListEnd)
                         {
                             if (prev)
                                 prev->next = (BSLogEntry*)pListEnd;
@@ -354,7 +354,7 @@ void Profiler::UnregisterStackForProfile(unsigned int auiStackID)
                     }
                     prev = node2;
                     node2 = node2->next;
-                } while (node2 != (BSLogEntry*)pListEnd);
+                } while (node2 != pListEnd);
             }
         }
     }

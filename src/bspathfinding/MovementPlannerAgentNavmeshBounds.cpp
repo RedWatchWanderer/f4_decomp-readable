@@ -2123,7 +2123,7 @@ extern "C" void VelocityObstacle_ObstaclePolygon_dtor(void* p);
 class SmallAlloc {
 public:
     void* GetData() {
-        return local ? static_cast<void*>(localBuf) : heapData;
+        return local ? localBuf : heapData;
     }
     uint32_t GetCapacity() const {
         return capacity;

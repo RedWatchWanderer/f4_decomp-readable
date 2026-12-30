@@ -95,7 +95,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
         if (!((float)(afValue) == v1004)) {
             if ((__int64)*(__int64*)((char*)((__int64)(self)) + 760) == (__int64)0) {
                 if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                    MemoryManager_UpdateInitState((void*)MemoryManager_Instance_cbuffer, (void*)MemoryManager_Instance_uiinitFence);
+                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                 }
                 v1022 = (unsigned int)((unsigned int)0);
                 v1023 = (__int64)((__int64)MemoryManager_Instance_cbuffer);

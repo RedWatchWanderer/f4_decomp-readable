@@ -2268,7 +2268,7 @@ extern "C" uint8_t BSCompanionAutodiscover_IS_BUSY_KEY;
 
 extern "C" void atexit_BSDelayEffect_XAPOCache()
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(&BSCompanionAutodiscover_IS_BUSY_KEY);
+    uint8_t* p = &BSCompanionAutodiscover_IS_BUSY_KEY;
     int count = 7;
     do {
         p -= 0x9650;
@@ -2309,7 +2309,7 @@ void atexit_BSOverdrive_XAPOCache()
     do {
         --object;
         object->vtable = vtable;
-        CXAPOBase_dtor((void*)object);
+        CXAPOBase_dtor(object);
         --count;
     } while (count >= 0);
 }

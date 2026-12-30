@@ -4755,7 +4755,7 @@ namespace hks {
 class GenericChunkHeader;
 struct GarbageCollector {
     void writeBarrier(const GenericChunkHeader* chunk, const HksObject* obj);
-    int state() const { return *(const int*)((const char*)this + 0x60); }
+    int state() const { return *(const int*)(this + 0x60); }
 };
 }
 using hks::GarbageCollector;
@@ -7305,24 +7305,24 @@ void hkbInternal_hks_StringTable_shutdown(__int64 obj, __int64 obj2)
     __int64 value2;
     __int64 ptr;
     __int64 value3;
-    unsigned int value = (unsigned int)*(int*)((char*)obj + 0xc) + 1;
+    unsigned int value = (unsigned int)*(int*)(obj + 0xc) + 1;
     if (value != 0) {
         cursor = 0;
         count = value;
         value2 = -9223372036854775807 - 1;
         do {
-            ptr = *(__int64*)((char*)cursor + *(__int64*)obj);
+            ptr = *(__int64*)(cursor + *(__int64*)obj);
             if (ptr != 0) {
-                value3 = *(__int64*)((char*)ptr + 8);
+                value3 = *(__int64*)(ptr + 8);
                 if ((value2 & value3) == 0) {
-                    hkbInternal_hks_MemoryManager_release(*(__int64*)((char*)obj2 + 0x10), ptr, (value3 & 4611686018427387903) + 27, 28);
+                    hkbInternal_hks_MemoryManager_release(*(__int64*)(obj2 + 0x10), ptr, (value3 & 4611686018427387903) + 27, 28);
                 }
             }
             cursor += 8;
             --count;
         } while (count != 0);
     }
-    hkbInternal_hks_MemoryManager_release(*(__int64*)((char*)obj2 + 0x10), *(__int64*)obj, (__int64)((unsigned int)*(int*)((char*)obj + 0xc) + 1) << 3, 29);
+    hkbInternal_hks_MemoryManager_release(*(__int64*)(obj2 + 0x10), *(__int64*)obj, (__int64)((unsigned int)*(int*)(obj + 0xc) + 1) << 3, 29);
 }
 }   // namespace ns_hkbInternal_hks_StringTable_shutdown
 
@@ -9146,7 +9146,7 @@ bool hkbInternal_hks_CallStack_isLua(CallStack* container, void* item, uint32_t 
 
 bool CallStack::containsAnyLua(void* item)
 {
-    int64_t count = ((char*)end - (char*)begin) / 24;
+    int64_t count = ((char*)end - begin) / 24;
     int index = (int)count;
     if (index >= 0)
     {
@@ -11647,11 +11647,11 @@ void GarbageCollector::markStateStacks(unsigned __int64 apArg2)
             {
                 if (cur->m48 != 0)
                 {
-                    __int64 count = ((Slot*)((uint8_t*)cur->m58 + 0x50) - (Slot*)cur->m48) - 1;
+                    __int64 count = ((Slot*)((uint8_t*)cur->m58 + 0x50) - cur->m48) - 1;
                     memset(cur->m48, 0, count * sizeof(Slot));
                 }
                 void* value5 = cur->m60;
-                if ((void*)cur->m60 < (void*)(*(void**)&cur->m48))
+                if (cur->m60 < (void*)(*(void**)&cur->m48))
                 {
                     void* value3 = cur->m60;
                     void* cur2 = value3;
@@ -17204,14 +17204,14 @@ void hkbInternal_hks_StructUtil_throwTypeError_lua_State(__int64 state, __int64 
       __int64 proto = 0;
       if (slotType == 12)
       {
-          __int64 holder = *(__int64*)((char*)object + 8);
-          proto2 = *(__int64*)((char*)holder + 0x18);
+          __int64 holder = *(__int64*)(object + 8);
+          proto2 = *(__int64*)(holder + 0x18);
       }
       else
       {
           proto2 = proto;
       }
-      auto t1 = (char*)slot;
+      auto t1 = slot;
       uint8_t valueType = *(uint8_t*)(t1 + 0xa);
       Help_2(valueType, slot, (proto), state, slotType, proto2, fmt, args);
     }

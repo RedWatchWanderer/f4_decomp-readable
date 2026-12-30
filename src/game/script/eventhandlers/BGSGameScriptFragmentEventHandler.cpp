@@ -4602,7 +4602,7 @@ void std_Func_class_dtor_BSTSmartPointer_Object(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -6477,7 +6477,7 @@ void* std_Func_impl_Copy_SingleObjectRefrHandleArgument(void* src, void* mem)
     }
     if (mem != nullptr)
     {
-        ((void**)mem)[0] = (void*)std_Func_impl_vftable_SingleObjectRefrHandleArgument;
+        ((void**)mem)[0] = std_Func_impl_vftable_SingleObjectRefrHandleArgument;
         GameScript_SingleObjectRefrHandleArgument_ctor_BGSGameScriptArgumentHelpers((uint8_t*)mem + 8, (uint8_t*)src + 8);
     }
     return mem;
@@ -8867,7 +8867,7 @@ void std_Func_class_Tidy_BSTSmartPointer_Object(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }

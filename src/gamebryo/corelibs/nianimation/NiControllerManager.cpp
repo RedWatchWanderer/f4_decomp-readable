@@ -231,7 +231,7 @@ void NiControllerManager::CopyMembers(Object2* apArg2, void* apArg3)
     if (m_spObjectPalette_m_pObject != 0)
     {
         Object5* result6 = m_spObjectPalette_m_pObject->CreateClone(apArg3);
-        if ((void*)apArg2->mc0 != (void*)result6)
+        if (apArg2->mc0 != (void*)result6)
         {
             Object6* value12 = apArg2->mc0;
             if (result6 != 0)
@@ -677,7 +677,7 @@ void NiControllerManager::RemoveSequence(const BSFixedString& apArg1, Arg2* apAr
 	NiControllerManager_RemoveSequence_NiPointer(this, hv0, apArg2);
 	return;
 	}
-	NiControllerSequence* v0 = (NiControllerSequence*)apArg2->p0;
+	NiControllerSequence* v0 = apArg2->p0;
 	if (v0)
 	{
 	apArg2->p0 = 0;
@@ -4730,7 +4730,7 @@ void NiTSet_Add(Object* apArg1, Object3* apArg2)
     Object2* value4 = (Object2*)((int8_t*)apArg1->m0 + ((unsigned __int64)(unsigned int)apArg1->mc) * 8);
     auto t1 = apArg1->mc;
     apArg1->mc = t1 + 1;
-    if ((void*)value4->m0 != (void*)apArg2->m0)
+    if ((void*)value4->m0 != apArg2->m0)
     {
         Object5* value8;
         void* value7 = (&apArg2->m0)[0];

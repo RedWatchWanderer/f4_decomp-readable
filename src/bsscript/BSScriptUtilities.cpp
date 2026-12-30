@@ -3586,7 +3586,7 @@ uint8_t BSScript_Internal_NativeFunctionStub_CanBeCalledFromTasklets(NativeFunct
 
 void BSScript_Internal_NativeFunctionStub_SetCallableFromTasklets(void* self, char value)
 {
-    *reinterpret_cast<char*>(static_cast<char*>(self) + 0x41) = value;
+    *(static_cast<char*>(self) + 0x41) = value;
 }
 
 // @f4 0x142710580
@@ -4154,8 +4154,8 @@ void BSScriptUtilities_lambda_c03fb01d_operator_call(uint64_t *self,uint8_t *ars
     char *v4;
     char s408 [1024];
 
-    v1 = ((char *)(((BSFixedString *)((uint8_t *)self[3]))->QString()));
-    w_v2.v = ((char *)(((BSFixedString *)((uint8_t *)self[2]))->QString()));
+    v1 = ((char *)(((BSFixedString *)(self[3]))->QString()));
+    w_v2.v = ((char *)(((BSFixedString *)(self[2]))->QString()));
     v3 = ((char *)(((BSFixedString *)((uint8_t *)*self))->QString()));
     v4 = "script";
     BSsprintf(s408, 0x400, (char const *)("Variable %s on %s %s has an invalid type %s loaded from save. This variable will be skipped."), v3, (*(char *)self[1] != '\0' ? "struct" : v4), w_v2.v, v1);
@@ -4244,7 +4244,7 @@ void BSScriptUtilities_lambda_35d81f77_operator_call(uint64_t *self,uint8_t *ars
     char s408 [1024];
 
     v1 = ((char *)(((BSFixedString *)(self[3]))->QString()));
-    w_v2.v = ((char *)(((BSFixedString *)((uint8_t *)self[2]))->QString()));
+    w_v2.v = ((char *)(((BSFixedString *)(self[2]))->QString()));
     v3 = ((char *)(((BSFixedString *)((uint8_t *)*self))->QString()));
     v4 = "script";
     BSsprintf(s408, 0x400, (char const *)("Variable %s on %s %s has an invalid type %s loaded from save. This variable will be skipped."), v3, (*(char *)self[1] != '\0' ? "struct" : v4), w_v2.v, v1);
@@ -7652,11 +7652,11 @@ void std_unique_ptr_dtor_BSTScrapHashMap(void* param) {
     void* rbx = *reinterpret_cast<void**>(param);
 
     if (rbx != nullptr) {
-        void* sub_ptr = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rbx) + 8);
+        void* sub_ptr = (reinterpret_cast<uint8_t*>(rbx) + 8);
         BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(sub_ptr);
 
         void* param1 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) - 8);
-        void* param2 = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rbx) - 8);
+        void* param2 = (reinterpret_cast<uint8_t*>(rbx) - 8);
         ScrapHeap_Deallocate(param1, param2);
     }
 }
@@ -8119,7 +8119,7 @@ extern "C" void ScrapHeap_Deallocate(void* self, void* ptr);
 
 extern "C" void* BSTScrapHashMap_scalar_deleting_dtor_Internal(void* self, uint32_t flags)
 {
-    BSTScatterTableBase_KillTable_ReadableTypeTable(reinterpret_cast<uint8_t*>(self) + 8, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_ReadableTypeTable), 1);
+    BSTScatterTableBase_KillTable_ReadableTypeTable(reinterpret_cast<uint8_t*>(self) + 8, &BSTScatterTableKernel_NoOpFunctor_ReadableTypeTable, 1);
     if ((flags & 1) != 0 && self != nullptr) {
         ScrapHeap_Deallocate(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) - 8), reinterpret_cast<uint8_t*>(self) - 8);
     }
@@ -8990,7 +8990,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSScript_StructTypeInfo_BSTScatterTableSc
 // @f4 0x1427170d0
 namespace ns_BSTObjectArena_PageEnd_BSScript {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSScript(Obj* self) { return (Obj*)((char*)self + 0x1010); }
+Obj* BSTObjectArena_PageEnd_BSScript(Obj* self) { return (Obj*)(self + 0x1010); }
 }   // namespace ns_BSTObjectArena_PageEnd_BSScript
 
 // @f4 0x1427170e0
@@ -9929,11 +9929,11 @@ void std_unique_ptr_Delete_BSTScrapHashMap(void* param) {
     void* rbx = *reinterpret_cast<void**>(param);
 
     if (rbx != nullptr) {
-        void* sub_ptr = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rbx) + 8);
+        void* sub_ptr = (reinterpret_cast<uint8_t*>(rbx) + 8);
         BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(sub_ptr);
 
         void* param1 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) - 8);
-        void* param2 = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rbx) - 8);
+        void* param2 = (reinterpret_cast<uint8_t*>(rbx) - 8);
         ScrapHeap_Deallocate(param1, param2);
     }
 }

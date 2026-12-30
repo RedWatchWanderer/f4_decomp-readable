@@ -480,7 +480,7 @@ public:
     {
         int numBytes = (numBytesIn + 15) & ~15;
         if (numBytesIn <= m_slabSize &&
-            static_cast<char*>(p) + numBytes == static_cast<char*>(m_cur) &&
+            static_cast<char*>(p) + numBytes == m_cur &&
             m_firstNonLifoEnd != p) {
             m_cur = p;
         } else {
@@ -956,7 +956,7 @@ public:
     {
         int numBytes = (numBytesIn + 15) & ~15;
         if (numBytesIn <= m_slabSize &&
-            static_cast<char*>(p) + numBytes == static_cast<char*>(m_cur) &&
+            static_cast<char*>(p) + numBytes == m_cur &&
             m_firstNonLifoEnd != p) {
             m_cur = p;
         } else {
@@ -2484,7 +2484,7 @@ public:
     {
         int numBytes = (numBytesIn + 15) & ~15;
         if (numBytesIn <= m_slabSize &&
-            static_cast<char*>(p) + numBytes == static_cast<char*>(m_cur) &&
+            static_cast<char*>(p) + numBytes == m_cur &&
             m_firstNonLifoEnd != p) {
             m_cur = p;
         } else {
@@ -2708,7 +2708,7 @@ public:
     {
         int numBytes = (numBytesIn + 15) & ~15;
         if (numBytesIn <= m_slabSize &&
-            static_cast<char*>(p) + numBytes == static_cast<char*>(m_cur) &&
+            static_cast<char*>(p) + numBytes == m_cur &&
             m_firstNonLifoEnd != p) {
             m_cur = p;
         } else {

@@ -383,7 +383,7 @@ class hkbWorldCinfo
     }
     __forceinline const hkBool &useDefaultSceneModifiers() const
     {
-        return *reinterpret_cast<const hkBool *>(reinterpret_cast<const char *>(this) + 40);
+        return *(reinterpret_cast<const char *>(this) + 40);
     }
     __forceinline const hkBool &enableMultithreadedUpdate() const
     {

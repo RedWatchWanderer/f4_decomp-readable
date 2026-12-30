@@ -1855,7 +1855,7 @@ static inline const void* PointsOrNull(const PathSource* source)
 
 static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)((Reference*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)(reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
@@ -6151,7 +6151,7 @@ void CombatNavmeshSearchTunnel_dtor_CombatPathingGoalPolicyFindTargetLocation(Ow
     CombatTargetLocationSearch* obj = owner->ptr;
     if (obj && _InterlockedDecrement(&obj->m_uiRefCount) == 0)
         obj->destroy();
-    CombatNavmeshSearch_dtor((Owner*)((LocalOwner*)owner));
+    CombatNavmeshSearch_dtor((Owner*)(owner));
 }
 }   // namespace ns_CombatNavmeshSearchTunnel_dtor_CombatPathingGoalPolicyFindTargetLocation
 
@@ -9494,7 +9494,7 @@ uint32_t CombatTargetArcArray::Add(CombatTargetArc&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
-    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(static_cast<CombatTargetArc&&>(item));
+    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(item);
     return index;
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap
@@ -10093,7 +10093,7 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocatio
     apArg2->m180 = apArg1->m180;
     apArg2->m184 = apArg1->m184;
     (&apArg2->m188)[0] = apArg1->m188;
-    if ((void*)apArg2->m190 != (void*)apArg1->m190)
+    if ((void*)apArg2->m190 != apArg1->m190)
     {
         void* value4 = apArg1->m190;
         Object4* value5 = apArg2->m190;
@@ -13045,7 +13045,7 @@ namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTarge
 struct Obj {
     char m_pad[1];
 };
-Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Obj* self) { return self ? (Obj*)((char*)self + 0x200) : 0; }
+Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Obj* self) { return self ? (Obj*)(self + 0x200) : 0; }
 }   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
 // @f4 0x1410a0dc0
@@ -13053,7 +13053,7 @@ namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTarge
 struct Obj {
     char m_pad[1];
 };
-Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(Obj* self) { return self ? (Obj*)((char*)self + 0x200) : 0; }
+Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(Obj* self) { return self ? (Obj*)(self + 0x200) : 0; }
 }   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
 // @f4 0x1410a0dd0

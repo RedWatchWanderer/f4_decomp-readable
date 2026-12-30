@@ -471,9 +471,9 @@ void* TESHitEvent::GetMaterial()
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        if (Material == (void*)BSFixedString_QEmptyString_empty)
+        if (Material == BSFixedString_QEmptyString_empty)
         {
-            BGSMaterialType* result3 = (BGSMaterialType*)BGSMaterialType_GetMaterialFromID(HitData_uiMaterial);
+            BGSMaterialType* result3 = BGSMaterialType_GetMaterialFromID(HitData_uiMaterial);
             if (result3 != 0)
             {
                 BSFixedString_operator_assign(&Material, &result3->m60);
@@ -3019,7 +3019,7 @@ public:
     void Attach(TESObjectREFR* a_object) throw()
     {
         if (a_object) {
-            _InterlockedIncrement(&static_cast<HandleRefCounted*>(a_object)->refCountAndFlags);
+            _InterlockedIncrement(&a_object->refCountAndFlags);
         }
         object = a_object;
     }
@@ -4747,7 +4747,7 @@ public:
     void Attach(TESObjectREFR* a_object) throw()
     {
         if (a_object) {
-            _InterlockedIncrement(&static_cast<HandleRefCounted*>(a_object)->refCountAndFlags);
+            _InterlockedIncrement(&a_object->refCountAndFlags);
         }
         object = a_object;
     }

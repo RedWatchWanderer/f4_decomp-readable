@@ -6886,9 +6886,9 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
     __int64 index2;
     __int64 cursor;
     __int64 value9;
-    ptr = *(__int64*)((char*)obj + 0x10);
-    ptr2 = *(__int64*)((char*)ptr + 0x10);
-    value2 = *(__int64*)((char*)ptr2 + 0x10);
+    ptr = *(__int64*)(obj + 0x10);
+    ptr2 = *(__int64*)(ptr + 0x10);
+    value2 = *(__int64*)(ptr2 + 0x10);
     if (value != 0) {
         ptr = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(value2 + 120, value, 0, ptr2);
         value3 = ptr;
@@ -6903,14 +6903,14 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
     }
     value3 = 0;
     done:
-    ptr3 = *(__int64*)((char*)obj + 0x10);
+    ptr3 = *(__int64*)(obj + 0x10);
     if (ptr3 != 0) {
         do {
-            value8 = *(int*)((char*)ptr3 + 0x48);
+            value8 = *(int*)(ptr3 + 0x48);
             index = 0;
             index2 = 0;
             if (value8 > 0) {
-                cursor = *(__int64*)((char*)ptr3 + 0x40);
+                cursor = *(__int64*)(ptr3 + 0x40);
                 do {
                     if (*(__int64*)cursor == value3) goto done2;
                     ++index2;
@@ -6918,17 +6918,17 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
                     cursor += 32;
                 } while (index2 < value8);
             }
-            ptr3 = *(__int64*)((char*)ptr3 + 0x28);
+            ptr3 = *(__int64*)(ptr3 + 0x28);
         } while (ptr3 != 0);
     }
     again:
     *(__int64*)obj2 = 0;
-    *(__int64*)((char*)obj2 + 8) = 0;
+    *(__int64*)(obj2 + 8) = 0;
     return obj2;
     done2:
-    value9 = ((__int64)(int)index << 5) + *(__int64*)((char*)ptr3 + 0x40);
+    value9 = ((__int64)(int)index << 5) + *(__int64*)(ptr3 + 0x40);
     if (value9 == 0) goto again;
-    *(__int64*)((char*)obj2 + 8) = value9;
+    *(__int64*)(obj2 + 8) = value9;
     *(__int64*)obj2 = obj;
     return obj2;
 }

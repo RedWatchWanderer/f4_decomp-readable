@@ -2436,7 +2436,7 @@ const char* hkStorageStringMap_insert_hkbProjectAssetManager(StorageStringMap* s
     Dummy* it = self->findKey(key);
     if (!self->isValid(it))
     {
-        key = hkString::strDup(key, *(hkMemoryAllocator*)reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc));
+        key = hkString::strDup(key, *(hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc);
         self->insert(key, val);
     }
     else

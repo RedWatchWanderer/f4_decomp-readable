@@ -526,7 +526,7 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* a
         if (result6->m50 != 0)
         {
             result7 = hkStringPtr_ctor(&tmp);
-            value12 = apArg2->m_rootBehavior ? apArg2->m_rootBehavior : (hkbBehaviorGraph*)apArg2->m_character->m_behaviorGraph;
+            value12 = apArg2->m_rootBehavior ? apArg2->m_rootBehavior : apArg2->m_character->m_behaviorGraph;
             if (value12->m_checkNodeValidity != 0)
             {
                 result8 = result6->vf13(apArg2->m_character, &tmp);
@@ -694,7 +694,7 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, Obj
             value5 = apArg3->m_rootBehavior;
             if (apArg3->m_rootBehavior == 0)
             {
-                value5 = (hkbBehaviorGraph*)apArg3->m_character->m_behaviorGraph_m_pntr;
+                value5 = apArg3->m_character->m_behaviorGraph_m_pntr;
             }
             if (value5->m_checkNodeValidity != 0)
             {

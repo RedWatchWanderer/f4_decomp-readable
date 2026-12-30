@@ -996,7 +996,7 @@ public:
 	{
 		ActorHandle h(QAttackerHandle());
 		Actor* pAttacker = QCachedAttacker();
-		return ActorPtrOrHandle<Actor>(pAttacker, pAttacker ? BSUntypedPointerHandle_21_5_hNull : static_cast<const BSUntypedPointerHandle21_5&>(h));
+		return ActorPtrOrHandle<Actor>(pAttacker, pAttacker ? BSUntypedPointerHandle_21_5_hNull : h);
 	}
 };
 

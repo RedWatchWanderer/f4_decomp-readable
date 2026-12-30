@@ -73,7 +73,7 @@ void NiBSplineInterpolator::CopyMembers(Object2* apArg2, void* apArg3)
     NiInterpolator_CopyMembers(this, apArg2, apArg3);
     apArg2->m1c = m_fEndTime;
     (&apArg2->m18)[0] = m_fStartTime;
-    if ((void*)apArg2->m20 != (void*)m_spData_m_pObject)
+    if (apArg2->m20 != (void*)m_spData_m_pObject)
     {
         void* value4 = m_spData_m_pObject;
         Object4* value5 = apArg2->m20;
@@ -98,7 +98,7 @@ void NiBSplineInterpolator::CopyMembers(Object2* apArg2, void* apArg3)
     if (m_spBasisData != 0)
     {
         Object5* result3 = (Object5*)(NiObject_CreateSharedClone(m_spBasisData, apArg3));
-        if ((void*)apArg2->m28 != (void*)result3)
+        if (apArg2->m28 != (void*)result3)
         {
             NiBSplineBasisData* value9 = apArg2->m28;
             if (result3 != 0)

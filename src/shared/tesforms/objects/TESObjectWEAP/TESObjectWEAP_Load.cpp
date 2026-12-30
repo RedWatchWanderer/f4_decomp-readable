@@ -501,7 +501,7 @@ bool TESObjectWEAP::Load(TESFile *apFile) {
       LoadPreviewTransform(apFile);
       break;
     case 'NOCI':
-      TESTexture::LoadTextureChunk(static_cast<TESIcon *>(this), apFile);
+      TESTexture::LoadTextureChunk(this, apFile);
       break;
     case 'PYTE': {
       unsigned int temp = 0;

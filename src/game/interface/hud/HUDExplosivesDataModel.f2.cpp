@@ -13,7 +13,7 @@ namespace ns_HUDExplosivesDataModel_lambda_e0dea8c4_operator_call {
 class BGSExplosion
 {
 public:
-    float GetRadius() const { return *(const float*)((const char*)this + 0x128); }
+    float GetRadius() const { return *(const float*)(this + 0x128); }
 };
 
 class BGSProjectile;
@@ -257,7 +257,7 @@ public:
 class BGSProjectile
 {
 public:
-    BGSExplosion* GetExplosion() const { return *(BGSExplosion* const*)((const char*)this + 0xe8); }
+    BGSExplosion* GetExplosion() const { return *(BGSExplosion* const*)(this + 0xe8); }
 };
 
 enum ExplosiveIndicatorType

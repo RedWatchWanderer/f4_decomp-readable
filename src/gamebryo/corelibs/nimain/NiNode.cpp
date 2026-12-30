@@ -1810,7 +1810,7 @@ struct NiBound
     }
 
     int32_t GetRadiusAsInt() const { return *reinterpret_cast<const int32_t*>(&m_fRadius); }
-    void SetRadiusAsInt(int32_t aiRadius) { *reinterpret_cast<int32_t*>(&m_fRadius) = aiRadius; }
+    void SetRadiusAsInt(int32_t aiRadius) { *&m_fRadius = aiRadius; }
     void Merge(const NiBound* apkBound);
 };
 

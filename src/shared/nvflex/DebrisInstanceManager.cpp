@@ -125,7 +125,7 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     } else {
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
     }
-    *(int*)((char*)obj + 8) = (unsigned int)(__int64)(unsigned int)0;
+    *(int*)(obj + 8) = (unsigned int)(__int64)(unsigned int)0;
     *(__int64*)obj = (__int64)NiRefObject_vftable;
     _InterlockedIncrement((long*)(__int64)NiRefObject_ms_uiObjects);
     *(__int64*)obj = (__int64)NVFlex_DebrisInstanceManager_vftable;
@@ -138,18 +138,18 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     } else {
         ptr = 0;
     }
-    *(__int64*)((char*)obj + 0x18) = ptr;
+    *(__int64*)(obj + 0x18) = ptr;
     if (ptr != 0) {
-        _InterlockedIncrement((long*)((char*)ptr + 8));
+        _InterlockedIncrement((long*)(ptr + 8));
     }
-    *(__int64*)((char*)obj + 0x2c) = 0;
-    *(int*)((char*)obj + 0x34) = (unsigned int)(__int64)(unsigned int)0;
-    *(__int64*)((char*)obj + 0x48) = 0;
-    *(__int64*)((char*)obj + 0x38) = (__int64)BSTScatterTableKernel_deadbeef_DebrisInstanceGroup;
-    __int64 ptr2 = *(__int64*)((char*)obj + 0x18);
-    *(__int64*)((char*)ptr2 + 0x108) |= (__int64)2048;
-    *(int*)((char*)ptr2 + 0xbc) = 1065353216;
-    ((VObject*)BSShaderManager_St)->Unk_41(10, *(__int64*)((char*)obj + 0x18));
+    *(__int64*)(obj + 0x2c) = 0;
+    *(int*)(obj + 0x34) = (unsigned int)(__int64)(unsigned int)0;
+    *(__int64*)(obj + 0x48) = 0;
+    *(__int64*)(obj + 0x38) = (__int64)BSTScatterTableKernel_deadbeef_DebrisInstanceGroup;
+    __int64 ptr2 = *(__int64*)(obj + 0x18);
+    *(__int64*)(ptr2 + 0x108) |= (__int64)2048;
+    *(int*)(ptr2 + 0xbc) = 1065353216;
+    ((VObject*)BSShaderManager_St)->Unk_41(10, *(__int64*)(obj + 0x18));
     return obj;
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_ctor

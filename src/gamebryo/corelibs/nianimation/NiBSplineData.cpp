@@ -246,7 +246,7 @@ extern "C" uint32_t NiBSplineData_InsertControlPoints(NiBSplineData* self, const
     void* old = self->m_pafControlPoints;
     self->m_uiControlPointCount = newCount;
     NiFree_NiMemoryDefines(old);
-    uint32_t result = static_cast<uint32_t>((rsi - static_cast<uint8_t*>(r14)) >> 2);
+    uint32_t result = static_cast<uint32_t>((rsi - r14) >> 2);
     self->m_pafControlPoints = r14;
     return result;
 }

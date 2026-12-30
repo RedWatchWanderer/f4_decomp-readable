@@ -8035,7 +8035,7 @@ char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNode* nod
         }
         index++;
     }
-    pResult->bytelen = (int)(pJson - (char*)pResult->pValue);
+    pResult->bytelen = (int)(pJson - pResult->pValue);
     return pJson;
 }
 }   // namespace ns_jReadCountArray
@@ -8697,7 +8697,7 @@ inline char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNo
         }
         ++i;
     }
-    pResult->bytelen = (int)(pJson - (char*)pResult->pValue);
+    pResult->bytelen = (int)(pJson - pResult->pValue);
     return pJson;
 }
 }   // namespace ns_jReadParam
@@ -11218,7 +11218,7 @@ void BSTScatterTableBase::KillTable(ClearAttachedScriptsFunctor& aFunctor, bool 
                 if ((&((EntryView*)entry)->occupied)[0] != nullPtr)
                 {
                     SharedArray array;
-                    int type = *(int*)((uint8_t*)entry - 8);
+                    int type = *(int*)(entry - 8);
                     (&array.type)[0] = type;
                     if (type == 1)
                     {
@@ -11235,7 +11235,7 @@ void BSTScatterTableBase::KillTable(ClearAttachedScriptsFunctor& aFunctor, bool 
                         ReleaseScript((&array.script)[0]);
                     auto t1 = (EntryView*)entry;
                     (&(t1)->occupied)[0] = nullPtr;
-                    if (*(int*)((uint8_t*)entry - 8) == 1)
+                    if (*(int*)(entry - 8) == 1)
                         ReleaseScript(*(BoundScript**)entry);
                 }
                 entry += 0x20;

@@ -405,7 +405,7 @@ bool TESAmmo::TESAmmo_Load(TESFile* file)
         case kMODL:
         case kMODT:
         case kMOSD:
-            TESModel_LoadModelChunk(static_cast<ModelComponent*>(this), file);
+            TESModel_LoadModelChunk(this, file);
             break;
         case kOBND:
             reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, file);
@@ -423,7 +423,7 @@ bool TESAmmo::TESAmmo_Load(TESFile* file)
             break;
         }
         case kFULL:
-            TESFullName_LoadFullNameChunk(static_cast<FullNameComponent*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case kOBTE:
         case kOBLT:
@@ -465,9 +465,9 @@ bool TESAmmo::TESAmmo_Load(TESFile* file)
             }
             break;
         case kDAMC: case kDSTD: case kDEST:
-            BGSDestructibleObjectForm_LoadChunk(static_cast<Destructible*>(this),file); break;
-        case kICON: TESTexture_LoadTextureChunk(static_cast<Icon*>(this),file); break;
-        case kMICO: BGSMessageIcon_LoadMessageIcon(static_cast<MessageIcon*>(this),file); break;
+            BGSDestructibleObjectForm_LoadChunk(this,file); break;
+        case kICON: TESTexture_LoadTextureChunk(this,file); break;
+        case kMICO: BGSMessageIcon_LoadMessageIcon(this,file); break;
         case kKSIZ: BGSKeywordForm_Load(keywordData,file); break;
         case kYNAM: { unsigned id=0; TESFile_GetChunkData_uint(file,&id,4); pickup=id; break; }
         case kZNAM: { unsigned id=0; TESFile_GetChunkData_uint(file,&id,4); drop=id; break; }
@@ -1805,7 +1805,7 @@ void* bhkNPCollisionObject_ctor(void*, int, void*);
 
 int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apArg2)
 {
-    if ((void*)apArg2->m20 == (void*)apArg1->m0->m0)
+    if (apArg2->m20 == apArg1->m0->m0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -1817,7 +1817,7 @@ int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apArg2)
             result2 = bhkNPCollisionObject_ctor(result2, apArg1->m8->m0, apArg1->m10->m0);
         }
         Object6* value10 = apArg2->m10;
-        if ((void*)apArg2->m10->m100 != (void*)result2)
+        if (apArg2->m10->m100 != result2)
         {
             Object6* value7 = apArg2->m10;
             Object8* value8 = apArg2->m10->m100;
@@ -1840,7 +1840,7 @@ int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apArg2)
             }
             value10 = value7;
         }
-        if (value10->m100 != 0 && (void*)value10->m100->m10 != (void*)value10)
+        if (value10->m100 != 0 && value10->m100->m10 != value10)
         {
             value10->m100->vf40(value10);
         }
@@ -2298,7 +2298,7 @@ void bhkUtilFunctions_SystemIndexData_dtor(TargetObject* self) {
         sub_obj->field_18 = 0;
     }
 
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
+    BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
 }
 
 // @f4 0x14030e330

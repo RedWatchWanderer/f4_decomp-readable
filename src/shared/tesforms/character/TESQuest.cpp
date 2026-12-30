@@ -5045,8 +5045,8 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
         if ((((void**)pAliasesA_pBuffer)[(unsigned int)result]) != 0 && apRef != 0)
         {
             sub = value18;
-            result2 = (Object3*)sub->vf3();
-            if ((void*)result2->m0 != BGSRefAlias_CollType)
+            result2 = sub->vf3();
+            if (result2->m0 != BGSRefAlias_CollType)
             {
                 result3 = BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(&tmp);
                 result4 = BSReadWriteLock_LockForWrite(&md0);
@@ -5937,7 +5937,7 @@ struct LocMap
     __forceinline LocPair* Find(uint32_t key) const
     {
         LocEntry* e = FindEntry(key);
-        return e ? static_cast<LocPair*>(e) : 0;
+        return e ? e : 0;
     }
 };
 
@@ -5982,7 +5982,7 @@ extern "C" uint32_t TESQuest_GetFormIDAliasID(TESQuest* self, uint32_t id)
     uint32_t result = 0xFFFFFFFFU;
     void* obj = TESForm_GetFormByNumericID(id);
     if (obj != nullptr) {
-        uint8_t b = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x1a);
+        uint8_t b = *(reinterpret_cast<uint8_t*>(obj) + 0x1a);
         b -= 0x40;
         if (b <= 1) {
             uint64_t local58;
@@ -8899,7 +8899,7 @@ struct E0600Element {
 
     ~E0600Element()
     {
-        void* storage = (capacityFlags & 0x80000000) ? static_cast<void*>(&data) : data;
+        void* storage = (capacityFlags & 0x80000000) ? &data : data;
         if (storage) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
             size = 0;
@@ -12960,7 +12960,7 @@ int32_t Find_TESTopic_BSTArrayHeapAllocator_TESTopic(PointerArray* array, void* 
 uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start) {
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < fields[4] && result == UINT32_MAX; ++i) {
-        const uint32_t* data = (fields[0] & 0x80000000u) ? reinterpret_cast<const uint32_t*>(fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
+        const uint32_t* data = (fields[0] & 0x80000000u) ? (fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
         if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
             result = i;
         }
@@ -14660,7 +14660,7 @@ int BSTArray_ForEach_lambda_efb4f767(Object* apArg1, Object4* apArg2)
         value4 = (uint8_t*)value3 + ((unsigned __int64)(unsigned int)apArg1->m10) * 4;
     }
     Object2* value15 = (Object2*)value2;
-    if ((void*)value2 != (void*)value4)
+    if (value2 != value4)
     {
         Object2* cur = (Object2*)value2;
         void* value14;
@@ -14683,7 +14683,7 @@ int BSTArray_ForEach_lambda_efb4f767(Object* apArg1, Object4* apArg2)
                 value14 = value9;
             }
             cur = (Object2*)((uint8_t*)cur + 0x4);
-        } while (((void*)(cur)) != (void*)value4);
+        } while (((void*)(cur)) != value4);
         value15 = cur;
     }
     return 1;
@@ -18649,7 +18649,7 @@ int BGSLocation::ForEachSpecialRef(FindUnloadedSpecialRefsForRefTypeVisitor* apA
         {
             auto t2 = (uint8_t*)SpecialRefsA_pBuffer;
             sub = (Object3*)(t2 + cur2);
-            if ((void*)sub->m0 == (void*)apArg1->pRefType)
+            if (sub->m0 == apArg1->pRefType)
             {
                 if ((TESQuest_CanRefBeAlias_SpecialRefData(sub, apArg1->bAllowDead, apArg1->bAllowDisabled, apArg1->bAllowReserved, apArg1->bAllowDestroyed)) != 0)
                 {

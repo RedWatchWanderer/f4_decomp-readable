@@ -127313,6 +127313,7 @@
 ],
 "symbols":{
 "??0BSFixedString@@QEAA@$$QEAV0@@Z":"0x141b41e40",
+"??0BSFixedString@@QEAA@AEBV0@@Z":"0x141b41e40",
 "??0BSFixedString@@QEAA@PEBD@Z":"0x141b41d40",
 "??0ID@BSResource@ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest_char@@QEAA@PEBD@Z":"0x141b6f0e0",
 "??0NameContext@BSModelDB@ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest_char@@QEAA@PEBD@Z":"0x141c8d6b0",
@@ -224592,6 +224593,7 @@
 "??1Entry@Umbra_DepthBuffer_CachedBlockRow_dtor@ns_Umbra_DepthBuffer_ctor@@QEAA@XZ":"0x1428fea10",
 "??1WriteBack_Umbra_DepthBuffer_CachedBlockRow_dtor@ns_Umbra_DepthBuffer_dtor@@QEAA@XZ":"0x1428fea10",
 "??4RenderStateBlock@ns_Umbra_VisibilityResult_ctor@@QEAAAEAU01@AEBU01@@Z":"0x1428a9580",
+"??4Transformer@Umbra@ns_Umbra_VisibilityResult_ctor@@QEAAAEAU012@AEBU012@@Z":"0x1428a9580",
 "??_L@YAXPEAX_KHP6AX0@Z2@Z":"0x142937244",
 "??_M@YAXPEAX_KHP6AX0@Z@Z":"0x1429372a8",
 "?Umbra_UserList_int_getSize@ns_Umbra_VisibilityResult_ctor@@YAHPEAUExcludedIndices@Umbra@1@_N@Z":"0x1428aec60",

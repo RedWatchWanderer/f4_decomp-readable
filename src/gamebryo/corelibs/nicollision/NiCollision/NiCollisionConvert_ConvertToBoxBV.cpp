@@ -54,7 +54,7 @@ public:
     // on its own.
     NiBox() : m_kCenter(NiPoint3_ZERO)
     {
-        memset((void*)m_akAxis, 0, sizeof(m_akAxis));
+        memset(m_akAxis, 0, sizeof(m_akAxis));
         memset((void*)m_afExtent, 0, sizeof(m_afExtent));
     }
 

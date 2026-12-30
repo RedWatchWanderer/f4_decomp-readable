@@ -231,7 +231,7 @@ void NiCamera_LinkObject(NiCamera* apArg1, void* apArg2)
         unsigned __int64 cur = (unsigned int)result3;
         do
         {
-            Object* result4 = (Object*)NiStream_GetObjectFromLinkID(apArg2);
+            Object* result4 = NiStream_GetObjectFromLinkID(apArg2);
             if (result4 != 0)
             {
                 _InterlockedIncrement((long*)&result4->m8);
@@ -250,7 +250,7 @@ void NiCamera_LinkObject(NiCamera* apArg1, void* apArg2)
         unsigned __int64 cur2 = (unsigned int)result6;
         do
         {
-            Object* result7 = (Object*)NiStream_GetObjectFromLinkID(apArg2);
+            Object* result7 = NiStream_GetObjectFromLinkID(apArg2);
             if (result7 != 0)
             {
                 _InterlockedIncrement((long*)&result7->m8);

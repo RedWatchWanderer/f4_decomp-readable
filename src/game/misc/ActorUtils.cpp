@@ -1541,7 +1541,7 @@ bool ActorUtils_CanAlterActorValue(Actor& apArg1, ActorValueInfo* apArg2)
     {
         if (apArg1.IsDead(1) == 0)
         {
-            if ((void*)apArg2 != (void*)BSTSingletonImplicit_ActorValue_QInstance()->m128 && (void*)apArg2 != (void*)BSTSingletonImplicit_ActorValue_QInstance()->m208)
+            if (apArg2 != BSTSingletonImplicit_ActorValue_QInstance()->m128 && apArg2 != BSTSingletonImplicit_ActorValue_QInstance()->m208)
             {
                 return ((ActorUtils_IsConditionDismembered(&apArg1, apArg2)) == 0);
             }
@@ -3132,7 +3132,7 @@ BSContainer::ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEa
             if (obj && obj->type == 0x1d) {
                 TBO_InstanceData* data = it->GetInstanceData(0);
                 if (!data) {
-                    data = ((ItemVTable*)obj->vt)->getInst(obj);
+                    data = (obj->vt)->getInst(obj);
                 }
                 if (data) {
                     BGSTypedFormValuePair_ForEachPair_ResistanceCollection(target, data->pair);

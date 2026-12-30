@@ -1224,7 +1224,7 @@ public:
 
     __forceinline hkDataObject asObject() const
     {
-        return hkDataObject(const_cast<hkDataObjectImpl*>(m_impl->asObject(m_index)));
+        return hkDataObject(m_impl->asObject(m_index));
     }
     __forceinline void setVec(const hkReal* ra, int nreal)
     {

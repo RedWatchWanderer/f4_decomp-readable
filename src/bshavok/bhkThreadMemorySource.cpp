@@ -203,7 +203,7 @@ public:
 
 uint32_t bhkThreadMemorySource::getAllocatedSize(void* ptr, int size)
 {
-    if (ptr >= begin && (char*)ptr < end)
+    if (ptr >= begin && ptr < end)
         return (size + 15) & ~15u;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -471,7 +471,7 @@ public:
 
 bool bhkThreadMemorySource::Owns(void* ptr)
 {
-    return (char*)ptr >= begin && (char*)ptr < end;
+    return ptr >= begin && ptr < end;
 }
 }   // namespace ns_bhkThreadMemorySource_PointerInHeap
 
@@ -1507,7 +1507,7 @@ void bhkThreadMemorySource::BaseRowBlockFree(bhkThreadMemorySource::Row & arRow,
         *(uint64_t *)v3 = 0;
         *(int *)(a1 + 0x18) = *(int *)(a1 + 0x18) + -0x2000;
         *(uint32_t *)(a1 + 0x10) = *(int *)(a1 + 0x10) - (uint32_t)v1;
-        ((bhkThreadMemorySource *)((uint8_t *)self))->FreeBlockPage((bhkThreadMemorySource::BlockPage *)(v3), (bhkThreadMemorySource::MegaBlockPage *)(v4));
+        ((bhkThreadMemorySource *)(self))->FreeBlockPage((bhkThreadMemorySource::BlockPage *)(v3), (bhkThreadMemorySource::MegaBlockPage *)(v4));
         return;
     }
     if (*(uint16_t *)(v3 + 0x1a) == 1) {

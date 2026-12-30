@@ -42,7 +42,7 @@ public:
 };
 SessionExternalAuthRequest::SessionExternalAuthRequest(const void* session,const ExternalCredentials& credentials,const char* clientId,const void*,OptionalLanguage language,const CbBase& callback)
 : SessionTokenRequest(session,"/game-account/external-login",callback) {
-    *(void**)this = (void*)bnet_GameAccountExternalAuthRequest_vftable;
+    *(void**)this = bnet_GameAccountExternalAuthRequest_vftable;
     if (bnet_BaseHttpRequest_HasBNETKey(this) || *clientId) {
         bnet_BaseHttpRequest_AddBEAMKey(this);
         bnet_BaseHttpRequest_AddPlatform(this);

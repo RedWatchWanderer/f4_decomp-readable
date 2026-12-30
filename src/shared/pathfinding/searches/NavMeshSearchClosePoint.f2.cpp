@@ -310,7 +310,7 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
         }
         ptr2 = *(__int64*)(ptr + 0x50);
         if (ptr2 != 0) {
-            *(__int64*)ptr2 = *(__int64*)((char*)ptr + 0x58);
+            *(__int64*)ptr2 = *(__int64*)(ptr + 0x58);
         }
         ptr3 = *(__int64*)(ptr + 0x58);
         if (ptr3 != 0) {

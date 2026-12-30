@@ -177,13 +177,13 @@ void ScrollItem_LoadMagicItemChunk(ScrollItem* item, TESFile* file, int32_t chun
 	case 'CMAD':
 	case 'DTSD':
 	case 'TSED':
-		BGSDestructibleObjectForm_LoadChunk(static_cast<BGSDestructibleObjectForm*>(item), file);
+		BGSDestructibleObjectForm_LoadChunk(item, file);
 		break;
 	case 'LDOM':
 	case 'DDOM':
 	case 'DSOM':
 	case 'TDOM':
-		TESModel_LoadModelChunk(static_cast<TESModel*>(item), file);
+		TESModel_LoadModelChunk(item, file);
 		break;
 	case 'SDOM':
 		{

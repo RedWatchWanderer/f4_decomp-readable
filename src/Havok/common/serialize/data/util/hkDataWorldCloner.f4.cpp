@@ -206,7 +206,7 @@ class hkDataArray_Value
 
 		__forceinline int asInt() const { return (int)m_impl->asInt(m_index); }
 		__forceinline hkReal asReal() const { return m_impl->asReal(m_index); }
-		__forceinline hkDataObject asObject() const { return hkDataObject( const_cast<hkDataObjectImpl*>(m_impl->asObject(m_index)) ); }
+		__forceinline hkDataObject asObject() const { return hkDataObject( m_impl->asObject(m_index) ); }
 		__forceinline hkDataArray asArray() const;
 		__forceinline const char* asString() const { return m_impl->asString(m_index); }
 		__forceinline const hkReal* asVec(int nreal) const { return m_impl->asVec(m_index); }
@@ -253,7 +253,7 @@ class hkDataArray
 
 __forceinline hkDataArray hkDataArray_Value::asArray() const
 {
-	return hkDataArray( const_cast<hkDataArrayImpl*>(m_impl->asArray(m_index)) );
+	return hkDataArray( m_impl->asArray(m_index) );
 }
 
 // Havok 2014.1 hkDataWorldCloner.h
@@ -635,7 +635,7 @@ class hkDataArray_Value
 
 		__forceinline int asInt() const { return (int)m_impl->asInt(m_index); }
 		__forceinline hkReal asReal() const { return m_impl->asReal(m_index); }
-		__forceinline hkDataObject asObject() const { return hkDataObject( const_cast<hkDataObjectImpl*>(m_impl->asObject(m_index)) ); }
+		__forceinline hkDataObject asObject() const { return hkDataObject( m_impl->asObject(m_index) ); }
 		__forceinline hkDataArray asArray() const;
 		__forceinline const char* asString() const { return m_impl->asString(m_index); }
 		__forceinline const hkReal* asVec(int nreal) const { return m_impl->asVec(m_index); }
@@ -687,7 +687,7 @@ __forceinline hkDataArray hkDataObject_Value::asArray() const
 
 __forceinline hkDataArray hkDataArray_Value::asArray() const
 {
-	return hkDataArray( const_cast<hkDataArrayImpl*>(m_impl->asArray(m_index)) );
+	return hkDataArray( m_impl->asArray(m_index) );
 }
 
 // Havok 2014.1 hkDataWorldCloner.h

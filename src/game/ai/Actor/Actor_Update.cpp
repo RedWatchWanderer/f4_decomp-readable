@@ -1116,7 +1116,7 @@ void Actor::Update(float afDelta)
             this->uiMoreFlags &= ~(1u << MORE_FLAG_SCENE_ACTION_BIT);
         }
         AIProcess_TryReserveProjectileClones(this->pCurrentProcess);
-        if (((SIT_SLEEP_STATE (__fastcall*)(ActorState*))GetVtable(static_cast<ActorState*>(this))[0x120 / 8])(static_cast<ActorState*>(this))
+        if (((SIT_SLEEP_STATE (__fastcall*)(ActorState*))GetVtable(static_cast<ActorState*>(this))[0x120 / 8])(this)
                 != SIT_SLEEP_STATE_SLEEPING
             && this->nLifeState != 3)
         {
@@ -1274,7 +1274,7 @@ void Actor::Update(float afDelta)
                 bcanBreathe = Actor_BreathesAboveWater(this);
             else
                 bcanBreathe = !bneckInWater
-                    || ((bool (__fastcall*)(MagicTarget*))GetVtable(static_cast<MagicTarget*>(this))[0x20 / 8])(static_cast<MagicTarget*>(this))
+                    || ((bool (__fastcall*)(MagicTarget*))GetVtable(static_cast<MagicTarget*>(this))[0x20 / 8])(this)
                     || Actor_BreathesUnderwater(this);
             if (bcanBreathe)
             {
@@ -1288,7 +1288,7 @@ void Actor::Update(float afDelta)
                     // The player is out of breath: drowning damage, the drowning sound and a pain reaction.
                     ActorValueInfo* phealth = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
                     float fdelta = appTimer_fDelta;
-                    float fhealth = static_cast<ActorValueOwner*>(this)->GetBaseActorValue(*phealth);
+                    float fhealth = this->GetBaseActorValue(*phealth);
                     Actor_DoDamage(this, GamePlayFormulas::SwimBreathDamage(static_cast<int>(fhealth)) * fdelta, 0);
                     BSSoundHandle actorHandle;
                     ExtraDataList_GetSound(this->spExtraList.pPtr, &actorHandle);
@@ -1354,7 +1354,7 @@ void Actor::Update(float afDelta)
             {
                 ActorValueInfo* pwaterWalking = BSTSingletonImplicit_ActorValue_QInstance()->pWATER_WALKING;
                 bcanSwim = ((float (__fastcall*)(ActorValueOwner*, ActorValueInfo*))GetVtable(static_cast<ActorValueOwner*>(this))[0x8 / 8])(
-                    static_cast<ActorValueOwner*>(this), pwaterWalking) != 0.0f;
+                    this, pwaterWalking) != 0.0f;
             }
             if (bcanSwim)
             {
@@ -1424,7 +1424,7 @@ void Actor::Update(float afDelta)
 
                 if (!((bool (__fastcall*)(Actor*))GetVtable(this)[0x2d0 / 8])(this) && bshouldersInWater)
                 {
-                    if (!ActorState_DoGetMoveModeBits(static_cast<ActorState*>(this), MOVE_MODE_SWIMMING))
+                    if (!ActorState_DoGetMoveModeBits(this, MOVE_MODE_SWIMMING))
                     {
                         Actor_SetSwimming(this, true);
                         if (!binPowerArmor)
@@ -1439,7 +1439,7 @@ void Actor::Update(float afDelta)
                     }
                     pcontroller->fFallStartHeight = 0.0f;
                 }
-                else if (!ActorState_DoGetMoveModeBits(static_cast<ActorState*>(this), MOVE_MODE_SWIMMING)
+                else if (!ActorState_DoGetMoveModeBits(this, MOVE_MODE_SWIMMING)
                     && GetState(&pcontroller->Context) != hknpCharacterState::HK_CHARACTER_SWIMMING)
                 {
                     if (benteredWater && 0.5f < pcontroller->fFallTime && pcontroller->fVerticalVelocity < -1.0f)
@@ -1535,7 +1535,7 @@ void Actor::Update(float afDelta)
         AIProcess_ForEachEquippedItem_lambda_6c638dbb(pprocess, BIPED_FORM_WEAPON, itemLambda);
         if (AIProcess_GetQueuedModifyInitialAnimationPose(pprocess) && AIProcess_AreInitialSubGraphsLoaded(pprocess, this, IO_TASK_PRIORITY_HIGH))
             ((void (__fastcall*)(IAnimationGraphManagerHolder*, bool))GetVtable(static_cast<IAnimationGraphManagerHolder*>(this))[0x18 / 8])(
-                static_cast<IAnimationGraphManagerHolder*>(this), false);
+                this, false);
     }
 
     if (this->pCurrentProcess && AIProcess_IsDefaultSubgraphFinishedLoading(this->pCurrentProcess, this))
@@ -1547,7 +1547,7 @@ void Actor::Update(float afDelta)
             && !QSynchronizedAnimationManager()->IsReferenceInSynchronizedScene(static_cast<EquippedReference*>(static_cast<TESObjectREFR*>(this))->TESObjectREFR_GetHandle())
             && (!
             ((bool (__fastcall*)(IAnimationGraphManagerHolder*, const BSFixedString*, bool*))GetVtable(
-                 static_cast<IAnimationGraphManagerHolder*>(this))[0xa8 / 8])(static_cast<IAnimationGraphManagerHolder*>(this),
+                 static_cast<IAnimationGraphManagerHolder*>(this))[0xa8 / 8])(this,
                                                                                &ManualGraphChange, &bmanualGraphChange)
             || !bmanualGraphChange))
         {

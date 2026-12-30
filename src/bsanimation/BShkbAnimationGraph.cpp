@@ -10627,7 +10627,7 @@ public:
     inline void blockFree(void* p, int rounded)
     {
         int size = (rounded + 15) & 0xfffffff0;
-        if (rounded > m_slabSize || (char*)p + size != (char*)m_cur || m_firstNonLifoEnd == p)
+        if (rounded > m_slabSize || (char*)p + size != m_cur || m_firstNonLifoEnd == p)
             slowBlockFree(p, size);
         else
             m_cur = p;

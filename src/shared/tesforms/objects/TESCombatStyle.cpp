@@ -1788,7 +1788,7 @@ namespace ns_TESCombatStyle_QCoverData {
     struct TESCombatStyle { char m_pad[1];
     TESCombatStyle* QCoverData();
 };
-TESCombatStyle* TESCombatStyle::QCoverData() { return (TESCombatStyle*)((char*)this + 0xbc); }
+TESCombatStyle* TESCombatStyle::QCoverData() { return (TESCombatStyle*)(this + 0xbc); }
 }   // namespace ns_TESCombatStyle_QCoverData
 
 // @f4 0x14030fdd0
@@ -1813,7 +1813,7 @@ namespace ns_TESCombatStyle_QFlightData {
     struct TESCombatStyle { char m_pad[1];
     TESCombatStyle* QFlightData();
 };
-TESCombatStyle* TESCombatStyle::QFlightData() { return (TESCombatStyle*)((char*)this + 0xc0); }
+TESCombatStyle* TESCombatStyle::QFlightData() { return (TESCombatStyle*)(this + 0xc0); }
 }   // namespace ns_TESCombatStyle_QFlightData
 
 // @f4 0x14030fe00
@@ -1837,7 +1837,7 @@ void* TESCombatStyle::QGeneralData() {
     struct TESCombatStyle { char m_pad[1];
     TESCombatStyle* QLongRangeData();
 };
-TESCombatStyle* TESCombatStyle::QLongRangeData() { return (TESCombatStyle*)((char*)this + 0xa8); }
+TESCombatStyle* TESCombatStyle::QLongRangeData() { return (TESCombatStyle*)(this + 0xa8); }
 
 // @f4 0x14030fe20
 namespace ns_TESCombatStyle_QMeleeData {

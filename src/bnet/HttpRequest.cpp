@@ -6593,7 +6593,7 @@ extern "C" void bnet_HttpRequest_SetAdditionalInfo_FixedString_2000(Cls* self)
     }
     rcx += 0xa28;
     *reinterpret_cast<uint64_t*>(rcx + 8) = 0;
-    *reinterpret_cast<uint8_t*>(rcx + 0x10) = 0;
+    *(rcx + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(rcx);
 }
 }   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_FixedString_2000

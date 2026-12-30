@@ -384,7 +384,7 @@ NamedVariant* hkRootLevelContainer_NamedVariant_scalar_deleting_dtor(NamedVarian
     hkStringPtr_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result3 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result3->m58->vf2(apArg1, 0x18);
     }
     return apArg1;

@@ -361,13 +361,13 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
     }
     this_01 = *(uint8_t * *)&((fields::MovementPathManagerArbiter *)self)->spMessageQueue_pPtr;
     if (this_01 != (uint8_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)this_01) == 0) {
+        if (_InterlockedDecrement((long *)&*this_01) == 0) {
             BSActorPathingMessageQueue_scalar_deleting_dtor(this_01,1);
         }
     }
     this_02 = *(uint8_t * *)&((fields::MovementPathManagerArbiter *)self)->spPath_pPtr;
     if (this_02 != (uint8_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)this_02) == 0) {
+        if (_InterlockedDecrement((long *)&*this_02) == 0) {
             BSPathingSolution_dtor(this_02);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -392,7 +392,7 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
     IMovementInterface_dtor(self + 0x20);
     *(uint8_t ***)(self + 0x18) = (uint8_t **)(&IMovementSetGoal_vftable);
     IMovementInterface_dtor(self + 0x18);
-    MovementArbiter_dtor((uint8_t *)self);
+    MovementArbiter_dtor(self);
     return;
 }
 }   // namespace ns_MovementPathManagerArbiter_dtor
@@ -1349,7 +1349,7 @@ void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSP
         }
 
         BSActorPathingMessageQueue* pOld = (&apArg1->spMessageQueue)[0];
-        if ((void*)value10 != (void*)pOld)
+        if ((void*)value10 != pOld)
         {
             if (value10 != 0)
             {
@@ -2061,7 +2061,7 @@ Result3* MovementMessageSetStaticPath_ctor_bool(unsigned __int64, unsigned int);
 void MovementPathManagerArbiter::SetStaticPathState(bool auiArg1)
 {
 	Local8 kLocal8;
-	IMovementControllerRegisterInterface* p402 = (IMovementControllerRegisterInterface*)pRegisterInterface;
+	IMovementControllerRegisterInterface* p402 = pRegisterInterface;
 	if (p402)
 	{
 	Result0* r0 = p402->V3(IMovementMessageInterface_TypeString);
@@ -2080,7 +2080,7 @@ void MovementPathManagerArbiter::SetStaticPathState(bool auiArg1)
 	{
 	_InterlockedIncrement(&r3->u8);
 	}
-	v1 = (Result3*)r3;
+	v1 = r3;
 	}
 	else
 	{
@@ -2092,7 +2092,7 @@ void MovementPathManagerArbiter::SetStaticPathState(bool auiArg1)
 	_InterlockedIncrement(&v1->u8);
 	}
 	r0->V2(&kLocal8);
-	Type4_0* v2 = (Type4_0*)kLocal8.p0;
+	Type4_0* v2 = kLocal8.p0;
 	if (v2)
 	{
 	if (!_InterlockedDecrement(&v2->u8))

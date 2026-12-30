@@ -459,7 +459,7 @@ void* Umbra_ImpTome_getTile(void* self, int32_t index, bool wide)
     uint32_t value = table[idx];
     if (!value)
         return nullptr;
-    return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + value);
+    return (reinterpret_cast<char*>(self) + value);
 }
 
 // @f4 0x1428a4d00
@@ -537,8 +537,8 @@ struct ImpTome {
 
 int ImpTome::getUserIDCount(int index) const
 {
-    uint32_t off1 = *(const uint32_t*)((const char*)this + 0x4c);
-    uint32_t off2 = *(const uint32_t*)((const char*)this + 0x4c);
+    uint32_t off1 = *(const uint32_t*)(this + 0x4c);
+    uint32_t off2 = *(const uint32_t*)(this + 0x4c);
     const int* first = 0;
     const int* second = 0;
     if (off1 != 0) {

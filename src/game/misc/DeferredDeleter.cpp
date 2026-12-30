@@ -3350,7 +3350,7 @@ struct Arena {
     void* p5;
     void* p6;
     unsigned int count;
-    Arena() : p1(0), p2((void*)this), p3(0), p4(0), p5(0), p6(0), count(0) {}
+    Arena() : p1(0), p2(this), p3(0), p4(0), p5(0), p6(0), count(0) {}
 };
 
 struct ObjQueueBase {
@@ -3404,7 +3404,7 @@ struct Arena {
     void* p5;
     void* p6;
     unsigned int count;
-    Arena() : p1(0), p2((void*)this), p3(0), p4(0), p5(0), p6(0), count(0) {}
+    Arena() : p1(0), p2(this), p3(0), p4(0), p5(0), p6(0), count(0) {}
 };
 
 struct ObjQueueBase {
@@ -5441,7 +5441,7 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
 
     BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_dtor(self + 0xe88);
 
-    p = (Ref**)((char*)self + 0x280);
+    p = (Ref**)(self + 0x280);
     i = 63;
     do {
         Ref* obj = *--p;
@@ -5589,7 +5589,7 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
 
     BSTObjectArena_dtor_BSCloneReserver(self + 0xe88);
 
-    p = (Ref**)((char*)self + 0x280);
+    p = (Ref**)(self + 0x280);
     i = 63;
     do {
         Ref* obj = *--p;
@@ -5635,7 +5635,7 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 
 
     zero = 0;
-    *(__int64*)(((char*)self)) = (__int64)CleanupQueue_vftable_QueuedFileQueuePolicy;
+    *(__int64*)((self)) = (__int64)CleanupQueue_vftable_QueuedFileQueuePolicy;
 
     unsigned char popped;
 
@@ -5656,7 +5656,7 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 
     BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(self + 0xe88);
 
-    p = (RefCounted**)((char*)self + 0x280);
+    p = (RefCounted**)(self + 0x280);
     i = 63;
     do {
         RefCounted* obj = *--p;
@@ -5670,7 +5670,7 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 
     vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy = zero;
-    *(__int64*)((char*)self) = vt;
+    *(__int64*)(self) = vt;
     return vt;
 }
 }   // namespace ns_CleanupQueue_dtor_QueuedFileQueuePolicy
@@ -7773,7 +7773,7 @@ void Owner::CleanupQueue_Add_TempEffectQueuePolicy(void* arg)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x56;
-    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push((char*)this + 0x880, arg);
+    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(this + 0x880, arg);
     etMemContextS = saved;
 }
 }   // namespace ns_CleanupQueue_Add_TempEffectQueuePolicy
@@ -8872,7 +8872,7 @@ bool PooledQueue::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESBoundObject(v
     if (!slot)
         return false;
     *slot = *value;
-    BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add((SlotList*)((char*)this + 0x200), slot);
+    BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add((SlotList*)(this + 0x200), slot);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESBoundObject
@@ -9303,7 +9303,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(Object* apArg1, Ob
     {
         return 0;
     }
-    if ((void*)result->m0 != (void*)apArg2->m0)
+    if ((void*)result->m0 != apArg2->m0)
     {
         void* value4 = apArg2->m0;
         Object5* value5 = result->m0;

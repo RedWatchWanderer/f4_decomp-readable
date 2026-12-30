@@ -1499,7 +1499,7 @@ public:
 
     bool QEnabled() const { return (data.usFlags & 1) != 0; }
     bool QStopping() const { return ((data.usFlags >> 7) & 1) != 0; }
-    bool QWaitingOnPromote() const { return spPromoteTask != static_cast<QueuedPromoteQuestTask*>(0); }
+    bool QWaitingOnPromote() const { return spPromoteTask != 0; }
     bool QRunning() const { return bAlreadyRun && QEnabled() && !QStopping() && !QWaitingOnPromote(); }
 
     BSTArray<class BGSQuestInstanceText*, BSTArrayHeapAllocator> InstanceDataA;
@@ -1882,7 +1882,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
 
                 if (pForm->cFormType == 0x4c)
                 {
-                    const unsigned int uiNavIdx = Find(pluginNavMeshes, static_cast<NavMesh*>(pForm));
+                    const unsigned int uiNavIdx = Find(pluginNavMeshes, pForm);
                     if (uiNavIdx != uint32_t(-1))
                         pluginNavMeshes.RemoveFast(uiNavIdx, 1);
                 }
@@ -2035,7 +2035,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
         // Q14: The smart pointer constructor takes a copy for handle lookup. ActorPtr is our name.
         typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > ActorPtr;
         ProcessLists::QInstance()->QHighProcessArray()->ForEach([](const ActorPtr& spActor) -> BSContainer::ForEachResult {
-            if (spActor != static_cast<Actor*>(0))
+            if (spActor != 0)
                 static_cast<ActorHelper*>(static_cast<Actor*>(spActor))->Actor_ForceUpdateCachedMovementType();
             return BSContainer::Continue;
         });

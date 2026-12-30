@@ -11719,7 +11719,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_ExecuteErrorEvent(void* o
         if ((flags & 0x3fffff) != 0)
         {
             last->flags = flags - 1;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(last);
         }
     }
 }
@@ -16095,7 +16095,7 @@ void Vector_double::PushBack(double value)
     uint32_t scratch;
     Container* container = &V;
 
-    if (!*reinterpret_cast<bool*>(Scaleform_GFx_AS3_ArrayBase_CheckFixed(reinterpret_cast<LocalObject*>(container), &scratch)))
+    if (!*(Scaleform_GFx_AS3_ArrayBase_CheckFixed(reinterpret_cast<LocalObject*>(container), &scratch)))
         return;
 
     uint64_t count = container->array.size;

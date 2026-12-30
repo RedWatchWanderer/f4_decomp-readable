@@ -885,7 +885,7 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
             value8 = result5;
         }
         Object5* value15 = (Object5*)value4;
-        if ((void*)value8 != (void*)aspAnimGraph->m0)
+        if (value8 != (void*)aspAnimGraph->m0)
         {
             void* __restrict value10 = value4;
             BShkbAnimationGraph* value11 = aspAnimGraph->m0;
@@ -14242,7 +14242,7 @@ public:
 uint32_t EntryArray::BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add(const ActiveFX* src)
 {
     Functor functor;
-    ((void**)&functor)[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.alloc = this;
     uint32_t index = BSTArrayBase_AddUninitialized((uint8_t*)this + 0x10, &functor, capacity, 0x28);
     ActiveFX* dest = (ActiveFX*)((uint8_t*)data + (uint64_t)index * 0x28);

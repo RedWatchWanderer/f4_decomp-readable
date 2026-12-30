@@ -2366,7 +2366,7 @@ void BSModsManager::OnDeleteUGC(unsigned long long a_id, void* a_unused,
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
@@ -2872,7 +2872,7 @@ void BSPlatform_BSModsManager_OnSubscribe(BSModsManager* a_self, unsigned long l
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
     if (base) {
         int result = 0;
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             // This one message pair already carries its own result.
@@ -2943,7 +2943,7 @@ void BSPlatform_BSModsManager_OnUnsubscribe(BSModsManager* a_self, unsigned long
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
     if (base) {
         int result = 0;
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             // This one message pair already carries its own result.
@@ -3014,7 +3014,7 @@ void BSPlatform_BSModsManager_OnFollow(BSModsManager* a_self, unsigned long long
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
     if (base) {
         int result = 0;
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             // This one message pair already carries its own result.
@@ -3148,7 +3148,7 @@ void BSModsManager::OnRateContent(unsigned long long a_id, void* a_unused,
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
@@ -3210,7 +3210,7 @@ void BSModsManager::OnFlagContent(unsigned long long a_id, void* a_unused,
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(manager, a_id);
     if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);

@@ -1302,11 +1302,11 @@ void PassengerInteraction::BeginMountState()
             {
                 bhkCharacterController_SetNoSim(result3, 1);
             }
-            if ((void*)value2 != (void*)TESObjectREFR_pPlayerRefr)
+            if (value2 != TESObjectREFR_pPlayerRefr)
             {
-                if (((Object2*)Actor_QMovementControllerNPC(value2))->m0 != 0)
+                if ((Actor_QMovementControllerNPC(value2))->m0 != 0)
                 {
-                    Object2* result6 = (Object2*)Actor_QMovementControllerNPC(value2);
+                    Object2* result6 = Actor_QMovementControllerNPC(value2);
                     MovementControllerNPC_SetAIDriven((&result6->m0)[0]);
                 }
             }

@@ -478,7 +478,7 @@ void BSVisit_TraverseScenegraphNodes_lambda_e1396b87(void*, void*);
 void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apArg2)
 {
     Object3* value2 = m80;
-    if ((void*)value2 != (void*)apArg2)
+    if (value2 != (void*)apArg2)
     {
         if (apArg2 != 0)
             _InterlockedIncrement((long*)&apArg2->m_uiRefCount);

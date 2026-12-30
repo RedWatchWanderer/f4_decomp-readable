@@ -345,7 +345,7 @@ bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsi
                 functor->y = ny;
                 functor->z = nz;
                 (&functor->magnitude)[0] = magnitude;
-                *reinterpret_cast<VirtualMachine**>(&functor->vm) = this;
+                *&functor->vm = this;
                 if (this) {
                     _InterlockedIncrement(reinterpret_cast<long*>(&this->refCount));
                 }

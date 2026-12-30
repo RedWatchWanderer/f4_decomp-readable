@@ -163,7 +163,7 @@ public:
         {
             const void* const* vtable = reinterpret_cast<const void* const*>(target->pVtable);
             typedef void (__fastcall *DeleteTarget)(void*, bool);
-            DeleteTarget deleteTarget = reinterpret_cast<DeleteTarget>(const_cast<void*>(vtable[4]));
+            DeleteTarget deleteTarget = reinterpret_cast<DeleteTarget>(vtable[4]);
             deleteTarget(target, target != this);
         }
     }

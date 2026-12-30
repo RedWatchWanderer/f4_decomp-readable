@@ -225,7 +225,7 @@ void CombatBehaviorContextMagic_StopCast(uint64_t *self)
 {
   uint32_t *destination1;
   MagicCaster_InterruptCast((uint64_t)(*self),(uint64_t)(0));
-  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[2] + 0x60)))((uint64_t)((int64_t *)self[2]), (uint64_t)(*(uint64_t *)
+  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[2] + 0x60)))((uint64_t)(self[2]), (uint64_t)(*(uint64_t *)
               (*(int64_t *)
                 (CombatBehaviorController_pCurrentThread + 0x158) + 0x68)));
   if (self[3] != 0) {
@@ -2232,7 +2232,7 @@ TreeBuilder* CombatBehaviorTree_AddValueNodeT_unsigned_int_MagicSystem_CastingTy
 
     BSFixedString v13;
     BSFixedString* pStr = BSFixedString_ctor_char(&v13, apName);
-    BSFixedString_operator_assign_2((BSFixedString*)((char*)apNode + 8), pStr);
+    BSFixedString_operator_assign_2((BSFixedString*)(apNode + 8), pStr);
     BSFixedString_dtor(&v13);
 
     BSsprintf_char_uint64(pname, 0x104, str_ValueNode_s, apName);

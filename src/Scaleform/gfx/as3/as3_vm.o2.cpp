@@ -1430,9 +1430,9 @@ static inline __int64 GetParent(__int64 a1)
     __int64 v1012 = (unsigned int)((unsigned int)v1010 & 63u);
     __int64 v1013 = (__int64)((unsigned __int64)v1010 >> 6);
     __int64 v1014 = v1012 * 136;
-    __int64 v1015 = *(__int64*)((char*)v1009 + v1013 * 8);
-    __int64 v1016 = *(__int64*)((char*)v1015 + v1014 + 40);
-    return *(__int64*)((char*)v1016 + 48);
+    __int64 v1015 = *(__int64*)(v1009 + v1013 * 8);
+    __int64 v1016 = *(__int64*)(v1015 + v1014 + 40);
+    return *(__int64*)(v1016 + 48);
 }
 
 Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 self, __int64 vm)
@@ -1717,7 +1717,7 @@ public:
 UserDefinedFunction::UserDefinedFunction(InstanceTraits::Traits& t, FunctionHandler* pcontext, void* puserData)
 {
     Scaleform_GFx_AS3_Instances_FunctionBase_ctor(this, &t);
-    vptr = (void*)Scaleform_GFx_AS3_UserDefinedFunction_vftable;
+    vptr = Scaleform_GFx_AS3_UserDefinedFunction_vftable;
     pContext = 0;
     if (pcontext)
         Scaleform_RefCountImpl_AddRef(pcontext);
@@ -2564,9 +2564,9 @@ extern "C" ValueStack* Scaleform_GFx_AS3_ValueStack_ctor(ValueStack* self)
     void* rax3 = self->unk10;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax3) + 0x10) = nullptr;
     void* rax4 = self->unk10;
-    rax4 = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rax4) + 0x28);
+    rax4 = (reinterpret_cast<uint8_t*>(rax4) + 0x28);
     self->unk08 = rax4;
-    rax4 = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rax4) - 0x20);
+    rax4 = (reinterpret_cast<uint8_t*>(rax4) - 0x20);
     self->unk00 = rax4;
     Scaleform_GFx_AS3_ValueStack_Reserve(self, 1);
     return self;
@@ -2691,7 +2691,7 @@ extern "C" void* Scaleform_GFx_AS3_InstanceTraits_Void_ctor(Void* self, VM* arg)
 {
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(self, arg, &Scaleform_GFx_AS3_InstanceTraits_Void_CInfo);
     self->unk00 = (uint64_t)&Scaleform_GFx_AS3_InstanceTraits_Prototype_vftable;
-    Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub* sub = *(Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub**)((uint8_t*)arg->unk1d8 + 0xc8);
+    Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub* sub = *(Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub**)(arg->unk1d8 + 0xc8);
     if (sub->unk88 == 0) {
         void** vtable = *(void***)sub;
         typedef void (*FUN_VTBL)(void*);

@@ -1686,7 +1686,7 @@ extern "C" {
 
 int32_t BSPreCulledObjects_lambda_21e58582_operator_call(void* self, void* parameter0, void** aCallback)
 {
-    void** vtable_ptr = (void**)aCallback;
+    void** vtable_ptr = aCallback;
     FUN_VTABLE_ENTRY func = (FUN_VTABLE_ENTRY)(*vtable_ptr);
 
     void* param_r8_8 = *(void**)((uint8_t*)aCallback + 8);
@@ -1716,7 +1716,7 @@ extern "C" {
 
 int32_t BSPreCulledObjects_lambda_f17fd087_operator_call(void* self, void* parameter0, void** aCallback)
 {
-    void** vtable_ptr = (void**)aCallback;
+    void** vtable_ptr = aCallback;
     FUN_VTABLE_ENTRY func = (FUN_VTABLE_ENTRY)(*vtable_ptr);
 
     void* param_r8_8 = *(void**)((uint8_t*)aCallback + 8);

@@ -434,7 +434,7 @@ public:
 void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
 {
     static_cast<BSCullingProcess&>(arCuller).ClearSharedMap();
-    const NiCamera* pkCamera = static_cast<BSCullingProcess&>(arCuller).m_pkCamera;  // Q14: the culling camera, kept for the bytes (the PDB lists no such local; read at the store instead, in either store order, the target DIFFERS)
+    const NiCamera* pkCamera = arCuller.m_pkCamera;  // Q14: the culling camera, kept for the bytes (the PDB lists no such local; read at the store instead, in either store order, the target DIFFERS)
     BSShaderManager_St_cSceneGraph = cSceneGraphIndex;
     BSShaderManager_spCamera = const_cast<NiCamera*>(pkCamera);
 

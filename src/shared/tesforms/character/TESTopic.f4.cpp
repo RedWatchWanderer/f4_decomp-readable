@@ -841,7 +841,7 @@ void TESTopic::InitSDM()
         }
         obj = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
         if (obj != 0) {
-            char *q = ((char *)(((BSFixedString *)((uint8_t *)e->fs))->QString()));
+            char *q = ((char *)(((BSFixedString *)(e->fs))->QString()));
             uint64_t pf = e->prefix;
             *(uint8_t ***)obj = (uint8_t **)&SettingT_GameSettingCollection_vftable;
             *(uint64_t *)(obj + 8) = pf;
@@ -865,7 +865,7 @@ void TESTopic::InitSDM()
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)str), false);
+            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(str), false);
             s.f0 = 0;
         }
         ++e;

@@ -2163,7 +2163,7 @@ void ScriptedMusicState::Remove(void* item)
     {
         void** items;
         if (array->flags & 0x80000000)
-            items = reinterpret_cast<void**>(&array->heap);
+            items = &array->heap;
         else
             items = static_cast<void**>(array->heap);
         if (items[i] == item)
@@ -10264,7 +10264,7 @@ namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -11670,7 +11670,7 @@ void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 void KillEmAll_operator_call(char* arg0, char* arg1, char* arg2)
 {
     if (arg2 != 0) {
-        uint8_t value1 = *reinterpret_cast<uint8_t*>(arg0);
+        uint8_t value1 = *arg0;
         if (value1 != 0) {
             BSSoundHandle_FadeOutAndRelease(arg2, 0x12C);
         }
@@ -13076,7 +13076,7 @@ namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

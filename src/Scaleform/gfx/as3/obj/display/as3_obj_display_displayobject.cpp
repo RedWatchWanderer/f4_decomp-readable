@@ -19435,7 +19435,7 @@ inline void LocalVariant::Release()
 
 Result* Scaleform_GFx_AS3_UnboxArgV4_ctor_ulong(Result* self, VM* context, void* result, uint32_t count, Frame* frame, Source* source)
 {
-    Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Point((Object*)self, (void*)context, result, count, (void*)frame, (void*)source);
+    Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Point((Object*)self, context, result, count, frame, source);
     uint64_t* slot = (count > 2) ? &frame->unk40 : &source->unk10;
     self->unk28 = (uint64_t)slot;
     self->unk30 = source->unk30;

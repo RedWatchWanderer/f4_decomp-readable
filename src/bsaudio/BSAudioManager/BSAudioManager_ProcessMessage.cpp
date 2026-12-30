@@ -1186,7 +1186,7 @@ void BSAudioManager::HandleRegisterMovingSound(uint32_t auiID, const NiPointer<N
     BSGameSound* psound;
     if (SoundMap.GetAt(auiID, psound)) {
         NiPoint3 pos;
-        if (!LocationOverrideMap.GetAt(static_cast<const NiAVObject*>(aspTarget), pos)) pos = aspTarget->GetWorldTranslate();
+        if (!LocationOverrideMap.GetAt(aspTarget, pos)) pos = aspTarget->GetWorldTranslate();
         if (psound->QPrepared()) {
             psound->SetEmitterPosition(pos);
         } else {
@@ -1204,7 +1204,7 @@ void BSAudioManager::HandleRegisterMovingSound(uint32_t auiID, const NiPointer<N
         const BSISoundOutputModel* pmodel = 0;
         if (!psound->pCategory || !psound->pCategory->QKeepsOutputModel()) {
             OutputOverrideLock.Lock();
-            OutputOverrideMap.GetAt(static_cast<const NiAVObject*>(aspTarget), pmodel);
+            OutputOverrideMap.GetAt(aspTarget, pmodel);
             OutputOverrideLock.Unlock();
             if (pmodel) {
                 if (psound->QPrepared())

@@ -1337,7 +1337,7 @@ uint32_t HknpBodyIdArray::Add(HknpBodyId&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HknpBodyId));
-    new (&static_cast<HknpBodyId*>(data)[index]) HknpBodyId(static_cast<HknpBodyId&&>(item));
+    new (&static_cast<HknpBodyId*>(data)[index]) HknpBodyId(item);
     return index;
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_ConeProjectile

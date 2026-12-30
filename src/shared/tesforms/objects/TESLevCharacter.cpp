@@ -364,7 +364,7 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* file) {
         case kMODL:
         case kMODT:
         case kMOSD:
-            TESModel_LoadModelChunk(static_cast<ModelComponent*>(this), file);
+            TESModel_LoadModelChunk(this, file);
             break;
         case kOBND:
             reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, file);

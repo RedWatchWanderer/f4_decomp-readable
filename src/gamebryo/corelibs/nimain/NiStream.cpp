@@ -687,7 +687,7 @@ void NiStream::ReadLinkID()
 	NiBinaryStream* p3982 = m_pkIstr;
 	unsigned __int64 r0 = p3982->DoRead(&kLocal8, 4);
 	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
-	Type* v1 = (Type*)pLinkIDAS;
+	Type* v1 = pLinkIDAS;
 	unsigned int capacity2 = v1->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&v1->k0);
 	unsigned int r1 = v1->k18.AddUninitialized(kLocalm18, capacity2, 4);
@@ -3420,7 +3420,7 @@ namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -3460,7 +3460,7 @@ namespace ns_BSTSmallArray_NiObjectGroup_4_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -5454,7 +5454,7 @@ void ClearResourceBucketChains(void* table)
 // @f4 0x141bbed70
 inline uint32_t decref_18(int64_t * v1, int64_t * v3, int64_t * v4)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *, int64_t *))(*v3 + 8))(v3,v4);
     }
@@ -5496,7 +5496,7 @@ uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
     *(int64_t **)a1 = v2;
     if (v2 != (int64_t *)0x0) {
         v3 = v2 + 1;
-        if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
+        if (_InterlockedDecrement((long *)&*v3) == 0) {
             (*(void (**)(int64_t *))(*v2 + 8))(v2);
         }
     }

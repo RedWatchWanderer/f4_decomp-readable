@@ -557,8 +557,8 @@ int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int6
     if (addUninitialized != -1) {
         ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
-            *(__int64*)ptr2 = *(__int64*)((char*)obj2 + 0x70);
-            ptr3 = *(__int64*)((char*)obj2 + 0x70);
+            *(__int64*)ptr2 = *(__int64*)(obj2 + 0x70);
+            ptr3 = *(__int64*)(obj2 + 0x70);
             if (ptr3 != 0) {
                 _InterlockedIncrement((long*)(ptr3 + 8));
             }

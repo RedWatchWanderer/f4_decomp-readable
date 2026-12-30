@@ -348,7 +348,7 @@ void* Scaleform_Render_TextureManagerLocks_ctor(TextureManagerLocks* object, voi
     object->unk10 = arg;
     object->vtable = Scaleform_RefCountImplCore_vftable;
     object->refCount = 1;
-    object->vtable = reinterpret_cast<const void* const*>(&Scaleform_Render_TextureManagerLocks_vftable);
+    object->vtable = &Scaleform_Render_TextureManagerLocks_vftable;
     Scaleform_Lock_ctor(&object->ImageLock_cs_DebugInfo, 0);
     Scaleform_Mutex_ctor(&object->unk40, 1, 0);
     Scaleform_WaitCondition_ctor(&object->TextureInitWC);
@@ -383,12 +383,12 @@ void Scaleform_RefCountImpl_Release(__int64);
 void Scaleform_Render_Image_dtor(__int64 obj)
 {
     *(__int64*)obj = (__int64)Scaleform_Render_Image_vftable;
-    __int64 ptr = _InterlockedExchange64((__int64*)((char*)obj + 0x10), (__int64)(unsigned int)0);
+    __int64 ptr = _InterlockedExchange64((__int64*)(obj + 0x10), (__int64)(unsigned int)0);
     if (ptr != 0) {
         ((Callback)*(__int64*)((char*)*(__int64*)ptr + 0x40))(ptr);
         Scaleform_RefCountImpl_Release(ptr);
     }
-    __int64 value = *(__int64*)((char*)obj + 0x20);
+    __int64 value = *(__int64*)(obj + 0x20);
     if (value != 0) {
         ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(value);
     }
@@ -584,12 +584,12 @@ void Scaleform_RefCountImpl_Release(__int64);
 void Scaleform_Render_TextureImage_dtor(__int64 obj)
 {
     *(__int64*)obj = (__int64)Scaleform_Render_Image_vftable;
-    __int64 ptr = _InterlockedExchange64((__int64*)((char*)obj + 0x10), (__int64)(unsigned int)0);
+    __int64 ptr = _InterlockedExchange64((__int64*)(obj + 0x10), (__int64)(unsigned int)0);
     if (ptr != 0) {
         ((Callback)*(__int64*)((char*)*(__int64*)ptr + 0x40))(ptr);
         Scaleform_RefCountImpl_Release(ptr);
     }
-    __int64 value = *(__int64*)((char*)obj + 0x20);
+    __int64 value = *(__int64*)(obj + 0x20);
     if (value != 0) {
         ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(value);
     }
@@ -2436,7 +2436,7 @@ uint8_t * Scaleform_Render_Image_Create(uint32_t format,uint32_t mipLevels,uint8
     }
 LAB:
     if (pmanager == (uint8_t *)0x0) {
-        return (uint8_t *)create;
+        return create;
     }
     v4 = (*(int64_t (**)(uint8_t *, uint32_t, uint32_t, uint8_t *, uint32_t, uint8_t *, uint64_t))(*(int64_t *)pmanager + 8))(pmanager,format,mipLevels,size,use,create,0);
     if (v4 == 0) {
@@ -2444,7 +2444,7 @@ LAB:
         return (uint8_t *)0x0;
     }
     *(int64_t *)(create + 0x10) = v4;
-    return (uint8_t *)create;
+    return create;
 }
 
 // @f4 0x142139340
@@ -8592,7 +8592,7 @@ void Scaleform_Render_TextureManager_unmapTexture(TextureManager* apArg1, Textur
 {
     MappedTextureBase* value = apArg2->pMap;
     apArg2->pMap->vf2(apArg3, apArg3);
-    if ((void*)value != (void*)apArg1->vf23())
+    if (value != apArg1->vf23())
     {
         value->vf0(1);
     }

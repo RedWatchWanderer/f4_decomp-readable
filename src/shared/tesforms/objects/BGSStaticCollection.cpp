@@ -569,7 +569,7 @@ bool BGSStaticCollection::Load(TESFile* file)
             if (file->m_chunkSize) file->GetChunkData(&temp.uiid, sizeof(temp.uiid));
             else file->GetChunkData(&temp.uiid, sizeof(temp.uiid));
             {
-            TESModel* pModel = static_cast<TESModel*>(this);
+            TESModel* pModel = this;
             pModel->m_materialSwap = (file->m_chunkSize) ? (BGSMaterialSwap*)(uintptr_t)temp.uiid : (BGSMaterialSwap*)(uintptr_t)temp.uiid;
             }
             break;
@@ -680,9 +680,9 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 public:
     NiPoint3A() {}
     NiPoint3A(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; }
-    NiPoint3A(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; }
+    NiPoint3A(const __m128& kV) { *this = kV; }
     const NiPoint3A& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    const NiPoint3A& operator=(const NiPoint3A& pt) { *reinterpret_cast<__m128*>(this) = pt; return *this; }
+    const NiPoint3A& operator=(const NiPoint3A& pt) { *this = pt; return *this; }
     const NiPoint3A& operator=(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; return *this; }
     operator __m128() const { return *reinterpret_cast<const __m128*>(this); }
     NiPoint3A operator-(NiPoint3A pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
@@ -1266,7 +1266,7 @@ void BGSStaticCollection_GenerateNIFID(__int64 obj, __int64 obj2, bool flag)
         BSModelDB_NameContext_ctor((__int64)&locals.third, ((Callback)*(__int64*)(ptr + 0x38))(value));
         ptr2 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)locals.item36);
         *(int*)(obj2 + 8) = (unsigned int)*(int*)(ptr2 + 8);
-        value2 = ((__int64)(unsigned int)*(int*)((char*)ptr2 + 4) << 32) | (unsigned int)*(int*)ptr2;
+        value2 = ((__int64)(unsigned int)*(int*)(ptr2 + 4) << 32) | (unsigned int)*(int*)ptr2;
         *(int*)obj2 = (unsigned int)value2;
         *(int*)(obj2 + 4) = (unsigned int)(__int64)((unsigned __int64)value2 >> 32);
         BSModelDB_NameContext_dtor((__int64)&locals.third);
@@ -1275,7 +1275,7 @@ void BGSStaticCollection_GenerateNIFID(__int64 obj, __int64 obj2, bool flag)
     BSsprintf_char_uint64((__int64)&locals.third, 260, (__int64)str_Meshes_UCNL_s, ((Callback)*(__int64*)(ptr + 0x38))(value));
     __int64 ptr3 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)&locals.third);
     *(int*)(obj2 + 8) = (unsigned int)*(int*)(ptr3 + 8);
-    __int64 value3 = ((__int64)(unsigned int)*(int*)((char*)ptr3 + 4) << 32) | (unsigned int)*(int*)ptr3;
+    __int64 value3 = ((__int64)(unsigned int)*(int*)(ptr3 + 4) << 32) | (unsigned int)*(int*)ptr3;
     *(int*)obj2 = (unsigned int)value3;
     *(int*)(obj2 + 4) = (unsigned int)(__int64)((unsigned __int64)value3 >> 32);
 }
@@ -1666,7 +1666,7 @@ uint32_t BGSStaticCollection_lambda_cbeb122f_operator_call(uint64_t self, uint64
         if (((h10 & 0x7f) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self)))) {
             t0 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8);
             t1 = *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
-            *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = t0;
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t0 + (uint64_t)0x10), ((uint8_t*)l18), t1, 8);
             if ((addUninitialized != 0xffffffffu)) {
@@ -4143,7 +4143,7 @@ void std_Func_class_dtor_TESBoundObject(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -7718,7 +7718,7 @@ void std_Func_class_Tidy_TESBoundObject(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }

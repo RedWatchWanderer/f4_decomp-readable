@@ -11752,7 +11752,7 @@ __int64 Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(__int64 obj)
     *(__int64*)(obj + 0x70) = ptr3;
     *(int*)(ptr3 + 0x18) += 1;
     __int64 value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
-    *(__int64*)((char*)obj + 0x78) = *(__int64*)Scaleform_GFx_AS3_VM_MakeArray(value4, value2);
+    *(__int64*)(obj + 0x78) = *(__int64*)Scaleform_GFx_AS3_VM_MakeArray(value4, value2);
     return obj;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor
@@ -17300,7 +17300,7 @@ void Socket::ExecuteCloseEvent()
     int flags;
     flags = 0;
     auto t2 = base->m80->m10->m208;
-    RefNode* evtName = (RefNode*)Scaleform_GFx_ASStringManager_CreateConstStringNode(t2, "close", 5, flags);
+    RefNode* evtName = Scaleform_GFx_ASStringManager_CreateConstStringNode(t2, "close", 5, flags);
     ++evtName->refCount;
 
     if (Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_HasEventHandler(this, &evtName, 0) != 0)
@@ -17629,7 +17629,7 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(void* owner,
         if ((flags & 0x3fffff) != 0)
         {
             last->flags = flags - 1;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(last);
         }
     }
 }
@@ -17674,7 +17674,7 @@ void Scaleform_GFx_AS3_Instances_fl_net_Socket_ExecuteIOErrorEvent(void* owner, 
         if ((flags & 0x3fffff) != 0)
         {
             last->flags = flags - 1;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(last);
         }
     }
 }

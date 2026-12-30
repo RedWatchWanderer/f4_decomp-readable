@@ -711,7 +711,7 @@ void CombatEquipment::LoadGame(BGSLoadFormBuffer* apArg2)
         {
             Object2* item = (Object2*)((uint8_t*)ItemArray_pBuffer + ((unsigned __int64)(unsigned int)index) * 8);
             Object3* loaded = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apArg2);
-            if ((void*)item->m0 != (void*)loaded)
+            if (item->m0 != (void*)loaded)
             {
                 Object4* old = item->m0;
                 if (loaded != 0)
@@ -1107,10 +1107,10 @@ void CombatInventory_dtor(CombatInventory* apThis)
     BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor((uint8_t*)apThis + 0x118);
     BSTScatterTableBase_dtor_BGSObjectInstance((uint8_t*)apThis + 0xf0);
     void* zero = 0;
-    if (*(void* *)&((fields::CombatInventory *)apThis)->SecondaryItemArray_pBuffer != zero)
+    if (*(void* *)&(apThis)->SecondaryItemArray_pBuffer != zero)
     {
         BSTArrayHeapAllocator_Deallocate((uint8_t*)apThis + 0xc8);
-        ((fields::CombatInventory *)apThis)->SecondaryItemArray_iSize = 0;
+        (apThis)->SecondaryItemArray_iSize = 0;
     }
     BSTArrayBase_dtor((uint8_t*)apThis + 0xd8);
     BSTArrayHeapAllocator_dtor((uint8_t*)apThis + 0xc8);
@@ -2133,7 +2133,7 @@ public:
     bool CanChangeEquipment() const;
 
     const CombatEquipment& QCurrentEquipment() const { return *reinterpret_cast<const CombatEquipment*>(reinterpret_cast<const char*>(this) + 0x160); }
-    const BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>& QEquippedItems() const { return *reinterpret_cast<const BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>*>(reinterpret_cast<const char*>(this) + 0x190); }
+    const BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>& QEquippedItems() const { return *reinterpret_cast<const BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>*>(this + 0x190); }
 };
 
 // src: PC_PDB_2019 0x14103fb50
@@ -4212,7 +4212,7 @@ int CombatInventory_lambda_559f23a0_operator_call(Owner* self, KeyValue* value)
         if (_InterlockedDecrement(&obj->refs) == 0)
             ((RefVtbl*)obj->vtable)->destroy(obj, 1);
     }
-    int result = *(uint64_t*)self->slot == 0;
+    int result = *self->slot == 0;
     return result;
 }
 }   // namespace ns_CombatInventory_lambda_559f23a0_operator_call
@@ -4442,7 +4442,7 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
         t3 = *(uint64_t*)(self);
         *(uint64_t*)((uint8_t*)l28 + 0x10) = *(uint64_t*)(self + 0x8);
         h10 = (uint8_t)0x0;
-        *(uint64_t*)((uint8_t*)l28) = (uint64_t)(uint8_t*)&h10;
+        *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h10;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = t3;
         BGSInventoryItem_ForEachStack_lambda_26edd084(t3, ((uint8_t*)l28));
         return 1;
@@ -4483,15 +4483,15 @@ int Closure::CombatInventory_lambda_53770f84_operator_call(__int64 self)
     if (self != 0)
     {
         item = *(__int64*)this;
-        value = *(__int64*)((uint8_t*)self + 8);
+        value = *(__int64*)(self + 8);
         count = *(uint32_t*)self;
         *(__int64*)item = value;
-        target = *(__int64*)((uint8_t*)item + 8);
+        target = *(__int64*)(item + 8);
         one = (uint32_t)1;
         if (target != 0)
         {
             count = (count < one) ? one : count;
-            *(int*)((uint8_t*)target + 32) = (int)count;
+            *(int*)(target + 32) = (int)count;
         }
         first = *(__int64*)this;
         held = *(__int64*)((uint8_t*)this + 8);

@@ -5923,7 +5923,7 @@ struct RefPointer {
     RefPointer(BSNavmeshObstacleUndoData* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
+            _InterlockedIncrement(&object->m_uiRefCount);
         }
     }
     BSNavmeshObstacleUndoData* object;
@@ -9101,7 +9101,7 @@ OrphanVertexArray* OrphanVertexArray_ctor(OrphanVertexArray* result, Source* sou
     BSTArrayBase_InitialReserve(&result->base, &reserve, count, 2);
 
     OrphanVertexArray* temp = result;
-    BSTScatterTableBase_ForEachImpl_OrphanVertexArray((void*)range, (void**)&temp);
+    BSTScatterTableBase_ForEachImpl_OrphanVertexArray(range, (void**)&temp);
 
     return result;
 }
@@ -10243,7 +10243,7 @@ uint32_t UshortArray::Add(uint16_t&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint16_t));
-    new (&static_cast<uint16_t*>(data)[index]) uint16_t(static_cast<uint16_t&&>(item));
+    new (&static_cast<uint16_t*>(data)[index]) uint16_t(item);
     return index;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Add_BSNavmesh

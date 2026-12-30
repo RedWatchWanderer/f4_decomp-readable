@@ -3285,7 +3285,7 @@ int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, 
 {
     Object2* result = (Object2*)(BSResource_REntryCache_AcquireFresh_NiNode(&arNameID->m80, arData, arResult, apArg1));
     BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apArg1, result);
-    if ((void*)result->m20 != (void*)arResult->m0)
+    if (result->m20 != (void*)arResult->m0)
     {
         void* value5 = arResult->m0;
         Object5* value6 = result->m20;

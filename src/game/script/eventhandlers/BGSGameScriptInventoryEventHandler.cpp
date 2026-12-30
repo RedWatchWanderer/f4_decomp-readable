@@ -6085,7 +6085,7 @@ void* std_Func_impl_Copy_TESObjectREFR(void* src, void* mem)
     }
     if (mem != nullptr)
     {
-        ((void**)mem)[0] = (void*)std_Func_impl_vftable_lambda_ffd3f523;
+        ((void**)mem)[0] = std_Func_impl_vftable_lambda_ffd3f523;
         ((void**)mem)[1] = ((void**)src)[1];
         ((void**)mem)[2] = ((void**)src)[2];
         ((void**)mem)[3] = ((void**)src)[3];

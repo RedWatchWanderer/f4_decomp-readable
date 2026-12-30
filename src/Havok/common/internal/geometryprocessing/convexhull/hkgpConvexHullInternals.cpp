@@ -233,7 +233,7 @@ int64_t * hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConve
           pl1 = *(int64_t **)(0xa00 + l2);
           *(int64_t *)(l2 + 0xa00) = *pl1;
           pl1[8] = l2;
-          ++*(uint32_t *)((bool *)l2 + 0xa18);
+          ++*(uint32_t *)(l2 + 0xa18);
           *(uint32_t *)((bool *)pl1 + 0x2c) = 0;
           *(uint32_t *)((char *)pl1 + 0x34) = 0xffffffff;
           (&*(1 + pl1))[0] = 0;

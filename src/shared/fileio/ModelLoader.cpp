@@ -513,13 +513,13 @@ struct Reference
     TESForm* GetBaseObject() const
     {
         return reinterpret_cast<TESForm* const*>(
-            reinterpret_cast<const uint8_t*>(this) + 0xe0)[0];
+            this + 0xe0)[0];
     }
 
     HandleObject* GetHandleObject()
     {
         return reinterpret_cast<HandleObject*>(
-            reinterpret_cast<uint8_t*>(this) + 0x20);
+            this + 0x20);
     }
 };
 
@@ -8275,7 +8275,7 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(Object* apArg1)
         {
             value5 = 0;
         }
-        if ((void*)value5 != (void*)apArg1->m8)
+        if ((void*)value5 != apArg1->m8)
         {
             Object3* value7 = apArg1->m8;
             if (value5 != 0)
@@ -8397,7 +8397,7 @@ HandleObject* BSAutoQueuedResourceCollection_operator_mul(Holder* holder)
     if (holder->handle == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
         HandleObject* created = (HandleObject*)(*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Allocate(0xe0, 0, false);
         if (created != 0)
@@ -9830,7 +9830,7 @@ void vector_copy_constructor_iterator(void* object, void* source, uint64_t strid
     if (--count < 0)
         return;
     char* current = static_cast<char*>(source);
-    int64_t distance = static_cast<char*>(object) - static_cast<char*>(source);
+    int64_t distance = static_cast<char*>(object) - source;
     do
     {
         char* target = current + distance;
@@ -10867,7 +10867,7 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object
     }
     Object6* value9 = abFreeMemory->m8;
     (*(__int64*)&abFreeMemory->m30) += 0x18;
-    if ((void*)abFreeMemory->m30 >= (void*)&value9->mc00)
+    if (abFreeMemory->m30 >= (void*)&value9->mc00)
     {
         BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_RemoveHeadPage(abFreeMemory, apArg1);
     }
@@ -12485,7 +12485,7 @@ void BSTScatterTableKernel_NoOpFunctor_QueuedReference()
 // @f4 0x1400eff10
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd(Obj* self) { return (Obj*)((char*)self + 0xc00); }
+Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd(Obj* self) { return (Obj*)(self + 0xc00); }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd
 
 // @f4 0x1400eff20
@@ -13218,7 +13218,7 @@ StaticObject* BSTSingletonImplicit_MemoryLevelManager_QInstance()
     uint32_t state = BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier;
     if (state != 2)
     {
-        state = _InterlockedCompareExchange(reinterpret_cast<long*>(&BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier), 1, 0);
+        state = _InterlockedCompareExchange(&BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier, 1, 0);
         if (state == 1)
         {
             uint32_t spinCount = 0;

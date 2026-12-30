@@ -1690,7 +1690,7 @@ bool BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(SmallArray* sel
 {
     int32_t iFlags = self->m_kAllocator.m_uiFlags;
     uint32_t uiCount = iFlags & 0x7fffffff;
-    void* pData = (iFlags < 0) ? (void*)self->m_kAllocator.m_auInline
+    void* pData = (iFlags < 0) ? self->m_kAllocator.m_auInline
                                : self->m_kAllocator.m_pData;
 
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >
@@ -1700,7 +1700,7 @@ bool BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(SmallArray* sel
     if (ok)
     {
         uint16_t* pSlot = (uint16_t*)((self->m_kAllocator.m_uiFlags & 0x80000000)
-                                          ? (void*)self->m_kAllocator.m_auInline
+                                          ? self->m_kAllocator.m_auInline
                                           : self->m_kAllocator.m_pData) + uiIndex;
         if (pSlot != NULL)
             *pSlot = *pValue;
@@ -1761,7 +1761,7 @@ void BSTArray_InsertUninitialized_InventoryUserUIInterfaceEntry(HeapArrayForResi
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&static_cast<BSTArrayBase&>(*array), allocator, data, capacity, count, 0x20);
+    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, count, 0x20);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_InventoryUserUIInterfaceEntry
 

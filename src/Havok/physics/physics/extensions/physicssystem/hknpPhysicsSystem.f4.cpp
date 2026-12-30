@@ -2444,7 +2444,7 @@ private:
 
 void hknpWorld::getBodyCinfo(hknpBodyId bodyId, hknpBodyCinfo& cinfoOut) const
 {
-    hknpScopedReadAccess readAccess(const_cast<hknpThreadSafetyCheck*>(&m_threadSafetyCheck));
+    hknpScopedReadAccess readAccess(&m_threadSafetyCheck);
     m_bodyManager.getBodyCinfo(bodyId, cinfoOut);
 }
 }   // namespace ns_hknpWorld_getBodyCinfo

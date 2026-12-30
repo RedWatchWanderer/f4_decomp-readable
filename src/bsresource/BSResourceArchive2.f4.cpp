@@ -3331,7 +3331,7 @@ BSResource::ErrorCode BSResource::Archive2::Index::AddDataFromReader(const DataR
  Entry e;CursorWithEntry cursor;ErrorCode s=kNone;unsigned int ignored=0;
  for(unsigned int i=0;i<arReader.TotalFiles && s==kNone;++i)
  {
-  s=arReader.pDataLoader->GetData(arReader.spStream,static_cast<EntryHeader*>(&e),sizeof(EntryHeader));
+  s=arReader.pDataLoader->GetData(arReader.spStream,&e,sizeof(EntryHeader));
   if(s==kNone)
   {
    s=arReader.pDataLoader->GetData(arReader.spStream,e.Buffer,sizeof(e.Buffer));

@@ -132,8 +132,8 @@ char* OpenContainerMenuMessage_ctor(char* self, char* arOpenContainerData)
     *reinterpret_cast<uint32_t*>((self + 0x18)) = v2;
     uint32_t v3 = *reinterpret_cast<uint32_t*>((arOpenContainerData + 0x4));
     *reinterpret_cast<uint32_t*>((self + 0x1C)) = v3;
-    uint8_t v4 = *reinterpret_cast<uint8_t*>((arOpenContainerData + 0x8));
-    *reinterpret_cast<uint8_t*>((self + 0x20)) = v4;
+    uint8_t v4 = *((arOpenContainerData + 0x8));
+    *((self + 0x20)) = v4;
     return self;
 }
 
@@ -2684,26 +2684,26 @@ int nsContainerMenu_BatteryCollector_operator_call(__int64 a0, __int64 a1)
     __int64 v1024;
     __int64 v1025;
 
-    *(__int64*)((char*)a0 + 24) = a1;
-    *(int*)((char*)a0 + 32) = 0;
-    v1004 = *(__int64*)((char*)a1 + 8);
+    *(__int64*)(a0 + 24) = a1;
+    *(int*)(a0 + 32) = 0;
+    v1004 = *(__int64*)(a1 + 8);
     v1005 = a0;
     while (IsValid((const void*)v1004, 0))
     {
-        v1006 = *(__int64*)((char*)v1005 + 24);
-        v1007 = *(__int64*)((char*)v1006);
+        v1006 = *(__int64*)(v1005 + 24);
+        v1007 = *(__int64*)(v1006);
         powerArmorBattery = PowerArmor_IsPowerArmorBattery(v1007);
         if (powerArmorBattery != 0)
         {
-            v1021 = *(__int64*)((char*)v1005 + 24);
-            v1022 = *(unsigned int*)((char*)v1005 + 32);
-            v1023 = *(unsigned int*)((char*)v1004 + 32);
-            v1024 = *(__int64*)((char*)v1021);
+            v1021 = *(__int64*)(v1005 + 24);
+            v1022 = *(unsigned int*)(v1005 + 32);
+            v1023 = *(unsigned int*)(v1004 + 32);
+            v1024 = *(__int64*)(v1021);
             v1025 = v1005;
             BSTArray_Add_nsContainerMenu(v1025, (int)v1023, v1024, (int)v1022);
         }
-        *(int*)((char*)v1005 + 32) += 1;
-        v1004 = *(__int64*)((char*)v1004 + 16);
+        *(int*)(v1005 + 32) += 1;
+        v1004 = *(__int64*)(v1004 + 16);
     }
     return 1;
 }

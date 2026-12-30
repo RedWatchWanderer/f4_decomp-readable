@@ -765,7 +765,7 @@ struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
 {
 	AlignedPoint3A() {}
 	AlignedPoint3A(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; }
-	AlignedPoint3A(const AlignedPoint3A& pt) { *reinterpret_cast<__m128*>(this) = pt; }
+	AlignedPoint3A(const AlignedPoint3A& pt) { *this = pt; }
 	AlignedPoint3A(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; }
 
 	void Unitize()

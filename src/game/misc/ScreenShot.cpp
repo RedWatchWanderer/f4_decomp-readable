@@ -136,7 +136,7 @@ void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int apArg2, unsigned i
         unsigned char tmp[16];
         void* result4 = BSFixedString_ctor_char(tmp, "BufferedScreenshot");
         Object2* result5 = (Object2*)(NiTexture_CreateEmpty(result4, 0, 0));
-        if ((void*)apArg1->m0 != (void*)result5)
+        if (apArg1->m0 != (void*)result5)
         {
             NiTexture* value7 = apArg1->m0;
             if (result5 != 0)

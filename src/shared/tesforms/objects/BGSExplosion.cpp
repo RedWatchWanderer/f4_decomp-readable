@@ -148,7 +148,7 @@ namespace ns_BGSExplosion_GetData {
     struct BGSExplosion { char m_pad[1];
     BGSExplosion* GetData();
 };
-BGSExplosion* BGSExplosion::GetData() { return (BGSExplosion*)((char*)this + 0xd8); }
+BGSExplosion* BGSExplosion::GetData() { return (BGSExplosion*)(this + 0xd8); }
 }   // namespace ns_BGSExplosion_GetData
 
 // @f4 0x1402ed3d0

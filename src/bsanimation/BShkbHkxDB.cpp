@@ -1194,8 +1194,8 @@ struct HandleEntry {
       : handle(static_cast<Handle &&>(h)),
         name(static_cast<BSFixedString &&>(n)), nextBusy(~0u) {}
   HandleEntry(HandleEntry &&other) throw()
-      : handle(static_cast<Handle &&>(other.handle)),
-        name(static_cast<BSFixedString &&>(other.name.value)),
+      : handle(other.handle),
+        name(other.name.value),
         nextBusy(other.nextBusy) {
     other.nextBusy = ~0u;
   }
@@ -4852,7 +4852,7 @@ BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkx
 {
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
     BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::REQUEST_NONE;
-    BSResource::ErrorCode e = (BSResource::ErrorCode)BSResource_EntryDBBaseUtil_DemandEntryAction(this, (void*)name, (void*)entry, (void*)&spStream, (void*)&eaction, (int)search);
+    BSResource::ErrorCode e = (BSResource::ErrorCode)BSResource_EntryDBBaseUtil_DemandEntryAction(this, (void*)name, entry, (void*)&spStream, (void*)&eaction, (int)search);
     BSResource_RHandleType_operator_assign_BShkbHkxDB(&result, entry);
     if (eaction == BSResource::EntryDBBaseUtil::REQUEST_ONE)
     {

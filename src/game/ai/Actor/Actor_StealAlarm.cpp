@@ -493,7 +493,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         pOwnerNPC = static_cast<TESNPC*>(pOwner);
 
     Actor* pVictim = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetOwnerIfStealingIsCrime(
-        pOwnerFaction, pOwnerNPC, pCrime, this == (static_cast<PlayerCharacter*>(pPlayer))).get();
+        pOwnerFaction, pOwnerNPC, pCrime, this == (pPlayer)).get();
 
     if (!pVictim)
     {
@@ -618,7 +618,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
 
     if (IsCommandedActor())
     {
-        (static_cast<PlayerCharacter*>(pPlayer))->StealAlarm(apRef, apObj, ainumb, aiTotal, apowner, true);
+        (pPlayer)->StealAlarm(apRef, apObj, ainumb, aiTotal, apowner, true);
     }
     else
     {

@@ -80,7 +80,7 @@ public:
 MovementParametersFixed::MovementParametersFixed()
 {
     uiRefCount = 0;
-    ((void**)this)[0] = (void*)MovementParametersFixed_vftable;
+    ((void**)this)[0] = MovementParametersFixed_vftable;
     MaxRotationSpeedMult.x = -1.0f;
     MaxRotationSpeedMult.y = -1.0f;
     MaxRotationSpeedMult.z = -1.0f;

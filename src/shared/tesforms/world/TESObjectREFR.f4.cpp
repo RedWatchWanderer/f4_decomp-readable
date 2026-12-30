@@ -3870,7 +3870,7 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
                     if (weapon.pObject) {
                         TESObjectWEAP::InstanceData* pWeaponData = static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr);
                         TESAmmo* pAmmo = pWeaponData ? pWeaponData->pAmmo : static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.pAmmo;
-                        if (pAmmo && static_cast<void*>(pAmmo) == static_cast<void*>(apObj)) {
+                        if (pAmmo && pAmmo == static_cast<void*>(apObj)) {
                             if (Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT) != pAmmo) {
                                 BGSObjectInstance kAmmoInstance(reinterpret_cast<TESForm*>(pAmmo), 0);
                                 GetEquipManager()->EquipObject(GetPlayer(), kAmmoInstance, 0,
@@ -9760,7 +9760,7 @@ public:
     {
         if (parentCell) {
             TESWorldSpace* pWorldSpace = parentCell->GetWorldSpace();
-            return pWorldSpace ? static_cast<TESForm*>(pWorldSpace) : static_cast<TESForm*>(parentCell);
+            return pWorldSpace ? pWorldSpace : static_cast<TESForm*>(parentCell);
         }
         TESObjectCELL* pCell = extraList->GetPersistentCell();
         return pCell ? pCell->GetWorldSpace() : 0;

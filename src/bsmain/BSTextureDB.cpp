@@ -1160,7 +1160,7 @@ int BSTextureDB_CreateNullTexture(void* apArg1, Object* apArg2)
     __int64 tmp;
     void* result = BSFixedString_ctor_char(&tmp + 1, apArg1);
     Object2* result2 = (Object2*)(NiTexture_Create(result, 0, 1));
-    if ((void*)apArg2->m0 != (void*)result2)
+    if (apArg2->m0 != (void*)result2)
     {
         Object3* value4 = apArg2->m0;
         if (result2 != 0)
@@ -5093,7 +5093,7 @@ int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData
 {
     Object2* result = (Object2*)(BSResource_REntryCache_AcquireFresh_NiTexture(&arNameID->m80, arData, arResult, apArg1));
     BSResource_RHandleType_operator_assign_TESDataHandler(apArg1, result);
-    if ((void*)result->m20 != (void*)arResult->m0)
+    if ((void*)result->m20 != arResult->m0)
     {
         void* value5 = arResult->m0;
         Object5* value6 = result->m20;

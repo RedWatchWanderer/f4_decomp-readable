@@ -534,7 +534,7 @@ public:
     AlignedPoint3A() {}
     AlignedPoint3A(float afX, float afY, float afZ) { x = afX; y = afY; z = afZ; }
     AlignedPoint3A(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; }
-    AlignedPoint3A(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; }
+    AlignedPoint3A(const __m128& kV) { *this = kV; }
     operator __m128() const { return *reinterpret_cast<const __m128*>(this); }
     const AlignedPoint3A& operator=(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; return *this; }
     AlignedPoint3A operator+(const AlignedPoint3A& kB) const

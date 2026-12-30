@@ -29,7 +29,7 @@ bool NavMeshSearchFitSphere_IsGoalNode(uint8_t *self,uint8_t *apNode)
     BSPathingLocation_ctor_BSFastNavmeshTriLocation(s38,(uint8_t *)(apNode + 8));
     v1 = false;
     if (*(uint8_t * *)&((fields::NavMeshSearchFitSphere *)self)->pAvoidNodeArray != (uint8_t *)0x0) {
-        v2 = ((::BSPathingAvoidNodeArray *)(*(uint8_t * *)&((fields::NavMeshSearchFitSphere *)self)->pAvoidNodeArray))->GetCostForPoint(*(::NiPoint3 const *)((uint8_t *)s38));
+        v2 = ((::BSPathingAvoidNodeArray *)(*(uint8_t * *)&((fields::NavMeshSearchFitSphere *)self)->pAvoidNodeArray))->GetCostForPoint(*(::NiPoint3 const *)(s38));
         if (0.0f < v2) goto LAB;
     }
     if (self[0x1a0] != (uint8_t)0x0) {

@@ -268,7 +268,7 @@ void MovementMessageJump_Read(Owner* self, Target* target)
 struct Obj {
     char m_pad[1];
 };
-Obj* MovementMessageJump_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)((char*)self + 0x10) : 0; }
+Obj* MovementMessageJump_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)(self + 0x10) : 0; }
 
 // @f4 0x142538c10
 // The object reached through the message's path data; its second virtual

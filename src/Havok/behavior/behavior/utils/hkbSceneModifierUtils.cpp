@@ -418,7 +418,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
     Object8* postData;
 
     tls = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)tls->m8 < (void*)tls->m18)
+    if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
         (&entry->m0)[0] = "TthkbCharacterControllerSceneModifier::modify";
@@ -467,7 +467,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
         }
     }
 
-    if ((void*)tls->m8 < (void*)tls->m18)
+    if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
         (&entry->m0)[0] = str_Et;

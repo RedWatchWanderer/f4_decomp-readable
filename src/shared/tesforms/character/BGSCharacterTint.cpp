@@ -1206,7 +1206,7 @@ void MemoryManager_UpdateInitState(void*, int*);
 static inline void ensureAllocator_1402a5750()
 {
     if ((*&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer), reinterpret_cast<int*>(reinterpret_cast<uint32_t*>(&MemoryManager_Instance_uiinitFence)));
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, reinterpret_cast<int*>(reinterpret_cast<uint32_t*>(&MemoryManager_Instance_uiinitFence)));
 }
 
 void* BGSCharacterTint_Entry_CreateFromHeader(uint32_t value)
@@ -3644,7 +3644,7 @@ next:
         {
             if (keepOrder)
             {
-                uint32_t index = (uint32_t)(it.entry - static_cast<ColorEntry*>(list->data));
+                uint32_t index = (uint32_t)(it.entry - list->data);
                 uint32_t after = list->size - index - 1;
                 uint32_t count = after < 1 ? after : 1;
                 list->MoveItems(list->data, index, list->size - count, count, sizeof(ColorEntry));
@@ -3653,7 +3653,7 @@ next:
             }
             else
             {
-                uint32_t index = (uint32_t)(it.entry - static_cast<ColorEntry*>(list->data));
+                uint32_t index = (uint32_t)(it.entry - list->data);
                 if (list->size == 1)
                 {
                     if (list->data)

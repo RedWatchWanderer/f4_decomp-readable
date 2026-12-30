@@ -725,7 +725,7 @@ bool CacheDrive::Task::ValidateSpace(ValidateContext &arCtx) {
     }
     VMessage(">>>>>>>- VALIDATE: NoFreeSpace:  '%s'\r\n", (*it)->Path.QString());
     arCtx.uiTotalSize -= (*it)->uiFileSize;
-    uint32_t uiIndex = (uint32_t)(it - static_cast<OpPtr *>(Ops.data));
+    uint32_t uiIndex = (uint32_t)(it - Ops.data);
     Ops.Remove(uiIndex, 1);
     it = Ops.at(uiIndex);
   }
@@ -3490,7 +3490,7 @@ uint32_t BSTArray_Add_CacheDrive(CountedArray* array, Counted** value) {
         if (slot) {
             *slot = *value;
             if (*value) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*value)->refCount));
+                _InterlockedIncrement((&(*value)->refCount));
             }
         }
     }

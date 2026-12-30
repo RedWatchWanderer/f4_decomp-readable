@@ -145,7 +145,7 @@ class Scale9GridInfoBase : public RefCountImplCore
 public:
     Scale9GridInfoBase()
     {
-        *(void**)this = (void*)Scaleform_Render_Scale9GridInfo_vftable;
+        *(void**)this = Scaleform_Render_Scale9GridInfo_vftable;
     }
 };
 
@@ -291,7 +291,7 @@ class Scale9GridInfoBase : public RefCountImplCore
 public:
     Scale9GridInfoBase()
     {
-        *(void**)this = (void*)Scaleform_Render_Scale9GridInfo_vftable;
+        *(void**)this = Scaleform_Render_Scale9GridInfo_vftable;
     }
 };
 

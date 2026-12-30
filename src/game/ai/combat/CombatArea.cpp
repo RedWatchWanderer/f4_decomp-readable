@@ -1874,7 +1874,7 @@ void BSTSetBase_CopyTo_TESObjectREFR(Source* self, Source* other)
     void* element = other;
     ArrayView view;
     view.data = &element;
-    BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues(reinterpret_cast<void*>(reinterpret_cast<char*>(self) + 8), &view);
+    BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues((reinterpret_cast<char*>(self) + 8), &view);
 }
 }   // namespace ns_BSTSetBase_CopyTo_TESObjectREFR
 
@@ -3868,7 +3868,7 @@ struct TargetObject {
 
 TargetObject* CombatDelegate_void_cdecl_CombatActorKilledEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
     CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = unk_arg2;
     return self;
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatActorKilledEvent_ctor
@@ -3904,7 +3904,7 @@ struct TargetObject {
 
 TargetObject* CombatDelegate_void_cdecl_CombatHoldPositionAreaInvalidatedEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
     CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = unk_arg2;
     return self;
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatHoldPositionAreaInvalidatedEvent_ctor

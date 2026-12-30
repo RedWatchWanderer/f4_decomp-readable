@@ -1379,7 +1379,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 inline uint32_t decref_21(int64_t * v1, int64_t * v3)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v3 + 8))(v3);
     }
@@ -2372,7 +2372,7 @@ uint32_t AddonLoopingSoundEntryPtrArrayScrap::Add(AddonLoopingSoundEntry*&& item
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(AddonLoopingSoundEntry*));
-    new (&static_cast<AddonLoopingSoundEntry**>(data)[index]) AddonLoopingSoundEntry*(static_cast<AddonLoopingSoundEntry*&&>(item));
+    new (&static_cast<AddonLoopingSoundEntry**>(data)[index]) AddonLoopingSoundEntry*(item);
     return index;
 }
 }   // namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Add

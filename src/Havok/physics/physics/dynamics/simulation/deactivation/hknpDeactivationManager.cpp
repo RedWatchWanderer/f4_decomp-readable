@@ -9023,7 +9023,7 @@ __int64 hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid(__int64 obj, __int6
     if (result != 0) {
         do {
             ptr = *(__int64*)obj2;
-            hkUnionFind_addEdge(*(__int64*)obj, (unsigned int)*(int*)((char*)ptr + (__int64)(unsigned int)*(unsigned char*)((char*)result + 8) * 8) + *(int*)result, (unsigned int)*(int*)((char*)ptr + (__int64)(unsigned int)*(unsigned char*)((char*)result + 9) * 8) + *(int*)((char*)result + 4), ptr);
+            hkUnionFind_addEdge(*(__int64*)obj, (unsigned int)*(int*)(ptr + (__int64)(unsigned int)*(unsigned char*)(result + 8) * 8) + *(int*)result, (unsigned int)*(int*)(ptr + (__int64)(unsigned int)*(unsigned char*)(result + 9) * 8) + *(int*)(result + 4), ptr);
             value = (unsigned int)locals.fourth - 1;
             locals.fourth = value;
             if ((int)value > 0) {

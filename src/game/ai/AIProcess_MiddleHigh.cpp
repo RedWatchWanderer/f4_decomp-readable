@@ -2942,7 +2942,7 @@ bool AIProcess::SetAnimationGraphManager(Object4* apArg2)
             _InterlockedIncrement((long*)&pMiddleHigh->spAnimationGraphManager_pPtr->uiRefCount);
             value2 = (BSAnimationGraphManager*)value;
         }
-        if ((void*)apArg2->m0 != (void*)pMiddleHigh->spAnimationGraphManager_pPtr)
+        if (apArg2->m0 != (void*)pMiddleHigh->spAnimationGraphManager_pPtr)
         {
             void* value6 = apArg2->m0;
             MiddleHighProcessData* value7 = pMiddleHigh;
@@ -4919,7 +4919,7 @@ struct bhkCharacterController
 
 void AIProcess::SetCharController(Object3* apArg2)
 {
-    if (pMiddleHigh != 0 && (void*)pMiddleHigh->spCharController_m_pObject != (void*)apArg2->m0)
+    if (pMiddleHigh != 0 && (void*)pMiddleHigh->spCharController_m_pObject != apArg2->m0)
     {
         void* value4 = apArg2->m0;
         MiddleHighProcessData* value5 = pMiddleHigh;
@@ -7296,7 +7296,7 @@ extern "C" void AIProcess_SetFurnitureSubgraphID(AIProcess_SetFurnitureSubgraphI
     if (r8 != nullptr)
     {
         uint64_t rax = *val_rdx;
-        uint64_t* target = (uint64_t*)r8;
+        uint64_t* target = r8;
         target[0x470 / 8] = rax;
     }
 }
@@ -9286,7 +9286,7 @@ void AIProcess::AIProcess_SetEndIdlesPlayed(bool value)
 bool AIProcess_GetEndIdlesPlayed(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   const char *nested = *reinterpret_cast<char *const *>(bytes + 8);
-  if (nested && *reinterpret_cast<const uint8_t *>(nested + 0x4a4)) {
+  if (nested && *(nested + 0x4a4)) {
     return true;
   }
   return false;
@@ -12217,7 +12217,7 @@ extern "C" uint8_t AIProcess_GetPerkRank(void* self, void* apActor, void* apPerk
         Actor_ForEachPerk(apActor, &visitor);
         void* result = visitor.unk10;
         if (result != nullptr) {
-            return *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 8);
+            return *(reinterpret_cast<uint8_t*>(result) + 8);
         }
     }
     return 0;
@@ -16078,7 +16078,7 @@ struct SmallAllocator {
     void *heap;
   };
   void *GetData() {
-    return capacity & 0x80000000u ? static_cast<void *>(local) : heap;
+    return capacity & 0x80000000u ? local : heap;
   }
 };
 struct GraphIDs : SmallAllocator, BSTArrayBase {
@@ -16609,7 +16609,7 @@ extern "C" uint32_t MiddleHighUtil_SaveQueuedItems(QueuedItem* self, BGSSaveForm
             }
             uint32_t r8d = writer->iBufferPosition;
             uint8_t* rdx = writer->Buffer;
-            *reinterpret_cast<uint8_t*>(rdx + r8d) = r15b;
+            *(rdx + r8d) = r15b;
             writer->iBufferPosition = edi;
             ObjectEquipParams_SaveGame(&self->EquipParams_uiStackID, writer);
             self = self->pNext;
@@ -17699,7 +17699,7 @@ extern "C" int32_t AIProcess_MiddleHigh_lambda_2811bfb7_helper_func_cdecl(void* 
     flags = (flags & 0xFFFFFF88U) | 8U;
     void** vtable = *reinterpret_cast<void***>(self);
     typedef void (*VFunc)(void*, uint32_t);
-    VFunc func = reinterpret_cast<VFunc>(reinterpret_cast<uint8_t*>(vtable[0x180 / 8]));
+    VFunc func = reinterpret_cast<VFunc>(vtable[0x180 / 8]);
     func(self, flags);
     bhkNPCollisionObject_SetMotionType(self, 2);
     return 0;

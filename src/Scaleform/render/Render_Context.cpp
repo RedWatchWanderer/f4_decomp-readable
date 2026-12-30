@@ -867,7 +867,7 @@ void Scaleform_Render_ContextImpl_Snapshot_dtor(Snapshot* object)
                         --element;
                     } while (node->unk30 != zero);
 
-                    Disposer* disposer = static_cast<Disposer*>(node->unk10);
+                    Disposer* disposer = node->unk10;
                     --node->unk30;
                     disposer->unk60(node->unk20);
                 }
@@ -3205,7 +3205,7 @@ struct Object
 
 bool Scaleform_List2_IsEmpty(Object* apArg1)
 {
-    return ((void*)apArg1->m8 == apArg1);
+    return (apArg1->m8 == apArg1);
 }
 }   // namespace ns_Scaleform_List2_IsEmpty
 
@@ -3222,7 +3222,7 @@ struct Object
 
 bool Scaleform_List_IsEmpty_RenderNotify(Object* apArg1)
 {
-    return ((void*)apArg1->m8 == (void*)apArg1);
+    return (apArg1->m8 == apArg1);
 }
 }   // namespace ns_Scaleform_List_IsEmpty_RenderNotify
 
@@ -3279,7 +3279,7 @@ struct Object
 
 bool Scaleform_List_IsEmpty_Snapshot(Object* apArg1)
 {
-    return ((void*)apArg1->m8 == apArg1);
+    return (apArg1->m8 == apArg1);
 }
 }   // namespace ns_Scaleform_List_IsEmpty_Snapshot
 
@@ -3296,7 +3296,7 @@ struct Object
 
 bool Scaleform_List_IsEmpty_SnapshotPage(Object* apArg1)
 {
-    return ((void*)apArg1->m8 == (void*)apArg1);
+    return (apArg1->m8 == apArg1);
 }
 }   // namespace ns_Scaleform_List_IsEmpty_SnapshotPage
 
@@ -4492,7 +4492,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 void RenderNotify::ReleaseAllContextData()
 {
     Object2* sub = (Object2*)&m8;
-    if ((void*)sub->m8 != (void*)sub)
+    if (sub->m8 != sub)
     {
         void* value2;
         ContextLock* value3;
@@ -4503,7 +4503,7 @@ void RenderNotify::ReleaseAllContextData()
             EnterCriticalSection(&m10->m10->m70->m10);
             Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(value2);
             LeaveCriticalSection(&value3->m10);
-        } while (sub->m8 != (void*)sub);
+        } while (sub->m8 != sub);
     }
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData
@@ -6610,12 +6610,12 @@ void Context::shutdownRendering_NoLock()
                         value9 = cur2;
                     }
                     cur = (Object3*)cur->m8;
-                } while ((void*)cur != value3);
+                } while (cur != value3);
             }
             pRenderer->vf2(this);
             if (m98 != 0)
             {
-                Scaleform_Event_SetEvent((void*)m98);
+                Scaleform_Event_SetEvent(m98);
                 m98 = 0;
             }
         }

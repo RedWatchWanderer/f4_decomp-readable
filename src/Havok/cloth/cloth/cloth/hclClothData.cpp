@@ -267,7 +267,7 @@ int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
     void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Router* router = *(Router**)((uint8_t*)tls + 0x58);
     int64_t block = router->vf1(0x60);
-    int64_t inst = (block != 0) ? hclClothInstance_ctor(block, aThis, *(uint32_t*)options, (uint32_t*)((uint8_t*)options + 0x10)) : block;
+    int64_t inst = (block != 0) ? hclClothInstance_ctor(block, aThis, *options, (uint32_t*)((uint8_t*)options + 0x10)) : block;
     if (*(uint8_t*)((uint8_t*)options + 4) != 0)
     {
         int32_t i = 0;
@@ -281,8 +281,8 @@ int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
                 {
                     int j = 0;
                     int64_t sd = *(int64_t*)(*(int64_t *)&((fields::hclClothData *)aThis)->m_simClothDatas_m_data + off);
-                    int64_t table = *(int64_t*)(*(int64_t*)((uint8_t*)sd + 0xd8) + (int64_t)*(int32_t*)((uint8_t*)options + 8) * 8);
-                    uint32_t n = *(uint32_t*)((uint8_t*)sd + 0x40);
+                    int64_t table = *(int64_t*)(*(int64_t*)(sd + 0xd8) + (int64_t)*(int32_t*)((uint8_t*)options + 8) * 8);
+                    uint32_t n = *(uint32_t*)(sd + 0x40);
                     if (n != 0)
                     {
                         do

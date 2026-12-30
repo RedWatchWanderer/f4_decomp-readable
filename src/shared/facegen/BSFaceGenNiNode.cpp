@@ -619,7 +619,7 @@ struct BoneMap
         base.uiSize = size;
         base.uiFree = size;
         base.uiLastFree = size;
-        base.pTerminator = (void*)BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator;
+        base.pTerminator = BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         base.pThreadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);

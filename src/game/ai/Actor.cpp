@@ -1149,7 +1149,7 @@ void ActorSounds_ResumeAwakeSound(uint8_t* arActor)
     uint64_t t3;
     t0 = real_3f800000;
     t1 = *(uint64_t*)(arActor + 0x100);
-    *(uint32_t*)((uint8_t*)l28) = 0xffffffffu;
+    *(uint32_t*)(l28) = 0xffffffffu;
     *(uint8_t*)((uint8_t*)l28 + 0x4) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)l28 + 0x4) + 1) = (uint8_t)0x0;
     *(float*)((uint8_t*)l28 + 0xc) = t0;
     *(uint32_t*)((uint8_t*)l28 + 0x8) = 0;
@@ -4739,10 +4739,10 @@ TESTopicInfo * Actor::GetForceGreetTopic()
     if ((v5 != (uint8_t *)0x0) && (v6 = TESPackage_GetDialogueTopic(v5), v6 != 0)) {
         home_8 = false;
         this_01 = (uint8_t *)TESPackage_GetDialogueTopic(v5);
-        v4 = TESTopic_GetMatchingInfo_TESTopicInfo(this_01,&home_8,(uint8_t *)self,pPlayer_2,false, (uint8_t *)0x0,(uint8_t *)0x0, (uint8_t *)0x0);
+        v4 = TESTopic_GetMatchingInfo_TESTopicInfo(this_01,&home_8,self,pPlayer_2,false, (uint8_t *)0x0,(uint8_t *)0x0, (uint8_t *)0x0);
         return (TESTopicInfo *)(v4);
     }
-    v4 = ((uint8_t *)(((BGSStoryTeller *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller))->GetRunningQuestTopicInfo((DIALOGUE_TYPE)(0), (DIALOGUE_SUBTYPE)(1), (TESObjectREFR *)((uint8_t *)self), (TESObjectREFR *)(pPlayer_2), (TESTopic *)((uint8_t *)0x0), (BGSDialogueBranch *)((uint8_t *)0x0), (BGSKeyword *)((uint8_t *)0x0))));
+    v4 = ((uint8_t *)(((BGSStoryTeller *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller))->GetRunningQuestTopicInfo((DIALOGUE_TYPE)(0), (DIALOGUE_SUBTYPE)(1), (TESObjectREFR *)(self), (TESObjectREFR *)(pPlayer_2), (TESTopic *)((uint8_t *)0x0), (BGSDialogueBranch *)((uint8_t *)0x0), (BGSKeyword *)((uint8_t *)0x0))));
     return (TESTopicInfo *)(v4);
 }
 }   // namespace ns_Actor_GetForceGreetTopic
@@ -18235,9 +18235,9 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
         *(uint32_t *)(v8 + 0x20) = *(uint32_t *)(v8 + 0x20) | 6;
         PackageLocation_ctor(s60);
         ((PackageLocation *)(s60))->SetLocType((PACK_LOC_TYPE)(0));
-        ((PackageLocation *)(s60))->SetLocReference((TESObjectREFR *)((uint8_t *)self));
+        ((PackageLocation *)(s60))->SetLocReference((TESObjectREFR *)(self));
         ((TESPackage *)(v8))->SetPackageLocation((PackageLocation const *)(s60));
-        InitializeFields0And8And10((uint8_t *)s78);
+        InitializeFields0And8And10(s78);
         ((TESPackage *)(v8))->SetPackageTarget((PackageTarget *)(s78));
         *(uint32_t *)(v8 + 0xc0) = 0x1b;
         ((PackageTarget *)(*(uint8_t **)(v8 + 0x40)))->SetTargType((PACK_TARG_TYPE)(0));

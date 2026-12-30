@@ -702,7 +702,7 @@ OpResult hkClass::hkClass_getDeclaredDefault_hkStreamWriter(int index, hkStreamW
         int32_t offset = m_defaults[index];
         if (offset >= 0 || offset == -2)
         {
-            const void* data = offset == -2 ? (const void*)s_defaultClassBuffer : (const uint8_t*)m_defaults + offset;
+            const void* data = offset == -2 ? s_defaultClassBuffer : (const uint8_t*)m_defaults + offset;
             visitor->VisitField(data, hkClassMember_getSizeInBytes(&m_declaredMembers[index]));
             return OpResult(0);
         }

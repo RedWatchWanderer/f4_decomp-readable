@@ -3166,14 +3166,14 @@ void bnet_impl_FixedVector_reserve_JsonSubString_10(ElementVector* array, size_t
 {
     size_t available;
     if (array->first != array->last)
-        available = (size_t)(((char*)array->storageEnd - (char*)array->first) >> 4);
+        available = (size_t)(((char*)array->storageEnd - array->first) >> 4);
     else
         available = 10;
 
     if (count <= available)
         return;
 
-    size_t capacity = (size_t)(((char*)array->storageEnd - (char*)array->first) >> 4);
+    size_t capacity = (size_t)(((char*)array->storageEnd - array->first) >> 4);
     if (capacity >= count)
         return;
 
@@ -5251,7 +5251,7 @@ void bnet_impl_FixedVector_push_back_MediaImageFile(Vec* vec, const Item& item)
         {
             Item* slot = reinterpret_cast<Item*>(
                 reinterpret_cast<uint8_t*>(vec) - 0x158 + newCount * 0x178);
-            ::new (static_cast<void*>(slot)) Item(item);
+            ::new (slot) Item(item);
             ++vec->count;
             return;
         }

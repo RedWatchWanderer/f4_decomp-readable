@@ -1271,7 +1271,7 @@ public:
     MagicItem* QSpell() const { return *reinterpret_cast<MagicItem* const*>(reinterpret_cast<const char*>(this) + 0x48); }
     EffectItem* QEffect() const { return *reinterpret_cast<EffectItem* const*>(reinterpret_cast<const char*>(this) + 0x50); }
     float QMagnitude() const { return *reinterpret_cast<const float*>(reinterpret_cast<const char*>(this) + 0x78); }
-    unsigned int QFlags() const { return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 0x84); }
+    unsigned int QFlags() const { return *(reinterpret_cast<const char*>(this) + 0x84); }
     bool QDispelled() const { return ((QFlags() >> 18) & 1) != 0; }
 };
 
@@ -4472,7 +4472,7 @@ char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void*
 {
     *reinterpret_cast<char**>((p1 + 0x18)) = reinterpret_cast<char*>(0xF);
     *reinterpret_cast<char**>((p1 + 0x10)) = 0;
-    *reinterpret_cast<uint8_t*>(p1) = 0x0;
+    *p1 = 0x0;
     std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(p1, p0);
     return p1;
 }

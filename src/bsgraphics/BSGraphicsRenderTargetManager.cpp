@@ -12584,7 +12584,7 @@ void Renderer::SetCSUnorderedAccessTarget(uint32_t index, int slot)
     BSGraphics_CheckCurrentThread();
     uint64_t value = 0;
     if (slot != -1) {
-        value = *(uint64_t*)((uint8_t*)this + (int64_t)slot * 48 + 0xa90);
+        value = *(uint64_t*)(this + (int64_t)slot * 48 + 0xa90);
     }
     Context* ctx = BSGraphics_pCurContext;
     Inner* in;

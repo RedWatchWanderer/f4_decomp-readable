@@ -2393,7 +2393,7 @@ uint8_t* Scaleform_Render_MeshCache_GenerateMesh(uint8_t* self, uint8_t* a1, uin
     uint32_t t1;
     *(uint64_t*)((uint8_t*)l68 + 0x8) = (uint64_t)self;
     t0 = *(uint64_t*)(a2 + 0x58);
-    *(uint64_t*)((uint8_t*)l68) = (uint64_t)Scaleform_Render_MeshVertexOutput_vftable;
+    *(uint64_t*)(l68) = (uint64_t)Scaleform_Render_MeshVertexOutput_vftable;
     *(uint8_t*)((uint8_t*)l68 + 0x10) = (uint8_t)(uint8_t)a6;
     *(uint64_t*)((uint8_t*)l68 + 0x18) = (uint64_t)a2;
     *(uint64_t*)((uint8_t*)l68 + 0x28) = (uint64_t)a4;

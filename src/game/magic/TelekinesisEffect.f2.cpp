@@ -76,7 +76,7 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* self, uint32_t a2, uint
     }
     int eax = uiTelekinesisNoRecastReason;
     if (eax == -1) {
-        eax = MagicSystem_RegisterNoCastReason(reinterpret_cast<void*>(&TelekinesisEffect_GetNoRecastString));
+        eax = MagicSystem_RegisterNoCastReason(&TelekinesisEffect_GetNoRecastString);
         uiTelekinesisNoRecastReason = eax;
     }
     *out = eax;

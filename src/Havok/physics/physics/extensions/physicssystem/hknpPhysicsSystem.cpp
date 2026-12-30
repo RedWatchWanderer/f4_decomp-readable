@@ -2262,7 +2262,7 @@ public:
     {
         char* p = (char*)m_cur;
         char* next = p + numBytes;
-        if (numBytes <= m_slabSize && next <= (char*)m_end)
+        if (numBytes <= m_slabSize && next <= m_end)
         {
             m_cur = next;
             return p;
@@ -2302,7 +2302,7 @@ public:
     {
         char* p = (char*)m_cur;
         char* next = p + numBytes;
-        if (numBytes <= m_slabSize && next <= (char*)m_end)
+        if (numBytes <= m_slabSize && next <= m_end)
         {
             m_cur = next;
             return p;
@@ -2357,7 +2357,7 @@ void hkDeallocateStack_int(int* ptr, int n)
     int numBytes = (n * 4 + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int alignedBytes = (numBytes + 15) & ~15;
-    if (numBytes <= lifo->m_slabSize && reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(ptr) + alignedBytes) == lifo->m_cur && lifo->m_firstNonLifoEnd != ptr) {
+    if (numBytes <= lifo->m_slabSize && (reinterpret_cast<uint8_t*>(ptr) + alignedBytes) == lifo->m_cur && lifo->m_firstNonLifoEnd != ptr) {
         lifo->m_cur = ptr;
     } else {
         hkLifoAllocator_slowBlockFree(lifo, ptr, alignedBytes);

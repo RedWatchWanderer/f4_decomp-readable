@@ -6043,7 +6043,7 @@ void std_Func_class_dtor_ExtraDataList(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -11407,7 +11407,7 @@ extern "C" uint64_t BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 
 extern "C" void* GameScript_AnimCallbackMgr_scalar_deleting_dtor(void* self, uint32_t flags)
 {
-    BSTScatterTableBase_KillTable_AnimationCallbacks((uint8_t*)self + 0x18, (void*)BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks, 1);
+    BSTScatterTableBase_KillTable_AnimationCallbacks((uint8_t*)self + 0x18, BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks, 1);
     BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr = 0;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {

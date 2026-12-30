@@ -3459,7 +3459,7 @@ struct BSTOptional_ShowRolloverParameters
                 Value() = *(const ShowRolloverParameters*)other.buffer;
             else
             {
-                new ((void*)buffer) ShowRolloverParameters(*(const ShowRolloverParameters*)other.buffer);
+                new (buffer) ShowRolloverParameters(*(const ShowRolloverParameters*)other.buffer);
                 hasValue = true;
             }
         }

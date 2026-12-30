@@ -490,7 +490,7 @@ void BSNiLinesConstructor::Flush()
         {
             mesh->vf42(meshData);
         }
-        if ((void*)meshData->m138 != (void*)mesh)
+        if (meshData->m138 != (void*)mesh)
         {
             Object5* oldRef = meshData->m138;
             if (mesh != 0)

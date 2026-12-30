@@ -7666,7 +7666,7 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorRepeat()
 	unsigned int v1 = this->uiSize;
 	Arg1 kResult(this, v1);
 	this->uiSize = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)((char*)this->pBuffer + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)v1);
 	if (v2)
 	{
 	v2->u0 = 3;
@@ -10382,7 +10382,7 @@ void* CombatBehaviorTree_CreateObject_CombatBehaviorSetBlackboardFlag(void** apA
     if (node)
     {
         CombatBehaviorTreeNode_ctor(node);
-        ((void**)node)[0] = (void*)CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorSetBlackboardFlag;
+        ((void**)node)[0] = CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorSetBlackboardFlag;
         *(void**)((uint8_t*)node + 0x28) = *apArg1;
         *((uint8_t*)node + 0x30) = *apArg2;
         return node;

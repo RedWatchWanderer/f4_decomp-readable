@@ -7725,8 +7725,8 @@ void BSVMLoadTask::Run()
     this_00 = (uint8_t *)(BSTSingletonSDMBase_pinstanceS_GameVM + 0x288);
     m_s40.f6 = *(uint64_t *)(self + 0x40);
     GameScript_DataFileHandleReaderWriter_ctor (s58,*(uint8_t **)(self + 0x48),(uint8_t *)(BSTSingletonSDMBase_pinstanceS_GameVM + 0x1e0));
-    ((BSScript::ObjectBindPolicy *)(this_00))->LoadFromBoundInfoBuffer(*(uint64_t *)(self + 0x58), *(BSScript::IHandleReaderWriter const *)((uint8_t *)s58), *(BSStorage const *)((uint8_t *)&m_s40.f0));
-    BSScript_IHandleReaderWriter_dtor((uint8_t *)s58);
+    ((BSScript::ObjectBindPolicy *)(this_00))->LoadFromBoundInfoBuffer(*(uint64_t *)(self + 0x58), *(BSScript::IHandleReaderWriter const *)(s58), *(BSStorage const *)((uint8_t *)&m_s40.f0));
+    BSScript_IHandleReaderWriter_dtor(s58);
     BSMemStorage_dtor((uint8_t *)&m_s40.f0);
     return;
 }

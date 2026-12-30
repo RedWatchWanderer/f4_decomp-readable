@@ -750,7 +750,7 @@ struct C0B7D0_Base
     C0B7D0_Base(PipboyThrottleManager& arThrottleManager, PipboyObject& arInventoryObject)
     {
         PipboyDataGroup_ctor(this, &arThrottleManager, &arInventoryObject);
-        *(void**)((char*)this + 0xe8) = &arInventoryObject;
+        *(void**)(this + 0xe8) = &arInventoryObject;
     }
 };
 
@@ -1176,13 +1176,13 @@ const char* ActorValueInfo_QAbbreviation(void* info);
 void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOutAbbrev)
 {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&arOutAbbrev, &str_empty, 0);
-    void* effectData = *(void* *)&((fields::EffectItem *)apEffect)->pEffectSetting;
+    void* effectData = *(void* *)&(apEffect)->pEffectSetting;
     void* info = *(void**)((uint8_t*)effectData + 0xd8);
     if (info == 0)
         return;
     if (ActorValueInfo_QAbbreviation(info) != 0)
     {
-        void* effect = *(void* *)&((fields::EffectItem *)apEffect)->pEffectSetting;
+        void* effect = *(void* *)&(apEffect)->pEffectSetting;
         if (*(uint32_t*)((uint8_t*)effect + 0xd0) == 0x22)
         {
             void* value = *(void**)((uint8_t*)effect + 0xd8);
@@ -1194,7 +1194,7 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
                 BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&arOutAbbrev, format, abbrev);
                 return;
             }
-            effect = *(void* *)&((fields::EffectItem *)apEffect)->pEffectSetting;
+            effect = *(void* *)&(apEffect)->pEffectSetting;
             value = *(void**)((uint8_t*)effect + 0xd8);
             instance = BSTSingletonImplicit_ActorValue_QInstance();
             if (*(void**)((uint8_t*)instance + 8) == value)
@@ -1336,7 +1336,7 @@ extern "C" int PipboyInventoryData_ProcessEvent_ActorEquipManagerEvent(PipboyInv
         uint8_t* base = reinterpret_cast<uint8_t*>(self) - 0xa0;
         PipboyDataGroup_LockDataGroup(base);
         void* p = *reinterpret_cast<void**>(arg->unk08);
-        uint32_t edi = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x1a);
+        uint32_t edi = *(reinterpret_cast<uint8_t*>(p) + 0x1a);
         if (edi == 0x1d || edi == 0x2b) {
             void* r = TESObjectREFR_GetInventoryItem(reinterpret_cast<void*>(pPlayer_2));
             if (r != nullptr) {
@@ -4011,7 +4011,7 @@ int PipboyInventoryData_lambda_e2ac6d63_operator_call(Context* context, SecondAr
     {
     void* handle = EffectSetting_GetResistanceVariable(object);
     float value = EffectItem_GetMagnitude(arg);
-    BGSEntryPoint_HandleEntryPoint(0x1d, (*reinterpret_cast<void**>(&pPlayer_2)), context->unk00, context->unk08, &value);
+    BGSEntryPoint_HandleEntryPoint(0x1d, (*&pPlayer_2), context->unk00, context->unk08, &value);
 
     if (handle != 0 && value > 0.0f)
     {
@@ -4267,7 +4267,7 @@ uint32_t PipboyInventoryData_lambda_b561313f_operator_call(uint8_t* self, uint8_
             if (((uint64_t)mergeableStackEntry != (uint64_t)0)) {
                 t5 = *(uint64_t*)(self + 0x10);
                 t6 = *(uint32_t*)((uint8_t*)(uint8_t*)t5 + 0x10);
-                *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+                *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 *(uint64_t*)((uint8_t*)l18 + 0x8) = t5;
                 addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t5 + (uint64_t)0x18), ((uint8_t*)l18), t6, 8);
                 if ((addUninitialized != 0xffffffffu)) {
@@ -5050,7 +5050,7 @@ extern "C" int PipboyInventoryData_lambda_c53eda14_operator_call(PipboyInventory
         void** p = self->unk08;
         void* v = *p;
         void* inner = *static_cast<void**>(v);
-        uint8_t flag = *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(inner) + 0x1A);
+        uint8_t flag = *(static_cast<uint8_t*>(inner) + 0x1A);
         PipboyInventoryData_PopulateComparisonInfoForItem(self->unk00, flag, *static_cast<void**>(result));
     }
     return 1;
@@ -5096,8 +5096,8 @@ struct ValueList {
     uint32_t size; // +0x30
 
     bool empty() const { return size == 0; }
-    Iter begin() const { Iter it; it.p = empty() ? 0 : static_cast<ActorValueInfo**>(data); return it; }
-    Iter end() const { Iter it; it.p = empty() ? 0 : static_cast<ActorValueInfo**>(data) + size; return it; }
+    Iter begin() const { Iter it; it.p = empty() ? 0 : data; return it; }
+    Iter end() const { Iter it; it.p = empty() ? 0 : data + size; return it; }
 };
 
 extern void* pPlayer_2;

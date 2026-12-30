@@ -426,7 +426,7 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
         *(__m128*)(self + 0xe0) = t10;
         *(__m128*)(self + 0xf0) = t11;
         t12 = ((uint64_t*)(self + 0x18))[0];
-        *(float*)((uint8_t*)l28) = 0.0f;
+        *(float*)(l28) = 0.0f;
         NiAVObject_Update((uint8_t*)t12, ((uint8_t*)l28));
     }
 }
@@ -2083,7 +2083,7 @@ void atexit_UI3DSceneManager_fBookLight2DiffuseColorR()
     SettingT<INISettingCollection> obj;
     UI3DSceneManager_fBookLight2DiffuseColorR = *(uint64_t*)&obj;
     SettingT_INISettingCollection_InitCollection();
-    void** reg = (void**)SettingT_INISettingCollection_pCollection;
+    void** reg = SettingT_INISettingCollection_pCollection;
     void** vt = (void**)reg[0];
     ((void(__fastcall*)(void*, void*))vt[2])(reg, &UI3DSceneManager_fBookLight2DiffuseColorR);
     Setting_dtor(&UI3DSceneManager_fBookLight2DiffuseColorR);

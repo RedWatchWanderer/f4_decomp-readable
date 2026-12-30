@@ -934,7 +934,7 @@ void NiPathInterpolator::ReplacePctKeys(NiFloatKey* apArg2, unsigned int apArg3,
         {
             value5 = 0;
         }
-        if ((void*)m_spPctData != (void*)value5)
+        if ((void*)m_spPctData != value5)
         {
             NiFloatData* value7 = m_spPctData;
             if (value5 != 0)

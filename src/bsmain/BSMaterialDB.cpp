@@ -3784,7 +3784,7 @@ int BSResource_EntryDBBase_DemandEntry_BSMaterialDB(void* first, const char* nam
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&owned->refCount), desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -5388,7 +5388,7 @@ bool LockWord::BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSShaderData(ui
 {
 	bool acquired = CompareExchange(0x80000000, 1) == 1;
 	if (!acquired) {
-		_InterlockedDecrement(reinterpret_cast<long*>(&value));
+		_InterlockedDecrement(&value);
 		if (spinCount < 10000) {
 			++spinCount;
 			Sleep(0);

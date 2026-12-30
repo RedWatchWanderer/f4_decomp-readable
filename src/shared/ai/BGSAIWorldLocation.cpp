@@ -3532,7 +3532,7 @@ uint64_t BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(Store* store, u
     if (lock)
     {
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&lock->owningThread), 0);
+        _InterlockedExchange(&lock->owningThread, 0);
     }
 
     BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB(store, &released);

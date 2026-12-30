@@ -26,8 +26,8 @@ struct Empty_bnet_VCCS_Fulfillment_Entitlement_ctor {
 struct Record {
     __int64 data[71];
     int tag;
-    void make_empty() { Empty_bnet_VCCS_Fulfillment_Entitlement_ctor* p = (Empty_bnet_VCCS_Fulfillment_Entitlement_ctor*)this; ::new ((void*)p) Empty_bnet_VCCS_Fulfillment_Entitlement_ctor(); }
-    void make_string(const Record& o) { StringRecord* p = (StringRecord*)this; ::new ((void*)p) StringRecord(*(const StringRecord*)&o); }
+    void make_empty() { Empty_bnet_VCCS_Fulfillment_Entitlement_ctor* p = (Empty_bnet_VCCS_Fulfillment_Entitlement_ctor*)this; ::new (p) Empty_bnet_VCCS_Fulfillment_Entitlement_ctor(); }
+    void make_string(const Record& o) { StringRecord* p = (StringRecord*)this; ::new (p) StringRecord(*(const StringRecord*)&o); }
 };
 
 Record* bnet_VCCS_Fulfillment_Details_ctor(Record* self, const Record& o)
@@ -64,8 +64,8 @@ struct Empty_bnet_VCCS_Fulfillment_Entitlement_ctor {
 struct Record {
     __int64 data[71];
     int tag;
-    void make_empty() { Empty_bnet_VCCS_Fulfillment_Entitlement_ctor* p = (Empty_bnet_VCCS_Fulfillment_Entitlement_ctor*)this; ::new ((void*)p) Empty_bnet_VCCS_Fulfillment_Entitlement_ctor(); }
-    void make_string(const Record& o) { StringRecord* p = (StringRecord*)this; ::new ((void*)p) StringRecord(*(const StringRecord*)&o); }
+    void make_empty() { Empty_bnet_VCCS_Fulfillment_Entitlement_ctor* p = (Empty_bnet_VCCS_Fulfillment_Entitlement_ctor*)this; ::new (p) Empty_bnet_VCCS_Fulfillment_Entitlement_ctor(); }
+    void make_string(const Record& o) { StringRecord* p = (StringRecord*)this; ::new (p) StringRecord(*(const StringRecord*)&o); }
 };
 
 Record* bnet_VCCS_Fulfillment_Details_ctor_2(Record* self, const Record& o)

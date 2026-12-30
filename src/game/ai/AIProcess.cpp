@@ -571,7 +571,7 @@ unsigned char AIProcess::IsWandering()
 	{
 	v2 = CurrentPackage_iCurrentProcedureIndex;
 	}
-	Elem3_0* v3 = (Elem3_0*)Procedure_Action.a0[uc02];
+	Elem3_0* v3 = Procedure_Action.a0[uc02];
 	if (v3->a0[(int)v2] == 1)
 	{
 	return 1;

@@ -401,21 +401,21 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void BSOffsetAnimationGenerator_generate(BSOffsetAnimationGenerator* apArg1, void* apArg2, Object3* apArg3, void* apArg4)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TtBSOffsetAnimationGenerator::generate";
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    if ((void*)apArg4 != (void*)apArg3->m0 && apArg3->m0 != 0)
+    if (apArg4 != apArg3->m0 && apArg3->m0 != 0)
     {
         hkbGeneratorOutputUtils_copyGeneratorOutput(apArg3->m0, apArg4, result);
     }
     BSOffsetAnimationGeneratorUtils_generateInternal(apArg1, &apArg1->mb8, &apArg1->mc8, apArg3, apArg4);
-    Object* result4 = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result4->m8 < (void*)result4->m18)
+    Object* result4 = TlsGetValue(hkMonitorStream_m_instance);
+    if (result4->m8 < result4->m18)
     {
         Object2* value6 = result4->m8;
         result4->m8->m0 = "Et";

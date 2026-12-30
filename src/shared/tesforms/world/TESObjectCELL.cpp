@@ -8877,7 +8877,7 @@ void TESObjectCELL::RemoveReference(TESObjectREFR *apRef) {
   RefHandle href = apRef->GetHandle();
   TESForm *base = apRef->objectReference;
   if (!TESDataHandler_bSaveLoad &&
-      (apRef->formType == 65 ? static_cast<Actor *>(apRef) : 0) &&
+      (apRef->formType == 65 ? apRef : 0) &&
       !(flags & 0x400) && !TESObjectREFR_GetEncounterZone(apRef)) {
     if (GetZone())
       TESObjectREFR_SetEncounterZone(apRef, GetZone());
@@ -10400,7 +10400,7 @@ void TESObjectCELL::SetTempDataOffset(TESFile* file, uint32_t val)
     {
         TESFile* over = TESFile_GetThreadSafeParent(file);
         TESFile* f = TESForm_GetFile(this, 0);
-        TESFile* cmp = over ? over : (TESFile*)file;
+        TESFile* cmp = over ? over : file;
         if (cmp == f)
         {
             iTempDataOffset = val;
@@ -10914,7 +10914,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
         }
         if (i->GetType() == 2 && query && query->GetForm() && query->GetType() == 0)
         {
-            cf = ((RegionLoadHandler*)BSTSingletonSDMBase_pinstanceS_TESDataHandler)->GetRegionDataManager()->GetRecord2(i);
+            cf = (BSTSingletonSDMBase_pinstanceS_TESDataHandler)->GetRegionDataManager()->GetRecord2(i);
             if (!cf->GetQueries()->TESRegionObjectList_IsInListTOL(query, true, false))
             {
                 a = a->GetNext();
@@ -15563,7 +15563,7 @@ void TESObjectCELL::InitStatics()
     void* pMemory = AllocateMemory(8);
     if (pMemory)
     {
-        bhkWorld* pWorld = (bhkWorld*)TESObjectCELL_CreateWorld(&center, 0);
+        bhkWorld* pWorld = TESObjectCELL_CreateWorld(&center, 0);
         BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS = pMemory;
         *(bhkWorld**)pMemory = pWorld;
         if (pWorld)
@@ -15685,7 +15685,7 @@ extern "C" void TESObjectCELL_DetachHavok_NiPointer(const TESObjectCELL* self, C
         if (q == nullptr) {
             return;
         }
-        if (*reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(q) + 0x1a) != 0x1b) {
+        if (*(static_cast<uint8_t*>(q) + 0x1a) != 0x1b) {
             return;
         }
     }
@@ -16948,9 +16948,9 @@ extern "C" {
 static __forceinline __m128 quadRsqrt23(const __m128& r)
 {
     const __m128 e = _mm_rsqrt_ps(r);
-    const __m128 he = _mm_mul_ps(e, *reinterpret_cast<const __m128*>(&hkMath_hkSse_floatHalf));
+    const __m128 he = _mm_mul_ps(e, *&hkMath_hkSse_floatHalf);
     const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
-    return _mm_mul_ps(he, _mm_sub_ps(*reinterpret_cast<const __m128*>(&hkMath_hkSse_floatThree), ree));
+    return _mm_mul_ps(he, _mm_sub_ps(*&hkMath_hkSse_floatThree, ree));
 }
 
 static __forceinline hkSimdFloat32 rsqrt23SetZero(const hkSimdFloat32& r)

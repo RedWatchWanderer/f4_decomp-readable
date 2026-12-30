@@ -2526,7 +2526,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* 
         value3 = (uint8_t*)apArg1->m8 + (((unsigned __int64)(unsigned int)apArg1->m18) * 5) * 8;
     }
     int result = 1;
-    if ((void*)value != (void*)value3)
+    if (value != value3)
     {
         Object4* cur = (Object4*)value;
         do
@@ -2547,7 +2547,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* 
                 break;
             }
             cur = (Object4*)((uint8_t*)cur + 0x28);
-        } while (((void*)(cur)) != (void*)value3);
+        } while (((void*)(cur)) != value3);
     }
     return result;
 }

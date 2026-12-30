@@ -347,7 +347,7 @@ void MainMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
     if (bTEMPEnableMainMenuBink.uValue.b
         && !(pMoviePlayer->currentMovie && pMoviePlayer->currentMovie->state == 2) && !bMainBinkShown) {
         Movie::PlaybackSettings settings;
-        settings = Movie::PlaybackSettings::Create(const_cast<char*>("MainMenuLoop.bk2"), 0x30, 0, 1);
+        settings = Movie::PlaybackSettings::Create(("MainMenuLoop.bk2"), 0x30, 0, 1);
         settings.bLoop = 1;
         settings.unknownFlag2 = 1;
         pMoviePlayer->PlayBackground(settings);
@@ -892,14 +892,14 @@ extern char* pPlayer_2;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MainMenu_SaveSettings_Derived(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x1FC));
+    uint8_t value1 = *((self + 0x1FC));
     if (value1 != 0) {
         uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x1F8));
         char* value3 = pPlayer_2;
         PlayerCharacter_SetDifficultyLevel(value3, value2, 0, 0);
-        uint8_t value5 = *reinterpret_cast<uint8_t*>((self + 0x1FC));
+        uint8_t value5 = *((self + 0x1FC));
         if (value5 != 0) {
-            *reinterpret_cast<uint8_t*>((self + 0x1FC)) = 0;
+            *((self + 0x1FC)) = 0;
         }
     }
 }
@@ -1429,7 +1429,7 @@ extern "C" void LoginFunctions_DoLinkedLogin()
     BSPlatform_BSBethesdaPlatform_Logout(BSTSingletonSDMBase_pinstanceS_BSPlatform);
     LoginFunctions_ShowSpinnerText("$Logging you in...");
     void* obj = BSSystemUtility_QInstance();
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8) = reinterpret_cast<void*>(&LoginFunctions_SteamAuthLoginCallback);
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8) = &LoginFunctions_SteamAuthLoginCallback;
     void* obj2 = BSSystemUtility_QInstance();
     BSSystemUtility_AuthenticateUser(obj2);
 }
@@ -1655,7 +1655,7 @@ extern "C" void LoginFunctions_GetMessageOfTheDay()
     void* self = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     FuncImpl impl;
     impl.vtable = &std_Func_impl_vftable_Callable_fun_char;
-    impl.callable = reinterpret_cast<void*>(&LoginFunctions_MessageOfTheDayCallback);
+    impl.callable = &LoginFunctions_MessageOfTheDayCallback;
     impl.self = &impl;
     BSPlatform_BSBethesdaPlatform_GetMOTDAsync(self, &impl);
 }
@@ -1981,7 +1981,7 @@ extern "C" void LoginFunctions_LoginCallback(int mode)
         if (LoginFunctions_bLoginNeedsLink != 0) {
             LoginFunctions_bLoginNeedsLink = 0;
             void* p = BSSystemUtility_QInstance();
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0xa8) = reinterpret_cast<void*>(&LoginFunctions_SteamAuthLinkCallback);
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0xa8) = &LoginFunctions_SteamAuthLinkCallback;
             void* q = BSSystemUtility_QInstance();
             BSSystemUtility_AuthenticateUser(q);
         }
@@ -1997,7 +1997,7 @@ extern "C" void LoginFunctions_LoginCallback(int mode)
         LoginFunctions_bLoginNeedsLink = 0;
         LoginFunctions_bDoUnamePassLoginAfterEula = 1;
         void* p = BSSystemUtility_QInstance();
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0xa8) = reinterpret_cast<void*>(&LoginFunctions_SteamAuthLinkCallback);
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0xa8) = &LoginFunctions_SteamAuthLinkCallback;
         void* q = BSSystemUtility_QInstance();
         BSSystemUtility_AuthenticateUser(q);
         LoginFunctions_EnterEulaScreen();
@@ -3247,7 +3247,7 @@ void std_Func_class_dtor_MainMenu(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -4281,7 +4281,7 @@ struct ObjectWithPointer18 {
 };
 
 bool std_Func_class_Local_BSExternalServerStatusInfo(ObjectWithPointer18 *object) {
-  return object->pointer18 == static_cast<void *>(object);
+  return object->pointer18 == object;
 }
 
 // @f4 0x1412a7340
@@ -4390,7 +4390,7 @@ FuncImpl* CopyFunc(FuncImpl* src, FuncImpl* where)
         if (!where)
             std::_Xbad_alloc();
     }
-    ::new ((void*)where) FuncImpl(*src);
+    ::new (where) FuncImpl(*src);
     return where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_6d435926
@@ -4520,7 +4520,7 @@ void std_Func_class_Reset_Func_class(Holder* self, Holder* source)
         self->object = object;
         return;
     }
-    if ((void*)object == (void*)source) {
+    if ((void*)object == source) {
         self->object = (Object*)object->Clone(self);
         return;
     }
@@ -4609,7 +4609,7 @@ void std_Func_class_Tidy_MainMenu(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }

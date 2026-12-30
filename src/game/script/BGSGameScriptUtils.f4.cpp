@@ -4802,7 +4802,7 @@ namespace BSScript
             kBool
         };
 
-        TypeInfo(RawType eType) : uiRawType(0) { *reinterpret_cast<RawType*>(&uiRawType) = eType; }
+        TypeInfo(RawType eType) : uiRawType(0) { *&uiRawType = eType; }
 
         uint64_t uiRawType;
     };

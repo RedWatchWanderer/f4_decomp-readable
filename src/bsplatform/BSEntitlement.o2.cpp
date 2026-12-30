@@ -98,7 +98,7 @@ void std_Med3_bnet_ExternalIdAccountInfo(void* first, void* last, void* result);
 
 void std_Median_bnet_ExternalIdAccountInfo(void* first, void* middle, void* last)
 {
-    ptrdiff_t count = (static_cast<char*>(last) - static_cast<char*>(first)) / 0xa8;
+    ptrdiff_t count = (static_cast<char*>(last) - first) / 0xa8;
 
     if (count > 0x28)
     {

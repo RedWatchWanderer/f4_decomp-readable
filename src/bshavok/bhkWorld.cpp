@@ -11622,7 +11622,7 @@ void* hknpBSWorld_scalar_deleting_dtor(hknpBSWorld* apArg1, unsigned int apArg2)
         {
             value4 = apArg1->ma;
         }
-        Object3* __restrict result4 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* __restrict result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result4->m58->vf2(apArg1, value4);
         value7 = value4;
     }

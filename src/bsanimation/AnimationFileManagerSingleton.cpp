@@ -63,11 +63,11 @@ AnimationFileManagerSingleton* AnimationFileManagerSingleton_ctor(AnimationFileM
         BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton = p - 8;
     else
         BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton = 0;
-    self->vptr = (void*)AnimationFileManagerSingleton_vftable;
+    self->vptr = AnimationFileManagerSingleton_vftable;
     Functor f;
-    f.vptr = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.data = (void*)WaitingForEventSendAS;
-    BSTArrayBase_SetAllocSize((void*)WaitingForEventSendAS_iSize, &f, WaitingForEventSendAS_iAllocSize, uiMaxExpectedLoadedIdlesSC, 0x28);
+    f.vptr = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.data = WaitingForEventSendAS;
+    BSTArrayBase_SetAllocSize(WaitingForEventSendAS_iSize, &f, WaitingForEventSendAS_iAllocSize, uiMaxExpectedLoadedIdlesSC, 0x28);
     return self;
 }
 }   // namespace ns_AnimationFileManagerSingleton_ctor
@@ -329,7 +329,7 @@ void AnimationFileManagerSingleton::CancelAllLoadingIdlesForGraphManager(const S
     {
         uint32_t remaining = count - found;
         uint32_t removeCount = 1;
-        LoadingIdleAnimData* item = (LoadingIdleAnimData*)WaitingForEventSendAS + found;
+        LoadingIdleAnimData* item = WaitingForEventSendAS + found;
         --remaining;
         if (remaining < removeCount)
             removeCount = remaining;
@@ -1532,7 +1532,7 @@ void BSTArray_ConditionalRemove_lambda_669773bc(BSTArray<LoadedIdleAnimData, BST
         {
             if (abRemoveFast)
             {
-                uint32_t index = static_cast<uint32_t>(current.item - static_cast<Item*>(array->data));
+                uint32_t index = static_cast<uint32_t>(current.item - array->data);
                 uint32_t remaining = array->size - index - 1;
                 uint32_t count = remaining < 1 ? remaining : 1;
                 static_cast<Item*>(array->data)[index].~Item();
@@ -1542,7 +1542,7 @@ void BSTArray_ConditionalRemove_lambda_669773bc(BSTArray<LoadedIdleAnimData, BST
             }
             else
             {
-                uint32_t index = static_cast<uint32_t>(current.item - static_cast<Item*>(array->data));
+                uint32_t index = static_cast<uint32_t>(current.item - array->data);
                 array->Remove(index, 1);
                 current = IdleAnimIterator(array->size == 0 ? nullptr : static_cast<Item*>(array->data) + index);
             }
@@ -3098,7 +3098,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& a_where)
 {
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry28*)data);
+	uint32_t index = (uint32_t)(a_where.m_entry - data);
 	BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(index, 1);
 	if (size == 0)
 		return EntryIterator(0);

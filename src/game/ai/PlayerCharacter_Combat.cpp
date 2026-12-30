@@ -1820,7 +1820,7 @@ extern "C" void PlayerCharacter_AddLastOneHandItem(void* rcx, void* rdx)
     PlayerCharacter_AddLastOneHandItem_Target* rax = *(PlayerCharacter_AddLastOneHandItem_Target**)((uint8_t*)rdx + 0x10);
     if (rax->type < 2)
     {
-        void* next_rcx = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rcx) + 0xC98);
+        void* next_rcx = (reinterpret_cast<uint8_t*>(rcx) + 0xC98);
         BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(next_rcx);
     }
 }

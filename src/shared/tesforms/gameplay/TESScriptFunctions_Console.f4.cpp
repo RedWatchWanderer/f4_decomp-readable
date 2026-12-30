@@ -2634,7 +2634,7 @@ struct LocalBSTThreadScrapFunction
     ~LocalBSTThreadScrapFunction()
     {
         if (pPtr)
-            ((void(*)(void*, bool))(*(void***)pPtr)[4])(pPtr, pPtr != (void*)this);
+            ((void(*)(void*, bool))(*(void***)pPtr)[4])(pPtr, pPtr != this);
     }
 };
 

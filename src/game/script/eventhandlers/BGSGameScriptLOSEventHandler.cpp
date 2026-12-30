@@ -1493,7 +1493,7 @@ void BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call(const char** a_p
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call(char* self, char* apCurEvent, char* arbRemove)
 {
-    *reinterpret_cast<uint8_t*>(arbRemove) = 0;
+    *arbRemove = 0;
     char* value1 = *reinterpret_cast<char**>(apCurEvent);
     char* value2 = *reinterpret_cast<char**>(self);
     char* value3 = *reinterpret_cast<char**>(value2);
@@ -1511,14 +1511,14 @@ uint32_t BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call(char* self, 
                 uint32_t result12 = (*reinterpret_cast<uint32_t (***)(char*, char*, char*, char*)>(value1))[2](value1, value9, arbRemove, value6);
                 if (result12 == 0) {
                     char* value13 = *reinterpret_cast<char**>((self + 0x18));
-                    uint8_t value14 = *reinterpret_cast<uint8_t*>(value13);
+                    uint8_t value14 = *value13;
                     char* value15 = *reinterpret_cast<char**>(apCurEvent);
                     *reinterpret_cast<uint32_t*>((value15 + 0x28)) = value14;
                     char* value16 = *reinterpret_cast<char**>((self + 0x20));
-                    *reinterpret_cast<uint8_t*>(value16) = 1;
+                    *value16 = 1;
                     return 0;
                 }
-                *reinterpret_cast<uint8_t*>(arbRemove) = 1;
+                *arbRemove = 1;
                 return 0;
             }
             return 1;
@@ -3080,7 +3080,7 @@ void std_Func_class_dtor_Object_TESObjectREFR(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -4068,7 +4068,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if (apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             BSsprintf_char_uint64(tmp, 0x400, "Unknown LOS event type %u", apArg1->m8->m0->m0);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
@@ -4937,7 +4937,7 @@ void std_Func_class_Tidy_Object_TESObjectREFR(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }

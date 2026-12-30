@@ -255,7 +255,7 @@ CombatEventHandler::CombatEventHandler()
         {
             _InterlockedIncrement(reinterpret_cast<long*>(static_cast<char*>(newVm) + 8));
         }
-        pVM.ptr = static_cast<void*>(newVm);
+        pVM.ptr = newVm;
         if (oldVm)
         {
             if (_InterlockedDecrement(reinterpret_cast<long*>(static_cast<char*>(oldVm) + 8)) == 0)
@@ -1384,14 +1384,14 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     locals.item15 = obj2;
     BSTScatterTableBase_ForEachImpl_lambda_3647a27c(value12, twelfth2);
     if (ptr2 != 0) {
-        value14 = *(int*)((char*)ptr2 + 4);
+        value14 = *(int*)(ptr2 + 4);
         if (value14 + -1 == 0) {
             *(int*)ptr2 = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)(ptr2 + 4), (long)0, (long)(int)value14);
             goto done;
         }
-        _InterlockedDecrement((long*)((char*)ptr2 + 4));
+        _InterlockedDecrement((long*)(ptr2 + 4));
     }
     done:
     ptr3 = obj + 96;
@@ -1409,7 +1409,7 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
         if (value18 + -1 == 0) {
             *(int*)ptr3 = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((long*)((char*)ptr3 + 4), (long)0, (long)(int)value18);
+            _InterlockedCompareExchange((long*)(ptr3 + 4), (long)0, (long)(int)value18);
             goto done2;
         }
         _InterlockedDecrement((long*)(ptr3 + 4));
@@ -1426,14 +1426,14 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     locals.eleventh = obj2;
     BSTScatterTableBase_ForEachImpl_lambda_37f4ed17(value20, eighth2);
     if (ptr4 != 0) {
-        value22 = *(int*)((char*)ptr4 + 4);
+        value22 = *(int*)(ptr4 + 4);
         if (value22 + -1 == 0) {
             *(int*)ptr4 = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)(ptr4 + 4), (long)0, (long)(int)value22);
             return;
         }
-        _InterlockedDecrement((long*)((char*)ptr4 + 4));
+        _InterlockedDecrement((long*)(ptr4 + 4));
     }
     return;
 }
@@ -2002,7 +2002,7 @@ int BGSGameScriptCombatEventHandler_lambda_88ddc075_operator_call(__int64 obj)
     unsigned char flag;
     unsigned char flag2;
     if (*(unsigned char*)*(__int64*)obj != 0) {
-        ptr = *(__int64*)((char*)obj + 8);
+        ptr = *(__int64*)(obj + 8);
         value = 1;
         *(__int64*)ptr;
         value2 = (__int64)&flag2;
@@ -4297,7 +4297,7 @@ struct MemCtx {
 struct TypeInfo {
     uint64_t raw;
     TypeInfo() {}
-    TypeInfo(uint32_t ty) : raw(0) { *reinterpret_cast<uint32_t*>(&raw) = ty; }
+    TypeInfo(uint32_t ty) : raw(0) { *&raw = ty; }
 };
 
 struct Variable {
@@ -6285,7 +6285,7 @@ void GameScript_MagicEffectApplyFilterSet_ForceReleaseObject(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptCombatEventHandler_lambda_75e24f64_operator_call(char* self, char* arg1, char* aspList, char* arRemove)
 {
-    *reinterpret_cast<uint8_t*>(arRemove) = 0;
+    *arRemove = 0;
     char* value1 = *reinterpret_cast<char**>(aspList);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
@@ -6293,7 +6293,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_75e24f64_operator_call(char* sel
         char* value4 = *reinterpret_cast<char**>(aspList);
         uint32_t value5 = *reinterpret_cast<uint32_t*>((value4 + 0x18));
         bool value6 = value5 == 0;
-        *reinterpret_cast<uint8_t*>(arRemove) = value6;
+        *arRemove = value6;
     }
     return 1;
 }
@@ -9246,7 +9246,7 @@ ScrapFunctionResult* BSCore_CreateThreadScrapFunction_HitRegistrationList(
     void* impl = ScrapHeap_Allocate(heap, 0x60, 8);
     if (impl != nullptr)
     {
-        *(const void**)impl = (const void*)std_Func_impl_vftable_HitRegistrationList;
+        *(const void**)impl = std_Func_impl_vftable_HitRegistrationList;
         *(Lambda_5d8681848633998c5ca861884ca1c57f*)((unsigned char*)impl + 8) = v10;
         result->pImpl = impl;
     }
@@ -9310,7 +9310,7 @@ ScrapFunctionResult* BSCore_CreateThreadScrapFunction_lambda_c09462a9(
     void* impl = ScrapHeap_Allocate(heap, 0x60, 8);
     if (impl != nullptr)
     {
-        *(const void**)impl = (const void*)std_Func_impl_vftable_lambda_c09462a9;
+        *(const void**)impl = std_Func_impl_vftable_lambda_c09462a9;
         *(Lambda_5d8681848633998c5ca861884ca1c57f*)((unsigned char*)impl + 8) = v10;
         result->pImpl = impl;
     }
@@ -16588,7 +16588,7 @@ void std_Func_class_dtor_HitRegistrationList(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -16621,7 +16621,7 @@ void std_Func_class_dtor_MagicEffectApplyRegistrationList(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -16654,7 +16654,7 @@ void std_Func_class_dtor_RadiationDamageRegistrationList(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }

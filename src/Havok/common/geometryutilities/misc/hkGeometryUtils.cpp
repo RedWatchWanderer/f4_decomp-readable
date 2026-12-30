@@ -2749,7 +2749,7 @@ void hkArrayBase_hkGeometryUtils_Node_Edge_pushBack(ItemArray* array, void* owne
 
     Edge* slot = array->data + array->size;
     if (slot != 0)
-        hkGeometryUtils_Node_Edge_ctor((void*)slot, (void*)source);
+        hkGeometryUtils_Node_Edge_ctor(slot, (void*)source);
 
     array->size++;
 }

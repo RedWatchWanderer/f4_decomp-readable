@@ -1676,7 +1676,7 @@ long _CopyImage(const void* pPixels, size_t size, const TexMetadata& metadata, u
                     size_t dpitch = images[index].rowPitch;
                     size_t spitch = timages[index].rowPitch;
 
-                    const uint8_t* pSrc = const_cast<const uint8_t*>(timages[index].pixels);
+                    const uint8_t* pSrc = timages[index].pixels;
                     if (!pSrc)
                         return 0x80004003;
 
@@ -1748,7 +1748,7 @@ long _CopyImage(const void* pPixels, size_t size, const TexMetadata& metadata, u
                     size_t dpitch = images[index].rowPitch;
                     size_t spitch = timages[index].rowPitch;
 
-                    const uint8_t* pSrc = const_cast<const uint8_t*>(timages[index].pixels);
+                    const uint8_t* pSrc = timages[index].pixels;
                     if (!pSrc)
                         return 0x80004003;
 

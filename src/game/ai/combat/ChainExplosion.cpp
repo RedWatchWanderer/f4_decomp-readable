@@ -567,7 +567,7 @@ bool BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5(void* a
     int id = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
     TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast(
-        TESForm_GetFormByNumericID(id), 0, (const void*)TESForm_RTTI_Type_Descriptor, (const void*)Projectile_RTTI_Type_Descriptor, 0);
+        TESForm_GetFormByNumericID(id), 0, TESForm_RTTI_Type_Descriptor, Projectile_RTTI_Type_Descriptor, 0);
     if (ref && (ref->flags28 & 0x3ff) == 0) {
         *dst = BSUntypedPointerHandle_21_5_hNull_address;
         return ok;

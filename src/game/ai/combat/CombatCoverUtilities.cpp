@@ -1559,7 +1559,7 @@ Object2*CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apArg2)
         value25 = cur2;
     }
     Object2* result23 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
-    if ((void*)spAimController != (void*)result23)
+    if (spAimController != (void*)result23)
     {
         CombatAimController* value28 = spAimController;
         if (result23 != 0)
@@ -2308,7 +2308,7 @@ void CombatCoverSearch_LoadGame(CombatCoverSearch* apArg1, BGSLoadGameBuffer* ap
     Object2* result3 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
     apArg1->pCoverSearchResult = result3;
     Object2* result4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
-    if ((void*)apArg1->spSearchArea != (void*)result4)
+    if (apArg1->spSearchArea != (void*)result4)
     {
         CombatPathingSearchArea* value6 = apArg1->spSearchArea;
         if (result4 != 0)
@@ -3105,7 +3105,7 @@ bool CombatCoverUtilities_CheckCoverLocation_CombatNavmeshSearchNode(CombatNavme
         CombatCoverSearch_SetCoverLocation(apCoverSearch, &spLocation);
         if (_InterlockedDecrement((long*)((uint8_t*)pResult + 8)) == 0)
         {
-            (*(code_t**)(*(int64_t*)pResult + 8))(pResult);
+            (*(code_t**)(*pResult + 8))(pResult);
         }
     }
     return pResult != 0;
@@ -5391,7 +5391,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
 {
     CombatObjectT_LoadGame_CombatObject(apArg1, apArg2);
     Object2* result2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
-    if ((void*)apArg1->spCoverSearch != (void*)result2)
+    if (apArg1->spCoverSearch != (void*)result2)
     {
         CombatCoverSearch* value4 = apArg1->spCoverSearch;
         if (result2 != 0)
@@ -5412,7 +5412,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
     }
     Object2* result4;
     result4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
-    if ((void*)apArg1->spPathingDebugData != (void*)result4)
+    if (apArg1->spPathingDebugData != (void*)result4)
     {
         CombatPathingDebugData* value8 = apArg1->spPathingDebugData;
         if (result4 != 0)
@@ -5431,7 +5431,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
         }
     }
     Object2* result6 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
-    if ((void*)apArg1->spSearchArea != (void*)result6)
+    if (apArg1->spSearchArea != (void*)result6)
     {
         CombatPathingSearchArea* value12;
         value12 = apArg1->spSearchArea;
@@ -17942,9 +17942,9 @@ bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, u
     *(float*)((uint8_t*)l18 + 0x4) = t0;
     t2 = *(float*)(arLocation + 0x8);
     *(float*)((uint8_t*)l18 + 0x8) = t1;
-    h8 = (uint64_t)((uint8_t*)l18);
+    h8 = (uint64_t)(l18);
     *(float*)((uint8_t*)l18 + 0xc) = t2;
-    *(uint16_t*)((uint8_t*)l18) = (uint16_t)0x0;
+    *(uint16_t*)(l18) = (uint16_t)0x0;
     *(uint8_t*)((uint8_t*)l18 + 0x3) = (uint8_t)0x0;
     r3 = BSTArray_ForEach_lambda_162f7a33((self + 0x10), (uint8_t*)&h8);
     return ((uint32_t)r3 == 1);

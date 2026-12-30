@@ -305,7 +305,7 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
                 {
                     Object4* value5 = m138;
                     BSShaderProperty_SetFlag(result2, 0x25, ((unsigned __int64)(m138->m30 & 0x2000000000) > 0));
-                    if (value5->m58->m50 != 0 && (void*)result2->m58->m50 != (void*)value5->m58->m50)
+                    if (value5->m58->m50 != 0 && result2->m58->m50 != (void*)value5->m58->m50)
                     {
                         Object6* value7 = result2->m58;
                         void* value8 = value5->m58->m50;
@@ -326,7 +326,7 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
                 value12 = value11;
             }
             result2->vf42(this);
-            if ((void*)spAdditionalShaderProperty != (void*)result2)
+            if (spAdditionalShaderProperty != (void*)result2)
             {
                 Object9* value14 = spAdditionalShaderProperty;
                 _InterlockedIncrement((long*)&result2->m8);

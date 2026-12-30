@@ -463,7 +463,7 @@ void MovementActorAvoidanceParameters_CopyTo(TargetObject* self, SourceObject* s
 uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start) {
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < fields[4] && result == UINT32_MAX; ++i) {
-        const uint32_t* data = (fields[0] & 0x80000000u) ? reinterpret_cast<const uint32_t*>(fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
+        const uint32_t* data = (fields[0] & 0x80000000u) ? (fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
         if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
             result = i;
         }

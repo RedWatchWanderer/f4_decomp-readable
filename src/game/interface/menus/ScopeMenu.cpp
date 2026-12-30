@@ -93,7 +93,7 @@ void ScopeMenu_dtor(char* self)
     *reinterpret_cast<char**>(((self + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
     char* value1 = pPlayer_2;
-    *reinterpret_cast<uint8_t*>((value1 + 0xE01)) &= 0xF7;
+    *((value1 + 0xE01)) &= 0xF7;
     char* result2 = Interface3D_Renderer_GetByName((self + 0x48));
     if (result2 != 0) {
         Interface3D_Renderer_Disable(result2);

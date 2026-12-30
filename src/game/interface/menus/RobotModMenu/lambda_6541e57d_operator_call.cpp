@@ -81,9 +81,9 @@ LAB:
         }
         nsUIUtils_pModdedObject = 0;
         nsUIUtils_pModdedInstanceData = 0;
-        if ((((v1) || ((*(uint8_t **)self[2] != (uint8_t *)0x0 && (*(uint8_t **)self[2] == apMod)))) && (v5 = ((uint8_t *)(::BGSConstructibleObject::FindRecipe((::TESForm const *)(apMod)))), v5 != (uint8_t *)0x0)) && (v1 = ((::BGSMod::Attachment::Mod *)((uint8_t *)apMod))->CanBeUsedOnForm((::TESForm *)(*(uint8_t **)self[3]), *(::ExtraDataList const *)(GetExtra(*(uint8_t **)self[1]))), v1)) {
+        if ((((v1) || ((*(uint8_t **)self[2] != (uint8_t *)0x0 && (*(uint8_t **)self[2] == apMod)))) && (v5 = ((uint8_t *)(::BGSConstructibleObject::FindRecipe((::TESForm const *)(apMod)))), v5 != (uint8_t *)0x0)) && (v1 = ((::BGSMod::Attachment::Mod *)(apMod))->CanBeUsedOnForm((::TESForm *)(*(uint8_t **)self[3]), *(::ExtraDataList const *)(GetExtra(*(uint8_t **)self[1]))), v1)) {
             if (!((v3 == (uint8_t *)0x0) || (*(int64_t *)(v3 + 0x50) == 0))) {
-                v2 = ::BGSMod::Attachment::Mod::CalculateRankForPlayerMadeMod(*(::TESBoundObject const *)(*(uint8_t **)self[3]), *(::BGSMod::Attachment::Mod const *)((uint8_t *)apMod));
+                v2 = ::BGSMod::Attachment::Mod::CalculateRankForPlayerMadeMod(*(::TESBoundObject const *)(*(uint8_t **)self[3]), *(::BGSMod::Attachment::Mod const *)(apMod));
                 do {
                     BSTArray_Add_RobotModMenu ((uint8_t *)(*self + 0x2d0),v3,apMod,'\x01', *(uint8_t *)(BuildABot_pCurrentModNode + 0x4c));
                     v2 = v2 + 0xff;

@@ -3154,7 +3154,7 @@ void bnet_CallbackWrapper_Call_helper_2(__int64 obj, __int64 unused, __int64 unu
     __int64 ptr = *(__int64*)obj;
     __int64 value2 = obj2 + 24;
     __int64 ptr2 = *(__int64*)(ptr + 0x148);
-    *(int*)((char*)ptr2 + 0x20) = (unsigned int)*(int*)obj2;
+    *(int*)(ptr2 + 0x20) = (unsigned int)*(int*)obj2;
     unsigned int value3 = *(int*)(obj2 + 4);
     __int64 ptr3 = ptr2 + 40;
     *(int*)(ptr2 + 0x24) = value3;
@@ -3176,7 +3176,7 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Copy_impl_unsigned_char_unsigned_char(void* dst, void* src, void* end)
 {
-    size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
+    size_t count = reinterpret_cast<uint8_t*>(src) - dst;
     void* result = reinterpret_cast<uint8_t*>(end) + count;
     memmove(end, dst, count);
     return result;
@@ -3197,7 +3197,7 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_unsigned_char_unsigned_char(void* dst, void* src, void* end)
 {
-    size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
+    size_t count = reinterpret_cast<uint8_t*>(src) - dst;
     void* result = reinterpret_cast<uint8_t*>(end) + count;
     memmove(end, dst, count);
     return result;
@@ -3210,7 +3210,7 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_unsigned_char_unsigned_char_Scalar_ptr_iterator_tag(void* dst, void* src, void* end)
 {
-    size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
+    size_t count = reinterpret_cast<uint8_t*>(src) - dst;
     void* result = reinterpret_cast<uint8_t*>(end) + count;
     memmove(end, dst, count);
     return result;
@@ -7535,7 +7535,7 @@ struct Elem_bnet_impl_detail_FixedString_ctor_char_32
 
 inline void Construct(Elem_bnet_impl_detail_FixedString_ctor_char_32* where, const Elem_bnet_impl_detail_FixedString_ctor_char_32& v)
 {
-    new ((void*)where) Elem_bnet_impl_detail_FixedString_ctor_char_32(v);
+    new (where) Elem_bnet_impl_detail_FixedString_ctor_char_32(v);
 }
 
 struct VectorBuffer

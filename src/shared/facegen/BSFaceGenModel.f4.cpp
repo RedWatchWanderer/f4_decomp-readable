@@ -240,7 +240,7 @@ public:
 };
 inline uint32_t decref_17(int64_t * v1, int64_t * v3)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v3 + 8))(v3);
     }
@@ -281,7 +281,7 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
         *(uint8_t **)aspReturnMesh = v6;
         if (v4 != (uint8_t *)0x0) {
             v6 = v4 + 8;
-            if (_InterlockedDecrement((long *)&*(int *)v6) == 0) {
+            if (_InterlockedDecrement((long *)&*v6) == 0) {
                 (*(void (**)(uint8_t *))(*(int64_t *)v4 + 8))(v4);
             }
         }

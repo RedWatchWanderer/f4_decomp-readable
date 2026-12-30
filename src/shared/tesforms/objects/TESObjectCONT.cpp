@@ -390,7 +390,7 @@ bool TESObjectCONT::Load(TESFile* file)
         case 'CMAD':
         case 'DTSD':
         case 'TSED':
-            BGSDestructibleObjectForm_LoadChunk(static_cast<BGSDestructibleObjectForm*>(this), file);
+            BGSDestructibleObjectForm_LoadChunk(this, file);
             break;
         case 'CDOM':
             {
@@ -409,7 +409,7 @@ bool TESObjectCONT::Load(TESFile* file)
         case 'LDOM':
         case 'DSOM':
         case 'TDOM':
-            TESModel_LoadModelChunk(static_cast<ContModel*>(this), file);
+            TESModel_LoadModelChunk(this, file);
             break;
         case 'DEOC':
         case 'OTNC':
@@ -470,7 +470,7 @@ bool TESObjectCONT::Load(TESFile* file)
             }
             break;
         case 'LLUF':
-            TESFullName_LoadFullNameChunk(static_cast<TESFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case 'MANO':
             TESFile_GetChunkFormID_BGSListForm(file, &pContainsOnlyList);
@@ -524,7 +524,7 @@ bool TESObjectCONT::Load(TESFile* file)
             }
             break;
         case 'SPRP':
-            BGSPropertySheet_Load(static_cast<BGSPropertySheet*>(this), file);
+            BGSPropertySheet_Load(this, file);
             break;
         case 'ZISK':
             BGSKeywordForm_Load(file);

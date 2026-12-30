@@ -707,13 +707,13 @@ struct NiPick
 
 void NiPick::Results::ClearArray(bool release)
 {
-    *(uint32_t*)((uint8_t*)this + 0x18) = 0;
+    *(uint32_t*)(this + 0x18) = 0;
     if (!release)
         return;
 
-    for (int i = 0; i < (int)*(uint16_t*)((uint8_t*)this + 0x12); ++i)
+    for (int i = 0; i < (int)*(uint16_t*)(this + 0x12); ++i)
     {
-        Record* record = (*(Record***)((uint8_t*)this + 8))[i];
+        Record* record = (*(Record***)(this + 8))[i];
 
         RefObj* first = record->first;
         if (first)
@@ -732,7 +732,7 @@ void NiPick::Results::ClearArray(bool release)
                 second->vf1();
         }
 
-        record = (*(Record***)((uint8_t*)this + 8))[i];
+        record = (*(Record***)(this + 8))[i];
 
         second = *(RefObj**)((uint8_t*)record + 0x30);
         if (second)
@@ -748,13 +748,13 @@ void NiPick::Results::ClearArray(bool release)
                 first->vf1();
         }
 
-        NiBSScrapAdapter_DeallocateFromScrap((*(Record***)((uint8_t*)this + 8))[i]);
+        NiBSScrapAdapter_DeallocateFromScrap((*(Record***)(this + 8))[i]);
     }
 
-    for (uint16_t j = 0; j < *(uint16_t*)((uint8_t*)this + 0x12); ++j)
-        (*(Record***)((uint8_t*)this + 8))[j] = 0;
+    for (uint16_t j = 0; j < *(uint16_t*)(this + 0x12); ++j)
+        (*(Record***)(this + 8))[j] = 0;
 
-    *(uint32_t*)((uint8_t*)this + 0x12) = 0;
+    *(uint32_t*)(this + 0x12) = 0;
 }
 }   // namespace ns_NiPick_Results_ClearArray
 

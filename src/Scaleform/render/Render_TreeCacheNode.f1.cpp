@@ -4009,7 +4009,7 @@ TransformFlags TreeCacheNode::updateCulling(
     if (culled && reason == TransformCulled && data->GetFlags() & NF_3DChild)
         culled = false;
 
-    if (culled && (this != (TreeCacheNode*)pRoot))
+    if (culled && (this != pRoot))
     {
         if (!(GetFlags() & NF_Culled))
         {

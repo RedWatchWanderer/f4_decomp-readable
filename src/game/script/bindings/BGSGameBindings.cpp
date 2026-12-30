@@ -970,7 +970,7 @@ uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(uint64_t self, uint8_t* a
         if (((uint8_t)r1 != (uint8_t)0x0)) {
             t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
             t3 = *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x10);
-            *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = t2;
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t2 + (uint64_t)0x18), ((uint8_t*)l18), t3, 8);
             if (((*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
@@ -5439,7 +5439,7 @@ uint32_t BSStorage_Read_bool(char* self, char* arkValue)
     uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
     if (result2 == 0) {
         uint8_t value3 = out1;
-        *reinterpret_cast<uint8_t*>(arkValue) = value3;
+        *arkValue = value3;
     }
     return result2;
 }
@@ -13596,7 +13596,7 @@ extern char* appMain;
 void GameScript_FadeThenMainMenuCallback_OnFadeComplete()
 {
     char* v1 = appMain;
-    *reinterpret_cast<uint8_t*>((v1 + 0x25)) = 0x1;
+    *((v1 + 0x25)) = 0x1;
 }
 
 // @f4 0x1413ce890

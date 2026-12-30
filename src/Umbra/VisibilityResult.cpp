@@ -253,7 +253,7 @@ Umbra::VisibilityResult::VisibilityResult(Umbra::QueryContext& queryContext,
         this->transformer = aligned;
         void* linkedTarget = includeTransform ? aligned->storage : nullptr;
         aligned->active = 1;
-        static_cast<RenderStateBlock&>(*aligned) = transformer;
+        (*aligned) = transformer;
         aligned->linkedState = linkedTarget;
         aligned->linkedCount = 0;
     }

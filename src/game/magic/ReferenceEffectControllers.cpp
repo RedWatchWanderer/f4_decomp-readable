@@ -2337,7 +2337,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
   u9 = *(uint64_t *)&((fields::WeaponEnchantmentController *)self)->pTarget;
   u6 = Actor_GetMagicEquipSlot(u9,u4);
   pu7 = (uint64_t *)TESObjectREFR_GetEquipIndex(u9,(uint64_t)(h8),u6);
-  pl8 = (int64_t *)Actor_GetCurrentWeapon(u9,(uint64_t)(s18.m0),*(uint32_t *)pu7);
+  pl8 = (int64_t *)Actor_GetCurrentWeapon(u9,(uint64_t)(s18.m0),*pu7);
   iFirstPerson = 1;
   l2 = *pl8;
   sp = s18.m8;

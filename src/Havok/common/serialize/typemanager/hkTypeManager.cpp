@@ -239,7 +239,7 @@ void hkTypeManager_Type_getTypePath(ListNode* node, PtrArray* array)
     array->unk08 = 0;
     while (node != 0) {
         if (array->unk08 == (array->unk0c & 0x3fffffff))
-            hkArrayUtil_reserveMore(reinterpret_cast<uint32_t*>(&hkContainerHeapAllocator_s_alloc), reinterpret_cast<EntryArray*>(array), 8);
+            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, reinterpret_cast<EntryArray*>(array), 8);
 
         array->data[(int64_t)(int32_t)array->unk08] = node;
         array->unk08++;

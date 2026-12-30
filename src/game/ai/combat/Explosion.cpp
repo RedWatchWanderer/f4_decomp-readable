@@ -487,14 +487,14 @@ void BGSObjectInstance_ctor_TESForm(void*, void*, void*);
 Explosion* Explosion_ctor(Explosion* apExplosion)
 {
     TESObjectREFR_ctor(apExplosion);
-    apExplosion->vt0 = (void*)Explosion_vftable_TESForm;
-    (&apExplosion->vt20)[0] = (void*)Explosion_vftable_BSHandleRefObject;
-    apExplosion->vt30 = (void*)Explosion_vftable_BSActiveGraphIfInactiveEvent;
-    apExplosion->vt38 = (void*)Explosion_vftable_BSAnimationGraphEvent;
-    apExplosion->vt40 = (void*)Explosion_vftable_BGSInventoryListEvent;
-    (&apExplosion->vt48)[0] = (void*)Explosion_vftable_IAnimationGraphManagerHolder;
-    apExplosion->vt50 = (void*)Explosion_vftable_IKeywordFormBase;
-    (&apExplosion->vt58)[0] = (void*)Explosion_vftable_ActorValueOwner;
+    apExplosion->vt0 = Explosion_vftable_TESForm;
+    (&apExplosion->vt20)[0] = Explosion_vftable_BSHandleRefObject;
+    apExplosion->vt30 = Explosion_vftable_BSActiveGraphIfInactiveEvent;
+    apExplosion->vt38 = Explosion_vftable_BSAnimationGraphEvent;
+    apExplosion->vt40 = Explosion_vftable_BGSInventoryListEvent;
+    (&apExplosion->vt48)[0] = Explosion_vftable_IAnimationGraphManagerHolder;
+    apExplosion->vt50 = Explosion_vftable_IKeywordFormBase;
+    (&apExplosion->vt58)[0] = Explosion_vftable_ActorValueOwner;
     hknpClosestUniqueBodyIdHitCollector_ctor(0x110 + (((((int8_t*)apExplosion)))));
     apExplosion->hExplosionDBHandle = 0;
     apExplosion->fAge = 0;
@@ -3506,9 +3506,9 @@ extern "C" {
 static __forceinline __m128 quadRsqrt23(const __m128& r)
 {
     const __m128 e = _mm_rsqrt_ps(r);
-    const __m128 he = _mm_mul_ps(e, *reinterpret_cast<const __m128*>(&hkMath_hkSse_floatHalf));
+    const __m128 he = _mm_mul_ps(e, *&hkMath_hkSse_floatHalf);
     const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
-    return _mm_mul_ps(he, _mm_sub_ps(*reinterpret_cast<const __m128*>(&hkMath_hkSse_floatThree), ree));
+    return _mm_mul_ps(he, _mm_sub_ps(*&hkMath_hkSse_floatThree, ree));
 }
 
 static __forceinline hkSimdFloat32 rsqrt23SetZero(const hkSimdFloat32& r)

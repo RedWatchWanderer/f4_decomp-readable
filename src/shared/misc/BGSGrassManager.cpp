@@ -591,11 +591,11 @@ extern "C" void BGSGrassManager_SetEnabled(BGSGrassManager* self, bool flag)
     if (flag != 0 && bDrawShaderGrass_uValue_str != 0) {
         float threshold = real_3f000000 + fGrassMinStartFadeDistance_uValue_str;
         if (fGrassStartFadeDistance_uValue_str >= threshold) {
-            *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x80) = 1;
+            *(reinterpret_cast<uint8_t*>(self) + 0x80) = 1;
             return;
         }
     }
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x80) = 0;
+    *(reinterpret_cast<uint8_t*>(self) + 0x80) = 0;
 }
 }   // namespace ns_BGSGrassManager_SetEnabled
 
@@ -2169,7 +2169,7 @@ struct TargetObject {
 TargetObject* NameContext_ctor(TargetObject* self, void* apNameText) {
     const char* mesh_path = "meshes\\";
     void* result = BSResource_PrepareName(self, 0x104, (const char*)apNameText, mesh_path);
-    ((TargetObject*)self)->unk_field_33 = result;
+    (self)->unk_field_33 = result;
     return self;
 }
 

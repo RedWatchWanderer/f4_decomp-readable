@@ -3344,7 +3344,7 @@ void RemoveInlineArrayRange(void* array, uint32_t index, uint32_t count)
 
     if (count == base->size) {
         void* items = (*reinterpret_cast<uint32_t*>(storage) & 0x80000000u)
-            ? static_cast<void*>(storage + 8)
+            ? (storage + 8)
             : *reinterpret_cast<void**>(storage + 8);
         if (items)
             base->size = 0;
@@ -3353,7 +3353,7 @@ void RemoveInlineArrayRange(void* array, uint32_t index, uint32_t count)
 
     uint32_t remaining = base->size - index - count;
     void* items = (*reinterpret_cast<uint32_t*>(storage) & 0x80000000u)
-        ? static_cast<void*>(storage + 8)
+        ? (storage + 8)
         : *reinterpret_cast<void**>(storage + 8);
     base->MoveItems(items, index, index + count, remaining, 16);
     base->size -= count;
@@ -3457,7 +3457,7 @@ struct FXIterator
 // Removes the element at the iterator and returns an iterator to the element that took its place.
 FXIterator* BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_RemoveAt(FXArray* array, FXIterator* result, volatile ActiveFX* where)
 {
-    __int64 index = ((const char*)where->pBreakableParticles - (const char*)array->data) / 40;
+    __int64 index = ((const char*)where->pBreakableParticles - array->data) / 40;
     uint32_t iSize = array->size;
     if (iSize == 1)
     {
@@ -3792,7 +3792,7 @@ public:
 
 Iter ElemArray::erase(const Iter& it)
 {
-    uint32_t index = (uint32_t)(it.ptr - (Elem*)data);
+    uint32_t index = (uint32_t)(it.ptr - data);
     uint32_t count = 1;
     uint32_t tail = size - index - count;
     uint32_t moveCount = tail < count ? tail : count;

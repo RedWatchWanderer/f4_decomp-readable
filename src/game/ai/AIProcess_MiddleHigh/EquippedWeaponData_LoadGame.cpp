@@ -47,12 +47,12 @@ void EquippedWeaponData::LoadGame(::BGSLoadFormBuffer * apLoadGameBuffer, ::Equi
     uint32_t home_8 [2];
 
     home_8[0] = 0;
-    ((::BGSLoadGameBuffer *)((uint8_t *)a1))->LoadFormID(*(unsigned int *)(home_8));
+    ((::BGSLoadGameBuffer *)(a1))->LoadFormID(*(unsigned int *)(home_8));
     v1 = ((uint8_t *)(::TESForm::GetFormByNumericID(home_8[0])));
     v2 = RTDynamicCast(v1,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&TESAmmo_RTTI_Type_Descriptor),0);
     *(uint64_t *)(self + 0x10) = v2;
-    ((::BGSLoadGameBuffer *)((uint8_t *)a1))->LoadDataEndian((void *)(self + 0x18), 4, 4);
-    ((::BGSLoadGameBuffer *)((uint8_t *)a1))->LoadDataEndian((void *)(self + 0x38), 4, 4);
+    ((::BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x18), 4, 4);
+    ((::BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x38), 4, 4);
     if (*(int64_t *)a2 != 0) {
         if (*(int64_t *)(a2 + 8) != 0) {
             v4 = *(int64_t *)(*(int64_t *)(a2 + 8) + 0x88);

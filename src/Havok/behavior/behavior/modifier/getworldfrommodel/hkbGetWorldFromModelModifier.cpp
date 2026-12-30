@@ -38,7 +38,7 @@ hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier()
 {
     hkbNode_ctor_hkbNodeType(this, (hkbNodeType)0x4d);
     m_enable_m_bool = (uint8_t)0x1;
-    ((void**)this)[0] = (void*)hkbGetWorldFromModelModifier_vftable;
+    ((void**)this)[0] = hkbGetWorldFromModelModifier_vftable;
     m_translationOut.unk00 = g_vectorfConstants_2_m128_f32_0;
     m_rotationOut.unk00 = g_vectorfConstants_32_m128_f32_0;
 }

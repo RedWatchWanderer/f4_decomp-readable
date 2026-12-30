@@ -221,7 +221,7 @@ namespace BSScript
                 case kIdentifier:
                 case kString:
                 case kStackSelf:
-                    new (reinterpret_cast<void*>(cValBuffer)) BSFixedString(*reinterpret_cast<const BSFixedString*>(arOther.cValBuffer));
+                    new (cValBuffer) BSFixedString(*reinterpret_cast<const BSFixedString*>(arOther.cValBuffer));
                     break;
                 case kNone:
                 case kInt:

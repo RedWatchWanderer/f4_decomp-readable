@@ -38,7 +38,7 @@ namespace HeapMH
 class AllocEngineMH
 {
 public:
-    void SetLimitHandler(void* handler) { *(void**)((char*)this + 0x248) = handler; }   // pLimHandler at +0x248
+    void SetLimitHandler(void* handler) { *(void**)(this + 0x248) = handler; }   // pLimHandler at +0x248
 };
 }
 

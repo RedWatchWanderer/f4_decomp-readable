@@ -46,7 +46,7 @@ void hkbInternal::hks::BytecodeWriter::dumpHeader()
     h[11] = 0;
     h[12] = 3;
     h[13] = *(int *)(*(int64_t *)(*(int64_t *)self + 0x10) + 0x1c0) != 0;
-    ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)((uint8_t *)h), 0xe);
+    ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)(h), 0xe);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(0xd);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(0);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(5);

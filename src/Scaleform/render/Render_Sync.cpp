@@ -582,7 +582,7 @@ extern "C" void* Scaleform_ListAllocBase_Alloc_FenceFrame()
         *reinterpret_cast<uint64_t*>(p + 0x00) = 0;
         *reinterpret_cast<uint64_t*>(p + 0x08) = 0;
         *reinterpret_cast<uint64_t*>(p + 0x10) = 0;
-        *reinterpret_cast<uint8_t*>(p + 0x18) = 0;
+        *(p + 0x18) = 0;
         *reinterpret_cast<uint64_t*>(p + 0x20) = 0;
         *reinterpret_cast<uint64_t*>(p + 0x28) = 0;
         *reinterpret_cast<uint64_t*>(p + 0x30) = 0;

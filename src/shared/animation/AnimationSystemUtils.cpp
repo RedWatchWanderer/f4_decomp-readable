@@ -3209,7 +3209,7 @@ struct SmallArr {
     };
     uint32_t size;
 
-    void* Data() { return local ? (void*)inlineBuf : buf; }
+    void* Data() { return local ? inlineBuf : buf; }
     void Clear();
 };
 
@@ -3703,7 +3703,7 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_WillEventChangeState
     Target* target = *arg;
     if (target)
     {
-        if (*(void**)BShkbAnimationGraph_GetGraphTypeImpl(target) == BShkbAnimationGraph_GraphTypeName)
+        if (*BShkbAnimationGraph_GetGraphTypeImpl(target) == BShkbAnimationGraph_GraphTypeName)
         {
             Target* target2 = *arg;
             Owner* owner = self->m_pOwner;
@@ -3884,7 +3884,7 @@ struct SubBehaviorArray {
     BSTArrayBase base;
 
     void* Data() {
-        return (capacity & 0x80000000u) ? (void*)inlineBuffer : heapBuffer;
+        return (capacity & 0x80000000u) ? inlineBuffer : heapBuffer;
     }
 };
 
@@ -5157,7 +5157,7 @@ struct SmallArray10 : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBa
 // from srcIndex to destIndex within the array's storage (inline or heap).
 void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems(SmallArray10* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
-    void* data = (array->capacityAndFlag & 0x80000000) ? static_cast<void*>(array->inlineData) : array->heapData;
+    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
     array->MoveItems(data, destIndex, srcIndex, count, 0x8);
 }
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems
@@ -5174,7 +5174,7 @@ struct SmallArray
     };
     BSTArrayBase base;          // 0x18
 
-    void* Data() { return (flags & 0x80000000) ? (void*)inlineData : heapData; }
+    void* Data() { return (flags & 0x80000000) ? inlineData : heapData; }
 
     void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_RemoveFast(uint32_t index, uint32_t count);
 };

@@ -2308,9 +2308,9 @@ static inline void ReleaseSource(Value* value)
     int bitsCopy = value->bits;
     if ((bitsCopy & 0x1f) > 9) {
         if ((uint8_t)((uint32_t)bitsCopy >> 9) & 1)
-            Scaleform_GFx_AS3_Value_AddRefWeakRef((Value*)value);
+            Scaleform_GFx_AS3_Value_AddRefWeakRef(value);
         else
-            Scaleform_GFx_AS3_Value_AddRefInternal((Value*)value);
+            Scaleform_GFx_AS3_Value_AddRefInternal(value);
     }
 }
 

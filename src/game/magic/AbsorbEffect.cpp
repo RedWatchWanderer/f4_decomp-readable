@@ -186,12 +186,12 @@ void AbsorbEffect::ModifyOnStart()
     uint32_t home_8;
     int64_t home_10;
 
-    ((ValueModifierEffect *)((uint8_t *)self))->ValueModifierEffect::ModifyOnStart();
+    ((ValueModifierEffect *)(self))->ValueModifierEffect::ModifyOnStart();
     home_8 = *(uint32_t *)(self + 0x38);
     home_10 = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((uint8_t *)&home_8, (uint8_t *)&home_10);
     v3 = *(int64_t *)self;
-    v5 = ((ActiveEffect *)((uint8_t *)self))->GetMagnitude();
+    v5 = ((ActiveEffect *)(self))->GetMagnitude();
     w_v4.v = home_10;
     (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,home_10,-v5,0);
     if (w_v4.v != 0) {

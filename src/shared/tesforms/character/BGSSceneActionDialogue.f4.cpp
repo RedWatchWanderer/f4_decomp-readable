@@ -1343,7 +1343,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                                 }
                             }
                         }
-                        else if (actor == TESObjectREFR_pPlayerRefr && (((TESObjectREFR*)spref) == pPlayer_2 || iHeadTrackTargetA.size >= 1))
+                        else if (actor == TESObjectREFR_pPlayerRefr && ((spref) == pPlayer_2 || iHeadTrackTargetA.size >= 1))
                         {
                             TESObjectRefSmartPtr sphead(actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(4)));
                             if (!sphead)

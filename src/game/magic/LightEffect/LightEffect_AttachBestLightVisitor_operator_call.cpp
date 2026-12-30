@@ -27,7 +27,7 @@ uint32_t LightEffect_AttachBestLightVisitor_operator_call(uint8_t *self, uint8_t
                 v2 = ((::ActiveEffect *)(*(uint8_t **)(self + 8)))->GetMagnitude();
                 v3 = ((::ActiveEffect *)(this_00))->GetMagnitude();
                 if (v3 <= v2) {
-                    LightEffect_DetachLight((uint8_t *)this_00);
+                    LightEffect_DetachLight(this_00);
                     return 1;
                 }
             }

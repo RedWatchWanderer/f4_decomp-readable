@@ -7522,7 +7522,7 @@ void BSTArray_InsertUninitialized_float_bool(ScrapArrayForResize* array, uint32_
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&static_cast<BSTArrayBase&>(*array), allocator, data, capacity, count, 0xc);
+    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, count, 0xc);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_float_bool
 
@@ -7542,7 +7542,7 @@ void BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle(HeapArrayForResize* ar
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&static_cast<BSTArrayBase&>(*array), allocator, data, capacity, count, 0x18);
+    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, count, 0x18);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle
 
@@ -7562,7 +7562,7 @@ void BSTArray_InsertUninitialized_CombatNavmeshSearchNode(HeapArrayForResize* ar
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&static_cast<BSTArrayBase&>(*array), allocator, data, capacity, count, 0x28);
+    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, count, 0x28);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_CombatNavmeshSearchNode
 
@@ -10261,7 +10261,7 @@ struct SmallArray30 : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBa
 // from srcIndex to destIndex within the array's storage (inline or heap).
 void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems(SmallArray30* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
-    void* data = (array->capacityAndFlag & 0x80000000) ? static_cast<void*>(array->inlineData) : array->heapData;
+    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
     array->MoveItems(data, destIndex, srcIndex, count, 0x18);
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems

@@ -321,7 +321,7 @@ hkbNode::hkbNode(hkFinishLoadedObjectFlag flag)
     m_cachedBindables_m_capacityAndFlags = (uint32_t)0x80000000;
     m_cachedBindables_m_data = 0;
     m_cachedBindables_m_size = 0;
-    ((void**)this)[0] = (void*)hkbNode_vftable;
+    ((void**)this)[0] = hkbNode_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_name, flag);
     if (flag.unk00) {
         *(uint8_t*)((uint8_t*)this + 0x43) = 0;

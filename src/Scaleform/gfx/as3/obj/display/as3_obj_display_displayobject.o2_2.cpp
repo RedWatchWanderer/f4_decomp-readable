@@ -1623,11 +1623,11 @@ Object* Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(void
 
 void LoaderInfo::bytesTotalGet(Object6* apArg2)
 {
-    Object* result = (Object*)Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
+    Object* result = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
     if (result != 0)
     {
-        Object* result2 = (Object*)Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
-        Object2* result3 = (Object2*)result2->vf66();
+        Object* result2 = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
+        Object2* result3 = result2->vf66();
         apArg2->m0 = result3->m38->m18->m40->m50;
         return;
     }
@@ -4809,7 +4809,7 @@ public:
     {
         Release();
         SetKind(kObject);
-        value = VU(static_cast<void*>(nullptr));
+        value = VU(nullptr);
     }
 
     unsigned long Flags;
@@ -6926,7 +6926,7 @@ void Sprite::graphicsGet(Object8* apArg2)
         {
             Object5* sub = (Object5*)&m78;
             Object7* value3 = sub->m0;
-            Object6* result2 = (Object6*)m60->vf83();
+            Object6* result2 = m60->vf83();
             if (result2 != 0)
             {
                 ++result2->m8;
@@ -6939,7 +6939,7 @@ void Sprite::graphicsGet(Object8* apArg2)
             (&((Object5*)&m78)->m0->m48)[0] = m60;
         }
     }
-    if ((void*)value7 != (void*)apArg2)
+    if ((void*)value7 != apArg2)
     {
         if (value7->m0 != 0)
         {
@@ -9863,7 +9863,7 @@ void LoaderInfo::Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parametersGet
         result = (Object4*)(Scaleform_GFx_AS3_VM_MakeObject(t2, &tmp));
     }
     void* __restrict value10 = result->m0;
-    if ((void*)result->m0 != (void*)apArg2->m0)
+    if (result->m0 != apArg2->m0)
     {
         void* value9 = (&result->m0)[0];
         if (apArg2->m0)

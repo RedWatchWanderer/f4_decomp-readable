@@ -601,7 +601,7 @@ void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsig
             ShadowSceneNode_RemoveLight_NiLight(value4, spPointLight_m_pObject2);
         }
         ptr = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
-        if (*(__int64*)((char*)ptr + 0x28) != 0) {
+        if (*(__int64*)(ptr + 0x28) != 0) {
             TaskQueueInterface_QueueNodeDetach(*(__int64*)TaskQueueInterface_pInstance, ptr);
         }
         if (targetAsActor != 0) {
@@ -610,7 +610,7 @@ void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsig
         ptr2 = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
         if (ptr2 != 0) {
             *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject = 0;
-            interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr2 + 8));
+            interlockedDecrement = _InterlockedDecrement((long*)(ptr2 + 8));
             if (interlockedDecrement == 0) {
                 ((VObject*)ptr2)->Unk_01();
             }

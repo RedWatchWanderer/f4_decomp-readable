@@ -320,7 +320,7 @@ void* hkgpMesh_dtor(hkgpMesh* apArg1)
         }
         value2->m0 = 0;
         value2->mc = 0x80000000;
-        Object4* result3 = (Object4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object4* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result3->m58->vf2(value2, 0x28);
         value7 = value2;
     }
@@ -10857,7 +10857,7 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpTriangulatorType(Object* apArg1,
         {
             value5 = apArg1->ma;
         }
-        Object2* result5 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result5->m58->vf2(apArg1, value5);
     }
     return apArg1;
@@ -10953,7 +10953,7 @@ Object* hkgpTriangulatorType_scalar_deleting_dtor(Object* apArg1, int apArg2)
         {
             value9 = apArg1->ma;
         }
-        Object3* result8 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result8 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result8->m58->vf2(apArg1, value9);
         value12 = value9;
     }
@@ -12954,7 +12954,7 @@ struct hkArrayBase {
         int numConstruct = n - m_size;
         CellData* q = m_data + m_size;
         for (int i = 0; i < numConstruct; ++i) {
-            ::new (static_cast<void*>(q + i)) CellData();
+            ::new ((q + i)) CellData();
         }
         m_size = n;
     }
@@ -13012,7 +13012,7 @@ struct hkArrayBase {
         int numConstruct = n - m_size;
         CellData* q = m_data + m_size;
         for (int i = 0; i < numConstruct; ++i) {
-            ::new (static_cast<void*>(q + i)) CellData();
+            ::new ((q + i)) CellData();
         }
         m_size = n;
     }
@@ -13216,7 +13216,7 @@ struct hkArrayBase {
         int numConstruct = n - m_size;
         CellData* q = m_data + m_size;
         for (int i = 0; i < numConstruct; ++i) {
-            ::new (static_cast<void*>(q + i)) CellData();
+            ::new ((q + i)) CellData();
         }
         m_size = n;
     }

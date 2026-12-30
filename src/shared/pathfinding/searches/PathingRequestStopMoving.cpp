@@ -21,7 +21,7 @@ extern void PathingRequest_ctor(void);
 uint64_t * PathingRequestStopMoving_ctor(uint64_t * __restrict self)
 {
   PathingRequest_ctor();
-  *(uint64_t *)self = (uint64_t)&DAT_13f798bed[0x142d01328u - 0x13f798bed];
+  *self = (uint64_t)&DAT_13f798bed[0x142d01328u - 0x13f798bed];
   uint8_t *bytes;
   bytes = (uint8_t *)self;
   bytes[0x83] = bytes[0x83] & 0xfe;

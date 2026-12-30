@@ -536,7 +536,7 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                     pTarget->GetRef(targContext), sprefSuspicious);
                 TESObjectREFR* pSuspicious = sprefSuspicious;
-                bResult = (apSuspect == (Actor*)pSuspicious) || (pSuspicious == 0);
+                bResult = (apSuspect == pSuspicious) || (pSuspicious == 0);
             }
             break;
 

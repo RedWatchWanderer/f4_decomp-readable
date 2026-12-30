@@ -337,7 +337,7 @@ struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 
     inline hknpContactPointSolverProperties* getSolverProperties() const
     {
-        return (hknpContactPointSolverProperties*)hkAddByteOffset(const_cast<hknpManifoldCollisionCache*>(this), getSolverPropertiesBufferOffset());
+        return (hknpContactPointSolverProperties*)hkAddByteOffset(this, getSolverPropertiesBufferOffset());
     }
 
     inline float* getImpulsesApplied() const

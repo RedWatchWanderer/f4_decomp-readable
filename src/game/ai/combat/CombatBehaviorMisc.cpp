@@ -238,7 +238,7 @@ uint64_t CombatTrackTargetAimController_ctor(uint8_t *, uint8_t *, uint32_t, flo
 
 inline uint32_t decref_21(int64_t * v1, int64_t * v2)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v2);
+    uint32_t count = _InterlockedDecrement((long *)&*v2);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v1 + 8))(v1);
     }
@@ -377,7 +377,7 @@ uint8_t * CombatBehaviorWatchTarget_ctor(uint8_t *self,float afTime,float afMaxD
     struct { uint8_t *v; } w_this_00;
     int64_t *v2;
 
-    CombatBehaviorIdle_ctor((uint8_t *)self,afTime);
+    CombatBehaviorIdle_ctor(self,afTime);
     v2 = (int64_t *)0x0;
     *(uint64_t *)&((fields::CombatBehaviorWatchTarget *)self)->spAimController_m_pObject = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2344,7 +2344,7 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
             t11 = *(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x38);
             if (((uint8_t)r10 != (uint8_t)0x0)) {
                 t12 = *(float*)((uint8_t*)l38 + 0x4);
-                ((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_x = *(float*)((uint8_t*)l38);
+                ((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_x = *(float*)(l38);
                 t13 = *(float*)((uint8_t*)l38 + 0x8);
                 ((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_y = t12;
                 ((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_z = t13;
@@ -7799,7 +7799,7 @@ extern "C" Cls* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatA
     void* p = self->unk1d0;
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x168);
     void* r = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(q) + 0x10);
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0xad) = 1;
+    *(reinterpret_cast<uint8_t*>(r) + 0xad) = 1;
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(rdi, self);
     void* s = rdi->unk00;
     void* t = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(s) + 0x170);
@@ -9345,7 +9345,7 @@ void* CombatPathingRequestGeneric_ctor_CombatBehaviorMisc(CombatPathingRequestGe
                     void* const* search)
 {
     CombatPathingRequest_ctor(self, goal);
-    *(void**)self = (void*)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindValidLocation;
+    *(void**)self = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindValidLocation;
     self->location = goal->location;
     self->unk170 = goal->GoalLocation_x;
     self->unk174 = goal->GoalLocation_y;
@@ -9412,7 +9412,7 @@ struct CombatPathingRequestGenericData
 CombatPathingRequestGenericData* CombatPathingRequestGeneric_ctor_CombatBehaviorMisc_2(CombatPathingRequestGenericData* this_)
 {
     CombatPathingRequest_ctor(this_);
-    this_->vftable = (const void*)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindValidLocation;
+    this_->vftable = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindValidLocation;
     this_->GoalData.pSearch = nullptr;
     NiPoint3* goal = &this_->GoalData.GoalLocation;
     goal->x = NiPoint3_ZERO;
@@ -16841,7 +16841,7 @@ void* BSTDerivedCreator_Create_CombatPathingGoalPolicyReturnToCombatArea()
     if (obj)
     {
         CombatPathingRequest_ctor(obj);
-        ((void**)obj)[0] = (void*)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyReturnToCombatArea;
+        ((void**)obj)[0] = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyReturnToCombatArea;
         obj->a = 0;
         obj->b = 0;
         obj->c = 0;

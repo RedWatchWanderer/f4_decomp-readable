@@ -1136,7 +1136,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
 LAB:
     this_00 = *(uint8_t **)aspRetSolution;
     if (this_00 != (uint8_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)this_00) == 0) {
+        if (_InterlockedDecrement((long *)&*this_00) == 0) {
             BSPathingSolution_dtor(this_00);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

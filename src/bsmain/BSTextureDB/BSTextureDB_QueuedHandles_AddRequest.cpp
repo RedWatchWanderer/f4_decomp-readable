@@ -70,7 +70,7 @@ struct HandleEntry {
   unsigned NextBusy;
   HandleEntry(::Handle &&h, BSFixedString &&n)
       : Handle(static_cast<::Handle &&>(h)),
-        Name(static_cast<BSFixedString &&>(n)), NextBusy(~0u) {}
+        Name(n), NextBusy(~0u) {}
 };
 struct HandleArray {
   unsigned capacity;

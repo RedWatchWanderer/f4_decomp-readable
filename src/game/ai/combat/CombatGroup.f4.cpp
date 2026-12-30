@@ -3506,7 +3506,7 @@ void CombatGroup::FinishLoadGame(BGSLoadGameBuffer*)
             {
                 CombatHandlePtr<Actor> sptarget(TargetArray[j].hActor);
                 if (sptarget)
-                    spmember->AddDetectionListener(sptarget, (DetectionListener*)spDetectionListener.m_pObject, DETECTION_PRIORITY_COMBAT);
+                    spmember->AddDetectionListener(sptarget, spDetectionListener.m_pObject, DETECTION_PRIORITY_COMBAT);
             }
         }
     }

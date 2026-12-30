@@ -1717,7 +1717,7 @@ void Scaleform_Render_GlyphQueue_dtor(GlyphQueue* object)
     NodeFE0* node = object->unk118;
     while (node) {
         NodeFE0* next = node->next;
-        ((MemoryManager*)(*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap)))->unk60(node);
+        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(node);
         node = next;
     }
 
@@ -1727,16 +1727,16 @@ void Scaleform_Render_GlyphQueue_dtor(GlyphQueue* object)
             if (object->table108->slots[index].key != -2)
                 object->table108->slots[index].key = -2;
         }
-        ((MemoryManager*)(*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap)))->unk60(object->table108);
+        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(object->table108);
         object->table108 = 0;
     }
 
-    ((MemoryManager*)(*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap)))->unk60(object->unkF0);
+    ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(object->unkF0);
 
     Node1FC0* other = object->unkC8;
     while (other) {
         Node1FC0* next = other->next;
-        ((MemoryManager*)(*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap)))->unk60(other);
+        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(other);
         other = next;
     }
 
@@ -1746,7 +1746,7 @@ void Scaleform_Render_GlyphQueue_dtor(GlyphQueue* object)
     Node3398* tail = object->unk20;
     while (tail) {
         Node3398* next = tail->next;
-        ((MemoryManager*)(*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap)))->unk60(tail);
+        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(tail);
         tail = next;
     }
 }
@@ -4843,7 +4843,7 @@ bool Scaleform_Render_MeshKeySet_IsEmpty(MeshKeySet* keySet)
 // Scaleform intrusive list root: empty when it points at itself.
 struct ListRoot_142435390
 {
-    bool IsEmpty() const { return pNext == (const void*)this; }
+    bool IsEmpty() const { return pNext == this; }
 
     void* pPrev;    // 0x00
     void* pNext;    // 0x08
@@ -5108,10 +5108,10 @@ private:
         }
         return GetFontHandleManager() ? true : false;
     }
-    HAL* GetRenderer() const { return *(HAL* const*)((const char*)this + 0x60); }
+    HAL* GetRenderer() const { return *(HAL* const*)(this + 0x60); }
     const Ptr<FontCacheHandleManager>& GetFontHandleManager() const
     {
-        return *(const Ptr<FontCacheHandleManager>*)((const char*)this + 0x1270);
+        return *(const Ptr<FontCacheHandleManager>*)(this + 0x1270);
     }
 };
 

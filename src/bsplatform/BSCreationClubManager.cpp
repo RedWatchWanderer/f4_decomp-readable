@@ -1532,7 +1532,7 @@ void BSCreationClubManager::OnUpdateCreation(unsigned long long a_id, void* a_un
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(manager, a_id);
     if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
@@ -2047,7 +2047,7 @@ struct Func_impl : _Func_base {
 };
 
 Func_impl::Func_impl(Lambda_f0b55f18912cae1fd1caa24112611e2d&& val, void* alloc)
-    : _Vptr(&std_Func_impl_vftable_lambda_f0b55f18), _Callee(static_cast<Lambda_f0b55f18912cae1fd1caa24112611e2d&&>(val))
+    : _Vptr(&std_Func_impl_vftable_lambda_f0b55f18), _Callee(val)
 {
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2
@@ -2208,7 +2208,7 @@ struct Func_impl : _Func_base {
 };
 
 Func_impl::Func_impl(Lambda_f0b55f18912cae1fd1caa24112611e2d&& val, void* alloc)
-    : _Vptr(&std_Func_impl_vftable_lambda_f0b55f18), _Callee(static_cast<Lambda_f0b55f18912cae1fd1caa24112611e2d&&>(val))
+    : _Vptr(&std_Func_impl_vftable_lambda_f0b55f18), _Callee(val)
 {
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_4
@@ -2620,7 +2620,7 @@ struct FuncImpl : FuncBase {
     __forceinline FuncImpl(void* const& apCapture)
     {
         if (sizeof(FuncTarget) <= sizeof(space))
-            self = ::new (static_cast<void*>(space)) FuncTarget(apCapture);
+            self = ::new (space) FuncTarget(apCapture);
         else
             self = AllocateLarge(sizeof(FuncTarget));
     }
@@ -2682,7 +2682,7 @@ struct FuncImpl : FuncBase {
     __forceinline FuncImpl(void* const& apCapture)
     {
         if (sizeof(FuncTarget) <= sizeof(space))
-            self = ::new (static_cast<void*>(space)) FuncTarget(apCapture);
+            self = ::new (space) FuncTarget(apCapture);
         else
             self = AllocateLarge(sizeof(FuncTarget));
     }
@@ -2721,7 +2721,7 @@ struct FuncImpl : FuncBase {
     __forceinline FuncImpl(void* const& apCapture)
     {
         if (sizeof(FuncTarget) <= sizeof(space))
-            self = ::new (static_cast<void*>(space)) FuncTarget(apCapture);
+            self = ::new (space) FuncTarget(apCapture);
         else
             self = AllocateLarge(sizeof(FuncTarget));
     }
@@ -7315,7 +7315,7 @@ public:
     CreationListCallbackBase() {}
     ~CreationListCallbackBase() { _Tidy(); }
 
-    bool _Local() const { return (const void*)_Impl == (const void*)&_Space; }
+    bool _Local() const { return _Impl == (const void*)&_Space; }
     void _Tidy()
     {
         if (_Impl != 0)
@@ -8991,7 +8991,7 @@ struct _Func_impl : _Func_base {
 };
 
 _Func_impl::_Func_impl(Lambda_f0b55f18912cae1fd1caa24112611e2d&& val, void* alloc)
-    : _Vptr(&std_Func_impl_vftable_lambda_f0b55f18), _Callee(static_cast<Lambda_f0b55f18912cae1fd1caa24112611e2d&&>(val))
+    : _Vptr(&std_Func_impl_vftable_lambda_f0b55f18), _Callee(val)
 {
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_6
@@ -14302,7 +14302,7 @@ struct FunctionBase {
     }
     bool Local() const
     {
-        return (void*)impl == (void*)&space;
+        return impl == (void*)&space;
     }
     void Reset(const FunctionBase& right)
     {
@@ -14351,7 +14351,7 @@ struct ImplBase {
 };
 
 struct FuncImpl : ImplBase {
-    FuncImpl(Callable&& value, const Allocator& al = Allocator()) : callee(static_cast<Callable&&>(value)), alloc(al) {}
+    FuncImpl(Callable&& value, const Allocator& al = Allocator()) : callee(value), alloc(al) {}
 
     virtual ~FuncImpl();
 

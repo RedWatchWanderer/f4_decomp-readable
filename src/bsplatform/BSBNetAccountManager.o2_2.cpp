@@ -842,7 +842,7 @@ extern "C" uint32_t BSPlatform_BSBNetAccountManager_Logout(Cls* self)
         self->unk18(self->unk10);
     }
     uint32_t result = 0;
-    *reinterpret_cast<void**>(&self->unk10) = reinterpret_cast<void*>(static_cast<uintptr_t>(result));
+    *&self->unk10 = reinterpret_cast<void*>(static_cast<uintptr_t>(result));
     return result;
 }
 
@@ -868,13 +868,13 @@ int64_t BSPlatform_BSBNetAccountManager_GetFirstPartyEmailAndCountryCodeAsync(vo
     VirtualObject* object = holder->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != (void*)holder);
+        object->unknown020(object != (void*)holder);
         holder->object = NULL;
     }
     object = holder->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != (void*)holder);
+        object->unknown020(object != (void*)holder);
         holder->object = NULL;
     }
     return -1;
@@ -1256,13 +1256,13 @@ int64_t BSPlatform_BSBNetAccountManager_LinkXboxOneAsync(void* context, Holder* 
     VirtualObject* object = holder->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != (void*)holder);
+        object->unknown020(object != (void*)holder);
         holder->object = NULL;
     }
     object = holder->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != (void*)holder);
+        object->unknown020(object != (void*)holder);
         holder->object = NULL;
     }
     return -1;
@@ -3712,7 +3712,7 @@ void BSBNetAccountManager::OnUnlinkAccount(unsigned long long a_id, void* a_unus
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
@@ -3842,7 +3842,7 @@ void BSBNetAccountManager::OnAddFingerprint(unsigned long long a_id, void* a_unu
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);

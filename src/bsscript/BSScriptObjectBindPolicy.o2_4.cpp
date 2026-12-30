@@ -412,7 +412,7 @@ public:
         m_uiValue0 = rhs.m_uiValue0;
         m_uiValue1 = rhs.m_uiValue1;
         m_uiValue2 = rhs.m_uiValue2;
-        m_kChildren = static_cast<NodeChildren&&>(rhs.m_kChildren);
+        m_kChildren = rhs.m_kChildren;
         m_uiFlags = rhs.m_uiFlags;
         return *this;
     }

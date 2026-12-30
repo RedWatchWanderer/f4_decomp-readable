@@ -361,7 +361,7 @@ void hknpCompositeCollisionDetector::moveChildCachesWithoutConsuming(hknpSimulat
         } while (cursor);
     }
 
-    ((hkBlockStreamBase::Range*)range)->setEndPoint((const hkBlockStreamBase::Writer*)childCdCacheWriter);
+    (range)->setEndPoint((const hkBlockStreamBase::Writer*)childCdCacheWriter);
 }
 }   // namespace ns_hknpCompositeCollisionDetector_moveChildCachesWithoutConsuming
 

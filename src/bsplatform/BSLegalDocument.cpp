@@ -388,7 +388,7 @@ void* operator_delete_array(void*, Object3*, void*);
 
 void* BSPlatform_BSLegalDocument_operator_assign(Object2* rhs, Object* apArg1)
 {
-    if ((void*)rhs != (void*)apArg1)
+    if (rhs != (void*)apArg1)
     {
         rhs->m0 = apArg1->m0;
         rhs->m4 = apArg1->m4;

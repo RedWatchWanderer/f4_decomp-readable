@@ -224,31 +224,31 @@ __int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 obj)
 {
     unsigned int count;
     __int64 value;
-    __int64 cursor = *(__int64*)((char*)obj + 0x28);
+    __int64 cursor = *(__int64*)(obj + 0x28);
     if (cursor != 0) {
-        count = *(int*)((char*)obj + 0xc);
+        count = *(int*)(obj + 0xc);
         if (count != 0) {
             do {
                 --count;
-                if (*(__int64*)((char*)cursor + 8) != 0) {
+                if (*(__int64*)(cursor + 8) != 0) {
                     BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(cursor, cursor);
-                    *(__int64*)((char*)cursor + 8) = 0;
+                    *(__int64*)(cursor + 8) = 0;
                 }
                 cursor += 16;
             } while (count != 0);
         }
-        value = *(__int64*)((char*)obj + 0x28);
+        value = *(__int64*)(obj + 0x28);
         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, value, 0);
-        *(int*)((char*)obj + 0xc) = 0;
-        *(__int64*)((char*)obj + 0x28) = 0;
+        *(int*)(obj + 0xc) = 0;
+        *(__int64*)(obj + 0x28) = 0;
     } else {
-        *(int*)((char*)obj + 0xc) = 0;
+        *(int*)(obj + 0xc) = 0;
     }
-    *(int*)((char*)obj + 0x10) = 0;
-    *(int*)((char*)obj + 0x14) = 0;
+    *(int*)(obj + 0x10) = 0;
+    *(int*)(obj + 0x14) = 0;
     BSReadWriteLock_LockForRead((__int64)RadioStateLock);
     BSTSetBase_CopyTo_float((__int64)DiscoveredFreqs, obj);
     return BSReadWriteLock_UnlockRead((__int64)RadioStateLock);
@@ -4212,13 +4212,13 @@ uint32_t RadioManager_lambda_140beac6_operator_call(uint8_t* self, uint64_t a1, 
     uint8_t h8;
     uint64_t t0;
     apChannel = (uint64_t)a2_in;
-    *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)(self);
+    *(uint64_t*)(l28) = *(uint64_t*)(self);
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
     h8 = (uint8_t)0x0;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)(uint8_t*)&apChannel;
     BSTScatterTableBase_ConditionalRemoveImpl_SceneChannel((a2_in + 0x8), ((uint8_t*)l28));
     t0 = apChannel;
-    if (*(uint32_t*)((uint8_t*)t0 + 0xc) - *(uint32_t*)((uint8_t*)t0 + 0x10) == 0) {
+    if (*(uint32_t*)(t0 + 0xc) - *(uint32_t*)(t0 + 0x10) == 0) {
         *(uint8_t*)((uint8_t*)(uint8_t*)arbRemoveChannel) = (uint8_t)0x1;
         StaticObjectCache_SceneChannel_32_Release(SceneChannelCache_2, (uint8_t*)t0);
     }
@@ -4272,7 +4272,7 @@ extern "C" void BSCRC32_GenerateCRC_2(uint32_t* pOut, uint32_t uiKey, uint32_t u
 // src: reasoned name
 int RadioManager_lambda_626279af_operator_call(void** ppOuter, uint32_t uiUnused, LookupSource* pSource)
 {
-    void* pInner = *(void**)ppOuter;
+    void* pInner = *ppOuter;
 
     HandlePair handles = { { { -1, 0, 0 }, { -1, 0, 0 } } };
 
@@ -9695,7 +9695,7 @@ StaticObjectCache_SceneChannel_32* StaticObjectCache_SceneChannel_32_ctor(Static
         channel->ReceiverMap.uiSize = 0;
         channel->ReceiverMap.uiFree = 0;
         channel->ReceiverMap.uiLastFree = 0;
-        channel->ReceiverMap.pTerminator = (const void*)BSTScatterTableKernel_deadbeef_Handles;
+        channel->ReceiverMap.pTerminator = BSTScatterTableKernel_deadbeef_Handles;
         channel->ReceiverMap.pTable = nullptr;
         channel->PrimaryReceiver = BSUntypedPointerHandle_21_5_hNull;
         channel->uiSoundID = 0xFFFFFFFF;
@@ -9990,7 +9990,7 @@ PipboyFrequencyDetectionEvent* RadioManager_PipboyFrequencyDetectionEvent_ctor(P
 char* RadioManager_PipboyRadioTuningEvent_ctor(char* self, float afFrequency, uint8_t abTemporary)
 {
     *reinterpret_cast<float*>(self) = afFrequency;
-    *reinterpret_cast<uint8_t*>((self + 0x4)) = abTemporary;
+    *((self + 0x4)) = abTemporary;
     return self;
 }
 

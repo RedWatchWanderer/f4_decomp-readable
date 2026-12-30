@@ -739,7 +739,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }

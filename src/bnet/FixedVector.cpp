@@ -1310,7 +1310,7 @@ extern "C" void bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_push_ba
         if (n > 4) {
             bnet_impl_FixedVector_CopyStaticToDynamic_int_4(self, n);
             std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, value);
-            self->count = (static_cast<uint8_t*>(self->end) - static_cast<uint8_t*>(self->begin)) >> 2;
+            self->count = (static_cast<uint8_t*>(self->end) - self->begin) >> 2;
             return;
         }
         uint32_t* slot = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x1c + n * 4);
@@ -1321,7 +1321,7 @@ extern "C" void bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_push_ba
         return;
     }
     std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, value);
-    self->count = (static_cast<uint8_t*>(self->end) - static_cast<uint8_t*>(self->begin)) >> 2;
+    self->count = (static_cast<uint8_t*>(self->end) - self->begin) >> 2;
 }
 }   // namespace ns_bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_push_back
 
@@ -1847,7 +1847,7 @@ struct Pool {
 
 extern "C" void bnet_impl_FixedVector_CopyStaticToDynamic_HttpHeader(Pool* self, size_t count)
 {
-    size_t capacity = (static_cast<char*>(self->limit) - static_cast<char*>(self->begin)) / 0x2040;
+    size_t capacity = (static_cast<char*>(self->limit) - self->begin) / 0x2040;
     if (capacity < count) {
         if (count > 0x7f01fc07f01fcULL)
             std::_Xlength_error("vector<T> too long");
@@ -8854,7 +8854,7 @@ private:
 
     static void construct(Element_bnet_VCCS_Fulfillment_Item_ctor* p, const Element_bnet_VCCS_Fulfillment_Item_ctor& v)
     {
-        ::new ((void*)p) Element_bnet_VCCS_Fulfillment_Item_ctor(v);
+        ::new (p) Element_bnet_VCCS_Fulfillment_Item_ctor(v);
     }
 
     void clear()
@@ -9997,7 +9997,7 @@ struct Pool {
 
 extern "C" void bnet_impl_FixedVector_CopyStaticToDynamic_CdpChunk(Pool* self, size_t count)
 {
-    size_t capacity = (static_cast<char*>(self->limit) - static_cast<char*>(self->begin)) / 0x70;
+    size_t capacity = (static_cast<char*>(self->limit) - self->begin) / 0x70;
     if (capacity < count) {
         if (count > 0x249249249249249ULL)
             std::_Xlength_error("vector<T> too long");
@@ -10381,7 +10381,7 @@ struct ByteVector {
         } else {
             if (last == end)
                 std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reserve(1);
-            ::new (static_cast<void*>(last)) uint8_t(value);
+            ::new (last) uint8_t(value);
             ++last;
         }
     }

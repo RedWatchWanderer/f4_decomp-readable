@@ -986,12 +986,12 @@ bool GameScript::TimerEventHandler::LoadTimer(BSStorage const & aStorage,
                         pTimer = nullptr;
                     }
 
-                    locals.arrayFunctor.pVftable = (const void *)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                    locals.arrayFunctor.pVftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     locals.arrayFunctor.pAllocator = &arTargetQueue.HeapArray;
                     unsigned int uiNewIndex = arTargetQueue.HeapArray.AddUninitialized(
                         *(BSTArrayBase::IAllocatorFunctor *)&locals.arrayFunctor,
                         arTargetQueue.HeapArray.capacity, 8);
-                    locals.arrayFunctor.pVftable = (const void *)BSTArrayBase_IAllocatorFunctor_vftable;
+                    locals.arrayFunctor.pVftable = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (uiNewIndex != 0xFFFFFFFF)
                     {
                         BSTSmartPointer<GameScript::Internal::ScriptTimer, BSTSmartPointerIntrusiveRefCount> * pSlot =
@@ -2237,15 +2237,15 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
         value = *(int*)((char*)obj + 0x20);
         value2 = *(__int64*)obj;
         value3 = value;
-        value4 = *(__int64*)((char*)*(__int64*)((char*)obj + 0x18) + 0x40);
-        value5 = *(__int64*)((char*)obj + 8);
-        value6 = *(__int64*)((char*)obj + 0x10);
-        value7 = *(__int64*)((char*)ptr + 0x10);
+        value4 = *(__int64*)((char*)*(__int64*)(obj + 0x18) + 0x40);
+        value5 = *(__int64*)(obj + 8);
+        value6 = *(__int64*)(obj + 0x10);
+        value7 = *(__int64*)(ptr + 0x10);
         value8 = value4 != 0 ? value4 : (__int64)str_empty;
         if (value7 != 0) {
             if (BSScript_Object_GetHandle(value7, value4) == value2) {
                 if ((unsigned int)BSFixedString_QLength(value5) != 0) {
-                    if (BSScript_IsTypeOrParentType(value5, *(__int64*)((char*)ptr + 0x10)) == 0) {
+                    if (BSScript_IsTypeOrParentType(value5, *(__int64*)(ptr + 0x10)) == 0) {
                         result = 1;
                         return result;
                     }
@@ -2318,15 +2318,15 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
         value = *(int*)((char*)obj + 0x20);
         value2 = *(__int64*)obj;
         value3 = value;
-        value4 = *(__int64*)((char*)*(__int64*)((char*)obj + 0x18) + 0x40);
-        value5 = *(__int64*)((char*)obj + 8);
-        value6 = *(__int64*)((char*)obj + 0x10);
-        value7 = *(__int64*)((char*)ptr + 0x10);
+        value4 = *(__int64*)((char*)*(__int64*)(obj + 0x18) + 0x40);
+        value5 = *(__int64*)(obj + 8);
+        value6 = *(__int64*)(obj + 0x10);
+        value7 = *(__int64*)(ptr + 0x10);
         value8 = value4 != 0 ? value4 : (__int64)str_empty;
         if (value7 != 0) {
             if (BSScript_Object_GetHandle(value7, value4) == value2) {
                 if ((unsigned int)BSFixedString_QLength(value5) != 0) {
-                    if (BSScript_IsTypeOrParentType(value5, *(__int64*)((char*)ptr + 0x10)) == 0) {
+                    if (BSScript_IsTypeOrParentType(value5, *(__int64*)(ptr + 0x10)) == 0) {
                         result = 1;
                         return result;
                     }
@@ -6402,7 +6402,7 @@ unsigned int BSTArray_Add_TimerEventHandler(Object* apThis, WaitingTimer* apArg1
 	v2->u0 = apArg1->u0;
 	v2->u4 = apArg1->u4;
 	v2->p8 = apArg1->p8;
-	IVirtualMachine* v3 = (IVirtualMachine*)apArg1->p8;
+	IVirtualMachine* v3 = apArg1->p8;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);

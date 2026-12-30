@@ -186,7 +186,7 @@ uint64_t BSFadeNode_ctor(uint8_t *);
 
 inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v2 + 8))(v2);
     }
@@ -223,7 +223,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
             v5 = "marker_idle.nif";
         }
         v6 = (uint8_t *)BSFixedString_ctor((uint8_t *)(&home_20));
-        TESBoundObject_Clone3DMarker((uint8_t *)self,(uint8_t *)0x0,arsp3d,v6,v5,1.0f);
+        TESBoundObject_Clone3DMarker(self,(uint8_t *)0x0,arsp3d,v6,v5,1.0f);
         v6 = (uint8_t *)(&home_20);
     }
     else {
@@ -242,7 +242,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
             *(int64_t **)arsp3d = v7;
             if (v2 != (int64_t *)0x0) {
                 v7 = v2 + 1;
-                if (_InterlockedDecrement((long *)&*(int *)v7) == 0) {
+                if (_InterlockedDecrement((long *)&*v7) == 0) {
                     (*(void (**)(int64_t *))(*v2 + 8))(v2);
                 }
             }

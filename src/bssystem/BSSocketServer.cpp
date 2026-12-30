@@ -48,12 +48,12 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
     uint64_t r2;
     r0 = socket(0x17, 1, 6);
     *(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket = r0;
-    *(uint64_t*)((uint8_t*)l40) = (uint64_t)0;
+    *(uint64_t*)(l40) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l40 + 0x8) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l40 + 0x4) = 0x17;
     *(uint32_t*)((uint8_t*)l40 + 0x8) = 1;
     *(uint32_t*)((uint8_t*)l40 + 0xc) = 6;
-    *(uint32_t*)((uint8_t*)l40) = 1;
+    *(uint32_t*)(l40) = 1;
     *(uint64_t*)((uint8_t*)l40 + 0x10) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l40 + 0x18) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l40 + 0x20) = (uint64_t)0;

@@ -970,7 +970,7 @@ void AllocateSufficient_Actor(HeapArrayForResize* array, uint32_t count)
     uint32_t capacity = array->capacity;
     if (needed > capacity) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-        BSTArrayBase_SetAllocSize(&static_cast<BSTArrayBase&>(*array), allocator, capacity, needed, 0x4);
+        BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, needed, 0x4);
     }
 }
 }   // namespace ns_AllocateSufficient_Actor
@@ -3775,7 +3775,7 @@ void BSTArray_InsertUninitialized_Actor(ScrapArrayForResize* array, uint32_t cou
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&static_cast<BSTArrayBase&>(*array), allocator, data, capacity, count, 0x8);
+    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, count, 0x8);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_Actor
 

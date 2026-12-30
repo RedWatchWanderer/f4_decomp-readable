@@ -112,7 +112,7 @@ public:
 
     DataArray getClusterOffsets() const
     {
-        return DataArray(reinterpret_cast<const char*>(this), clusterOffsetTable, lastClusterIndex + 1, sizeof(int));
+        return DataArray(this, clusterOffsetTable, lastClusterIndex + 1, sizeof(int));
     }
 };
 

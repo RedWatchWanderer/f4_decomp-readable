@@ -1547,7 +1547,7 @@ __int64 BSScriptLinkerProcessor_lambda_0ab67797_operator_call(LambdaCapture* pCa
             ErrorContext ctx;
             ctx.messageArgs[0] = pUnlinkedFunc;
             ctx.messageArgs[1] = (void*)pCapture->pStateName;
-            ctx.messageArgs[2] = (void*)pCapture->pUnlinkedClass;
+            ctx.messageArgs[2] = pCapture->pUnlinkedClass;
 
             BSScript_ErrorLogger* pLogger = pCapture->pLinker->pErrorLogger;
             BSScript_ICachedErrorMessage_ctor(&ctx.error);
@@ -9773,7 +9773,7 @@ void std_Func_class_dtor_BSScriptLinkerProcessor(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }

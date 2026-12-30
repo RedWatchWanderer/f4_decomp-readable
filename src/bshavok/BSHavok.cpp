@@ -292,7 +292,7 @@ bool BSTScatterTableKernel_GetAt_BSThread(HashTable* table, HashNode* buckets, u
     bool result = found != 0;
     if (result) {
         ValueSlot* slot = (ValueSlot*)&found->unk08;
-        if (slot != (ValueSlot*)((char*)out + 0)) {
+        if (slot != (ValueSlot*)(out + 0)) {
             BSTSmartPointer_operator_assign_BSHavok(out, slot);
             out->unk08 = slot->unk08;
         }
@@ -769,7 +769,7 @@ void HavokThreadMemorySink_dtor(HavokThreadMemorySink* self)
     HavokThreadMemorySink_HavokThreadMemoryMap_uiLastFree = uiSize;
     etMemContextS = guard.saved;
     BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink = nullptr;
-    self->__vftable = (void*)BSTEventSink_BSThreadEvent_ThreadEvent_vftable;
+    self->__vftable = BSTEventSink_BSThreadEvent_ThreadEvent_vftable;
 }
 }   // namespace ns_HavokThreadMemorySink_dtor
 
@@ -796,9 +796,9 @@ Handle* BSTSmartPointer_operator_assign_BSHavok(Handle* handle, Handle* other)
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->refCount));
+            _InterlockedIncrement(&incoming->refCount);
         handle->pointer = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
+        if (previous && _InterlockedDecrement(&previous->refCount) == 0) {
             bhkThreadMemoryRouter_dtor(previous);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

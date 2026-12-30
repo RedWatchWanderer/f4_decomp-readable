@@ -682,7 +682,7 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
                     (*(void (**)(int64_t *, uint32_t *, float, float))(*v3 + 8))(v3,&m_s48.f0,afNormalizedRotationSpeed,afNormalizedRotationAcceleration);
                 }
                 v3 = v1 + 1;
-                if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
+                if (_InterlockedDecrement((long *)&*v3) == 0) {
                     (*(void (**)(int64_t *, uint64_t))*v1)(v1,1);
                 }
             }

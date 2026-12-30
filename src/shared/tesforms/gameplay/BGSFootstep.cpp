@@ -123,7 +123,7 @@ void BGSFootstep_InitializeData()
     uint8_t buf[0x30];
 
     TESForm_ctor(buf);
-    *(void**)buf = (void*)BGSFootstep_vftable;
+    *(void**)buf = BGSFootstep_vftable;
     BSFixedString_ctor(buf + 0x20);
     *(uint64_t*)(buf + 0x28) = 0;
     buf[0x1a] = 0x72;

@@ -1513,7 +1513,7 @@ struct ShaderReferenceEffect {
 extern "C" void ShaderReferenceEffect_RequestTextures(ShaderReferenceEffect* self)
 {
     void* rdx = self->pEffectData;
-    if ((*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rdx) + 0xe8) & 1) != 0) {
+    if ((*(reinterpret_cast<uint8_t*>(rdx) + 0xe8) & 1) != 0) {
         return;
     }
     ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0xf8, self->unk_d0, 1);
@@ -1774,7 +1774,7 @@ void ShaderReferenceEffect::StartParticleShaders()
         {
             uint8_t selector = static_cast<uint8_t>(effectShader->Data_uiFlags >> 10) & 1;
             shaderData->pNodeFilterFunction = selector
-                ? reinterpret_cast<void*>(&CombinedNodeFilterFunction) : reinterpret_cast<void*>(&MagicNodeFilterFunction_address);
+                ? reinterpret_cast<void*>(&CombinedNodeFilterFunction) : &MagicNodeFilterFunction_address;
         }
         effectShader->TESEffectShader_StartEffectShader(root, shaderData, false);
     }
@@ -2670,7 +2670,7 @@ namespace ns_TESEffectShader_GetTextureShaderTexture {
     struct TESEffectShader { char m_pad[1];
     TESEffectShader* GetTextureShaderTexture();
 };
-TESEffectShader* TESEffectShader::GetTextureShaderTexture() { return (TESEffectShader*)((char*)this + 0xf8); }
+TESEffectShader* TESEffectShader::GetTextureShaderTexture() { return (TESEffectShader*)(this + 0xf8); }
 }   // namespace ns_TESEffectShader_GetTextureShaderTexture
 
 // @f4 0x140c82bc0

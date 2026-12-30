@@ -1248,7 +1248,7 @@ extern "C" void TaskQueueInterface_QueuePickedUpObjectRemoval(TaskQueueInterface
                 _InterlockedCompareExchange(&ActiveQueueLock_uiLockCount,
                                             static_cast<long>(next), static_cast<long>(count));
             } else {
-                _InterlockedDecrement(reinterpret_cast<LockCounter*>(&ActiveQueueLock_uiLockCount));
+                _InterlockedDecrement(&ActiveQueueLock_uiLockCount);
             }
         }
     }
@@ -2279,14 +2279,14 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 class TESObjectREFR {
 public:
     void IncRef() {
-        _InterlockedIncrement((long*)((char*)this + 0x28));
+        _InterlockedIncrement((long*)(this + 0x28));
     }
 };
 
 class NiAVObject {
 public:
     void IncRef() {
-        _InterlockedIncrement((long*)((char*)this + 8));
+        _InterlockedIncrement((long*)(this + 8));
     }
 };
 
@@ -3425,7 +3425,7 @@ void TaskQueueInterface::QueueActorApplyCriticalStage(Actor* actor) {
     task.taskKind = 0x27;
     task.actor = actor;
     if (actor) {
-        _InterlockedIncrement(reinterpret_cast<long*>(&actor->m_uiRefCount));
+        _InterlockedIncrement(&actor->m_uiRefCount);
     }
     if (TaskQueueInterface_bActive) {
         const uint32_t owningThread = TaskQueueInterface_ThreadID;
@@ -3788,10 +3788,10 @@ extern "C" void TaskQueueInterface_QueueAddDecalEmitter(TaskQueueInterface* self
             if (next == 0) {
                 ActiveQueueLock = next;
                 _mm_mfence();
-                _InterlockedCompareExchange(reinterpret_cast<LockCounter*>(&ActiveQueueLock_uiLockCount),
+                _InterlockedCompareExchange(&ActiveQueueLock_uiLockCount,
                                             static_cast<long>(next), static_cast<long>(count));
             } else {
-                _InterlockedDecrement(reinterpret_cast<LockCounter*>(&ActiveQueueLock_uiLockCount));
+                _InterlockedDecrement(&ActiveQueueLock_uiLockCount);
             }
         }
     }

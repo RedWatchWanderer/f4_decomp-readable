@@ -533,7 +533,7 @@ void hkbBlenderGenerator_generate(const hkbBlenderGenerator& gen, const hkbConte
     hkbCharacter* data = context.m_character;
     hkbGeneratorOutput* tracks = data->m_generatorOutput;
     hkaSkeleton* skeleton = data->m_setup->m_animationSkeleton;
-    hkbBlenderGeneratorUtils::generateInternal(gen, childOutputs, output, *(const hkQsTransformf*)((char*)tracks->m_tracks + tracks->m_tracks->dataOffset), (const hkaSkeleton*)skeleton, skeleton->m_referencePose_m_data);
+    hkbBlenderGeneratorUtils::generateInternal(gen, childOutputs, output, *(const hkQsTransformf*)((char*)tracks->m_tracks + tracks->m_tracks->dataOffset), skeleton, skeleton->m_referencePose_m_data);
 }
 }   // namespace ns_hkbBlenderGenerator_generate
 

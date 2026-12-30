@@ -502,7 +502,7 @@ void AlchemyItem::LoadMagicItemChunk(TESFile *apFile, CHUNK_ID apChunkID) {
     break;
   }
   case ICON:
-    TESTexture::LoadTextureChunk(static_cast<TESIcon *>(this), apFile);
+    TESTexture::LoadTextureChunk(this, apFile);
     break;
   case MICO:
     BGSMessageIcon::LoadMessageIcon(this, apFile);

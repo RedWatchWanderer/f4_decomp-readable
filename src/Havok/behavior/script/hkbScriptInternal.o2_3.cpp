@@ -5045,7 +5045,7 @@ int hkbInternal_hksi_lua_getmetatable(lua_State* L, int index)
             goto common;
         } else if (index < 0) {
             obj = (const HksObject*)((uint8_t*)L->top + ((int64_t)index << 4));
-            if ((uint8_t*)obj >= (uint8_t*)L->stack) {
+            if ((uint8_t*)obj >= L->stack) {
                 goto common;
             }
             goto fail;
@@ -5429,7 +5429,7 @@ int hkbInternal_hksi_lua_isfunction(lua_State* s, int index)
             }
         } else if (index < 0) {
             obj = (const HksObject*)((uint8_t*)s->top + ((int64_t)index << 4));
-            if ((uint8_t*)obj < (uint8_t*)s->stack) {
+            if ((uint8_t*)obj < s->stack) {
                 goto fail;
             }
         } else {
@@ -6060,7 +6060,7 @@ int hkbInternal_hksi_lua_isuserdata(lua_State* s, int index)
             }
         } else if (index < 0) {
             obj = (const HksObject*)((uint8_t*)s->top + ((int64_t)index << 4));
-            if ((uint8_t*)obj < (uint8_t*)s->stack) {
+            if ((uint8_t*)obj < s->stack) {
                 goto fail;
             }
         } else {
@@ -11121,7 +11121,7 @@ found:
             if (slotType == 0xc)
             {
                 uint64_t data = *(uint64_t*)((uint8_t*)value + 8);
-                TypeInfo* info = *(TypeInfo**)((uint8_t*)data + 0x18);
+                TypeInfo* info = *(TypeInfo**)(data + 0x18);
                 if (info->code != slot->typeCode)
                     goto err;
             }

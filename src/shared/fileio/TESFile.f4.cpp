@@ -2406,7 +2406,7 @@ void TESFile_SetTempIDOwnedByFile(unsigned int aiID, TESFile* apFile)
 
     NiTMapBase_SetAt_uint_TESFile(map, aiID, apFile);
 
-    TESFile* file = (TESFile*)apFile;
+    TESFile* file = apFile;
     unsigned int flags = file->m_Flags;
     if ( (flags & 0x20) == 0 )
     {

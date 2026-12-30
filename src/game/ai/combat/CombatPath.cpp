@@ -480,7 +480,7 @@ void CombatPath_Queue(__int64 obj)
                 }
             }
             ptr2 = ptr + 32;
-            if (((unsigned int)(int)_InterlockedDecrement((long*)((char*)ptr2 + 8)) & 1023) == 0) {
+            if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr2 + 8)) & 1023) == 0) {
                 *(__int64*)ptr2;
                 ((VObject*)ptr2)->Unk_01();
             }
@@ -4194,7 +4194,7 @@ void CombatPathDestinationLocations::SetupRequest(CombatPath* apArg2)
 {
     unsigned char tmp[48];
     unsigned char tmp2[48];
-    Object2* result = (Object2*)apArg2->vf17();
+    Object2* result = apArg2->vf17();
     if ((((uint8_t)(result->m144 >> 1) & 1)) == 0)
     {
         void* value3 = 0;
@@ -4205,7 +4205,7 @@ void CombatPathDestinationLocations::SetupRequest(CombatPath* apArg2)
             value3 = (uint8_t*)value2 + (((unsigned __int64)(uint32_t)DestinationArray_iSize) << 5);
         }
         Object4* cur = (Object4*)value2;
-        if ((void*)value2 != (void*)value3)
+        if (value2 != value3)
         {
             do
             {
@@ -4215,7 +4215,7 @@ void CombatPathDestinationLocations::SetupRequest(CombatPath* apArg2)
                 BSPathingLocation_dtor(tmp);
                 auto t1 = (uint8_t*)cur;
                 cur = (Object4*)(t1 + 0x20);
-            } while ((void*)value3 != ((void*)cur));
+            } while (value3 != (cur));
         }
         (&result->m82)[0] |= 2;
     }

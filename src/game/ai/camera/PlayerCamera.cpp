@@ -1430,7 +1430,7 @@ void PlayerCamera_ToggleAnimatorMode(char* self)
     char* value1 = *reinterpret_cast<char**>((self + 0x120));
     uint8_t value2 = *((value1 + 0x12C));
     bool value3 = value2 == 0;
-    *reinterpret_cast<uint8_t*>((value1 + 0x12C)) = value3;
+    *((value1 + 0x12C)) = value3;
 }
 
 // @f4 0x14124a7c0
@@ -2475,7 +2475,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool apArg2)
 {
     unsigned char tmp[16];
     StackObj20 tmp2;
-    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)mf8)
+    if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == mf8)
     {
         void* result = PlayerCamera_PopState(this);
         TESCamera_SetState(this, result);
@@ -2486,7 +2486,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool apArg2)
         PlayerCamera_GetCameraPosition(this, &tmp2, true);
         Object3* value11;
         void* value5 = mf8;
-        if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)m110)
+        if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == m110)
         {
             BSTArray_Add_PlayerCamera(&m68, value5);
             value11 = (Object3*)value5;
@@ -2502,7 +2502,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool apArg2)
         value11->m30 = tmp2.m8;
         FreeCameraState_SetRotation(value11, tmp);
     }
-    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)mf8 && apArg2)
+    if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == mf8 && apArg2)
     {
         appMain->m2a = 1;
         return;
@@ -3014,7 +3014,7 @@ void PlayerCamera::StartMountMode(Object2* apArg2)
 {
     int tmp;
     void* mount;
-    if ((spCurrentState_pPtr == 0 || spCurrentState_pPtr != (void*)m130) && apArg2->m0 != 0)
+    if ((spCurrentState_pPtr == 0 || spCurrentState_pPtr != m130) && apArg2->m0 != 0)
     {
         int value2;
         if ((apArg2->m0->m_uiRefCount & 0x3ff) == 0)
@@ -4045,7 +4045,7 @@ private:
         TESCameraState* const* states = reinterpret_cast<TESCameraState* const*>(reinterpret_cast<const char*>(this) + 0xE0);
         return current && current == states[index];
     }
-    bool IsEnabled() const { return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x30); }
+    bool IsEnabled() const { return *(reinterpret_cast<const char*>(this) + 0x30); }
 };
 
 // src: PC_PDB_2019 0x14124d340

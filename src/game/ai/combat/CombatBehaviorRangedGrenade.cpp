@@ -2370,7 +2370,7 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextGrenade(Comb
     ebx += 0x30;
     uint32_t ecx = self->uiSize;
     ecx -= ebx;
-    CombatBehaviorContextGrenade_dtor(reinterpret_cast<uint8_t*>(self->pBuffer) + ecx);
+    CombatBehaviorContextGrenade_dtor(self->pBuffer + ecx);
     self->uiSize -= (ebx + 3) & 0xFFFFFFFCU;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextGrenade

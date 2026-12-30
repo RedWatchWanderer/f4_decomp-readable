@@ -20261,7 +20261,7 @@ struct hkTask {
         for (;;) {
             uint32_t oldWord = *word;
             uint32_t newWord = (oldWord & 0xFFFF0000u) | ((oldWord - 1) & 0xFFFFu);
-            if (_InterlockedCompareExchange(reinterpret_cast<long*>(word), (long)newWord, (long)oldWord) == (long)oldWord) {
+            if (_InterlockedCompareExchange(word, (long)newWord, (long)oldWord) == (long)oldWord) {
                 if (static_cast<uint16_t>(newWord) == 0) {
                     onReleased();
                 }

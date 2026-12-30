@@ -1821,7 +1821,7 @@ void ImageSpaceModifierInstanceFormPtrArray::Clear(bool freeMemory)
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -3438,7 +3438,7 @@ extern "C" bool NiTMapBase_GetAt_uchar(Cls* self, uint32_t key, uint8_t* out)
         do {
             uint32_t nodeKey = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(node) + 8);
             if (reinterpret_cast<bool(*)(Cls*, uint32_t, uint32_t)>(self->vtable[2])(self, key, nodeKey)) {
-                *out = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(node) + 0xc);
+                *out = *(reinterpret_cast<uint8_t*>(node) + 0xc);
                 return true;
             }
             node = *reinterpret_cast<void**>(node);

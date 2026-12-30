@@ -96,7 +96,7 @@ void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* apArg2)
         Object2* result4 = BSTableCurve_ctor(result3);
         value5 = result4;
     }
-    if ((void*)apArg1->spTableCurve != (void*)value5)
+    if (apArg1->spTableCurve != (void*)value5)
     {
         BSTableCurve* value7 = apArg1->spTableCurve;
         if (value5 != 0)

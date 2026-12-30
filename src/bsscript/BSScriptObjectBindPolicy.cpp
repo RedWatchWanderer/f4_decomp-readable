@@ -6604,7 +6604,7 @@ struct Wrapper
 
     Wrapper(Wrapper&& other)
         : field0(other.field0), field8(other.field8),
-          field10(static_cast<FixedString64&&>(((char*)&field10) ? other.field10 : other.field10))
+          field10((((char*)&field10) ? other.field10 : other.field10))
     {
     }
 };
@@ -7675,7 +7675,7 @@ __int64 std_Find_if_bnet_ElementNode_bnet_KeyIs(__int64 first, __int64 last, __i
     if (first != last) {
         cursor = first + 16;
         do {
-            if (*(uint64_t*)cursor == *(uint64_t*)((char*)key + 8)) {
+            if (*(uint64_t*)cursor == *(uint64_t*)(key + 8)) {
                 uint64_t keyValue = *(uint64_t*)(key + 8);
                 uint64_t nodekey = *(uint64_t*)cursor;
                 auto t1 = *(__int64*)(cursor - 8);

@@ -2084,12 +2084,12 @@ void BSLight_InitSDM(__int64 dummy)
     if (old != result) {
         __int64 prev = old;
         if (result != 0) {
-            _InterlockedIncrement((long*)((char*)result + 8));
+            _InterlockedIncrement((long*)(result + 8));
         }
         old = result;
         BSLight_spFadeNodeListFenceObject = (void*)result;
         if (prev != 0) {
-            if (_InterlockedDecrement((long*)((char*)prev + 8)) == 0) {
+            if (_InterlockedDecrement((long*)(prev + 8)) == 0) {
                 ((vc0*)prev)->s1();
             }
             old = (__int64)BSLight_spFadeNodeListFenceObject;

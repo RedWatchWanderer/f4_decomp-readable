@@ -82,7 +82,7 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
     Object2* sub = (Object2*)&this->m678;
     this->m0 = BSGameDataSystemUtility_vftable;
     Object2* value4 = sub;
-    if ((void*)sub != (void*)&sub->m38)
+    if (sub != (void*)&sub->m38)
     {
         Object2* cur = sub;
         do

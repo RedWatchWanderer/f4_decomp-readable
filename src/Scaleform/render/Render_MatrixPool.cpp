@@ -1284,8 +1284,8 @@ alloc:
         *reinterpret_cast<uint16_t*>(rdx + 0xc) = cx;
         *reinterpret_cast<void**>(rdx) = ptr;
         *reinterpret_cast<uint32_t*>(rdx + 8) = 1;
-        *reinterpret_cast<uint8_t*>(rdx + 0xe) = bl;
-        *reinterpret_cast<uint8_t*>(rdx + 0xf) = 0;
+        *(rdx + 0xe) = bl;
+        *(rdx + 0xf) = 0;
         *r8 = static_cast<uint16_t>(*r8 - static_cast<uint16_t>(rdi));
         return rdx;
     }

@@ -1914,7 +1914,7 @@ void hkStringPtr_ctor_2(Object*, const Object*);
 void hkArray_pushBack_IntVariableInfo(EntryArray* array, const IntVariableInfo* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), reinterpret_cast<IntArray*>(array), 0x10);
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, reinterpret_cast<IntArray*>(array), 0x10);
 
     IntVariableInfo* slot = array->data + array->size;
     if (slot != 0)

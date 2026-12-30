@@ -1912,7 +1912,7 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
     Object5* equipIndex2;
     uint32_t equipIndexValue2;
 
-    actor = (Object6*)MagicTarget_GetTargetAsActor(*(void**)((uint8_t*)apThis - 0x60));
+    actor = MagicTarget_GetTargetAsActor(*(void**)((uint8_t*)apThis - 0x60));
     uint8_t* base = (uint8_t*)apThis;
     sink = (Object4*)(base - 0xb8);
     void* vtable = *(void**)sink;

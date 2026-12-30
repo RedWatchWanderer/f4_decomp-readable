@@ -766,7 +766,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
         BGSCameraShot_rContext.RotationOffsetSpring.fSpringConstant = fCameraShotRotationOffsetSpring.Float();
         BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.RotationOffsetSpring, ftime, NiPoint3(Data.fRotationOffsetX, Data.fRotationOffsetY, Data.fRotationOffsetZ));
 
-        BGSCameraShot_rContext.RefrRelativeLocationPos = plocationRefr ? static_cast<const NiPoint3&>(GetLocationOnReference(plocationRefr)) : NiPoint3_INFINITY_POINT3;
+        BGSCameraShot_rContext.RefrRelativeLocationPos = plocationRefr ? GetLocationOnReference(plocationRefr) : NiPoint3_INFINITY_POINT3;
     }
 }
 }   // namespace ns_BGSCameraShot_Update

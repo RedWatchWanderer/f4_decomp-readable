@@ -558,7 +558,7 @@ struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
     // Q14: Construct the heading as a temporary in sine, cosine order.
     explicit AlignedPoint3A(float heading) { x = sinf(heading); y = cosf(heading); z = 0.0f; }
     AlignedPoint3A(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; }
-    AlignedPoint3A(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; }
+    AlignedPoint3A(const __m128& kV) { *this = kV; }
     const AlignedPoint3A& operator=(const AlignedPoint3A& pt) { *reinterpret_cast<__m128*>(this) = pt; return *this; }
     const AlignedPoint3A& operator=(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; return *this; }
     operator __m128() const { return *reinterpret_cast<const __m128*>(this); }

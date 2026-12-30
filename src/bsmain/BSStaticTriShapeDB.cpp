@@ -4603,7 +4603,7 @@ __int64 BSStaticTriShapeDB_Manager_ctor(__int64 self)
     v1024 = (__int64)(v1004 + (__int64)16);
     v1025 = (__int64)(v1004 + (__int64)12);
     BSStaticTriShapeDB_Index_ctor((__int64)(v1024), (__int64)(v1025));
-    SpinLockStandIn* lock = (SpinLockStandIn*)((char*)v1004 + 56);
+    SpinLockStandIn* lock = (SpinLockStandIn*)(v1004 + 56);
     lock->owningThread = 0;
     lock->lockCount = 0;
     lock->whole;

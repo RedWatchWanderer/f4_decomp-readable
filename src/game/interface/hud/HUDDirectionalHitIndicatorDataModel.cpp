@@ -3391,7 +3391,7 @@ void BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData(HeapArrayForResize* ar
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&static_cast<BSTArrayBase&>(*array), allocator, capacity, count, 0x18);
+    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, count, 0x18);
 }
 }   // namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData
 

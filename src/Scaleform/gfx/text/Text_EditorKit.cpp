@@ -241,7 +241,7 @@ void Scaleform_RefCountImplCore_dtor(void*);
 
 void CompositionString::Scaleform_GFx_Text_CompositionString_dtor()
 {
-    ((void**)this)[0] = (void*)Scaleform_GFx_Text_CompositionString_vftable;
+    ((void**)this)[0] = Scaleform_GFx_Text_CompositionString_vftable;
     void* highlighter;
     auto t2 = this->m18->m10;
     highlighter = Scaleform_Render_Text_DocView_CreateHighlighterManager(t2);

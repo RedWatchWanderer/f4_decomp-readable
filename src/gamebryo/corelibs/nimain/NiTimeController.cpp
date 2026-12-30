@@ -672,7 +672,7 @@ void NiTimeController_SetTarget(NiTimeController* apArg1, Object3* apArg2)
 {
     void* value;
     Object4* cur;
-    if ((void*)apArg1->m_pkTarget != (void*)apArg2)
+    if (apArg1->m_pkTarget != (void*)apArg2)
     {
         _InterlockedIncrement((long*)&apArg1->m_uiRefCount);
         if (apArg1->m_pkTarget != 0 && apArg1->m_pkTarget->m_spControllers != 0)
@@ -686,7 +686,7 @@ void NiTimeController_SetTarget(NiTimeController* apArg1, Object3* apArg2)
             cur = (Object4*)value;
             while (cur != 0)
             {
-                if ((void*)cur == (void*)apArg1)
+                if (cur == (void*)apArg1)
                 {
                     goto L_5d;
                 }

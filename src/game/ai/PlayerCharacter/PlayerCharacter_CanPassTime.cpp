@@ -616,7 +616,7 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
 {
     TESFurniture* pFurniture = 0;
     bool bCanPassTime;
-    if (apBedRef && apBedRef->IsFurniture() && (pFurniture = static_cast<TESFurniture*>(apBedRef->data.pObjectReference), static_cast<IKeywordFormBase*>(apBedRef)->HasKeyword(CantWaitKeyword_DO_pForm, 0)))
+    if (apBedRef && apBedRef->IsFurniture() && (pFurniture = static_cast<TESFurniture*>(apBedRef->data.pObjectReference), apBedRef->HasKeyword(CantWaitKeyword_DO_pForm, 0)))
     {
         bCanPassTime = false;
     }

@@ -238,7 +238,7 @@ void BGSInventoryList::AddItem_PostLock(
             uint32_t uiStackID = 0;
             do {
                 pStack = pStack ? static_cast<BGSInventoryItem::Stack*>(pStack->spNextStack)
-                                : static_cast<BGSInventoryItem::Stack*>(DataA[uiItemIdx].spStackData);
+                                : DataA[uiItemIdx].spStackData;
 
                 if (BGSInventoryItem_Stack_operator_eq(pStack, &arStack)) {
                     if (apuiOldCount) {

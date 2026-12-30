@@ -917,10 +917,10 @@ public:
 		const hkSimdFloat32 invLength = plane.lengthInverse<3>();
 		plane.setXYZ_W(plane, -plane.dot<3>(a));
 		plane.mul(invLength);
-		vertices[0] = static_cast<const hkcdVertex&>(a);
-		vertices[1] = static_cast<const hkcdVertex&>(b);
-		vertices[2] = static_cast<const hkcdVertex&>(c);
-		vertices[3] = static_cast<const hkcdVertex&>(a);
+		vertices[0] = a;
+		vertices[1] = b;
+		vertices[2] = c;
+		vertices[3] = a;
 		vertices[0].setInt24W(0);
 		vertices[1].setInt24W(1);
 		vertices[2].setInt24W(2);

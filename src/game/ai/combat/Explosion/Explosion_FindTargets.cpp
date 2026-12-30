@@ -30,7 +30,7 @@ public:
     NiPoint3A(const __m128& v) { _mm_store_ps(&x, v); }
     hkVector4f ToHk() const { hkVector4f r; r.m_quad = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&x), vBS2HkScaleSC_Explosion), DirectX::g_XMMask3); return r; }
     operator __m128() const { return *reinterpret_cast<const __m128*>(this); }
-    __m128 get() const { return *reinterpret_cast<const __m128*>(this); }
+    __m128 get() const { return *this; }
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
     float SqrLength() const
     {

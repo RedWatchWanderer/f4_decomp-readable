@@ -269,7 +269,7 @@ struct LocalObject {
 
 void hknpMxContactSolver_destroyInjectors(hknpMxContactSolver* context, LocalObject* buffer, int count)
 {
-    (*reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc), buffer->data, (uint32_t)(count * 0x8e0));
+    (*reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(&hkContainerHeapAllocator_s_alloc, buffer->data, (uint32_t)(count * 0x8e0));
 
     uint64_t* words = (uint64_t*)buffer;
     for (int i = 0; i < count; ++i)

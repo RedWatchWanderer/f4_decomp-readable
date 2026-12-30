@@ -1426,8 +1426,8 @@ bool Cmd_ForceDetect_Execute(const SCRIPT_PARAMETER* parameters, const char* com
             const uint32_t targetID = FormIDOf(targetActor);
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->PrintLine("%s (%08X) forced to detect %s (%08X) %s",
-                                   reinterpret_cast<TESFormVirtuals58*>(actor)->GetFormEditorID(), actorID,
-                                   reinterpret_cast<TESFormVirtuals58*>(targetActor)->GetFormEditorID(), targetID,
+                                   actor->GetFormEditorID(), actorID,
+                                   targetActor->GetFormEditorID(), targetID,
                                    withLineOfSight > 0 ? "with LOS" : "");
         }
     }
@@ -4121,8 +4121,8 @@ uint64_t* TESScriptFunctions_Console_lambda_8a26fdde_operator_call(Owner* owner,
         ArrayFull* arr = owner->array;
         uint32_t cap = arr->capacity;
         RawFunctor functor;
-        functor.vtable = (void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = (void*)arr;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = arr;
         uint32_t index = arr->AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, cap, 8);
         if (index != 0xFFFFFFFF) {
             uint64_t* slot = (uint64_t*)((uint8_t*)arr->data + (uint64_t)index * 8);
@@ -9114,7 +9114,7 @@ inline basic_ios<char, char_traits<char> >* Ios(basic_istream<char, char_traits<
 {
     char* vbtable = *reinterpret_cast<char**>(stream);
     return reinterpret_cast<basic_ios<char, char_traits<char> >*>(
-        reinterpret_cast<char*>(stream) + *reinterpret_cast<int*>(vbtable + 4));
+        stream + *reinterpret_cast<int*>(vbtable + 4));
 }
 
 // Reads one character, leaving the stream's state word describing the result.

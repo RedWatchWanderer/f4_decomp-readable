@@ -80,7 +80,7 @@ void hkbInternal::hks::CodeGenerator::onReturnListEnd(unsigned int numExpression
 LAB:
     ((::hkbInternal::hks::CodeGenerator *)(self))->appendReturn(v2, numExpressions);
     this_01 = hkbInternal_hks_CodeGenerator_getExpStack(self);
-    ((::HksDynVec *)((uint8_t *)this_01))->decrement();
+    ((::HksDynVec *)(this_01))->decrement();
     v6 = ((uint8_t *)&(((::hkbInternal::hks::CodeGenerator *)(self))->getTopFun()));
     this_00 = *(uint8_t **)(v6 + 0x1d50);
     ((::LocalHksDynVec *)((uint8_t *)(v6 + 0x17c0)))->decrement();

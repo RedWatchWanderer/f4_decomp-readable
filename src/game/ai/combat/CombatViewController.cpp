@@ -800,7 +800,7 @@ extern "C" void CombatViewControllerPath_FinishLoadGame(CombatViewControllerPath
         CombatPtr_ctor(buffer, self);
         uint32_t id = CombatEventT_CombatPathStateChangeEvent_uiEventID;
         void* target = self->pCombatController;
-        *reinterpret_cast<void**>(buffer + 0x10) = reinterpret_cast<void*>(&CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath);
+        *reinterpret_cast<void**>(buffer + 0x10) = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath;
         CombatEventSource_Register(target, id, buffer);
     }
 }

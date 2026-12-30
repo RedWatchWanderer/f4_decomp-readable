@@ -108,13 +108,13 @@ hkDisplayCone::hkDisplayCone()
     m_memSizeAndRefCount = (uint32_t)0xffff0001;
     m_type = (uint32_t)0x4;
     m_geometry = 0;
-    ((void**)this)[0] = (void*)hkDisplayGeometry_vftable;
+    ((void**)this)[0] = hkDisplayGeometry_vftable;
     unk20 = g_vectorfConstants_29_m128_f32_0;
     unk30 = g_vectorfConstants_30_m128_f32_0;
     unk40 = g_vectorfConstants_31_m128_f32_0;
     unk50 = _mm_setzero_ps();
     m_startPos.unk00 = _mm_setzero_ps();
-    ((void**)this)[0] = (void*)hkDisplayCone_vftable;
+    ((void**)this)[0] = hkDisplayCone_vftable;
     m_numSegments = 0;
     m_coneAngle = 0.0f;
     m_coneHeight = 0.0f;

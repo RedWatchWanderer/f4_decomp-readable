@@ -709,7 +709,7 @@ public:
 BSScript::Internal::AutoPropGetFunction::AutoPropGetFunction(BSFixedString const& asObjName, BSFixedString const& asPropName, BSScript::TypeInfo const& akType, unsigned int auiVarIndex)
 {
     unk08 = 0;
-    ((void**)this)[0] = (void*)BSScript_Internal_AutoPropGetFunction_vftable;
+    ((void**)this)[0] = BSScript_Internal_AutoPropGetFunction_vftable;
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
     kRetType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);
@@ -751,7 +751,7 @@ public:
 BSScript::Internal::AutoPropSetFunction::AutoPropSetFunction(BSFixedString const& asObjName, BSFixedString const& asPropName, BSScript::TypeInfo const& akType, unsigned int auiVarIndex)
 {
     unk08 = 0;
-    ((void**)this)[0] = (void*)BSScript_Internal_AutoPropSetFunction_vftable;
+    ((void**)this)[0] = BSScript_Internal_AutoPropSetFunction_vftable;
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
     kParamType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);

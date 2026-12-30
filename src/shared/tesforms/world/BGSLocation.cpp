@@ -1313,8 +1313,8 @@ void BGSLocation::AddNewUnloadedRef(TESObjectREFR* apRef)
     {
         if (TESForm_IsCreated(apRef, apRef) != 0)
         {
-            Object5* result = (Object5*)ExtraDataList_GetLocation(*(void* *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr);
-            uint32_t value = ((fields::TESObjectREFR *)apRef)->iFormID;
+            Object5* result = (Object5*)ExtraDataList_GetLocation(*(void* *)&(apRef)->spExtraList_pPtr);
+            uint32_t value = (apRef)->iFormID;
             BSTArray<uint32_t>* arr = &NewUnloadedRefsA;
             tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             tmp.m8 = arr;
@@ -1323,7 +1323,7 @@ void BGSLocation::AddNewUnloadedRef(TESObjectREFR* apRef)
             uint32_t* dst = arr->data + index;
             if (dst != 0)
                 *dst = value;
-            ExtraDataList_SetLocation(*(void* *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr, this);
+            ExtraDataList_SetLocation(*(void* *)&(apRef)->spExtraList_pPtr, this);
             ((void (__fastcall *)(TESObjectREFR*, int))apRef->vtable->vf13)(apRef, 0x40000000);
             auto t1 = vtable->vf13;
             ((void (__fastcall *)(BGSLocation*, int))t1)(this, 0x20000000);
@@ -1331,7 +1331,7 @@ void BGSLocation::AddNewUnloadedRef(TESObjectREFR* apRef)
                 BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apRef, this);
             if (result != 0)
             {
-                tmp2 = ((fields::TESObjectREFR *)apRef)->iFormID;
+                tmp2 = (apRef)->iFormID;
                 RemoveFirstEqual_unsigned_int_BSTArrayHeapAllocator_unsigned_int(&result->NewUnloadedRefsA, &tmp2);
                 if (result->iLoadedCount != 0)
                     BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apRef, result, false);
@@ -5356,8 +5356,8 @@ struct RefTypeArray : public BSTArrayHeapAllocator, public BSTArrayBase
 ForEachResult BSTArray_ForEach_lambda_8bef89a6(const RefTypeArray* apArray, const RefTypeLambda* apFunctor)
 {
     RefTypeArray::iterator it;
-    it.p = begin(const_cast<RefTypeArray*>(apArray));
-    LocalBSTTuple* itEnd = end(const_cast<RefTypeArray*>(apArray));
+    it.p = begin(apArray);
+    LocalBSTTuple* itEnd = end(apArray);
     ForEachResult eResult = kContinue;
     for (; it != itEnd; ++it)
     {
@@ -9728,7 +9728,7 @@ struct BSTArray_UnloadedRefData_BSTArrayHeapAllocator_ConstructDefaultItems_Elem
 extern "C" void BSTArray_UnloadedRefData_BSTArrayHeapAllocator_ConstructDefaultItems(BSTArray_UnloadedRefData_BSTArrayHeapAllocator_ConstructDefaultItems_Struct* self, uint32_t index, uint32_t count)
 {
     BSTArray_UnloadedRefData_BSTArrayHeapAllocator_ConstructDefaultItems_Element* elem = reinterpret_cast<BSTArray_UnloadedRefData_BSTArrayHeapAllocator_ConstructDefaultItems_Element*>(
-        reinterpret_cast<uint8_t*>(self->unk00) + static_cast<uint64_t>(index) * 0xC);
+        self->unk00 + static_cast<uint64_t>(index) * 0xC);
     if (count != 0) {
         uint64_t n = count;
         uint64_t zero = 0;

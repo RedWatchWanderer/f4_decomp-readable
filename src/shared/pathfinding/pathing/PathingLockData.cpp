@@ -223,7 +223,7 @@ void* PathingLockData_Copy(const PathingLockData* src)
     if (mem)
     {
         *(uint32_t*)(mem + 8) = 0;
-        ((void**)mem)[0] = (void*)PathingLockData_vftable;
+        ((void**)mem)[0] = PathingLockData_vftable;
         *(uint32_t*)(mem + 0x10) = 0;
         ActorLockData_ctor_DoorLock(mem + 0x18);
         mem[0x40] = 1;

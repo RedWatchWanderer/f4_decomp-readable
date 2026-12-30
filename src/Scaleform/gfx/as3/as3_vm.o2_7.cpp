@@ -6304,7 +6304,7 @@ void MovieRoot::Shutdown()
 
     MovieDefRootNode* node = pMovieImpl->RootMovieDefNodes.Root.pNext;
     for (;;) {
-        char* policyAddress = reinterpret_cast<char*>(&pMovieImpl->MovieLevels.Data.Policy) + 8;
+        char* policyAddress = &pMovieImpl->MovieLevels.Data.Policy + 8;
         MovieDefRootNode* end;
         if (policyAddress != nullptr)
             end = reinterpret_cast<MovieDefRootNode*>(policyAddress - 8);
@@ -21932,7 +21932,7 @@ __int64 Scaleform_GFx_AS3_Value_ReleaseInternal(__int64);
 __int64 Scaleform_GFx_AS3_VM_exec_pop(__int64 obj)
 {
     __int64 ptr2;
-    __int64 ptr = *(__int64*)((char*)obj + 0x40);
+    __int64 ptr = *(__int64*)(obj + 0x40);
     unsigned int value = *(int*)ptr;
     __int64 result = value & 31;
     if ((char)(unsigned char)result > 9) {
@@ -21943,15 +21943,15 @@ __int64 Scaleform_GFx_AS3_VM_exec_pop(__int64 obj)
                 ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(ptr2);
             }
             *(int*)ptr &= -544;
-            *(__int64*)((char*)ptr + 8) = 0;
-            *(__int64*)((char*)ptr + 0x10) = 0;
-            *(__int64*)((char*)ptr + 0x18) = 0;
+            *(__int64*)(ptr + 8) = 0;
+            *(__int64*)(ptr + 0x10) = 0;
+            *(__int64*)(ptr + 0x18) = 0;
             *(__int64*)(obj + 0x40) += (__int64)-32;
             return (int)(__int64)(unsigned int)0;
         }
         result = Scaleform_GFx_AS3_Value_ReleaseInternal(ptr);
     }
-    *(__int64*)((char*)obj + 0x40) += (__int64)-32;
+    *(__int64*)(obj + 0x40) += (__int64)-32;
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_pop
@@ -24862,7 +24862,7 @@ void Scaleform::GFx::AS3::TR::State::exec_setlocal1()
     Scaleform::GFx::AS3::Value* top = (Scaleform::GFx::AS3::Value*)((uint8_t*)opStack->Data + (opStack->Size - 1) * 0x20);
     Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(pTracer, 0xd5);
     Scaleform_GFx_AS3_Value_Assign_AS3_All((uint8_t*)Registers.Data + 0x20, top);
-    *(uint8_t*)RegistersAlive.pData |= (uint8_t)2;
+    *RegistersAlive.pData |= (uint8_t)2;
     unsigned __int64 oldSize = opStack->Size;
     unsigned __int64 newSize = oldSize - 1;
     Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(opStack, opStack->pHeap, newSize);

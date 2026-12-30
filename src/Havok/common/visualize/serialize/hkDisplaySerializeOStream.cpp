@@ -65,7 +65,7 @@ hkDisplaySerializeOStream::hkDisplaySerializeOStream(hkStreamWriter* writer) thr
     else
     {
         void* mem = hkMemoryRouter::getInstance().heap().blockAlloc(0x30);
-        hkStreamWriter* wrapped = mem ? (hkStreamWriter*)new (mem) hkBufferedStreamWriter(writer, 0x2000) : 0;
+        hkStreamWriter* wrapped = mem ? new (mem) hkBufferedStreamWriter(writer, 0x2000) : 0;
         writer = wrapped;
         hkStreamWriter* prev = m_writer;
         if (prev && prev != writer) prev->removeReference();

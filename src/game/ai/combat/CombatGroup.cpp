@@ -1112,7 +1112,7 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 obj2)
         (&locals.first)[0] = 0;
         value5 = value2;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value3, value4);
-        auto t3 = (char*)obj2;
+        auto t3 = obj2;
         value6 = *(int*)(t3 + 0x14);
         auto* fieldPtr1 = &locals.second;
         value7 = (__int64)fieldPtr1;
@@ -1126,7 +1126,7 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 obj2)
             if (ptr2 == 0) goto done;
             value10 = (&*(__int64 *)&((fields::ActorKnowledge *)obj2)->spDetectionState_m_pObject)[0];
             if (value10 != 0) {
-                auto t2 = (char*)obj;
+                auto t2 = obj;
                 value = CombatGroup_UpdateDetection(*(__int64*)(t2 + 0x10), ptr, ptr2, value10);
             }
         }
@@ -3526,7 +3526,7 @@ static inline void releaseActor(Actor* p) throw()
 
 static inline void releaseActorReturn(Actor* p) throw()
 {
-    NiRefObject* rc = (NiRefObject*)((char*)p + 0x20);
+    NiRefObject* rc = (NiRefObject*)(p + 0x20);
     long count = -1;
     count = _InterlockedExchangeAdd(&rc->m_uiRefCount, count);
     count -= 1;
@@ -5151,7 +5151,7 @@ void CombatGroup::AddSearchDoor(TESObjectREFR* apArg2)
     void* result = CombatGroup_GetCombatSearchDoor(this, apArg2);
     if (result == 0)
     {
-        Object* result2 = (Object*)TESObjectREFR_GetTeleport(apArg2);
+        Object* result2 = TESObjectREFR_GetTeleport(apArg2);
         int value3 = result2->m8;
         tmp = 0;
         tmp2 = value3;
@@ -8566,7 +8566,7 @@ uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add_NiPoint3A(ScrapPointArray* 
     Functor functor;
     functor.allocator = array;
     functor.vptr = vtable;
-    const uint32_t index = BSTArrayBase_AddUninitialized(static_cast<BSTArrayBase*>(array), &functor, available, sizeof(Object2));
+    const uint32_t index = BSTArrayBase_AddUninitialized(array, &functor, available, sizeof(Object2));
     if (index != uint32_t(-1))
     {
         __m128 temp = value;
@@ -16599,7 +16599,7 @@ unsigned int BSTArray_CombatMember_BSTArrayHeapAllocator_Add(Object* apThis, Com
 	v2->u8 = apArg1->u8;
 	v2->uc = apArg1->uc;
 	v2->p10 = apArg1->p10;
-	CombatCluster* p102 = (CombatCluster*)apArg1->p10;
+	CombatCluster* p102 = apArg1->p10;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->u8);

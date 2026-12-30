@@ -699,7 +699,7 @@ namespace ns_BSTSmallArray_TBO_InstanceData_64_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -3823,7 +3823,7 @@ uint32_t TESBoundObjectPtrArrayScrap::Add(TESBoundObject*&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESBoundObject*));
-    new (&static_cast<TESBoundObject**>(data)[index]) TESBoundObject*(static_cast<TESBoundObject*&&>(item));
+    new (&static_cast<TESBoundObject**>(data)[index]) TESBoundObject*(item);
     return index;
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_Add_TESObjectREFR
@@ -3854,7 +3854,7 @@ uint32_t BSTTupleBhkNPCollisionObjectBhkNPCollisionObjectArrayScrap::Add(BSTTupl
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBhkNPCollisionObjectBhkNPCollisionObject));
-    new (&static_cast<BSTTupleBhkNPCollisionObjectBhkNPCollisionObject*>(data)[index]) BSTTupleBhkNPCollisionObjectBhkNPCollisionObject(static_cast<BSTTupleBhkNPCollisionObjectBhkNPCollisionObject&&>(item));
+    new (&static_cast<BSTTupleBhkNPCollisionObjectBhkNPCollisionObject*>(data)[index]) BSTTupleBhkNPCollisionObjectBhkNPCollisionObject(item);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_bhkNPCollisionObject
@@ -3901,7 +3901,7 @@ unsigned int BSTArray_Add_bhkNPCollisionObjectBase(Object* apThis, Arg1* apArg1)
 	if (v1)
 	{
 	v1->p0 = apArg1->p0;
-	bhkNPCollisionObjectBase* v3 = (bhkNPCollisionObjectBase*)apArg1->p0;
+	bhkNPCollisionObjectBase* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);

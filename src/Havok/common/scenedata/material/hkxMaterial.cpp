@@ -167,7 +167,7 @@ static inline void HkRemoveReference(void* p)
 
 void* hkxMaterial_TextureStage_operator_assign(Object2* apArg1, Object* apArg2)
 {
-    if ((void*)apArg1 != (void*)apArg2)
+    if (apArg1 != (void*)apArg2)
     {
         void* value2 = apArg2->m0;
         if (apArg2->m0 != 0)

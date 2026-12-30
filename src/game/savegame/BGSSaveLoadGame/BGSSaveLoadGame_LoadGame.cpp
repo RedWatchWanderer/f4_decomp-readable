@@ -632,7 +632,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 					lfb.iBufferPosition = 0;
 					lfb.LoadDataFromFile(apFile);
 					BGSSaveLoadInitialData::LoadInitialData(&lfb, pform, pformData->iChangeFlags);
-					if (static_cast<BGSLoadFormData&>(lfb).GetForm())
+					if (lfb.GetForm())
 					{
 						pform->iFormFlags |= 0x200000u;
 						pform->LoadGame(&lfb);

@@ -1361,7 +1361,7 @@ struct BSTArrayIterator {
 struct ElementIndex {
     __int64 value;
     ElementIndex(const BSTArrayIterator& where, const BSTArray* array)
-        : value(((char*)where.pCurrent - (char*)array->data) >> 4) {}
+        : value(((char*)where.pCurrent - array->data) >> 4) {}
 };
 
 // BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>::RemoveAt  // src: PDB 1.10.155

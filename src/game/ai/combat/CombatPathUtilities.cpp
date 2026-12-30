@@ -1842,7 +1842,7 @@ static inline void ReleaseRequest(Request* request)
     if (request && _InterlockedDecrement(&request->refCount) == 0) {
         BSPathingSolution_dtor(request);
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<MemoryManager*>(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), reinterpret_cast<int32_t*>(&MemoryManager_Instance_uiinitFence));
+            MemoryManager_UpdateInitState(reinterpret_cast<MemoryManager*>(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), request, 0);
     }
 }
@@ -1899,7 +1899,7 @@ bool CombatPathUtilities_GetCurrentPath(void* provider, CombatPathingSolution& d
             Request* toRelease = stored.request;
             BSPathingSolution_dtor(toRelease);
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<MemoryManager*>(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), reinterpret_cast<int32_t*>(&MemoryManager_Instance_uiinitFence));
+                MemoryManager_UpdateInitState(reinterpret_cast<MemoryManager*>(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), toRelease, 0);
         }
         changed = true;

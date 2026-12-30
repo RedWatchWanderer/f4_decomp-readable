@@ -1957,7 +1957,7 @@ uint32_t TESObjectARMO_ArmorAddonArray::BSTArray_CombatCoverSegment_BSTArrayHeap
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
-    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(static_cast<TESObjectARMO_ArmorAddon&&>(item));
+    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(item);
     return index;
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Add

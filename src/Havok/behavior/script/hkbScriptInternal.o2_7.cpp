@@ -123,10 +123,10 @@ void hkbInternal_hks_HeapAssertions_run(uint8_t* self)
             if ((*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) == *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x590))) {
                 t2 = *(uint64_t*)(self);
                 *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
-                *(uint64_t*)((uint8_t*)l28) = (uint64_t)hkbInternal_hks_ReachableChunksAreValid_vftable;
+                *(uint64_t*)(l28) = (uint64_t)hkbInternal_hks_ReachableChunksAreValid_vftable;
                 *(uint64_t*)((uint8_t*)l28 + 0x10) = t2;
                 hkbInternal_hks_Visitor_visit(((uint8_t*)l28), (uint8_t*)t2);
-                *(uint64_t*)((uint8_t*)l28) = (uint64_t)hkbInternal_hks_Visitor_vftable;
+                *(uint64_t*)(l28) = (uint64_t)hkbInternal_hks_Visitor_vftable;
                 *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) = 0;
                 hkbInternal_hks_Visitor_reset(((uint8_t*)l28));
             }
@@ -1179,7 +1179,7 @@ public:
 
 char hkbInternal::hks::CompilerReader::peekLast() const
 {
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 0x2d);
+    return *(reinterpret_cast<const char*>(this) + 0x2d);
 }
 }   // namespace ns_hkbInternal_hks_CompilerReader_peekLast
 
@@ -1583,16 +1583,16 @@ public:
 
 // src: PC_PDB_2019 0x141a1ed90
 void CompilerLexer::readFirstToken() {
-    hkbInternal_hks_HksCharacterBuffer_reset(reinterpret_cast<char*>(this) + 8);
+    hkbInternal_hks_HksCharacterBuffer_reset(this + 8);
 
     CompilerToken tokenA;   // rsp+0x20
     CompilerToken tokenB;   // rsp+0x30
 
-    if (!hkbInternal_hks_CompilerReader_hasMore(reinterpret_cast<char*>(this) + 0x28)) {
+    if (!hkbInternal_hks_CompilerReader_hasMore(this + 0x28)) {
         *reinterpret_cast<uint32_t*>(&tokenA) = 0x00400024;
         *reinterpret_cast<CompilerToken*>(reinterpret_cast<char*>(this) + 0x60) = tokenA;
     } else {
-        signed char c = hkbInternal_hks_CompilerReader_peekNext(reinterpret_cast<char*>(this) + 0x28);
+        signed char c = hkbInternal_hks_CompilerReader_peekNext(this + 0x28);
         if (c == (signed char)0xef || (unsigned char)(c + 2) <= 2) {
             void* r = hkbInternal_hks_CompilerLexer_readBOM(this, &tokenB);
             *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(this) + 0x60) = *reinterpret_cast<uint64_t*>(r);

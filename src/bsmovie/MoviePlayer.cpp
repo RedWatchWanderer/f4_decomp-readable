@@ -200,14 +200,14 @@ bool SessionProcessor::RunWithSessions(void* options)
     char* state = static_cast<char*>(processor);
 
     *reinterpret_cast<unsigned int*>(state + 0x30) = 1;
-    *reinterpret_cast<bool*>(state + 0x34) = true;
+    *(state + 0x34) = true;
     bool initialized = Movie_LoadBink(processor, options);
-    *reinterpret_cast<bool*>(state + 0x34) = false;
+    *(state + 0x34) = false;
     if (initialized) {
 
-    if (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 0x10)
+    if (*(static_cast<char*>(options) + 0x18) & 0x10)
         pMoviePlayer->BeginFirst();
-    if (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 0x20)
+    if (*(static_cast<char*>(options) + 0x18) & 0x20)
         pMoviePlayer->BeginSecond();
     while (Movie_Update(processor, (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 2) != 0, (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 8) != 0)) {
     }
@@ -217,9 +217,9 @@ bool SessionProcessor::RunWithSessions(void* options)
         static_cast<char*>(input) + 8);
     bool complete = *reinterpret_cast<unsigned int*>(state + 0x18) >= size;
     Movie_Stop(processor);
-    if (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 0x10)
+    if (*(static_cast<char*>(options) + 0x18) & 0x10)
         pMoviePlayer->EndFirst();
-    if (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 0x20)
+    if (*(static_cast<char*>(options) + 0x18) & 0x20)
         pMoviePlayer->EndSecond();
     initialized = complete;
     }

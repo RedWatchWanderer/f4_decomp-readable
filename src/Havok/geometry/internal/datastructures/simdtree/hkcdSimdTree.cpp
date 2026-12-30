@@ -418,7 +418,7 @@ void hkcdDynamicSimdTree::clear(bool flag)
         if (doubled > count)
             count = doubled;
         uint32_t local;
-        hkArrayUtil_reserve((HashSlot*)&local, reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), (HashTable*)state, count, 4);
+        hkArrayUtil_reserve((HashSlot*)&local, &hkContainerHeapAllocator_s_alloc, (HashTable*)state, count, 4);
     }
 
     (&state->count)[0] = 2;

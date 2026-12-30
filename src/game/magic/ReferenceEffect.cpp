@@ -201,7 +201,7 @@ bool ReferenceEffect_InitializeBipedAnimHitEffect(char* apEffect)
 {
     char* value1 = *reinterpret_cast<char**>(apEffect);
     *reinterpret_cast<uint32_t*>((apEffect + 0x10)) = 0xBF800000;
-    *reinterpret_cast<uint8_t*>((apEffect + 0x41)) = 1;
+    *((apEffect + 0x41)) = 1;
     uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(apEffect))[58](apEffect);
     if (result2 != 0) {
         char* value3 = BSTSingletonSDMBase_pinstanceS_ProcessLists;

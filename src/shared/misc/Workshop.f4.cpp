@@ -4004,7 +4004,7 @@ struct FuncBase
         {
             typedef void (__fastcall *DeleteFn)(FuncImpl*, bool);
             DeleteFn fn = reinterpret_cast<DeleteFn>((*reinterpret_cast<void* const**>(pImpl))[4]);
-            fn(pImpl, static_cast<void*>(pImpl) != static_cast<void*>(&aStorage[0]));
+            fn(pImpl, pImpl != static_cast<void*>(&aStorage[0]));
         }
     }
 };

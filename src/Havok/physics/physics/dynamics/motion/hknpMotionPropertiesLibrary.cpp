@@ -409,7 +409,7 @@ template<> struct hkFreeListArrayElement<hknpMotionProperties>
 typedef void (*hkSlotFn)(hkSlot*, unsigned int);
 void hknpMotionPropertiesLibrary::updateEntry(hknpMotionPropertiesId id, hknpMotionProperties const & motionProperties)
 {
-    hknpMotionProperties const* dst = const_cast<hknpMotionProperties*>(&m_entries.m_elements[(int)id.value()].m_value);
+    hknpMotionProperties const* dst = &m_entries.m_elements[(int)id.value()].m_value;
     for (int i = 0; i < 16; i++)
     {
         if (((const int*)dst)[i] - ((const unsigned int*)&motionProperties)[i])

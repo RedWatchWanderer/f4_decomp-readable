@@ -552,7 +552,7 @@ void* BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Create()
     if (obj)
     {
         obj->a = 0;
-        ((void**)obj)[0] = (void*)MovementMessageWarpToLocation_vftable;
+        ((void**)obj)[0] = MovementMessageWarpToLocation_vftable;
         BSPathingLocation_ctor(obj->sub);
         obj->x = NiPoint3_ZERO;
         obj->y = NiPoint3_ZERO_y;

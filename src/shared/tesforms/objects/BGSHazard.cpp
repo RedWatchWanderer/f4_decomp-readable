@@ -220,16 +220,16 @@ void TESBoundObject_ctor(void*);
 void* BGSHazard_ctor(BGSHazard* rsi)
 {
     TESBoundObject_ctor(rsi);
-    *(void**)((uint8_t*)rsi + 0x68) = (void*)TESFullName_vftable;
+    *(void**)((uint8_t*)rsi + 0x68) = TESFullName_vftable;
     BGSLocalizedString_ctor((uint8_t*)rsi + 0x70);
     TESModel_ctor((uint8_t*)rsi + 0x78);
-    *(void**)((uint8_t*)rsi + 0xa8) = (void*)BGSPreloadable_vftable;
+    *(void**)((uint8_t*)rsi + 0xa8) = BGSPreloadable_vftable;
     TESImageSpaceModifiableForm_ctor((uint8_t*)rsi + 0xb0);
-    *(void**)rsi = (void*)BGSHazard_vftable_TESBoundObject;
-    *(void**)((uint8_t*)rsi + 0x68) = (void*)BGSHazard_vftable_TESFullName;
-    *(void**)((uint8_t*)rsi + 0x78) = (void*)BGSHazard_vftable_TESModel;
-    *(void**)((uint8_t*)rsi + 0xa8) = (void*)BGSHazard_vftable_BGSPreloadable;
-    *(void**)((uint8_t*)rsi + 0xb0) = (void*)BGSHazard_vftable_TESImageSpaceModifiableForm;
+    *(void**)rsi = BGSHazard_vftable_TESBoundObject;
+    *(void**)((uint8_t*)rsi + 0x68) = BGSHazard_vftable_TESFullName;
+    *(void**)((uint8_t*)rsi + 0x78) = BGSHazard_vftable_TESModel;
+    *(void**)((uint8_t*)rsi + 0xa8) = BGSHazard_vftable_BGSPreloadable;
+    *(void**)((uint8_t*)rsi + 0xb0) = BGSHazard_vftable_TESImageSpaceModifiableForm;
     uint64_t rax = 0;
     (&*(uint64_t*)((uint8_t*)rsi + 0xd0))[0] = rax;
     (&*(uint64_t *)&((fields::BGSHazard *)rsi)->Data_pSpell)[0] = rax;

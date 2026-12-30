@@ -36,7 +36,7 @@ char* ExamineConfirmMenu_InitData_ctor(char* self, void* apConfirmQuestion, void
     *reinterpret_cast<char**>(((self + 0x8) - 0x8)) = ExamineConfirmMenu_InitData_vftable;
     BSFixedString_ctor_char((self + 0x8));
     BSFixedStringCS_ctor_char((self + 0x10), apButtonLabel);
-    *reinterpret_cast<uint8_t*>((self + 0x1C)) = aHasCancelButton;
+    *((self + 0x1C)) = aHasCancelButton;
     *reinterpret_cast<uint32_t*>((self + 0x18)) = 0x0;
     return self;
 }

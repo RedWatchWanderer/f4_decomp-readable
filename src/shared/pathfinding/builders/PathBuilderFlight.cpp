@@ -1486,7 +1486,7 @@ uint32_t UintArrayScrap::BSTArray_float_BSScrapArrayAllocator_Add_PathBuilderFli
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint32_t));
-    new (&static_cast<uint32_t*>(data)[index]) uint32_t(static_cast<uint32_t&&>(item));
+    new (&static_cast<uint32_t*>(data)[index]) uint32_t(item);
     return index;
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Add_PathBuilderFlight

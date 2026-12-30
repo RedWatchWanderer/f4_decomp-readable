@@ -914,7 +914,7 @@ void* SysAllocMapper::allocMem(UPInt pos, UPInt size, UPInt alignment)
         }
     }
     LastSegment = ptr ? pos : ~UPInt(0);
-    LastUsed = (UByte*)ptr + size;
+    LastUsed = ptr + size;
     return ptr;
 }
 

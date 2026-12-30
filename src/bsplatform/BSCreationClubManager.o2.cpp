@@ -1623,7 +1623,7 @@ struct ImplBase {
 };
 
 struct FuncImpl : ImplBase {
-    FuncImpl(Callable&& value, const Allocator& al = Allocator()) : callee(static_cast<Callable&&>(value)), alloc(al) {}
+    FuncImpl(Callable&& value, const Allocator& al = Allocator()) : callee(value), alloc(al) {}
 
     virtual ~FuncImpl();
 

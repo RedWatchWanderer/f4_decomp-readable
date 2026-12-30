@@ -1285,7 +1285,7 @@ UintScrapBSTArray* BSScrapArray_hknpMotionId_ctor(UintScrapBSTArray* array, uint
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(array), &functor, count, sizeof(uint32_t));
+    BSTArrayBase_InitialReserve(array, &functor, count, sizeof(uint32_t));
     return array;
 }
 }   // namespace ns_BSScrapArray_hknpMotionId_ctor

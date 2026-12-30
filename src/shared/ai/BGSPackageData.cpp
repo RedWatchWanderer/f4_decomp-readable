@@ -6186,7 +6186,7 @@ struct TargetObject {
 void BGSPackageDataBasicTemplate_Load_int(void* self, void* apFile) {
     BGSNamedPackageData_IPackageData_Load(self);
 
-    const void* vtable = *(const void**)((uint8_t*)self);
+    const void* vtable = *(const void**)(self);
     void* param_rbx = apFile;
 
     typedef void (*VirtualFuncPtr)(void*, void*);
@@ -6210,7 +6210,7 @@ struct TargetObject {
 void BGSPackageDataBasicTemplate_Load_float(void* self, void* apFile) {
     BGSNamedPackageData_IPackageData_Load(self);
 
-    const void* vtable = *(const void**)((uint8_t*)self);
+    const void* vtable = *(const void**)(self);
     void* param_rbx = apFile;
 
     typedef void (*VirtualFuncPtr)(void*, void*);
@@ -6234,7 +6234,7 @@ struct TargetObject {
 void BGSPackageDataPointerTemplate_Load_IPackageData(void* self, void* apFile) {
     BGSNamedPackageData_IPackageData_Load(self);
 
-    const void* vtable = *(const void**)((uint8_t*)self);
+    const void* vtable = *(const void**)(self);
     void* param_rbx = apFile;
 
     typedef void (*VirtualFuncPtr)(void*, void*);
@@ -7110,7 +7110,7 @@ void init_autoRegBGSPackageDataLocationSelector()
         void* result = BSFixedString_ctor_char(&tmp, "LocationSelector");
         autoRegBGSPackageDataLocationSelector = AutoRegisterFactory_vftable_BGSPackageDataLocation;
         tmp2 = &autoRegBGSPackageDataLocationSelector;
-        Object* result2 = (Object*)BSTSingletonImplicit_QInstance_IPackageData();
+        Object* result2 = BSTSingletonImplicit_QInstance_IPackageData();
         BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(&result2->m8, result, &tmp2);
         autoRegBGSPackageDataLocationSelector = AutoRegisterCreator_vftable_BGSPackageDataLocation;
         BSFixedString_dtor(&tmp);

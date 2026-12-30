@@ -1551,7 +1551,7 @@ void FindActorEyeObject(Self* self, RefPtr* out)
         return;
 
     void* owner;
-    if (self == (Self*)pPlayer_2)
+    if (self == pPlayer_2)
         owner = ((GlobalVtbl*)((Self*)pPlayer_2)->m_pVtbl)->m_pfn590(pPlayer_2);
     else
         owner = self->m_pVtbl->m_pfn460(self);
@@ -8562,7 +8562,7 @@ namespace ns_BSTSmallArray_IDLE_REPLAY_DELAY_1_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -9527,7 +9527,7 @@ uint32_t Anonymous_namespace_AttractDataArrayScrap::Add(Anonymous_namespace_Attr
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Anonymous_namespace_AttractData));
-    new (&static_cast<Anonymous_namespace_AttractData*>(data)[index]) Anonymous_namespace_AttractData(static_cast<Anonymous_namespace_AttractData&&>(item));
+    new (&static_cast<Anonymous_namespace_AttractData*>(data)[index]) Anonymous_namespace_AttractData(item);
     return index;
 }
 }   // namespace ns_BSTArray_AttractData_BSScrapArrayAllocator_Add

@@ -148,7 +148,7 @@ int bnet_InternalBNet_GetPlatform(Obj* self) { return self->m_value; }
 // @f4 0x1425df950
 namespace ns_bnet_InternalBNet_GetProduct {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalBNet_GetProduct(Obj* self) { return (Obj*)((char*)self + 0x1aae8); }
+Obj* bnet_InternalBNet_GetProduct(Obj* self) { return (Obj*)(self + 0x1aae8); }
 }   // namespace ns_bnet_InternalBNet_GetProduct
 
 // @f4 0x1425f5b90
@@ -318,7 +318,7 @@ void bnet_InternalBNet_SetUserBUID(void* apArg1)
     *(void**)((char*)apArg1 + 24) = nullptr;
     auto t3 = (char*)apArg1;
     t3[0x20] = 0;
-    auto t1 = (char*)apArg1;
+    auto t1 = apArg1;
     *(void**)((char*)apArg1 + 8) = (*(void**)(t1));
     bnet_impl_detail_FixedString_Append_char_40(apArg1);
 }

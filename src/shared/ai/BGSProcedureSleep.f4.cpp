@@ -524,7 +524,7 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
       process->SetTarget(actor, hgoalFurnitureRef);
     }
     RefrHandles::GetSmartPointer(
-        static_cast<const ObjectHandle &>(process->GetCurrentFurniture()),
+        process->GetCurrentFurniture(),
         spoccupiedFurniture);
     if (spoccupiedFurniture) {
       if (Actor_DidPathingFail(actor)) {

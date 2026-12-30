@@ -1077,7 +1077,7 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_EventRelay(Cls* self)
     TargetList* rbx = self->ref;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
-            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(reinterpret_cast<uint8_t*>(rbx) + 0x10, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy), true);
+            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(reinterpret_cast<uint8_t*>(rbx) + 0x10, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
@@ -7601,7 +7601,7 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 	_InterlockedIncrement(&v3->u0);
 	}
 	v2->p10 = apArg1->p10;
-	IFuncCallQuery* p102 = (IFuncCallQuery*)apArg1->p10;
+	IFuncCallQuery* p102 = apArg1->p10;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->u8);
@@ -7764,13 +7764,13 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Stack* v3 = (Stack*)apArg1->p0;
+	Stack* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
 	}
 	v2->p8 = apArg1->p8;
-	IFuncCallQuery* v4 = (IFuncCallQuery*)apArg1->p8;
+	IFuncCallQuery* v4 = apArg1->p8;
 	if (v4)
 	{
 	_InterlockedIncrement(&v4->u8);
@@ -7834,7 +7834,7 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 	_InterlockedIncrement(&v3->u0);
 	}
 	v1->p8 = apArg1->p8;
-	IFuncCallQuery* v4 = (IFuncCallQuery*)apArg1->p8;
+	IFuncCallQuery* v4 = apArg1->p8;
 	if (v4)
 	{
 	_InterlockedIncrement(&v4->u8);
@@ -12526,7 +12526,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_616ebea3_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if (apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             BSScript_FormatError_Stack(apArg1->m8->m0->m0, apArg1->m8->m8, 1, tmp, 0x400);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
@@ -12909,14 +12909,14 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_GetErrorMsg(Object
 {
     const char* text = ((char*)&str_empty);
 
-    if (!((*reinterpret_cast<int*>(&BSFixedString_QEmptyString_local_static_guard)) & 1))
+    if (!((*&BSFixedString_QEmptyString_local_static_guard) & 1))
     {
-        (*reinterpret_cast<int*>(&BSFixedString_QEmptyString_local_static_guard)) |= 1;
+        (*&BSFixedString_QEmptyString_local_static_guard) |= 1;
         BSFixedString_ctor_char((LocalObject*)(&BSFixedString_QEmptyString_empty), text);
-        atexit_atonexit(reinterpret_cast<uint64_t*>(&atexit_BSFixedString_QEmptyString_empty_address));
+        atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 
-    if (object->name.pData == *(const char**)reinterpret_cast<uint64_t*>(&BSFixedString_QEmptyString_empty))
+    if (object->name.pData == *(const char**)&BSFixedString_QEmptyString_empty)
     {
         FormatBuffer buffer;
         buffer.result = 0;
@@ -13256,7 +13256,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c87d990e_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             BSScript_FormatError_Stack(apArg1->m8->m0->m0, apArg1->m8->m8, 2, tmp, 0x400);
             BSFixedString_operator_shl(&apArg1->m10, tmp);

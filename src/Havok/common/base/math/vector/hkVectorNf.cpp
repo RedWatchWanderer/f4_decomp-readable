@@ -660,17 +660,17 @@ void hkVectorNf_calcUnitAxes(uint8_t* a, uint8_t* b, uint8_t* c, uint8_t* e1, ui
     uint64_t r2;
     hkVectorNf_setSub(e1, b, a);
     hkVectorNf_normalize(e1, ((uint8_t*)l28));
-    hkVectorNf_setSub((uint8_t*)e2, c, a);
-    *(uint64_t*)((uint8_t*)l28) = (uint64_t)0;
+    hkVectorNf_setSub(e2, c, a);
+    *(uint64_t*)(l28) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
     dot = hkVectorNf_dot(e1, ((uint8_t*)l18), (uint64_t)e2);
     hkVectorNf_setMul(((uint8_t*)l28), (uint8_t*)dot, e1);
-    hkVectorNf_sub((uint8_t*)e2, ((uint8_t*)l28));
-    hkVectorNf_normalize((uint8_t*)e2, ((uint8_t*)l18));
+    hkVectorNf_sub(e2, ((uint8_t*)l28));
+    hkVectorNf_normalize(e2, ((uint8_t*)l18));
     if (((*(uint32_t*)((uint8_t*)l28 + 0xc) & 0x80000000u) != 0)) {
         t1 = hkMemoryRouter_s_memoryRouter;
         r2 = TlsGetValue(t1);
-        hkMemoryRouter_alignedFree((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x58), (uint8_t*)*(uint64_t*)((uint8_t*)l28));
+        hkMemoryRouter_alignedFree((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x58), (uint8_t*)*(uint64_t*)(l28));
     }
 }
 }   // namespace ns_hkVectorNf_calcUnitAxes

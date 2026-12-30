@@ -11756,7 +11756,7 @@ extern "C" void BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_dtor(Re
 
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
-            void** vtable = (void**)obj->vtable;
+            void** vtable = obj->vtable;
             void (*dtor)(RefCounted*, int) = (void (*)(RefCounted*, int))vtable[0];
             dtor(obj, 1);
         }
@@ -13447,7 +13447,7 @@ uint32_t UintArrayScrap::Add(uint32_t&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint32_t));
-    new (&static_cast<uint32_t*>(data)[index]) uint32_t(static_cast<uint32_t&&>(item));
+    new (&static_cast<uint32_t*>(data)[index]) uint32_t(item);
     return index;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Add_TESDataHandler
@@ -15512,7 +15512,7 @@ void InitJL_DoIntInit()
     StackObj20 tmp;
     BGSLoadGameBuffer_ctor(&tmp);
     BGSLoadFormData_ctor(tmp.m28);
-    tmp.m0 = (void*)BGSLoadFormBuffer_vftable;
+    tmp.m0 = BGSLoadFormBuffer_vftable;
     Object2* value8 = (Object2*)(*((uint64_t*)InitJL_spInitJL + 1));
     int count = value8->mf6a;
     if (count != 0)

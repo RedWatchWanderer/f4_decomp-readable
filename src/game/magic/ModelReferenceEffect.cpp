@@ -1890,7 +1890,7 @@ void ModelReferenceEffect_FinishArtReady(char* self)
     } else {
         *reinterpret_cast<uint32_t*>((self + 0xD0)) &= 0xFFFFFFFE;
     }
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0xD0));
+    uint8_t value2 = *((self + 0xD0));
     if ((value2 & 1) == 0) {
         char* value3 = *reinterpret_cast<char**>(self);
         (*reinterpret_cast<void (***)(char*)>(self))[64](self);

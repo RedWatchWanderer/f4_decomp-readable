@@ -388,7 +388,7 @@ void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* _
         auto t2 = apArg1->m58;
         result = (Object6*)(hkbBehaviorGraph_getNodeClone(0 != apArg2->m_rootBehavior ? (apArg2->m_rootBehavior) : (apArg2->m_character->m_behaviorGraph), t2, apArg3));
         result2 = hkStringPtr_ctor(&tmp);
-        auto t3 = (hkbBehaviorGraph*)apArg2->m_character->m_behaviorGraph;
+        auto t3 = apArg2->m_character->m_behaviorGraph;
         value4 = apArg2->m_rootBehavior != 0 ? apArg2->m_rootBehavior : t3;
         if (value4->m_checkNodeValidity != 0)
         {

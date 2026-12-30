@@ -115,7 +115,7 @@ int hkbInternal_hks_debug_getupvalue(lua_State* apArg1)
 {
     hkbInternal_luaL_checktype(apArg1, 1, 5 + 1);
     int n = hkbInternal_luaL_checkinteger(apArg1, 2);
-    if ((void*)apArg1->m50 < (void*)apArg1->m48)
+    if (apArg1->m50 < (void*)apArg1->m48)
     {
         if ((0xf & apArg1->m50->m0) == 0xa)
         {
@@ -344,7 +344,7 @@ int hkbInternal_hks_debug_setupvalue(lua_State* apArg1)
     int result2 = hkbInternal_luaL_checkinteger(apArg1, 2);
     hkbInternal_luaL_checkany(apArg1, 3);
     void* value7 = &apArg1->m50->m30;
-    if ((void*)apArg1->m48 < (void*)&apArg1->m50->m30)
+    if (apArg1->m48 < (void*)&apArg1->m50->m30)
     {
         void* value4 = apArg1->m48;
         void* value5 = &apArg1->m50->m30;
@@ -353,12 +353,12 @@ int hkbInternal_hks_debug_setupvalue(lua_State* apArg1)
         {
             cur->m0 = 0;
             cur = (Object3*)((uint8_t*)cur + 0x10);
-        } while (((void*)(cur)) < (void*)value5);
+        } while (((void*)(cur)) < value5);
         value7 = value5;
     }
     Object2* value8 = apArg1->m50;
     apArg1->m48 = (Object4*)value7;
-    if ((void*)value8 < (void*)value7)
+    if (value8 < value7)
     {
         if ((value8->m0 & 0xf) == 0xa)
         {
@@ -531,7 +531,7 @@ void hkbInternal_hks_inspectPrintConstant(lua_State* a, Object* b, unsigned __in
         uint64_t len = *(uint64_t*)((uint8_t*)str + 8) & 0x3fffffffffffffff;
         if (len <= 8)
         {
-            hkbInternal_hksi_lua_pushfstring(a, "'%s'", (char*)b->m8 + 0x14);
+            hkbInternal_hksi_lua_pushfstring(a, "'%s'", b->m8 + 0x14);
             ++c;
             return;
         }
@@ -2618,7 +2618,7 @@ int hkbInternal_hks_io_tostring(lua_State* L)
     FileUserdata* userdata = hkbInternal_luaL_checkudata(L, 1, "FILE*");
 
     void* endValue = L->m_end;
-    if ((void*)L->m_top < (void*)L->m_end)
+    if (L->m_top < L->m_end)
     {
         void* beginValue = L->m_top;
         void* finalValue = L->m_end;
@@ -2627,7 +2627,7 @@ int hkbInternal_hks_io_tostring(lua_State* L)
         {
             current->m0 = 0;
             current = (Object2*)((uint8_t*)current + 0x10);
-        } while ((void*)current < (void*)finalValue);
+        } while (current < finalValue);
         endValue = finalValue;
     }
     L->m_top = (HksObject*)endValue;
@@ -5333,7 +5333,7 @@ int hkbInternal_hks_package_seeall(__int64 obj)
     }
     done:
     ptr2 = *(__int64*)(obj + 0x48);
-    *(__int64*)ptr2 = *(__int64*)((char*)obj + 0x70);
+    *(__int64*)ptr2 = *(__int64*)(obj + 0x70);
     value6 = *(__int64*)(obj + 0x78);
     value7 = -2;
     *(__int64*)(ptr2 + 8) = value6;
@@ -20056,7 +20056,7 @@ CompilerFuncObject::CompilerFuncObject(lua_State* s, LookaheadReader& lookahead,
       m_lexer(s, m_reader, p->m_chunkName, &m_compilerState),
       m_generator(s, &m_compilerState, *p->m_options),
       m_preprocessor(s, &m_generator, p->m_options, &m_compilerState),
-      m_acceptor(p->m_options->getStripSize() ? static_cast<CompilerParseAcceptor*>(&m_preprocessor) : static_cast<CompilerParseAcceptor*>(&m_generator)),
+      m_acceptor(p->m_options->getStripSize() ? static_cast<CompilerParseAcceptor*>(&m_preprocessor) : &m_generator),
       m_parser(s, &m_lexer, m_acceptor, &m_compilerState) {
 }
 
@@ -25840,7 +25840,7 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, __int64
     if (result == 0) {
         ptr = *(__int64*)(obj + 0x18);
         if (*(int*)(ptr + 0xc) == (int)(unsigned int)result) {
-            hkbInternal_hksi_luaL_error(obj2, (__int64)str_Cannot_set_key_of_type_s_on_instances_of, *(__int64*)((char*)(__int64)hkbInternal_hks_s_compilerTypeName_2 + (__int64)((unsigned int)*(int*)obj3 & 15) * 8), *(__int64*)((char*)ptr + 0x18) + 20);
+            hkbInternal_hksi_luaL_error(obj2, (__int64)str_Cannot_set_key_of_type_s_on_instances_of, *(__int64*)((char*)(__int64)hkbInternal_hks_s_compilerTypeName_2 + (__int64)((unsigned int)*(int*)obj3 & 15) * 8), *(__int64*)(ptr + 0x18) + 20);
         }
         result = hkbInternal_hks_HashTable_Create(obj2, (unsigned int)value, (unsigned int)value2);
         locals.first = 5;

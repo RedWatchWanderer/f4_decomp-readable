@@ -13,7 +13,7 @@ float EvaluateTimedEasingCurve(void* object)
     float end = start + *reinterpret_cast<float*>(state + 0x4c);
     float maximum = real_3f800000;
     bool expired = static_cast<float>(appTimer_uiLastTime) > end;
-    *reinterpret_cast<bool*>(state + 0x54) = expired;
+    *(state + 0x54) = expired;
     if (!expired) {
     float fraction = (static_cast<float>(appTimer_uiLastTime) - start) / (end - start);
     float value;

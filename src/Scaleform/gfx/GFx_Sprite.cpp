@@ -1327,7 +1327,7 @@ void Scaleform::GFx::Sprite::ExecuteFrameTags(unsigned int frame)
                 (*(void (**)(int64_t *, uint32_t))(*v3 + 0xd0))(v3,frame);
             }
         }
-        ((Scaleform::RefCountNTSImpl *)((uint8_t *)self))->Release();
+        ((Scaleform::RefCountNTSImpl *)(self))->Release();
     }
     return;
 }
@@ -1356,9 +1356,9 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 obj)
     __int64 ptr3;
     unsigned char flag;
     __int64 value7;
-    __int64 ptr = *(__int64*)((char*)*(__int64*)((char*)obj + 0x38) + 0x18);
+    __int64 ptr = *(__int64*)((char*)*(__int64*)(obj + 0x38) + 0x18);
     __int64 index = 0;
-    __int64 initActionListSize = Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(*(__int64*)((char*)ptr + 0x40));
+    __int64 initActionListSize = Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(*(__int64*)(ptr + 0x40));
     __int64 value3 = (unsigned int)initActionListSize;
     if ((unsigned int)initActionListSize != 0) {
         do {
@@ -1368,7 +1368,7 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 obj)
             value6 = ptr;
             locals.first = 0;
             locals.second = (unsigned int)0;
-            if ((unsigned char)((Callback)*(__int64*)((char*)ptr2 + 0x60))(value6, value4, (int)value5) != 0) {
+            if ((unsigned char)((Callback)*(__int64*)(ptr2 + 0x60))(value6, value4, (int)value5) != 0) {
                 index2 = 0;
                 if ((unsigned int)locals.second > index2) {
                     do {
@@ -4170,7 +4170,7 @@ public:
     bool OnEvent(const EventId& id) {
         if (AvmObjOffset != 0) {
             AvmDisplayObjBase* pAvm = reinterpret_cast<AvmDisplayObjBase*>(
-                reinterpret_cast<char*>(this) + static_cast<size_t>(AvmObjOffset) * 4);
+                this + static_cast<size_t>(AvmObjOffset) * 4);
             return pAvm->ToAvmSprite()->OnEvent(id);
         }
         return false;

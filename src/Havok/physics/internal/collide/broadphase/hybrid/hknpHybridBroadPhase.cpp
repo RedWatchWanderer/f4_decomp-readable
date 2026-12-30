@@ -276,8 +276,8 @@ struct __declspec(align(16)) hkAabb16 {
     return ~((x0 | y0 | z0) | (x1 | y1 | z1)) & 0x8000;
   }
   void copyBounds(const hkAabb16 &bounds) {
-    *reinterpret_cast<hkIntVector *>(this) =
-        reinterpret_cast<const hkIntVector &>(bounds);
+    *this =
+        bounds;
   }
   void set(const hkAabb16 &b) {
     hkVector4f v;

@@ -3569,7 +3569,7 @@ void* CombatBehaviorTree_CreateObject_CombatBehaviorMoveToReference(void* apArg1
     if (rbx)
     {
         CombatBehaviorTreeNode_ctor(rbx);
-        *(void**)rbx = (void*)CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorMoveToReference;
+        *(void**)rbx = CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorMoveToReference;
         *(void**)((char*)rbx + 0x28) = *(void**)apArg1;
         *(int*)((char*)rbx + 0x30) = *(int*)apArg2;
         return rbx;

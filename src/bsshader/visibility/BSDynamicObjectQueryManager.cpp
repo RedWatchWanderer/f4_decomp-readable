@@ -2104,7 +2104,7 @@ static inline void ReleaseArray(PtrArray* array)
         array->size = 0;
     }
     BSTArrayBase_dtor(static_cast<BSTArrayBase*>(array));
-    BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(array));
+    BSTArrayHeapAllocator_dtor(array);
 }
 
 // Teardown of an object holding two pointer arrays and a sub-object, then its base part.

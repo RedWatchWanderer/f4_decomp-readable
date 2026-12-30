@@ -165,7 +165,7 @@ uint32_t BGSHeadPartPtrArrayScrap::Add(BGSHeadPart*&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSHeadPart*));
-    new (&static_cast<BGSHeadPart**>(data)[index]) BGSHeadPart*(static_cast<BGSHeadPart*&&>(item));
+    new (&static_cast<BGSHeadPart**>(data)[index]) BGSHeadPart*(item);
     return index;
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_Add_TESNPC
@@ -2265,7 +2265,7 @@ namespace ns_TESNPC_GetData {
     struct TESNPC { char m_pad[1];
     TESNPC* GetData();
 };
-TESNPC* TESNPC::GetData() { return (TESNPC*)((char*)this + 0x238); }
+TESNPC* TESNPC::GetData() { return (TESNPC*)(this + 0x238); }
 }   // namespace ns_TESNPC_GetData
 
 // @f4 0x1405cfdd0
@@ -4485,7 +4485,7 @@ struct ElementIndex
 {
     __int64 value;
     ElementIndex(const HeadPartIterator& where, const HeadPartArray* array)
-        : value(((char*)where.pCurrent - (char*)array->data) >> 3) {}
+        : value(((char*)where.pCurrent - array->data) >> 3) {}
 };
 
 // BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::RemoveAt  // src: PDB 1.10.155

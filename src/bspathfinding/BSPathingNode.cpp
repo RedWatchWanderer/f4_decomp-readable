@@ -502,7 +502,7 @@ void BSPathingNode::SetTeleportDoor(Object* apArg2)
             Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(result5, apArg2));
             value7 = result6;
         }
-        if ((void*)value7 != (void*)spActionAtNode)
+        if (value7 != (void*)spActionAtNode)
         {
             MovementMessage* value9 = spActionAtNode;
             if (value7 != 0)

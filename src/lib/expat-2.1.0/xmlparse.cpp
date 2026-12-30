@@ -1354,7 +1354,7 @@ struct Cls {
 extern "C" void externalEntityInitProcessor(Cls* self, void* a, void* b, void* c)
 {
     if (initializeEncoding(self, a, b, c) == 0) {
-        self->fn218 = reinterpret_cast<void*>(&externalEntityInitProcessor2);
+        self->fn218 = &externalEntityInitProcessor2;
         externalEntityInitProcessor2(self, a, b, c);
     }
 }
@@ -2331,12 +2331,12 @@ void externalParEntInitProcessor(Object* object, void* arg2, void* arg3, void* a
 
     if (object->mode210 != 0)
     {
-        object->handler218 = (void*)entityValueInitProcessor;
+        object->handler218 = entityValueInitProcessor;
         entityValueInitProcessor(object, arg2, arg3, arg4);
     }
     else
     {
-        object->handler218 = (void*)externalParEntProcessor;
+        object->handler218 = externalParEntProcessor;
         externalParEntProcessor(object, arg2, arg3, arg4);
     }
 }

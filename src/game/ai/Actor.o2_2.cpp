@@ -2988,8 +2988,8 @@ uint32_t Actor_lambda_800ab743_operator_call(char* self, char* arEquippedItem)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(arEquippedItem);
-    uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
-    uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
+    uint8_t value3 = *value1;
+    uint8_t value4 = *((value2 + 0x1A));
     if (value4 == value3) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
         uint32_t value6 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
@@ -3010,8 +3010,8 @@ uint32_t Actor_lambda_ff10f3e6_operator_call(char* self, char* arEquippedItem)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(arEquippedItem);
-    uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
-    uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
+    uint8_t value3 = *value1;
+    uint8_t value4 = *((value2 + 0x1A));
     if (value4 == value3) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
         uint32_t value6 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
@@ -3780,7 +3780,7 @@ uint32_t Actor_lambda_3560a192_operator_call(char* self, char* arEquippedItem)
         char* value3 = *reinterpret_cast<char**>((value2 + 0x8));
         uint32_t value4 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
         char* value5 = *reinterpret_cast<char**>(value2);
-        uint8_t value6 = *reinterpret_cast<uint8_t*>(value3);
+        uint8_t value6 = *value3;
         char* value7 = TaskQueueInterface_pInstance;
         TaskQueueInterface_QueueReparentWeapon(value7, value5, value1, value4, value6);
     }
@@ -4284,8 +4284,8 @@ uint32_t Actor_lambda_1bb1f159_operator_call(char* self, char* arEquippedItem)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(arEquippedItem);
-    uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
-    uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
+    uint8_t value3 = *value1;
+    uint8_t value4 = *((value2 + 0x1A));
     if (value4 == value3) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
         char* value6 = *reinterpret_cast<char**>((arEquippedItem + 0x20));
@@ -4463,8 +4463,8 @@ uint32_t Actor_lambda_5231fff4_operator_call(char* self, char* arEquippedItem)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(arEquippedItem);
-    uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
-    uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
+    uint8_t value3 = *value1;
+    uint8_t value4 = *((value2 + 0x1A));
     if (value4 == value3) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
         uint32_t value6 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
@@ -11572,9 +11572,9 @@ uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* self, uint64_t arFunc
     uint64_t r4;
     uint64_t t5;
     t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
-    *(uint64_t*)((uint8_t*)l28) = (uint64_t)(uint8_t*)&h8;
+    *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h8;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = arFunctor;
-    h10 = (uint64_t)((uint8_t*)l28);
+    h10 = (uint64_t)(l28);
     h8 = (uint8_t)0x0;
     result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_b8a506a9(t0, (uint8_t)0x2b, (uint8_t*)&h10);
     if (result == 1 && h8 == 0 && (*(uint32_t*)(self + 0x130) & 0xe000000) != 0) {

@@ -1014,7 +1014,7 @@ namespace ns_BSTSmallArray_BSAudioMonitor_Request_3_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -1073,7 +1073,7 @@ struct Resolution {
 void BSISoundDescriptor_Resolution_dtor(Resolution* owner)
 {
     SmallArray* array = &owner->array;
-    void* data = (array->flags & 0x80000000) ? static_cast<void*>(array->storage.local) : array->storage.heap;
+    void* data = (array->flags & 0x80000000) ? array->storage.local : array->storage.heap;
     if (data) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(array);
         array->base.size = 0;
@@ -1559,7 +1559,7 @@ namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Clear
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -2149,7 +2149,7 @@ struct InnerSmallAlloc {
         uint64_t inlineData[3];
     };
     __forceinline void* Data() {
-        return (capacityAndFlags & 0x80000000u) ? static_cast<void*>(inlineData) : heapData;
+        return (capacityAndFlags & 0x80000000u) ? inlineData : heapData;
     }
 };
 struct InnerSmallArr {

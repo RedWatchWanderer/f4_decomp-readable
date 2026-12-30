@@ -96,13 +96,13 @@ hkDisplayBox::hkDisplayBox()
     m_memSizeAndRefCount = (uint32_t)0xffff0001;
     m_geometry = 0;
     m_type = (uint32_t)0x2;
-    ((void**)this)[0] = (void*)hkDisplayGeometry_vftable;
+    ((void**)this)[0] = hkDisplayGeometry_vftable;
     unk20 = g_vectorfConstants_29_m128_f32_0;
     unk30 = g_vectorfConstants_30_m128_f32_0;
     unk40 = g_vectorfConstants_31_m128_f32_0;
     unk50 = _mm_setzero_ps();
     m_halfExtents.unk00 = _mm_setzero_ps();
-    ((void**)this)[0] = (void*)hkDisplayBox_vftable;
+    ((void**)this)[0] = hkDisplayBox_vftable;
 }
 
 // @f4 0x141aab320

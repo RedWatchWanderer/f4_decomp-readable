@@ -3584,7 +3584,7 @@ extern "C" void AppResourceCaching_Manager_UnregisterForEvents(void* self)
     void* obj = self;
     BSResource_UnregisterNameFoundEventSink(obj);
     void* arg = nullptr;
-    void* p = (obj != nullptr) ? reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(obj) + 8) : nullptr;
+    void* p = (obj != nullptr) ? (reinterpret_cast<uint8_t*>(obj) + 8) : nullptr;
     BSResource_UnregisterArchiveRegisteredEventSink(p);
     if (obj != nullptr) {
         arg = reinterpret_cast<uint8_t*>(obj) + 0x10;

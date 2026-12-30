@@ -53524,7 +53524,7 @@ bool hknpStaticCompoundShapeKeyMask::commitChanges()
         }
     }
     const char* tree = *reinterpret_cast<const char* const*>(reinterpret_cast<const char*>(m_shape) + 192);
-    return hkcdStaticTree::Filtering<1>::computeFilter(*reinterpret_cast<const hknpStaticCompoundShapeTree*>(tree + 16), m_filterWords);
+    return hkcdStaticTree::Filtering<1>::computeFilter(*(tree + 16), m_filterWords);
 }
 
 // @f4 0x141572720

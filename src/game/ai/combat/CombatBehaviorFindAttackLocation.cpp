@@ -3502,12 +3502,12 @@ AutoRegisterCombatPathingRequest* AutoRegisterCombatPathingRequestGeneric_ctor_C
     AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindAttackLocation(&apThis->pvftableFactory, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation());
     AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindAttackLocation(&apThis->pvftablePath);
 
-    apThis->pvftableSmartPtr = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_27;
-    apThis->pvftableFactory = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_28;
+    apThis->pvftableSmartPtr = AutoRegisterCombatPathingRequestGeneric_vftable_27;
+    apThis->pvftableFactory = AutoRegisterCombatPathingRequestGeneric_vftable_28;
     apThis->pvftablePath = AutoRegisterCombatPathingRequestGeneric_vftable_29;
-    apThis->pvftableCoveredPath = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_30;
-    apThis->pvftableSharedPath = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_31;
-    apThis->pvftableSharedCoveredPath = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_32;
+    apThis->pvftableCoveredPath = AutoRegisterCombatPathingRequestGeneric_vftable_30;
+    apThis->pvftableSharedPath = AutoRegisterCombatPathingRequestGeneric_vftable_31;
+    apThis->pvftableSharedCoveredPath = AutoRegisterCombatPathingRequestGeneric_vftable_32;
     return apThis;
 }
 }   // namespace ns_AutoRegisterCombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindAttackLocation

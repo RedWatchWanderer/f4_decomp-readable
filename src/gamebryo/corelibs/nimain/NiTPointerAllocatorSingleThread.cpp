@@ -26,7 +26,7 @@ extern "C" void* BSPointerAllocatorSingleThread_Allocate()
     }
     uint8_t* p = static_cast<uint8_t*>(sBSPointerAllocatorSingleThreadInstance_pInitialChunkCurr);
     uint8_t* next = p + 0x18;
-    if (next <= static_cast<uint8_t*>(sBSPointerAllocatorSingleThreadInstance_pInitialChunkEnd)) {
+    if (next <= sBSPointerAllocatorSingleThreadInstance_pInitialChunkEnd) {
         sBSPointerAllocatorSingleThreadInstance_pInitialChunkCurr = next;
         return p;
     }

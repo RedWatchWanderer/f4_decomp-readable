@@ -3211,12 +3211,12 @@ __int64 ExtraRunOncePacks_dtor(__int64 obj)
             if (ptr != 0) goto again;
         }
         ptr2 = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
-        if (*(__int64*)((char*)ptr2 + 8) != 0) {
+        if (*(__int64*)(ptr2 + 8) != 0) {
             do {
-                ptr3 = *(__int64*)((char*)ptr2 + 8);
-                value2 = *(__int64*)((char*)ptr3 + 8);
-                *(__int64*)((char*)ptr3 + 8) = 0;
-                value3 = *(__int64*)((char*)ptr2 + 8);
+                ptr3 = *(__int64*)(ptr2 + 8);
+                value2 = *(__int64*)(ptr3 + 8);
+                *(__int64*)(ptr3 + 8) = 0;
+                value3 = *(__int64*)(ptr2 + 8);
                 if (value3 != 0) {
                     BSSimpleList_RunOncePackage_dtor(value3);
                     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
@@ -3224,7 +3224,7 @@ __int64 ExtraRunOncePacks_dtor(__int64 obj)
                     }
                     MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, value3, 0);
                 }
-                *(__int64*)((char*)ptr2 + 8) = value2;
+                *(__int64*)(ptr2 + 8) = value2;
             } while (value2 != 0);
         }
         *(__int64*)ptr2 = 0;
@@ -8951,7 +8951,7 @@ static inline void ClearArr(PtrArr* a)
 {
     if (a->data != 0)
     {
-        BSTArrayHeapAllocator_Deallocate((BSTArrayHeapAllocator*)a);
+        BSTArrayHeapAllocator_Deallocate(a);
         a->size = 0;
     }
 }
@@ -8960,7 +8960,7 @@ static inline void DestroyArr(PtrArr* a)
 {
     ClearArr(a);
     BSTArrayBase_dtor((BSTArrayBase*)a);
-    BSTArrayHeapAllocator_dtor((BSTArrayHeapAllocator*)a);
+    BSTArrayHeapAllocator_dtor(a);
 }
 
 void ExtraAliasInstanceArray_dtor(ExtraAliasInstanceArray* apThis)
@@ -10511,21 +10511,21 @@ __int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 obj2, __int64
     __int64 value12;
     value2 = *(__int64*)obj2;
     value3 = 1;
-    if ((unsigned short)value3 > *(unsigned short*)((char*)obj2 + 0xa)) {
+    if ((unsigned short)value3 > *(unsigned short*)(obj2 + 0xa)) {
         allocate = DynamicMemoryManagementPol_char_1_Allocate(obj2, (unsigned int)value3, obj2);
         value5 = 65535;
         value6 = (unsigned int)((unsigned __int64)allocate <= (unsigned __int64)value5 ? (unsigned short)allocate : (unsigned short)value5);
-        *(unsigned short*)((char*)obj2 + 0xa) = (unsigned short)value6;
+        *(unsigned short*)(obj2 + 0xa) = (unsigned short)value6;
         value3 = (unsigned __int64)value6 < (unsigned __int64)value3 ? (unsigned int)value6 : (unsigned int)value3;
     }
     ptr = *(__int64*)obj2;
     if (ptr != 0) {
         if (value3 != 0) {
             *(unsigned char*)ptr = 0;
-            *(unsigned short*)((char*)obj2 + 8) = 0;
+            *(unsigned short*)(obj2 + 8) = 0;
         } else {
             *(__int64*)obj2 = 0;
-            *(int*)((char*)obj2 + 8) = 0;
+            *(int*)(obj2 + 8) = 0;
         }
         if (value2 != *(__int64*)obj2) {
             if (value2 != 0) {
@@ -10538,7 +10538,7 @@ __int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 obj2, __int64
     }
     ptr2 = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pDisplayNameText;
     if (ptr2 != 0) {
-        value7 = ((Callback)*(__int64*)((char*)*(__int64*)((char*)ptr2 + 0x20) + 0x40))(ptr2 + 32);
+        value7 = ((Callback)*(__int64*)((char*)*(__int64*)(ptr2 + 0x20) + 0x40))(ptr2 + 32);
         BSStringT_char_1_DynamicMemoryManagementPol_Set(obj2, value7, 0);
         if (value == 0) goto done2;
         ptr3 = TESFullName_GetFullName_TESForm(value);
@@ -16590,7 +16590,7 @@ void ExtraIgnoredAttractKeywords::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) 
     uint32_t count = &IgnoredKeywordsA ? IgnoredKeywordsA.GetSize() : 0;
     apSaveGameBuffer->SaveVariableSizedValue(count);
     for (uint32_t i = 0; i < count; ++i)
-        apSaveGameBuffer->SaveFormID((const TESForm*)IgnoredKeywordsA[i], 0);
+        apSaveGameBuffer->SaveFormID(IgnoredKeywordsA[i], 0);
 }
 }   // namespace ns_ExtraIgnoredAttractKeywords_SaveGame
 
@@ -16845,7 +16845,7 @@ static PointerPair AtEnd(UnkCursor* cursor)
 
     if (cursor->unk18) {
         char* blockEnd = (char*)cursor->unk18 + 0xe00;
-        if (position >= (void*)blockEnd) {
+        if (position >= blockEnd) {
             void* link = *(void**)blockEnd;
             if (link)
                 position = link;

@@ -2743,7 +2743,7 @@ struct Type3_8
 
 unsigned int BarterMenu_lambda_5ead4c7d_operator_call(Object* apThis, void*, unsigned int auiArg2)
 {
-	Type2_0* v0 = (Type2_0*)apThis->p0->p0;
+	Type2_0* v0 = apThis->p0->p0;
 	unsigned int hv0;
 	hv0 = 0;
 	Get(apThis->p0->p0->k0, (unsigned int)auiArg2, hv0);
@@ -6739,7 +6739,7 @@ void nsBarterMenu_ConfirmTradeCallback_operator_call(char* arg0, uint8_t arg1)
     char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
     ContainerMenuBase_SetMessageBoxMode(value3, 0);
     char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
-    *reinterpret_cast<uint8_t*>((value5 + 0x578)) = 0;
+    *((value5 + 0x578)) = 0;
 }
 }   // namespace ns_nsBarterMenu_ConfirmTradeCallback_operator_call
 
@@ -6761,7 +6761,7 @@ void nsBarterMenu_HideMenuCallback_operator_call(char* arg0, uint8_t arg1)
     char* value4 = *reinterpret_cast<char**>((arg0 + 0x10));
     ContainerMenuBase_SetMessageBoxMode(value4, 0);
     char* value6 = *reinterpret_cast<char**>((arg0 + 0x10));
-    *reinterpret_cast<uint8_t*>((value6 + 0x578)) = 0;
+    *((value6 + 0x578)) = 0;
 }
 }   // namespace ns_nsBarterMenu_HideMenuCallback_operator_call
 
@@ -6909,7 +6909,7 @@ void nsBarterMenu_VendorCapsTooLowCallback_operator_call(char* arg0, uint8_t arg
     char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
     ContainerMenuBase_SetMessageBoxMode(value3, 0);
     char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
-    *reinterpret_cast<uint8_t*>((value5 + 0x578)) = 0;
+    *((value5 + 0x578)) = 0;
 }
 
 // @f4 0x140b02fd0

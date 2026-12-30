@@ -59,7 +59,7 @@ extern "C" void BGSEquipType_InitComponent(Cls_14013f3f0* self, void* arg)
     void* file = TESForm_GetFile(arg, -1);
     TESForm_AddCompileIndex(&index, file);
     void* result = TESForm_GetFormByNumericID(index);
-    if (result != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x7c) {
+    if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x7c) {
         self->unk08 = result;
         return;
     }

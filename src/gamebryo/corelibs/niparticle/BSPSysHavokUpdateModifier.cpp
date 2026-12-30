@@ -995,7 +995,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
     v1014 = (unsigned int)((int)(*(int*)NiObjectNET_ms_eCopyType));
     *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1009);
     *(int*)((char*)((__int64)&lframe) + 96) = (int)(v1014);
-    v1015 = (unsigned int)((unsigned char)(*(bool*)NiObjectNET_ms_cAppendCharacter));
+    v1015 = (unsigned int)((unsigned char)(*NiObjectNET_ms_cAppendCharacter));
     *(__int64*)((char*)((__int64)&lframe) + 60) = (__int64)(v1009);
     *(int*)((char*)((__int64)&lframe) + 68) = (int)((unsigned int)(v1009));
     *(__int64*)((char*)((__int64)&lframe) + 88) = (__int64)(v1009);

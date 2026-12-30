@@ -861,7 +861,7 @@ extern "C" float Calendar_GetHour(Calendar* apCalendar);
 unsigned int* AIProcess_GetCurrentFurnitureHandle(void* apProcess, unsigned int* apOutHandle);
 
 void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayerXP) {
-    if ((void*)this == (void*)pPlayer_2.m_pObject) {
+    if ((void*)this == pPlayer_2.m_pObject) {
         return;
     }
 
@@ -2078,7 +2078,7 @@ void Actor_DisplaySubTitleCallback()
         uint8_t value2 = *reinterpret_cast<uint8_t*>((result1 + 0x1A));
         char* value3 = value2 == 0x41 ? result1 : 0;
         if (value3 != 0) {
-            *reinterpret_cast<uint8_t*>((value3 + 0x489)) = 3;
+            *((value3 + 0x489)) = 3;
         }
     }
 }
@@ -2556,7 +2556,7 @@ uint32_t Actor_RequestVisualDetectionLevel(char* self, char* apTarget, uint32_t 
     if (apTarget != 0) {
         char* value1 = *reinterpret_cast<char**>((self + 0x300));
         if (value1 != 0) {
-            uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0xDF));
+            uint8_t value2 = *((value1 + 0xDF));
             if (value2 == 0) {
                 char* result3 = AIProcess_CreateActorKnowledge(value1, self, apTarget);
                 if (result3 != 0) {
@@ -2585,7 +2585,7 @@ uint32_t Actor_RequestSoundDetectionLevel(char* self, char* apTarget, uint32_t a
     if (apTarget != 0) {
         char* value1 = *reinterpret_cast<char**>((self + 0x300));
         if (value1 != 0) {
-            uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0xDF));
+            uint8_t value2 = *((value1 + 0xDF));
             if (value2 == 0) {
                 char* result3 = AIProcess_CreateActorKnowledge(value1, self, apTarget);
                 if (result3 != 0) {
@@ -3072,7 +3072,7 @@ bool Actor::CanDetectActor(Actor * apTarget)
     if (((a1 != (uint8_t *)0x0) && (this_00 = *(uint8_t **)(self + 0x300), this_00 != (uint8_t *)0x0)) && (this_00[0xdf] == (uint8_t)0x0)) {
         this_02 = ((uint8_t *)(((AIProcess *)(this_00))->CreateActorKnowledge((Actor *)(self), (Actor *)(a1))));
         if (this_02 != (uint8_t *)0x0) {
-            v3 = ((uint8_t *)(((ActorKnowledge *)((uint8_t *)this_02))->RequestDetectionState((DETECTION_PRIORITY)(2))));
+            v3 = ((uint8_t *)(((ActorKnowledge *)(this_02))->RequestDetectionState((DETECTION_PRIORITY)(2))));
             if (v3 != (uint8_t *)0x0) {
                 v4 = *(short *)(v3 + 0x4e);
                 if (*(short *)(v3 + 0x4c) > *(short *)(v3 + 0x4e)) {
@@ -4225,7 +4225,7 @@ namespace ns_Actor_QMovementControllerNPC {
     struct Actor { char m_pad[1];
     Actor* QMovementControllerNPC();
 };
-Actor* Actor::QMovementControllerNPC() { return (Actor*)((char*)this + 0x318); }
+Actor* Actor::QMovementControllerNPC() { return (Actor*)(this + 0x318); }
 }   // namespace ns_Actor_QMovementControllerNPC
 
 // @f4 0x140dadd30
@@ -6809,7 +6809,7 @@ float Actor::CalculateCachedRadius() const {
     NiPoint3 boundMax, boundMin;
     typedef void (*GetBound)(const Actor*, NiPoint3*);
     const void* const* vtable = *reinterpret_cast<const void* const* const*>(this);
-    reinterpret_cast<GetBound>(const_cast<void*>(vtable[0x94]))(this, &boundMax);
+    reinterpret_cast<GetBound>(vtable[0x94])(this, &boundMax);
     vtable = *reinterpret_cast<const void* const* const*>(this);
     reinterpret_cast<GetBound>(const_cast<void*>(vtable[0x93]))(this, &boundMin);
     float width = (boundMax.x > -boundMin.x ? boundMax.x : -boundMin.x) * 2.0f;
@@ -7383,7 +7383,7 @@ uint32_t Actor_OnSetStaticPath(char* self, char* arSetStaticPathMessage)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x318));
     if (value1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((arSetStaticPathMessage + 0x10));
+        uint8_t value2 = *((arSetStaticPathMessage + 0x10));
         MovementControllerNPC_SetStaticPathingState(value1, value2);
     }
     return 1;
@@ -11369,7 +11369,7 @@ extern "C" {
 bool Actor::GetFreezeGraphLocomotionEvents() const
 {
 
-    void* ptr = *(void* *)&((fields::Actor *)this)->pCurrentProcess;
+    void* ptr = *(void* *)&(this)->pCurrentProcess;
 
     if (ptr != nullptr)
     {
@@ -15533,7 +15533,7 @@ uint32_t Actor_ProcessEvent_BSSubGraphActivationUpdate(char* self, char* arEvent
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x1B8));
     if (value1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((arEventC + 0x8));
+        uint8_t value2 = *((arEventC + 0x8));
         if (value2 != 0) {
             AIProcess_ActivateSubGraphIdleManagerRoot(value1, (self - 0x148), arEventC);
             return 0;
@@ -18908,7 +18908,7 @@ struct Type2_58
 
 void CachedUtils_SetCachedRadius(const Actor& apThis, float afArg1)
 {
-	AIProcess* p3002 = (AIProcess*)apThis.pCurrentProcess;
+	AIProcess* p3002 = apThis.pCurrentProcess;
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
@@ -20326,7 +20326,7 @@ struct TargetStruct {
 int32_t Actor_lambda_5ce2c1dc_operator_call(TargetStruct* self, TargetStruct* arEquippedItem)
 {
     uint32_t val = arEquippedItem->unk18;
-    void* target = *(void**)((uint8_t*)self);
+    void* target = *(void**)(self);
     Actor_RemoveTorch(target, val);
     return 1;
 }
@@ -21725,7 +21725,7 @@ uint32_t Actor_lambda_f6b56162_operator_call(char* self, char* aspGraph)
     char* value2 = *reinterpret_cast<char**>(value1);
     uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(value1))[19](value1);
     char* value4 = *reinterpret_cast<char**>(self);
-    *reinterpret_cast<uint8_t*>(value4) = result3;
+    *value4 = result3;
     char* value5 = *reinterpret_cast<char**>(self);
     uint8_t value6 = *reinterpret_cast<uint8_t*>(value5);
     bool value7 = value6 == 0;

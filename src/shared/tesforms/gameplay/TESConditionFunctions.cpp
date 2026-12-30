@@ -11140,7 +11140,7 @@ float Calendar_GetHoursPassedExact(void* manager);
 
 bool Script_GetTimeDeadConditionFunction(ConditionCheckParams& handle, void* unused1, void* unused2, float* result)
 {
-    *(uint32_t*)result = 0;
+    *result = 0;
     if (handle.pActionRef)
     {
         Object* object = handle.pActionRef;
@@ -11584,7 +11584,7 @@ bool Script_GetKillingBlowLimbConditionFunction(ConditionCheckParams& ctx, void*
 {
     // Write the IEEE-754 bit pattern of -1.0f as an integer word.
     *(uint32_t*)out = 0xbf800000u;
-    TESObjectREFR* p = (TESObjectREFR*)ctx.pActionRef;
+    TESObjectREFR* p = ctx.pActionRef;
     TagView* q = (TagView*)ctx.pActionRef;
     if ((p->cFormType == 'A') ? p : nullptr) {
         if (q) {
@@ -21801,7 +21801,7 @@ bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *arData,uint8_t *
     if (self != (uint8_t *)0x0) {
         lastTarget = BGSScene_GetLastTarget(self,(uint8_t *)(&home_8));
         s18[0] = (uint8_t *)0x0;
-        ResolveHandle((unsigned int const *)((uint32_t *)lastTarget), *(SmartPtr *)((uint8_t *)s18));
+        ResolveHandle((unsigned int const *)(lastTarget), *(SmartPtr *)(s18));
         v2 = s18[0];
         if (s18[0] != (uint8_t *)0x0) {
             v5 = ((TESObjectREFR *)(*(uint8_t **)arData))->GetDistanceFromReference((TESObjectREFR const *)(s18[0]), false, false);

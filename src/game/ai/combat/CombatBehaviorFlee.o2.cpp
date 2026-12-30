@@ -1031,7 +1031,7 @@ void CombatBehaviorTreeCreateContextNode::LoadGame(CombatBehaviorThread* apThrea
         *(unsigned long long*)&blackboard->worldLocation.pCell = 0;
         (&blackboard->worldLocation.uiVersion)[0] = 0;
     }
-    blackboard = (StaticBlackboard*)((char*)stack->pBuffer + position);
+    blackboard = (StaticBlackboard*)(stack->pBuffer + position);
     CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee(blackboard, (BGSLoadGameBuffer*)apLoadGameBuffer);
     unsigned char version = ((unsigned char (__fastcall*)(BGSLoadGameBuffer*))apLoadGameBuffer->base.vtable[1])((BGSLoadGameBuffer*)apLoadGameBuffer);
     if (version >= 8) {
@@ -1042,7 +1042,7 @@ void CombatBehaviorTreeCreateContextNode::LoadGame(CombatBehaviorThread* apThrea
     CombatBehaviorStack_CheckBuffer(stack, newSize);
     unsigned int secondPosition = (&stack->uiSize)[0];
     stack->uiSize = newSize;
-    ObjectPtr* destination = (ObjectPtr*)((char*)stack->pBuffer + secondPosition);
+    ObjectPtr* destination = (ObjectPtr*)(stack->pBuffer + secondPosition);
     destination->pThread = apThread->context.pThread;
     destination->uiPosition = apThread->context.uiPosition;
     ObjectPtr replacement;
@@ -2717,7 +2717,7 @@ void* CombatNavmeshSearchT_QGoalPolicy_CombatPathingGoalPolicyFlee(void* self) {
 // @f4 0x14114d0d0
 namespace ns_CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFlee {
 struct Obj { char m_pad[1]; };
-Obj* CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFlee(Obj* self) { return (Obj*)((char*)self + 0x168); }
+Obj* CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFlee(Obj* self) { return (Obj*)(self + 0x168); }
 }   // namespace ns_CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFlee
 
 // @f4 0x14114d0e0

@@ -110,7 +110,7 @@ public:
             pDst->pSettingFile[0] = 0;
         }
         if (pDst->Open(true)) {
-            (static_cast<void*>(pDst));
+            (pDst);
             // WriteSettings is protected on SettingCollection; call via helper
             WriteProtected(pDst);
             pDst->Close();

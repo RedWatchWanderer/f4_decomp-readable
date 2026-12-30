@@ -788,7 +788,7 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
         BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0,((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize, v6,8);
     }
     for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); v6 = v6 + 1) {
-        v5 = ((uint8_t *)(((CombatBehavior *)((uint8_t *)self))->CreateChildThread(v6, false)));
+        v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_1((uint8_t *)(self)),8);
@@ -798,7 +798,7 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
         }
     }
     v3 = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorController_AddThreads(*(uint8_t **)(v3 + 0x158), (uint8_t *)self);
+    CombatBehaviorController_AddThreads(*(uint8_t **)(v3 + 0x158), self);
     v1 = (uint32_t *)(v3 + 0x150);
     *v1 = *v1 | 1;
     return;
@@ -1147,7 +1147,7 @@ void CombatBehaviorSpawnParallel::Enter()
     v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
     for (v8 = 0; v8 < *(uint32_t *)(self + 0x20); v8 = v8 + 1) {
         for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); v6 = v6 + 1) {
-            v5 = ((uint8_t *)(((CombatBehavior *)((uint8_t *)self))->CreateChildThread(v6, false)));
+            v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
             m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
             m_s38.f1 = self;
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_0((uint8_t *)(self)),8);
@@ -1158,7 +1158,7 @@ void CombatBehaviorSpawnParallel::Enter()
         }
     }
     v3 = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorController_AddThreads(*(uint8_t **)(v3 + 0x158), (uint8_t *)self);
+    CombatBehaviorController_AddThreads(*(uint8_t **)(v3 + 0x158), self);
     v1 = (uint32_t *)(v3 + 0x150);
     *v1 = *v1 | 1;
     return;
@@ -1480,7 +1480,7 @@ void CombatBehaviorThread_Load(unsigned __int64, unsigned __int64);
 void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 auiArg1)
 {
 	AITimer_LoadGame(&k8);
-	Type* v0 = (Type*)CombatBehaviorController_pCurrentThread;
+	Type* v0 = CombatBehaviorController_pCurrentThread;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

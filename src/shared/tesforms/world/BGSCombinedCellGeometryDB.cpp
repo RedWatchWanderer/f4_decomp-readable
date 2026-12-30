@@ -553,7 +553,7 @@ void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* apArg1, void* apArg
 {
     int tmp;
     BSModelDB_DBTraits_Create(apArg1, apArg2, apArg3, apArg4, &tmp);
-    if ((void*)apArg4->m8 != (void*)apArg3->m10)
+    if (apArg4->m8 != (void*)apArg3->m10)
     {
         void* value4 = apArg3->m10;
         Object4* value5 = apArg4->m8;
@@ -3021,7 +3021,7 @@ struct Cls_1403606e0 {
 
 extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_58464e6e(void* a, Cls_1403606e0** b, void** c)
 {
-    void* p = *reinterpret_cast<void**>(b);
+    void* p = *b;
     if (p != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(p) == 1) {
         void* r = BGSCombinedCellGeometryDB_LoadTask_CreateData(*c);
         (*b)->unk20 = r;
@@ -11856,7 +11856,7 @@ bool BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGF
           PageLink left = 0;
           TreePage *copy = 0;
           if (BSBTreeFile_MemoryPager_AllocatePage((PageAllocator*)self->allocator, copy, left)) {
-            memcpy_s(copy, sizeof(TreePage), (TreePage*)self->root, sizeof(TreePage));
+            memcpy_s(copy, sizeof(TreePage), self->root, sizeof(TreePage));
             PagePtr root = self->root;
             ChildIndex leftChild = { (unsigned __int64)left };
             new (root->keys) TreeKey((const TreeKey&)key);
@@ -12241,7 +12241,7 @@ struct EntryDb
 // src: PDB 1.10.155
 void BSTArray_DestructItems_BSQueuedResourceCollection(SmallArrayStorage* pArray, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    void* pStorage = pArray->uiUsingInternalBuffer ? (void*)&pArray->Buffer : (void*)pArray->Buffer.pExternal;
+    void* pStorage = pArray->uiUsingInternalBuffer ? (void*)&pArray->Buffer : pArray->Buffer.pExternal;
     ResourceHandle* pItems = (ResourceHandle*)pStorage;
 
     ResourceHandle* pItem = pItems + aiStartIndex;
@@ -12445,7 +12445,7 @@ class LoadTask{protected:virtual void DoOnCanceled();
 };
 // src: PC_PDB_2019 0x14036a100
 void LoadTask::DoOnCanceled(){CombinedEntry* entry=DataHandle().pEntry;CombinedDBABI* database=BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
- if(entry){if(BSResource::EntryDBBaseUtil::TryFailEntryAction(entry)==BSResource::EntryDBBaseUtil::QueueFailure)database->FailureQueue.Push(entry);DataHandle()=static_cast<CombinedEntry*>(0);}
+ if(entry){if(BSResource::EntryDBBaseUtil::TryFailEntryAction(entry)==BSResource::EntryDBBaseUtil::QueueFailure)database->FailureQueue.Push(entry);DataHandle()=0;}
  unsigned int spins=0;while(QueuedTasks().Value!=0){if(spins<10000){++spins;Sleep(0);}else Sleep(1);}
 }
 }
@@ -15457,7 +15457,7 @@ void* BSTObjectArena_PageEnd_ModelDB(void* rcx)
 // @f4 0x14036c0e0
 namespace ns_BSTObjectArena_PageEnd_CDXInfoKey {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_CDXInfoKey(Obj* self) { return (Obj*)((char*)self + 0x300); }
+Obj* BSTObjectArena_PageEnd_CDXInfoKey(Obj* self) { return (Obj*)(self + 0x300); }
 }   // namespace ns_BSTObjectArena_PageEnd_CDXInfoKey
 
 // @f4 0x14036c0f0
@@ -15479,7 +15479,7 @@ void* BSTObjectArena_PageEndT_ModelDB(void* rcx)
 // @f4 0x14036c110
 namespace ns_BSTObjectArena_PageEndT_CDXInfoKey {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEndT_CDXInfoKey(Obj* self) { return (Obj*)((char*)self + 0x300); }
+Obj* BSTObjectArena_PageEndT_CDXInfoKey(Obj* self) { return (Obj*)(self + 0x300); }
 }   // namespace ns_BSTObjectArena_PageEndT_CDXInfoKey
 
 // @f4 0x14036c120
@@ -16700,13 +16700,13 @@ int BGSCombinedCellGeometryDB_CDXInfoKey_QFile(Owner* p) { return p->value; }
 // @f4 0x14036d360
 namespace ns_BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB {
 struct Obj { char m_pad[1]; };
-Obj* BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB(Obj* self) { return (Obj*)((char*)self + 0xffc); }
+Obj* BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB(Obj* self) { return (Obj*)(self + 0xffc); }
 }   // namespace ns_BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB
 
 // @f4 0x14036d370
 namespace ns_BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB_2 {
 struct Obj { char m_pad[1]; };
-Obj* BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB_2(Obj* self) { return (Obj*)((char*)self + 0xffc); }
+Obj* BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB_2(Obj* self) { return (Obj*)(self + 0xffc); }
 }   // namespace ns_BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB_2
 
 // @f4 0x14036d380
@@ -19289,7 +19289,7 @@ bool BGSCombinedCellGeometryDB_PreloadTask_Run(char* self)
         bool more = ((bool(*)(void*, CDXInfoKey*))vt[4])(q, &key);
         if (!more) break;
 
-        BGSCombinedCellGeometryDB_CDX_BatchRequest(BSTSingletonSDMBase_pinstanceS_CDX, &key, *(uint8_t*)((char*)key.c + 0xf), (void*)key.c);
+        BGSCombinedCellGeometryDB_CDX_BatchRequest(BSTSingletonSDMBase_pinstanceS_CDX, &key, *(uint8_t*)(key.c + 0xf), (void*)key.c);
         QueuedFile_QueueMe((void*)key.c);
     }
 

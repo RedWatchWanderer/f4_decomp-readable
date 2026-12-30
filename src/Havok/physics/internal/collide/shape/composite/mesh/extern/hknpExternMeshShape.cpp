@@ -19435,7 +19435,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices(uint8_
     uint32_t t1;
     if ((*(uint32_t*)(self + 0x20) != 0)) {
         *(uint32_t*)((uint8_t*)l38 + 0x8) = 0;
-        *(uint64_t*)((uint8_t*)l38) = (uint64_t)0;
+        *(uint64_t*)(l38) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l38 + 0x10) = 0;
         *(uint64_t*)((uint8_t*)l38 + 0x1c) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l38 + 0x18) = 0;
@@ -19449,7 +19449,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices(uint8_
         *(uint32_t*)((uint8_t*)l38 + 0x8) = 0;
         *(uint32_t*)(self + 0x20) = 1;
         if (((int32_t)t1 >= 0)) {
-            ((void (*)(uint8_t*, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(uint64_t*)((uint8_t*)l38), (((t1 & 0x3fffffff) + ((t1 & 0x3fffffff) * 2)) * 16));
+            ((void (*)(uint8_t*, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(uint64_t*)(l38), (((t1 & 0x3fffffff) + ((t1 & 0x3fffffff) * 2)) * 16));
         }
     }
 }

@@ -40,9 +40,9 @@ class NiOBBox
 public:
     NiOBBox(NiOBBRoot* pRoot = 0) : m_center(NiPoint3_ZERO), m_wCenter(NiPoint3_ZERO), m_pRoot(pRoot)
     {
-        memset((void*)m_basis, 0, sizeof(m_basis));
+        memset(m_basis, 0, sizeof(m_basis));
         memset((void*)m_extent, 0, sizeof(m_extent));
-        memset((void*)m_wBasis, 0, sizeof(m_wBasis));
+        memset(m_wBasis, 0, sizeof(m_wBasis));
         memset((void*)m_wExtent, 0, sizeof(m_wExtent));
     }
 

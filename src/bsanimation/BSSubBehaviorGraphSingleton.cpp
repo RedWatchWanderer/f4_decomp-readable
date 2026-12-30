@@ -2449,7 +2449,7 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
         void* block = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer)), (OwnedObject*)block, false);
+        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)block, false);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -2535,7 +2535,7 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 sel
 
 
     zero = 0;
-    *(__int64*)(((char*)self)) = (__int64)CleanupQueue_vftable_BSSubBehaviorGraphSingletonDataQueuePolicy;
+    *(__int64*)((self)) = (__int64)CleanupQueue_vftable_BSSubBehaviorGraphSingletonDataQueuePolicy;
 
     unsigned char popped;
 
@@ -2556,7 +2556,7 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 sel
 
     BSTObjectArena_dtor_BSSubBehaviorGraphSingletonData(self + 0xe88);
 
-    p = (RefCounted**)((char*)self + 0x280);
+    p = (RefCounted**)(self + 0x280);
     i = 63;
     do {
         RefCounted* obj = *--p;
@@ -2570,7 +2570,7 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 sel
 
     vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonDataQueuePolicy = zero;
-    *(__int64*)((char*)self) = vt;
+    *(__int64*)(self) = vt;
     return vt;
 }
 }   // namespace ns_CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy
@@ -3127,7 +3127,7 @@ void* BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_operator_arrow(Obj
         {
             value5 = 0;
         }
-        if ((void*)value5 != (void*)apArg1->m8)
+        if ((void*)value5 != apArg1->m8)
         {
             Object3* value7 = apArg1->m8;
             if (value5 != 0)

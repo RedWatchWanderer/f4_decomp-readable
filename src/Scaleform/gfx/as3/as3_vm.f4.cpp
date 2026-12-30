@@ -3632,7 +3632,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -4087,7 +4087,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -4673,7 +4673,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -20850,7 +20850,7 @@ private:
     operator UInt32&() { return VS._1.VUInt; }
     operator UInt32() const { return VS._1.VUInt; }
     operator UPInt() const { return VS._1.VUInt; }
-    operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+    operator Number&() { return VNumber; }
     operator Number() const { return VNumber; }
     operator ASStringNode*() const { return VS._1.VStr; }
     operator Object*() const { return VS._1.VObj; }
@@ -31339,7 +31339,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -31625,7 +31625,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -32294,7 +32294,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -32580,7 +32580,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -33672,7 +33672,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -33958,7 +33958,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -47773,7 +47773,7 @@ private:
  operator UInt32&(){return VS._1.VUInt;}
  operator UInt32() const{return VS._1.VUInt;}
  operator UPInt() const{return VS._1.VUInt;}
- operator Number&(){return reinterpret_cast<Number&>(VNumber);}
+ operator Number&(){return VNumber;}
  operator Number() const{return VNumber;}
  operator ASStringNode*() const{return VS._1.VStr;}
  operator Object*() const{return VS._1.VObj;}
@@ -64324,7 +64324,7 @@ void MovieRoot::GFxValue2ASValue(const GFx::Value& gfxVal, Value* pdestVal)
         {
             // a managed string points at the characters of its node
             ASStringNode* node = reinterpret_cast<ASStringNode*>(
-                reinterpret_cast<unsigned char*>(gfxVal.mValue.pStringManaged) - offsetof(ASStringNode, pData));
+                gfxVal.mValue.pStringManaged - offsetof(ASStringNode, pData));
             *pdestVal = node;
         }
         else
@@ -65619,7 +65619,7 @@ namespace Scaleform
                 {
                     if (v.IsNull())
                     {
-                        value = static_cast<ASStringNode*>(0);
+                        value = 0;
                         SetKind(kObject);
                     }
                     else
@@ -66156,7 +66156,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -67697,7 +67697,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -73774,7 +73774,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -75641,7 +75641,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -78612,7 +78612,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -78916,7 +78916,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -82111,7 +82111,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -93559,7 +93559,7 @@ struct MovieImpl
 // src: PC_PDB_2019 0x1420c2970
 bool Value::ObjectInterface::PushBack(void* pdata, const Value& value)
 {
-    AS3::MovieRoot* pRoot = ((MovieImpl*)pMovieRoot)->pAS3Root;
+    AS3::MovieRoot* pRoot = (pMovieRoot)->pAS3Root;
     AS3::Value asval;
     pRoot->GFxValue2ASValue(value, &asval);
     ((SparseHolder*)pdata)->array.PushBack(asval);
@@ -95382,7 +95382,7 @@ public:
     const unsigned flags = Flags;
     if ((int)(flags & 0x1f) > 9) {
       if ((unsigned char)(flags >> 9) & 1) {
-        StrNode *proxy = static_cast<StrNode *>(Bonus);
+        StrNode *proxy = Bonus;
         if (--proxy->RefCount == 0)
           Scaleform_Memory_pGlobalHeap->methods->Free(Scaleform_Memory_pGlobalHeap, proxy);
         Flags = flags & 0xfffffde0;
@@ -99038,7 +99038,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -103691,7 +103691,7 @@ __forceinline void SetSlotObjectCpp(Object* const target, unsigned long at, cons
 // A bool written into the object's slot at the offset
 __forceinline void SetSlotBoolean(Object* const target, unsigned long at, bool flag)
 {
-    *reinterpret_cast<bool*>(reinterpret_cast<char*>(target) + at) = flag;
+    *(reinterpret_cast<char*>(target) + at) = flag;
 }
 
 // A signed integer written into the object's slot at the offset
@@ -108107,7 +108107,7 @@ private:
 
         Name = qn->GetLocalName();
         PostProcessName(true);
-        Obj = (GASRefCountBase*)qn->Ns.GetPtr();
+        Obj = qn->Ns.GetPtr();
         Kind = static_cast<Abc::MultinameKind>(Kind & ~Abc::MN_NameLate & ~Abc::MN_NS_Multi);
     }
     // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.cpp:653 (PostProcessName)
@@ -108987,7 +108987,7 @@ void Value::Assign(const ASString& v)
     Release();
     if (v.IsNull())
     {
-        value = (ASStringNode*)NULL;
+        value = NULL;
         // null has type Object.
         SetKind(kObject);
     }
@@ -110617,7 +110617,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -110903,7 +110903,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else
@@ -111946,7 +111946,7 @@ private:
     operator UInt32&() { return VS._1.VUInt; }
     operator UInt32() const { return VS._1.VUInt; }
     operator UPInt() const { return VS._1.VUInt; }
-    operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+    operator Number&() { return VNumber; }
     operator Number() const { return VNumber; }
     operator ASStringNode*() const { return VS._1.VStr; }
     operator Object*() const { return VS._1.VObj; }

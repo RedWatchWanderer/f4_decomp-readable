@@ -224,7 +224,7 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* apArg2)
 {
     NiAVObject_LinkObject(apArg1, apArg2);
     Object2* result2 = NiStream_GetObjectFromLinkID(apArg2);
-    if ((void*)apArg1->m_spModelData != (void*)result2)
+    if (apArg1->m_spModelData != (void*)result2)
     {
         NiGeometryData* value4 = apArg1->m_spModelData;
         if (result2 != 0)
@@ -244,7 +244,7 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* apArg2)
         }
     }
     Object2* result4 = NiStream_GetObjectFromLinkID(apArg2);
-    if ((void*)apArg1->m_spSkinInstance != (void*)result4)
+    if (apArg1->m_spSkinInstance != (void*)result4)
     {
         NiSkinInstance* value8 = apArg1->m_spSkinInstance;
         if (result4 != 0)
@@ -263,7 +263,7 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* apArg2)
         }
     }
     Object2* result6 = NiStream_GetObjectFromLinkID(apArg2);
-    if ((void*)apArg1->m128 != (void*)result6)
+    if (apArg1->m128 != (void*)result6)
     {
         Object5* value12 = apArg1->m128;
         if (result6 != 0)

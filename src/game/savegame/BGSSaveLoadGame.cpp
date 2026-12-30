@@ -2172,24 +2172,24 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 obj2)
             again:
             if (*(int*)ptr != (int)value) {
                 ptr2 = ptr;
-                ptr = *(__int64*)((char*)ptr + 8);
+                ptr = *(__int64*)(ptr + 8);
                 if (ptr != *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator) goto again;
                 return;
             }
-            ptr3 = *(__int64*)((char*)ptr + 8);
+            ptr3 = *(__int64*)(ptr + 8);
             value4 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator;
             if (ptr3 == value4) {
                 if (ptr2 != 0) {
-                    *(__int64*)((char*)ptr2 + 8) = value4;
+                    *(__int64*)(ptr2 + 8) = value4;
                 }
-                *(__int64*)((char*)ptr + 8) = 0;
+                *(__int64*)(ptr + 8) = 0;
                 *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
                 return;
             }
             value5 = ptr3;
-            *(__int64*)((char*)ptr + 8) = 0;
+            *(__int64*)(ptr + 8) = 0;
             ((Callback)imp_memcpy_s)(ptr, 16, value5, 16);
-            *(__int64*)((char*)ptr3 + 8) = 0;
+            *(__int64*)(ptr3 + 8) = 0;
             *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
         }
     }

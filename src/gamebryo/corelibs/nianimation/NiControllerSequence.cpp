@@ -436,7 +436,7 @@ void NiControllerSequence_CreateSequenceFromFile_char(void* apArg1, unsigned int
         }
     }
     NiControllerSequence_CreateSequenceFromFile_NiStream(tmp, apArg2, &tmp2);
-    if ((void*)apArg3->m0 != (void*)tmp2)
+    if (apArg3->m0 != (void*)tmp2)
     {
         NiControllerSequence* value7 = apArg3->m0;
         if (tmp2 != 0)
@@ -1156,7 +1156,7 @@ void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,uint8_t 
     memcpy_s(self + 0x20,8,home_20,8);
     if (home_8[0] != 0xffffffff) {
         pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)home_8[0] + *(int64_t *)&((fields::NiStringPalette *)pkPalette)->m_pcBuffer));
-        BSFixedString_operator_assign_2((uint8_t *)self,pcBuffer);
+        BSFixedString_operator_assign_2(self,pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (v1 != 0xffffffff) {
@@ -3944,10 +3944,10 @@ void* NiControllerSequence_IDTag_operator_assign(void* apArg1, void* apArg2)
     BSFixedString_operator_assign(apArg1, apArg2);
     BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8),
                    reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 8));
-    BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x10),
-                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x10));
-    BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18),
-                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x18));
+    BSFixedString_operator_assign((reinterpret_cast<uintptr_t>(apArg1) + 0x10),
+                   (reinterpret_cast<uintptr_t>(apArg2) + 0x10));
+    BSFixedString_operator_assign((reinterpret_cast<uintptr_t>(apArg1) + 0x18),
+                   (reinterpret_cast<uintptr_t>(apArg2) + 0x18));
     BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20),
                    reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x20));
     return apArg1;

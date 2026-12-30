@@ -1582,7 +1582,7 @@ void BSQueuedResourceCollection_OnErrorImpl_BSModelDB_1_NiNode()
 
 // @f4 0x1402e6cd0
 struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles_BGSArtObject(Obj* self) { return (Obj*)((char*)self + 0x88); }
+Obj* BSQueuedResourceCollection_QRequestedHandles_BGSArtObject(Obj* self) { return (Obj*)(self + 0x88); }
 
 // @f4 0x1402e6ce0
 class ReferencedObject {

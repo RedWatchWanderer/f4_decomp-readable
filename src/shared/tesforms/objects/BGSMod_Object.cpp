@@ -1810,7 +1810,7 @@ bool Mod::BGSMod_Attachment_Mod_Load(TESFile* file)
             TESForm_LoadVMData(this, file);
             break;
         case kDESC:
-            TESDescription_LoadDescriptionData(static_cast<DescriptionComponent*>(this), file);
+            TESDescription_LoadDescriptionData(this, file);
             break;
         case kMODC: {
             float colorRemap = 0.0f;
@@ -1847,7 +1847,7 @@ bool Mod::BGSMod_Attachment_Mod_Load(TESFile* file)
         case kMODL:
         case kMODT:
         case kMOSD:
-            TESModel_LoadModelChunk(static_cast<ModelComponent*>(this), file);
+            TESModel_LoadModelChunk(this, file);
             break;
         case kOBND:
             reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, file);
@@ -1865,7 +1865,7 @@ bool Mod::BGSMod_Attachment_Mod_Load(TESFile* file)
             break;
         }
         case kFULL:
-            TESFullName_LoadFullNameChunk(static_cast<FullNameComponent*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case kMNAM:
             BGSTypedKeywordValueArray_5_LoadData(BGSMod_Attachment_Mod_AddModAssociationArray(this), file, this);

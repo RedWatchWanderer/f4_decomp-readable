@@ -98,9 +98,9 @@ LocalC::LocalC(__int64 arg1, __int64 arg2, __int64 arg3, __int64 arg4, __int64 a
     f3e0 = 0;
     f3e8 = 0;
     f3f0 = 0;
-    _InterlockedExchange((long*)((char*)self + 0x3f4), (long)0);
-    _InterlockedExchange((long*)((char*)self + 0x3f8), (long)0);
-    _InterlockedExchange((long*)((char*)self + 0x3fc), (long)0);
+    _InterlockedExchange((long*)(self + 0x3f4), (long)0);
+    _InterlockedExchange((long*)(self + 0x3f8), (long)0);
+    _InterlockedExchange((long*)(self + 0x3fc), (long)0);
 }
 }   // namespace ns_bnet_FileDownloader_ctor_2
 

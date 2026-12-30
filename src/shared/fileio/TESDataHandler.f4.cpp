@@ -206,7 +206,7 @@ TESDataHandler::TESDataHandler()
     (&this->cNotifying)[0] = 0;
     if (singletonPtr != 0)
     {
-        (&BSTSingletonSDMBase_pinstanceS_TESDataHandler)[0] = (void*)((uint8_t*)singletonPtr - 0x58);
+        (&BSTSingletonSDMBase_pinstanceS_TESDataHandler)[0] = (void*)(singletonPtr - 0x58);
     }
     else
     {

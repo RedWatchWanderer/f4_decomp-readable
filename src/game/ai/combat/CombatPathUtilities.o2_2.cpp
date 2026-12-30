@@ -8473,7 +8473,7 @@ void CombatPathingSolution::Clear()
             *&self->fPosition = zero;
         }
     }
-    *reinterpret_cast<int*>(&self->fPosition) = zero;
+    *&self->fPosition = zero;
 }
 }   // namespace ns_CombatPathingSolution_Clear
 

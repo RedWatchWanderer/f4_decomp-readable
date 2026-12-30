@@ -85,7 +85,7 @@ struct InputLayoutBuilder {
 SysVertexFormat::SysVertexFormat(ID3D11Device* pdevice, const VertexFormat* vf, const VertexShaderDesc* pvdesc)
     : pVDecl(0)
 {
-    *(void**)this = (void*)Scaleform_Render_D3D1x_SysVertexFormat_vftable;
+    *(void**)this = Scaleform_Render_D3D1x_SysVertexFormat_vftable;
     Initialize(pdevice, vf, pvdesc);
 }
 

@@ -2009,7 +2009,7 @@ void BSResource_EntryDBBase_dtor_ScaleformFile(Object* self)
     do {
         cursor -= 0x10;
         BSFixedString_dtor((StringPair*)((FixedStringHandle*)(cursor + 8)));
-        BSFixedString_dtor((StringPair*)((FixedStringHandle*)cursor));
+        BSFixedString_dtor((StringPair*)(cursor));
         --i;
     } while (i >= 0);
     BSResource_REntryCache_Clear_ScaleformFile((char*)self + 0x80);

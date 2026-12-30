@@ -36,7 +36,7 @@ BSRootTwistModifier::BSRootTwistModifier()
     hkbNode_ctor_hkbNodeType(this, (hkbNodeType)0x79);
     m_enable_m_bool = (uint8_t)0x1;
     m_rootTwistAngle = 0.0f;
-    ((void**)this)[0] = (void*)BSRootTwistModifier_vftable;
+    ((void**)this)[0] = BSRootTwistModifier_vftable;
     m_twistType.unk00 = 0;
     m_calculatedRotation.unk00 = _mm_setzero_ps();
     m_calculatedRotation.unk10 = g_vectorfConstants_32_m128_f32_0;

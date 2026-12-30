@@ -173,7 +173,7 @@ void hkbGeneratorOutputUtils::normalizeTracks(hkReal *trackWeightSums, hkReal *s
             }
           }
         } else if (track.m_header->m_type == hkbGeneratorOutput::TRACK_TYPE_REAL) {
-          float *data = reinterpret_cast<float *>(track.m_data);
+          float *data = track.m_data;
           const int numData = track.m_header->m_numData;
           const float scalar = 1.0f / trackWeightSums[i];
           for (int k = 0; k < numData; ++k) {

@@ -6610,7 +6610,7 @@ namespace Scaleform
                 }
                 ParagraphsIterator GetParagraphByIndex(UPInt index, UPInt* pindexInParagraph) const
                 {
-                    return const_cast<StyledText*>(this)->GetParagraphByIndex(index, pindexInParagraph);
+                    return this->GetParagraphByIndex(index, pindexInParagraph);
                 }
 
                 void ClearTextFormat(UPInt startPos, UPInt endPos);
@@ -8186,7 +8186,7 @@ namespace Scaleform
                 }
                 ParagraphsIterator GetParagraphByIndex(UPInt index, UPInt* pindexInParagraph) const
                 {
-                    return const_cast<StyledText*>(this)->GetParagraphByIndex(index, pindexInParagraph);
+                    return this->GetParagraphByIndex(index, pindexInParagraph);
                 }
 
                 void GetText(WStringBuffer* pBuffer, UPInt startPos, UPInt endPos) const;
@@ -9247,7 +9247,7 @@ namespace Scaleform
                 }
                 ParagraphsIterator GetParagraphByIndex(UPInt index, UPInt* pindexInParagraph) const
                 {
-                    return const_cast<StyledText*>(this)->GetParagraphByIndex(index, pindexInParagraph);
+                    return this->GetParagraphByIndex(index, pindexInParagraph);
                 }
 
                 bool GetTextAndParagraphFormat(const TextFormat** ppdestTextFmt, const ParagraphFormat** ppdestParaFmt, UPInt index);

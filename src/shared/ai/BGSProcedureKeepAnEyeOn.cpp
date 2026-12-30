@@ -293,7 +293,7 @@ struct PadTo8 { char pad[8]; };
 struct BaseAt8 { char b; };
 struct DerivedWithBaseAt8 : PadTo8, BaseAt8 { };
 inline __int64 nullcast_down8(__int64 p) { return (__int64)static_cast<DerivedWithBaseAt8*>((BaseAt8*)p); }
-inline __int64 nullcast_up8(__int64 p) { return (__int64)static_cast<BaseAt8*>((DerivedWithBaseAt8*)p); }
+inline __int64 nullcast_up8(__int64 p) { return (__int64)(p); }
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -346,9 +346,9 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
     __int64 ptr9;
     ptr = *(__int64*)obj;
     ptr2 = *(__int64*)ptr;
-    if (((unsigned char)((unsigned int)*(int*)((char*)ptr2 + 0x10) >> 11) & 1) == 0) {
-        if (*(int*)((char*)ptr + 0x2c) == 0) {
-            ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, *(__int64*)((char*)ptr + 0x10)));
+    if (((unsigned char)((unsigned int)*(int*)(ptr2 + 0x10) >> 11) & 1) == 0) {
+        if (*(int*)(ptr + 0x2c) == 0) {
+            ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, *(__int64*)(ptr + 0x10)));
             value2 = *(__int64*)((char*)*(__int64*)obj + 8);
             locals.fourth = ptr2;
             locals.fifth = value2;
@@ -363,20 +363,20 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
                     ObjectListIterInterface_End(value7, value5);
                     if (cursor == value6) goto done;
                     do {
-                        ptr5 = *(__int64*)((char*)cursor + 0x30);
+                        ptr5 = *(__int64*)(cursor + 0x30);
                         cursor += 48;
-                        fourth2 = ((Callback2)*(__int64*)((char*)ptr5 + 0x20))(cursor, (__int64)&value8, (__int64)&locals.fourth);
+                        fourth2 = ((Callback2)*(__int64*)(ptr5 + 0x20))(cursor, (__int64)&value8, (__int64)&locals.fourth);
                         value10 = (__int64)&locals;
                         locals.first = 0;
                         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth2, value10);
                         ptr6 = locals.first;
                         if (ptr6 != 0) {
-                            value11 = *(unsigned char*)((char*)ptr6 + 0x1a) == 65 ? ptr6 : 0;
+                            value11 = *(unsigned char*)(ptr6 + 0x1a) == 65 ? ptr6 : 0;
                             if (value11 != 0) {
                                 cursor = BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value11, obj) != 0 ? value6 : cursor;
                             }
                             ptr7 = ptr6 + 32;
-                            if (((unsigned int)(int)_InterlockedDecrement((long*)((char*)ptr7 + 8)) & 1023) == 0) {
+                            if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr7 + 8)) & 1023) == 0) {
                                 *(__int64*)ptr7;
                                 ((VObject*)ptr7)->Unk_01();
                             }
@@ -390,12 +390,12 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth3, second2);
                 ptr8 = locals.second;
                 if (ptr8 != 0) {
-                    value15 = *(unsigned char*)((char*)ptr8 + 0x1a) == 65 ? ptr8 : 0;
+                    value15 = *(unsigned char*)(ptr8 + 0x1a) == 65 ? ptr8 : 0;
                     if (value15 != 0) {
                         BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value15, obj);
                     }
                     ptr9 = ptr8 + 32;
-                    if (((unsigned int)(int)_InterlockedDecrement((long*)((char*)ptr9 + 8)) & 1023) == 0) {
+                    if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr9 + 8)) & 1023) == 0) {
                         *(__int64*)ptr9;
                         ((VObject2*)ptr9)->Unk_01();
                     }

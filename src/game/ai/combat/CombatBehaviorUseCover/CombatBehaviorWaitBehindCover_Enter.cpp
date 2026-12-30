@@ -72,7 +72,7 @@ public:
 	}
 
 	// Q4: hAttacker at 0x68, spCachedAttacker at 0x178
-	const BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >& GetAttackerHandle() const { return *reinterpret_cast<const BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >*>(reinterpret_cast<const char*>(this) + 0x68); }
+	const BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >& GetAttackerHandle() const { return *reinterpret_cast<const BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >*>(this + 0x68); }
 	Actor* GetCachedAttacker() const { return *reinterpret_cast<Actor* const*>(reinterpret_cast<const char*>(this) + 0x178); }
 };
 
@@ -280,7 +280,7 @@ void CombatBehaviorWaitBehindCover::Enter()
 			{
 				aimLocation = pCoverLocation->GetAttackLocation();
 				aimLocation.z += reinterpret_cast<const ActorMovementView*>(pAttacker)->movementTable->DoGetLookingHeight(
-					&static_cast<const ActorState&>(*movementActor));
+					&(*movementActor));
 				aimLocation -= pContext->pCoverLocation->GetDirection() * fCombatCoverWaitLookOffsetDistance_uValue_str;
 				aimController = new CombatAimController(CombatBehaviorController_pCurrentThread->GetTree()->GetController(), (CombatAimController::PRIORITY)3);
 				aimController->SetAim(aimLocation);

@@ -2339,7 +2339,7 @@ void BSTArray_ConditionalRemove_SubGraphData(SubGraphArray* apArray, const SubGr
         {
             if (abRemoveFast)
             {
-                unsigned int index = (unsigned int)(((const char*)pCursor - (const char*)apArray->allocator.data) / 0x70);
+                unsigned int index = (unsigned int)(((const char*)pCursor - apArray->allocator.data) / 0x70);
                 unsigned int toRemove = 1;
                 unsigned int remaining = size - index - 1;
                 if (remaining < toRemove)
@@ -2355,7 +2355,7 @@ void BSTArray_ConditionalRemove_SubGraphData(SubGraphArray* apArray, const SubGr
                 continue;
             }
 
-            unsigned int index = (unsigned int)(((const char*)pCursor - (const char*)apArray->allocator.data) / 0x70);
+            unsigned int index = (unsigned int)(((const char*)pCursor - apArray->allocator.data) / 0x70);
             if (size == 1)
             {
                 if (apArray->allocator.data != nullptr)
@@ -5038,7 +5038,7 @@ ArrayElement** BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove_erase_iterator
                                            ArrayElement* const* position)
 {
     const uint32_t index = static_cast<uint32_t>(
-        *position - static_cast<ArrayElement*>(array->allocator.data));
+        *position - array->allocator.data);
 
     BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove(array, index, 1);
     if (array->base.size == 0) {
@@ -5157,7 +5157,7 @@ extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast(BSTArrayH
 uint8_t** InsertArrayElement(BSTArrayHeapAllocator* array, uint8_t** result, uint8_t* const* position)
 {
     const uint32_t index = static_cast<uint32_t>(
-        (*position - static_cast<uint8_t*>(array->data)) / 0x70);
+        (*position - array->data) / 0x70);
     BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast(array, index, 1);
 
     if (reinterpret_cast<const BSTArrayBase*>(array + 1)->size == 0) {

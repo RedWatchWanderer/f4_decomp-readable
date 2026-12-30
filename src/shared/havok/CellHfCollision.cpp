@@ -4793,16 +4793,16 @@ void hkRefCountedProperties_addPropertyInternal(void* object, uint16_t index, vo
 
 void hknpShape::setProperty(uint16_t index, hkReferencedObject* value)
 {
-    if (*(void* *)&((fields::hknpShape *)this)->m_properties == 0)
+    if (*(void* *)&(this)->m_properties == 0)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         TlsAllocator* allocator = (TlsAllocator*)tls->unk58;
         void* object = allocator->unk08(0x10);
         if (object)
             object = hkRefCountedProperties_ctor(object);
-        *(void* *)&((fields::hknpShape *)this)->m_properties = object;
+        *(void* *)&(this)->m_properties = object;
     }
-    hkRefCountedProperties_addPropertyInternal(*(void* *)&((fields::hknpShape *)this)->m_properties, index, value, 0);
+    hkRefCountedProperties_addPropertyInternal(*(void* *)&(this)->m_properties, index, value, 0);
 }
 
 

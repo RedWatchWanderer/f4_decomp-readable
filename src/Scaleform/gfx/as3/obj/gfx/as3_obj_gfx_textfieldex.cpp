@@ -6418,7 +6418,7 @@ struct UnboxArgV2 {
     void* v1;
     ASString v2;
 
-    UnboxArgV2() : v2(static_cast<ASStringNode*>(0)) {}
+    UnboxArgV2() : v2(0) {}
 };
 
 // src: PC_PDB_2019 0x14240d460
@@ -6781,7 +6781,7 @@ struct UnboxArgV2 {
     void* v1;
     ASString v2;
 
-    UnboxArgV2() : v2(static_cast<ASStringNode*>(0)) {}
+    UnboxArgV2() : v2(0) {}
 };
 
 // src: PC_PDB_2019 0x14240dc60
@@ -17709,7 +17709,7 @@ void Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager::getModalClip(Scaleform:
 
     if (sprite != 0)
     {
-        void* desc = *(void**)((uint8_t*)sprite + 0x28);
+        void* desc = *(void**)(sprite + 0x28);
         unsigned int type = *(unsigned int*)((uint8_t*)desc + 0x78);
         if (type == 25 || type == 26)
         {

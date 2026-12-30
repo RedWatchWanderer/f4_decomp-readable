@@ -491,7 +491,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                         const BGSKeyword* keyword = Workshop_WorkshopKeyword_pForm;
                         if (!keyword)
                             continue;
-                        const IKeywordFormBase* keywordForm = static_cast<const IKeywordFormBase*>(linked);
+                        const IKeywordFormBase* keywordForm = linked;
                         typedef bool (*HasKeyword)(const IKeywordFormBase*, const BGSKeyword*, const TBO_InstanceData*);
                         const auto* linkedVtable = *reinterpret_cast<const HasKeyword* const*>(keywordForm);
                         if (!linkedVtable[1](keywordForm, keyword, nullptr))

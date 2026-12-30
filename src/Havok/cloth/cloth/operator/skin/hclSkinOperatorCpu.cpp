@@ -1030,7 +1030,7 @@ void ScrapBuffer_Release(ScrapBuffer* self)
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t aligned = (size + 0xf) & ~0xf;
     if (size > heap->m_iThreshold
-        || (char*)pScrap + aligned != (char*)heap->m_pBump
+        || (char*)pScrap + aligned != heap->m_pBump
         || heap->m_pKeepBlock == pScrap)
     {
         hkLifoAllocator_slowBlockFree(heap, pScrap, aligned);

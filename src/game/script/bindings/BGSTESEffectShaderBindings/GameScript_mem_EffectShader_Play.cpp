@@ -51,11 +51,11 @@ void GameScript_mem_EffectShader_Play(uint8_t *apVM,uint32_t auiStackID,uint8_t 
                 ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader (arg1,apSelf,arg2,(uint8_t *)0x0,false,false,(uint8_t *)0x0,false) ;
             }
             else {
-                ::GameScript::LogFormError((::TESForm const *)((uint8_t *)arg1), (char const *)("does not have 3d and cannot have an effect shader played on it"), (::BSScript::IVirtualMachine *)(apVM), auiStackID, (::BSScript::ErrorLogger::Severity)(2));
+                ::GameScript::LogFormError((::TESForm const *)(arg1), (char const *)("does not have 3d and cannot have an effect shader played on it"), (::BSScript::IVirtualMachine *)(apVM), auiStackID, (::BSScript::ErrorLogger::Severity)(2));
             }
         }
         else {
-            ::GameScript::LogFormError((::TESForm const *)((uint8_t *)arg1), (char const *)("is not in a loaded cell and cannot have an effect shader played on it"), (::BSScript::IVirtualMachine *)(apVM), auiStackID, (::BSScript::ErrorLogger::Severity)(2));
+            ::GameScript::LogFormError((::TESForm const *)(arg1), (char const *)("is not in a loaded cell and cannot have an effect shader played on it"), (::BSScript::IVirtualMachine *)(apVM), auiStackID, (::BSScript::ErrorLogger::Severity)(2));
         }
     }
     else {

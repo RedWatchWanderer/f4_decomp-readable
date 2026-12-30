@@ -3356,7 +3356,7 @@ RenderEvent* Scaleform_Render_HAL_GetEvent()
 
 // @f4 0x142333010
 struct Obj { char m_pad[1]; };
-Obj* Scaleform_Render_MatrixState_GetFullViewportMatrix(Obj* self) { return (Obj*)((char*)self + 0x2a0); }
+Obj* Scaleform_Render_MatrixState_GetFullViewportMatrix(Obj* self) { return (Obj*)(self + 0x2a0); }
 
 // @f4 0x142333020
 namespace ns_Scaleform_Render_RenderQueueItem_GetInterface {
@@ -5263,7 +5263,7 @@ extern "C" void Scaleform_ArrayData_Resize_FilterStackEntry(Scaleform_ArrayData_
     Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, (void*)count);
     if (count > oldSize)
     {
-        uint64_t* p = (uint64_t*)((uint8_t*)self->unk00 + (oldSize << 4));
+        uint64_t* p = (uint64_t*)(self->unk00 + (oldSize << 4));
         uint64_t n = count - oldSize;
         if (n != 0)
         {

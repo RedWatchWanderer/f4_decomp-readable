@@ -277,7 +277,7 @@ void* Scaleform_Render_ShaderHAL_ctor(void* self, Scaleform::Render::ThreadComma
 {
     char* const base = (char*)self;
     Scaleform_Render_HAL_ctor(self, commandQueue);
-    *(void**)base = (void*)Scaleform_Render_ShaderHAL_vftable;
+    *(void**)base = Scaleform_Render_ShaderHAL_vftable;
 
     Scaleform::Render::D3D1x::ShaderPair* const shader =
         (Scaleform::Render::D3D1x::ShaderPair*)(base + 0x330);

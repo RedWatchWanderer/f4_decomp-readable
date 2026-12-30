@@ -1054,7 +1054,7 @@ void UpdateSkinnedTreeAnimationsFunctor_operator_call(uint8_t* self, uint8_t* a1
                 *(float*)(a1 + 0x1cc) = (*(float*)(a1 + 0x1cc) + *(float*)(self));
                 UpdateBranchAnimations_Impl(a1, (uint8_t*)(v0 + (uint64_t)0xd8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20), *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10) + 0x78));
                 *(uint64_t*)(a1 + 0x108) = (*(uint64_t*)(a1 + 0x108) | (uint64_t)0x10);
-                *(float*)((uint8_t*)l28) = 0.0f;
+                *(float*)(l28) = 0.0f;
                 *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
                 *(uint64_t*)((uint8_t*)l28 + 0x14) = (uint64_t)0;
                 *(uint32_t*)((uint8_t*)l28 + 0x10) = 0x200;

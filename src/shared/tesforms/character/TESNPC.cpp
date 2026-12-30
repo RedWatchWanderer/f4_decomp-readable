@@ -296,7 +296,7 @@ struct MaterialNode
     {
         const size_t targetNameOffset = 0x170;
         return *reinterpret_cast<const FixedString*>(
-            reinterpret_cast<const uint8_t*>(this) + targetNameOffset);
+            this + targetNameOffset);
     }
 };
 
@@ -9104,10 +9104,10 @@ void TESNPC_BakeChargenMorphs(uint8_t* self, uint8_t* apDestFaceNode, uint64_t a
         *(uint64_t*)((uint8_t*)l30 + 0x8) = (uint64_t)0;
         *(uint64_t*)((uint8_t*)l30 + 0x10) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l30 + 0x18) = 0;
-        *(float*)((uint8_t*)l30) = 0.0f;
+        *(float*)(l30) = 0.0f;
         NiAVObject_Update(apDestFaceNode, ((uint8_t*)l30));
         NiAVObject_Update((uint8_t*)apSrcFaceNode, ((uint8_t*)l30));
-        *(uint64_t*)((uint8_t*)l48) = (uint64_t)(uint8_t*)&apSrcFaceNode;
+        *(uint64_t*)(l48) = (uint64_t)(uint8_t*)&apSrcFaceNode;
         *(uint64_t*)((uint8_t*)l48 + 0x10) = (uint64_t)(uint8_t*)&apBoneScaleMap;
         *(uint64_t*)((uint8_t*)l48 + 0x8) = (uint64_t)self;
         NiNode_ForEachChild_lambda_eff6b177(apDestFaceNode, ((uint8_t*)l48));
@@ -9175,10 +9175,10 @@ __int64 TESNPC_GetDefaultNPC(void)
         value2 = value;
         TESNPC_pDefaultNPC = value;
         TESForm_SetTemporary(value2);
-        *(__int64*)((char*)TESNPC_pDefaultNPC + 0x1b8) = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 17, 0);
+        *(__int64*)(TESNPC_pDefaultNPC + 0x1b8) = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 17, 0);
         formOfTypeAtIndex = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 13, 0);
         ptr = TESNPC_pDefaultNPC;
-        *(__int64*)((char*)ptr + 0x240) = formOfTypeAtIndex;
+        *(__int64*)(ptr + 0x240) = formOfTypeAtIndex;
         ((VObject*)ptr)->Unk_0D(1024);
         result = TESNPC_pDefaultNPC;
     }
@@ -9203,7 +9203,7 @@ extern "C" void TESNPC_IntegrityCheckForPackFormLists(TESNPC* self, void** out, 
     void* a = TESForm_GetFile(self, -1);
     TESForm_AddCompileIndex(&local, a);
     void* result = TESForm_GetFormByNumericID(static_cast<uint32_t>(local));
-    if (result != nullptr && *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(result) + 0x1A) == 0x5E) {
+    if (result != nullptr && *(static_cast<uint8_t*>(result) + 0x1A) == 0x5E) {
         *out = result;
         return;
     }
@@ -10598,7 +10598,7 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(Object* apArg2)
     void* result10;
     void* result11;
     void* result12;
-    result = (Object2*)apArg2->vf10();
+    result = apArg2->vf10();
     tmp = (Object7*)result;
     Object4* __restrict value2;
     if (result && result->m140 != 0)
@@ -13443,7 +13443,7 @@ void BSTScatterTableBase_ForEachImpl_BGSCharacterMorph_Transform(void*, void*);
 void BSTHashMapBase_CopyTo_BGSCharacterMorph(Object3* arRhs, Object* apArg1)
 {
     StackObj40 tmp;
-    if ((void*)arRhs != (void*)apArg1)
+    if ((void*)arRhs != apArg1)
     {
         if (apArg1->m28 != 0)
         {
@@ -20339,8 +20339,8 @@ public:
 
 int Collector::AddNpcsToListFunctor_operator_call(TESNPC* npc)
 {
-    if (*(void**)((uint8_t*)npc + 0x1b8) == race && npc->GetSex() == sex) {
-        if (!needFlag || ((uint8_t)(*(uint32_t*)((uint8_t*)npc + 0x70) >> 2) & 1)) {
+    if (*(void**)(npc + 0x1b8) == race && npc->GetSex() == sex) {
+        if (!needFlag || ((uint8_t)(*(uint32_t*)(npc + 0x70) >> 2) & 1)) {
             if (npc != *(TESNPC**)((uint8_t*)pPlayer_2 + 0xe0)) {
                 AddItem(out, npc);
             }

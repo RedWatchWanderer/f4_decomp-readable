@@ -309,7 +309,7 @@ void BGSTerrainChunk::Prepare()
             if (BSResource::QAvailable(NoiseTextureHandle))
             {
                 BSLightingShaderMaterialBase* pMaterial = static_cast<BSLightingShaderMaterialBase*>(spProperty->pMaterial);   // Q14: the property's material, kept for the bytes (the PDB lists no such local); the cast written at each texture assignment gives 729 B against 728 B
-                pMaterial->spNoiseTexture = static_cast<NiTexture*>(NoiseTextureHandle->QData());
+                pMaterial->spNoiseTexture = NoiseTextureHandle->QData();
                 if (BSResource::QAvailable(DetailNormalTextureHandle))
                     pMaterial->spDetailNormalTexture = static_cast<NiTexture*>(DetailNormalTextureHandle->QData());
             }

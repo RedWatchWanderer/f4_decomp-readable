@@ -179,14 +179,14 @@ protected:
     bool GetBoolParam(BGSProcessContext& context, unsigned int index) const
     {
         const BGSPackageDataBool* value = static_cast<const BGSPackageDataBool*>(
-            PackageDataArray_GetAt(const_cast<ParameterArray*>(&Parameters), index, const_cast<BGSPackageDataList*>(context.rParams.GetDataList())));
+            PackageDataArray_GetAt(const_cast<ParameterArray*>(&Parameters), index, context.rParams.GetDataList()));
         return value ? value->GetValue() : false;
     }
 
     float GetFloatParam(BGSProcessContext& context, unsigned int index, float afDefault) const
     {
         const BGSPackageDataFloat* value = static_cast<const BGSPackageDataFloat*>(
-            PackageDataArray_GetAt(const_cast<ParameterArray*>(&Parameters), index, const_cast<BGSPackageDataList*>(context.rParams.GetDataList())));
+            PackageDataArray_GetAt(const_cast<ParameterArray*>(&Parameters), index, context.rParams.GetDataList()));
         return value ? value->GetValue() : afDefault;
     }
 

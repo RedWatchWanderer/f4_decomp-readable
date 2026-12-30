@@ -3680,7 +3680,7 @@ int Scaleform::Render::Text::SGMLCharIter<wchar_t>::StrCompare(const wchar_t* ds
 
 		do {
 			c1 = Scaleform::SFtowlower(*(const wchar_t*)((const char*)src + diff));
-			c2 = Scaleform::SFtowlower(*(const wchar_t*)src);
+			c2 = Scaleform::SFtowlower(*src);
 			++src;
 			if (--dstlen == 0 || c1 == 0)
 				break;

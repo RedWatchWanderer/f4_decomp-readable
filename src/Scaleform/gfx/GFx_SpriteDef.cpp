@@ -887,8 +887,8 @@ void Scaleform_GFx_SpriteDef_dtor(SpriteDef* self, unsigned int destructorFlags)
     for (; i < self->count; ++i) {
         Scaleform_GFx_TimelineDef_Frame_DestroyTags(&self->elements[i]);
     }
-    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate((Allocator*)Scaleform_Memory_pGlobalHeap, self->spare);
-    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate((Allocator*)Scaleform_Memory_pGlobalHeap, self->elements);
+    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, self->spare);
+    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, self->elements);
     Scaleform_HashSetBase_dtor_StringLH_HashNode_uint(&self->lock);
     self->vtable = &Scaleform_GFx_Resource_vftable;
 }

@@ -11587,8 +11587,8 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     BSImagespaceShader_ctor(obj, (__int64)str_ISRadialBlurHigh);
     __int64 value = obj + 344;
     *(__int64*)obj = (__int64)BSImagespaceShaderRadialBlurHigh_vftable_NiRefObject;
-    *(__int64*)((char*)obj + 0x10) = (__int64)BSImagespaceShaderRadialBlurHigh_vftable_BSReloadShaderI;
-    *(__int64*)((char*)obj + 0x118) = (__int64)BSImagespaceShaderRadialBlurHigh_vftable;
+    *(__int64*)(obj + 0x10) = (__int64)BSImagespaceShaderRadialBlurHigh_vftable_BSReloadShaderI;
+    *(__int64*)(obj + 0x118) = (__int64)BSImagespaceShaderRadialBlurHigh_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(value, 2);
     unsigned int pixelConstantNamesA_iSize = *(int *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->PixelConstantNamesA_iSize;
     __int64 ptr = obj + 504;
@@ -11596,14 +11596,14 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     *(__int64 *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->pTechniqueName = (__int64)str_BSImagespaceShaderRadialBlurHigh;
     *(__int64 *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->pFXFilename = (__int64)str_ISRadialBlur;
     unsigned int pixelConstantNamesA_iAllocSize = *(int *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->PixelConstantNamesA_iAllocSize;
-    unsigned int value5 = *(int*)((char*)ptr + 8);
+    unsigned int value5 = *(int*)(ptr + 8);
     __int64 value6 = (__int64)&locals;
     __int64 value7 = ptr + 16;
     unsigned int value8 = pixelConstantNamesA_iAllocSize > value3 ? pixelConstantNamesA_iAllocSize : value3;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
     BSTArrayBase_SetAllocSize(value7, value6, value5, value8, 8);
-    unsigned int value9 = *(int*)((char*)ptr + 8);
+    unsigned int value9 = *(int*)(ptr + 8);
     __int64 value10 = (__int64)&locals;
     __int64 value11 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -11615,7 +11615,7 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
             *(__int64*)ptr2 = (__int64)str_Params;
         }
     }
-    unsigned int value13 = *(int*)((char*)ptr + 8);
+    unsigned int value13 = *(int*)(ptr + 8);
     __int64 value14 = (__int64)&locals;
     __int64 value15 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -11629,7 +11629,7 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     }
     __int64 ptr4 = obj + 528;
     __int64 value17 = (__int64)&locals;
-    unsigned int value18 = *(int*)((char*)ptr4 + 8);
+    unsigned int value18 = *(int*)(ptr4 + 8);
     __int64 value19 = ptr4 + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr4;
@@ -11675,8 +11675,8 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     BSImagespaceShader_ctor(obj, (__int64)str_ISRadialBlurMedium);
     __int64 value = obj + 344;
     *(__int64*)obj = (__int64)BSImagespaceShaderRadialBlurMedium_vftable_NiRefObject;
-    *(__int64*)((char*)obj + 0x10) = (__int64)BSImagespaceShaderRadialBlurMedium_vftable_BSReloadShaderI;
-    *(__int64*)((char*)obj + 0x118) = (__int64)BSImagespaceShaderRadialBlurMedium_vftable;
+    *(__int64*)(obj + 0x10) = (__int64)BSImagespaceShaderRadialBlurMedium_vftable_BSReloadShaderI;
+    *(__int64*)(obj + 0x118) = (__int64)BSImagespaceShaderRadialBlurMedium_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(value, 2);
     unsigned int pixelConstantNamesA_iSize = *(int *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->PixelConstantNamesA_iSize;
     __int64 ptr = obj + 504;
@@ -11684,14 +11684,14 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     *(__int64 *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->pTechniqueName = (__int64)str_BSImagespaceShaderRadialBlurMedium;
     *(__int64 *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->pFXFilename = (__int64)str_ISRadialBlur;
     unsigned int pixelConstantNamesA_iAllocSize = *(int *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->PixelConstantNamesA_iAllocSize;
-    unsigned int value5 = *(int*)((char*)ptr + 8);
+    unsigned int value5 = *(int*)(ptr + 8);
     __int64 value6 = (__int64)&locals;
     __int64 value7 = ptr + 16;
     unsigned int value8 = pixelConstantNamesA_iAllocSize > value3 ? pixelConstantNamesA_iAllocSize : value3;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
     BSTArrayBase_SetAllocSize(value7, value6, value5, value8, 8);
-    unsigned int value9 = *(int*)((char*)ptr + 8);
+    unsigned int value9 = *(int*)(ptr + 8);
     __int64 value10 = (__int64)&locals;
     __int64 value11 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -11703,7 +11703,7 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
             *(__int64*)ptr2 = (__int64)str_Params;
         }
     }
-    unsigned int value13 = *(int*)((char*)ptr + 8);
+    unsigned int value13 = *(int*)(ptr + 8);
     __int64 value14 = (__int64)&locals;
     __int64 value15 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -11717,7 +11717,7 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     }
     __int64 ptr4 = obj + 528;
     __int64 value17 = (__int64)&locals;
-    unsigned int value18 = *(int*)((char*)ptr4 + 8);
+    unsigned int value18 = *(int*)(ptr4 + 8);
     __int64 value19 = ptr4 + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr4;

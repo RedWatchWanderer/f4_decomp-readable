@@ -441,7 +441,7 @@ namespace ns_TESDataHandler_GetFileList {
     struct TESDataHandler { char m_pad[1];
     TESDataHandler* GetFileList();
 };
-TESDataHandler* TESDataHandler::GetFileList() { return (TESDataHandler*)((char*)this + 0xfb0); }
+TESDataHandler* TESDataHandler::GetFileList() { return (TESDataHandler*)(this + 0xfb0); }
 }   // namespace ns_TESDataHandler_GetFileList
 
 // @f4 0x140128c00
@@ -682,7 +682,7 @@ namespace ns_TESFile_GetFormData {
     struct TESFile { char m_pad[1];
     TESFile* GetFormData();
 };
-TESFile* TESFile::GetFormData() { return (TESFile*)((char*)this + 0x29c); }
+TESFile* TESFile::GetFormData() { return (TESFile*)(this + 0x29c); }
 }   // namespace ns_TESFile_GetFormData
 
 // @f4 0x140128c40
@@ -1733,7 +1733,7 @@ extern "C" {
 
 void BSTArray_NavMesh_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)self;
+    void* param_rax = self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
@@ -2600,7 +2600,7 @@ public:
 
 const void* BGSStoryManagerNodeBase::QConditions() const
 {
-    return reinterpret_cast<const unsigned char*>(this) + 0x40;
+    return this + 0x40;
 }
 
 // @f4 0x14012aa40

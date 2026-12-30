@@ -194,7 +194,7 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apArg2)
     void* value7;
     NiTexture* value8;
     void* result6;
-    if ((void*)spGamebryoTexture != (void*)apArg2)
+    if (spGamebryoTexture != (void*)apArg2)
     {
         if (spGamebryoTexture == 0)
         {
@@ -217,7 +217,7 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apArg2)
             }
         }
         result5 = BSFixedString_operator_shl(&m10, 0);
-        if ((void*)spGamebryoTexture != (void*)apArg2)
+        if (spGamebryoTexture != (void*)apArg2)
         {
             value8 = spGamebryoTexture;
             if (0 != apArg2)

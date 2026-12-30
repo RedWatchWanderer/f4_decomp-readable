@@ -2741,7 +2741,7 @@ void* bhkNPCollisionObject_ctor(void*, int, void*);
 
 int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, Object3* apArg2)
 {
-    if ((void*)apArg2->m20 == (void*)apArg1->m0->m0)
+    if (apArg2->m20 == apArg1->m0->m0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -2753,7 +2753,7 @@ int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, Object3* apArg2
             result2 = bhkNPCollisionObject_ctor(result2, apArg1->m8->m0, apArg1->m10->m0);
         }
         Object6* value10 = apArg2->m10;
-        if ((void*)apArg2->m10->m100 != (void*)result2)
+        if (apArg2->m10->m100 != result2)
         {
             Object6* value7 = apArg2->m10;
             Object8* value8 = apArg2->m10->m100;
@@ -2776,7 +2776,7 @@ int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, Object3* apArg2
             }
             value10 = value7;
         }
-        if (value10->m100 != 0 && (void*)value10->m100->m10 != (void*)value10)
+        if (value10->m100 != 0 && value10->m100->m10 != value10)
         {
             value10->m100->vf40(value10);
         }
@@ -6100,7 +6100,7 @@ bool BSTScatterTableKernel::QContainsKey(const BSTScatterTableEntry* apTable, ui
                 void* __restrict keyObject = aKey.object;
                 do
                 {
-                    if (entry->key == (NiPointer*)keyObject)
+                    if (entry->key == keyObject)
                     {
                         found = entry;
                         break;
@@ -7266,7 +7266,7 @@ extern const void *BSConnectPoint_ChildOrigin_vftable[];  // BSConnectPoint::Chi
 class NiRefObject {
 public:
   typedef void (*DeleteThisFn)(NiRefObject *);
-  void DeleteThis() throw() { ((DeleteThisFn)((void **)vfptr)[1])(this); }
+  void DeleteThis() throw() { ((DeleteThisFn)(vfptr)[1])(this); }
   void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
   void DecRefCount() throw() {
     unsigned int uiCount = _InterlockedDecrement(&m_uiRefCount);

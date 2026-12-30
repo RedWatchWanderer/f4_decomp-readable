@@ -3629,7 +3629,7 @@ WStr::WStr(WStr&& o)
 struct Alloc { void std_Wrap_alloc_construct_myallocator(WStr* p, WStr&& v); };
 void Alloc::std_Wrap_alloc_construct_myallocator(WStr* p, WStr&& v)
 {
-    ::new ((void*)p) WStr((WStr&&)v);
+    ::new (p) WStr((WStr&&)v);
 }
 }   // namespace ns_std_Wrap_alloc_construct_myallocator
 
@@ -4186,13 +4186,13 @@ void std_Tree_Erase_wchar_t(__int64 value, __int64 obj)
     __int64 value4;
     ptr = obj;
     ptr2 = obj;
-    if (*(unsigned char*)((char*)obj + 0x19) == 0) {
+    if (*(unsigned char*)(obj + 0x19) == 0) {
         do {
-            std_Tree_Erase_wchar_t(value, *(__int64*)((char*)ptr2 + 0x10));
+            std_Tree_Erase_wchar_t(value, *(__int64*)(ptr2 + 0x10));
             ptr2 = *(__int64*)ptr2;
             value2 = std_Alloc_destroy_Fn_data;
-            if ((unsigned __int64)*(__int64*)((char*)ptr + 0x38) >= 8) {
-                value3 = *(__int64*)((char*)ptr + 0x20);
+            if ((unsigned __int64)*(__int64*)(ptr + 0x38) >= 8) {
+                value3 = *(__int64*)(ptr + 0x20);
                 if (value2 != 0) {
                     ((Callback)value2)(value3);
                     value2 = std_Alloc_destroy_Fn_data;
@@ -4201,17 +4201,17 @@ void std_Tree_Erase_wchar_t(__int64 value, __int64 obj)
                 ((Callback)imp_free)(value3);
             }
             done:
-            *(__int64*)((char*)ptr + 0x38) = 7;
+            *(__int64*)(ptr + 0x38) = 7;
             value4 = ptr;
             *(__int64*)(ptr + 0x30) = 0;
-            *(unsigned short*)((char*)ptr + 0x20) = 0;
+            *(unsigned short*)(ptr + 0x20) = 0;
             if (value2 != 0) {
                 ((Callback)value2)(value4);
             } else {
                 ((Callback)imp_free)(value4);
             }
             ptr = ptr2;
-        } while (*(unsigned char*)((char*)ptr2 + 0x19) == 0);
+        } while (*(unsigned char*)(ptr2 + 0x19) == 0);
     }
 }
 }   // namespace ns_std_Tree_Erase_wchar_t

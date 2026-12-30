@@ -835,7 +835,7 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
         if (ptr != 0) {
             ptr2 = *(unsigned char*)(ptr + 0x1a) == 64 ? ptr : ptr2;
             if (ptr2 != 0) {
-                if ((*(int*)((char*)ptr2 + 0x28) & 1023) == 0) {
+                if ((*(int*)(ptr2 + 0x28) & 1023) == 0) {
                     value2 = BSUntypedPointerHandle_21_5_hNull;
                     value3 = value2;
                     goto done;
@@ -857,15 +857,15 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
     if (ptr4 != 0) {
         ptr5 = ExpensivePathingDoorDO_SC_pForm;
         if (ptr5 != 0) {
-            if (*(unsigned char*)((char*)ptr5 + 0x1a) == 4) goto done2;
+            if (*(unsigned char*)(ptr5 + 0x1a) == 4) goto done2;
         }
         ptr5 = 0;
         done2:
-        if ((unsigned char)((Callback)*(__int64*)((char*)*(__int64*)((char*)ptr4 + 0x50) + 8))(ptr4 + 80, ptr5, 0) != 0) {
+        if ((unsigned char)((Callback)*(__int64*)((char*)*(__int64*)(ptr4 + 0x50) + 8))(ptr4 + 80, ptr5, 0) != 0) {
             result = fExpensiveDoorCost_uValue_str;
         }
         ptr6 = ptr4 + 32;
-        if (((unsigned int)(int)_InterlockedDecrement((long*)((char*)ptr6 + 8)) & 1023) == 0) {
+        if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr6 + 8)) & 1023) == 0) {
             *(__int64*)ptr6;
             ((VObject*)ptr6)->Unk_01();
         }
@@ -1981,7 +1981,7 @@ void init_registerPathingDoor()
         tmp2 = tmp;
         registerPathingDoor = AutoRegisterFactory_vftable_PathingDoor;
         tmp3 = &registerPathingDoor;
-        Object* __restrict result2 = (Object*)BSTSingletonImplicit_QInstance_BSPathingDoor();
+        Object* __restrict result2 = BSTSingletonImplicit_QInstance_BSPathingDoor();
         Object2* sub = (Object2*)&result2->m8;
         BSCRC32_GenerateCRC_2(&tmp4, tmp2, 0);
         int value5;

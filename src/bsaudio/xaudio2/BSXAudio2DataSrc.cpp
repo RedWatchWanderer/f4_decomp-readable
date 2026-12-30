@@ -2988,7 +2988,7 @@ struct Arg {
 extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_AsyncStreamFinder(Obj* self, Arg* arg)
 {
     uint64_t* p = reinterpret_cast<uint64_t*>(self->unk08);
-    uint32_t a = *reinterpret_cast<uint32_t*>(p);
+    uint32_t a = *p;
     uint32_t b = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 8);
     uint32_t c = arg->unk04;
 
@@ -3030,7 +3030,7 @@ struct Arg {
 extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_SyncStreamFinder(Obj* self, Arg* arg)
 {
     uint64_t* p = reinterpret_cast<uint64_t*>(self->unk08);
-    uint32_t a = *reinterpret_cast<uint32_t*>(p);
+    uint32_t a = *p;
     uint32_t b = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 8);
     uint32_t c = arg->unk04;
 

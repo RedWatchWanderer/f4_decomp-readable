@@ -173,7 +173,7 @@ void hknpPrepareConstraintsTask::process()
     PushPair(profile, str_LtPrepareConstraints, str_StGather);
 
     hknpWorld* world = m_simulationContext.threadContexts[threadIndex].world;
-    const hknpConstraint* constraint = static_cast<const hknpConstraint*>(world->constraint);
+    const hknpConstraint* constraint = world->constraint;
     hknpConstraintAtomSolverSetup_ConstraintStates_init(m_constraintStates, world, constraint, world->count + 1);
 
     PushStamp(profile, str_StGroup);
@@ -275,7 +275,7 @@ public:
 };
 
 hknpBuildConstraintJacobiansTask::hknpBuildConstraintJacobiansTask(hknpBuildConstraintJacobiansTask::InputType inputType, hknpSimulationContext& simulationContext, hknpConstraintAtomSolverSetup::ConstraintStates const* constraintStates, hknpConstraintAtomSolverSetup::ConstraintGroups const* constraintGroups, hknpSolverData** solverData)
-    : m_inputType((hknpBuildConstraintJacobiansTask_InputType)(uint32_t)inputType), m_simulationContext((void*)&simulationContext), m_constraintStates((void*)constraintStates), m_constraintGroups((void*)constraintGroups), m_currentGroupIndex(0), m_solverData((void*)solverData)
+    : m_inputType((hknpBuildConstraintJacobiansTask_InputType)(uint32_t)inputType), m_simulationContext((void*)&simulationContext), m_constraintStates((void*)constraintStates), m_constraintGroups((void*)constraintGroups), m_currentGroupIndex(0), m_solverData(solverData)
 {
 }
 }   // namespace ns_hknpBuildConstraintJacobiansTask_ctor

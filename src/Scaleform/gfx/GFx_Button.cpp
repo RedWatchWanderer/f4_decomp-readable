@@ -3530,12 +3530,12 @@ struct Button
 
 void Button::Restart()
 {
-    *(uint32_t*)((uint8_t*)this + 0x160) = 0;
-    *(uint32_t*)((uint8_t*)this + 0x164) = 0;
-    *(uint32_t*)((uint8_t*)this + 0x168) = 0;
+    *(uint32_t*)(this + 0x160) = 0;
+    *(uint32_t*)(this + 0x164) = 0;
+    *(uint32_t*)(this + 0x168) = 0;
     *((uint8_t*)this + 0xc0) = 0;
 
-    StateGroup* group = (StateGroup*)((uint8_t*)this + 0xe8);
+    StateGroup* group = (StateGroup*)(this + 0xe8);
     for (__int64 outer = 4; outer != 0; outer--)
     {
         for (unsigned __int64 i = 0; i < group->size; i++)
@@ -4027,7 +4027,7 @@ void Button::UnloadCharactersForState(ButtonState state)  // src: PC_PDB_2019 0x
     if (node != nullptr)
     {
         unsigned __int64 page = (unsigned __int64)node & 0xFFFFFFFFFFFFF000ull;
-        void* base = *(void**)((char*)page + 0x20);
+        void* base = *(void**)(page + 0x20);
         unsigned int slot = (unsigned int)(((__int64)((unsigned __int64)node - page - 56)) / 56);
         NodeInfo* info = *(NodeInfo**)((char*)base + (size_t)slot * 8 + 0x28);
         void* flag = info->flag;

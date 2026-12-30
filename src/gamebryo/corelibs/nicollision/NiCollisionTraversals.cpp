@@ -3691,7 +3691,7 @@ Record* Results::NiPick_Results_AddNew(NiAVObject* apArg2)
     if (m_uiValidResults < (unsigned int)m12)
     {
         sub = m8[(unsigned int)m_uiValidResults];
-        if ((void*)sub->m_spObject != (void*)apArg2)
+        if (sub->m_spObject != (void*)apArg2)
         {
             value4 = sub->m_spObject;
             if (apArg2 != 0)

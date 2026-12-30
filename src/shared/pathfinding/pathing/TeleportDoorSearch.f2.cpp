@@ -28,7 +28,7 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
         }
         ptr2 = *(__int64*)(ptr + 0x48);
         if (ptr2 != 0) {
-            *(__int64*)ptr2 = *(__int64*)((char*)ptr + 0x50);
+            *(__int64*)ptr2 = *(__int64*)(ptr + 0x50);
         }
         ptr3 = *(__int64*)(ptr + 0x50);
         if (ptr3 != 0) {
@@ -45,7 +45,7 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
     ptr5 = BSTObjectArena_Reserve_ParentSpaceNode(value4);
     if (ptr5 != 0) {
         *(__int64*)ptr5 = 0;
-        *(__int64*)((char*)ptr5 + 8) = *(__int64*)ptr4;
+        *(__int64*)(ptr5 + 8) = *(__int64*)ptr4;
         *(__int64*)(ptr5 + 0x10) = *(__int64*)(ptr4 + 8);
         value5 = *(__int64*)(ptr4 + 0x10);
         *(__int64*)(ptr5 + 0x38) = 0;

@@ -247,7 +247,7 @@ void VertibirdMenu_Call(__int64 self, __int64 params)
             *(int*)((char*)&lframe + 8) = 2;
             v1038 = (__int64)&lframe;
             v1041 = (unsigned char)(((((fields::VertibirdMenu *)self)->MenuObj_Type) & 0x8f) == 10);
-            Scaleform_GFx_Value_ObjectInterface_SetMember(*(__int64 *)&((fields::VertibirdMenu *)self)->MenuObj_pObjectInterface, *(__int64*)((char*)self + 48), "canLand", v1038, v1041);
+            Scaleform_GFx_Value_ObjectInterface_SetMember(*(__int64 *)&((fields::VertibirdMenu *)self)->MenuObj_pObjectInterface, *(__int64*)(self + 48), "canLand", v1038, v1041);
             t13 = (unsigned char)((*(unsigned int*)((char*)&lframe + 8) >> 6) & 1);
             if (t13 != 0) {
                 Scaleform_GFx_Value_ObjectInterface_ObjectRelease(*(__int64*)((char*)&lframe), (__int64)&lframe, *(__int64*)((char*)&lframe + 16));

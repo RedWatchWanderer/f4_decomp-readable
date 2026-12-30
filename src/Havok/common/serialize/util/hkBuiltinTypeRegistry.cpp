@@ -1663,7 +1663,7 @@ void hkTypeInfoRegistry_registerList(Receiver* receiver, ItemLink* item)
     while (value != 0) {
         receiver->unk20(value);
         item = (ItemLink*)((char*)item + 8);
-        value = *(void**)((char*)item + 0);
+        value = *(void**)(item + 0);
     }
 }
 

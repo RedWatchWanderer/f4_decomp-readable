@@ -1089,7 +1089,7 @@ extern "C" void BSTArray_DestructItems_BSNavmesh_256(void* arr, uint32_t startIn
 class SmallAlloc {
 public:
     void* GetData() {
-        return local ? static_cast<void*>(localBuf) : heapData;
+        return local ? localBuf : heapData;
     }
     uint32_t GetCapacity() const {
         return capacity;

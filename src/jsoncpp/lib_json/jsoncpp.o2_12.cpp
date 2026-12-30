@@ -109,7 +109,7 @@ uint8_t * std_set_insert_char(uint8_t *self,uint8_t *a1,uint8_t *a2)
     struct { uint64_t *v; } w_v2;
     __m128 s18;
 
-    w_v2.v = (uint64_t *) std_Tree_Insert_nohint_Tset_traits_basic_string ((uint8_t *)self,(uint8_t *)&s18,0,a2,Nil_obj);
+    w_v2.v = (uint64_t *) std_Tree_Insert_nohint_Tset_traits_basic_string (self,(uint8_t *)&s18,0,a2,Nil_obj);
     v1 = *(uint8_t *)(w_v2.v + 1);
     *(uint64_t *)a1 = *w_v2.v;
     a1[8] = v1;

@@ -2020,13 +2020,13 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apActor)
         void* result = apThis->vf139(0);
         Object2* result2 = apThis->vf129();
         void* result3 = Actor_GetNPC(apThis);
-        BSFaceGenUtils* value16 = (BSFaceGenUtils*)apThis;
+        BSFaceGenUtils* value16 = apThis;
         if (result3 != 0)
         {
             BSFaceGenUtils_PrepareHeadPart(result2, apActor, result3, (uint8_t)(((unsigned int)apThis->m440 >> 5) & 1));
             TESNPC_ApplyAllCustomizationMorphs(result3, apActor, result2);
-            Object4* result6 = (Object4*)result2->vf46(&apActor->m170);
-            BSFaceGenUtils* value13 = (BSFaceGenUtils*)apThis;
+            Object4* result6 = result2->vf46(&apActor->m170);
+            BSFaceGenUtils* value13 = apThis;
             if (result6 != 0)
             {
                 void* result7 = result6->vf10();
@@ -6400,7 +6400,7 @@ public:enum HeadPartType {};
  bool GetIsValidForRace(TESRace*)const;
  bool ClearFlag(unsigned bit)const {
   // src: PC_PDB_2019 cFlags112; L0521 measured byte-truncated test.
-  unsigned flags=*reinterpret_cast<const signed char*>(reinterpret_cast<const char*>(this)+112);
+  unsigned flags=*(reinterpret_cast<const char*>(this)+112);
   unsigned char enabled=static_cast<unsigned char>(~(flags>>bit));
   return (enabled&1)!=0;
  }
@@ -6420,7 +6420,7 @@ class HeadPartMatch {public:TESNPC* npc;BGSHeadPart*const& reference;BGSHeadPart
  }
 };
 class TESDataHandler {public:
- const BSTArray<TESForm*>& Forms(ENUM_FORM_ID type)const{return reinterpret_cast<const BSTArray<TESForm*>*>(reinterpret_cast<const char*>(this)+104)[type];}
+ const BSTArray<TESForm*>& Forms(ENUM_FORM_ID type)const{return reinterpret_cast<const BSTArray<TESForm*>*>(this+104)[type];}
  template<class F>void ForEachFormOfType(ENUM_FORM_ID,const F&);
 };
 // src: PC_PDB_2019 0x140691c20
@@ -8285,7 +8285,7 @@ int Handler::BSFaceGenUtils_RemoveHeadPartFromNodeFunctor_operator_call(Message*
 {
     Node* node = msg->GetNode();
     if (node && node->type && node->type->GetType() == &BSFaceGenNiNode_ms_RTTI
-        && (void*)node->type == (void*)context && node->owner == owner->ownerKey)
+        && (void*)node->type == context && node->owner == owner->ownerKey)
     {
         context->Handle(node);
         TESNPC_RemoveHeadPart(target, owner, 0);

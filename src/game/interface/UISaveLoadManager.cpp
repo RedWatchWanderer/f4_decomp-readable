@@ -504,7 +504,7 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
 
     {
         GfxValue value;
-        value.payload.pointer = const_cast<char*>("$Show All Saves");
+        value.payload.pointer = ("$Show All Saves");
         value.object = 0;
         value.flags = 6;
         SetMemberAndRelease(obj, "text", value);

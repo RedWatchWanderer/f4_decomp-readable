@@ -1365,7 +1365,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessHigh(BGSProcessContext& arContex
         pProcess->SetTarget(pActor, hTarget);
         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spactorCurrentRequest;
         Actor_GetCurrentPathingRequest(pActor, spactorCurrentRequest);
-        if ((void*)spPathRequest.ptr != (void*)spactorCurrentRequest.ptr)
+        if (spPathRequest.ptr != (void*)spactorCurrentRequest.ptr)
             spPathRequest.Reset();
         if (spPathRequest.ptr && Actor_DidPathingFail(pActor) && PathingFailedCounter < 60) {
             ++PathingFailedCounter;

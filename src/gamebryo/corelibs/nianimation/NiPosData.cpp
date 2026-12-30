@@ -243,7 +243,7 @@ void* NiPosData_CreateObject()
     if (obj)
     {
         NiObject_ctor(obj);
-        ((void**)obj)[0] = (void*)NiPosData_vftable;
+        ((void**)obj)[0] = NiPosData_vftable;
         obj->a = 0;
         obj->b = 0;
         obj->c = 0;
@@ -448,7 +448,7 @@ void NiPosData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
         NiAnimationKey_CopySequence(1, value4, value3, value2, apArg2, apArg3, tmp3, tmp2);
         NiPosData_ReplaceAnim(value8, tmp3, tmp2, m_eType);
     }
-    if ((void*)apArg4->m0 != (void*)value8)
+    if (apArg4->m0 != (void*)value8)
     {
         Object5* value10 = apArg4->m0;
         if (value8 != 0)

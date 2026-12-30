@@ -123,7 +123,7 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
         }
     } else {
         BSScript_ICachedErrorMessage_ctor(((uint8_t*)l28));
-        *(uint64_t*)((uint8_t*)l28) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        *(uint64_t*)(l28) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)str_Cannot_apply_alias_to_None_reference;
         BSFixedString_ctor(((uint8_t*)l18));
         ((void (*)(uint64_t, uint8_t*, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)apVM) + 0x1e0))(apVM, ((uint8_t*)l28), auiStackID, 2);

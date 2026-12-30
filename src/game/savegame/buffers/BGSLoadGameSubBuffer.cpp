@@ -387,7 +387,7 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, __int64 obj)
     } else {
         ptr = *(__int64*)obj;
         value7 = *(int *)&((fields::TESForm *)obj)->iFormID;
-        SaveGameWarning_char((__int64)str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2, ((Callback)*(__int64*)((char*)ptr + 0x1d0))(obj), value7);
+        SaveGameWarning_char((__int64)str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2, ((Callback)*(__int64*)(ptr + 0x1d0))(obj), value7);
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveHavokData
@@ -624,7 +624,7 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
     v2 = self + 0x98;
     do {
         v2 = v2 + -0x30;
-        BSTScatterTableBase_dtor_BGSLoadGameSubBuffer ((uint8_t *)v2);
+        BSTScatterTableBase_dtor_BGSLoadGameSubBuffer (v2);
         v4 = v4 + -1;
     } while (v4 >= 0);
     return;

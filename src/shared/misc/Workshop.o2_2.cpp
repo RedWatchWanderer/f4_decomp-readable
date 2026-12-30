@@ -7479,7 +7479,7 @@ struct Arr : public BSTArrayHeapAllocator {
 bool Arr::SetSize(uint32_t auiNewSize) {
     bool bResult = true;
     if (auiNewSize == 0) {
-        if (reinterpret_cast<Elem*>(data)) {
+        if (data) {
             uiSize = 0;
         }
     } else if (auiNewSize == uiSize) {
@@ -8082,7 +8082,7 @@ void* FuncImpl::_Copy(void* where)
             bad_alloc();
         where = p;
     }
-    *(void**)where = (void*)std_Func_impl_vftable_lambda_929d9fe2;
+    *(void**)where = std_Func_impl_vftable_lambda_929d9fe2;
     ((unsigned long long*)where)[1] = callable.word0;
     ((unsigned long long*)where)[2] = callable.word1;
     ((unsigned long long*)where)[3] = callable.word2;
@@ -9984,7 +9984,7 @@ void std_Func_class_Tidy_GridAdjacencyMapNode(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -10017,7 +10017,7 @@ void std_Func_class_Tidy_GridConnection(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -13394,7 +13394,7 @@ void hkString_memSet(uint32_t* object, uint32_t a, uint32_t b);
 hknpShapeInstance* hkArray_hknpShapeInstance_hkContainerHeapAllocator_expandOne(EntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), (void*)array, 0x80);
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x80);
 
     hknpShapeInstance* entry = array->data + array->size;
     if (entry != 0)

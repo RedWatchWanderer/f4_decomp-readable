@@ -2590,15 +2590,15 @@ unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, 
     if (value != 0) {
         ptr = (((__int64)((unsigned int)*(int*)(obj + 4) - 1) & (unsigned int)value2) << 5) + value;
         if (ptr != 0) {
-            if (*(__int64*)((char*)ptr + 0x18) != value3) {
+            if (*(__int64*)(ptr + 0x18) != value3) {
                 value4 = *(int*)obj2;
                 again:
                 if (*(int*)ptr == (int)value4) {
-                    if (*(int*)(ptr + 4) == (int)(unsigned int)*(int*)((char*)obj2 + 4)) goto done;
+                    if (*(int*)(ptr + 4) == (int)(unsigned int)*(int*)(obj2 + 4)) goto done;
                 }
                 ptr = *(__int64*)(ptr + 0x18);
                 if (ptr == 0) goto done2;
-                if (ptr == *(__int64*)((char*)obj + 0x10)) goto done2;
+                if (ptr == *(__int64*)(obj + 0x10)) goto done2;
                 goto again;
                 done:
                 value3 = ptr;

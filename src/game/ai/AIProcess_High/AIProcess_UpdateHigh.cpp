@@ -867,7 +867,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget);
         if (apActor != TESObjectREFR_pPlayerRefr) {
-            if (!bInCombat && !ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*apActor), 0x400)) {
+            if (!bInCombat && !ActorState_DoGetMoveModeBits(&(*apActor), 0x400)) {
                 AIProcess_CheckForGreetingIdleChatter(self, apActor);
                 if (!bGlobalFlag) {
                     if (!REFRVIRT(apActor)->GetCurrentScene() && !PlayerCharacter_IsImportantConversationRunning(pPlayer_2) &&

@@ -852,7 +852,7 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* buffer) {
     buffer->SaveFormID(this->workstationBeingLeft);
     buffer->SaveFormID(this->loopingActivateRef);
     buffer->SaveFormID(this->helloActor);
-    static_cast<TESObjectREFR*>(this->weaponAmmoRef)->SaveInventory(buffer);
+    this->weaponAmmoRef->SaveInventory(buffer);
     btemp = this->shouldFollowerSupressIdleChatter;
     buffer->SaveData(&btemp);
     buffer->Write(this->fireWeaponEventTimer);

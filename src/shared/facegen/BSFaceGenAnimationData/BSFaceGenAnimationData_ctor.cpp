@@ -55,7 +55,7 @@ BSFaceGenAnimationData::BSFaceGenAnimationData()
     fLidsFollowingEyes = 0.0f;
     AnimLock.owningThread = 0;
     AnimLock.lockCount = 0;
-    (void)*reinterpret_cast<volatile uint64_t*>(&AnimLock);   // the game reads the lock back as one quadword here
+    (void)*&AnimLock;   // the game reads the lock back as one quadword here
     ((uint64_t*)((char*)this + 0x2c0))[0] = 0;   // hLipSynchAnim.pEntry
     hCurrentSound.iSoundID = 0xffffffff;
     hCurrentSound.bAssumeSuccess = false;

@@ -91,7 +91,7 @@ void BSAnimNoteListener_dtor(__int64 obj)
             ptr = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
             *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize = (unsigned short)value4;
             value3 = *(__int64*)(ptr + value4 * 8);
-            *(__int64*)((char*)ptr + value4 * 8) = 0;
+            *(__int64*)(ptr + value4 * 8) = 0;
             if (value3 != 0) {
                 *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usESize += (unsigned short)65535;
             }

@@ -739,7 +739,7 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
         }
         arsp3d.ptr = ptr2;
         if (ptr3 != 0) {
-            long count1 = _InterlockedDecrement((long*)((char*)ptr3 + 8));
+            long count1 = _InterlockedDecrement((long*)(ptr3 + 8));
             if (count1 == 0) {
                 *(__int64*)ptr3;
                 ((VObject2*)ptr3)->Unk_01();

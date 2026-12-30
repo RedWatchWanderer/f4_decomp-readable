@@ -595,7 +595,7 @@ reportDefault(XML_Parser parser, const ENCODING *enc,
     } while (s != end);
   }
   else
-    (parser->m_defaultHandler)((parser->m_handlerArg), (XML_Char *)s, (int)((XML_Char *)end - (XML_Char *)s));
+    (parser->m_defaultHandler)((parser->m_handlerArg), s, (int)(end - s));
 }
 static void 
 poolClear(STRING_POOL *pool)
@@ -623,7 +623,7 @@ poolAppend(STRING_POOL *pool, const ENCODING *enc,
   if (!pool->ptr && !poolGrow(pool))
     return NULL;
   for (;;) {
-    (((enc)->utf8Convert)(enc, &ptr, end, (ICHAR **)&(pool->ptr), (ICHAR *)pool->end));
+    (((enc)->utf8Convert)(enc, &ptr, end, (ICHAR **)&(pool->ptr), pool->end));
     if (ptr == end)
       break;
     if (!poolGrow(pool))
@@ -670,8 +670,7 @@ poolGrow(STRING_POOL *pool)
   }
   if (pool->blocks && pool->start == pool->blocks->s) {
     int blockSize = (int)(pool->end - pool->start)*2;
-    BLOCK *temp = (BLOCK *)
-      pool->mem->realloc_fcn(pool->blocks,
+    BLOCK *temp = pool->mem->realloc_fcn(pool->blocks,
                              ((size_t)( (ptrdiff_t)&(((BLOCK *)0)->s) )
                               + blockSize * sizeof(XML_Char)));
     if (temp == NULL)
@@ -689,7 +688,7 @@ poolGrow(STRING_POOL *pool)
       blockSize = 1024;
     else
       blockSize *= 2;
-    tem = (BLOCK *)pool->mem->malloc_fcn((size_t)( (ptrdiff_t)&(((BLOCK *)0)->s) )
+    tem = pool->mem->malloc_fcn((size_t)( (ptrdiff_t)&(((BLOCK *)0)->s) )
                                         + blockSize * sizeof(XML_Char));
     if (!tem)
       return ((XML_Bool) 0);

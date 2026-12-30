@@ -223,7 +223,7 @@ void BSScript::BoundScript::SimpleValue::AsObjectHandle(unsigned __int64& arValu
 void BSScript::BoundScript::SimpleValue::AsInt(int& arValue) const
 {
     if (eType == 3)
-        arValue = *reinterpret_cast<const int*>(data);
+        arValue = *data;
     else
         arValue = 0;
 }

@@ -4601,7 +4601,7 @@ typedef unsigned int UInt32;
 struct Color {
     UByte Blue, Green, Red, Alpha;
     Color(UInt32 c) { *(UInt32*)this = c; }
-    Color(const Color& c) { *(UInt32*)this = *(const UInt32*)&c; }
+    Color(const Color& c) { *this = *(const UInt32*)&c; }
     UByte GetRed() const { return Red; }
     UByte GetGreen() const { return Green; }
     UByte GetBlue() const { return Blue; }

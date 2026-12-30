@@ -1576,7 +1576,7 @@ void PlayerControls::RegisterHandler(PlayerInputHandler* apHandler, bool abIsHel
     apHandler->flags = 1;
     BSReadWriteLock_LockForWrite(nsPlayerControls_HandlerArrayLock);
     {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)handlers);
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(handlers);
         auto t1 = handlers->capacity;
         uint32_t index = handlers->AddUninitialized(functor, t1, 8);
         ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1606,7 +1606,7 @@ skipA:
         if (0xffffffff != foundB)
             goto skipB;
         {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)held);
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(held);
             uint32_t index = held->AddUninitialized(functor, held->capacity, 8);
             ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             void** slot = held->items() + index;

@@ -169,7 +169,7 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
         cur2 = (Object3*)value2;
         do
         {
-            if ((void*)cur2->m0 == (void*)value3)
+            if (cur2->m0 == value3)
             {
                 goto L_37;
             }

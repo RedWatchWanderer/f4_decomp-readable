@@ -403,7 +403,7 @@ public:
         hkInt16 m_numBones;
 
         inline Partition(hkInt16 startBoneIndex, hkInt16 numBones)
-            : m_name(static_cast<const char*>(0))
+            : m_name(0)
             , m_startBoneIndex(startBoneIndex)
             , m_numBones(numBones)
         {

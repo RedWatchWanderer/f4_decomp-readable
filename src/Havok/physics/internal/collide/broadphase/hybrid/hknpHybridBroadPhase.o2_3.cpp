@@ -577,7 +577,7 @@ UpdateHelper* UpdateHelper_ctor(UpdateHelper* object, int32_t byteCount, int32_t
     char context;
     int32_t capacity = (int32_t)(object->m_idxMap.flags & 0x3fffffff);
     if (capacity < itemCount)
-        hkArrayUtil_reserve((HashSlot*)&context, reinterpret_cast<uint8_t*>(&hkContainerTempAllocator_s_alloc), (HashTable*)object, ExpandedCapacity(capacity, itemCount), 4);
+        hkArrayUtil_reserve((HashSlot*)&context, &hkContainerTempAllocator_s_alloc, (HashTable*)object, ExpandedCapacity(capacity, itemCount), 4);
     object->m_idxMap.count = itemCount;
 
     capacity = (int32_t)(entries->flags & 0x3fffffff);
@@ -587,7 +587,7 @@ UpdateHelper* UpdateHelper_ctor(UpdateHelper* object, int32_t byteCount, int32_t
 
     capacity = (int32_t)(bytes->flags & 0x3fffffff);
     if (capacity < byteCount)
-        hkArrayUtil_reserve((HashSlot*)&context, reinterpret_cast<uint8_t*>(&hkContainerTempAllocator_s_alloc), (HashTable*)bytes, ExpandedCapacity(capacity, byteCount), 1);
+        hkArrayUtil_reserve((HashSlot*)&context, &hkContainerTempAllocator_s_alloc, (HashTable*)bytes, ExpandedCapacity(capacity, byteCount), 1);
     bytes->count = byteCount;
 
     for (int32_t i = 0; i < list->count; ++i)

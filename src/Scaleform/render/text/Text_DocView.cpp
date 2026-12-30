@@ -11990,7 +11990,7 @@ void DocView::SetSelection(void* apArg2, void* apArg3, bool highlightSelection)
                 m28 = (HighlightDescLoc*)value10;
             }
             Object4* result5 = Scaleform_Render_Text_DocView_GetSelectionHighlighterDesc(this);
-            uint64_t length = (uint8_t*)apArg3 - (uint8_t*)apArg2;
+            uint64_t length = (uint8_t*)apArg3 - apArg2;
             if (result5->m0 != apArg2 || result5->m8 != (void*)length)
             {
                 result5->m0 = apArg2;

@@ -15316,7 +15316,7 @@ struct Renderer
 // src: PC_PDB_2019 0x141d157a0
 void Renderer::DestroyDepthStencilTarget(unsigned int aTarget)
 {
-    Object* sub = (Object*)((uint8_t*)this + (((unsigned __int64)(unsigned int)aTarget) * 0x98));
+    Object* sub = (Object*)(this + (((unsigned __int64)(unsigned int)aTarget) * 0x98));
     Object2* cur = (Object2*)&sub->m1d80;
     __int64 cur2 = 4;
     do
@@ -15359,7 +15359,7 @@ void Renderer::DestroyDepthStencilTarget(unsigned int aTarget)
         sub->m1d58->vf2();
         sub->m1d58 = 0;
     }
-    Object10* result8 = (Object10*)BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(FreeDepthStencilTargets_Free_QueueA_0);
+    Object10* result8 = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(FreeDepthStencilTargets_Free_QueueA_0);
     if (result8 != 0)
     {
         result8->m0 = aTarget;

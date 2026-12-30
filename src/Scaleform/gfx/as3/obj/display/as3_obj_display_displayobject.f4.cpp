@@ -4875,7 +4875,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -5761,7 +5761,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -12162,7 +12162,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -13009,7 +13009,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -14586,7 +14586,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -15441,7 +15441,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -19538,7 +19538,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -22922,7 +22922,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -24433,7 +24433,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -25633,7 +25633,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -26346,7 +26346,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -26768,7 +26768,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -48385,7 +48385,7 @@ public:
     AvmDisplayObjBase* GetAvmObj()
     {
         char* object = reinterpret_cast<char*>(this);
-        unsigned char offset = *reinterpret_cast<unsigned char*>(object + 0x6d);
+        unsigned char offset = *(object + 0x6d);
         return reinterpret_cast<AvmDisplayObjBase*>(object + sizeof(uint32_t) * offset);
     }
 };
@@ -50651,7 +50651,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -54053,10 +54053,10 @@ extern "C" const char str_tabEnabledChange[];
 
 struct ASStringNode
 {
-    inline void AddRef() { ++*(uint32_t*)((char*)this + 0x18); }
+    inline void AddRef() { ++*(uint32_t*)(this + 0x18); }
     inline void Release()
     {
-        uint32_t* count = (uint32_t*)((char*)this + 0x18);
+        uint32_t* count = (uint32_t*)(this + 0x18);
         if (--*count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(this);
     }
@@ -54126,7 +54126,7 @@ public:
 void Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject::tabEnabledSet(
     const Scaleform::GFx::AS3::Value& result, bool value)
 {
-    void* obj = *(void**)((char*)this + 0x60);
+    void* obj = *(void**)(this + 0x60);
     if (value)
         *(uint32_t*)((char*)obj + 0xb8) |= 0x60;
     else
@@ -54135,7 +54135,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject::tabEnabledSe
         *(uint32_t*)((char*)obj + 0xb8) |= 0x40;
     }
 
-    void* outer = *(void**)((char*)this + 0x28);
+    void* outer = *(void**)(this + 0x28);
     void* holder = *(void**)((char*)outer + 0x80);
     void* stringManager = *(void**)((char*)*(void**)((char*)holder + 0x10) + 0x208);
     Scaleform::GFx::ASStringNode* node =
@@ -54143,7 +54143,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject::tabEnabledSe
 
     Scaleform::GFx::AS3::Instances::fl_events::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> e =
         this->Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(Scaleform::GFx::ASString(node), true, false);
-    this->Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(e.pObject, *(void**)((char*)this + 0x60));
+    this->Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(e.pObject, *(void**)(this + 0x60));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_tabEnabledSet
 

@@ -3168,7 +3168,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& a_where)
 {
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
+	uint32_t index = (uint32_t)(a_where.m_entry - data);
 	BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_RemoveFast_uint(index, 1);
 	if (size == 0)
 		return EntryIterator(0);

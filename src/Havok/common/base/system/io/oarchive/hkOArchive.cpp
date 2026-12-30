@@ -217,7 +217,7 @@ public:
 
 void hkOArchive::write64(void const* value)
 {
-    ((hkOArchive*)this)->writeArrayGeneric(&value, 8, 1);
+    (this)->writeArrayGeneric(&value, 8, 1);
 }
 }   // namespace ns_hkOArchive_write64
 
@@ -235,7 +235,7 @@ public:
 
 void hkOArchive::write64u(void const* value)
 {
-    ((hkOArchive*)this)->writeArrayGeneric(&value, 8, 1);
+    (this)->writeArrayGeneric(&value, 8, 1);
 }
 }   // namespace ns_hkOArchive_write64u
 

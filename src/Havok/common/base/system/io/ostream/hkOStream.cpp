@@ -470,7 +470,7 @@ void writeString_hkOStream(void*,void*);
 ParserContext* hkOstream_operator_shl_int(ParserContext* context, uint32_t value)
 {
     char buffer[0x2728];
-    hkString_snprintf((void*)buffer, sizeof(buffer), str_i, (void*)value);
+    hkString_snprintf(buffer, sizeof(buffer), str_i, (void*)value);
     writeString_hkOStream(context->destination, buffer);
     return context;
 }
@@ -492,7 +492,7 @@ void writeString_hkOStream(void*,void*);
 ParserContext* hkOstream_operator_shl_uint(ParserContext* context, uint32_t value)
 {
     char buffer[0x2728];
-    hkString_snprintf((void*)buffer, sizeof(buffer), str_u, (void*)value);
+    hkString_snprintf(buffer, sizeof(buffer), str_u, (void*)value);
     writeString_hkOStream(context->destination, buffer);
     return context;
 }

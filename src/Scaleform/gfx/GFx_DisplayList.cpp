@@ -2770,7 +2770,7 @@ bool DisplayList::RemoveDisplayObject(void* apArg2, void* apArg3)
         cur2 = (Object2*)value2;
         do
         {
-            if ((void*)cur2->m0 == (void*)apArg3)
+            if (cur2->m0 == apArg3)
             {
                 goto L_39;
             }

@@ -1178,7 +1178,7 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     v1 = a1 + 0x14;
     v4 = ((Sky *)(self))->GetEndSunsetColors();
     v5 = ((Sky *)(self))->GetBeginSunriseColors();
-    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)((float *)v1), v5, v3, v2, v4);
+    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
     *(float *)(a1 + 0x18) = v2;
@@ -1236,7 +1236,7 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     v1 = a1 + 0x14;
     v4 = ((Sky *)(self))->GetEndSunsetColors();
     v5 = ((Sky *)(self))->GetBeginSunriseColors();
-    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)((float *)v1), v5, v3, v2, v4);
+    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
     *(float *)(a1 + 0x10) = v2 * aWeatherPct;
@@ -5518,7 +5518,7 @@ unsigned char TempLoadGameBuffer_GetVersion(void* self)
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x84.
 uint8_t TESClimate_GetVolatilityIndex(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x84);
+    return *(static_cast<char*>(object) + 0x84);
 }
 
 // @f4 0x140658560

@@ -68,7 +68,7 @@ static inline void HkRemoveReference(void* p)
 void hkbVariableValueSet::setObject(int apArg2, hkReferencedObject* apArg3)
 {
     Object2* sub = (Object2*)((uint8_t*)m_variantVariableValues_m_data + (__int64)((int*)m_wordVariableValues_m_data)[(__int64)apArg2] * 8);
-    if ((void*)((void**)m_variantVariableValues_m_data)[(__int64)((int*)m_wordVariableValues_m_data)[(__int64)apArg2]] != (void*)apArg3 && (void*)sub->m0 != (void*)apArg3)
+    if ((void*)(m_variantVariableValues_m_data)[(__int64)((int*)m_wordVariableValues_m_data)[(__int64)apArg2]] != apArg3 && sub->m0 != apArg3)
     {
         if (apArg3 != 0)
         {

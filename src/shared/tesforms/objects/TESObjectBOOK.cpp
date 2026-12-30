@@ -145,13 +145,13 @@ extern "C" void OBJ_BOOK_LoadFrom(OBJ_BOOK* self, ScrapStreamer* reader)
     uint8_t b2 = *(q - 1);
     reader->pLoc = q;
     ++q;
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&local) + 1) = b2;
+    *(reinterpret_cast<uint8_t*>(&local) + 1) = b2;
     uint8_t b3 = *(q - 1);
     reader->pLoc = q;
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&local) + 2) = b3;
+    *(reinterpret_cast<uint8_t*>(&local) + 2) = b3;
     uint8_t b4 = *q;
     ++q;
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&local) + 3) = b4;
+    *(reinterpret_cast<uint8_t*>(&local) + 3) = b4;
     reader->pLoc = q;
 
     if (reader->usVersion >= 0x81) {
@@ -595,7 +595,7 @@ void TESObjectBOOK_dtor(TESObjectBOOK *self)
   BGSModelMaterialSwap_dtor((BGSModelMaterialSwap*)((BGSModelMaterialSwap *)&(*(uint8_t *)((char *)self + 0x78))));
   BSFixedStringCS_dtor((BSFixedStringCS*)(&(self->strFullName).StringData));
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x68)) = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
-  TESBoundObject_dtor((TESBoundObject*)((TESBoundObject *)self));
+  TESBoundObject_dtor((TESBoundObject*)(self));
   return;
 }
 }   // namespace ns_TESObjectBOOK_dtor
@@ -807,7 +807,7 @@ bool TESObjectBOOK::Load(TESFile* file)
         case 'CMAD':
         case 'DTSD':
         case 'TSED':
-            BGSDestructibleObjectForm_LoadChunk(static_cast<BookDestructible*>(this), file);
+            BGSDestructibleObjectForm_LoadChunk(this, file);
             break;
         case 'CDOM':
             {
@@ -823,7 +823,7 @@ bool TESObjectBOOK::Load(TESFile* file)
                 TESForm_LoadData(this, file, 0, 0);
             break;
         case 'CSED':
-            TESDescription_LoadDescriptionData(static_cast<TESDescription*>(this), file);
+            TESDescription_LoadDescriptionData(this, file);
             break;
         case 'DIDE':
             {
@@ -851,7 +851,7 @@ bool TESObjectBOOK::Load(TESFile* file)
             LoadBounds(file);
             break;
         case 'LLUF':
-            TESFullName_LoadFullNameChunk(static_cast<BookFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case 'MANI':
             {
@@ -890,7 +890,7 @@ bool TESObjectBOOK::Load(TESFile* file)
             LoadPattern(file);
             break;
         case 'NOCI':
-            TESTexture_LoadTextureChunk(static_cast<TESTexture*>(this), file);
+            TESTexture_LoadTextureChunk(this, file);
             break;
         case 'MANZ':
             {
@@ -900,13 +900,13 @@ bool TESObjectBOOK::Load(TESFile* file)
             }
             break;
         case 'OCIM':
-            BGSMessageIcon_LoadMessageIcon(static_cast<BGSMessageIcon*>(this), file);
+            BGSMessageIcon_LoadMessageIcon(this, file);
             break;
         case 'LDOM':
         case 'DDOM':
         case 'DSOM':
         case 'TDOM':
-            TESModel_LoadModelChunk(static_cast<BookModel*>(this), file);
+            TESModel_LoadModelChunk(this, file);
             break;
         case 'SDOM':
             {

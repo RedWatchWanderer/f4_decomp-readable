@@ -10592,9 +10592,9 @@ Result* Scaleform_GFx_AS3_DefArgs2_Scaleform_GFx_AS3_Value_long_ctor(Result* res
     if ((int32_t)(flags & 0x1f) > 9)
     {
         if ((uint8_t)((flags >> 9) & 1))
-            Scaleform_GFx_AS3_Value_AddRefWeakRef((Value*)source);
+            Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
         else
-            Scaleform_GFx_AS3_Value_AddRefInternal((Value*)source);
+            Scaleform_GFx_AS3_Value_AddRefInternal(source);
     }
 
     result->value = value;
@@ -12135,7 +12135,7 @@ struct UnboxArgV2 {
     void* v1;
     ASString v2;
 
-    UnboxArgV2() : v2(static_cast<ASStringNode*>(0)) {}
+    UnboxArgV2() : v2(0) {}
 };
 
 // src: PC_PDB_2019 0x1421c2340
@@ -13327,7 +13327,7 @@ void* Scaleform_GFx_AS3_Instances_fl_Domain_ctor(Domain* apArg1)
     Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(apArg1);
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_Domain_vftable;
     auto t1 = apArg1->m28->m80;
-    Object3* result2 = (Object3*)Scaleform_GFx_AS3_VM_GetFrameAppDomain(t1);
+    Object3* result2 = Scaleform_GFx_AS3_VM_GetFrameAppDomain(t1);
     apArg1->m40 = result2;
     if (result2)
     {
@@ -13820,7 +13820,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* apArg2, 
     {
         value16 = 0;
     }
-    if ((void*)value16 != (void*)apArg1->ThunkTraits)
+    if (value16 != apArg1->ThunkTraits)
     {
         if (apArg1->ThunkTraits != 0)
         {
@@ -13845,7 +13845,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* apArg2, 
         value12->m20 = (value12->m20 + 1) & 0x8fbfffff;
     }
     void* value28 = apArg1->ThunkTraits;
-    if ((void*)value12 != (void*)apArg1->ThunkTraits->m88)
+    if ((void*)value12 != apArg1->ThunkTraits->m88)
     {
         Object5* value27 = apArg1->ThunkTraits;
         if (apArg1->ThunkTraits->m88 != 0)
@@ -13889,7 +13889,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* apArg2, 
     {
         value33 = 0;
     }
-    if ((void*)value33 != (void*)apArg1->ThunkFunctionTraits)
+    if ((void*)value33 != apArg1->ThunkFunctionTraits)
     {
         if (apArg1->ThunkFunctionTraits != 0)
         {
@@ -13915,7 +13915,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* apArg2, 
         value12->m20 = (value12->m20 + 1) & 0x8fbfffff;
     }
     void* value45 = apArg1->ThunkFunctionTraits;
-    if ((void*)value12 != (void*)apArg1->ThunkFunctionTraits->m88)
+    if ((void*)value12 != apArg1->ThunkFunctionTraits->m88)
     {
         Object7* value44 = apArg1->ThunkFunctionTraits;
         if (apArg1->ThunkFunctionTraits->m88 != 0)
@@ -13955,7 +13955,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* apArg2, 
     {
         value49 = 0;
     }
-    if ((void*)value49 != (void*)apArg1->MethodIndTraits)
+    if (value49 != apArg1->MethodIndTraits)
     {
         if (apArg1->MethodIndTraits != 0)
         {
@@ -13980,7 +13980,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* apArg2, 
         value12->m20 = (value12->m20 + 1) & 0x8fbfffff;
     }
     void* value61 = apArg1->MethodIndTraits;
-    if ((void*)value12 != (void*)apArg1->MethodIndTraits->m88)
+    if ((void*)value12 != apArg1->MethodIndTraits->m88)
     {
         Object9* __restrict value60 = apArg1->MethodIndTraits;
         if (apArg1->MethodIndTraits->m88 != 0)
@@ -14020,7 +14020,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* apArg2, 
     {
         value64 = 0;
     }
-    if ((void*)value64 != (void*)apArg1->VTableTraits)
+    if (value64 != apArg1->VTableTraits)
     {
         if (apArg1->VTableTraits != 0)
         {
@@ -14045,7 +14045,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* apArg2, 
         value12->m20 = (value12->m20 + 1) & 0x8fbfffff;
     }
     void* value76 = apArg1->VTableTraits;
-    if ((void*)value12 != (void*)apArg1->VTableTraits->m88)
+    if (value12 != (void*)apArg1->VTableTraits->m88)
     {
         Object11* value75 = apArg1->VTableTraits;
         if (apArg1->VTableTraits->m88 != 0)
@@ -14506,7 +14506,7 @@ Object* Scaleform_GFx_AS3_Instances_FunctionBase_ctor(Object* apArg1)
     void* vm = (&t->m80)[0];
     Object3* result = Scaleform_GFx_AS3_VM_MakeObject(vm, &tmp);
     void* value10 = result->m0;
-    if ((void*)result->m0 != (void*)apArg1->m40)
+    if (result->m0 != apArg1->m40)
     {
         void* value9 = result->m0;
         if (apArg1->m40 != 0)
@@ -15109,7 +15109,7 @@ extern "C" void* Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObjectScript_ctor(Glo
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(apArg1, apArg3, Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_CInfo, apArg4);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_vftable;
     uintptr_t traitsAddr = (uintptr_t)apArg3->m1d8;
-    void* classPtr = *(void**)((uint8_t*)traitsAddr + 0xc8);
+    void* classPtr = *(void**)(traitsAddr + 0xc8);
     void* result2 = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(classPtr);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->m88, result2);
     Object4* sub = (Object4*)&apArg1->ma8;

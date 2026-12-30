@@ -220,7 +220,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -541,7 +541,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -2401,7 +2401,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -3221,7 +3221,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -5509,7 +5509,7 @@ public:
     }
     bool IsClassTraits() const
     {
-        const uintptr_t flags = *reinterpret_cast<const uintptr_t*>(reinterpret_cast<const char*>(this) + 0x70);
+        const uintptr_t flags = *(reinterpret_cast<const char*>(this) + 0x70);
         return static_cast<unsigned char>(flags >> 5) & 1;
     }
 };
@@ -5791,7 +5791,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -6055,7 +6055,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -6888,7 +6888,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -7630,7 +7630,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -7900,7 +7900,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -9774,7 +9774,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -10522,7 +10522,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -10702,7 +10702,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -13405,7 +13405,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -14214,7 +14214,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -14391,7 +14391,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -15561,7 +15561,7 @@ inline Value::~Value()
 Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_net(Coerce* self, LocalMachine* machine, Target** to, const Value* from)
 {
     Value result;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_net_URLRequestTI, reinterpret_cast<Value*>(&result), reinterpret_cast<const Value*>(from));
+    Scaleform_GFx_AS3_Impl_CoerceInternal(reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_net_URLRequestTI, &result, from);
     *to = result.object;
     return self;
 }
@@ -21605,7 +21605,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -23967,7 +23967,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -29381,7 +29381,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -32518,7 +32518,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -33489,7 +33489,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -35271,7 +35271,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -36192,7 +36192,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -39964,7 +39964,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -41902,7 +41902,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -43308,7 +43308,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -49967,7 +49967,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -51726,7 +51726,7 @@ bool StringTraits::CoerceValue(const Value& value, Value& result) const {
             return false;
         result.Assign(s);
     } else {
-        result.Assign(static_cast<ASStringNode*>(0));
+        result.Assign(0);
     }
     return true;
 }
@@ -53329,7 +53329,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -54457,7 +54457,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -54794,7 +54794,7 @@ namespace InstanceTraits { namespace fl
     public:
         Pickable<Instances::fl::Namespace> MakeInstance(Abc::NamespaceKind kind, const ASString& uri, const Value& prefix)
         {
-            return Pickable<Instances::fl::Namespace>(new((Scaleform::MemAddressPtr)((void*)this)) Instances::fl::Namespace(GetVM(), pNamespaceFactory, kind, uri, prefix));
+            return Pickable<Instances::fl::Namespace>(new((Scaleform::MemAddressPtr)(this)) Instances::fl::Namespace(GetVM(), pNamespaceFactory, kind, uri, prefix));
         }
         Ptr<NamespaceInstanceFactory> pNamespaceFactory;
     };
@@ -56241,7 +56241,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -58622,7 +58622,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -59879,7 +59879,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -61144,7 +61144,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -64818,7 +64818,7 @@ private:
 
 inline bool IsException(const VM& vm)
 {
-    return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(&vm) + 0xa8);
+    return *(reinterpret_cast<const char*>(&vm) + 0xa8);
 }
 
 template <typename R>
@@ -82644,7 +82644,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -83411,7 +83411,7 @@ namespace fl
         // PublicNamespace at 0x1a8
         Instances::fl::Namespace& GetPublicNamespace() const
         {
-            return **(Instances::fl::Namespace* const*)((const char*)this + 0x1A8);
+            return **(Instances::fl::Namespace* const*)(this + 0x1A8);
         }
     };
 
@@ -83420,7 +83420,7 @@ namespace fl
     {
     public:
         // pVM at 0x80
-        VM& GetVM() const { return **(VM* const*)((const char*)this + 0x80); }
+        VM& GetVM() const { return **(VM* const*)(this + 0x80); }
     };
 
     // src: Scaleform SDK (AS3::Object)
@@ -84973,7 +84973,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -88520,7 +88520,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -90726,7 +90726,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -91668,7 +91668,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -95372,7 +95372,7 @@ private:
     operator UInt32&() { return VS._1.VUInt; }
     operator UInt32() const { return VS._1.VUInt; }
     operator UPInt() const { return VS._1.VUInt; }
-    operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+    operator Number&() { return VNumber; }
     operator Number() const { return VNumber; }
     operator ASStringNode*() const { return VS._1.VStr; }
     operator Object*() const { return VS._1.VObj; }
@@ -96977,7 +96977,7 @@ private:
     operator UInt32&() { return VS._1.VUInt; }
     operator UInt32() const { return VS._1.VUInt; }
     operator UPInt() const { return VS._1.VUInt; }
-    operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+    operator Number&() { return VNumber; }
     operator Number() const { return VNumber; }
     operator ASStringNode*() const { return VS._1.VStr; }
     operator Object*() const { return VS._1.VObj; }
@@ -99693,7 +99693,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -103955,7 +103955,7 @@ namespace Instances { namespace fl
             if (read == size)
             {
                 AutoPtr<Abc::Reader> reader(new Abc::Reader(&FileData[0], size));
-                Ptr<Abc::File> pfile = *new((Scaleform::MemAddressPtr)((void*)this)) Abc::File();
+                Ptr<Abc::File> pfile = *new((Scaleform::MemAddressPtr)(this)) Abc::File();
                 pfile->SetSource(fileName.ToCStr());
                 pfile->SetDataSize(size);
                 result = reader->Read(*pfile);

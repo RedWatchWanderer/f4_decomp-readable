@@ -615,7 +615,7 @@ void atexit_HackingGame_UsedBonuses()
         HackingGame_UsedBonuses.size = 0;
     }
     BSTArrayBase_dtor(static_cast<BSTArrayBase*>(&HackingGame_UsedBonuses));
-    BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(&HackingGame_UsedBonuses));
+    BSTArrayHeapAllocator_dtor(&HackingGame_UsedBonuses);
 }
 }   // namespace ns_atexit_HackingGame_UsedBonuses
 

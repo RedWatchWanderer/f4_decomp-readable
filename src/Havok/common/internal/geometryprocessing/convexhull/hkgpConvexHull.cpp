@@ -2103,7 +2103,7 @@ Vector4* hkgpConvexHull_getVolume(SourceObject* object, Vector4* out)
         hkErrStream_ctor(locals.builder, locals.message, 0x200);
         char* text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(locals.builder, str_No_mass_properties_available));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_uint(text, state->unk1e8));
-        (hkOstream_operator_shl_char_2(text, reinterpret_cast<const char*>(&str_hkgpConvexHull_buildMassProperties_need)));
+        (hkOstream_operator_shl_char_2(text, &str_hkgpConvexHull_buildMassProperties_need));
         if (hkError_messageError(0x79f9d887, locals.message, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e) != 0)
             __debugbreak();
         hkErrStream_dtor(locals.builder);
@@ -2458,7 +2458,7 @@ void* hkgpConvexHull::getCenterOfMass()
         hkErrStream_ctor(&locals.builder, locals.buffer, 0x200);
         MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(&locals.builder, "No mass properties available ("));
         builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_uint(builder, physics->m_uid));
-        (hkOstream_operator_shl_char_2(builder, reinterpret_cast<const char*>(&str_hkgpConvexHull_buildMassProperties_need)));
+        (hkOstream_operator_shl_char_2(builder, &str_hkgpConvexHull_buildMassProperties_need));
         if (hkError_messageError(0x79f9d887, locals.buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16E) != 0)
             __debugbreak();
         hkErrStream_dtor(&locals.builder);
@@ -10902,7 +10902,7 @@ void hkArray_hkVector4f_hkContainerHeapAllocator_optimizeCapacity(Container* con
 
     if ((int32_t)newCapacity < (int32_t)(container->capacityBits & 0x3fffffff))
     {
-        hkArrayUtil_reduce(reinterpret_cast<void**>(hkContainerHeapAllocator_s_alloc), reinterpret_cast<ArrayHeader*>(container), 0x10, 0, newCapacity);
+        hkArrayUtil_reduce(hkContainerHeapAllocator_s_alloc, reinterpret_cast<ArrayHeader*>(container), 0x10, 0, newCapacity);
     }
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_optimizeCapacity
@@ -11917,7 +11917,7 @@ HashSlotCopy* hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_reserve
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), reinterpret_cast<char*>(hkContainerHeapAllocator_s_alloc), reinterpret_cast<LocalHashTable*>((HashTable*)table), capacity, 8);
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), hkContainerHeapAllocator_s_alloc, reinterpret_cast<LocalHashTable*>((HashTable*)table), capacity, 8);
     }
     else
     {
@@ -12018,7 +12018,7 @@ int* hkArray_reserveExactly_hkgpConvexHullImpl(SourceObject* source, int* out, i
 {
     int length = source->length & 0x3fffffff;
     if (length < limit) {
-        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>(out), reinterpret_cast<int*>(hkContainerHeapAllocator_s_alloc), reinterpret_cast<LocalHashTable*>(source), limit, 0x18);
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>(out), hkContainerHeapAllocator_s_alloc, reinterpret_cast<LocalHashTable*>(source), limit, 0x18);
         return out;
     }
     *out = 0;

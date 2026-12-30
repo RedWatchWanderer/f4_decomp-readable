@@ -360,7 +360,7 @@ void Stack::MakeDeepCopy(Object4_1401a5760* arspOutCopy) const
     {
         value5 = 0;
     }
-    if ((void*)value5 != (void*)arspOutCopy->m0)
+    if (value5 != (void*)arspOutCopy->m0)
     {
         Object5_1401a5760* value7 = arspOutCopy->m0;
         if (value5 != 0)
@@ -408,7 +408,7 @@ void Stack::MakeDeepCopy(Object4_1401a5760* arspOutCopy) const
         {
             value17 = 0;
         }
-        if ((void*)value17 != (void*)cur->m10)
+        if (value17 != (void*)cur->m10)
         {
             Object9_1401a5760* value19 = cur->m10;
             if (value17 != 0)

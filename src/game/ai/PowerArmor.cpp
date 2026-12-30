@@ -2113,26 +2113,26 @@ int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 item)
     if (obj != 0) {
         if (*(unsigned char*)(obj + 26) == 29) {
             parmorObj = obj;
-            ok1 = ((SubObj*)((char*)parmorObj + 528))->vf1(PowerArmor_GetArmorKeyword(), false);
+            ok1 = ((SubObj*)(parmorObj + 528))->vf1(PowerArmor_GetArmorKeyword(), false);
             if (ok1 != 0) {
-                p0 = *(__int64*)((char*)self);
+                p0 = *(__int64*)(self);
                 zero = 0;
-                vtbl = *(__int64*)((char*)p0);
-                avInfo = *(__int64*)((char*)vtbl + 256);
+                vtbl = *(__int64*)(p0);
+                avInfo = *(__int64*)(vtbl + 256);
                 armor = parmorObj;
                 ok2 = TESObjectARMO_Protects(armor, avInfo, (int)zero);
                 if (ok2 != 0) {
-                    f8 = *(__int64*)((char*)self + 8);
+                    f8 = *(__int64*)(self + 8);
                     framePtr = (__int64)&lframe;
                     uistackcount = 0;
                     *(__int64*)((char*)&lframe) = f8;
-                    f16 = *(__int64*)((char*)self + 16);
+                    f16 = *(__int64*)(self + 16);
                     *(__int64*)((char*)&lframe + 8) = f16;
                     armorAddr = (__int64)&parmorObj;
                     *(__int64*)((char*)&lframe + 16) = armorAddr;
                     countAddr = (__int64)&uistackcount;
                     *(__int64*)((char*)&lframe + 24) = countAddr;
-                    f24 = *(__int64*)((char*)self + 24);
+                    f24 = *(__int64*)(self + 24);
                     *(__int64*)((char*)&lframe + 32) = f24;
 
                     BGSInventoryItem_ForEachStack_lambda_f3bea1f7(item, framePtr);
@@ -2162,22 +2162,22 @@ int PowerArmor_lambda_24d552ec_operator_call(__int64 obj, __int64 obj2)
     unsigned int index;
     unsigned char flag;
     ptr = *(__int64*)obj2;
-    if (*(unsigned char*)((char*)ptr + 0x1a) == 29) {
+    if (*(unsigned char*)(ptr + 0x1a) == 29) {
         value = *(int*)((char*)*(__int64*)obj + 0x14);
-        if (*(int*)((char*)ptr + 0x14) != (int)value) {
-            if (((Callback)*(__int64*)((char*)*(__int64*)((char*)ptr + 0x210) + 8))(ptr + 528, PowerArmor_GetArmorKeyword(obj, obj2, value), 0) != 0) {
-                ptr2 = *(__int64*)((char*)obj2 + 8);
+        if (*(int*)(ptr + 0x14) != (int)value) {
+            if (((Callback)*(__int64*)((char*)*(__int64*)(ptr + 0x210) + 8))(ptr + 528, PowerArmor_GetArmorKeyword(obj, obj2, value), 0) != 0) {
+                ptr2 = *(__int64*)(obj2 + 8);
                 index = 0;
                 again:
                 if (ptr2 != 0) {
-                    flag = (*(unsigned char*)((char*)ptr2 + 0x24) & 7) != 0;
+                    flag = (*(unsigned char*)(ptr2 + 0x24) & 7) != 0;
                     if (flag == 0) {
                         ++index;
                     }
-                    ptr2 = *(__int64*)((char*)ptr2 + 0x10);
+                    ptr2 = *(__int64*)(ptr2 + 0x10);
                     if (flag == 0) goto again;
                 }
-                BSTArray_Add_TESObjectARMO(*(__int64*)((char*)obj + 8), *(__int64*)obj2, index);
+                BSTArray_Add_TESObjectARMO(*(__int64*)(obj + 8), *(__int64*)obj2, index);
             }
         }
     }
@@ -4377,7 +4377,7 @@ struct Out {
 extern "C" int PowerArmor_lambda_6471e187_operator_call(void** self, void** param)
 {
     void* rsi = *param;
-    if (rsi != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rsi) + 0x1a) == 0x1d) {
+    if (rsi != nullptr && *(reinterpret_cast<uint8_t*>(rsi) + 0x1a) == 0x1d) {
         void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rsi) + 0x210);
         void* rax = PowerArmor_GetArmorKeyword();
         bool ok = reinterpret_cast<bool(*)(void*, void*, uint32_t)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8))(
@@ -4609,7 +4609,7 @@ uint32_t PowerArmor_lambda_b13e0143_operator_call(uint8_t* self, uint8_t* arMod)
         if ((*(uint32_t*)(arMod + 0x14) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self)) + 0x60) + 0x14))) {
             t0 = *(uint64_t*)(self + 0x8);
             t1 = *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
-            *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = t0;
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t0 + (uint64_t)0x18), ((uint8_t*)l18), t1, 8);
             if (((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
@@ -5544,7 +5544,7 @@ unsigned int PowerArmor_lambda_e35733d4_operator_call(Object* apThis, Arg1* apAr
 	Result1* extraData = NiObjectNET_GetExtraData(apArg1, BSConnectPoint_ChildOrigin_TagS);
 	if (extraData)
 	{
-	Type3_0* v0 = (Type3_0*)apThis->p0->p0;
+	Type3_0* v0 = apThis->p0->p0;
 	if (extraData->u28 == apThis->p0->p0->u14)
 	{
 	apArg1->V45(1);
@@ -12371,7 +12371,7 @@ template void TESDataHandler::ForEachFormOfType<lambda_9b9aee67d2484279ab02a0f5c
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_af355c13 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TESForm {public:
- unsigned char FormType()const{return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this)+26);}
+ unsigned char FormType()const{return *(reinterpret_cast<const char*>(this)+26);}
  unsigned FormID()const{return *reinterpret_cast<const unsigned*>(reinterpret_cast<const char*>(this)+20);}
  bool TestFlag(unsigned bit)const{
   // src: PC_PDB_2019 TESForm::iFormFlags16; L0521 measured byte-truncated test.
@@ -12384,7 +12384,7 @@ namespace PowerArmor {TESForm* GetFirstRequiredItem(BGSConstructibleObject&);}
 class RequiredItemFinder {public:const TESForm*search;TESForm*&found;};template<class T>class BSTArrayConstIterator {const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T*p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T*end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A=BSTArrayHeapAllocator>class BSTArray:public A,public BSTArrayBase {public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T*end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}};
 class TESDataHandler {public:
- const BSTArray<TESForm*>& Forms(ENUM_FORM_ID type)const{return reinterpret_cast<const BSTArray<TESForm*>*>(reinterpret_cast<const char*>(this)+104)[type];}
+ const BSTArray<TESForm*>& Forms(ENUM_FORM_ID type)const{return reinterpret_cast<const BSTArray<TESForm*>*>(this+104)[type];}
  template<class F>void ForEachFormOfType(ENUM_FORM_ID,const F&);
 };
 // src: PC_PDB_2019 0x1409da460

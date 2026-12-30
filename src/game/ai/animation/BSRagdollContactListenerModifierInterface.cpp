@@ -1610,7 +1610,7 @@ bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Obje
             value5 = apArg1->m8->m10->m68;
             value6 = hoist0;
             cur = (Object5*)value6;
-            value4 = ((uint8_t*)apArg1->m8->m10) - ((uint8_t*)hoist0);
+            value4 = ((uint8_t*)apArg1->m8->m10) - (hoist0);
             cur2 = value5;
             do
             {

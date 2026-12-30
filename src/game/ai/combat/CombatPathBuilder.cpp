@@ -5638,7 +5638,7 @@ unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e
     {
         goto rest;
     }
-    if (apArg1->pNavMesh != (void*)apArg2->m0)
+    if (apArg1->pNavMesh != apArg2->m0)
     {
         goto rest;
     }
@@ -8606,7 +8606,7 @@ void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_SetAllocSize(HeapArray
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&static_cast<BSTArrayBase&>(*array), allocator, capacity, count, 0x28);
+    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, count, 0x28);
 }
 }   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_SetAllocSize
 

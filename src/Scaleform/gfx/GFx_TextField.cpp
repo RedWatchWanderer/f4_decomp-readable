@@ -4830,7 +4830,7 @@ public:
 inline TextField* TextField::TextDocumentListener::GetTextField() const
 {
     return (TextField*)(((UByte*)this) -
-        ((UByte*)&(((TextField*)this)->TextDocListener) - (UByte*)((TextField*)this)));
+        ((UByte*)&(((TextField*)this)->TextDocListener) - (UByte*)(this)));
 }
 
 void TextField::TextDocumentListener::Editor_OnChanged(Render::Text::EditorKitBase& editor)
@@ -7141,7 +7141,7 @@ int TextField::GetStyleSheet() const
     if (this->m6d != 0)
     {
         Object2* sub = (Object2*)((uint8_t*)this + ((unsigned __int64)(unsigned int)this->m6d) * 4);
-        Object3* result = (Object3*)sub->vf4();
+        Object3* result = sub->vf4();
         return result->vf22();
     }
     return 0;

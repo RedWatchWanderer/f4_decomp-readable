@@ -270,8 +270,8 @@ void Scaleform_Lock_ctor(__int64, int);
 __int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 heap)
 {
     Object* self = (Object*)selfAddr;
-    (&self->vtable)[0] = (void*)Scaleform_RefCountImplCore_vftable;
-    void* derivedVtable = (void*)Scaleform_Render_MeshKeyManager_vftable;
+    (&self->vtable)[0] = Scaleform_RefCountImplCore_vftable;
+    void* derivedVtable = Scaleform_Render_MeshKeyManager_vftable;
     (&self->vtable)[0] = derivedVtable;
     (&self->refCount)[0] = 1;
     __int64 lockAddr = (__int64)(selfAddr + (__int64)16);

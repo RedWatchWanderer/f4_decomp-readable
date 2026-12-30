@@ -4575,7 +4575,7 @@ void ContextMenu::customItemsGet(Object3* apArg2)
         result = (Object4*)(Scaleform_GFx_AS3_VM_MakeArray(first80, &tmp));
     }
     void* value10 = result->m0;
-    if ((void*)result->m0 != (void*)apArg2->m0)
+    if (result->m0 != apArg2->m0)
     {
         void* value9 = result->m0;
         if (apArg2->m0 != 0)

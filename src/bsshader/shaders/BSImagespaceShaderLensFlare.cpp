@@ -992,7 +992,7 @@ void* BSLensFlareSpriteRenderData::GetLoadedTexture()
         if ((hoist0 & 0xefffffff) == 0)
         {
             NiTexture* hoist1 = hTexture->m20;
-            if ((void*)spLoadedTexture != (void*)hoist1)
+            if (spLoadedTexture != (void*)hoist1)
             {
                 void* value4 = hoist1;
                 __declspec(align(16)) Object4* value5 = spLoadedTexture;

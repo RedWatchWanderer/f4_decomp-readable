@@ -84,7 +84,7 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* self)
     void* found = NiObjectNET_GetController(obj, &BSDoorHavokController_ms_RTTI);
     if (found != nullptr) {
         *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(found) + 0x10) |= 8;
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(found) + 0x48) = 1;
+        *(reinterpret_cast<uint8_t*>(found) + 0x48) = 1;
         return;
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -94,7 +94,7 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* self)
     void* nb;
     if (mem != nullptr) {
         NiTimeController_ctor(mem);
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(mem) + 0x48) = 0;
+        *(reinterpret_cast<uint8_t*>(mem) + 0x48) = 0;
         *reinterpret_cast<void**>(mem) = &BSDoorHavokController_vftable;
         nb = mem;
     } else {
@@ -103,7 +103,7 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* self)
     void** nvtbl = *reinterpret_cast<void***>(nb);
     reinterpret_cast<void(*)(void*, void*)>(nvtbl[0x2b])(nb, obj);
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(nb) + 0x10) |= 8;
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(nb) + 0x48) = 1;
+    *(reinterpret_cast<uint8_t*>(nb) + 0x48) = 1;
 }
 }   // namespace ns_BSDoorHavokController_AttachController
 

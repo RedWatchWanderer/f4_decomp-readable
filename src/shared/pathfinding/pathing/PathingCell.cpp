@@ -299,7 +299,7 @@ extern "C" void* PathingCell_GetInteriorCell(const PathingCell* self)
     void* result = nullptr;
     if (self->Info_WorldSpaceID == 0) {
         void* obj = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, self->Info_iCellKey);
-        if (obj != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x1A) == 0x3F) {
+        if (obj != nullptr && *(reinterpret_cast<uint8_t*>(obj) + 0x1A) == 0x3F) {
             result = obj;
         }
     }

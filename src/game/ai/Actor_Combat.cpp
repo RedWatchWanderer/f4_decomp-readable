@@ -3334,7 +3334,7 @@ bool Actor::IsPowerAttacking()
         if (pCurrentProcess != 0)
         {
             auto t1 = pCurrentProcess;
-            Object2* result = (Object2*)AIProcess_GetAttackData(t1);
+            Object2* result = AIProcess_GetAttackData(t1);
             value2 = result;
         }
         else
@@ -4449,7 +4449,7 @@ float Actor_CalculateDamagePerSecond(Actor*, unsigned int);
 void Actor::CalculateCachedDPS()
 {
 	float calculateDamagePerSecond = Actor_CalculateDamagePerSecond(this, 0);
-	AIProcess* p3002 = (AIProcess*)pCurrentProcess;
+	AIProcess* p3002 = pCurrentProcess;
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
@@ -5019,7 +5019,7 @@ void Actor::DoCombatSpellApply(MagicItem& spell, TESObjectREFR* target)
     p.LoadCast = 0;
     if (isDisease && target) {
         if (target == TESObjectREFR_pPlayerRefr) {
-            p.pSuccessCallback = (void*)CombatSpellApplySuccessCallback;
+            p.pSuccessCallback = CombatSpellApplySuccessCallback;
         }
     }
     TESObjectREFR_QuickRelease_MagicUtilities(this, p);
@@ -8938,11 +8938,11 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(Obje
     void* value2 = 0;
     if (apArg1->m10 != 0)
     {
-        value2 = *(void**)((uint8_t*)apArg1 + 0x0);
+        value2 = *(void**)(apArg1 + 0x0);
         value = (uint8_t*)value2 + (((unsigned __int64)(unsigned int)apArg1->m10) << 4);
     }
     int result = 1;
-    if ((void*)value2 != (void*)value)
+    if (value2 != value)
     {
         Object2* cur = (Object2*)value2;
         do
@@ -8969,7 +8969,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(Obje
                 break;
             }
             cur = (Object2*)((uint8_t*)cur + 0x10);
-        } while (((void*)(cur)) != (void*)value);
+        } while (((void*)(cur)) != value);
     }
     return result;
 }
@@ -9794,9 +9794,9 @@ uint32_t Actor_ForEachAttackState_lambda_f8e9fa3a(uint8_t* self, uint64_t arFunc
     uint64_t t0;
     uint32_t result;
     t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
-    *(uint64_t*)((uint8_t*)l28) = (uint64_t)(uint8_t*)&h8;
+    *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h8;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = arFunctor;
-    h10 = (uint64_t)((uint8_t*)l28);
+    h10 = (uint64_t)(l28);
     h8 = (uint8_t)0x0;
     result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_be16747a(t0, (uint8_t)0x2b, (uint8_t*)&h10);
     if (result == 1 && h8 == 0 && (*(uint32_t*)(self + 0x130) & 0xe000000) != 0) {

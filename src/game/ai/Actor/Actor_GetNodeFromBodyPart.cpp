@@ -51,9 +51,9 @@ extern uint8_t * BGSBodyPartData_pPlayerBodyPartData;
         return (::NiNode *)((uint8_t *)0x0);
     }
     this_02 = ((uint8_t *)(((::BGSBodyPartData *)(this_01))->GetBodyPart((::BGSBodyPartDefs::LIMB_ENUM)(a1))));
-    if ((this_02 != (uint8_t *)0x0) && (v1 = ((char *)(((::BSFixedString *)((uint8_t *)this_02))->QString())), v1 != (char *)0x0)) {
-        v2 = ((uint8_t *)(((::TESObjectREFR *)((uint8_t *)self))->TESObjectREFR::Get3D()));
-        v2 = ((uint8_t *)(::BSUtilities::GetObjectByName((::NiAVObject *)(v2), *(::BSFixedString const *)((uint8_t *)this_02), true, true)));
+    if ((this_02 != (uint8_t *)0x0) && (v1 = ((char *)(((::BSFixedString *)(this_02))->QString())), v1 != (char *)0x0)) {
+        v2 = ((uint8_t *)(((::TESObjectREFR *)(self))->TESObjectREFR::Get3D()));
+        v2 = ((uint8_t *)(::BSUtilities::GetObjectByName((::NiAVObject *)(v2), *(::BSFixedString const *)(this_02), true, true)));
         if (v2 != (uint8_t *)0x0) {
 
             v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v2 + 0x20)))(v2);

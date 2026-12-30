@@ -498,7 +498,7 @@ void PlayerCharacter::UpdateHomingTargetActor() {
   } else
     homing = false;
   NiPointer<Actor> spautoAimActor;
-  ActorManager::GetSmartPointer(static_cast<const ActorHandle &>(hAutoAimActor),
+  ActorManager::GetSmartPointer(hAutoAimActor,
                                 spautoAimActor);
   if (homing && !BSTSingletonSDMBase_pinstanceS_VATS->mode) {
 

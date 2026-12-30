@@ -642,14 +642,14 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* a1)
     t0 = real_7f7fffff;
     t1 = *(uint64_t*)(self + 0x20);
     t2 = *(uint64_t*)(self + 0x18);
-    ((uint64_t*)((uint8_t*)l18))[0] = (uint64_t)0;
+    ((uint64_t*)(l18))[0] = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l18 + 0x8) = 0;
     EffectItem_GetDescription(a1, ((uint8_t*)l18), (uint8_t*)t2, (uint8_t*)t1, t0, t0);
     if (((uint16_t)*(uint16_t*)((uint8_t*)l18 + 0x8) == (uint16_t)0xffff)) {
-        v0 = ((uint64_t)(uint32_t)*(uint16_t*)((uint8_t*)l18 + 0x8) | 0xffffffffffffffffull);
+        v0 = ((uint64_t)(uint32_t)*(uint16_t*)(l18 + 0x8) | 0xffffffffffffffffull);
         do {
             v0 = (v0 + (uint64_t)1);
-        } while ((*(uint8_t*)(((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l18) + v0)) != (uint8_t)0x0));
+        } while ((*(uint8_t*)(((uint8_t*)(uint8_t*)*(uint64_t*)(l18) + v0)) != (uint8_t)0x0));
         v1 = v0;
     } else {
         v1 = (uint64_t)(uint32_t)(uint16_t)*(uint16_t*)((uint8_t*)l18 + 0x8);
@@ -662,7 +662,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* a1)
         } else {
             v2 = (uint8_t*)v1;
         }
-        t5 = *(uint64_t*)((uint8_t*)l18);
+        t5 = *(uint64_t*)(l18);
         t6 = *(uint64_t*)(self + 0x10);
         assign2 = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t6, (uint8_t*)((t5 != (uint64_t)0) ? t5 : (uint64_t)str_empty));
         *(uint8_t*)(self + 0x28) = (uint8_t)0x1;
@@ -670,7 +670,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* a1)
     } else {
         v3 = 0;
     }
-    t8 = *(uint64_t*)((uint8_t*)l18);
+    t8 = *(uint64_t*)(l18);
     if ((t8 != (uint64_t)0)) {
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);

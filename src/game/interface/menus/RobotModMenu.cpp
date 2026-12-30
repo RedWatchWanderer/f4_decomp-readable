@@ -1192,13 +1192,13 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
         void* result3 = tmp2->vf140();
         if (result3 != 0)
         {
-            Object3* result4 = (Object3*)value3->vf140();
+            Object3* result4 = value3->vf140();
             if ((((uint8_t)(result4->m108 >> 37) & 1)) != 0)
             {
                 WorkbenchMenuBase_UpdateMenu(apThis);
                 if (apThis->bBotInitialized == 0)
                 {
-                    Object3* result6 = (Object3*)value3->vf140();
+                    Object3* result6 = value3->vf140();
                     result6->m118 = 0x3f800000;
                 }
             }
@@ -1723,29 +1723,29 @@ int RobotModMenu_lambda_8feaaf77_operator_call(__int64 obj, __int64 obj2)
     __int64 ptr4;
     __int64 ptr5;
     ptr = *(__int64*)obj2;
-    ptr2 = *(__int64*)((char*)obj2 + 8);
+    ptr2 = *(__int64*)(obj2 + 8);
     value = 0;
     again:
     if (ptr2 != 0) {
-        modRank = ExtraDataList_GetModRank(*(__int64*)((char*)ptr2 + 0x18));
-        ptr2 = *(__int64*)((char*)ptr2 + 0x10);
+        modRank = ExtraDataList_GetModRank(*(__int64*)(ptr2 + 0x18));
+        ptr2 = *(__int64*)(ptr2 + 0x10);
         value = modRank;
         if (modRank == 0) goto again;
     }
-    if (*(unsigned char*)((char*)ptr + 0x1a) == 35) {
-        if (((unsigned char)((unsigned int)*(int*)((char*)ptr + 0x10) >> 7) & 1) != 0) {
+    if (*(unsigned char*)(ptr + 0x1a) == 35) {
+        if (((unsigned char)((unsigned int)*(int*)(ptr + 0x10) >> 7) & 1) != 0) {
             ptr3 = *(__int64*)obj;
-            ptr4 = (__int64)(unsigned int)*(int*)((char*)ptr3 + 0x2e8) * 56 + *(__int64*)((char*)ptr3 + 0x2d0);
+            ptr4 = (__int64)(unsigned int)*(int*)(ptr3 + 0x2e8) * 56 + *(__int64*)(ptr3 + 0x2d0);
             if (*(__int64*)ptr4 == TESObjectMISC_GetDefaultMod(ptr)) {
                 ptr5 = *(__int64*)obj;
-                if (*(unsigned char*)((char*)((__int64)(unsigned int)*(int*)((char*)ptr5 + 0x2e8) * 56) + *(__int64*)((char*)ptr5 + 0x2d0) + 48) == value) {
+                if (*(unsigned char*)((char*)((__int64)(unsigned int)*(int*)(ptr5 + 0x2e8) * 56) + *(__int64*)(ptr5 + 0x2d0) + 48) == value) {
                     WorkbenchMenuBase_RemoveItemFromWorkshopContainers(ptr5, ptr, 1);
-                    *(unsigned char*)*(__int64*)((char*)obj + 8) = 1;
+                    *(unsigned char*)*(__int64*)(obj + 8) = 1;
                 }
             }
         }
     }
-    return (unsigned int)(unsigned char)(*(unsigned char*)*(__int64*)((char*)obj + 8) == 0);
+    return (unsigned int)(unsigned char)(*(unsigned char*)*(__int64*)(obj + 8) == 0);
 }
 
 // @f4 0x140baf060
@@ -2352,11 +2352,11 @@ int RobotModFunctor::operator()(BGSKeyword* apObj)
     Scaleform::GFx::Value arg(apObj->GetDisplayName());
     tmpObj.pInterface->SetMember(tmpObj.pObject, "text", arg, (tmpObj.Flags & 0x8f) == 0xa);
     if (((uint8_t)(arg.Flags >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)arg.pInterface)->ObjectRelease(&arg, arg.pObject);
+        (arg.pInterface)->ObjectRelease(&arg, arg.pObject);
 
     pArray->pInterface->PushBack(pArray->pObject, tmpObj);
     if (((uint8_t)(tmpObj.Flags >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)tmpObj.pInterface)->ObjectRelease(&tmpObj, tmpObj.pObject);
+        (tmpObj.pInterface)->ObjectRelease(&tmpObj, tmpObj.pObject);
 
     }
     return 1;
@@ -7207,7 +7207,7 @@ uint32_t BSTTupleUintFloatArrayScrap::Add(BSTTupleUintFloat&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintFloat));
-    new (&static_cast<BSTTupleUintFloat*>(data)[index]) BSTTupleUintFloat(static_cast<BSTTupleUintFloat&&>(item));
+    new (&static_cast<BSTTupleUintFloat*>(data)[index]) BSTTupleUintFloat(item);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add
@@ -7239,7 +7239,7 @@ uint32_t TESObjectARMO_ArmorAddonArray::BSTArray_BSTTuple_NiAVObject_BGSKeyword_
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
-    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(static_cast<TESObjectARMO_ArmorAddon&&>(item));
+    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(item);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Add_RobotModMenu

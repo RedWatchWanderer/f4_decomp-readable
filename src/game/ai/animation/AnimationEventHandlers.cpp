@@ -23226,7 +23226,7 @@ extern void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, vo
 
 // Installs the vtable, runs the base initializer and registers the instance.
 void* AutoRegisterFactory_ctor_ChairEnterHandler(void* self, void* key) {
-    *(void**)self = (void*)AutoRegisterFactory_vftable_ChairEnterHandler;
+    *(void**)self = AutoRegisterFactory_vftable_ChairEnterHandler;
     void* owner = self;
     void* base = BSTSingletonImplicit_QInstance_IHandlerFunctor(self);
     BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((char*)base + 8, key, &owner);

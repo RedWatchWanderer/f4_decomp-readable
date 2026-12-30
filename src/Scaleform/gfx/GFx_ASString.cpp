@@ -1063,7 +1063,7 @@ int memcmp_2(void*, void*, int);
 
 bool Scaleform_GFx_ASString_operator_lt(Object* apArg1, Object2* apArg2)
 {
-    if ((void*)apArg1->m0 == (void*)apArg2->m0)
+    if (apArg1->m0 == (void*)apArg2->m0)
     {
         return false;
     }

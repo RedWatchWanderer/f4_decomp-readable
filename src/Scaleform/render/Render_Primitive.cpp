@@ -1369,16 +1369,16 @@ __int64 Scaleform_Render_MeshBase_ctor(__int64 self, __int64 prenderer, __int64 
     unsigned int v7;
     float ratio;
     zero = 0;
-    ((PrimitiveHead*)self)->vptr = (void*)Scaleform_RefCountImplCore_vftable;
+    ((PrimitiveHead*)self)->vptr = Scaleform_RefCountImplCore_vftable;
     ((PrimitiveHead*)self)->refCount = 1;
     *(__int64*)((char*)(self) + 0x28) = zero;
     *(__int64*)((char*)(self) + 0x30) = zero;
     *(__int64*)((char*)(self) + 0x38) = zero;
     *(__int64*)((char*)(self) + 0x40) = zero;
     *(int*)((char*)(self) + 0x48) = (int)zero;
-    ((PrimitiveHead*)self)->vptr = (void*)Scaleform_Render_MeshBase_vftable_RefCountBase;
+    ((PrimitiveHead*)self)->vptr = Scaleform_Render_MeshBase_vftable_RefCountBase;
     (&*(void**)((char*)(self) + 0x50))[0] = (void*)prenderer;
-    (&*(void**)((char*)(self) + 0x10))[0] = (void*)Scaleform_Render_MeshBase_vftable_MeshStagingNode;
+    (&*(void**)((char*)(self) + 0x10))[0] = Scaleform_Render_MeshBase_vftable_MeshStagingNode;
     if (provider != 0) {
         ((void (*)(__int64))(*(void***)provider)[1])(provider);
     }
@@ -1496,11 +1496,11 @@ __int64 Scaleform_Render_Primitive_ctor(__int64 self, __int64 phal, __int64 pfil
     __int64 v1011;
     __int64 v1012;
     v1001 = (__int64)((__int64)Scaleform_RefCountImplCore_vftable);
-    ((PrimitiveHead*)self)->vptr = (void*)Scaleform_RefCountImplCore_vftable;
+    ((PrimitiveHead*)self)->vptr = Scaleform_RefCountImplCore_vftable;
     *(__int64*)((char*)((__int64)(self)) + 24) = (__int64)((__int64)(phal));
     v1002 = (__int64)((__int64)Scaleform_Render_Primitive_vftable_RefCountBase);
     ((PrimitiveHead*)self)->refCount = 1;
-    ((PrimitiveHead*)self)->vptr = (void*)Scaleform_Render_Primitive_vftable_RefCountBase;
+    ((PrimitiveHead*)self)->vptr = Scaleform_Render_Primitive_vftable_RefCountBase;
     v1003 = (__int64)((__int64)Scaleform_Render_Primitive_vftable_RenderQueueItem);
     *(__int64*)((char*)((__int64)(self)) + 16) = (__int64)(v1003);
     if ((__int64)(pfill) != (__int64)0) {
@@ -2625,13 +2625,13 @@ unsigned char Scaleform_Render_operator_eq_GradientImage(Object* apThis, Arg1* a
 	v2 = (Type1_0*)r0;
 	if ((unsigned char)r0)
 	{
-	Type1_0* v0 = (Type1_0*)apArg1->p0;
+	Type1_0* v0 = apArg1->p0;
 	float f402 = apThis->f40;
 	if (!v0->u28 || f402 == apArg1->f8)
 	{
 	return 1;
 	}
-	v2 = (Type1_0*)v0;
+	v2 = v0;
 	}
 	return 0;
 }
@@ -4857,7 +4857,7 @@ struct SmallArray
 
 void* Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_MeshCacheItem_Render_Primitive(SmallArray* array)
 {
-    return array->count > 2 ? array->heap : (void*)array->inlineData;
+    return array->count > 2 ? array->heap : array->inlineData;
 }
 
 // @f4 0x14232cf00
@@ -5169,7 +5169,7 @@ extern "C" uint64_t Scaleform_Render_PrimitiveFillData_GetHashValue(PrimitiveFil
     uint32_t a = self->unk08;
     uint32_t b = self->unk09;
     uint64_t* p20 = self->unk20;
-    uint32_t v20 = *(uint32_t*)p20;
+    uint32_t v20 = *p20;
     uint64_t v10 = self->unk10;
     uint32_t v04 = self->unk04;
     uint64_t v = (uint64_t)((a ^ (b << 2)) << 2);

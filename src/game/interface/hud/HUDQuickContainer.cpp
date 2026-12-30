@@ -3712,7 +3712,7 @@ void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems(__int64 o
             BSTArrayBase_dtor(cursor2 + 16);
             BSTArrayHeapAllocator_dtor(cursor2);
             if (((unsigned char)((unsigned int)*(int*)(cursor2 - 0x18) >> 6) & 1) != 0) {
-                Scaleform_GFx_Value_ObjectInterface_ObjectRelease(*(__int64*)cursor, cursor, *(__int64*)((char*)cursor2 - 0x10));
+                Scaleform_GFx_Value_ObjectInterface_ObjectRelease(*(__int64*)cursor, cursor, *(__int64*)(cursor2 - 0x10));
                 *(__int64*)cursor = 0;
             }
             *(int*)(cursor2 - 0x18) = (unsigned int)(__int64)(unsigned int)0;

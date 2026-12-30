@@ -157,7 +157,7 @@ hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* source)
     if (length > 0x80)
     {
         int requested = length;
-        dest->m_string_m_data = (char*)(*reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc))->unk18(reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc), &requested);
+        dest->m_string_m_data = (char*)(*reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc))->unk18(&hkContainerTempAllocator_s_alloc, &requested);
         dest->m_string_m_capacityAndFlags = requested;
     }
 
@@ -238,7 +238,7 @@ Object* hkStringBuf_operator_assign_char(Object* object, void* argument)
     {
         uint32_t index = hkString_strLen(argument);
         hkStringBuf_setLength((String*)object, index);
-        hkString_memCpy((char*)object->buffer, (const void*)argument, index);
+        hkString_memCpy((char*)object->buffer, argument, index);
     }
     else
     {

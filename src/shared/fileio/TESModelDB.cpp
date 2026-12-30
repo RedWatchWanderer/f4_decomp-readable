@@ -978,7 +978,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         {
             value13 = 0;
         }
-        if ((void*)arNode->m0 != (void*)value13)
+        if (arNode->m0 != (void*)value13)
         {
             value15 = arNode->m0;
             if (value13 != 0)

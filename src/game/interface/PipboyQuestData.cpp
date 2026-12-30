@@ -189,7 +189,7 @@ extern "C" void PipboyQuestData_DoClearSink(void* self)
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void* first = (p != nullptr) ? p + 0x98 : nullptr;
     PlayerCharacterQuestEvent_UnregisterSink(first);
-    void* second = (p != nullptr) ? p + 0xA0 : (uint8_t*)nullptr;
+    void* second = (p != nullptr) ? p + 0xA0 : nullptr;
     TESQuestEvent_UnregisterSink(second);
 }
 

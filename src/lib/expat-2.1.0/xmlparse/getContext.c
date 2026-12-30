@@ -537,8 +537,7 @@ poolGrow(STRING_POOL *pool)
   }
   if (pool->blocks && pool->start == pool->blocks->s) {
     int blockSize = (int)(pool->end - pool->start)*2;
-    BLOCK *temp = (BLOCK *)
-      pool->mem->realloc_fcn(pool->blocks,
+    BLOCK *temp = pool->mem->realloc_fcn(pool->blocks,
                              ((size_t)( (ptrdiff_t)&(((BLOCK *)0)->s) )
                               + blockSize * sizeof(XML_Char)));
     if (temp == NULL)
@@ -556,7 +555,7 @@ poolGrow(STRING_POOL *pool)
       blockSize = 1024;
     else
       blockSize *= 2;
-    tem = (BLOCK *)pool->mem->malloc_fcn((size_t)( (ptrdiff_t)&(((BLOCK *)0)->s) )
+    tem = pool->mem->malloc_fcn((size_t)( (ptrdiff_t)&(((BLOCK *)0)->s) )
                                         + blockSize * sizeof(XML_Char));
     if (!tem)
       return ((XML_Bool) 0);
@@ -598,7 +597,7 @@ getContext_2(XML_Parser parser)
     int i;
     int len;
     const XML_Char *s;
-    PREFIX *prefix = (PREFIX *)hashTableIterNext(&iter);
+    PREFIX *prefix = hashTableIterNext(&iter);
     if (!prefix)
       break;
     if (!prefix->binding)
@@ -621,7 +620,7 @@ getContext_2(XML_Parser parser)
   hashTableIterInit(&iter, &(dtd->generalEntities));
   for (;;) {
     const XML_Char *s;
-    ENTITY *e = (ENTITY *)hashTableIterNext(&iter);
+    ENTITY *e = hashTableIterNext(&iter);
     if (!e)
       break;
     if (!e->open)

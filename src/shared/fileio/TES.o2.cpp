@@ -1487,7 +1487,7 @@ struct AtomicFlags {
     uint32_t Exchange(uint32_t newValue)
     {
         AtomicValue exchange(newValue);
-        return _InterlockedExchange(reinterpret_cast<long*>(&value), exchange.value);
+        return _InterlockedExchange(&value, exchange.value);
     }
 };
 

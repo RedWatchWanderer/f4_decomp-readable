@@ -92,7 +92,7 @@ void* BSAnimationGraphManager_ctor(BSAnimationGraphManager* apArg1)
 {
     int zero = 0;
     apArg1->m8 = zero;
-    apArg1->m0 = (void*)BSAnimationGraphManager_vftable;
+    apArg1->m0 = BSAnimationGraphManager_vftable;
     BSTArrayHeapAllocator_ctor((uint8_t*)apArg1 + 0x10);
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x20);
     BSTArrayHeapAllocator_ctor((uint8_t*)apArg1 + 0x28);
@@ -153,7 +153,7 @@ struct BSAnimationGraphManager {
 BSAnimationGraphManager* BSAnimationGraphManager_ctor_BSTObjectArena(BSAnimationGraphManager* p, void* aspAnimGraphA, int aiVariableCacheSize)
 {
     p->refCount = 0;
-    (&p->vtbl)[0] = (void*)BSAnimationGraphManager_vftable;
+    (&p->vtbl)[0] = BSAnimationGraphManager_vftable;
     BSTArrayHeapAllocator_ctor((uint8_t*)p + 0x10);
     BSTArrayBase_ctor((uint8_t*)p + 0x20);
     BSTArrayHeapAllocator_ctor((uint8_t*)p + 0x28);
@@ -174,13 +174,13 @@ BSAnimationGraphManager* BSAnimationGraphManager_ctor_BSTObjectArena(BSAnimation
     *(uint64_t*)((uint8_t*)p + 0xd8) = 0;
     BSTObjectArena_CopyTo_BSTSmartPointer(aspAnimGraphA, (uint8_t*)p + 0x40);
     void** slot = (void**)((uint8_t*)p + 0x48);
-    void* arr = (void*)slot;
+    void* arr = slot;
     if ((p->spGraphAFlag & 0x80000000) == 0)
         arr = *slot;
     uint32_t idx = p->uiActiveGraph;
     void* graph = *(void**)((uint8_t*)arr + (uint64_t)idx * 8);
     BSTEventSource_BSAnimationGraphEvent_RegisterSink((uint8_t*)graph + 0x68, p);
-    void* elem = (void*)slot;
+    void* elem = slot;
     if ((p->spGraphAFlag & 0x80000000) == 0)
         elem = *slot;
     BSAnimationGraphVariableCache_SetAnimationGraph((uint8_t*)p + 0x88, (uint8_t*)elem + (uint64_t)p->uiActiveGraph * 8);

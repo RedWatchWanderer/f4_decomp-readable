@@ -698,7 +698,7 @@ extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
     void** vtable = *reinterpret_cast<void***>(self);
     void* result = reinterpret_cast<void* (*)(void*)>(vtable[0x1E])(self);
     if (result != nullptr) {
-        uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x1A);
+        uint8_t value = *(reinterpret_cast<uint8_t*>(result) + 0x1A);
         if (value == 0x2B || value == 0x1D) {
             ExamineMenu_SetInspectModeState(self, 1);
         }
@@ -1418,7 +1418,7 @@ public:
     enum { kArmor = 0x1d };
 
     uint8_t GetFormType() const {
-        return *reinterpret_cast<const uint8_t*>(reinterpret_cast<const char*>(this) + 0x1a);
+        return *(reinterpret_cast<const char*>(this) + 0x1a);
     }
 };
 class TESBoundObject : public TESForm {};
@@ -1453,7 +1453,7 @@ extern "C" BGSKeyword* PowerArmor_GetArmorKeyword();
 
 class ExamineMenu {
     bool IsInspectMode() const {
-        return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x5ed);
+        return *(reinterpret_cast<const char*>(this) + 0x5ed);
     }
 
 protected:
@@ -3035,11 +3035,11 @@ int ExamineKeywordFunctor::operator()(BGSKeyword* apObj)
     Scaleform::GFx::Value arg(apObj->GetDisplayName());
     tmpObj.pInterface->SetMember(tmpObj.pObject, "text", arg, (tmpObj.Flags & 0x8f) == 0xa);
     if (((uint8_t)(arg.Flags >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)arg.pInterface)->ObjectRelease(&arg, arg.pObject);
+        (arg.pInterface)->ObjectRelease(&arg, arg.pObject);
 
     pArray->pInterface->PushBack(pArray->pObject, tmpObj);
     if (((uint8_t)(tmpObj.Flags >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)tmpObj.pInterface)->ObjectRelease(&tmpObj, tmpObj.pObject);
+        (tmpObj.pInterface)->ObjectRelease(&tmpObj, tmpObj.pObject);
 
     }
     return 1;
@@ -13846,7 +13846,7 @@ uint32_t BSTTupleTESFormUintArray::Add(BSTTupleTESFormUint&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleTESFormUint));
-    new (&static_cast<BSTTupleTESFormUint*>(data)[index]) BSTTupleTESFormUint(static_cast<BSTTupleTESFormUint&&>(item));
+    new (&static_cast<BSTTupleTESFormUint*>(data)[index]) BSTTupleTESFormUint(item);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_Add
@@ -14321,7 +14321,7 @@ void Unknown::BSTEventSource_ShowingFeaturedItemVaultBoyEvent_Notify(const Unkno
 void ExitCallback_OnAccept(char* self)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    *reinterpret_cast<uint8_t*>((v1 + 0x2F1)) = 0x1;
+    *((v1 + 0x2F1)) = 0x1;
 }
 
 // @f4 0x140b30ef0
@@ -14739,17 +14739,17 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2
 {
     if (apArg2->eHandled != 2 && apArg2->eEventType == 0)
     {
-        Object2* result = (Object2*)apArg2->QUserEvent();
+        Object2* result = apArg2->QUserEvent();
         if ((UserEvents_QLTrigger_local_static_guard & 1) == 0)
         {
             UserEvents_QLTrigger_local_static_guard = UserEvents_QLTrigger_local_static_guard | 1;
             BSFixedString_ctor_char(&UserEvents_QLTrigger_LTriggerStr, "LTrigger");
             atexit_atonexit(atexit_UserEvents_QLTrigger_LTriggerStr);
         }
-        if ((void*)result->m0 != (void*)UserEvents_QLTrigger_LTriggerStr)
+        if (result->m0 != UserEvents_QLTrigger_LTriggerStr)
         {
-            Object3* result4 = (Object3*)UserEvents_QRTrigger();
-            if (result->m0 != (void*)result4->m0)
+            Object3* result4 = UserEvents_QRTrigger();
+            if (result->m0 != result4->m0)
             {
                 return false;
             }

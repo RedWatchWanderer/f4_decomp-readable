@@ -646,7 +646,7 @@ void VatsEffectControl_ClearTargets(void)
             do {
                 ptr2 = *(__int64*)cursor2;
                 if (ptr2 != 0) {
-                    if (_InterlockedDecrement((long*)((char*)ptr2 + 8)) == 0) {
+                    if (_InterlockedDecrement((long*)(ptr2 + 8)) == 0) {
                         ((VObject*)ptr2)->Unk_01();
                     }
                 }

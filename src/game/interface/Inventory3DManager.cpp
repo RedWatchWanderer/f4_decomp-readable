@@ -3317,7 +3317,7 @@ extern "C" int Inventory3DManager_lambda_130e467d_operator_call(void* self, Cls*
         } else {
             cl = 1;
         }
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x4d) = cl;
+        *(reinterpret_cast<uint8_t*>(result) + 0x4d) = cl;
     }
     return 1;
 }
@@ -6323,7 +6323,7 @@ extern "C" void** BSTSmartPointer_ctor_Inventory3DManager(void** self, void* obj
     *self = obj;
     if (obj != nullptr) {
         if (TESForm_IsCreated(obj)) {
-            if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x1A) == 0x30) {
+            if (*(reinterpret_cast<uint8_t*>(obj) + 0x1A) == 0x30) {
                 BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, obj);
             }
         }
@@ -8623,7 +8623,7 @@ unsigned int BSTInterpolator_QFinished(UnkObject* self) {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Inventory3DManager_QInputEnabled(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0xE8));
+    uint8_t value1 = *((self + 0xE8));
     bool value2 = value1 == 0;
     return value2;
 }
@@ -8658,19 +8658,19 @@ namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles {
     struct NewInventoryMenuItemLoadTask { char m_pad[1];
     NewInventoryMenuItemLoadTask* QModelHandles();
 };
-NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::QModelHandles() { return (NewInventoryMenuItemLoadTask*)((char*)this + 0x88); }
+NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::QModelHandles() { return (NewInventoryMenuItemLoadTask*)(this + 0x88); }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles
 
 // @f4 0x141295860
 namespace ns_BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB {
 struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB(Obj* self) { return (Obj*)((char*)self + 0x88); }
+Obj* BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB(Obj* self) { return (Obj*)(self + 0x88); }
 }   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB
 
 // @f4 0x141295870
 namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager {
 struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager(Obj* self) { return (Obj*)((char*)self + 0x88); }
+Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager(Obj* self) { return (Obj*)(self + 0x88); }
 }   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager
 
 // @f4 0x141295880

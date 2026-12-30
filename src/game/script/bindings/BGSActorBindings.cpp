@@ -1113,7 +1113,7 @@ public:
 class Actor
 {
 public:
-    void* GetCurrentProcess() const { return *(void* const*)((const char*)this + 0x300); }
+    void* GetCurrentProcess() const { return *(void* const*)(this + 0x300); }
 };
 
 extern "C" BGSBodyPartData* Actor_GetBodyPartData(const Actor* apActor);

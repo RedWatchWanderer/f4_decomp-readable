@@ -278,7 +278,7 @@ bool Pathing_FindSafeStraightLinePathPoint_BSTSmartPointer(Pathing *self,
     {
       BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> requestPtr(&request);
       BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> solutionPtr(
-          static_cast<BSPathingSolution *>(&solution));
+          &solution);
       found = self->Pathfind(requestPtr, solutionPtr);
     }
     if (found) {
@@ -297,7 +297,7 @@ bool Pathing_FindSafeStraightLinePathPoint_BSTSmartPointer(Pathing *self,
       closePointRequest.fMinDistance = aspRequest.ptr->fMinDistance;
       closePointRequest.fMaxDistance = aspRequest.ptr->fMaxDistance;
       if (self->FindClosePointViaNavMesh(
-              static_cast<PathingRequestClosePoint *>(&closePointRequest), apRetPt))
+              &closePointRequest, apRetPt))
         return true;
     }
     return false;

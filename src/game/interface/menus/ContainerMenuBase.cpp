@@ -719,10 +719,10 @@ class InventoryUserUIInterface
 public:
 	const InventoryUserUIInterfaceEntry* EntryData() const
 	{
-		return *(const InventoryUserUIInterfaceEntry* const*)((const char*)this + 0x60);
+		return *(const InventoryUserUIInterfaceEntry* const*)(this + 0x60);
 	}
-	uint32_t EntryCount() const { return *(const uint32_t*)((const char*)this + 0x70); }
-	bool Suppressed() const { return *(const bool*)((const char*)this + 0x78); }
+	uint32_t EntryCount() const { return *(const uint32_t*)(this + 0x70); }
+	bool Suppressed() const { return *(const bool*)(this + 0x78); }
 
 	const InventoryUserUIInterfaceEntry& GetEntry(int aiIndex) const
 	{
@@ -2703,7 +2703,7 @@ void InventoryUserUIInterface::RemoveEntries(const RemovalFunctor& arRemovalFunc
             event.value = removedCount;
             BSTEventSource_InvInterfaceStateChangeEvent_Notify(this, &event);
 
-            uint32_t index = (uint32_t)(((char*)current - (char*)this->StackedEntriesA.data) >> 5);
+            uint32_t index = (uint32_t)(((char*)current - this->StackedEntriesA.data) >> 5);
             BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Remove(&this->StackedEntriesA, index, 1);
             if (this->StackedEntriesA.size == 0) {
                 current = nullptr;

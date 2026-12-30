@@ -5695,7 +5695,7 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
         result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &tmp);
         if (apArg1->m8 != 0)
         {
-            if ((void*)apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 == (void*)tmp)
             {
                 goto L_bc;
             }
@@ -6037,7 +6037,7 @@ Object* BSTCachedCalculation_lambda_b6076428_operator_call(Object* apArg1)
         result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
         if (apArg1->m8 != 0)
         {
-            if ((void*)apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 == (void*)tmp)
             {
                 goto L_b4;
             }
@@ -6223,7 +6223,7 @@ Object* BSTCachedCalculation_lambda_ba986178_operator_call(Object* apArg1)
         result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
         if (apArg1->m8 != 0)
         {
-            if ((void*)apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 == (void*)tmp)
             {
                 goto L_b4;
             }
@@ -6391,7 +6391,7 @@ Object* BSTCachedCalculation_lambda_bf069a7c_operator_call(Object* apArg1)
         result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value, &tmp);
         if (apArg1->m8 != 0)
         {
-            if ((void*)apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 == (void*)tmp)
             {
                 goto L_9b;
             }

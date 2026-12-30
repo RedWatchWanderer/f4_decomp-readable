@@ -2439,7 +2439,7 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 obj)
     __int64 ptr = ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x40))();
     __int64 value = ptr;
     if (ptr != 0) {
-        if (*(__int64*)((char*)ptr + 0x138) == 0) {
+        if (*(__int64*)(ptr + 0x138) == 0) {
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
             }
@@ -2457,15 +2457,15 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 obj)
     __int64 ptr2 = ((Callback2)*(__int64*)((char*)*(__int64*)obj + 0x20))(obj);
     __int64 ptr3 = ptr2;
     if (ptr2 != 0) {
-        if (*(int*)((char*)ptr2 + 0xbc) != 0) {
+        if (*(int*)(ptr2 + 0xbc) != 0) {
             index = 0;
-            if ((unsigned short)index < *(unsigned short*)((char*)ptr2 + 0x132)) {
+            if ((unsigned short)index < *(unsigned short*)(ptr2 + 0x132)) {
                 do {
-                    value4 = *(__int64*)((char*)*(__int64*)((char*)ptr3 + 0x128) + (__int64)index * 8);
+                    value4 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x128) + (__int64)index * 8);
                     if (value4 != 0) {
                         BSShaderUtil_PrepareObjectWithNoLightingRecurse(value4);
                     }
-                    value5 = *(unsigned short*)((char*)ptr3 + 0x132);
+                    value5 = *(unsigned short*)(ptr3 + 0x132);
                     ++index;
                 } while (index < value5);
             }

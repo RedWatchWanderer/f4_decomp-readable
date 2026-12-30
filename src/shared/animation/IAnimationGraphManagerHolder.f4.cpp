@@ -36,7 +36,7 @@ public:
 };
 inline void decref_14(uint8_t * v1, uint8_t * home_8)
 {
-    if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
+    if (_InterlockedDecrement((long *)&*v1) == 0) {
         ((void (*)(uint8_t *, uint64_t))((vfunc_t *)**(uint64_t **)home_8))(home_8,1);
     }
 }

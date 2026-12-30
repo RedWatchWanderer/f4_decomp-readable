@@ -678,7 +678,7 @@ inline bool NotifyAnimationGraph(IAnimationGraphManagerHolder *apHolder, const B
 
 inline int QInteractionState(Actor *apActor)
 {
-    ActorState *pState = static_cast<ActorState *>(apActor);
+    ActorState *pState = apActor;
     ActorState_vtbl *pVtable = *reinterpret_cast<ActorState_vtbl *const *>(pState);
     return pVtable->QInteractionState(pState);
 }
@@ -825,7 +825,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
 
                             BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(&actionInput);
                             if (BSFixedString_QLength(&actionInput.AnimEvent) != 0)
-                                NotifyAnimationGraph(&static_cast<IAnimationGraphManagerHolder &>(*apTarget),
+                                NotifyAnimationGraph(&(*apTarget),
                                                      actionInput.AnimEvent);
                         }
                     }

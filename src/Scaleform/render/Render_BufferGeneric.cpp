@@ -790,7 +790,7 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferMan
 {
     Object2* sub = (Object2*)&apArg1->m58;
     Object3* value11 = (Object3*)&apArg1->m68;
-    if ((void*)sub->m8 != (void*)sub)
+    if (sub->m8 != (void*)sub)
     {
         Object5* value2 = sub->m8;
         Object4* value3 = sub->m0;
@@ -803,7 +803,7 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferMan
     }
     Object7* sub3 = (Object7*)&apArg1->m78;
     Object8* sub4 = (Object8*)&apArg1->m88;
-    if ((void*)sub3->m8 != (void*)sub3)
+    if (sub3->m8 != (void*)sub3)
     {
         Object10* value8 = sub3->m8;
         Object9* value7 = sub3->m0;
@@ -814,7 +814,7 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferMan
         sub4->m8->m0 = value7;
         sub4->m8 = (Object11*)value8;
     }
-    if ((void*)value11->m8 != (void*)value11)
+    if ((void*)value11->m8 != value11)
     {
         Object6* value12 = value11->m8;
         Object12* value13 = value11->m0;
@@ -827,7 +827,7 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferMan
     }
     Object13* sub5 = (Object13*)&apArg1->m98;
     Object14* sub6 = (Object14*)((uint8_t*)apArg1 + 0xa8);
-    if ((void*)sub5->m8 != (void*)sub5)
+    if (sub5->m8 != (void*)sub5)
     {
         Object16* value16 = sub5->m8;
         Object15* value17 = sub5->m0;

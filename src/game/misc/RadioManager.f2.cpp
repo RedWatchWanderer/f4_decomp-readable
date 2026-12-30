@@ -576,7 +576,7 @@ void ReceiverData::UpdateStaticHandle(float afStaticLevel)
             if (pDescriptor)
             {
                 BGSSoundCategory* pCategory = this == pPipboyReceiver ? BGSAudio::QPipboyRadioSoundCategory() : BGSAudio::QWorldRadioSoundCategory();
-                BSAudioManager::QInstance().GetSoundHandle(hStatic, static_cast<const BSISoundDescriptor&>(*pDescriptor), 0.0f, 0x10, 0);
+                BSAudioManager::QInstance().GetSoundHandle(hStatic, (*pDescriptor), 0.0f, 0x10, 0);
                 if (this != pPipboyReceiver)
                     SetSoundPositionFromReceiver(hStatic, hRcvrRef);
                 hStatic.SetSoundCategory(pCategory ? pCategory : 0, 0);

@@ -711,15 +711,15 @@ void GameScript_ObjectBindPolicy_ObjectNoLongerNeeded(uint8_t* self, uint64_t aC
     bool refrOrInventoryObj;
     uint64_t t1;
     GameScript_RefrOrInventoryObj_ctor_uint64(((uint8_t*)l28), aCObjHandle);
-    if ((*(uint64_t*)((uint8_t*)l28) != (uint64_t)0)) {
-        TESForm_SetFormRetainsID((uint8_t*)*(uint64_t*)((uint8_t*)l28), false);
+    if ((*(uint64_t*)(l28) != (uint64_t)0)) {
+        TESForm_SetFormRetainsID((uint8_t*)*(uint64_t*)(l28), false);
     }
     refrOrInventoryObj = GameScript_IsInContainer_RefrOrInventoryObj(((uint8_t*)l28));
     if (((uint8_t)refrOrInventoryObj != (uint8_t)0x0)) {
         t1 = *(uint64_t*)((uint8_t*)l28 + 0x8);
-        *(uint64_t*)((uint8_t*)l38) = (uint64_t)GameScript_UniqueIDCompareFunctor_vftable;
+        *(uint64_t*)(l38) = (uint64_t)GameScript_UniqueIDCompareFunctor_vftable;
         *(uint16_t*)((uint8_t*)l38 + 0x8) = (uint16_t)*(uint16_t*)((uint8_t*)l28 + 0x10);
-        *(uint64_t*)((uint8_t*)l48) = (uint64_t)GameScript_RemoveUniqueIDAndRefrFunctor_vftable;
+        *(uint64_t*)(l48) = (uint64_t)GameScript_RemoveUniqueIDAndRefrFunctor_vftable;
         *(uint8_t*)((uint8_t*)l48 + 0x8) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)l48 + 0x8) + 1) = (uint8_t)0x0;
         TESObjectREFR_FindAndWriteStackDataForInventoryItem((uint8_t*)t1, ((uint8_t*)l38), ((uint8_t*)l48), false);
     }
@@ -1949,7 +1949,7 @@ uint32_t BGSGameScriptObjectBindPolicy_lambda_a06d8d10_operator_call(char* self,
     bool value7 = value5 == value4;
     *value6 = value7;
     char* value8 = *reinterpret_cast<char**>(self);
-    uint8_t value9 = *reinterpret_cast<uint8_t*>(value8);
+    uint8_t value9 = *value8;
     bool value10 = value9 == 0;
     return value10;
 }

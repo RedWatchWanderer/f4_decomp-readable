@@ -79,7 +79,7 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
                 s38[0] = v3;
             }
         }
-        createHandle = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)(&home_10),(uint8_t *)this_00);
+        createHandle = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)(&home_10),this_00);
         *(uint32_t *)arRefHandleToSet = *(uint32_t *)createHandle;
         (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)this_00 + 0x550))(this_00,pXMarkerHeading);
         ((TESForm *)(this_00))->SetTemporary();
@@ -99,7 +99,7 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
             }
         }
     }
-    ((TESObjectREFR *)(pPlayer_2))->BuildPathToTarget((TESObjectREFR *)((uint8_t *)this_00), (TeleportPath *)((uint8_t *)*arpMarkerPath), false, v6);
+    ((TESObjectREFR *)(pPlayer_2))->BuildPathToTarget((TESObjectREFR *)(this_00), (TeleportPath *)((uint8_t *)*arpMarkerPath), false, v6);
     self = (uint8_t *)CustomMarkerUpdate_QEventSource();
     BSTEventSource_CustomMarkerUpdate_Event_Notify(self,(uint8_t *)(&home_8));
     if (this_00 > 0) {

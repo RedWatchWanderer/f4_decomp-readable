@@ -18,7 +18,7 @@ bool ActionInterpreter_InterpretAction(char* arData)
 {
     char* result1 = BSFixedString_QString((arData + 0x28));
     if (result1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>(result1);
+        uint8_t value2 = *result1;
         if (value2 != 0) {
             return true;
         }

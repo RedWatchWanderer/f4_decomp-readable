@@ -17708,7 +17708,7 @@ void hkDeallocateStack_hknpShapeInstance(void* ptr, int count)
     int rounded = (numBytes + 127) & ~127;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (rounded + 15) & 0xfffffff0;
-    if (rounded > alloc->m_slabSize || (char*)ptr + size != (char*)alloc->m_cur || alloc->m_firstNonLifoEnd == ptr)
+    if (rounded > alloc->m_slabSize || (char*)ptr + size != alloc->m_cur || alloc->m_firstNonLifoEnd == ptr)
         hkLifoAllocator_slowBlockFree(alloc, ptr, size);
     else
         alloc->m_cur = ptr;
@@ -22772,7 +22772,7 @@ hkLocalArray_hkAabb* hkLocalArray_hkAabb::hkLocalArray_hkAabb_ctor(int capacity)
         int sizeInBytes = (32 * capacity + 127) & 0xFFFFFF80;
         char* newCurrent = (char*)current + sizeInBytes;
         if (sizeInBytes > allocator->m_slabSize || newCurrent > allocator->m_end)
-            current = (hkAabb*)hkLifoAllocator_allocateFromNewSlab(allocator, sizeInBytes, newCurrent);
+            current = hkLifoAllocator_allocateFromNewSlab(allocator, sizeInBytes, newCurrent);
         else
             allocator->m_cur = newCurrent;
     }

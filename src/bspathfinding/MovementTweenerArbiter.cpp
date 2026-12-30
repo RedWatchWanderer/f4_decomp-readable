@@ -72,10 +72,10 @@ MovementTweenerArbiter::MovementTweenerArbiter()
 {
     MovementArbiter_ctor(this);
 
-    ((void**)this)[0] = (void*)MovementTweenerArbiter_vftable_MovementArbiter;
-    ((void**)this)[3] = (void*)MovementTweenerArbiter_vftable_IMovementSetTweener;
+    ((void**)this)[0] = MovementTweenerArbiter_vftable_MovementArbiter;
+    ((void**)this)[3] = MovementTweenerArbiter_vftable_IMovementSetTweener;
     void* correction = this + 0x50;
-    ((void**)this)[4] = (void*)MovementTweenerArbiter_vftable_IMovementQueryTweener;
+    ((void**)this)[4] = MovementTweenerArbiter_vftable_IMovementQueryTweener;
 
     State* st = (State*)(this + 0x28);
     st->a = NiPoint3_ZERO;
@@ -127,7 +127,7 @@ void MovementTweenerArbiter_dtor(uint64_t *self)
   value1 = (int64_t *)self[0x20];
   if (value1 != (int64_t *)0x0) {
     ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(IMovementSetTweener_TypeString));
-    ((Callback2V)(*(uint64_t *)(*(int64_t *)self[0x20] + 0x20)))((uint64_t)((int64_t *)self[0x20]), (uint64_t)(IMovementQueryTweener_TypeString));
+    ((Callback2V)(*(uint64_t *)(*(int64_t *)self[0x20] + 0x20)))((uint64_t)(self[0x20]), (uint64_t)(IMovementQueryTweener_TypeString));
     self[0x20] = 0;
   }
   if (self[0x1d] != 0) {

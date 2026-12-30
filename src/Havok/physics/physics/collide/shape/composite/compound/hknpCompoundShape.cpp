@@ -876,7 +876,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 void hkDeallocateStack_hkMassElement(hkbGeneratorOutput* ptr, int n) {
     int bytes = (n * 144 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    stack->fastBlockFree((char*)ptr, bytes);
+    stack->fastBlockFree(ptr, bytes);
 }
 
 // @f4 0x14165b530

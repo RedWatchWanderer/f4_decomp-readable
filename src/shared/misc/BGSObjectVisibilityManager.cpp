@@ -1316,7 +1316,7 @@ void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, Release
             HashEntry* block = table->buckets;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (void*)((OwnedObject*)block), 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (void*)(block), 0);
             table->count = 0;
             table->buckets = 0;
         }

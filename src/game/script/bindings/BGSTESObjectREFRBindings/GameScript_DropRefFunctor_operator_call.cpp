@@ -216,7 +216,7 @@ BSScript::Variable GameScript::DropRefFunctor::operator()()
     TESForm* pform = TESForm_GetFormByNumericID(uiFormID);
     if (pform)
     {
-        TESObjectREFR* droppedRef = const_cast<TESForm*>(pform)->IsReference();
+        TESObjectREFR* droppedRef = pform->IsReference();
         if (droppedRef)
         {
             PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(bSilent, false);

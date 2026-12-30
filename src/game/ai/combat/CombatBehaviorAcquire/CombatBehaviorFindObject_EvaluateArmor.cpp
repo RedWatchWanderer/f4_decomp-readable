@@ -263,7 +263,7 @@ struct ReferencePtr
     ~ReferencePtr()
     {
         if (pRef)
-            static_cast<BSHandleRefObject*>(pRef)->DecRefCount();
+            pRef->DecRefCount();
     }
 
     TESObjectREFR* pRef;
@@ -283,10 +283,10 @@ public:
         if (previous != pointer)
         {
             if (pointer)
-                static_cast<BSHandleRefObject*>(pointer)->IncRefCount();
+                pointer->IncRefCount();
             pRef = pointer;
             if (previous)
-                static_cast<BSHandleRefObject*>(previous)->DecRefCount();
+                previous->DecRefCount();
         }
     }
 

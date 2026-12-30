@@ -83,7 +83,7 @@ int lambda_1d36bcd47426e10ec8ea27afcb2c2c39::operator()(const EquippedItem& arEq
     if (TESObjectREFR_CanUnequipObject(actor, arEquippedItem.item, arEquippedItem.equipSlot)) {
         BGSEquipIndex index = arEquippedItem.equipIndex;
         NiNode* bone = actor->pCurrentProcess->GetWeaponBone(*actor, ActorMethods::Get(actor).GetBiped(actor, false), index);
-        const NiPoint3& position = bone ? bone->worldTranslate : static_cast<const NiPoint3&>(actor->data.Location);
+        const NiPoint3& position = bone ? bone->worldTranslate : actor->data.Location;
         NiPoint3 point;
         point.x = position.x; point.y = position.y; point.z = position.z;
         NiPoint3 rotate;

@@ -183,7 +183,7 @@ struct Vector
 
     static void Construct(SharedPtr* apDst, SharedPtr&& arVal)
     {
-        ::new (static_cast<void*>(apDst)) SharedPtr(std::move(arVal));
+        ::new (apDst) SharedPtr(std::move(arVal));
     }
 
     void PushBack(SharedPtr&& arVal)

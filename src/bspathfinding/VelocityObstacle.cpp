@@ -1315,7 +1315,7 @@ namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -1366,7 +1366,7 @@ namespace ns_BSTSmallArray_NiPoint3_10_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -1878,7 +1878,7 @@ void NiCamera::BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Clear(bool
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator_142567090 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -2056,18 +2056,18 @@ __int64 BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert(__int64 ob
         __int64 second;
     } locals;
     __int64 ptr;
-    unsigned int value2 = *(int*)((char*)obj + 0x10);
-    __int64 value3 = *(__int64*)((char*)obj + 8);
+    unsigned int value2 = *(int*)(obj + 0x10);
+    __int64 value3 = *(__int64*)(obj + 8);
     locals.second = obj;
     __int64 value4 = (__int64)&locals;
     __int64 value5 = obj + 24;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     __int64 result = BSTArrayBase_InsertUninitialized(value5, value4, value3, value2, (unsigned int)value, 16);
     if ((unsigned char)result != 0) {
-        ptr = ((__int64)(unsigned int)value << 4) + *(__int64*)((char*)obj + 8);
+        ptr = ((__int64)(unsigned int)value << 4) + *(__int64*)(obj + 8);
         if (ptr != 0) {
             *(__int64*)ptr = *(__int64*)obj2;
-            *(unsigned short*)((char*)ptr + 8) = (unsigned short)(unsigned int)*(unsigned short*)((char*)obj2 + 8);
+            *(unsigned short*)(ptr + 8) = (unsigned short)(unsigned int)*(unsigned short*)(obj2 + 8);
         }
     }
     return result;
@@ -2103,7 +2103,7 @@ extern "C" {
 
 void BSTArray_MoveItems_BSScrapArray(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)self;
+    void* param_rax = self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;

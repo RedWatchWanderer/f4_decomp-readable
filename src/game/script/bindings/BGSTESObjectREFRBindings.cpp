@@ -457,13 +457,13 @@ uint32_t BGSTESObjectREFRBindings_lambda_47568879_operator_call(char* self, char
     uint16_t value4 = out1;
     if (value4 == value3) {
         char* value6 = *reinterpret_cast<char**>((self + 0x10));
-        *reinterpret_cast<uint8_t*>(value6) = 1;
+        *value6 = 1;
     } else {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
         *reinterpret_cast<uint32_t*>(value5) += 1;
     }
     char* value8 = *reinterpret_cast<char**>((self + 0x10));
-    uint8_t value9 = *reinterpret_cast<uint8_t*>(value8);
+    uint8_t value9 = *value8;
     bool value10 = value9 == 0;
     return value10;
 }
@@ -2942,7 +2942,7 @@ __int64 GameScript_SetAngleFunctor_MoveObject(__int64 value, __int64 obj, __int6
 {
     unsigned int value7;
     unsigned int value2 = BSUntypedPointerHandle_21_5_hNull;
-    __int64 value3 = *(__int64*)((char*)obj2 + 0xb8);
+    __int64 value3 = *(__int64*)(obj2 + 0xb8);
     __int64 value4 = value + 32;
     int value5 = value2;
     GameScript_MoveObjectTo(obj2, (__int64)&value5, value3, TESObjectREFR_GetWorldSpace(obj2), obj2 + 208, value4);
@@ -2957,7 +2957,7 @@ __int64 GameScript_SetAngleFunctor_MoveObject(__int64 value, __int64 obj, __int6
     }
     *(__int64*)obj = 0;
     *(int*)obj = 0;
-    (&*(__int64*)((char*)obj + 8))[0] = 0;
+    (&*(__int64*)(obj + 8))[0] = 0;
     BSScript_Variable_Assign(obj, (__int64)BSScript_Variable_QNoneValue_noneVar);
     return obj;
 }
@@ -4244,7 +4244,7 @@ struct VirtualMachinePtr
 class GameVM
 {
 public:
-    IVirtualMachine* GetVM() const { return *(IVirtualMachine* const*)((const char*)this + 0xB0); }
+    IVirtualMachine* GetVM() const { return *(IVirtualMachine* const*)(this + 0xB0); }
 };
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;  // the game VM singleton
@@ -5426,7 +5426,7 @@ unsigned int GameScript_mem_ObjectReference_CountActorsLinkedToMe(void*, void*, 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESObjectREFRBindings_lambda_3bab0297_operator_call(char* self, char* apRef)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((apRef + 0x1A));
+    uint8_t value1 = *((apRef + 0x1A));
     char* value2 = value1 == 0x41 ? apRef : 0;
     if (value2 != 0) {
         char* value3 = *reinterpret_cast<char**>(value2);
@@ -6221,7 +6221,7 @@ void BGSTESObjectREFRBindings_lambda_527243cd_operator_call(char* self, char* aE
 {
     char* result1 = ExtraDataList_GetOwner(aExtra);
     if (result1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((result1 + 0x1A));
+        uint8_t value2 = *((result1 + 0x1A));
         if (value2 == 0x2D) {
             char* value3 = *reinterpret_cast<char**>(self);
             *reinterpret_cast<char**>(value3) = result1;
@@ -6424,7 +6424,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_10580ac7_operator_call(uint64_t self, u
         if (((uint8_t)r2 == (uint8_t)0x0)) {
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
             t4 = *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x10);
-            *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = t3;
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t3 + (uint64_t)0x18), ((uint8_t*)l18), t4, 8);
             if ((addUninitialized != 0xffffffffu)) {
@@ -6990,7 +6990,7 @@ void BGSTESObjectREFRBindings_lambda_6569a06e_operator_call(char* self, char* aE
 {
     char* result1 = ExtraDataList_GetOwner(aExtra);
     if (result1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((result1 + 0x1A));
+        uint8_t value2 = *((result1 + 0x1A));
         if (value2 == 0xE) {
             char* value3 = *reinterpret_cast<char**>(self);
             *reinterpret_cast<char**>(value3) = result1;
@@ -8324,7 +8324,7 @@ char* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(char*);
 uint32_t BGSTESObjectREFRBindings_lambda_547439b2_operator_call(char* self, char* arg1, char* apForm)
 {
     if (apForm != 0) {
-        uint8_t value1 = *reinterpret_cast<uint8_t*>((apForm + 0x1A));
+        uint8_t value1 = *((apForm + 0x1A));
         if (value1 == 4) {
             char* value2 = *reinterpret_cast<char**>(self);
             char* result3 = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(value2);
@@ -8950,11 +8950,11 @@ uint32_t BGSTESObjectREFRBindings_lambda_c1995f41_operator_call(char* self, char
             return 1;
         }
         char* value5 = *reinterpret_cast<char**>(self);
-        *reinterpret_cast<uint8_t*>(value5) = 0;
+        *value5 = 0;
         return 1;
     }
     char* value13 = *reinterpret_cast<char**>(self);
-    *reinterpret_cast<uint8_t*>(value13) = 0;
+    *value13 = 0;
     return 1;
 }
 
@@ -9354,7 +9354,7 @@ bool latentMem_ObjectReference_OpenWorkshopSettlementMenu(BSScript::IVirtualMach
     text.length = 0;
     const char* messageText;
     if (arg2 != 0) {
-        messageText = reinterpret_cast<const char* (*)(TESFullName*)>(arg2->TESFullName::vtable[8])(static_cast<TESFullName*>(arg2));
+        messageText = reinterpret_cast<const char* (*)(TESFullName*)>(arg2->TESFullName::vtable[8])(arg2);
     } else {
         messageText = str_empty;
     }
@@ -11322,7 +11322,7 @@ unsigned char SetScaleFunctor::LoadImpl(BSStorage* apArg2, void* apArg3, void* a
         L_49: ;
         value5 = 0;
     }
-    if ((void*)BSTSingletonSDMBase_pinstanceS_GameVM->mb0 != (void*)spVM)
+    if ((void*)BSTSingletonSDMBase_pinstanceS_GameVM->mb0 != spVM)
     {
         value8 = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
         value9 = spVM;
@@ -13736,7 +13736,7 @@ void BGSTESObjectREFRBindings_lambda_3586aa96_operator_call(char* self, char* ar
     char* value2 = *reinterpret_cast<char**>((aStack + 0x18));
     char* result3 = ExtraDataList_GetOwner(value2);
     if (result3 != 0) {
-        uint8_t value4 = *reinterpret_cast<uint8_t*>((result3 + 0x1A));
+        uint8_t value4 = *((result3 + 0x1A));
         if (value4 == 0x2D) {
             char* value5 = *reinterpret_cast<char**>(value1);
             *reinterpret_cast<char**>(value5) = result3;
@@ -13856,7 +13856,7 @@ void BGSTESObjectREFRBindings_lambda_c071646b_operator_call(char* self, char* ar
     char* value2 = *reinterpret_cast<char**>((aStack + 0x18));
     char* result3 = ExtraDataList_GetOwner(value2);
     if (result3 != 0) {
-        uint8_t value4 = *reinterpret_cast<uint8_t*>((result3 + 0x1A));
+        uint8_t value4 = *((result3 + 0x1A));
         if (value4 == 0xE) {
             char* value5 = *reinterpret_cast<char**>(value1);
             *reinterpret_cast<char**>(value5) = result3;
@@ -13876,7 +13876,7 @@ void BGSTESObjectREFRBindings_lambda_3df06eb0_operator_call(char* self, char* ar
     char* value2 = *reinterpret_cast<char**>((aStack + 0x18));
     uint8_t result3 = ExtraDataList_HasOwnerRef(value2);
     char* value4 = *reinterpret_cast<char**>(value1);
-    *reinterpret_cast<uint8_t*>(value4) = result3;
+    *value4 = result3;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_3df06eb0_operator_call
 
@@ -15589,13 +15589,13 @@ int BGSTESObjectREFRBindings_lambda_5dee284a_operator_call(__int64 self, __int64
     zero = 0;
     usitemID = (unsigned short)zero;
     uicontainerID = zero;
-    ExtraDataList_GetUniqueID(*(__int64*)((uint8_t*)aStack + 0x18), (__int64)&usitemID, (__int64)&uicontainerID);
+    ExtraDataList_GetUniqueID(*(__int64*)(aStack + 0x18), (__int64)&usitemID, (__int64)&uicontainerID);
     result = 1;
-    if (usitemID == *(unsigned short*)((uint8_t*)self))
+    if (usitemID == *(unsigned short*)(self))
     {
-        void** holder = *(void***)((uint8_t*)self + 8);
+        void** holder = *(void***)(self + 8);
         void** inner = (void**)*holder;
-        __int64 value = ExtraDataList_GetOwnerAsRef(*(__int64*)((uint8_t*)aStack + 0x18));
+        __int64 value = ExtraDataList_GetOwnerAsRef(*(__int64*)(aStack + 0x18));
         *(__int64*)*inner = value;
         result = zero;
     }
@@ -18483,7 +18483,7 @@ void BGSListForm::ForEachIDAndItemInList(Object3* apArg2)
             sub = (Object2*)(((void**)ArrayOfForms_pBuffer)[(unsigned int)cur]);
             if (sub != 0 && sub->m1a == 4)
             {
-                Object4* result = (Object4*)BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(apArg2->m0);
+                Object4* result = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(apArg2->m0);
                 if (result != 0)
                 {
                     result->m0 = sub;
@@ -18502,7 +18502,7 @@ void BGSListForm::ForEachIDAndItemInList(Object3* apArg2)
             result2 = (Object6*)(TESForm_GetFormByNumericID(((int*)cur2->m0)[(unsigned int)cur3]));
             if (result2 != 0 && result2->m1a == 4)
             {
-                Object4* result3 = (Object4*)BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(apArg2->m0);
+                Object4* result3 = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(apArg2->m0);
                 if (result3 != 0)
                 {
                     result3->m0 = result2;
@@ -19676,7 +19676,7 @@ void GameScript_ModifyExtraData_lambda_c385c76f(char* aObj, char* aFunctor)
 {
     char* value1 = *reinterpret_cast<char**>(aObj);
     if (value1 != 0) {
-        uint8_t value4 = *reinterpret_cast<uint8_t*>(aFunctor);
+        uint8_t value4 = *aFunctor;
         char* value5 = *reinterpret_cast<char**>((value1 + 0x100));
         ExtraDataList_SetExtraFlag(value5, 0x20, value4);
         char* value7 = *reinterpret_cast<char**>((aFunctor + 0x8));

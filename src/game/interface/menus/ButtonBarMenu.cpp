@@ -185,15 +185,15 @@ char* ButtonHintData_ctor(char* self)
     char* result19 = BSGFxObject_GetMemberString(self, "DynamicMovieClipName");
     BSFixedStringCS_ctor_char((self + 0x88), result19);
     uint8_t result21 = BSGFxObject_GetMemberBool(self, "hasSecondaryButton");
-    *reinterpret_cast<uint8_t*>((self + 0x90)) = result21;
+    *((self + 0x90)) = result21;
     uint8_t result22 = BSGFxObject_GetMemberBool(self, "ButtonDisabled");
-    *reinterpret_cast<uint8_t*>((self + 0x91)) = result22;
+    *((self + 0x91)) = result22;
     uint8_t result23 = BSGFxObject_GetMemberBool(self, "SecondaryButtonDisabled");
-    *reinterpret_cast<uint8_t*>((self + 0x92)) = result23;
+    *((self + 0x92)) = result23;
     uint8_t result24 = BSGFxObject_GetMemberBool(self, "ButtonVisible");
-    *reinterpret_cast<uint8_t*>((self + 0x93)) = result24;
+    *((self + 0x93)) = result24;
     uint8_t result25 = BSGFxObject_GetMemberBool(self, "ButtonFlashing");
-    *reinterpret_cast<uint8_t*>((self + 0x94)) = result25;
+    *((self + 0x94)) = result25;
     return self;
 }
 }   // namespace ns_ButtonHintData_ctor

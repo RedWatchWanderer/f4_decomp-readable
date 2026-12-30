@@ -2214,15 +2214,15 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
         v4 = (*(int (**)(uint8_t *))(*(int64_t *)v1 + 0x1b0))(v1);
         this_00 = (uint8_t *)0x0;
         if (v4 == 8) {
-            this_00 = (uint8_t *)v1;
+            this_00 = v1;
         }
         v4 = (*(int (**)(uint8_t *))(*(int64_t *)v1 + 0x1b0))(v1);
         this_01 = (uint8_t *)0x0;
         if (v4 == 0) {
-            this_01 = (uint8_t *)v1;
+            this_01 = v1;
         }
         if ((this_00 != (uint8_t *)0x0) || (this_01 != (uint8_t *)0x0)) {
-            ((BSShaderData *)(self))->SetupShaderFlags((BSShaderProperty *)(v1), (NiAVObject *)((uint8_t *)a1), true, abSwap);
+            ((BSShaderData *)(self))->SetupShaderFlags((BSShaderProperty *)(v1), (NiAVObject *)(a1), true, abSwap);
             if (this_00 != (uint8_t *)0x0) {
                 ((BSShaderData *)(self))->SetupDataLightingShader((BSLightingShaderProperty *)(this_00));
                 ((BSShaderData *)(self))->SetupTexturesLightingShader((BSLightingShaderProperty *)(this_00));
@@ -2243,7 +2243,7 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
                 ((BSShaderData *)(self))->SetupDataEffectMaterial((BSEffectShaderProperty *)(this_01));
                 ((BSShaderData *)(self))->SetupEffectShaderProperty((BSEffectShaderProperty *)(this_01));
                 ((BSEffectShaderProperty *)(this_01))->LoadTextures(true);
-                ((BSShaderProperty *)((uint8_t *)this_01))->SetFlag(0x1d, (*(uint64_t *)(this_01 + 0x30) & 0x4000000000000000) > 0);
+                ((BSShaderProperty *)(this_01))->SetFlag(0x1d, (*(uint64_t *)(this_01 + 0x30) & 0x4000000000000000) > 0);
             }
             v6 = *(uint8_t **)(a1 + 0x130);
             if ((((self[0x78] != (uint8_t)0x0) && (abSwap)) && (this_00 != (uint8_t *)0x0)) && (self[0x91] == (uint8_t)0x0)) {
@@ -5286,7 +5286,7 @@ struct TargetStruct
 
 extern "C" void BSLightingShaderProperty_SetSpecularColor(BSLightingShaderProperty* dest, const NiColor& src)
 {
-    TargetStruct* target = *(TargetStruct* *)&((fields::BSLightingShaderProperty *)dest)->pMaterial;
+    TargetStruct* target = *(TargetStruct* *)&(dest)->pMaterial;
 
     target->unk38 = src.r;
     target->unk3c = src.g;

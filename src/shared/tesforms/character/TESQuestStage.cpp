@@ -783,7 +783,7 @@ void TESQuestStageItem::Resolve(bool abAlwaysPass)
 
         StageItemFinishedCallback* raw = (StageItemFinishedCallback*)((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0x18, 0, false);
         if (raw) {
-            void* vt = (void*)StageItemFinishedCallback_vftable;
+            void* vt = StageItemFinishedCallback_vftable;
             long* prc = (long*)&raw->m_uiRefCount;
             *prc = 0;
             raw->uiQuestStage = stage;
@@ -1703,7 +1703,7 @@ public:
 
     void DecRef() {
         if (_InterlockedDecrement(&uiRefCount) == 0) {
-            reinterpret_cast<void (*)(IEventCallback*, unsigned int)>(const_cast<void*>(pVftable[0]))(this, 1);
+            reinterpret_cast<void (*)(IEventCallback*, unsigned int)>(pVftable[0])(this, 1);
         }
     }
 };

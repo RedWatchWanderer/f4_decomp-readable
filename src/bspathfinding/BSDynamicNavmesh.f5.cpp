@@ -315,11 +315,11 @@ void DynamicNavmesh::AddNavmeshForObject(const TESObjectREFR* const apRef,
                 ComputeWorldBoxBounds(kWorldBounds, obb);
                 NiPointer<BSNavmeshObstacleData> spObstacle(new BSNavmeshObstacleData);
                 AssignRotation(spObstacle->Orientation, arBounds.Transform.m_Rotate);
-                static_cast<NiPoint3&>(spObstacle->Center) = arBounds.Transform.m_Translate;
-                static_cast<NiPoint3&>(spObstacle->BoxMin) = kBoxMin;
-                static_cast<NiPoint3&>(spObstacle->BoxMax) = kBoxMax;
-                static_cast<NiPoint3&>(spObstacle->aabbMin) = kWorldBounds.Min;
-                static_cast<NiPoint3&>(spObstacle->aabbMax) = kWorldBounds.Max;
+                spObstacle->Center = arBounds.Transform.m_Translate;
+                spObstacle->BoxMin = kBoxMin;
+                spObstacle->BoxMax = kBoxMax;
+                spObstacle->aabbMin = kWorldBounds.Min;
+                spObstacle->aabbMax = kWorldBounds.Max;
                 Add(rRecord.spUndercutObstaclesA, spObstacle);
             }
             aabb.Min += NiPoint3(-5.0f, -5.0f, -5.0f);

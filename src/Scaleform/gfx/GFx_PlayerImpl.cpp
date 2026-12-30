@@ -4976,20 +4976,20 @@ void Scaleform_GFx_MovieImpl_AddStickyVariableNode(__int64 obj, __int64 obj2, __
     ptr2 = obj3;
     ptr3 = *(__int64*)ptr;
     if (ptr3 != 0) {
-        value = Scaleform_HashSetBase_findIndexCore_MovieImpl(ptr, obj2, (unsigned int)*(int*)((char*)*(__int64*)obj2 + 0x1c) & *(__int64*)((char*)ptr3 + 8));
+        value = Scaleform_HashSetBase_findIndexCore_MovieImpl(ptr, obj2, (unsigned int)*(int*)((char*)*(__int64*)obj2 + 0x1c) & *(__int64*)(ptr3 + 8));
         if (value >= 0) {
             ptr4 = ptr3 + ((value + (value << 1) + 3) << 3);
             if (ptr4 != 0) {
                 ptr5 = *(__int64*)(ptr4 + 8);
                 if (ptr5 != 0) {
-                    value2 = *(__int64*)((char*)ptr2 + 8);
+                    value2 = *(__int64*)(ptr2 + 8);
                     ptr6 = ptr5;
                     again:
-                    if (*(__int64*)((char*)ptr6 + 8) != value2) {
-                        ptr6 = *(__int64*)((char*)ptr6 + 0x10);
+                    if (*(__int64*)(ptr6 + 8) != value2) {
+                        ptr6 = *(__int64*)(ptr6 + 0x10);
                         if (ptr6 != 0) goto again;
-                        *(__int64*)((char*)ptr2 + 0x10) = *(__int64*)((char*)ptr5 + 0x10);
-                        *(__int64*)((char*)ptr5 + 0x10) = obj3;
+                        *(__int64*)(ptr2 + 0x10) = *(__int64*)(ptr5 + 0x10);
+                        *(__int64*)(ptr5 + 0x10) = obj3;
                         return;
                     }
                     ((VObject*)ptr6)->Unk_01(ptr2);
@@ -8961,7 +8961,7 @@ bool Scaleform_GFx_MovieImpl_GetDirtyFlag(DirtyFlagImpl* self, bool doReset)
 // @f4 0x1421005a0
 namespace ns_Scaleform_GFx_MovieImpl_GetDisplayHandle {
 struct MovieImpl { char m_pad[1]; };
-MovieImpl* Scaleform_GFx_MovieImpl_GetDisplayHandle(MovieImpl* self) { return (MovieImpl*)((char*)self + 0x90); }
+MovieImpl* Scaleform_GFx_MovieImpl_GetDisplayHandle(MovieImpl* self) { return (MovieImpl*)(self + 0x90); }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetDisplayHandle
 
 // @f4 0x1421005b0
@@ -16037,7 +16037,7 @@ void Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter(__int64 obj, __int64 va
     __int64 value4;
     __int64 value5;
     __int64 value6;
-    value2 = *(__int64*)((char*)obj + 0x2908);
+    value2 = *(__int64*)(obj + 0x2908);
     index = 0;
     if (value2 != 0) {
         ptr = obj + 10496;
@@ -16049,9 +16049,9 @@ void Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter(__int64 obj, __int64 va
             if ((unsigned __int64)index < (unsigned __int64)value2) goto again;
             return;
         }
-        Scaleform_Render_TreeContainer_Remove(*(__int64*)((char*)obj + 0x98), index, 1);
+        Scaleform_Render_TreeContainer_Remove(*(__int64*)(obj + 0x98), index, 1);
         Scaleform_GFx_DisplayObjectBase_RemoveIndirectTransform(value);
-        if (*(__int64*)((char*)ptr + 8) == 1) {
+        if (*(__int64*)(ptr + 8) == 1) {
             Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject_327(ptr, ptr, 0);
             return;
         }
@@ -16063,7 +16063,7 @@ void Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter(__int64 obj, __int64 va
         value5 = *(__int64*)(ptr + 8);
         value6 = value4 + (index << 3);
         memmove_2(value6, value6 + 8, ((value5 - index) << 3) + -8);
-        *(__int64*)((char*)ptr + 8) -= (__int64)1;
+        *(__int64*)(ptr + 8) -= (__int64)1;
     }
 }
 
@@ -18150,7 +18150,7 @@ extern "C" void Scaleform_ArrayData_Resize_FontDesc(Scaleform_ArrayData_Resize_F
     Scaleform_ArrayDataBase_ResizeNoConstruct_FontDesc(self, self, (void*)count);
     if (count > oldSize)
     {
-        uint64_t* p = (uint64_t*)((uint8_t*)self->unk00 + (oldSize << 4));
+        uint64_t* p = (uint64_t*)(self->unk00 + (oldSize << 4));
         uint64_t n = count - oldSize;
         if (n != 0)
         {

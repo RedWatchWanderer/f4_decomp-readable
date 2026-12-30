@@ -1892,7 +1892,7 @@ uint32_t NiPoint3Array::Add(NiPoint3&& item)
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
-    new (&static_cast<NiPoint3*>(data)[index]) NiPoint3(static_cast<NiPoint3&&>(item));
+    new (&static_cast<NiPoint3*>(data)[index]) NiPoint3(item);
     return index;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_Debris

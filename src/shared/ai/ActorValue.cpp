@@ -1598,12 +1598,12 @@ ActorValueInfo::~ActorValueInfo()
     Object2* sub = (Object2*)&this->mf0;
     if (sub->m18 != 0)
     {
-        sub->m18->vf4(((void*)sub->m18 != (void*)sub));
+        sub->m18->vf4((sub->m18 != (void*)sub));
         sub->m18 = 0;
     }
     if (sub->m18 != 0)
     {
-        sub->m18->vf4(((void*)sub->m18 != (void*)sub));
+        sub->m18->vf4((sub->m18 != (void*)sub));
         sub->m18 = 0;
     }
     void* value9 = this->cFormEditorID_pString;
@@ -1630,7 +1630,7 @@ ActorValueInfo::~ActorValueInfo()
     }
     if (value12->m18 != 0)
     {
-        value12->m18->vf4(((void*)value12->m18 != (void*)value12));
+        value12->m18->vf4(((void*)value12->m18 != value12));
         value12->m18 = 0;
     }
     this->m30 = BaseFormComponent_vftable;
@@ -1996,7 +1996,7 @@ bool ActorValueInfo::Load(TESFile* file)
                 BGSLocalizedString_LoadChunk(unk160, file);
                 break;
             case 'LLUF':
-                TESFullName_LoadFullNameChunk(static_cast<TESFullName*>(this), file);
+                TESFullName_LoadFullNameChunk(this, file);
                 break;
             case 'NOCI':
                 TESTexture_LoadTextureChunk(dynamic_cast<TESTexture*>(this), file);
@@ -3062,7 +3062,7 @@ void std_Func_class_dtor_ActorValueOwner(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -3095,7 +3095,7 @@ void std_Func_class_dtor_Actor(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -3217,7 +3217,7 @@ struct Callback
     void* space[3];
     CallbackImpl* impl;  // 0x18
 
-    bool IsLocal() const { return static_cast<void*>(impl) == static_cast<const void*>(space); }
+    bool IsLocal() const { return static_cast<void*>(impl) == space; }
 
     Callback& std_function_operator_assign_Actor(const Callback& other);
 };
@@ -4245,7 +4245,7 @@ void std_Func_class_Tidy_ActorValueOwner(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -4278,7 +4278,7 @@ void std_Func_class_Tidy_Actor(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        block->releaseOwner(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }

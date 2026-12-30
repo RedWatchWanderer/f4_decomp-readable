@@ -14044,7 +14044,7 @@ bool Cmd_SetAngryWithPlayer_Execute(const SCRIPT_PARAMETER* parameters, const ch
             const uint32_t formID = FormIDOf(actor);
             const char* state = angry ? "angry" : "not angry";
             console->ConsoleLog_PrintLine("%s (%08X) is now %s at the player",
-                                   reinterpret_cast<TESFormVirtuals58*>(actor)->GetFormEditorID(), formID, state);
+                                   actor->GetFormEditorID(), formID, state);
         }
     }
     return true;
@@ -15398,12 +15398,12 @@ bool Cmd_ShowLinkedLocations_Execute(const SCRIPT_PARAMETER* parameters, const c
         BGSLocation_CollectLinkedLocations(location, keyword, &linked);
         const uint32_t locationID = FormIDOf(location);
         ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        console->ConsoleLog_PrintLine("%s (%08X) under %s:", reinterpret_cast<TESFormVirtuals58*>(location)->GetFormEditorID(),
-                               locationID, reinterpret_cast<TESFormVirtuals58*>(keyword)->GetFormEditorID());
+        console->ConsoleLog_PrintLine("%s (%08X) under %s:", location->GetFormEditorID(),
+                               locationID, keyword->GetFormEditorID());
         if (linked.size) {
             for (TESForm** it = linked.data, **end = linked.data + linked.size; it != end; ++it) {
                 ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                console->ConsoleLog_PrintLine("-%s (%08X)", reinterpret_cast<TESFormVirtuals58*>(*it)->GetFormEditorID(), FormIDOf(*it));
+                console->ConsoleLog_PrintLine("-%s (%08X)", (*it)->GetFormEditorID(), FormIDOf(*it));
             }
         } else {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("NONE");
@@ -17520,8 +17520,8 @@ bool Cmd_CommandedActivate_Execute(const SCRIPT_PARAMETER* parameters, const cha
             if (TESObjectREFR_GetExtraData(target, 0x21)) {
                 ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 console->ConsoleLog_PrintLine("Commanded actor %s (%08x) cannot use %s (%08x) because they do not own it. Use ClearOwnership on it first",
-                                       reinterpret_cast<TESFormVirtuals58*>(actor)->GetFormEditorID(), FormIDOf(actor),
-                                       reinterpret_cast<TESFormVirtuals58*>(target)->GetFormEditorID(), FormIDOf(target));
+                                       actor->GetFormEditorID(), FormIDOf(actor),
+                                       target->GetFormEditorID(), FormIDOf(target));
                 return true;
             }
             Actor_SetCommandState(actor, true, false);
@@ -17642,15 +17642,15 @@ bool Cmd_StoreInWorkshop_Execute(const SCRIPT_PARAMETER* parameters, const char*
         if (!Workshop_GetRecipe_uint(FormIDOf(item))) {
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("%08x(%s) has no recipe; cannot be stored.", FormIDOf(item),
-                                   reinterpret_cast<TESFormVirtuals58*>(item)->GetFormEditorID());
+                                   item->GetFormEditorID());
             return false;
         }
         Workshop_AddStoredItem(refObject, item, count);
         const uint32_t workshopID = FormIDOf(refObject);
         ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         console->ConsoleLog_PrintLine("%08x(%s) x %u stored in Workshop %08x(%s).", FormIDOf(item),
-                               reinterpret_cast<TESFormVirtuals58*>(item)->GetFormEditorID(), count, workshopID,
-                               reinterpret_cast<TESFormVirtuals58*>(refObject)->GetFormEditorID());
+                               item->GetFormEditorID(), count, workshopID,
+                               refObject->GetFormEditorID());
         return true;
     }
     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("StoreInWorkshop not provided a valid parameters.");

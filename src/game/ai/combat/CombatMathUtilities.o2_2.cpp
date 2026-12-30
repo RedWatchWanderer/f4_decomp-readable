@@ -1087,7 +1087,7 @@ uint32_t ElementArray::RemoveAllEqual_CombatMathUtilities(const uint16_t& key, c
         if (it == (base.size == 0 ? 0 : (isLocal ? (Element*)local : (Element*)heap) + base.size))
             break;
         if (predicate(it, key)) {
-            uint32_t index = (uint32_t)(it - (isLocal ? (Element*)local : (Element*)heap));
+            uint32_t index = (uint32_t)(it - (isLocal ? local : heap));
             if (base.size == 1) {
                 if ((isLocal ? local : heap))
                     base.size = 0;

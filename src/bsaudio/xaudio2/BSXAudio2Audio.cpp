@@ -1193,7 +1193,7 @@ namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -1245,7 +1245,7 @@ namespace ns_BSTSmallArray_XAudio2Monitor_8_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -1974,7 +1974,7 @@ namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -2651,16 +2651,16 @@ void* QMonitorVoice(uint32_t auiID)
     void** current = table;
     if (sign == 0)
         current = (void**)monitor;
-    if (((void**)current)[index + index] != 0)
+    if ((current)[index + index] != 0)
     {
         current = table;
         if (sign == 0)
             current = (void**)monitor;
-        if (((void**)current)[index + index + 1] != 0)
+        if ((current)[index + index + 1] != 0)
         {
             if (Cond_1(sign))
                 table = (void**)monitor;
-            { ret_p2 = (((void**)table))[index + index + 1]; goto exit_p2;
+            { ret_p2 = ((table))[index + index + 1]; goto exit_p2;
         }
     }
     return 0;
@@ -2778,10 +2778,10 @@ HRESULT CXAPOBase::QueryInterface(REFIID riid, void** ppInterface)
 {
     HRESULT result = S_OK;
     if (riid == GUID_a90bc001_e897_e897_55e4_9e4700000000) {
-        *ppInterface = static_cast<IXAPO*>(this);
+        *ppInterface = this;
         AddRef();
     } else if (riid == GUID_00000000_0000_0000_c000_000000000046) {
-        *ppInterface = static_cast<IUnknown*>(this);
+        *ppInterface = this;
         AddRef();
     } else {
         *ppInterface = NULL;

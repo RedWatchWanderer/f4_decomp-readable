@@ -1748,7 +1748,7 @@ private:
 // src: PC_PDB_2019 0x142505b70
 bool MovementAgentPathFollowerStandard::IsMoving() const
 {
-    BSLockRead kLock(const_cast<BSReadWriteLock*>(&Lock));
+    BSLockRead kLock(&Lock);
 
     bool bMoving;
     switch (eState)
@@ -2615,10 +2615,10 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 obj2)
         PathIdleData_Write(value, obj2);
     }
     ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x128) + 0x10))(obj + 296, obj2);
-    ((Callback2)*(__int64*)((char*)*(__int64*)((char*)obj + 0x138) + 0x10))(obj + 312, obj2);
-    ((Callback2)*(__int64*)((char*)*(__int64*)((char*)obj + 0x148) + 0x10))(obj + 328, obj2);
+    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x138) + 0x10))(obj + 312, obj2);
+    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x148) + 0x10))(obj + 328, obj2);
     CheckEndReachedFunctorMapper_ctor((__int64)&locals, obj + 296, obj + 312, obj + 328);
-    ((Callback5)*(__int64*)((char*)*(__int64*)((char*)obj + 0x50) + 0x10))(obj + 80, obj2, (__int64)&locals);
+    ((Callback5)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 0x10))(obj + 80, obj2, (__int64)&locals);
     __int64 ptr3 = obj + 144;
     __int64 value2 = (__int64)&locals;
     *(__int64*)ptr3;
@@ -3774,7 +3774,7 @@ struct MovementAgentPathFollowerStandard {
 };
 
 long MovementAgentPathFollowerStandard::SelectIdleResultDecRef() {
-    return _InterlockedDecrement((atomic_long*)((char*)this - 0x30));
+    return _InterlockedDecrement((atomic_long*)(this - 0x30));
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_SelectIdleResultDecRef
 

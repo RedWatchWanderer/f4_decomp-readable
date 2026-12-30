@@ -732,7 +732,7 @@ bhkNPCollisionObject::bhkNPCollisionObject()
 {
     NiCollisionObject_ctor(this);
     m_uFlags_Flags = 0;
-    ((void**)this)[0] = (void*)bhkNPCollisionObject_vftable;
+    ((void**)this)[0] = bhkNPCollisionObject_vftable;
     spSystem.unk00 = 0;
     uiSystemBodyIdx = (unsigned int)0xffffffff;
 }

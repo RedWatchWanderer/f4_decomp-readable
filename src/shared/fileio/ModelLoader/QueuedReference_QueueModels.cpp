@@ -493,7 +493,7 @@ void QueuedReference::QueueModels()
                     if (inPowerArmor)
                         keywords = PowerArmor_GetDefaultFrameFurniture();
                     else
-                        keywords = &static_cast<const IKeywordFormBase&>(*spref.m_pObject);
+                        keywords = &(*spref.m_pObject);
                     if (keywords)
                         ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(spref->spExtraList.pPtr, keywords, (IO_TASK_PRIORITY)0);
                 }

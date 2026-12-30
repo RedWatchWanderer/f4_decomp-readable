@@ -93,11 +93,11 @@ public:
     const void* const* methods;
     int GetCastingType() const {
         typedef int (*Query)(const MagicItem*);
-        return reinterpret_cast<Query>(const_cast<void*>(methods[105]))(this);
+        return reinterpret_cast<Query>(methods[105])(this);
     }
     int GetDelivery() const {
         typedef int (*Query)(const MagicItem*);
-        return reinterpret_cast<Query>(const_cast<void*>(methods[107]))(this);
+        return reinterpret_cast<Query>(methods[107])(this);
     }
 };
 template<class T> class NiPointer {T* ptr;public:NiPointer():ptr(0) {}};

@@ -2994,7 +2994,7 @@ void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc
         int blockIndex = 0;
         do
         {
-            LoadedLandData* pLoadedData = *(LoadedLandData**)((uint8_t*)this + 0x40);
+            LoadedLandData* pLoadedData = *(LoadedLandData**)(this + 0x40);
             void* geometry = pLoadedData->blockGeometry[blockIndex];
             GeometryBound* geometryBound = (GeometryBound*)((uint8_t*)geometry + 0xb0);
 

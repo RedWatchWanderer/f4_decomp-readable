@@ -449,7 +449,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
         aValue.GetStringLiteral(stringValue);
         Variable temp(VariableType(static_cast<TypeInfo::RawType>(2)));
         temp.FromString(stringValue);
-        arConvertedValue = static_cast<Variable&&>(temp);
+        arConvertedValue = temp;
         break;
     }
     case 3: {
@@ -457,7 +457,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
         aValue.GetIntLiteral(intValue);
         Variable temp(VariableType(static_cast<TypeInfo::RawType>(3)));
         temp.SetInt(intValue);
-        arConvertedValue = static_cast<Variable&&>(temp);
+        arConvertedValue = temp;
         break;
     }
     case 4: {
@@ -465,7 +465,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
         aValue.GetFloatLiteral(floatValue);
         Variable temp(VariableType(static_cast<TypeInfo::RawType>(4)));
         temp.SetFloat(floatValue);
-        arConvertedValue = static_cast<Variable&&>(temp);
+        arConvertedValue = temp;
         break;
     }
     case 5: {
@@ -473,7 +473,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
         aValue.GetBoolLiteral(boolValue);
         Variable temp(VariableType(static_cast<TypeInfo::RawType>(5)));
         temp.SetBool(boolValue);
-        arConvertedValue = static_cast<Variable&&>(temp);
+        arConvertedValue = temp;
         break;
     }
     default: {

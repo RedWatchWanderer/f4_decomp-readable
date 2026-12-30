@@ -280,7 +280,7 @@ void CombatMathUtilities::UnitTest() {
     CreateRandomShape(shape1);
     CreateRandomShape(shape2);
     CheckIntersection<Shape, Shape>(shape1, shape2);
-    CalculateDistanceSquared(static_cast<const Shape &>(shape1), static_cast<const Shape &>(shape2));
+    CalculateDistanceSquared(shape1, shape2);
   }
 }
 }   // namespace ns_CombatMathUtilities_UnitTest

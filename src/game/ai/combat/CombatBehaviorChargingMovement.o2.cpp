@@ -2032,7 +2032,7 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
 {
     void* pObject;
     {
-        *(void**)self = (void*)CombatSharedPathT_CombatPath_vftable;
+        *(void**)self = CombatSharedPathT_CombatPath_vftable;
         Handle h;
         h.bits = *(int*)((char*)self + 0x10);
         NiPointer<void> spactor;

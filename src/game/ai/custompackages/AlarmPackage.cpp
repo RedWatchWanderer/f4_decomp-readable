@@ -1097,7 +1097,7 @@ void AlarmPackage::AddCrime(unsigned __int64 auiArg1)
 	unsigned __int64 uc82 = Crimes_m_item;
 	r1->u8 = 0;
 	r1->u0 = (unsigned __int64)uc82;
-	v1 = (Result1*)r1;
+	v1 = r1;
 	}
 	else
 	{
@@ -1702,7 +1702,7 @@ extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(Cls* self, void
     void* ptr = result;
     if (ptr != nullptr) {
         void* rax = Actor_GetCurrentPackage(ptr);
-        if (rax != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rax) + 0x24) == 0x15) {
+        if (rax != nullptr && *(reinterpret_cast<uint8_t*>(rax) + 0x24) == 0x15) {
             void* rdx = self->unk00;
             void** node = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xc8);
             if (node != nullptr) {

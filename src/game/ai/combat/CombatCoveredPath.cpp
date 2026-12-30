@@ -3084,7 +3084,7 @@ static inline const void* PointsOrNull(const PathSource* source)
 
 static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((ReferenceCopy*)((Reference*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((ReferenceCopy*)(reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
@@ -5820,7 +5820,7 @@ struct TargetObject {
 
 TargetObject* CombatDelegate_void_cdecl_CombatSuppressiveFireRequest_ctor_CombatCoveredPath(TargetObject* self, void* unk_arg1, void* unk_arg2) {
     CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = unk_arg2;
     return self;
 }
 
@@ -6715,13 +6715,13 @@ struct CombatPathingSearchArea {
 
 CombatPathingSearchArea::CombatPathingSearchArea() {
     // NiRefObject base
-    vtable = reinterpret_cast<void*>(&NiRefObject_vftable);
+    vtable = &NiRefObject_vftable;
     refCount = 0;
 
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
 
     // CombatObject base
-    vtable = reinterpret_cast<void*>(&CombatObject_vftable);
+    vtable = &CombatObject_vftable;
     // The flag lives 0x148 bytes before the array; address it from the array pointer.
     enum { kFlagWordsBeforeArray = 0x52 };
     uint32_t* flagsPtr = reinterpret_cast<uint32_t*>(&array) - kFlagWordsBeforeArray;
@@ -6731,7 +6731,7 @@ CombatPathingSearchArea::CombatPathingSearchArea() {
     BSTArrayBase_ctor(&array);
 
     // Final derived vtable
-    vtable = reinterpret_cast<void*>(&CombatPathingSearchArea_vftable);
+    vtable = &CombatPathingSearchArea_vftable;
 }
 }   // namespace ns_CombatPathingSearchArea_ctor_CombatCoveredPath
 
@@ -8873,7 +8873,7 @@ struct SmallArrayHeapAllocatorCore
 
     void* QBuffer()
     {
-        return (m_flags & 0x80000000u) ? (void*)m_inline : m_data;
+        return (m_flags & 0x80000000u) ? m_inline : m_data;
     }
 };
 
@@ -10205,7 +10205,7 @@ void NiCamera::BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear(bool
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -11760,7 +11760,7 @@ struct CombatNavmeshSearch
     {
         const size_t locationPolicyOffset = 0x1d0;
         return reinterpret_cast<CombatPathingGoalPolicyLocation*>(
-            reinterpret_cast<uint8_t*>(this) + locationPolicyOffset);
+            this + locationPolicyOffset);
     }
 
 
@@ -13125,7 +13125,7 @@ namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_
 struct Obj {
     char m_pad[1];
 };
-Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(Obj* self) { return self ? (Obj*)((char*)self + 0x1f8) : 0; }
+Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(Obj* self) { return self ? (Obj*)(self + 0x1f8) : 0; }
 }   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel
 
 // @f4 0x1408bcdf0
@@ -13133,7 +13133,7 @@ namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_
 struct Obj {
     char m_pad[1];
 };
-Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard(Obj* self) { return self ? (Obj*)((char*)self + 0x1f8) : 0; }
+Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard(Obj* self) { return self ? (Obj*)(self + 0x1f8) : 0; }
 }   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard
 
 // @f4 0x1408bce00
@@ -15231,7 +15231,7 @@ struct Arr : public BSTArrayHeapAllocator {
 bool Arr::SetSize(uint32_t auiNewSize) {
     bool bResult = true;
     if (auiNewSize == 0) {
-        if (reinterpret_cast<Elem*>(data)) {
+        if (data) {
             uiSize = 0;
         }
     } else if (auiNewSize == uiSize) {

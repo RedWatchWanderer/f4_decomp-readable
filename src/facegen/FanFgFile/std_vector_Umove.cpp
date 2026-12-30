@@ -21,7 +21,7 @@ struct FanFgResidualS
     {
         resOffset = _Other.resOffset;
         resScale = _Other.resScale;
-        eh_vector_copy_constructor_iterator((void*)resMode, (void*)_Other.resMode, 32, 4, &FR2MatrixVTC_float_ctor_BSFaceGenUtils, &FR2MatrixVTC_float_dtor);
+        eh_vector_copy_constructor_iterator(resMode, (void*)_Other.resMode, 32, 4, &FR2MatrixVTC_float_ctor_BSFaceGenUtils, &FR2MatrixVTC_float_dtor);
     }
 
     float resOffset;

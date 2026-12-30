@@ -326,7 +326,7 @@ CG bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_PurchaseResult
 // The callback goes to the owner, or is told off directly when there is none.
 static __forceinline void Dispatch(__int64 a0, const CG& cb)
 {
-    Owner* owner = *(Owner**)((uint8_t*)a0 + 0x148);
+    Owner* owner = *(Owner**)(a0 + 0x148);
     if (owner != 0) {
         owner->o3(const_cast<CG*>(&cb));
     } else {
@@ -336,7 +336,7 @@ static __forceinline void Dispatch(__int64 a0, const CG& cb)
 
 void bnet_UgcMtxPurchaseFlow_OnCompletion(__int64 a0)
 {
-    void* cbptr = *(void**)((uint8_t*)a0 + 0x150);
+    void* cbptr = *(void**)(a0 + 0x150);
     if (cbptr == 0) {
         if (bnet_Logger_s_logFct != cbptr && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkNetworkLogT_char((int)((uintptr_t)cbptr + 5),
@@ -344,10 +344,10 @@ void bnet_UgcMtxPurchaseFlow_OnCompletion(__int64 a0)
         }
         return;
     }
-    if (*(uint8_t*)((uint8_t*)a0 + 0x2d8) != 0) {
+    if (*(uint8_t*)(a0 + 0x2d8) != 0) {
         *(uint64_t*)((uint8_t*)cbptr + 0x28) = 0x3000000000008ULL;
     }
-    Dispatch(a0, bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_PurchaseResult((void*)((uint8_t*)a0 + 0x150)));
+    Dispatch(a0, bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_PurchaseResult((void*)(a0 + 0x150)));
 }
 }   // namespace ns_bnet_UgcMtxPurchaseFlow_OnCompletion
 

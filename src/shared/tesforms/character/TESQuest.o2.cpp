@@ -2290,7 +2290,7 @@ int FindUnloadedUniqueActorForAliasVisitor_operator_call(FindUnloadedUniqueActor
     {
         value = 0;
     }
-    if (aData->m0 == (void*)value)
+    if (aData->m0 == value)
     {
         if ((((uint8_t)(apThis->m8->m1c >> 4) & 1)) != 0 || (TES_GetDeadCount(tes_2, aData->m0)) == 0)
         {
@@ -3482,7 +3482,7 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor*
 uint32_t BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Add(QuestTextArray* array, BGSQuestInstanceText** value)
 {
     HeapAllocatorFunctor functor;
-    functor.vftable = (const void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = array;
     uint32_t index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
     if (index != 0xFFFFFFFFu)
@@ -5057,7 +5057,7 @@ namespace ns_BSTArray_Clear_TESObjectREFR_4 {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -6672,7 +6672,7 @@ Node* BSTScatterTableKernel_GetOccupied_BGSDialogueBranch(Node* cur, Node* end)
     struct PlayerCharacter { char m_pad[1];
     PlayerCharacter* GetQuestLog();
 };
-PlayerCharacter* PlayerCharacter::GetQuestLog() { return (PlayerCharacter*)((char*)this + 0x7c8); }
+PlayerCharacter* PlayerCharacter::GetQuestLog() { return (PlayerCharacter*)(this + 0x7c8); }
 
 // @f4 0x1405f4110
 namespace ns_TESQuest_GetRefAliasAt {
@@ -7225,7 +7225,7 @@ extern "C" {
 
 void BSTArray_BGSLocation_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)self;
+    void* param_rax = self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
@@ -8148,7 +8148,7 @@ TESCondition* BGSLocAlias::QConditions() {
 // @f4 0x1405f5770
 namespace ns_TESQuest_QConditions {
 struct TESQuest { char m_pad[1]; };
-TESQuest* TESQuest_QConditions(TESQuest* self) { return (TESQuest*)((char*)self + 0x190); }
+TESQuest* TESQuest_QConditions(TESQuest* self) { return (TESQuest*)(self + 0x190); }
 }   // namespace ns_TESQuest_QConditions
 
 // @f4 0x1405f5780
@@ -11256,7 +11256,7 @@ void anonymous_namespace_dynamic_initializer_for_LocalStateData()
     BSTArrayBase_ctor(&LocalStateData_GoodUnloadedRefs_iSize);
     LocalStateData_pTimeOutLoc = 0;
     LocalStateData_bCheckedLoaded = 0;
-    *(uint8_t**)&LocalStateData_ConditionChecker_pGoodDataArray = (uint8_t*)allocator;
+    *(uint8_t**)&LocalStateData_ConditionChecker_pGoodDataArray = allocator;
     atexit_atonexit(&atexit_LocalStateData);
 }
 }   // namespace ns_init_LocalStateData

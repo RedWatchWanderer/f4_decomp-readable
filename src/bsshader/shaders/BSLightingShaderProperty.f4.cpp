@@ -347,7 +347,7 @@ BSRenderPass * BSLightingShaderProperty::GetRenderDepthPass(BSGeometry * apGeom)
         }
         if (*(uint8_t **)(self + 0xa8) == (uint8_t *)0x0) {
             this_00 = BSRenderPass_operator_new(0x58);
-            *(uint8_t **)(self + 0xa8) = (this_00 != (uint8_t *)0x0 ? (uint8_t *) BSRenderPass_ctor_BSShader(this_00,BSUtilityShader_pInstance,(uint8_t *)self,a1,v5,'\0', (uint8_t **)0x0) : v3);
+            *(uint8_t **)(self + 0xa8) = (this_00 != (uint8_t *)0x0 ? (uint8_t *) BSRenderPass_ctor_BSShader(this_00,BSUtilityShader_pInstance,self,a1,v5,'\0', (uint8_t **)0x0) : v3);
         }
         else {
             ((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))->Set((BSShader *)(BSUtilityShader_pInstance), (BSShaderProperty *)(self), (BSGeometry *)(a1), v5, '\0', (BSLight **)((uint8_t **)0x0));

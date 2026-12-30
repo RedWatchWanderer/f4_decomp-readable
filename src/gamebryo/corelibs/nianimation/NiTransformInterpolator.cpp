@@ -136,7 +136,7 @@ public:
         m_usLastScaleIdx = 0;
         m_bPose = 0;
         *reinterpret_cast<unsigned int*>(&m_afRotation[0]) = 0xff7fffff;
-        *reinterpret_cast<unsigned int*>(&m_auiTranslate[0]) = 0xff7fffff;
+        *&m_auiTranslate[0] = 0xff7fffff;
         *reinterpret_cast<unsigned int*>(&m_fScale) = 0xff7fffff;
     }
 

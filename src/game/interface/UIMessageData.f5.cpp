@@ -46,7 +46,7 @@ struct FaderData
         (t1)[0] = (void*)&FaderData_vftable;
         callback = 0;
         reinterpret_cast<uint64_t*>(&elapsed)[0] = 0;
-        const_cast<float&>(duration) = 1.0f;
+        duration = 1.0f;
         reinterpret_cast<uint32_t*>(const_cast<uint8_t*>(&type))[0] = 0x10106;
         useMinSeconds = false;
         flag31 = true;

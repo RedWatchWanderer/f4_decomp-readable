@@ -134,7 +134,7 @@ extern char* pSaveLoadManager;
 bool BGSSaveLoadFile_Open(char* self)
 {
     char* value1 = pSaveLoadManager;
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x3C));
+    uint8_t value2 = *((value1 + 0x3C));
     if (value2 != 0) {
         return true;
     }
@@ -172,7 +172,7 @@ extern char* pSaveLoadManager;
 uint32_t BGSSaveLoadFile_GetFileSize(char* self)
 {
     char* value1 = pSaveLoadManager;
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x3C));
+    uint8_t value2 = *((value1 + 0x3C));
     if (value2 != 0) {
         uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x110));
         return value5;
@@ -752,7 +752,7 @@ void BGSSaveLoadFileEntry::CalculateFileTime()
     Info extracted;
     WorkBuffer work;
 
-    BGSSaveLoadManager_GetFullPath((*reinterpret_cast<void**>(&pSaveLoadManager)), pFileName, &work, 0);
+    BGSSaveLoadManager_GetFullPath((*&pSaveLoadManager), pFileName, &work, 0);
     BSSystemFile_ctor_char(&result, &work, 0, 0, 0, 0, 0);
 
     if ((result.uiFlags & 0x3fffffff) == 0)

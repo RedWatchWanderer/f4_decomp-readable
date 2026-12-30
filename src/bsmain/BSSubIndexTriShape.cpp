@@ -140,7 +140,7 @@ void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream& apArg2)
         Object2* result4 = BSGeometrySegmentData_ctor(result3);
         value5 = result4;
     }
-    if ((void*)apArg1->spSegmentData != (void*)value5)
+    if (apArg1->spSegmentData != (void*)value5)
     {
         BSGeometrySegmentData* value7 = apArg1->spSegmentData;
         if (value5 != 0)
@@ -536,7 +536,7 @@ void BSSubIndexTriShape::AdjustSegmentData(unsigned int apArg2, unsigned int apA
         BSGeometrySegmentData_AdjustSegmentData(value7, apArg2, apArg3, apArg4, apArg5);
         void* tmp = this;
         NiObjectNET_GetOrCreateExtraData_lambda_015c1785(this, BSSegmentDataStorage_TagS, &tmp);
-        if ((void*)spSegmentData != (void*)value7)
+        if ((void*)spSegmentData != value7)
         {
             BSGeometrySegmentData* value12 = spSegmentData;
             if (value7 != 0)

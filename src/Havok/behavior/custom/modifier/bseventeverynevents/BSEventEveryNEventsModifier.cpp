@@ -116,7 +116,7 @@ BSEventEveryNEventsModifier::BSEventEveryNEventsModifier(hkFinishLoadedObjectFla
     *reinterpret_cast<const void**>(this) = BSEventEveryNEventsModifier_vftable;
     m_calculatedNumberOfEventsBeforeSend = m_numberOfEventsBeforeSend;
     if (finishing) {
-        *reinterpret_cast<char*>(reinterpret_cast<uint8_t*>(this) + 0x43) = 0x6c;
+        *(reinterpret_cast<uint8_t*>(this) + 0x43) = 0x6c;
     }
 }
 }   // namespace ns_BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag

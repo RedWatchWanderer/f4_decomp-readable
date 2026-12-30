@@ -2931,7 +2931,7 @@ uint8_t* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindTarget
     *(float*)((uint8_t*)l58 + 0x24) = t1;
     *(uint64_t*)((uint8_t*)l58 + 0x10) = t2;
     t4 = *(uint16_t*)(arGoalPolicy + 0x10);
-    *(uint64_t*)((uint8_t*)l58) = (uint64_t)0;
+    *(uint64_t*)(l58) = (uint64_t)0;
     *(float*)((uint8_t*)l58 + 0x28) = t3;
     *(uint16_t*)((uint8_t*)l58 + 0x18) = (uint16_t)t4;
     t5 = *(uint64_t*)(arGoalPolicy + 0x28);
@@ -2953,11 +2953,11 @@ uint8_t* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindTarget
             ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l58 + 0x30)) + 0x8))(*(uint64_t*)((uint8_t*)l58 + 0x30));
         }
     }
-    t9 = *(uint64_t*)((uint8_t*)l58);
+    t9 = *(uint64_t*)(l58);
     if ((t9 != (uint64_t)0)) {
         interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t9 + 0x8));
         if ((interlockedDecrement2 == 0)) {
-            ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l58))))(*(uint64_t*)((uint8_t*)l58), 1);
+            ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(l58))))(*(uint64_t*)(l58), 1);
         }
     }
     return (uint8_t*)combatPathingGoalPolicyFindTargetLocation;

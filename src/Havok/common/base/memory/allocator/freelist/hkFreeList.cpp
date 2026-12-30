@@ -548,7 +548,7 @@ void hkFreeList::walkMemory(hkMemoryWalkCallback callback, int pool, void* param
         hkUint8* end = cur + m_elementSize * block->m_numElements;
         for (; cur < end; cur += m_elementSize)
         {
-            if ((void*)cur == (void*)freeElement)
+            if (cur == (void*)freeElement)
             {
                 callback(cur, m_elementSize, false, pool, param);
                 freeElement = freeElement->m_next;
@@ -721,7 +721,7 @@ void* hkFreeList::addSpace()
 		}
 		else
 		{
-			hk_size_t numElements = (size - (start - static_cast<hkUint8*>(mem))) / m_elementSize;
+			hk_size_t numElements = (size - (start - mem)) / m_elementSize;
 			block->m_elements = start;
 			block->m_numElements = numElements;
 		}
@@ -741,7 +741,7 @@ void* hkFreeList::addSpace()
 		hkUint8* start = (hkUint8*)( ((hk_size_t(block + 1)) + ((m_align)-1)) & (~((m_align)+(hk_size_t(block + 1))*0-1)) );
 		block->m_elementsAlloc = 0;
 
-		block->m_numElements = (size - (start - static_cast<hkUint8*>(mem))) / m_elementSize;
+		block->m_numElements = (size - (start - mem)) / m_elementSize;
 		block->m_elements = start;
 	}
 

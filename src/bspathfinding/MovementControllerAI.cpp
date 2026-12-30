@@ -858,7 +858,7 @@ struct ScrapAllocatorFunctor
 uint32_t BSTArray_Add_MovementArbiter(ArbiterArray* self, MovementArbiter* aP0)
 {
     ScrapAllocatorFunctor functor;
-    functor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.pAllocator = &self->allocator;
     uint32_t uiAllocSize = self->allocator.uiAllocSize;
     uint32_t result = self->base.AddUninitialized(
@@ -1563,7 +1563,7 @@ bool MovementControllerAI_ForEachArbiterMapping_AddAgentToArbiters(IndexTable* s
         if (self->flags10 & 0x80000000)
             table = (void**)&self->inline18;
         else
-            table = (void**)self->inline18;
+            table = self->inline18;
 
         Element* element = (Element*)((uintptr_t)table[index] & ~(uintptr_t)1);
         element->vtable->apply(element, context);
@@ -2955,7 +2955,7 @@ BSContainer::ForEachResult AddAgentToArbiters::operator()(MovementAgent* apAgent
         BSTTuple<unsigned int,unsigned int> const* const tupleData = arMappingArray.m_pData;
         unsigned int index = TupleFirstIndexMapping(tupleData[i]);
         ArbiterSmartPtr* data = (arbiters.m_uFlags & 0x80000000u)
-            ? (ArbiterSmartPtr*)arbiters.m_inline : arbiters.m_pData;
+            ? arbiters.m_inline : arbiters.m_pData;
         ArbiterSmartPtr& arbiter = data[index];
         void* obj = arbiter.get();
         ((void (*)(void*, ActiveAgentSmartPtr*))(*(void***)obj)[0x78 / 8])(obj, &attachAgent);

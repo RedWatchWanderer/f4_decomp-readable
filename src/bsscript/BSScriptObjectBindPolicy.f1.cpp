@@ -667,9 +667,9 @@ struct FixedString
 struct Record
 {
     Record(Record&& other)
-        : m_name(static_cast<LocalFixedString&&>(other.m_name)),
+        : m_name(other.m_name),
           m_type(other.m_type),
-          m_value(static_cast<FixedString&&>(other.m_value))
+          m_value(other.m_value)
     {
     }
 
@@ -690,7 +690,7 @@ inline Record& Record::operator=(Record&& other)
 
 void std_swap_bnet_MediaLink(Record& a, Record& b)
 {
-    Record tmp(static_cast<Record&&>(a));
+    Record tmp(a);
     a = static_cast<Record&&>(b);
     b = static_cast<Record&&>(tmp);
 }

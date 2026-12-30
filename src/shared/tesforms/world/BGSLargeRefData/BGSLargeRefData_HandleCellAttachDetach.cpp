@@ -349,7 +349,7 @@ void BGSLargeRefData::HandleCellAttachDetach(TESObjectCELL* apCell, bool abAttac
             for (uint32_t i = 0; i < uiCount; ++i) {
                 TESForm* pForm = TESForm_GetFormByNumericID((*pRefArray)[i].iFormID);
                 if (pForm) {
-                    TESObjectREFR* pRef = const_cast<TESForm*>(pForm)->IsReference();
+                    TESObjectREFR* pRef = pForm->IsReference();
                     NiPointer<TESObjectREFR> spRef(pRef);
                     if (pRef && IsLargeRef(pRef) && pRef->Get3D()) {
                         if (spRef->GetVisibleDistant() && !spRef->IsLargeRefSkipped()) {

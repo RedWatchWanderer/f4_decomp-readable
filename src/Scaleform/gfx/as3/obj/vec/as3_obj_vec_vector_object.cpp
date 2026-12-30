@@ -9607,7 +9607,7 @@ __int64 Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ctor(__int64 obj, 
     __int64 value8;
     Scaleform_GFx_AS3_InstanceTraits_RTraits_ctor(obj, value, value2, value3, value4, (unsigned char)(unsigned int)flag, (unsigned char)(unsigned int)flag2);
     *(__int64*)(obj + 0x70) |= (__int64)1;
-    *(int*)((char*)obj + 0x78) = 11;
+    *(int*)(obj + 0x78) = 11;
     *(int*)(obj + 0x68) = 120;
     *(__int64*)obj = (__int64)Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_vftable;
     __int64 ptr = *(__int64*)Scaleform_GFx_AS3_fl_vec_Vector_objectCI;

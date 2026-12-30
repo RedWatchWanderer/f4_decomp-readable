@@ -1508,8 +1508,8 @@ extern "C" int32_t XmlInitEncoding(Target* self, void* param_rdx, void* param_r8
     self->field8d = static_cast<uint8_t>(result);
     self->field90 = param_rdx;
     self->vtable0 = &initScanProlog;
-    self->vtable8 = reinterpret_cast<void*>(&initScanContent);
-    self->field68 = reinterpret_cast<void*>(&initUpdatePosition);
+    self->vtable8 = &initScanContent;
+    self->field68 = &initUpdatePosition;
     *reinterpret_cast<void**>(param_rdx) = self;
     return 1;
 }
@@ -1596,9 +1596,9 @@ extern "C" int32_t XmlInitEncodingNS(Target* self, void* param_rdx, void* param_
     }
     self->field8d = static_cast<uint8_t>(result);
     self->field90 = param_rdx;
-    self->vtable0 = reinterpret_cast<void*>(&initScanPrologNS);
-    self->vtable8 = reinterpret_cast<void*>(&initScanContentNS);
-    self->field68 = reinterpret_cast<void*>(&initUpdatePosition);
+    self->vtable0 = &initScanPrologNS;
+    self->vtable8 = &initScanContentNS;
+    self->field68 = &initUpdatePosition;
     *reinterpret_cast<void**>(param_rdx) = self;
     return 1;
 }
@@ -1803,7 +1803,7 @@ MaskEffect* Scaleform_Render_MaskEffect_ctor(MaskEffect* apArg1, void* apArg2, i
     StackObj20 tmp;
     void* next = apArg5;
     (&apArg1->m8)[0] = next;
-    (&apArg1->m0)[0] = (void*)Scaleform_Render_MaskEffect_vftable;
+    (&apArg1->m0)[0] = Scaleform_Render_MaskEffect_vftable;
     int zero = 0;
     (&apArg1->m10)[0] = zero;
     Object2* result = Scaleform_Render_SortKey_ctor_SortKeyMaskType(&tmp, zero);
@@ -1845,7 +1845,7 @@ MaskEffect* Scaleform_Render_MaskEffect_ctor(MaskEffect* apArg1, void* apArg2, i
     apArg1->md8 = apArg3;
     void* matrix = apArg4->m0;
     (&apArg1->me0)[0] = matrix;
-    if (matrix != (void*)Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)
+    if (matrix != Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)
     {
         ++((Object7*)(*(void**)matrix))->m8;
     }

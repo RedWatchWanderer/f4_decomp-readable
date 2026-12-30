@@ -13353,7 +13353,7 @@ void BlurFilter::clone(SPtr<BitmapFilter>& result)
     ((BlurFilterData*)r->FilterData)->Passes = qual;
 
     BitmapFilter* old = result.pObject;
-    if ((void*)r != old) {
+    if (r != old) {
         if (old) {
             if ((uintptr_t)old & 1)
                 result.pObject = (BitmapFilter*)((uintptr_t)old - 1);

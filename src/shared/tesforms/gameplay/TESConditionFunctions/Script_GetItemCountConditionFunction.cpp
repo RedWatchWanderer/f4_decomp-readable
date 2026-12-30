@@ -69,10 +69,10 @@ public:
 class InventoryItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     const BGSInventoryItem* QBuffer() const {
-        return size == 0 ? static_cast<const BGSInventoryItem*>(nullptr) : static_cast<const BGSInventoryItem*>(data);
+        return size == 0 ? nullptr : static_cast<const BGSInventoryItem*>(data);
     }
     const BGSInventoryItem* QEnd() const {
-        return size == 0 ? static_cast<const BGSInventoryItem*>(nullptr) : static_cast<const BGSInventoryItem*>(data) + size;
+        return size == 0 ? nullptr : static_cast<const BGSInventoryItem*>(data) + size;
     }
 
     // Q14: constructing ItemConstIterator directly from QBuffer()/QEnd() keeps the original loop register assignment

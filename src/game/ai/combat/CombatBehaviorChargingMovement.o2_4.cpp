@@ -181,7 +181,7 @@ void AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator(HeapArrayF
     uint32_t capacity = array->capacity;
     if (needed > capacity) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-        BSTArrayBase_SetAllocSize(&static_cast<BSTArrayBase&>(*array), allocator, capacity, needed, 0x28);
+        BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, needed, 0x28);
     }
 }
 }   // namespace ns_AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator

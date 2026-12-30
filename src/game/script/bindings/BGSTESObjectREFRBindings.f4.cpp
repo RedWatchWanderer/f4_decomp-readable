@@ -915,7 +915,7 @@ BSScript::Variable GameScript::RemoveComponentFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -1936,7 +1936,7 @@ BSScript::Variable GameScript::MoveToFunctor::MoveObject(TESObjectREFR& arObj)
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -2190,7 +2190,7 @@ BSScript::Variable GameScript::MoveToNearestNavmeshLocFunctor::MoveObject(TESObj
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -2388,7 +2388,7 @@ BSScript::Variable GameScript::DamageObjectFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -3003,7 +3003,7 @@ BSScript::Variable GameScript::EnableFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -3347,7 +3347,7 @@ BSScript::Variable GameScript::DisableFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -3551,7 +3551,7 @@ BSScript::Variable GameScript::DeleteFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -3860,7 +3860,7 @@ BSScript::Variable GameScript::ForceAddRemoveRagdollFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -4199,7 +4199,7 @@ BSScript::Variable GameScript::ApplyHavokImpulseFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -4547,7 +4547,7 @@ BSScript::Variable GameScript::ResetFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -5143,7 +5143,7 @@ BSScript::Variable GameScript::WaitForResourceRecalcFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -5340,7 +5340,7 @@ BSScript::Variable GameScript::ClearDestructionFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -6544,7 +6544,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -6869,7 +6869,7 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
         if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
         {
             BSScript_Variable_QNoneValue_local_static_guard |= 1;
-            ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+            ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
             atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
         }
         apVM->ReturnLatentResult(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -7354,7 +7354,7 @@ bool EnableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVi
         if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
         {
             BSScript_Variable_QNoneValue_local_static_guard |= 1;
-            ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+            ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
             atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
         }
         apVM->ReturnLatentResult(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -10373,7 +10373,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -10693,7 +10693,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -11001,7 +11001,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -11214,7 +11214,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -12126,7 +12126,7 @@ void LogFormError(const TESForm* apForm, const char* apMessage, BSScript::IVirtu
 bool mem_ObjectReference_PlayAnimation(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, const BSFixedString& arg1)
 {
     bool bResult = false;
-    if (!(apSelf->cFormType == 0x41 ? static_cast<Actor*>(apSelf) : 0))
+    if (!(apSelf->cFormType == 0x41 ? apSelf : 0))
     {
         bResult = apSelf->kAnimGraphHolder.NotifyAnimationGraphImpl(arg1);
         if (!bResult)
@@ -13326,7 +13326,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -13734,7 +13734,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -14984,7 +14984,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -15450,7 +15450,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -16392,7 +16392,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -36457,7 +36457,7 @@ BSScript::Variable GameScript::SetMotionTypeFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;

@@ -817,12 +817,12 @@ BSSystemUtility* BSSystemUtility_scalar_deleting_dtor(BSSystemUtility* apArg1, i
     Object2* sub = (Object2*)&apArg1->mc0;
     if (sub->m18 != 0)
     {
-        sub->m18->vf4(((void*)sub->m18 != (void*)sub));
+        sub->m18->vf4((sub->m18 != (void*)sub));
         sub->m18 = 0;
     }
     if (sub->m18 != 0)
     {
-        sub->m18->vf4(((void*)sub->m18 != (void*)sub));
+        sub->m18->vf4((sub->m18 != (void*)sub));
         sub->m18 = 0;
     }
     if ((apArg2 & 1) != 0)

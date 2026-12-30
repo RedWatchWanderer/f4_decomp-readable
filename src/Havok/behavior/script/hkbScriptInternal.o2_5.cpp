@@ -10997,7 +10997,7 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
                 cursor2 = *(__int64*)(ptr3 + 0x40);
                 if (cursor2 != 0) {
                     again2:
-                    ((Callback)value)(*(__int64*)((char*)obj + 0x10), *(__int64*)cursor2);
+                    ((Callback)value)(*(__int64*)(obj + 0x10), *(__int64*)cursor2);
                     if (cursor2 == *(__int64*)(ptr3 + 0x40) + 56) {
                         ptr3 = *(__int64*)(ptr3 + 0x48);
                         if (ptr3 != 0) {
@@ -13109,10 +13109,10 @@ void CodeGenerator::onLocalFunctionName(void* name)
     }
     hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(this, name, 0, 9, 0);
     void* result3 = hkbInternal_hks_CodeGenerator_getExpStack(this);
-    Object3* result4 = (Object3*)hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
+    Object3* result4 = hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
     if (result4 != 0)
     {
-        Object4* result5 = (Object4*)hkbInternal_hks_CodeGenerator_getTopFun(this);
+        Object4* result5 = hkbInternal_hks_CodeGenerator_getTopFun(this);
         int value6 = result5->mc44;
         result4->m0 = 6;
         result4->m38 = -1;

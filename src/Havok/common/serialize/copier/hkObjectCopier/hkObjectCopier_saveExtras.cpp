@@ -246,7 +246,7 @@ void hkObjectCopier::saveExtras(
                             {
                                 if(memberOut.getSubType() != hkClassMember::TYPE_VOID)
                                 {
-                                    fixups.addGlobal( classStart + memOffsetOut, const_cast<void*>(ptrTo), const_cast<hkClass*>(memberIn.getClass()) );
+                                    fixups.addGlobal( classStart + memOffsetOut, const_cast<void*>(ptrTo), memberIn.getClass() );
                                 }
                             }
                         }
@@ -285,7 +285,7 @@ void hkObjectCopier::saveExtras(
                                         fixups.addGlobal(
                                             extrasStart + dataOut.getStreamWriter()->tell(),
                                             p,
-                                            const_cast<hkClass*>(memberIn.getClass()) );
+                                            memberIn.getClass() );
                                     }
                                 }
                                 dataOut.writeRaw( &zero, m_layoutOut.getRules().m_bytesInPointer );
@@ -415,7 +415,7 @@ void hkObjectCopier::saveExtras(
                         fixups.addGlobal(
                             classStart + memberOut.getOffset(),
                             darray->klass,
-                            const_cast<hkClass*>(&hkClassClass), true );
+                            &hkClassClass, true );
 
                         int arrayStart = extrasStart + dataOut.getStreamWriter()->tell();
 

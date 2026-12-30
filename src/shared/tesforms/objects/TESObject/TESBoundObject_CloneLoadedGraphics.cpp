@@ -906,7 +906,7 @@ public:
 // src: PC_PDB_2019 0x140325920
 void TESBoundObject::CloneLoadedGraphics(TESObjectREFR* apRequester, NiAVObject* apData3D, NiPointer<NiAVObject>& arsp3d, bool aDeepCopy)
 {
-    arsp3d = static_cast<NiAVObject*>(0);
+    arsp3d = 0;
 
     if (!bLoadMarkers.uValue.b)
     {
@@ -1039,7 +1039,7 @@ void TESBoundObject::CloneLoadedGraphics(TESObjectREFR* apRequester, NiAVObject*
         BSCloningProcess cloneData(fScale);
         if (aDeepCopy)
         {
-            arsp3d = static_cast<NiAVObject*>(0);
+            arsp3d = 0;
         }
         else
         {
@@ -1073,7 +1073,7 @@ void TESBoundObject::CloneLoadedGraphics(TESObjectREFR* apRequester, NiAVObject*
         {
             TESObjectSTAT* pStat = static_cast<TESObjectSTAT*>(pBaseObj);
             bHasMaterialObj = pStat->data.pMaterialObj != 0;
-            pMatObj = static_cast<BSMaterialObject*>(pStat->data.pMaterialObj);
+            pMatObj = pStat->data.pMaterialObj;
             fThresholdAngle = pStat->data.fMaterialThresholdAngle;
             if (bHasMaterialObj && pMatObj && pMatObj->DirectionalData.biSinglePass)
             {

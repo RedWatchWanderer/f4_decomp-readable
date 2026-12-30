@@ -871,7 +871,7 @@ public:
 
     unsigned int GetBitOffset(const void* apStart) const
     {
-        return (unsigned int)(((const char*)pCurrent - (const char*)apStart) * 8 + uiBit);
+        return (unsigned int)(((const char*)pCurrent - apStart) * 8 + uiBit);
     }
 
     const uint64_t* pCurrent;   // 00

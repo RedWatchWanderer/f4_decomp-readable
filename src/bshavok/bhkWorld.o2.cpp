@@ -757,11 +757,11 @@ void atexit_bhkWorld_WindActionPoolA(void)
                 remaining--;
             } while (remaining != 0);
         }
-        BSTArrayHeapAllocator_Deallocate((void*)bhkWorld_WindActionPoolA);
+        BSTArrayHeapAllocator_Deallocate(bhkWorld_WindActionPoolA);
         (&bhkWorld_WindActionPoolA_iSize[0])[0] = (uint32_t)zero;
     }
-    BSTArrayBase_dtor((void*)bhkWorld_WindActionPoolA_iSize);
-    BSTArrayHeapAllocator_dtor((void*)bhkWorld_WindActionPoolA);
+    BSTArrayBase_dtor(bhkWorld_WindActionPoolA_iSize);
+    BSTArrayHeapAllocator_dtor(bhkWorld_WindActionPoolA);
 }
 }   // namespace ns_atexit_bhkWorld_WindActionPoolA
 

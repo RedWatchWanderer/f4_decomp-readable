@@ -12777,7 +12777,7 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(uint8_t *self,uint8_
     home_8 = symbol;
     if (*(int64_t *)this_00 != 0) {
         _Var1 = Scaleform::String::BernsteinHashFunctionCIS((void const *)((uint8_t *)((int64_t)(*(uint64_t *)symbol & 0xfffffffffffffffc) + 0xc)), *(uint64_t *)(*(uint64_t *)symbol & 0xfffffffffffffffc) & 0x7fffffffffffffff, 0x1505);
-        noCaseKey = Scaleform_HashSetBase_findIndexCore_ResourceHandle_NoCaseKey ((uint8_t *)this_00,(uint8_t *)&home_8, *(uint64_t *)(*(int64_t *)this_00 + 8) & _Var1);
+        noCaseKey = Scaleform_HashSetBase_findIndexCore_ResourceHandle_NoCaseKey (this_00,(uint8_t *)&home_8, *(uint64_t *)(*(int64_t *)this_00 + 8) & _Var1);
         if (noCaseKey >= 0) goto LAB;
     }
     this_00 = (uint8_t *)0x0;
@@ -15145,9 +15145,9 @@ public:
 const char* Scaleform::GFx::MovieDefImpl::GetFileURL() const
 {
     unsigned long long handle = *(const unsigned long long*)((const char*)this + 0x38);
-    handle = *(const unsigned long long*)((const char*)handle + 0x18);
-    handle = *(const unsigned long long*)((const char*)handle + 0x40);
-    handle = *(const unsigned long long*)((const char*)handle + 0x48);
+    handle = *(const unsigned long long*)(handle + 0x18);
+    handle = *(const unsigned long long*)(handle + 0x40);
+    handle = *(const unsigned long long*)(handle + 0x48);
     return (const char*)(handle & ~(unsigned long long)3) + 0xc;
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetFileURL

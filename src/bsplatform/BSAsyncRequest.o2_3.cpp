@@ -607,7 +607,7 @@ void bnet_AsyncOperationProxy_operator_assign(void*, void*);
 
 Object2* BSPlatform_BSAsyncRequest_operator_assign(Object2* apArg1, Object* apArg2)
 {
-    if ((void*)apArg1 != (void*)apArg2)
+    if (apArg1 != (void*)apArg2)
     {
         bnet_AsyncOperationProxy_operator_assign(&apArg1->m8, &apArg2->m8);
         apArg1->m28 = apArg2->m28;
@@ -672,7 +672,7 @@ Object* Object::BSPlatform_BSAsyncRequest_operator_assign_char(const Object& oth
         Function* dst = &callable;
         if (dst != src) {
             if (dst->impl) {
-                dst->impl->Release((void*)dst->impl != (void*)dst);
+                dst->impl->Release(dst->impl != (void*)dst);
                 dst->impl = 0;
             }
             std_Func_class_Resetm_BSPlatform_char(dst, src);

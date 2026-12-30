@@ -168,7 +168,7 @@ __forceinline void ActorWithWeapon::CanUseImpl(const BGSObjectInstanceT<TESObjec
             BGSAnimationSubGraphDataSingleton::Role eRole = BGSAnimationSubGraphDataSingleton::SGR_WEAPON;
             // Q14: The fallback call takes a distinct role temporary.
             BGSAnimationSubGraphDataSingleton::Role eFallbackRole;
-            bool bHasSubgraph = BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->HasSubgraphData(pRace->iFormID, eRole, static_cast<const IKeywordFormBase&>(*this), keywordBaseArray, false)
+            bool bHasSubgraph = BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->HasSubgraphData(pRace->iFormID, eRole, (*this), keywordBaseArray, false)
                 || !BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->HasSubgraphData(pRace->iFormID, (eFallbackRole = BGSAnimationSubGraphDataSingleton::SGR_WEAPON, eFallbackRole), false);
             arResult = bHasSubgraph;
             return;

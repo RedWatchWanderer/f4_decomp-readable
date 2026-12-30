@@ -40,7 +40,7 @@ namespace hkBlockStreamBase
 
         __forceinline int getBlockBytesLeft() const
         {
-            return int(((const char*)m_currentBlock->end()) - ((const char*)m_currentByteLocation));
+            return int(((const char*)m_currentBlock->end()) - (m_currentByteLocation));
         }
 
     protected:

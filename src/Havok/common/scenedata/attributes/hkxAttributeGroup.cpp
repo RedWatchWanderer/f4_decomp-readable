@@ -151,7 +151,7 @@ int* hkxAttributeGroup_getMatrixValue(void* group, int* result, const char* name
             builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, name));
             builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, str_not_found_in));
             builder = hkOstream_operator_shl_hkStringPtr(builder, group);
-            reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, str_attribute_group));
+            hkOstream_operator_shl_char_2(builder, str_attribute_group);
 
             hkError_messageWarning(0xabbaab81, frame.buffer, str_Attributes_hkxAttributeGroup_cpp, 0xc1);
             hkErrStream_dtor(&frame.message);

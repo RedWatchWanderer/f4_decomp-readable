@@ -112,7 +112,7 @@ struct CombatHandlePtrProxy
     CombatHandlePtrProxy(const NiPointer<Actor>& aspObject, ActorHandle ahObject)
         : pObject(aspObject)
     {
-        hObject.iBits = (aspObject ? static_cast<const ActorHandle&>(BSUntypedPointerHandle_21_5_hNull) : ahObject).iBits;
+        hObject.iBits = (aspObject ? BSUntypedPointerHandle_21_5_hNull : ahObject).iBits;
     }
 };
 

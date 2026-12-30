@@ -8002,7 +8002,7 @@ namespace Scaleform
             {
                 const SlotInfo& si = tr.GetSlotInfo(AbsoluteIndex(ind, tr));
 
-                return const_cast<SlotInfo&>(si).GetDataType(tr.GetVM());
+                return si.GetDataType(tr.GetVM());
             }
 
         }

@@ -732,6 +732,6 @@ CacheEffect* BlendModeEffect::Create(TreeCacheNode* node, const State* stateArg,
     HMatrix     m = node->GetMatrixPool().CreateMatrix(areaMatrix);
     const TreeNode::NodeData* nodeData = node->GetNodeData();
     m.SetCxform(nodeData->Cx);
-    return new((Scaleform::MemAddressPtr)((void*)node)) BlendModeEffect(node, m, *(BlendState*)stateArg, next);
+    return new((Scaleform::MemAddressPtr)(node)) BlendModeEffect(node, m, *(BlendState*)stateArg, next);
 }
 }}

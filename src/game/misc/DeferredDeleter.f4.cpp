@@ -5111,14 +5111,14 @@ struct S_140d33950 {
 };
 
 void S_140d33950::QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* self) {
-    uint64_t* item = (uint64_t*)BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next((char*)this + 0x500);
+    uint64_t* item = (uint64_t*)BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(this + 0x500);
     if (item) {
         *item = *self;
         BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(this + 0x100, item);
         return;
     }
     LockGuard_140d33950 lock((BSSpinLock*)(this + 0x900));
-    item = (uint64_t*)BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve((char*)this + 0x908);
+    item = (uint64_t*)BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve(this + 0x908);
     if (item) {
         *item = *self;
     }

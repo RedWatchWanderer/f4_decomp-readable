@@ -802,7 +802,7 @@ void* BSPathingLocation::SetLocationAndCell(const NiPoint3& apArg2, Object3* apA
     (&Location_z)[0] = apArg2.z;
     uiFlags = 0;
     usTriangle = 0xffff;
-    if ((void*)apArg3->m0 != (void*)spCell)
+    if (apArg3->m0 != (void*)spCell)
     {
         void* value3 = apArg3->m0;
         Object5* value4 = spCell;

@@ -2354,8 +2354,8 @@ class BSIntrusiveRefCounted
 public:
     BSIntrusiveRefCounted() : uiRefCount(0) {}
 
-    uint32_t IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+    uint32_t IncRef() { return _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
     uint32_t uiRefCount;    // +0x00
 };
@@ -2677,8 +2677,8 @@ class BSIntrusiveRefCounted
 public:
     BSIntrusiveRefCounted() : uiRefCount(0) {}
 
-    uint32_t IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+    uint32_t IncRef() { return _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
     uint32_t uiRefCount;    // +0x00
 };
@@ -3032,8 +3032,8 @@ class BSIntrusiveRefCounted
 public:
     BSIntrusiveRefCounted() : uiRefCount(0) {}
 
-    uint32_t IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+    uint32_t IncRef() { return _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
     uint32_t uiRefCount;    // +0x00
 };

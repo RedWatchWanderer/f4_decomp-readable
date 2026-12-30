@@ -2856,9 +2856,9 @@ int32_t hkSortedTree_insert(int64_t *self,int64_t *value)
   }
   int32_t i1 = (int32_t)self[3];
   int64_t nodes = self[0];
-  uint32_t freeIndex = *(uint32_t*)((uint8_t*)nodes + ((int64_t)(int32_t)self[3] + (int64_t)(int32_t)self[3] * 2) * 8 + 0x10);
+  uint32_t freeIndex = *(uint32_t*)(nodes + ((int64_t)(int32_t)self[3] + (int64_t)(int32_t)self[3] * 2) * 8 + 0x10);
   *(int32_t*)((uint8_t*)self + 0x18) = (int32_t)freeIndex;
-  *(int64_t*)((uint8_t*)nodes + ((int64_t)i1 + (int64_t)i1 * 2) * 8) = *value;
+  *(int64_t*)(nodes + ((int64_t)i1 + (int64_t)i1 * 2) * 8) = *value;
   hkSortedTree_insertNode(self,i1);
   ++*(int32_t*)((uint8_t*)self + 0x10);
   return i1;
@@ -3674,7 +3674,7 @@ HashSlotCopy* hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_reserve
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc), reinterpret_cast<LocalHashTable*>((HashTable*)table), capacity, 8);
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), &hkContainerHeapAllocator_s_alloc, reinterpret_cast<LocalHashTable*>((HashTable*)table), capacity, 8);
     }
     else
     {

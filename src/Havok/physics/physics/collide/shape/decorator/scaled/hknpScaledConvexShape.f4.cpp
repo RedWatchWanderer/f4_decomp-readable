@@ -141,7 +141,7 @@ public:
 	{
 		m_scale = scale;
 		m_convexRadius = m_coreShape->m_convexRadius;
-		hknpShapeUtil::calcScalingParameters(static_cast<const hknpConvexShape*>(m_coreShape)->getType(), static_cast<const hknpConvexShape*>(m_coreShape)->m_vertices.begin(), static_cast<const hknpConvexShape*>(m_coreShape)->m_vertices.getSize(), mode, &m_scale, &m_convexRadius, &m_translation);
+		hknpShapeUtil::calcScalingParameters(m_coreShape->getType(), static_cast<const hknpConvexShape*>(m_coreShape)->m_vertices.begin(), static_cast<const hknpConvexShape*>(m_coreShape)->m_vertices.getSize(), mode, &m_scale, &m_convexRadius, &m_translation);
 		m_scale.setInt24W(m_scale.allComponentsEqual<3>());
 		if (getMutationSignals())
 		{

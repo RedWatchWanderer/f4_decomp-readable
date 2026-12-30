@@ -456,9 +456,9 @@ unsigned int BGSQuestInstanceText_GetFullNameFormIDForRef(__int64 arRef)
         return *(uint32_t*)(p + 0x14);
     if ((uint8_t)TESObjectREFR_IsLeveledCreature() != 0)
     {
-        p = (uint8_t*)ExtraDataList_GetLevCreaOriginalBase(*(__int64*)((uint8_t*)arRef + 0x100));
+        p = (uint8_t*)ExtraDataList_GetLevCreaOriginalBase(*(__int64*)(arRef + 0x100));
         if (p != 0 && TESActorBaseData_GetTemplateUseFlag((__int64)(p + 0x68), 7))
-            p = (uint8_t*)ExtraDataList_GetLevCreaTemplate(*(__int64*)((uint8_t*)arRef + 0x100), 7);
+            p = (uint8_t*)ExtraDataList_GetLevCreaTemplate(*(__int64*)(arRef + 0x100), 7);
     }
     while (p != 0 && TESActorBaseData_GetTemplateUseFlag((__int64)(p + 0x68), 7))
     {

@@ -1316,7 +1316,7 @@ void hkArrayBase_hkaSkeleton_Partition_pushBack(EntryArray* array, void* lock, c
     Partition* slot = &array->data[array->size];
     if (slot != 0)
     {
-        hkStringPtr_ctor_2((void*)slot, (void*)entry);
+        hkStringPtr_ctor_2(slot, (void*)entry);
         slot->m_startBoneIndex = entry->m_startBoneIndex;
         slot->m_numBones = entry->m_numBones;
     }
@@ -1743,7 +1743,7 @@ void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack(EntryArray*
     Partition* slot = &array->data[array->size];
     if (slot != 0)
     {
-        hkStringPtr_ctor_2((void*)slot, (void*)entry);
+        hkStringPtr_ctor_2(slot, (void*)entry);
         slot->m_startBoneIndex = entry->m_startBoneIndex;
         slot->m_numBones = entry->m_numBones;
     }

@@ -442,7 +442,7 @@ unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* ap
     unsigned char result = Projectile_IsValidImpact(apArg2->pCollidee, t1, apArg1, apArg2->CollisionBodyId);
     if (result != 0)
     {
-        Object2* result2 = (Object2*)Projectile_GetProjectileBase(apArg1);
+        Object2* result2 = Projectile_GetProjectileBase(apArg1);
         unsigned char flag = (unsigned char)(result2->mc0 >> 0xc);
         void* value10 = apArg1->ImpactsA_pBuffer;
         if ((1 & flag) != 0 && apArg1->ImpactsA_pBuffer != 0)
@@ -479,7 +479,7 @@ unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* ap
         {
             Projectile_CheckExplosion(apArg1, 0.0f);
         }
-        Object2* result7 = (Object2*)Projectile_GetProjectileBase(apArg1);
+        Object2* result7 = Projectile_GetProjectileBase(apArg1);
         unsigned char flag2 = (unsigned char)(result7->mc0 >> 0xc);
         if ((flag2 & 1) != 0 && result5 != (unsigned int)-1)
         {
@@ -1276,7 +1276,7 @@ BSVisitControl TraverseScenegraphNodes(NiAVObject* ap3D, UnregisterBeamSinkVisit
         if (pNode) {
             NiTimeController* pCtrl = NiObjectNET_GetController(pNode, &BSProceduralLightningController_ms_RTTI);
             if (pCtrl) {
-                BSTEventSource_BSProceduralGeomEvent_UnregisterSink(reinterpret_cast<uint8_t*>(pCtrl) + 0x48, static_cast<BSProceduralGeomEventSink*>(visitor.pBeam));
+                BSTEventSource_BSProceduralGeomEvent_UnregisterSink(reinterpret_cast<uint8_t*>(pCtrl) + 0x48, visitor.pBeam);
             }
             uint16_t usCount = pNode->m_usFirstFree;
             for (uint32_t i = 0; i < usCount && eResult != kStop; ++i) {
@@ -1420,7 +1420,7 @@ char* SettingT_INISettingCollection_ctor_BeamProjectile(char* self, char* apID, 
 {
     *reinterpret_cast<char**>((self + 0x10)) = apID;
     *reinterpret_cast<uint32_t*>((self + 0x8)) = 0;
-    *reinterpret_cast<uint8_t*>((self + 0x8)) = acValue;
+    *((self + 0x8)) = acValue;
     *reinterpret_cast<char**>(self) = SettingT_INISettingCollection_vftable;
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x63;

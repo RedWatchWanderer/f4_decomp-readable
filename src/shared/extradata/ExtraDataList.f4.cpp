@@ -2938,7 +2938,7 @@ void ExtraDataList::SetPackageStartLocation(TESWorldSpace* apWorld, TESObjectCEL
     if (!pExtra) {
         AddExtra(new ExtraPackageStartLocation(apWorld, apIntCell, aPt, afzrotation));
     } else {
-        pExtra->pWorldOrCell = apWorld ? reinterpret_cast<TESForm*>(apWorld) : reinterpret_cast<TESForm*>(apIntCell);
+        pExtra->pWorldOrCell = apWorld ? reinterpret_cast<TESForm*>(apWorld) : apIntCell;
         pExtra->kPos = aPt;
     }
 }
@@ -8341,7 +8341,7 @@ struct TaskPtr {
     }
     TaskPtr(const TaskPtr& o) : p(o.p) {
         if (p)
-            _InterlockedIncrement((long*)((char*)p + 0x30));
+            _InterlockedIncrement((long*)(p + 0x30));
     }
     ~TaskPtr() {
         AddCellGrassTask* q = p;
@@ -9444,7 +9444,7 @@ uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *arLi
             MemoryContextScope ctx0(0x5e);
             this_00 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('P')));
             if (this_00 != (uint8_t *)0x0) {
-                ((ExtraLinkedRef *)((uint8_t *)this_00))->SetLinkedRef((BGSKeyword *)(v4), (TESObjectREFR *)((uint8_t *)0x0), false);
+                ((ExtraLinkedRef *)(this_00))->SetLinkedRef((BGSKeyword *)(v4), (TESObjectREFR *)((uint8_t *)0x0), false);
             }
         }
         ((ExtraDataList *)(*(uint8_t **)(w_v5.v + 0x100)))->RemovePromotedRefOwner((TESForm *)(*(uint8_t **)*a1));

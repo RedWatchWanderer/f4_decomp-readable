@@ -238,7 +238,7 @@ extern "C" void std_Destroy_range_Json_OurReader_StructuredError_Nonscalar_ptr_i
         }
         *reinterpret_cast<uint64_t*>(p) = 0xF;
         *reinterpret_cast<uint64_t*>(p - 8) = 0;
-        *reinterpret_cast<uint8_t*>(p - 0x18) = 0;
+        *(p - 0x18) = 0;
         p += 0x30;
     } while (p - 0x28 != end);
 }
@@ -275,7 +275,7 @@ extern "C" void std_Destroy_range_Json_Reader(uint8_t* self, uint8_t* end)
         }
         *reinterpret_cast<uint64_t*>(p) = 0xF;
         *reinterpret_cast<uint64_t*>(p - 8) = 0;
-        *reinterpret_cast<uint8_t*>(p - 0x18) = 0;
+        *(p - 0x18) = 0;
         p += 0x30;
     } while (p - 0x28 != end);
 }
@@ -1144,7 +1144,7 @@ public:
 void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, Json::Reader::ErrorInfo*);
 
 struct Allocator {
-    void construct(Json::Reader::ErrorInfo* p) { ::new ((void*)p) Json::Reader::ErrorInfo(); }
+    void construct(Json::Reader::ErrorInfo* p) { ::new (p) Json::Reader::ErrorInfo(); }
     void destroy(Json::Reader::ErrorInfo* p) { std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(this, p); }
 };
 
@@ -1413,7 +1413,7 @@ typedef std::pair<const Json::Value::CZString, Json::Value> JsonPair;
 // Placement-constructs a JSON map node's key and value from an existing pair.
 void std_Wrap_alloc_construct_pair(void* /*this*/, JsonPair* _Ptr, JsonPair& _V0)
 {
-    ::new ((void*)_Ptr) JsonPair(_V0);
+    ::new (_Ptr) JsonPair(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Tree_node_pair_Json_jsoncpp
 
@@ -1450,7 +1450,7 @@ typedef std::pair<const Json::Value::CZString, Json::Value> JsonPair;
 // src: PC_PDB_2019 0x141485b20
 void std_allocator_traits_construct_pair(void* /*allocator*/, JsonPair* _Ptr, JsonPair& _V0)
 {
-    ::new ((void*)_Ptr) JsonPair(_V0);
+    ::new (_Ptr) JsonPair(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Tree_node_pair_Json_jsoncpp
 
@@ -1511,7 +1511,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp
 
@@ -1527,7 +1527,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_allocator_construct_jsoncpp(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp
 
@@ -1543,7 +1543,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp(void* _Al, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp
 
@@ -1559,7 +1559,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_2(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_2
 
@@ -1575,7 +1575,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_2(void* _Al, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_2
 
@@ -1591,7 +1591,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_3(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_3
 
@@ -1607,7 +1607,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_allocator_construct_jsoncpp_2(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp_2
 
@@ -1623,7 +1623,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_3(void* _Al, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_3
 
@@ -1639,7 +1639,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp
 
@@ -1655,7 +1655,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp(void* _Al, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp
 
@@ -1671,7 +1671,7 @@ struct StructuredError {
 // Copy-constructs the error in place (placement new).
 void std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp_2(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) StructuredError(_V0);
+    ::new (_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp_2
 
@@ -1696,7 +1696,7 @@ void std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp_2(void* 
 // Copy-constructs a string in place (placement new).
 void std_allocator_traits_construct_basic_string_char_traits(void* _Al, std::string* _Ptr, std::string& _V0)
 {
-    ::new ((void*)_Ptr) std::string(_V0);
+    ::new (_Ptr) std::string(_V0);
 }
 
 // @f4 0x1414863b0

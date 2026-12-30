@@ -419,7 +419,7 @@ void BSUserContent::RemovePlatform(int apArg2)
     Object3* cur;
     BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(&me0, &tmp);
     value3 = tmp;
-    if ((void*)tmp != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0))
+    if (tmp != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0))
     {
         value = tmp;
         cur = (Object3*)value;
@@ -3839,7 +3839,7 @@ namespace ns_bnet_UgcContent_GetCategories {
     struct UgcContent { char m_pad[1];
     UgcContent* GetCategories();
 };
-UgcContent* UgcContent::GetCategories() { return (UgcContent*)((char*)this + 0x420); }
+UgcContent* UgcContent::GetCategories() { return (UgcContent*)(this + 0x420); }
 }   // namespace ns_bnet_UgcContent_GetCategories
 
 // @f4 0x142570800
@@ -4206,7 +4206,7 @@ extern "C" Cls* bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserCo
 // @f4 0x142570e80
 uint32_t bnet_UgcContent_IsCreationClubContent(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x8730);
+    return *(static_cast<const unsigned char*>(self) + 0x8730);
 }
 
 // @f4 0x142570e90
@@ -4226,19 +4226,19 @@ uint8_t bnet_VCCS_Price_IsOnSale(const FlagByteView *object)
 // @f4 0x142570ea0
 uint32_t bnet_UgcContent_IsPublic(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x2326);
+    return *(static_cast<const unsigned char*>(self) + 0x2326);
 }
 
 // @f4 0x142570eb0
 uint32_t bnet_UgcContent_IsPublished(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x2324);
+    return *(static_cast<const unsigned char*>(self) + 0x2324);
 }
 
 // @f4 0x142570ec0
 uint32_t bnet_UgcContent_IsSubscribed(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x2325);
+    return *(static_cast<const unsigned char*>(self) + 0x2325);
 }
 
 // @f4 0x142570ed0
@@ -4504,7 +4504,7 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_10()
 // @f4 0x142570fc0
 uint32_t bnet_UgcContent_IsWorkInProgress(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x2370);
+    return *(static_cast<const unsigned char*>(self) + 0x2370);
 }
 
 // @f4 0x142570fd0

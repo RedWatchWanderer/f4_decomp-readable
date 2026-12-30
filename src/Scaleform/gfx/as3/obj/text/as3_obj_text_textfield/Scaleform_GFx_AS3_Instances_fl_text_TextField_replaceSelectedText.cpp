@@ -113,7 +113,7 @@ void Scaleform::GFx::AS3::Instances::fl_text::TextField::replaceSelectedText(::S
         if (this_02 != (uint8_t *)0x0) {
             *(int *)(this_02 + 8) = *(int *)(this_02 + 8) + 1;
         }
-        v7 = ((::Scaleform::GFx::ASConstString *)((uint8_t *)a2))->GetLength();
+        v7 = ((::Scaleform::GFx::ASConstString *)(a2))->GetLength();
         v9 = (*(Sel **)(*(int64_t *)(*(int64_t *)(this_00 + 0xe0) + 0xd8) + 0x10))->Begin();
         v10 = (*(Sel **)(*(int64_t *)(*(int64_t *)(this_00 + 0xe0) + 0xd8) + 0x10))->End();
         if (v7 < 0x400) {

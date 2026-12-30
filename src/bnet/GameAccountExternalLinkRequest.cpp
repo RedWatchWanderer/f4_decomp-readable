@@ -50,7 +50,7 @@ public:
 };
 LocalGameAccountExternalLinkRequest::LocalGameAccountExternalLinkRequest(const void* session, const void* extra, const ExternalCredentials& credentials, const void*, OptionalLanguage language, const CbBase& callback)
 : SessionTokenRequest(session,str_game_account_external_link,callback) {
-    *(void**)this = (void*)bnet_GameAccountExternalLinkRequest_vftable;
+    *(void**)this = bnet_GameAccountExternalLinkRequest_vftable;
     SessionConfig* config = bnet_GlobalInfo_GetProduct(session);
     const char* clientId = config->clientId;
     if (bnet_BaseHttpRequest_HasBNETKey(this) || *clientId) {

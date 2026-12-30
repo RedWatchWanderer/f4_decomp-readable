@@ -910,7 +910,7 @@ struct ScrapArray {
 void BGSObjectInstanceExtra_RecreateSubsegmentDamage(Thing* self, Thing* arRef, bool force) {
     Thing* pactor;    void* result;    ScrapArray arr;
     Collector collect;
-    pactor = (arRef->type == 0x41) ? const_cast<Thing*>(arRef) : (Thing*)0;
+    pactor = (arRef->type == 0x41) ? arRef : (Thing*)0;
     if (!pactor) return;
     if (!testFlag(pactor->holder418->flags, 12)) return;
     Thing* pactorRoot = ActorPreventSubsegmentDamage_DO_pForm;
@@ -9641,13 +9641,13 @@ void BGSSaveGameBuffer::SaveData(char* data, uint32_t size, uint32_t meta)
         char value = *data;
         uint32_t next = iBufferPosition + 1;
         if (next > iBufferSize)
-            BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<BGSSaveGameBuffer*>(this), next);
+            BGSSaveGameBuffer_ExpandBuffer(this, next);
         Buffer.pBuffer[iBufferPosition] = value;
         iBufferPosition = next;
     }
     else
     {
-        BGSSaveGameBuffer_SaveDataEndian(reinterpret_cast<BGSSaveGameBuffer*>(this), data, size, 1, meta);
+        BGSSaveGameBuffer_SaveDataEndian(this, data, size, 1, meta);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_uchar

@@ -92,11 +92,11 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
     uint32_t RVar2;
     uint8_t *this_00;
 
-    RVar2 = ((uint32_t)(((BSScript::TypeInfo *)((uint8_t *)self))->GetRawType()));
-    if ((RVar2 == 6) && (RVar2 = ((uint32_t)(((BSScript::TypeInfo *)((uint8_t *)a1))->GetRawType())), RVar2 != 6)) {
+    RVar2 = ((uint32_t)(((BSScript::TypeInfo *)(self))->GetRawType()));
+    if ((RVar2 == 6) && (RVar2 = ((uint32_t)(((BSScript::TypeInfo *)(a1))->GetRawType())), RVar2 != 6)) {
         MemoryContextScope ctx0(0x12);
         ((BSScript::Variable *)(self))->Cleanup();
-        RVar2 = ((uint32_t)(((BSScript::TypeInfo *)((uint8_t *)a1))->GetRawType()));
+        RVar2 = ((uint32_t)(((BSScript::TypeInfo *)(a1))->GetRawType()));
         if (RVar2 == 0) {
             *(uint64_t *)(self + 8) = 0;
         }

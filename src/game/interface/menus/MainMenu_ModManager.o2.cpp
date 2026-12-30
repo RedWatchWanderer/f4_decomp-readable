@@ -246,7 +246,7 @@ uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(uint64_t self, uint64
         }
         t5 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
         t6 = *(uint32_t*)((uint8_t*)(uint8_t*)t5 + 0x8);
-        *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         *(uint64_t*)((uint8_t*)l18 + 0x8) = t5;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t5 + (uint64_t)0x10), ((uint8_t*)l18), t6, 8);
         if ((addUninitialized != 0xffffffffu)) {

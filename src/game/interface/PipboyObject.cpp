@@ -1649,7 +1649,7 @@ uint32_t PipboyObject_lambda_80efccc5_operator_call(char* self, char* parameter0
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyObject_lambda_80efccc5_helper_func_cdecl(char* parameter0, char* apMember)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((apMember + 0xC));
+    uint8_t value1 = *((apMember + 0xC));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(apMember);
         (*reinterpret_cast<void (***)(char*)>(apMember))[1](apMember);

@@ -68,7 +68,7 @@ ObjectiveIterator BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::R
     const unsigned int uiRemaining = size - uiIndex - uiCount;
     const unsigned int uiMove = uiRemaining < uiCount ? uiRemaining : uiCount;
     // Q14: the place is kept as an offset into the buffer, taken after the move count (the order the game computes them in)
-    const size_t uiOffset = reinterpret_cast<char*>(pWhere) - reinterpret_cast<char*>(data);
+    const size_t uiOffset = reinterpret_cast<char*>(pWhere) - data;
     MoveItems(data, uiIndex, size - uiMove, uiMove, sizeof(BGSInstancedQuestObjective));
     size -= uiCount;
     ObjectiveIterator result;

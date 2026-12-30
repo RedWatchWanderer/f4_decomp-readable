@@ -651,8 +651,8 @@ namespace Scaleform { namespace GFx {
     // src: PC_PDB_2019 0x1421e3ef0
     DisplayObject::~DisplayObject() throw()
     {
-        *(void**)this = (void*)Scaleform_GFx_DisplayObject_vftable_RefCountBaseWeakSupport;
-        *(void**)((char*)this + 0x18) = (void*)Scaleform_GFx_DisplayObject_vftable_LogBase;
+        *(void**)this = Scaleform_GFx_DisplayObject_vftable_RefCountBaseWeakSupport;
+        *(void**)((char*)this + 0x18) = Scaleform_GFx_DisplayObject_vftable_LogBase;
 
         if (ScrollRectInfo* pscroll = pScrollRect)
         {
@@ -2224,7 +2224,7 @@ void DisplayObjectBase::GetLevelMatrix(Transform* out)
     }
 
     uint32_t zero = 0;
-    *(uint64_t*)((uint8_t*)out + 0x00) = 0x3f800000;
+    *(uint64_t*)(out + 0x00) = 0x3f800000;
     *(uint64_t*)((uint8_t*)out + 0x08) = zero;
     *(uint32_t*)((uint8_t*)out + 0x10) = zero;
     *(uint32_t*)((uint8_t*)out + 0x1c) = zero;

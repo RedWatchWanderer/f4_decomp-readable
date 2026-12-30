@@ -134,7 +134,7 @@ void ReferenceInitialData_Initialize_ReferenceLocationInitialData(char* self, ch
     *reinterpret_cast<char**>((self + 0x20)) = value4;
     uint32_t value5 = *reinterpret_cast<uint32_t*>((apReferenceLocationInitialData + 0x17));
     *reinterpret_cast<uint32_t*>((self + 0x28)) = value5;
-    *reinterpret_cast<uint8_t*>((self + 0x2C)) = 0;
+    *((self + 0x2C)) = 0;
 }
 
 // @f4 0x140cea830
@@ -158,8 +158,8 @@ void ReferenceInitialData_Initialize_CreatedReferenceInitialData(char* self, cha
     *reinterpret_cast<char**>((self + 0x20)) = value5;
     uint32_t value6 = *reinterpret_cast<uint32_t*>((apCreatedReferenceInitialData + 0x17));
     *reinterpret_cast<uint32_t*>((self + 0x28)) = value6;
-    uint8_t value7 = *reinterpret_cast<uint8_t*>((apCreatedReferenceInitialData + 0x1B));
-    *reinterpret_cast<uint8_t*>((self + 0x2C)) = value7;
+    uint8_t value7 = *((apCreatedReferenceInitialData + 0x1B));
+    *((self + 0x2C)) = value7;
 }
 }   // namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData
 
@@ -186,7 +186,7 @@ void ReferenceInitialData_Initialize_MovedReferenceInitialData(char* self, char*
     *reinterpret_cast<char**>((self + 0x20)) = value7;
     uint32_t value8 = *reinterpret_cast<uint32_t*>((apMovedReferenceInitialData + 0x17));
     *reinterpret_cast<uint32_t*>((self + 0x28)) = value8;
-    *reinterpret_cast<uint8_t*>((self + 0x2C)) = 0;
+    *((self + 0x2C)) = 0;
 }
 
 // @f4 0x140cea910

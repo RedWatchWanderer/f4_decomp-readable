@@ -1300,13 +1300,13 @@ int64_t BSPlatform_BSCreationClubManager_RefreshPS4EntitlementsAsync(void* conte
     VirtualObject* object = holder->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != (void*)holder);
+        object->unknown020((void*)object != holder);
         holder->object = NULL;
     }
     object = holder->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != (void*)holder);
+        object->unknown020((void*)object != holder);
         holder->object = NULL;
     }
     return -1;
@@ -1378,13 +1378,13 @@ int64_t BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlementsAsync(void* c
     VirtualObject* object = holder->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != (void*)holder);
+        object->unknown020((void*)object != holder);
         holder->object = NULL;
     }
     object = holder->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != (void*)holder);
+        object->unknown020((void*)object != holder);
         holder->object = NULL;
     }
     return -1;
@@ -3089,7 +3089,7 @@ void BSCreationClubManager::OnPurchaseCreation(unsigned long long a_id, void* a_
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
@@ -3226,7 +3226,7 @@ void BSCreationClubManager::OnRefreshBNetEntitlements(unsigned long long a_id, v
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
@@ -3288,7 +3288,7 @@ void BSCreationClubManager::OnRefreshFirstPartyEntitlements(unsigned long long a
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);

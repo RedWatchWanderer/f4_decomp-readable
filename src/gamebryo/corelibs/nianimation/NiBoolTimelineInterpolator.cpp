@@ -86,7 +86,7 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_CreateObject()
     if (obj)
     {
         NiBoolInterpolator_ctor_NiBoolData(obj, 0);
-        ((void**)obj)[0] = (void*)NiBoolTimelineInterpolator_vftable;
+        ((void**)obj)[0] = NiBoolTimelineInterpolator_vftable;
         obj->m_uiPreviousIdx = 0;
         obj->m_bPreviousValue = 0;
         return obj;

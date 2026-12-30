@@ -1499,7 +1499,7 @@ struct RegionMap
     __forceinline RegionPair* Find(int32_t key) const
     {
         RegionEntry* e = FindEntry(key);
-        return e ? static_cast<RegionPair*>(e) : 0;
+        return e ? e : 0;
     }
 };
 
@@ -3840,7 +3840,7 @@ void BGSChargenUtils_ResetFacialMorphSliders(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x60));
     TESNPC_ResetMorphSliderValues(value1);
-    *reinterpret_cast<uint8_t*>((self + 0x518)) = 0x1;
+    *((self + 0x518)) = 0x1;
 }
 
 // @f4 0x140caf700
@@ -3883,7 +3883,7 @@ namespace BGSCharacterMorph
     class Group
     {
     public:
-        const BSTArray<unsigned int, BSTArrayHeapAllocator>& QSliderIDs() const { return *reinterpret_cast<const BSTArray<unsigned int, BSTArrayHeapAllocator>*>(reinterpret_cast<const char*>(this) + 0x20); }
+        const BSTArray<unsigned int, BSTArrayHeapAllocator>& QSliderIDs() const { return *reinterpret_cast<const BSTArray<unsigned int, BSTArrayHeapAllocator>*>(this + 0x20); }
     };
 
     class Preset
@@ -3961,7 +3961,7 @@ public:
     void RandomizeFacialMorphSliders();
 
     TESNPC* QTargetNPC() const { return *reinterpret_cast<TESNPC* const*>(reinterpret_cast<const char*>(this) + 0x60); }
-    const BSTArray<const BGSCharacterMorph::Group*, BSTArrayHeapAllocator>& QMorphGroups() const { return *reinterpret_cast<const BSTArray<const BGSCharacterMorph::Group*, BSTArrayHeapAllocator>*>(reinterpret_cast<const char*>(this) + 0x2d8); }
+    const BSTArray<const BGSCharacterMorph::Group*, BSTArrayHeapAllocator>& QMorphGroups() const { return *reinterpret_cast<const BSTArray<const BGSCharacterMorph::Group*, BSTArrayHeapAllocator>*>(this + 0x2d8); }
     const PresetMap& QMorphPresets() const { return *reinterpret_cast<const PresetMap*>(reinterpret_cast<const char*>(this) + 0x2f0); }
     bool& QNeedsFullUpdate() { return *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x518); }
 };
@@ -4057,23 +4057,23 @@ int BGSChargenUtils_GetSkinToneColorIndex(__int64 obj)
     ptr = *(__int64 *)&((fields::BGSChargenUtils *)obj)->pSkinToneCustomizationPalette;
     result = value | -1;
     if (ptr != 0) {
-        value2 = *(unsigned short*)((char*)ptr + 0x1c);
+        value2 = *(unsigned short*)(ptr + 0x1c);
         value3 = *(__int64*)((char*)*(__int64 *)&((fields::BGSChargenUtils *)obj)->pTargetNPC + 0x300);
         if (value3 == 0) goto done;
         ptr2 = BGSCharacterTint_Entries_GetEntryByID(value3, value2);
         if (ptr2 == 0) goto done;
         ptr3 = *(__int64 *)&((fields::BGSChargenUtils *)obj)->pSkinToneCustomizationPalette;
-        value4 = *(int*)((char*)ptr2 + 0x18);
+        value4 = *(int*)(ptr2 + 0x18);
         value5 = 0;
-        value6 = *(int*)((char*)ptr3 + 0x40);
+        value6 = *(int*)(ptr3 + 0x40);
         again:
         if ((unsigned int)value5 < value6) {
-            ptr4 = *(__int64*)((char*)*(__int64*)((char*)ptr3 + 0x30) + (value5 + (value5 << 1)) * 8);
+            ptr4 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x30) + (value5 + (value5 << 1)) * 8);
             if (ptr4 != 0) {
-                if ((*(unsigned char*)((char*)ptr4 + 0x40) & 2) != 0) {
+                if ((*(unsigned char*)(ptr4 + 0x40) & 2) != 0) {
                     value7 = 0;
                 } else {
-                    value7 = *(int*)((char*)ptr4 + 0x30);
+                    value7 = *(int*)(ptr4 + 0x30);
                 }
                 result = value7 == value4 ? (unsigned int)value5 : result;
             }
@@ -5966,7 +5966,7 @@ void BGSChargenUtils::RemoveTemporaryFaceExtra(unsigned int apArg2)
         {
             Object3* sub2 = (Object3*)(((void**)sub->m0)[(unsigned int)uiTempFaceExtra]);
             TESNPC_SetTintingData(pTargetNPC, sub2->m1c, 0.0f, -1);
-            if ((void*)Actor_GetNPC(pPlayer_2) == (void*)pTargetNPC)
+            if (Actor_GetNPC(pPlayer_2) == pTargetNPC)
             {
                 PlayerCharacter_SetTintingData(pPlayer_2, sub2->m1c, 0.0f, -1);
             }
@@ -6044,7 +6044,7 @@ public:
     bool GetHasFaceExtrasApplied() const;
 
     TESNPC* QTargetNPC() const { return *reinterpret_cast<TESNPC* const*>(reinterpret_cast<const char*>(this) + 0x60); }
-    const BSTArray<TintTemplateArray*, BSTArrayHeapAllocator>& QFaceExtraEntries() const { return *reinterpret_cast<const BSTArray<TintTemplateArray*, BSTArrayHeapAllocator>*>(reinterpret_cast<const char*>(this) + 0x370); }
+    const BSTArray<TintTemplateArray*, BSTArrayHeapAllocator>& QFaceExtraEntries() const { return *reinterpret_cast<const BSTArray<TintTemplateArray*, BSTArrayHeapAllocator>*>(this + 0x370); }
 };
 
 // src: PC_PDB_2019 0x140cb0980
@@ -13206,7 +13206,7 @@ Entry* BSTScatterTableKernel_GetAt_ChargenUtils_2(Table* table, Entry* buckets, 
                 }
                 entry = (Entry*)entry->next;
             }
-            while (entry != NULL && entry != (Entry*)table->sentinel);
+            while (entry != NULL && entry != table->sentinel);
         }
     }
     return result;
@@ -14170,7 +14170,7 @@ struct TESRace_QAvailableHairColors_Data {
 
 extern "C" void* TESRace_QAvailableHairColors(TESRace_QAvailableHairColors_Struct* self, int32_t index)
 {
-    void** array = (void**)self->unk698;
+    void** array = self->unk698;
     void* ptr = array[index];
 
     if (ptr != nullptr)
@@ -14214,7 +14214,7 @@ namespace ns_BGSHeadPart_QChargenConditions {
     struct BGSHeadPart { char m_pad[1];
     BGSHeadPart* QChargenConditions();
 };
-BGSHeadPart* BGSHeadPart::QChargenConditions() { return (BGSHeadPart*)((char*)this + 0x168); }
+BGSHeadPart* BGSHeadPart::QChargenConditions() { return (BGSHeadPart*)(this + 0x168); }
 }   // namespace ns_BGSHeadPart_QChargenConditions
 
 // @f4 0x140cb9ec0

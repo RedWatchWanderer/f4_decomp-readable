@@ -3064,9 +3064,9 @@ UintScrapBSTArray* BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Conta
     array->heap = nullptr;
     array->data = nullptr;
     array->capacity = 0;
-    BSTArrayBase_ctor(static_cast<BSTArrayBase*>(array));
+    BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(array), &functor, count, sizeof(uint32_t));
+    BSTArrayBase_InitialReserve(array, &functor, count, sizeof(uint32_t));
     return array;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container

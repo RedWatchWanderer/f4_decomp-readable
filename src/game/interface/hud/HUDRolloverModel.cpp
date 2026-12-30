@@ -13653,7 +13653,7 @@ Object* BSTCachedCalculation_lambda_18a986fe_operator_call(Object* apArg1)
         result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
         if (apArg1->m8 != 0)
         {
-            if ((void*)apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 == (void*)tmp)
             {
                 goto L_b4;
             }

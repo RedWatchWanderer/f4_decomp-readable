@@ -359,7 +359,7 @@ inline const char* hkDataArray_Value::asString() const { return m_impl->asString
 inline hkReal hkDataArray_Value::asReal() const { return m_impl->asReal(m_index); }
 inline int hkDataArray_Value::asInt() const { return (int)m_impl->asInt(m_index); }
 inline hkInt64 hkDataArray_Value::asInt64() const { return m_impl->asInt64(m_index); }
-inline hkDataObject hkDataArray_Value::asObject() const { return hkDataObject(const_cast<hkDataObjectImpl*>(m_impl->asObject(m_index))); }
+inline hkDataObject hkDataArray_Value::asObject() const { return hkDataObject(m_impl->asObject(m_index)); }
 
 inline hkDataObject_Value hkDataObject::operator[](const char* name) { return m_impl->accessByName(name); }
 inline const hkDataObject_Value hkDataObject::operator[](const char* name) const { return m_impl->accessByName(name); }
@@ -1008,7 +1008,7 @@ hkResult hkDataObjectToNative::copyIntoRelArray(void* address, const hkClassMemb
     if (sizeofElem > 0)
     {
         DummyRelArray& dst = *static_cast<DummyRelArray*>(address);
-        dst.offset = hkUint16(static_cast<char*>(relArrayAddress) - static_cast<char*>(address));
+        dst.offset = hkUint16(static_cast<char*>(relArrayAddress) - address);
         relArrayAddress = hkAddByteOffset(relArrayAddress, HK_NEXT_MULTIPLE_OF(hkRelArrayUtil::RELARRAY_ALIGNMENT, dstArray.size * sizeofElem));
         dst.size = dstArray.size;
     }
@@ -1170,7 +1170,7 @@ hkResult hkDataObjectToNative::fillNativeMembers(void* dstObject, const hkDataOb
 
             hkClassMember::Type dstType = member.getType();
 
-            const hkDataObject::Value srcValue = const_cast<hkDataObject&>(srcObj)[member.getName()];
+            const hkDataObject::Value srcValue = srcObj[member.getName()];
 
             if (!srcValue.isSet())
             {

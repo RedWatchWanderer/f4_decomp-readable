@@ -571,11 +571,11 @@ bool FirstPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
             atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
         }
         Object2* result4 = apArg2->QUserEvent();
-        if ((void*)result4->m0 != (void*)UserEvents_QTogglePOV_TogglePOVStr)
+        if (result4->m0 != UserEvents_QTogglePOV_TogglePOVStr)
         {
-            Object3* result5 = (Object3*)UserEvents_QZoomOut(UserEvents_QTogglePOV_TogglePOVStr);
-            Object2* result6 = (Object2*)apArg2->QUserEvent();
-            if ((void*)result6->m0 != (void*)result5->m0)
+            Object3* result5 = UserEvents_QZoomOut(UserEvents_QTogglePOV_TogglePOVStr);
+            Object2* result6 = apArg2->QUserEvent();
+            if (result6->m0 != result5->m0)
             {
                 return false;
             }

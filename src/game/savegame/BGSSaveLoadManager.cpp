@@ -1390,7 +1390,7 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameGenerated(unsigned __int64 auiArg
 {
 	if (auiArg0)
 	{
-	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Save, 4);
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, str_Save, 4);
 	if (!(unsigned int)strnicmp)
 	{
 	return 1;
@@ -1409,7 +1409,7 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameAutosave(unsigned __int64 auiArg0
 {
 	if (auiArg0)
 	{
-	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Autosave, 8);
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, str_Autosave, 8);
 	if (!(unsigned int)strnicmp)
 	{
 	return 1;
@@ -1428,7 +1428,7 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameExitsave(unsigned __int64 auiArg0
 {
 	if (auiArg0)
 	{
-	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Exitsave, 8);
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, str_Exitsave, 8);
 	if (!(unsigned int)strnicmp)
 	{
 	return 1;
@@ -1447,7 +1447,7 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameQuicksave(unsigned __int64 auiArg
 {
 	if (auiArg0)
 	{
-	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Quicksave, 9);
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, str_Quicksave, 9);
 	if (!(unsigned int)strnicmp)
 	{
 	return 1;
@@ -6489,7 +6489,7 @@ char* SavefileMetadata_ctor(char* self)
     *reinterpret_cast<char**>((self + 0x148)) = 0;
     *reinterpret_cast<uint32_t*>((self + 0x150)) = 0;
     *reinterpret_cast<uint32_t*>((self + 0x158)) = 0;
-    *reinterpret_cast<uint8_t*>((self + 0x15C)) = static_cast<uint8_t>(0);
+    *((self + 0x15C)) = static_cast<uint8_t>(0);
     memset_2(self, 0, 0x104);
     return self;
 }

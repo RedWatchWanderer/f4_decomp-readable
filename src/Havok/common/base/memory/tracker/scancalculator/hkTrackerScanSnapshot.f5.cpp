@@ -39,7 +39,7 @@ hk_size_t __cdecl hkTrackerScanSnapshot::calcOrderedTotalUsed(const Block*const*
 	{
 		const Block* block = blocks[i];
 		const char* start = (const char*)block->m_start;
-		if (start >= (const char*)cur->m_start && start < (const char*)cur->m_start + cur->m_size)
+		if (start >= cur->m_start && start < (const char*)cur->m_start + cur->m_size)
 		{
 			continue;
 		}

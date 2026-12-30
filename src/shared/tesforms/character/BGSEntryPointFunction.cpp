@@ -1337,9 +1337,9 @@ void BGSEntryPointFunctionDataLeveledList_InitItem(BGSEntryPointFunctionDataLeve
         unsigned int id = a_self->ref.id;
         TESFile* file = a_form->GetFile(-1);
         TESForm::AddCompileIndex(id, file);
-        a_self->ref.item = (void*)RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
-                                               (const void*)TESForm_RTTI_Type_Descriptor,
-                                               (const void*)TESLevItem_RTTI_Type_Descriptor, 0);
+        a_self->ref.item = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
+                                               TESForm_RTTI_Type_Descriptor,
+                                               TESLevItem_RTTI_Type_Descriptor, 0);
         if (a_self->ref.item == nullptr) {
             a_form->vt1c8();
         }

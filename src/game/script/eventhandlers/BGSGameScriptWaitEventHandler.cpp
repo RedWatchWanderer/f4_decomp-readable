@@ -111,8 +111,8 @@ void* GameScript_WaitEventHandler_ctor(WaitEventHandler* self)
     void* p = (uint8_t*)self + 0x10;
     BSTSingletonSDMBase_pinstanceS_WaitEventHandler = p ? (void*)((uint8_t*)p - 0x10) : 0;
 
-    self->vt0 = (void*)GameScript_WaitEventHandler_vftable_TESWaitStartEvent;
-    (&self->vt8)[0] = (void*)GameScript_WaitEventHandler_vftable_TESWaitStopEvent;
+    self->vt0 = GameScript_WaitEventHandler_vftable_TESWaitStartEvent;
+    (&self->vt8)[0] = GameScript_WaitEventHandler_vftable_TESWaitStopEvent;
     self->spVM.ptr = 0;
     GameScript_Internal_BroadcastEventManager_ctor((uint8_t*)self + 0x20);
     self->spVM = *(BSTSmartPointer*)((uint8_t*)BSTSingletonSDMBase_pinstanceS_GameVM + 0xb0);
@@ -328,13 +328,13 @@ void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(((uint8_t*)l58), str_s_7, apLinePrefix);
     h8 = (uint64_t)apLinePrefix;
     BSScript_ICachedErrorMessage_ctor(((uint8_t*)l78));
-    *(uint64_t*)((uint8_t*)l78) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_vftable;
+    *(uint64_t*)(l78) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_vftable;
     *(uint64_t*)((uint8_t*)l78 + 0x8) = (uint64_t)(uint8_t*)&h8;
     BSFixedString_ctor(((uint8_t*)l68));
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t*)arLogger, ((uint8_t*)l78), 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, ((uint8_t*)l78), 0);
     BSFixedString_dtor(((uint8_t*)l68));
     BSScript_ICachedErrorMessage_dtor(((uint8_t*)l78));
-    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x20), (uint8_t*)((*(uint64_t*)((uint8_t*)l58 + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)l58 + 0x40) : (uint64_t)str_empty), str_wait, aObject, (uint8_t*)aScriptName, (uint8_t*)arLogger);
+    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x20), (uint8_t*)((*(uint64_t*)((uint8_t*)l58 + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)l58 + 0x40) : (uint64_t)str_empty), str_wait, aObject, aScriptName, arLogger);
 }
 }   // namespace ns_GameScript_WaitEventHandler_DumpEventInformationToLog
 

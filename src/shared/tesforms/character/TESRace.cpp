@@ -3305,7 +3305,7 @@ uint8_t* TESRace_CreateFacialBoneRegion(uint8_t* self, int32_t aeSex, uint32_t a
     t7 = *(uint64_t*)((self + (int64_t)aeSex * 8) + 0x698);
     t8 = *(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0x40);
     t9 = *(uint32_t*)((uint8_t*)(uint8_t*)t8 + 0x8);
-    *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     *(uint64_t*)((uint8_t*)l18 + 0x8) = t8;
     addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t8 + (uint64_t)0x10), ((uint8_t*)l18), t9, 8);
     if ((addUninitialized != 0xffffffffu)) {
@@ -3790,7 +3790,7 @@ extern "C" void* TESRace_GetOwnerMorphGroupForPreset_SEX(const TESRace* pThis, i
             found = group;
     };
 
-    FaceRelatedData* faceData = ((TESRace*)pThis)->pFaceRelatedData[aeSex];
+    FaceRelatedData* faceData = (pThis)->pFaceRelatedData[aeSex];
     void* morphGroups = nullptr;
     if (faceData != nullptr)
         morphGroups = faceData->pMorphGroupsA;
@@ -4374,7 +4374,7 @@ void TESRace::SetFaceDetailsTextureSet(int aeSex, uint32_t auiIndex, BGSTextureS
         BSTPointerArray* arr = (BSTPointerArray*)mem;
         if (mem != 0)
         {
-            BSTArrayHeapAllocator_ctor((BSTArrayHeapAllocator*)arr);
+            BSTArrayHeapAllocator_ctor(arr);
             BSTArrayBase_ctor((BSTArrayBase*)arr);
         }
         else

@@ -86,7 +86,7 @@ char* SummonCreatureEffect_ctor(char* self)
     *reinterpret_cast<uint32_t*>((self + 0xB0)) = 0;
     *reinterpret_cast<char**>((self + 0xB8)) = 0;
     *reinterpret_cast<uint16_t*>((self + 0xC0)) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint8_t*>((self + 0xC2)) = static_cast<uint8_t>(0);
+    *((self + 0xC2)) = static_cast<uint8_t>(0);
     float value2 = NiPoint3_ZERO;
     *reinterpret_cast<float*>((self + 0x98)) = value2;
     float value3 = NiPoint3_ZERO_y;
@@ -730,7 +730,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     Object4* value4;
     if (apThis->pTarget != 0)
     {
-        result2 = (Object4*)MagicTarget_GetTargetAsActor(apThis->pTarget);
+        result2 = MagicTarget_GetTargetAsActor(apThis->pTarget);
         value4 = result2;
     }
     else
@@ -2238,7 +2238,7 @@ char* SummonPlacementEffect_ctor_SummonCreatureEffect(char* self)
     *reinterpret_cast<char**>((self + 0x80)) = 0;
     *reinterpret_cast<char**>((self + 0x88)) = 0;
     *reinterpret_cast<char**>((self + 0x90)) = 0;
-    *reinterpret_cast<uint8_t*>((self + 0x98)) = static_cast<uint8_t>(0);
+    *((self + 0x98)) = static_cast<uint8_t>(0);
     return self;
 }
 }   // namespace ns_SummonPlacementEffect_ctor_SummonCreatureEffect

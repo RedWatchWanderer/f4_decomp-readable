@@ -35,7 +35,7 @@ void NiFloatInterpController::SynchronizePoseInterpolator(::NiInterpolator * pkI
 LAB:
         this_00 = (uint8_t *)0x0;
         if (v1) {
-            this_00 = (uint8_t *)a1;
+            this_00 = a1;
         }
     }
     (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x200)))(self,home_8);

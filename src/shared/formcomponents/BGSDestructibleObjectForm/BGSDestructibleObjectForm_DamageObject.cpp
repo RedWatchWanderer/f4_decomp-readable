@@ -1012,7 +1012,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                         apRef->SetOrientation(newRefRotation);
                         apRef->Update3DPosition(true);
                         newModelSwapNodeTransform.m_Translate = newModelSwapNodes[0]->GetWorldTransform().m_Translate;
-                        translate = oldModelSwapNodeTransform.m_Translate - newModelSwapNodeTransform.m_Translate + static_cast<const NiPoint3&>(apRef->data.Location);
+                        translate = oldModelSwapNodeTransform.m_Translate - newModelSwapNodeTransform.m_Translate + apRef->data.Location;
                         apRef->SetLocationOnReference(translate);
                         apRef->Update3DPosition(true);
                     }

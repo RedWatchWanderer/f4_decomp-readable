@@ -1689,7 +1689,7 @@ uint32_t CombatTargetArcArray::BSTArray_Add_BGSImpactManager(CombatTargetArc&& i
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
-    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(static_cast<CombatTargetArc&&>(item));
+    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(item);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSImpactManager

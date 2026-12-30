@@ -1947,7 +1947,7 @@ void dynamic_initializer_for_MenuVolChangedSrc() {
     BSTArrayBase_ctor(BGSSoundCategoryUtils_MenuVolChangedSrc_pPendingRegistersA_iSize);
     BSTArrayHeapAllocator_ctor(BGSSoundCategoryUtils_MenuVolChangedSrc_pPendingUnregistersA_pBuffer);
     BSTArrayBase_ctor(BGSSoundCategoryUtils_MenuVolChangedSrc_pPendingUnregistersA_iSize);
-    *(char*)BGSSoundCategoryUtils_MenuVolChangedSrc_cNotifying = 0;
+    *BGSSoundCategoryUtils_MenuVolChangedSrc_cNotifying = 0;
     atexit(atexit_BGSSoundCategoryUtils_MenuVolChangedSrc);
 }
 }

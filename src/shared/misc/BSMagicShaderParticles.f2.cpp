@@ -38,7 +38,7 @@ void BSMagicShaderParticles_Apply_NiNode(uint8_t *self,uint8_t *apNode,uint32_t 
             *(uint8_t * *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject = v4;
             if (spParticlesRoot_m_pObject2 != (uint8_t *)0x0) {
                 v4 = spParticlesRoot_m_pObject2 + 8;
-                if (_InterlockedDecrement((long *)&*(int *)v4) == 0) {
+                if (_InterlockedDecrement((long *)&*v4) == 0) {
                     (*(void (**)(uint8_t *))(*(int64_t *)spParticlesRoot_m_pObject2 + 8))(spParticlesRoot_m_pObject2);
                 }
             }

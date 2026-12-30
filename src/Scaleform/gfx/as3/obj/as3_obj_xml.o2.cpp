@@ -4403,7 +4403,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*, Object*);
 
 void* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_operator_assign(Object3* apArg1, Object* apArg2)
 {
-    if ((void*)apArg2 != (void*)apArg1)
+    if (apArg2 != (void*)apArg1)
     {
         if (apArg2->m0 != 0)
         {
@@ -4551,7 +4551,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*, Object*);
 
 void* Scaleform_GFx_AS3_SPtr_operator_assign_fl_XML(Object3* apArg1, Object* apArg2)
 {
-    if ((void*)apArg2 != (void*)apArg1)
+    if (apArg2 != (void*)apArg1)
     {
         if (apArg2->m0 != 0)
         {
@@ -4612,7 +4612,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*, Object*);
 
 void* Scaleform_GFx_AS3_SPtr_operator_assign_XMLAttr(Object3* apArg1, Object* apArg2)
 {
-    if ((void*)apArg2 != (void*)apArg1)
+    if (apArg2 != (void*)apArg1)
     {
         if (apArg2->m0 != 0)
         {
@@ -5350,7 +5350,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -12271,7 +12271,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -13923,7 +13923,7 @@ void Scaleform_GFx_AS3_Instances_fl_Array_AS3concat(__int64 obj, __int64 value, 
     __int64 value6;
     __int64 ptr;
     __int64 ptr2;
-    value3 = *(__int64*)((char*)obj + 0x28);
+    value3 = *(__int64*)(obj + 0x28);
     alloc = Scaleform_GFx_AS3_Traits_Alloc(value3);
     if (alloc != 0) {
         value5 = Scaleform_GFx_AS3_Instances_fl_Array_ctor(alloc, value3);
@@ -13934,13 +13934,13 @@ void Scaleform_GFx_AS3_Instances_fl_Array_AS3concat(__int64 obj, __int64 value, 
     if (value5 != obj) {
         Scaleform_GFx_AS3_Impl_SparseArray_Assign(value5 + 64, obj + 64);
     }
-    value6 = *(__int64*)((char*)*(__int64*)((char*)obj + 0x28) + 0x80);
+    value6 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
     ptr = Scaleform_GFx_AS3_VM_GetValueTraits(value6, obj2);
     if ((unsigned int)value2 == 1) {
-        if (*(int*)((char*)ptr + 0x78) == 7) {
-            if (((unsigned char)(unsigned int)value2 & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)((char*)ptr + 0x70) >> 5)) != 0) {
-                ptr2 = *(__int64*)((char*)obj2 + 0x10);
-                Scaleform_GFx_AS3_Impl_SparseArray_Append_uint64(value5 + 64, ptr2 + 64, 0, *(__int64*)((char*)ptr2 + 0x40));
+        if (*(int*)(ptr + 0x78) == 7) {
+            if (((unsigned char)(unsigned int)value2 & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)(ptr + 0x70) >> 5)) != 0) {
+                ptr2 = *(__int64*)(obj2 + 0x10);
+                Scaleform_GFx_AS3_Impl_SparseArray_Append_uint64(value5 + 64, ptr2 + 64, 0, *(__int64*)(ptr2 + 0x40));
                 return;
             }
         }
@@ -14190,7 +14190,7 @@ void XML::Scaleform_GFx_AS3_Instances_fl_XML_AS3copy(Object2* apArg2)
     result = (Object3*)(this->vf35(&tmp, 0));
     void* value10;
     value10 = (&result->m0)[0];
-    if ((void*)result->m0 != (void*)apArg2->m0)
+    if (result->m0 != apArg2->m0)
     {
         void* value9 = (&result->m0)[0];
         if (apArg2->m0)
@@ -17236,7 +17236,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -20416,7 +20416,7 @@ void XML::AS3text(Object7* apArg2)
     {
         result2 = created;
     }
-    if ((void*)result2 != (void*)apArg2->m0)
+    if (result2 != (void*)apArg2->m0)
     {
         if (apArg2->m0 != 0)
         {
@@ -22956,7 +22956,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }
@@ -24552,7 +24552,7 @@ private:
         operator UInt32&() { return VS._1.VUInt; }
         operator UInt32() const { return VS._1.VUInt; }
         operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return reinterpret_cast<Number&>(VNumber); }
+        operator Number&() { return VNumber; }
         operator Number() const { return VNumber; }
         operator ASStringNode*() const { return VS._1.VStr; }
         operator Object*() const { return VS._1.VObj; }

@@ -253,7 +253,7 @@ struct ScopedRefPtr {
                 ((BSHandleRefObject *)((char *)rhs + 0x20))->IncRefCount();
             }
             if (p) {
-                ((BSHandleRefObject *)((char *)p + 0x20))->DecRefCount();
+                ((BSHandleRefObject *)(p + 0x20))->DecRefCount();
             }
             p = rhs;
         }

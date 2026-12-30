@@ -215,7 +215,7 @@ void hkMemoryMeshShape_Section_dtor(Section* handle)
     handle->m_boneMatrixMap_m_mapping_m_size = 0;
 
     if ((flags & 0x80000000u) == 0)
-        (*reinterpret_cast<TaskManager*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(reinterpret_cast<TaskManager*>(&hkContainerHeapAllocator_s_alloc), handle->m_boneMatrixMap_m_mapping_m_data, (flags & 0x3fffffffu) * 2u);
+        (*reinterpret_cast<TaskManager*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(&hkContainerHeapAllocator_s_alloc, handle->m_boneMatrixMap_m_mapping_m_data, (flags & 0x3fffffffu) * 2u);
 
     handle->m_boneMatrixMap_m_mapping_m_data = 0;
     (&handle->m_boneMatrixMap_m_mapping_m_capacityAndFlags)[0] = 0x80000000u;

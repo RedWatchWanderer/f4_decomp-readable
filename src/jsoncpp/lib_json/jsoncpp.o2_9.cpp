@@ -133,7 +133,7 @@ public:
 
     // The allocator wrapper's construct, which forwards to the allocator's (std::_Wrap_alloc).
     struct ElementAllocator {
-        void construct(ErrorInfo* _Ptr, const ErrorInfo& _Val) { ::new (static_cast<void*>(_Ptr)) ErrorInfo(_Val); }
+        void construct(ErrorInfo* _Ptr, const ErrorInfo& _Val) { ::new (_Ptr) ErrorInfo(_Val); }
     };
     struct WrapAlloc {
         ErrorInfo* allocate(size_t _Count)

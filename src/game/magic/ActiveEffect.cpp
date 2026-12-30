@@ -2560,7 +2560,7 @@ void MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor(char* self, cha
     if (result2 != 0) {
         *((result2 + 0x18)) += 1;
         BSTArray_ForEach_CollectUsedUniqueIDsFunctor(result2, arFunc);
-        *reinterpret_cast<uint8_t*>((result2 + 0x18)) -= 1;
+        *((result2 + 0x18)) -= 1;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor

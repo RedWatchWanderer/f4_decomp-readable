@@ -257,7 +257,7 @@ struct RestoreConditionFunctor
     void operator()(const ActorValueInfo& arInfo) const
     {
         if (!(rValues[ri] > 0.0f))
-            reinterpret_cast<ActorValueOwnerReference&>(rActor).ModActorValue(ACTOR_VALUE_MODIFIER(2), arInfo, rValues[ri] - 1.0f);
+            rActor.ModActorValue(ACTOR_VALUE_MODIFIER(2), arInfo, rValues[ri] - 1.0f);
         ++ri;
     }
 };
@@ -277,7 +277,7 @@ void RedoUndoLimbCrippledEffects(Actor& arActor, bool abRedo)
             float fValue = arActor.GetActorValue(*pInfo);
             fPreModifiedConditionValues[i] = fValue;
             if (!(fPreModifiedConditionValues[i] > 0.0f))
-                reinterpret_cast<ActorValueOwnerReference&>(arActor).ModActorValue(ACTOR_VALUE_MODIFIER(2), *pInfo, 1.0f - fPreModifiedConditionValues[i]);
+                arActor.ModActorValue(ACTOR_VALUE_MODIFIER(2), *pInfo, 1.0f - fPreModifiedConditionValues[i]);
             ++i;
         }
     }

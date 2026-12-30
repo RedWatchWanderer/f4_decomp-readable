@@ -1336,7 +1336,7 @@ void AIProcess::CallVampireFeedAttack(Actor* apArg2)
             void* value2 = (tmp->m1a == 0x41 ? tmp : 0);
             void* value3 = tmp;
             Actor_Kill((tmp->m1a == 0x41 ? tmp : 0), apArg2, 0.0f, 1, 0);
-            if (apArg2 == (void*)pPlayer_2)
+            if (apArg2 == pPlayer_2)
             {
                 SandmanKill_NotifyOfSandmanKill();
             }
@@ -2535,7 +2535,7 @@ char AIProcess::RequestLoadAnimationsForDefaultChange(Actor* __restrict apArg2)
                     (&value2->m18)[0] = 0;
                 }
             }
-            if ((void*)apArg2 == (void*)TESObjectREFR_pPlayerRefr)
+            if (apArg2 == TESObjectREFR_pPlayerRefr)
             {
                 tmp = 0;
             }
@@ -4038,7 +4038,7 @@ unsigned char PlayerCharacter_IsImportantConversationRunning(void*);
 bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apArg2, Object3* apArg3, bool apArg4)
 {
     bool result = 0;
-    if (pHigh != 0 && apArg3 != (Object3*)apArg2 && apArg3 != (Object3*)pPlayer_2)
+    if (pHigh != 0 && apArg3 != (Object3*)apArg2 && apArg3 != pPlayer_2)
     {
         if (((uint8_t)(apArg2->uiFlags >> 0xd) & 1) != 0)
         {
@@ -4776,7 +4776,7 @@ extern BSContainer::ForEachResult RandomDialogueFunctor_operator_call(RandomDial
 template<class T,class A=BSTArrayHeapAllocator>class BSTArray:public A,public BSTArrayBase {
 public:const T*begin()const{if(size==0)return 0;return static_cast<const T*>(this->data);}const T*end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}
 };
-class ProcessLists {public:const BSTArray<ActorHandle>& HighActors()const{return *reinterpret_cast<const BSTArray<ActorHandle>*>(reinterpret_cast<const char*>(this)+64);}};
+class ProcessLists {public:const BSTArray<ActorHandle>& HighActors()const{return *reinterpret_cast<const BSTArray<ActorHandle>*>(this+64);}};
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 class AIProcess {public:void SendRandomDialogue(Actor*);};
 // src: PC_PDB_2019 0x140e39f20
@@ -6157,7 +6157,7 @@ unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int6
     unsigned int value2;
     ptr = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
     if (ptr != 0) {
-        value2 = *(int*)((char*)ptr + 0x55c);
+        value2 = *(int*)(ptr + 0x55c);
         if ((int)value2 > 0) {
             if ((int)value2 > 9) {
                 if (value2 != 10) {
@@ -6377,11 +6377,11 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
     __int64 ptr6;
     __int64 ptr = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
     if (ptr != 0) {
-        ptr2 = *(__int64*)((char*)ptr + 0x560);
+        ptr2 = *(__int64*)(ptr + 0x560);
         if (ptr2 != 0) {
             ptr3 = ((VObject*)ptr2)->Unk_33();
             if (ptr3 != 0) {
-                ExtraDataList_SetExtraFlag(*(__int64*)((char*)ptr3 + 0x100), (unsigned int)(0 + 2), 0);
+                ExtraDataList_SetExtraFlag(*(__int64*)(ptr3 + 0x100), (unsigned int)(0 + 2), 0);
                 BGSDynamicPersistenceManager_DemoteReference(*(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, ptr3, value2, 0);
             }
         }
@@ -6391,7 +6391,7 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
             if (((VObject2*)ptr4)->Unk_33() != 0) {
                 ptr5 = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
                 value3 = *(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
-                ptr6 = *(__int64*)((char*)ptr5 + 0x560);
+                ptr6 = *(__int64*)(ptr5 + 0x560);
                 BGSDynamicPersistenceManager_PromoteReference(value3, ((VObject3*)ptr6)->Unk_33(), value2);
             }
         }
@@ -7123,7 +7123,7 @@ void AIProcess::StartCombatFleePackage(Actor* apActor, Actor* apTarget)
 
 	if (Actor_GetSex(apActor) == 1)
 	{
-		BSsprintf_char_uint64(buffer, 0x100, str_s_s, (const char*)sexName_1,
+		BSsprintf_char_uint64(buffer, 0x100, str_s_s, sexName_1,
 			BSFixedString_QString(&sAfraid));
 		BSFixedString sExpression;
 		bool bTransitioned = AIProcess_TransitionToExpression(this, apActor, *BSFixedString_ctor_char(&sExpression, buffer));

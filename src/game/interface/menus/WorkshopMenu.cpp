@@ -1418,7 +1418,7 @@ extern "C" bool Workshop_NewItemQueued()
     void* ptr = result;
     bool bl;
     if (flag && ptr != nullptr) {
-        bl = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(ptr) + 0x10a) == 1;
+        bl = *(reinterpret_cast<uint8_t*>(ptr) + 0x10a) == 1;
     } else {
         bl = false;
     }
@@ -1451,7 +1451,7 @@ static inline void Help_1(__int64& index, __int64 ptr)
 {
     do {
         ++index;
-    } while (*(unsigned char*)((char*)ptr + index) != 0);
+    } while (*(unsigned char*)(ptr + index) != 0);
 }
 
 static __forceinline void Help_2(__int64& ptr, __int64 obj2, __int64& index)
@@ -1484,7 +1484,7 @@ int WorkshopMenu_lambda_7802e7d6_operator_call(__int64 obj, __int64 obj2, int va
                     value2 = (unsigned int)value2 + TESObjectREFR_GetComponentItemCount(*(__int64*)*(__int64*)obj, obj2, 1);
                 }
             }
-            value3 = *(unsigned int*)*(__int64*)((char*)obj + 8);
+            value3 = *(unsigned int*)*(__int64*)(obj + 8);
             if (((unsigned char)value3 & 2) != 0) {
                 if (FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, obj2) != 0) goto done;
                 if ((unsigned int)value2 < (unsigned int)value) {
@@ -2411,7 +2411,7 @@ struct Object4
 unsigned char WorkshopMenu_lambda_248698bd_operator_call(void* apArg1, Object* apArg2, Object2* apArg3)
 {
     unsigned char value;
-    if (((apArg2->m0 != 0 && apArg3->m0 != 0) && (void*)apArg2->m0->md0 == (void*)apArg3->m0->md0) && apArg2->m0->mec == apArg3->m0->mec)
+    if (((apArg2->m0 != 0 && apArg3->m0 != 0) && apArg2->m0->md0 == apArg3->m0->md0) && apArg2->m0->mec == apArg3->m0->mec)
     {
         value = 1;
     }
@@ -6113,7 +6113,7 @@ char* BSTSmartPointer_ctor_WorkshopMenu(char* self, char* aRhs)
     if (value2 != 0) {
         uint8_t result3 = TESForm_IsCreated(value2);
         if (result3 != 0) {
-            uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
+            uint8_t value4 = *((value2 + 0x1A));
             if (value4 == 0x30) {
                 char* value5 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
                 BGSCreatedObjectManager_IncrementRef(value5, value2);
@@ -6220,7 +6220,7 @@ extern "C" BaseLoadedInventoryModel* BaseLoadedInventoryModel_ctor_WorkshopMenu(
 {
     self->spItemBase = src.spItemBase;
     void* rsi = src.spItemBase;
-    if (rsi != nullptr && TESForm_IsCreated(rsi) && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rsi) + 0x1a) == 0x30) {
+    if (rsi != nullptr && TESForm_IsCreated(rsi) && *(reinterpret_cast<uint8_t*>(rsi) + 0x1a) == 0x30) {
         BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, rsi);
     }
     self->pModelObj = src.pModelObj;
@@ -6587,7 +6587,7 @@ void BSTSmartPointer_dtor_TESForm(char* self)
     if (value1 != 0) {
         uint8_t result2 = TESForm_IsCreated(value1);
         if (result2 != 0) {
-            uint8_t value3 = *reinterpret_cast<uint8_t*>((value1 + 0x1A));
+            uint8_t value3 = *((value1 + 0x1A));
             if (value3 == 0x30) {
                 char* value4 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
                 BGSCreatedObjectManager_DecrementRef(value4, value1);
@@ -7065,16 +7065,16 @@ __int64 QueuedFile_dtor(__int64);
 __int64 nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(__int64 obj, unsigned char unused)
 {
     int value;
-    __int64 ptr = *(__int64*)((char*)obj + 0xc8);
+    __int64 ptr = *(__int64*)(obj + 0xc8);
     if (ptr != 0) {
-        value = _InterlockedDecrement((long*)((char*)ptr + 0x30));
+        value = _InterlockedDecrement((long*)(ptr + 0x30));
         if (value == 0) {
             ((VObject*)ptr)->Unk_00(1);
         }
     }
-    __int64 ptr2 = *(__int64*)((char*)obj + 0xc0);
+    __int64 ptr2 = *(__int64*)(obj + 0xc0);
     if (ptr2 != 0) {
-        if (_InterlockedDecrement((long*)((char*)ptr2 + 0x30)) == 0) {
+        if (_InterlockedDecrement((long*)(ptr2 + 0x30)) == 0) {
             ((VObject2*)ptr2)->Unk_00(1);
         }
     }
@@ -7549,7 +7549,7 @@ extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acqu
 {
     if (self != nullptr) {
         if (TESForm_IsCreated(self)) {
-            if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x1A) == 0x30) {
+            if (*(reinterpret_cast<uint8_t*>(self) + 0x1A) == 0x30) {
                 BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, self);
             }
         }
@@ -7639,7 +7639,7 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	NewInventoryMenuItemLoadTask* v3 = (NewInventoryMenuItemLoadTask*)apArg1->p0;
+	NewInventoryMenuItemLoadTask* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u30);
@@ -8114,7 +8114,7 @@ void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release_TESForm(
     if (apPtr != 0) {
         uint8_t result1 = TESForm_IsCreated();
         if (result1 != 0) {
-            uint8_t value2 = *reinterpret_cast<uint8_t*>((apPtr + 0x1A));
+            uint8_t value2 = *((apPtr + 0x1A));
             if (value2 == 0x30) {
                 char* value3 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
                 BGSCreatedObjectManager_DecrementRef(value3, apPtr);
@@ -8274,7 +8274,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_RemoveAt_nsInventory3DManager(const EntryIterator& a_where)
 {
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
+	uint32_t index = (uint32_t)(a_where.m_entry - data);
 	BSTArray_Remove_nsInventory3DManager(index, 1);
 	if (size == 0)
 		return EntryIterator(0);
@@ -8311,7 +8311,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_RemoveFast_BSTTuple_NiPointer_nsInventory3DManager_NewInventoryMenuItemLoadTask_NiPoint3_BSTArrayIterator(const EntryIterator& a_where)
 {
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
+	uint32_t index = (uint32_t)(a_where.m_entry - data);
 	BSTArray_RemoveFast_BSTTuple_NiPointer_nsInventory3DManager_NewInventoryMenuItemLoadTask_NiPoint3_uint(index, 1);
 	if (size == 0)
 		return EntryIterator(0);

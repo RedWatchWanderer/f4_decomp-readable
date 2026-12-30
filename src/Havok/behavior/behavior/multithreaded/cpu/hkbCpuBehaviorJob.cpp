@@ -48,7 +48,7 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* self, Job
     }
 
     float f = *reinterpret_cast<float*>(rbx + 0x48);
-    uint8_t b = *reinterpret_cast<uint8_t*>(rbx + 0x52);
+    uint8_t b = *(rbx + 0x52);
     void* p20 = *reinterpret_cast<void**>(rbx + 0x20);
     void* p18 = *reinterpret_cast<void**>(rbx + 0x18);
     void* p10 = *reinterpret_cast<void**>(rbx + 0x10);

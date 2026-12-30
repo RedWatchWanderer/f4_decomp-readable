@@ -38,7 +38,7 @@ hkbModifierWrapper::hkbModifierWrapper(hkbNodeType nodeType)
 {
     hkbNode_ctor_hkbNodeType(this, nodeType);
     m_enable_m_bool = (uint8_t)0x1;
-    ((void**)this)[0] = (void*)hkbModifierWrapper_vftable;
+    ((void**)this)[0] = hkbModifierWrapper_vftable;
     m_modifier.unk00 = 0;
 }
 }   // namespace ns_hkbModifierWrapper_ctor_hkbNodeType

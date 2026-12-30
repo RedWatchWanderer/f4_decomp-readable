@@ -28,7 +28,7 @@ bool NiControllerSequence::AddNameControllerPair(char const * pcObjectName, ::Ni
                 *(uint16_t *)(a2 + 0x10) = *(short *)(self + 0x40) * 2 | *(uint16_t *)(a2 + 0x10) & 0xfff9;
                 *(uint32_t *)(a2 + 0x14) = *(uint32_t *)(self + 0x44);
                 *(uint16_t *)(a2 + 0x10) = *(uint16_t *)(a2 + 0x10) & 0xffef;
-                v1 = ((::NiControllerSequence *)(self))->ConvertOldNameControllerPair((char const *)(a1), (::NiInterpController *)((uint8_t *)a2));
+                v1 = ((::NiControllerSequence *)(self))->ConvertOldNameControllerPair((char const *)(a1), (::NiInterpController *)(a2));
                 return v1;
             }
         }

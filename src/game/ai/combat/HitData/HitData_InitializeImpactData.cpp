@@ -25,9 +25,9 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 public:
     NiPoint3A() {}
     NiPoint3A(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; }                                    // kept copy 0x14000a1b0
-    NiPoint3A(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; }                             // kept copy 0x14000a190
+    NiPoint3A(const __m128& kV) { *this = kV; }                             // kept copy 0x14000a190
     const NiPoint3A& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }     // kept copy 0x1400dfcb0
-    const NiPoint3A& operator=(const NiPoint3A& pt) { *reinterpret_cast<__m128*>(this) = pt; return *this; }   // kept copy 0x1401863e0
+    const NiPoint3A& operator=(const NiPoint3A& pt) { *this = pt; return *this; }   // kept copy 0x1401863e0
     const NiPoint3A& operator=(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; return *this; }   // kept copy 0x1401863d0
     operator __m128() const { return *reinterpret_cast<const __m128*>(this); }
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }        // kept copy 0x140010ea0

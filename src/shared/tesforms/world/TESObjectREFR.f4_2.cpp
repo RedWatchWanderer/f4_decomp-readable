@@ -788,7 +788,7 @@ void TESObjectREFR::RemoveOutfitItems(BGSOutfit *apOutfit) {
     BGSInventoryList *list = pInventoryList;
     if (list) {
       BSAutoReadLock lock(&list->Lock);
-      list->Data.ForEach(static_cast<TESObjectREFR::HandleOutfitItemsFunctor &>(visit));
+      list->Data.ForEach(visit);
     } else if (pObjectReference) {
       TESContainer *container = (TESContainer *)TESForm_GetFormComponent_2(pObjectReference, 'TNCC');
       if (container) {

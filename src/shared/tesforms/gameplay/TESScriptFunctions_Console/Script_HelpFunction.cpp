@@ -115,7 +115,7 @@ struct CellLookupFunction {
         *fn = aCallee;
         impl = reinterpret_cast<CellLookupImplBase*>(ptr);
     }
-    bool IsLocal() const { return static_cast<const void*>(impl) == static_cast<const void*>(space); }
+    bool IsLocal() const { return impl == static_cast<const void*>(space); }
     ~CellLookupFunction()
     {
         if (impl)

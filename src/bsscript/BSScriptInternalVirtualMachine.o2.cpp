@@ -3240,7 +3240,7 @@ struct ElementIndex
 {
     __int64 value;
     ElementIndex(const SuspendedStackIterator& where, const SuspendedStackArray* array)
-        : value(((char*)where.pCurrent - (char*)array->pBuffer) >> 4) {}
+        : value(((char*)where.pCurrent - array->pBuffer) >> 4) {}
 };
 
 // BSTArray<BSScript::Internal::SuspendedStack,BSTArrayHeapAllocator>::Remove  // src: PDB 1.10.155
@@ -3984,7 +3984,7 @@ void BSTSmallSharedArray_BSScript_Internal_AttachedScript_RemoveFast(SmallShared
 
     if (uiSize == 2)
     {
-        void** pExternal = (void**)this_->pExternalStorage;
+        void** pExternal = this_->pExternalStorage;
         long long shift = 8LL * auiIndex;
         BSScript_Internal_AttachedScript_scalar_deleting_dtor(&pExternal[auiIndex], 0);
         memmove_s(&this_->pExternalStorage, 8, (char*)pExternal - shift + 8, 8);
@@ -3995,7 +3995,7 @@ void BSTSmallSharedArray_BSScript_Internal_AttachedScript_RemoveFast(SmallShared
         return;
     }
 
-    void** pExternal = (void**)this_->pExternalStorage;
+    void** pExternal = this_->pExternalStorage;
     this_->uiSize = uiSize - 1;
     void** pRemoved = &pExternal[auiIndex];
     BSScript_Internal_AttachedScript_scalar_deleting_dtor(pRemoved, 0);

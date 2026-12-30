@@ -544,7 +544,7 @@ uint32_t Block::GetEnd() const
 Umbra::Vector3 Block::Umbra_ImpTome_getClusterPortalCenter(const Umbra::Portal& portal) const
 {
     if (portal.isUser())
-        return ((const Umbra::Vector3*)((const char*)this + gateCentreOfs))[portal.ymn_ymx >> 12];
+        return ((const Umbra::Vector3*)(this + gateCentreOfs))[portal.ymn_ymx >> 12];
     const float scale = 1.0f / 65535.0f;
     float lo[3] = { 0.0f, 0.0f, 0.0f };
     float hi[3] = { 0.0f, 0.0f, 0.0f };

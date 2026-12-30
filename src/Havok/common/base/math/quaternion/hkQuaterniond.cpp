@@ -37,13 +37,13 @@ namespace hkMath {
 __m128d twoSin(const __m128d& inX)
 {
 
-	__m128d x = _mm_andnot_pd( *(__m128d*)hkMath_hkSse_D_signMask, inX);
-	__m128d sign_bit = _mm_and_pd( *(__m128d*)hkMath_hkSse_D_signMask, inX);
+	__m128d x = _mm_andnot_pd( *hkMath_hkSse_D_signMask, inX);
+	__m128d sign_bit = _mm_and_pd( *hkMath_hkSse_D_signMask, inX);
 
 
-	__m128d y = _mm_mul_pd(x, *(__m128d*)hkMath_hkSse_D_fourOverPi);
+	__m128d y = _mm_mul_pd(x, *hkMath_hkSse_D_fourOverPi);
 
-	__m128i one = *(__m128i*)hkMath_hkSse_intOne;
+	__m128i one = *hkMath_hkSse_intOne;
 	__m128i two = _mm_add_epi32(one,one);
 	__m128i four = _mm_add_epi32(two,two);
 
@@ -60,9 +60,9 @@ __m128d twoSin(const __m128d& inX)
 	__m128d swap_sign_bit = _mm_castsi128_pd(emm0);
 	sign_bit = _mm_xor_pd(sign_bit, swap_sign_bit);
 
-	__m128d xmm1 = *(__m128d*)hkMath_hkSse_D_DP1;
-	__m128d xmm2 = *(__m128d*)hkMath_hkSse_D_DP2;
-	__m128d xmm3 = *(__m128d*)hkMath_hkSse_D_DP3;
+	__m128d xmm1 = *hkMath_hkSse_D_DP1;
+	__m128d xmm2 = *hkMath_hkSse_D_DP2;
+	__m128d xmm3 = *hkMath_hkSse_D_DP3;
 	xmm1 = _mm_mul_pd(y, xmm1);
 	xmm2 = _mm_mul_pd(y, xmm2);
 	xmm3 = _mm_mul_pd(y, xmm3);
@@ -73,35 +73,35 @@ __m128d twoSin(const __m128d& inX)
 	__m128d z = _mm_mul_pd(x,x);
 
 
-	y = *(__m128d*)hkMath_hkSse_D_cosCoeff0;
+	y = *hkMath_hkSse_D_cosCoeff0;
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff1);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff1);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff2);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff2);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff3);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff3);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff4);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff4);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff5);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff5);
 	y = _mm_mul_pd(y, z);
 	y = _mm_mul_pd(y, z);
 	__m128d tmp = _mm_mul_pd(z, *(__m128d*)hkMath_hkSse_doubleHalf);
 	y = _mm_sub_pd(y, tmp);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_doubleOne);
+	y = _mm_add_pd(y, *hkMath_hkSse_doubleOne);
 
 
 	__m128d y2 = *(__m128d*)hkMath_hkSse_D_sinCoeff0;
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff1);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff1);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff2);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff2);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff3);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff3);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff4);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff4);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff5);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff5);
 	y2 = _mm_mul_pd(y2, z);
 	y2 = _mm_mul_pd(y2, x);
 	y2 = _mm_add_pd(y2, x);
@@ -114,7 +114,7 @@ __m128d twoSin(const __m128d& inX)
 	y = _mm_andnot_pd(poly_mask, y);
 	y = _mm_or_pd(y,y2);
 
-	y = _mm_min_pd(y, *(__m128d*)hkMath_hkSse_doubleOne);
+	y = _mm_min_pd(y, *hkMath_hkSse_doubleOne);
 
 
 	y = _mm_xor_pd(y, sign_bit);
@@ -157,12 +157,12 @@ namespace hkMath {
 __m128d twoCos(const __m128d& inX)
 {
 
-	__m128d x = _mm_andnot_pd( *(__m128d*)hkMath_hkSse_D_signMask, inX);
+	__m128d x = _mm_andnot_pd( *hkMath_hkSse_D_signMask, inX);
 
 
-	__m128d y = _mm_mul_pd(x, *(__m128d*)hkMath_hkSse_D_fourOverPi);
+	__m128d y = _mm_mul_pd(x, *hkMath_hkSse_D_fourOverPi);
 
-	__m128i one = *(__m128i*)hkMath_hkSse_intOne;
+	__m128i one = *hkMath_hkSse_intOne;
 	__m128i two = _mm_add_epi32(one,one);
 	__m128i four = _mm_add_epi32(two,two);
 
@@ -179,9 +179,9 @@ __m128d twoCos(const __m128d& inX)
 	emm0 = _mm_shuffle_epi32(emm0, (((1) << 6) | ((3) << 4) | ((0) << 2) | ((2))));
 	__m128d sign_bit = _mm_castsi128_pd(emm0);
 
-	__m128d xmm1 = *(__m128d*)hkMath_hkSse_D_DP1;
-	__m128d xmm2 = *(__m128d*)hkMath_hkSse_D_DP2;
-	__m128d xmm3 = *(__m128d*)hkMath_hkSse_D_DP3;
+	__m128d xmm1 = *hkMath_hkSse_D_DP1;
+	__m128d xmm2 = *hkMath_hkSse_D_DP2;
+	__m128d xmm3 = *hkMath_hkSse_D_DP3;
 	xmm1 = _mm_mul_pd(y, xmm1);
 	xmm2 = _mm_mul_pd(y, xmm2);
 	xmm3 = _mm_mul_pd(y, xmm3);
@@ -192,35 +192,35 @@ __m128d twoCos(const __m128d& inX)
 	__m128d z = _mm_mul_pd(x,x);
 
 
-	y = *(__m128d*)hkMath_hkSse_D_cosCoeff0;
+	y = *hkMath_hkSse_D_cosCoeff0;
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff1);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff1);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff2);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff2);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff3);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff3);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff4);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff4);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff5);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff5);
 	y = _mm_mul_pd(y, z);
 	y = _mm_mul_pd(y, z);
 	__m128d tmp = _mm_mul_pd(z, *(__m128d*)hkMath_hkSse_doubleHalf);
 	y = _mm_sub_pd(y, tmp);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_doubleOne);
+	y = _mm_add_pd(y, *hkMath_hkSse_doubleOne);
 
 
 	__m128d y2 = *(__m128d*)hkMath_hkSse_D_sinCoeff0;
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff1);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff1);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff2);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff2);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff3);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff3);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff4);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff4);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff5);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff5);
 	y2 = _mm_mul_pd(y2, z);
 	y2 = _mm_mul_pd(y2, x);
 	y2 = _mm_add_pd(y2, x);
@@ -233,7 +233,7 @@ __m128d twoCos(const __m128d& inX)
 	y = _mm_andnot_pd(poly_mask, y);
 	y = _mm_or_pd(y,y2);
 
-	y = _mm_min_pd(y, *(__m128d*)hkMath_hkSse_doubleOne);
+	y = _mm_min_pd(y, *hkMath_hkSse_doubleOne);
 
 
 	y = _mm_xor_pd(y, sign_bit);
@@ -276,13 +276,13 @@ namespace hkMath {
 void twoSinCos(const __m128d& inX, __m128d& s, __m128d& c)
 {
 
-	__m128d x = _mm_andnot_pd( *(__m128d*)hkMath_hkSse_D_signMask, inX);
-	__m128d sign_bit_sin = _mm_and_pd( *(__m128d*)hkMath_hkSse_D_signMask, inX);
+	__m128d x = _mm_andnot_pd( *hkMath_hkSse_D_signMask, inX);
+	__m128d sign_bit_sin = _mm_and_pd( *hkMath_hkSse_D_signMask, inX);
 
 
-	__m128d y = _mm_mul_pd(x, *(__m128d*)hkMath_hkSse_D_fourOverPi);
+	__m128d y = _mm_mul_pd(x, *hkMath_hkSse_D_fourOverPi);
 
-	__m128i one = *(__m128i*)hkMath_hkSse_intOne;
+	__m128i one = *hkMath_hkSse_intOne;
 	__m128i two = _mm_add_epi32(one,one);
 	__m128i four = _mm_add_epi32(two,two);
 
@@ -307,9 +307,9 @@ void twoSinCos(const __m128d& inX, __m128d& s, __m128d& c)
 	emm0 = _mm_shuffle_epi32(emm0, (((1) << 6) | ((3) << 4) | ((0) << 2) | ((2))));
 	sign_bit_sin = _mm_xor_pd(sign_bit_sin, _mm_castsi128_pd(emm0));
 
-	__m128d xmm1 = *(__m128d*)hkMath_hkSse_D_DP1;
-	__m128d xmm2 = *(__m128d*)hkMath_hkSse_D_DP2;
-	__m128d xmm3 = *(__m128d*)hkMath_hkSse_D_DP3;
+	__m128d xmm1 = *hkMath_hkSse_D_DP1;
+	__m128d xmm2 = *hkMath_hkSse_D_DP2;
+	__m128d xmm3 = *hkMath_hkSse_D_DP3;
 	xmm1 = _mm_mul_pd(y, xmm1);
 	xmm2 = _mm_mul_pd(y, xmm2);
 	xmm3 = _mm_mul_pd(y, xmm3);
@@ -320,35 +320,35 @@ void twoSinCos(const __m128d& inX, __m128d& s, __m128d& c)
 	__m128d z = _mm_mul_pd(x,x);
 
 
-	y = *(__m128d*)hkMath_hkSse_D_cosCoeff0;
+	y = *hkMath_hkSse_D_cosCoeff0;
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff1);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff1);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff2);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff2);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff3);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff3);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff4);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff4);
 	y = _mm_mul_pd(y, z);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_D_cosCoeff5);
+	y = _mm_add_pd(y, *hkMath_hkSse_D_cosCoeff5);
 	y = _mm_mul_pd(y, z);
 	y = _mm_mul_pd(y, z);
 	__m128d tmp = _mm_mul_pd(z, *(__m128d*)hkMath_hkSse_doubleHalf);
 	y = _mm_sub_pd(y, tmp);
-	y = _mm_add_pd(y, *(__m128d*)hkMath_hkSse_doubleOne);
+	y = _mm_add_pd(y, *hkMath_hkSse_doubleOne);
 
 
 	__m128d y2 = *(__m128d*)hkMath_hkSse_D_sinCoeff0;
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff1);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff1);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff2);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff2);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff3);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff3);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff4);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff4);
 	y2 = _mm_mul_pd(y2, z);
-	y2 = _mm_add_pd(y2, *(__m128d*)hkMath_hkSse_D_sinCoeff5);
+	y2 = _mm_add_pd(y2, *hkMath_hkSse_D_sinCoeff5);
 	y2 = _mm_mul_pd(y2, z);
 	y2 = _mm_mul_pd(y2, x);
 	y2 = _mm_add_pd(y2, x);
@@ -369,8 +369,8 @@ void twoSinCos(const __m128d& inX, __m128d& s, __m128d& c)
 	xmm2 = _mm_add_pd(y,y2);
 
 
-	xmm1 = _mm_min_pd(xmm1, *(__m128d*)hkMath_hkSse_doubleOne);
-	xmm2 = _mm_min_pd(xmm2, *(__m128d*)hkMath_hkSse_doubleOne);
+	xmm1 = _mm_min_pd(xmm1, *hkMath_hkSse_doubleOne);
+	xmm2 = _mm_min_pd(xmm2, *hkMath_hkSse_doubleOne);
 
 
 	s = _mm_xor_pd(xmm1, sign_bit_sin);
@@ -419,44 +419,44 @@ __m128d twoAsin(const __m128d& xx)
 {
 
 
-	__m128d a = _mm_andnot_pd( *(__m128d*)hkMath_hkSse_D_signMask, xx); a = _mm_min_pd(*(__m128d*)hkMath_hkSse_doubleOne,a);
-	__m128d sign = _mm_and_pd(*(__m128d*)hkMath_hkSse_D_signMask, xx);
+	__m128d a = _mm_andnot_pd( *hkMath_hkSse_D_signMask, xx); a = _mm_min_pd(*hkMath_hkSse_doubleOne,a);
+	__m128d sign = _mm_and_pd(*hkMath_hkSse_D_signMask, xx);
 
 
-	__m128d lessLimit = _mm_cmplt_pd(a,*(__m128d*)linearLimit_hkQuaterniond);
+	__m128d lessLimit = _mm_cmplt_pd(a,*linearLimit_hkQuaterniond);
 
-	__m128d selectGT = _mm_cmpgt_pd(a, *(__m128d*)limit_hkQuaterniond);
+	__m128d selectGT = _mm_cmpgt_pd(a, *limit_hkQuaterniond);
 
 
 	__m128d zGT;
 	{
-		__m128d zz = _mm_sub_pd(*(__m128d*)hkMath_hkSse_doubleOne, a);
+		__m128d zz = _mm_sub_pd(*hkMath_hkSse_doubleOne, a);
 
-		__m128d polR = _mm_mul_pd(*(__m128d*)R0_hkQuaterniond, zz);
-		polR = _mm_add_pd(polR, *(__m128d*)R1_hkQuaterniond);
+		__m128d polR = _mm_mul_pd(*R0_hkQuaterniond, zz);
+		polR = _mm_add_pd(polR, *R1_hkQuaterniond);
 		polR = _mm_mul_pd(polR, zz);
-		polR = _mm_add_pd(polR, *(__m128d*)R2_hkQuaterniond);
+		polR = _mm_add_pd(polR, *R2_hkQuaterniond);
 		polR = _mm_mul_pd(polR, zz);
-		polR = _mm_add_pd(polR, *(__m128d*)R3_hkQuaterniond);
+		polR = _mm_add_pd(polR, *R3_hkQuaterniond);
 		polR = _mm_mul_pd(polR, zz);
-		polR = _mm_add_pd(polR, *(__m128d*)R4_hkQuaterniond);
+		polR = _mm_add_pd(polR, *R4_hkQuaterniond);
 		polR = _mm_mul_pd(polR, zz);
 
 		__m128d polS = zz;
-		polS = _mm_add_pd(polS, *(__m128d*)S1_hkQuaterniond);
+		polS = _mm_add_pd(polS, *S1_hkQuaterniond);
 		polS = _mm_mul_pd(polS, zz);
-		polS = _mm_add_pd(polS, *(__m128d*)S2_hkQuaterniond);
+		polS = _mm_add_pd(polS, *S2_hkQuaterniond);
 		polS = _mm_mul_pd(polS, zz);
-		polS = _mm_add_pd(polS, *(__m128d*)S3_hkQuaterniond);
+		polS = _mm_add_pd(polS, *S3_hkQuaterniond);
 		polS = _mm_mul_pd(polS, zz);
-		polS = _mm_add_pd(polS, *(__m128d*)S4_hkQuaterniond);
+		polS = _mm_add_pd(polS, *S4_hkQuaterniond);
 
 		__m128d p = _mm_div_pd(polR,polS);
 		zz = _mm_sqrt_pd(_mm_add_pd(zz,zz));
-		zGT = _mm_sub_pd(*(__m128d*)hkMath_hkSse_D_piOver4, zz);
-		zz = _mm_sub_pd(_mm_mul_pd(zz,p),*(__m128d*)morebits_hkQuaterniond);
+		zGT = _mm_sub_pd(*hkMath_hkSse_D_piOver4, zz);
+		zz = _mm_sub_pd(_mm_mul_pd(zz,p),*morebits_hkQuaterniond);
 		zGT = _mm_sub_pd(zGT,zz);
-		zGT = _mm_add_pd(zGT, *(__m128d*)hkMath_hkSse_D_piOver4);
+		zGT = _mm_add_pd(zGT, *hkMath_hkSse_D_piOver4);
 	}
 
 
@@ -465,27 +465,27 @@ __m128d twoAsin(const __m128d& xx)
 		__m128d zz = _mm_mul_pd(a,a);
 
 		__m128d polP = _mm_mul_pd(*(__m128d*)P0_hkQuaterniond, zz);
-		polP = _mm_add_pd(polP, *(__m128d*)P1_hkQuaterniond);
+		polP = _mm_add_pd(polP, *P1_hkQuaterniond);
 		polP = _mm_mul_pd(polP, zz);
-		polP = _mm_add_pd(polP, *(__m128d*)P2_hkQuaterniond);
+		polP = _mm_add_pd(polP, *P2_hkQuaterniond);
 		polP = _mm_mul_pd(polP, zz);
-		polP = _mm_add_pd(polP, *(__m128d*)P3_hkQuaterniond);
+		polP = _mm_add_pd(polP, *P3_hkQuaterniond);
 		polP = _mm_mul_pd(polP, zz);
-		polP = _mm_add_pd(polP, *(__m128d*)P4_hkQuaterniond);
+		polP = _mm_add_pd(polP, *P4_hkQuaterniond);
 		polP = _mm_mul_pd(polP, zz);
-		polP = _mm_add_pd(polP, *(__m128d*)P5_hkQuaterniond);
+		polP = _mm_add_pd(polP, *P5_hkQuaterniond);
 		polP = _mm_mul_pd(polP, zz);
 
 		__m128d polQ = zz;
-		polQ = _mm_add_pd(polQ, *(__m128d*)Q1_hkQuaterniond);
+		polQ = _mm_add_pd(polQ, *Q1_hkQuaterniond);
 		polQ = _mm_mul_pd(polQ, zz);
-		polQ = _mm_add_pd(polQ, *(__m128d*)Q2_hkQuaterniond);
+		polQ = _mm_add_pd(polQ, *Q2_hkQuaterniond);
 		polQ = _mm_mul_pd(polQ, zz);
-		polQ = _mm_add_pd(polQ, *(__m128d*)Q3_hkQuaterniond);
+		polQ = _mm_add_pd(polQ, *Q3_hkQuaterniond);
 		polQ = _mm_mul_pd(polQ, zz);
-		polQ = _mm_add_pd(polQ, *(__m128d*)Q4_hkQuaterniond);
+		polQ = _mm_add_pd(polQ, *Q4_hkQuaterniond);
 		polQ = _mm_mul_pd(polQ, zz);
-		polQ = _mm_add_pd(polQ, *(__m128d*)Q5_hkQuaterniond);
+		polQ = _mm_add_pd(polQ, *Q5_hkQuaterniond);
 
 		zLT = _mm_div_pd(polP,polQ);
 		zLT = _mm_mul_pd(a,zLT);

@@ -366,7 +366,7 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const ch
 void LevelUpMenu_AdvanceMovie(char* self)
 {
     IMenu_AdvanceMovie();
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0x188));
+    uint8_t value2 = *((self + 0x188));
     if (value2 == 0) {
         uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0xF0));
         uint32_t value4 = value3 & 0x8f;
@@ -385,7 +385,7 @@ void LevelUpMenu_AdvanceMovie(char* self)
                             uint32_t value12 = value9 & 0x8f;
                             bool value13 = value12 == 0xA;
                             Scaleform_GFx_Value_ObjectInterface_Invoke(value11, value10, 0, "onTexturesRegistered", 0, 0, value13);
-                            *reinterpret_cast<uint8_t*>((self + 0x188)) = 1;
+                            *((self + 0x188)) = 1;
                         }
                     }
                 }
@@ -462,7 +462,7 @@ void LevelUpMenu_OnLeftStickInput(InputController* controller, float x, float y)
 inline InputController* GetController(InputReceiver* receiver)
 {
     return reinterpret_cast<InputController*>(
-        reinterpret_cast<uint8_t*>(receiver) - offsetof(InputController, receiver));
+        receiver - offsetof(InputController, receiver));
 }
 
 void InputReceiver::LevelUpMenu_HandleEvent(InputEvent* event)

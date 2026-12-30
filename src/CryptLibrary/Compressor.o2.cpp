@@ -49,7 +49,7 @@ extern "C" int CryptLibrary_Compressor_Decompress(Cls* self, char flag, void* bu
     }
     esi -= inner->unk18;
     self->unk10 = rbp;
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x20) = 0;
+    *(reinterpret_cast<uint8_t*>(self) + 0x20) = 0;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x18) = esi;
     return 0;
 }

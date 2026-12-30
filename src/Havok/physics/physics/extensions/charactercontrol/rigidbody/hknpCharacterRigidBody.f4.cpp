@@ -240,7 +240,7 @@ static_assert(sizeof(hknpBodyCinfo)==96,"body configuration size");
 static_assert(sizeof(hknpMotionCinfo)==112,"motion configuration size");
 // src: PC_PDB_2019 0x141a71380
 hknpCharacterRigidBody::hknpCharacterRigidBody(const hknpCharacterRigidBodyCinfo& info) {
- m_world=info.m_world;m_listener=static_cast<hknpCharacterRigidBodyListener*>(0);
+ m_world=info.m_world;m_listener=0;
  if(m_world) {
   hknpMaterial material;
   material.m_isExclusive=0;

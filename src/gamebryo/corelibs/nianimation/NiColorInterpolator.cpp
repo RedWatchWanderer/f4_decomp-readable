@@ -401,7 +401,7 @@ struct NiColorInterpolator {
 // Constructs a color interpolator from a source descriptor.  src: RTTI
 void* NiColorInterpolatorCtor(NiColorInterpolator* self, NiColorSource* src)
 {
-    NiColorInterpolator* obj = (NiColorInterpolator*)self;
+    NiColorInterpolator* obj = self;
     NiKeyBasedInterpolator_ctor(self, src);
     obj->vtable = &NiColorInterpolator_vftable;
     obj->keys[0] = src->keys[0];

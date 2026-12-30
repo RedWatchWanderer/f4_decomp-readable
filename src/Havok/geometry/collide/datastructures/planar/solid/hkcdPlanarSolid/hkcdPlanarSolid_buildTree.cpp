@@ -334,7 +334,7 @@ void hkcdPlanarSolid::buildTree(hkcdPlanarGeometry& polySoup, hkPseudoRandomGene
 	Stack stack;
 	{
 		StackEntry entry;
-		entry.m_planeIds		= const_cast<PlaneId*>(srcPlaneIds.begin());
+		entry.m_planeIds		= srcPlaneIds.begin();
 		entry.m_polygonIds		= const_cast<PolygonId*>(srcPolygonIds.begin());
 		entry.m_numPlaneIds		= numSrcPlanes;
 		entry.m_numPolygonIds	= numSrcPolys;

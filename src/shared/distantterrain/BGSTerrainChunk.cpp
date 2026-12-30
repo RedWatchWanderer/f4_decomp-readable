@@ -616,7 +616,7 @@ extern "C" void BGSBtrDB_KillSDM()
     reinterpret_cast<void(*)(void*)>(vtbl[1])(obj);
     void* base = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     uint64_t count = 0x80;
-    void* cur = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(base) + 0x100);
+    void* cur = (reinterpret_cast<uint8_t*>(base) + 0x100);
     void* end = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(cur) + 0x13600);
     do {
         BSResource_EntryBucketQueue_Process_lambda_ae42f537(end, &cur);
@@ -3701,13 +3701,13 @@ void BSResource_EntryBucketQueue_Process_lambda_ae42f537(SlotRing* ring, Owner* 
     uint32_t index;
     do {
         index = ring->cursor;
-    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->cursor), (index + 1) & 0x7f, index) != static_cast<long>(index));
+    } while (_InterlockedCompareExchange(&ring->cursor, (index + 1) & 0x7f, index) != static_cast<long>(index));
 
     QueueSlot* slot = &ring->slots[index];
     QueueNode* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -3721,7 +3721,7 @@ void BSResource_EntryBucketQueue_Process_lambda_ae42f537(SlotRing* ring, Owner* 
             slot->tail = &slot->head;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->lock), 0);
+        _InterlockedExchange(&slot->lock, 0);
         if (!found) {
             return;
         }
@@ -6179,7 +6179,7 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtrDB(void* first, const char* name, C
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&owned->refCount), desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;

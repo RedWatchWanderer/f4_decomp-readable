@@ -98,7 +98,7 @@ void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *rect,u
     }
     v2 = ((Scaleform::Render::DICommand *)(this_00))->ExecuteSWOnAddCommand((Scaleform::Render::DrawableImage *)(self));
     if (!v2) {
-        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform (*(uint8_t **)(self + 0x50),(uint8_t *)this_00);
+        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform (*(uint8_t **)(self + 0x50),this_00);
         v3 = (*(uint64_t (**)(uint8_t *))(*(int64_t *)this_00 + 0x18))(this_00);
         if ((v3 & 0x10) != 0) {
             ((Scaleform::Render::DICommandQueue *)(*(uint8_t **)(self + 0x50)))->ExecuteCommandsAndWait();
