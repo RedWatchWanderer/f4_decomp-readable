@@ -1716,7 +1716,7 @@ void BSTArray_ConditionalRemove_lambda_a33c8ffa(QuestArray* apArray, const void*
 
     erase:
         {
-            unsigned int index = (unsigned int)(pCursor - apArray->allocator.data);
+            unsigned int index = (unsigned int)(pCursor - (TESQuest**)apArray->allocator.data);
             bool bSetCursor;
             if (abRemoveFast)
             {

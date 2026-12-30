@@ -15105,7 +15105,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveAt(const EntryIterator& aWhere)
 {
-	uint32_t index = (uint32_t)(aWhere.m_entry - data);
+	uint32_t index = (uint32_t)(aWhere.m_entry - (Entry18*)data);
 	BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Remove(index, 1);
 	if (size == 0)
 		return EntryIterator(0);
@@ -15193,7 +15193,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& aWhere)
 {
-	uint32_t index = (uint32_t)(aWhere.m_entry - data);
+	uint32_t index = (uint32_t)(aWhere.m_entry - (Entry18*)data);
 	BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_uint(index, 1);
 	if (size == 0)
 		return EntryIterator(0);

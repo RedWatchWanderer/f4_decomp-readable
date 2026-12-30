@@ -312,7 +312,7 @@ void ActiveEffectList::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
         }
         else
         {
-            uint64_t index = ((uint8_t*)iter - DataA.data) >> 3;
+            uint64_t index = ((uint8_t*)iter - (uint8_t*)DataA.data) >> 3;
             BSTArray_Remove_ActiveEffect(&DataA, (uint32_t)index, 1);
             iter = (&DataA.size)[0] == 0 ? 0 : (void**)((uint8_t*)DataA.data + (uint64_t)(uint32_t)index * 8);
         }

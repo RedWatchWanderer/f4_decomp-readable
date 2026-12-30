@@ -1012,7 +1012,7 @@ struct hkClass {
 #ifdef __clang__
 const void* hkClass::hkClass_getAttribute(const char* name)
 {
-    return part ? hkCustomAttributes_getAttribute(part, name) : nullptr;
+    return m_attributes ? hkCustomAttributes_getAttribute(m_attributes, name) : nullptr;
 }
 #else
 // Hands the part on when there is one.

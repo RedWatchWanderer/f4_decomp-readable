@@ -124,7 +124,7 @@ struct Holder
 };
 
 // bnet_User_GetId: 22 bytes. No name is bound to this address in the symbol map.
-void* bnet_User_GetId(Holder* self){Node* view=self->view; void* cur=view->current; if((char*)view->last-cur) return cur; return &view->fallback;}
+void* bnet_User_GetId(Holder* self){Node* view=self->view; void* cur=view->current; if((char*)view->last-(char*)cur) return cur; return &view->fallback;}
 
 // @f4 0x1425df900
 namespace ns_bnet_User_GetLoginToken {

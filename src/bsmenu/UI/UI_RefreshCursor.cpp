@@ -261,7 +261,6 @@ namespace InterfaceStrings {
 const BSFixedString& QCursorMenu();
 }
 
-enum UI_MESSAGE_TYPE : int;
 
 class BSUIMessageData {
 public:

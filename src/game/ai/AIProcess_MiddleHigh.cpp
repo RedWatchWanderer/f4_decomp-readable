@@ -2609,7 +2609,7 @@ struct AIProcess
 };
 
 #ifdef __clang__
-void* AIProcess::AIProcess_GetWeaponBone(Actor* source, Target** target, BGSEquipIndex value)
+void* AIProcess::AIProcess_GetWeaponBone(Actor* arActor, Target** aspBiped, BGSEquipIndex aEquipIndex)
 #else
 int AIProcess::AIProcess_GetWeaponBone(Actor* arActor, Target** aspBiped, BGSEquipIndex aEquipIndex)
 #endif

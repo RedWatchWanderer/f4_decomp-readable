@@ -104,7 +104,6 @@ void FinishDestroyItem(const Workshop::ContextData &arContext, RefrPtr &arspRefr
 extern class TESObjectREFR *TESObjectREFR_GetLinkedRef(TESObjectREFR const *self, class BGSKeyword *apKeyword);
 extern int TESObjectREFR_GetInventoryCount(TESObjectREFR const *self, bool abPlayableCount, bool abEquippedCount);
 extern bool Workshop_IsMannequin(class TESObjectREFR const *apItem);
-enum ITEM_REMOVE_REASON : int;
 extern void TESObjectREFR_RemoveAllItems(TESObjectREFR *self, class TESObjectREFR *apOtherContainer,
                           ITEM_REMOVE_REASON aeReason);
 extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *apcSoundA, bool abThrottle,

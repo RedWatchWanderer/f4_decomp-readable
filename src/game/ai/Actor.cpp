@@ -4785,7 +4785,7 @@ struct Actor {
 #ifdef __clang__
 void* Actor::Actor_GetReplayDelayArray()
 {
-    return part ? AIProcess_GetReplayDelayArray(part) : nullptr;
+    return pCurrentProcess ? AIProcess_GetReplayDelayArray(pCurrentProcess) : nullptr;
 }
 #else
 int Actor::Actor_GetReplayDelayArray()
@@ -7425,7 +7425,7 @@ struct Actor {
 #ifdef __clang__
 void* Actor::Actor_GetCharController()
 {
-    return part ? AIProcess_GetCharController(part) : nullptr;
+    return pCurrentProcess ? AIProcess_GetCharController(pCurrentProcess) : nullptr;
 }
 #else
 int Actor::Actor_GetCharController()

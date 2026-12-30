@@ -4487,7 +4487,7 @@ struct ElementIndex
 {
     __int64 value;
     ElementIndex(const HeadPartIterator& where, const HeadPartArray* array)
-        : value(((char*)where.pCurrent - array->data) >> 3) {}
+        : value(((char*)where.pCurrent - (char*)array->data) >> 3) {}
 };
 
 // BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::RemoveAt  // src: PDB 1.10.155

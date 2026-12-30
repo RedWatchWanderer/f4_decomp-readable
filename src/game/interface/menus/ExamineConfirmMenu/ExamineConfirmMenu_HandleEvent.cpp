@@ -37,7 +37,6 @@ namespace InterfaceStrings {
     const BSFixedString& QExamineConfirmMenu();
 }
 
-enum UI_MESSAGE_TYPE : int;
 class UIMessageQueue {
 public:
     void AddMessage(const BSFixedString& aMessage, UI_MESSAGE_TYPE aType);

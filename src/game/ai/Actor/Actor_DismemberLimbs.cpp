@@ -12,7 +12,6 @@
 #include "enums/BGSBodyPartDefs.h"
 
 namespace BGSBodyPartDefs {
-enum CAUSE_OF_DEATH : int;
 }
 using BGSBodyPartDefs::CAUSE_OF_DEATH;
 class TESRace;

@@ -829,7 +829,7 @@ struct TESObjectLAND { void* unused; };
 #ifdef __clang__
 void* TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* arg)
     __asm__("?TESObjectLAND_GetMainTexture_NiPoint3@ns_TESObjectLAND_GetMainTexture_NiPoint3@@YAHPEAUTESObjectLAND@1@PEAX@Z");
-void* TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* arg)
+void* TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* aCoord)
 #else
 int TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* aCoord)
 #endif

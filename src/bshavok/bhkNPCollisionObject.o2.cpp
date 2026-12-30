@@ -589,7 +589,7 @@ struct bhkNPCollisionObject {
 #ifdef __clang__
 void* bhkNPCollisionObject::bhkNPCollisionObject_GetWorld()
 {
-    return part ? bhkPhysicsSystem_getWorld(part) : nullptr;
+    return spSystem ? bhkPhysicsSystem_getWorld(spSystem) : nullptr;
 }
 #else
 int bhkNPCollisionObject::bhkNPCollisionObject_GetWorld()
@@ -628,7 +628,7 @@ struct bhkNPCollisionObject {
 #ifdef __clang__
 void* bhkNPCollisionObject::bhkNPCollisionObject_AccessWorld()
 {
-    return part ? bhkPhysicsSystem_accessWorld(part) : nullptr;
+    return spSystem ? bhkPhysicsSystem_accessWorld(spSystem) : nullptr;
 }
 #else
 int bhkNPCollisionObject::bhkNPCollisionObject_AccessWorld()

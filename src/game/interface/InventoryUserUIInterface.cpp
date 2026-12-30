@@ -6679,7 +6679,7 @@ void InventoryUserUIInterface::RemoveEntries(const RemovalFunctor& arRemovalFunc
             event.value = removedCount;
             BSTEventSource_InvInterfaceStateChangeEvent_Notify(this, &event);
 
-            uint32_t index = (uint32_t)(((char*)current - this->StackedEntriesA.data) >> 5);
+            uint32_t index = (uint32_t)(((char*)current - (char*)this->StackedEntriesA.data) >> 5);
             BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Remove(&this->StackedEntriesA, index, 1);
             if (this->StackedEntriesA.size == 0) {
                 current = nullptr;

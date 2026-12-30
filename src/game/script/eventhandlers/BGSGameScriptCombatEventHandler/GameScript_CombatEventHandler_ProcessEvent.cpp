@@ -37,7 +37,7 @@ public:
 } // namespace BSScript
 using BSScript::IObjectHandlePolicy;
 namespace BSContainer {
-enum ForEachResult : int { kStop = 0, kContinue = 1 };
+enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 class IAliasFunctor {
 public:

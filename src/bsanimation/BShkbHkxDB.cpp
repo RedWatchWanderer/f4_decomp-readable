@@ -1195,7 +1195,7 @@ struct HandleEntry {
       : handle(static_cast<Handle &&>(h)),
         name(static_cast<BSFixedString &&>(n)), nextBusy(~0u) {}
   HandleEntry(HandleEntry &&other) throw()
-      : handle(other.handle),
+      : handle(static_cast<Handle &&>(other.handle)),
         name(other.name.value),
         nextBusy(other.nextBusy) {
     other.nextBusy = ~0u;

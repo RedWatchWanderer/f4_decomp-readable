@@ -9833,7 +9833,7 @@ void vector_copy_constructor_iterator(void* object, void* source, uint64_t strid
     if (--count < 0)
         return;
     char* current = static_cast<char*>(source);
-    int64_t distance = static_cast<char*>(object) - source;
+    int64_t distance = static_cast<char*>(object) - static_cast<char*>(source);
     do
     {
         char* target = current + distance;

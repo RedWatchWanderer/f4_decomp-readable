@@ -108,7 +108,6 @@ static inline void InitiateGetUpPackage(Actor *actor) {
 }
 
 namespace PackageNS {
-enum CRIME_TYPE : int;
 }
 class Crime {
 public:

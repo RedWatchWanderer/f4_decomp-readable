@@ -4621,7 +4621,7 @@ ErrorCode LooseFileAsyncBase::WaitOperation(unsigned __int64& auiTransferred, bo
     }
     if (eResult == RESOURCE_NONE && pCurrentBuffer && auiTransferred)
     {
-        unsigned __int64 uiLead = (char*)pCurrentBuffer->pDataStart - pCurrentBuffer->pPacketBuffer;
+        unsigned __int64 uiLead = (char*)pCurrentBuffer->pDataStart - (char*)pCurrentBuffer->pPacketBuffer;
         if (auiTransferred > uiLead)
         {
             unsigned int uiSize = (unsigned int)auiTransferred - (unsigned int)uiLead;

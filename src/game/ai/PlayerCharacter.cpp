@@ -9867,7 +9867,7 @@ void PlayerCharacter::PlayerCharacter_RemoveQuestObjectives(TESQuest* apQuest)
     {
         if (iter->pObjective->pQuest == apQuest)
         {
-            uint32_t uiIndex = (uint32_t)(iter.pItem - rArray.data);
+            uint32_t uiIndex = (uint32_t)(iter.pItem - (BGSInstancedQuestObjective*)rArray.data);
             rArray.Remove(uiIndex);
             iter = QuestObjectiveArray::iterator(rArray, uiIndex);
         }

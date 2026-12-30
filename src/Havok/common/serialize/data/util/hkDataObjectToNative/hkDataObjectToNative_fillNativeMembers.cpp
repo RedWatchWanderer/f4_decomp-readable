@@ -1016,7 +1016,7 @@ hkResult hkDataObjectToNative::copyIntoRelArray(void* address, const hkClassMemb
     if (sizeofElem > 0)
     {
         DummyRelArray& dst = *static_cast<DummyRelArray*>(address);
-        dst.offset = hkUint16(static_cast<char*>(relArrayAddress) - address);
+        dst.offset = hkUint16(static_cast<char*>(relArrayAddress) - static_cast<char*>(address));
         relArrayAddress = hkAddByteOffset(relArrayAddress, HK_NEXT_MULTIPLE_OF(hkRelArrayUtil::RELARRAY_ALIGNMENT, dstArray.size * sizeofElem));
         dst.size = dstArray.size;
     }

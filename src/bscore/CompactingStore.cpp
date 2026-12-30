@@ -1246,7 +1246,7 @@ void CompactingStore::Store::GetHeapStats(HeapStats* apStats, bool abFullBlockIn
     unsigned int blocks = uiNumFreeBlocks + uiNumAllocatedBlocks; // Q14: the total block count, kept for the bytes (362 B with it, 362 B without but the bytes differ; the PDB lists no such local)
 
     apStats->pHeapName = cstoreName_CompactingStore_2;
-    apStats->MemHeapSize = static_cast<unsigned int>(reinterpret_cast<char*>(pStoreEnd) - pAllocBase);
+    apStats->MemHeapSize = static_cast<unsigned int>(reinterpret_cast<char*>(pStoreEnd) - static_cast<char*>(pAllocBase));
     apStats->MemHeapCommitted = static_cast<unsigned int>(committedBytes);
     apStats->iMemAllocatedToBlocks = static_cast<int>(allocated + freeBytes);
     apStats->iNumBlocks = static_cast<int>(blocks);

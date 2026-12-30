@@ -350,7 +350,7 @@ const char* BSFixedString_QString(unsigned __int64)
     __asm__("?BSFixedString_QString@ns_BSGameDataSystemUtility_GetCCFile@@YAI_K@Z");
 const char* BSGameDataSystemUtility_GetCCFile(unsigned int)
     __asm__("?BSGameDataSystemUtility_GetCCFile@ns_BSGameDataSystemUtility_GetCCFile@@YAII@Z");
-const char* BSGameDataSystemUtility_GetCCFile(unsigned int auiArg0)
+const char* BSGameDataSystemUtility_GetCCFile(unsigned int aIndex)
 #else
 unsigned int BSFixedString_QString(unsigned __int64);
 

@@ -1233,7 +1233,7 @@ struct FXIterator
 // Removes the element at the iterator and returns an iterator to the element that took its place.
 FXIterator* BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveAt(FXArray* array, FXIterator* result, volatile ActiveFX* aWhere)
 {
-    __int64 index = ((const char*)aWhere->pBreakableParticles - array->data) / 40;
+    __int64 index = ((const char*)aWhere->pBreakableParticles - (const char*)array->data) / 40;
     uint32_t iSize = array->size;
     if (iSize == 1)
     {

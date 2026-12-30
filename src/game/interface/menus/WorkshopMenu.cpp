@@ -8280,7 +8280,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_RemoveAt_nsInventory3DManager(const EntryIterator& aWhere)
 {
-	uint32_t index = (uint32_t)(aWhere.m_entry - data);
+	uint32_t index = (uint32_t)(aWhere.m_entry - (Entry18*)data);
 	BSTArray_Remove_nsInventory3DManager(index, 1);
 	if (size == 0)
 		return EntryIterator(0);
@@ -8317,7 +8317,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_RemoveFast_BSTTuple_NiPointer_nsInventory3DManager_NewInventoryMenuItemLoadTask_NiPoint3_BSTArrayIterator(const EntryIterator& aWhere)
 {
-	uint32_t index = (uint32_t)(aWhere.m_entry - data);
+	uint32_t index = (uint32_t)(aWhere.m_entry - (Entry18*)data);
 	BSTArray_RemoveFast_BSTTuple_NiPointer_nsInventory3DManager_NewInventoryMenuItemLoadTask_NiPoint3_uint(index, 1);
 	if (size == 0)
 		return EntryIterator(0);

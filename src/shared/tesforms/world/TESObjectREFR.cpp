@@ -14651,7 +14651,7 @@ struct TESObjectREFR
 #ifdef __clang__
 void* TESObjectREFR_GetInventoryItemInstanceData(TESObjectREFR* owner, void* key, uint32_t value)
     __asm__("?TESObjectREFR_GetInventoryItemInstanceData@ns_TESObjectREFR_GetInventoryItemInstanceData@@YAIPEAUTESObjectREFR@1@PEAXI@Z");
-void* TESObjectREFR_GetInventoryItemInstanceData(TESObjectREFR* owner, void* key, uint32_t value)
+void* TESObjectREFR_GetInventoryItemInstanceData(TESObjectREFR* owner, void* apObject, uint32_t auiStackID)
 #else
 uint32_t TESObjectREFR_GetInventoryItemInstanceData(TESObjectREFR* owner, void* apObject, uint32_t auiStackID)
 #endif

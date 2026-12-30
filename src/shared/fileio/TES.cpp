@@ -115,7 +115,7 @@ struct TES {
 #ifdef __clang__
 void* TES::TES_GetSkyCell()
 {
-    return part ? TESWorldSpace_GetSkyCell(part) : nullptr;
+    return pWorldSpace ? TESWorldSpace_GetSkyCell(pWorldSpace) : nullptr;
 }
 #else
 int TES::TES_GetSkyCell()

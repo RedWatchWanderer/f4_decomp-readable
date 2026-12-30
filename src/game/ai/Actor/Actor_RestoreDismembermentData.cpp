@@ -15,7 +15,6 @@ class TESRace;
 class ExtraDataList;
 class BGSTextureSet;
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM : int;
 }
 class NiAVObject;
 class NiNode;

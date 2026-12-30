@@ -149,7 +149,6 @@ struct ModelHandle {
     }
   }
 };
-enum ENUM_LOD_MULT : int;
 struct ModelArgs {
   ENUM_LOD_MULT eLODFadeMult;
   unsigned uiLoadLevel;

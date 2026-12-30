@@ -608,7 +608,7 @@ struct TESRace
 };
 
 #ifdef __clang__
-const char* TESRace::TESRace_GetModel(int index, bool alt)
+const char* TESRace::TESRace_GetModel(int aeSex, bool abChargen)
 #else
 int TESRace::TESRace_GetModel(int aeSex, bool abChargen)
 #endif

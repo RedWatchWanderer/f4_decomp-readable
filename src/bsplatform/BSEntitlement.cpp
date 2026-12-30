@@ -3176,7 +3176,7 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Copy_impl_unsigned_char_unsigned_char(void* dst, void* src, void* end)
 {
-    size_t count = reinterpret_cast<uint8_t*>(src) - dst;
+    size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
     void* result = reinterpret_cast<uint8_t*>(end) + count;
     memmove(end, dst, count);
     return result;
@@ -3197,7 +3197,7 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_unsigned_char_unsigned_char(void* dst, void* src, void* end)
 {
-    size_t count = reinterpret_cast<uint8_t*>(src) - dst;
+    size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
     void* result = reinterpret_cast<uint8_t*>(end) + count;
     memmove(end, dst, count);
     return result;
@@ -3210,7 +3210,7 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_unsigned_char_unsigned_char_Scalar_ptr_iterator_tag(void* dst, void* src, void* end)
 {
-    size_t count = reinterpret_cast<uint8_t*>(src) - dst;
+    size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
     void* result = reinterpret_cast<uint8_t*>(end) + count;
     memmove(end, dst, count);
     return result;

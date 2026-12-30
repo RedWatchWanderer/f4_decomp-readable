@@ -1758,7 +1758,7 @@ BGSBaseAlias* TESQuest_GetAlias_uint(Result0*, unsigned int)
     __asm__("?TESQuest_GetAlias_uint@ns_GameScript_GetAlias@@YAIPEAUResult0@1@I@Z");
 BGSBaseAlias* GameScript_GetAlias(unsigned short, unsigned int)
     __asm__("?GameScript_GetAlias@ns_GameScript_GetAlias@@YAIGI@Z");
-BGSBaseAlias* GameScript_GetAlias(unsigned short auiArg0, unsigned int auiArg1)
+BGSBaseAlias* GameScript_GetAlias(unsigned short ausAliasID, unsigned int auiFormID)
 #else
 unsigned int TESQuest_GetAlias_uint(Result0*, unsigned int);
 

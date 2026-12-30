@@ -9148,7 +9148,7 @@ bool hkbInternal_hks_CallStack_isLua(CallStack* container, void* item, uint32_t 
 
 bool CallStack::containsAnyLua(void* s)
 {
-    int64_t count = ((char*)end - begin) / 24;
+    int64_t count = ((char*)end - (char*)begin) / 24;
     int index = (int)count;
     if (index >= 0)
     {
@@ -11649,7 +11649,7 @@ void GarbageCollector::markStateStacks(unsigned __int64 depthCount)
             {
                 if (cur->m48 != 0)
                 {
-                    __int64 count = ((Slot*)((uint8_t*)cur->m58 + 0x50) - cur->m48) - 1;
+                    __int64 count = ((Slot*)((uint8_t*)cur->m58 + 0x50) - (Slot*)cur->m48) - 1;
                     memset(cur->m48, 0, count * sizeof(Slot));
                 }
                 void* value5 = cur->m60;

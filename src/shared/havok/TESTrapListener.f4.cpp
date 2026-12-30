@@ -1652,7 +1652,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
                     it->HitBodiesA.RemoveFast(bodyIndex, 1);
                     if (it->HitBodiesA.size == 0 && (!tlsRef || tlsRef->GetHandle() != it->hHitRef))
                     {
-                        const uint32_t trapIndex = static_cast<uint32_t>(it.current - ActiveTriggers_ActiveTriggersA.QBuffer());
+                        const uint32_t trapIndex = static_cast<uint32_t>(it.current - static_cast<TrapTriggerInfo*>(ActiveTriggers_ActiveTriggersA.QBuffer()));
                         ActiveTriggers_ActiveTriggersA.Remove(trapIndex, 1);
                         it = ActiveTriggers_ActiveTriggersA.at(trapIndex);
                         continue;

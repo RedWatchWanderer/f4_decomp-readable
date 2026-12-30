@@ -19,7 +19,6 @@
 #include "types/BGSEntryPoint.h"
 
 enum RACE_SIZE : int;
-enum ACTOR_LOS_LOCATION : int;
 
 struct DetectionFormulaData
 {

@@ -726,7 +726,7 @@ bool CacheDrive::Task::ValidateSpace(ValidateContext &arCtx) {
     }
     VMessage(">>>>>>>- VALIDATE: NoFreeSpace:  '%s'\r\n", (*it)->Path.QString());
     arCtx.uiTotalSize -= (*it)->uiFileSize;
-    uint32_t uiIndex = (uint32_t)(it - Ops.data);
+    uint32_t uiIndex = (uint32_t)(it - static_cast<OpPtr *>(Ops.data));
     Ops.Remove(uiIndex, 1);
     it = Ops.at(uiIndex);
   }

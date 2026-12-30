@@ -3457,7 +3457,7 @@ struct FXIterator
 // Removes the element at the iterator and returns an iterator to the element that took its place.
 FXIterator* BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_RemoveAt(FXArray* array, FXIterator* result, volatile ActiveFX* aWhere)
 {
-    __int64 index = ((const char*)aWhere->pBreakableParticles - array->data) / 40;
+    __int64 index = ((const char*)aWhere->pBreakableParticles - (const char*)array->data) / 40;
     uint32_t iSize = array->size;
     if (iSize == 1)
     {
@@ -3792,7 +3792,7 @@ public:
 
 Iter ElemArray::erase(const Iter& aWhere)
 {
-    uint32_t index = (uint32_t)(aWhere.ptr - data);
+    uint32_t index = (uint32_t)(aWhere.ptr - (Elem*)data);
     uint32_t count = 1;
     uint32_t tail = size - index - count;
     uint32_t moveCount = tail < count ? tail : count;

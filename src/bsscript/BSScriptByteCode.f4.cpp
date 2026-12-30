@@ -357,7 +357,7 @@ public:
 
     unsigned int GetBitOffset(const void* apStart) const
     {
-        return static_cast<unsigned int>(uiBitOffset + (reinterpret_cast<const char*>(pPtr) - apStart) * 8);
+        return static_cast<unsigned int>(uiBitOffset + (reinterpret_cast<const char*>(pPtr) - static_cast<const char*>(apStart)) * 8);
     }
 
     unsigned __int64* pPtr;          // 00

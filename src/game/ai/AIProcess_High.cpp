@@ -14937,7 +14937,7 @@ struct AIProcess {
 #ifdef __clang__
 void* AIProcess::AIProcess_GetActorKnowledge(void* target)
 {
-    return part ? GetActorKnowledge_Util(part, target) : nullptr;
+    return pHigh ? GetActorKnowledge_Util(pHigh, target) : nullptr;
 }
 #else
 int AIProcess::AIProcess_GetActorKnowledge()

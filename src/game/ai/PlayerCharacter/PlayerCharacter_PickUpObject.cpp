@@ -164,10 +164,6 @@ public:
     }
 };
 enum AQUIRE_TYPE { kSteal = 1, kPickup = 4 };
-enum OBJECT_ACTION : int;
-enum DIALOGUE_TYPE : int;
-enum DIALOGUE_SUBTYPE : int;
-enum EXTRA_FLAGS_ENUM : int;
 namespace ItemSteal {
 struct Event {
     int count;

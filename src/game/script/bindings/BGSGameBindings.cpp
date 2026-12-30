@@ -1477,7 +1477,7 @@ TESForm* TESForm_GetFormByNumericID(unsigned int)
     __asm__("?TESForm_GetFormByNumericID@ns_GameScript_st_Game_GetFormFromFile@@YAII@Z");
 TESForm* GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int, unsigned __int64)
     __asm__("?GameScript_st_Game_GetFormFromFile@ns_GameScript_st_Game_GetFormFromFile@@YAIPEAX00I_K@Z");
-TESForm* GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int auiArg3, unsigned __int64 auiArg4)
+TESForm* GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int arg1, unsigned __int64 arg2)
 #else
 unsigned int TESForm_GetFormByNumericID(unsigned int);
 

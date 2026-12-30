@@ -87,7 +87,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 }
 
 namespace PackageNS {
-enum CRIME_TYPE : int;
 }
 
 class Crime {

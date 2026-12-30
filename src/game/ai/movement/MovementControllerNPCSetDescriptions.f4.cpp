@@ -3262,7 +3262,7 @@ uint32_t Unknown_Array::BSTArray_Add_MovementControllerActiveSetDescription_Desc
     functor.allocator = &allocator;
     uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacityAndFlag & 0x7fffffff, sizeof(Unknown_Description));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (GetData() + index) Unknown_Description(amValue);
+    new (GetData() + index) Unknown_Description(static_cast<Unknown_Description&&>(amValue));
     return index;
 }
 }   // namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_256
@@ -3333,7 +3333,7 @@ uint32_t Unknown_Array::BSTArray_Add_MovementControllerActiveSetDescription_Desc
     functor.allocator = &allocator;
     uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacityAndFlag & 0x7fffffff, sizeof(Unknown_Description));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (GetData() + index) Unknown_Description(amValue);
+    new (GetData() + index) Unknown_Description(static_cast<Unknown_Description&&>(amValue));
     return index;
 }
 }   // namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_1024

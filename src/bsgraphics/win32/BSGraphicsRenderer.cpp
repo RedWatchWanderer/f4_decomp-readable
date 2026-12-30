@@ -8907,7 +8907,7 @@ Texture* BSGraphics_CreateTextureArrayHelper(void*, void*)
 Texture* BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(void*, Arg1*, unsigned int)
     __asm__("?BSGraphics_Renderer_CreateTextureArrayEmpty_Texture@ns_BSGraphics_Renderer_CreateTextureArrayEmpty_Texture_BSGraphicsRenderer_2@@YAIPEAXPEAUArg1@1@I@Z");
 
-Texture* BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(void*, Arg1* apArg1, unsigned int auiArg2)
+Texture* BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(void*, Arg1* apTexture, unsigned int auiCount)
 #else
 unsigned int BSGraphics_CreateTextureArrayHelper(void*, void*);
 

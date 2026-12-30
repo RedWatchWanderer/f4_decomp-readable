@@ -40,7 +40,6 @@ private:
   BSReadWriteLock *pLock;
 };
 
-enum OBJECT_ACTION : int;
 
 class ExtraDataList {
 public:

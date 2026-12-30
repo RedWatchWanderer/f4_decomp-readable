@@ -2786,7 +2786,7 @@ struct Actor {
 #ifdef __clang__
 void* Actor::Actor_GetLastHitData()
 {
-    return part ? AIProcess_GetLastHitData(part) : nullptr;
+    return pCurrentProcess ? AIProcess_GetLastHitData(pCurrentProcess) : nullptr;
 }
 #else
 int Actor::Actor_GetLastHitData()

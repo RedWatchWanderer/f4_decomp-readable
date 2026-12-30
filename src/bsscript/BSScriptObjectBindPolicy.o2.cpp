@@ -8698,7 +8698,7 @@ inline char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNo
         }
         ++i;
     }
-    pResult->bytelen = (int)(pJson - pResult->pValue);
+    pResult->bytelen = (int)(pJson - (char*)pResult->pValue);
     return pJson;
 }
 }   // namespace ns_jReadParam

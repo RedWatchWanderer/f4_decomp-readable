@@ -865,9 +865,9 @@ extern "C" void bnet_BaseHttpRequest_AddBEAMPlatform(void* self)
     int id = bnet_GetCurrentPlatform(self);
     void* name;
     if (id == 3) {
-        name = ("Windows");
+        name = const_cast<char*>("Windows");
     } else if (id == 5) {
-        name = ("Linux");
+        name = const_cast<char*>("Linux");
     } else {
         name = bnet_PlatformEnumToString(id);
     }

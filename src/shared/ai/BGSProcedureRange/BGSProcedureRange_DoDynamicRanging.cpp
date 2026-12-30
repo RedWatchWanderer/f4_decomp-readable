@@ -278,6 +278,8 @@ public:
     enum SIDE { SIDE_ANY = 0, SIDE_LEFT = 1, SIDE_RIGHT = 2 };
     enum { MOVE_MODE_SWIMMING = 0x400 };
 
+    virtual ~BSPathingRequest();
+
     void SetActorAvoidanceParametersIgnoreOneActor(unsigned int auiActorID);
     BSPathingLocation& QStart() { return Start.Location; }
     const BSPathingLocation& QStart() const { return Start.Location; }

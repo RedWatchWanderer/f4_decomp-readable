@@ -1989,7 +1989,7 @@ extern "C" int TESWorldSpace_GetCellFromKey(void* a1, int a2);
 #ifdef __clang__
 void* TESWorldSpace_GetCellFromWorldCoord(void* self, const float* pos)
     __asm__("?TESWorldSpace_GetCellFromWorldCoord@ns_TESWorldSpace_GetCellFromWorldCoord@@YAHPEAXPEBM@Z");
-void* TESWorldSpace_GetCellFromWorldCoord(void* self, const float* pos)
+void* TESWorldSpace_GetCellFromWorldCoord(void* self, const float* aCoord)
 #else
 int TESWorldSpace_GetCellFromWorldCoord(void* self, const float* aCoord)
 #endif

@@ -1657,7 +1657,7 @@ void NavmeshReplaceArray::BSTArray_ConditionalRemove_BuildThread(const RemoveFun
             if (abRemoveFast)
             {
                 uint32_t moveCount = 1;
-                uint32_t index = (uint32_t)(curr.pCurrent - data);
+                uint32_t index = (uint32_t)(curr.pCurrent - (NavmeshReplacementRecord*)data);
                 uint32_t tail = size - index - 1;
                 if (tail < moveCount)
                     moveCount = tail;
@@ -1669,7 +1669,7 @@ void NavmeshReplaceArray::BSTArray_ConditionalRemove_BuildThread(const RemoveFun
             }
             else
             {
-                uint32_t index = (uint32_t)(curr.pCurrent - data);
+                uint32_t index = (uint32_t)(curr.pCurrent - (NavmeshReplacementRecord*)data);
                 if (size == 1)
                 {
                     if (data != 0)

@@ -99,7 +99,6 @@ public:
     }
 };
 
-enum ATTACK_STATE_ENUM : int;
 
 
 class Actor : public TESObjectREFR

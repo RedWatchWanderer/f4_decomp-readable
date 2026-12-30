@@ -3688,7 +3688,7 @@ extern LocalFn pComponentAccessFuncA[]
     __asm__("?pComponentAccessFuncA@ns_TESForm_GetFormComponent_2@@3PAP6AHPEAXHH@ZA");
 void* TESForm_GetFormComponent_2(TESForm*, int, int)
     __asm__("?TESForm_GetFormComponent_2@ns_TESForm_GetFormComponent_2@@YAHPEAUTESForm@1@HH@Z");
-void* TESForm_GetFormComponent_2(TESForm* self, int a, int b)
+void* TESForm_GetFormComponent_2(TESForm* self, int auiComponentType, int b)
 #else
 typedef int (*LocalFn)(void*, int, int);
 extern LocalFn pComponentAccessFuncA[];

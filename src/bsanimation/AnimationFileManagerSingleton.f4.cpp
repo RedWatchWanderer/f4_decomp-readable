@@ -222,7 +222,7 @@ void AnimationFileManagerSingleton::Update() {
     action = visitor(*it, remove);
     if (remove) {
       unsigned index = static_cast<unsigned>(
-          it.ptr - LoadedHandleAndBindingA.data);
+          it.ptr - static_cast<LoadedIdleAnimData *>(LoadedHandleAndBindingA.data));
       unsigned tail = LoadedHandleAndBindingA.size - index - 1;
       unsigned moves = tail < 1 ? tail : 1;
       (static_cast<LoadedIdleAnimData *>(LoadedHandleAndBindingA.data) + index)

@@ -234,7 +234,7 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
             }
             if (bCached)
             {
-                const unsigned int uiIndex = static_cast<unsigned int>(pOp - rOps.data);
+                const unsigned int uiIndex = static_cast<unsigned int>(pOp - static_cast<CacheOpPointer*>(rOps.data));
                 rOps.Remove(uiIndex, 1);
                 pOp = rOps.size == 0 ? nullptr : static_cast<CacheOpPointer*>(rOps.data) + uiIndex;
                 arCtx.uiTotalSize -= sourceInfo.uiFileSize;
@@ -255,7 +255,7 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
                 LooseFileLocation* pPartition = i < arCtx.rCacheDrive.uiUnknown28 ? arCtx.rCacheDrive.pUnknown20 + i : nullptr;
                 pPartition->DoDelete(pPath);
             }
-            const unsigned int uiIndex = static_cast<unsigned int>(pOp - rOps.data);
+            const unsigned int uiIndex = static_cast<unsigned int>(pOp - static_cast<CacheOpPointer*>(rOps.data));
             rOps.Remove(uiIndex, 1);
             pOp = rOps.size == 0 ? nullptr : static_cast<CacheOpPointer*>(rOps.data) + uiIndex;
             arCtx.uiTotalSize -= sourceInfo.uiFileSize;

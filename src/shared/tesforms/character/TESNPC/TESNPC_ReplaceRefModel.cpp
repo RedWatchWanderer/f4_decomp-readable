@@ -105,7 +105,6 @@ extern Actor *pPlayer_2;
 // The initial scene query calls the reference implementation directly.
 extern NiAVObject *TESObjectREFR_Get3D(const TESObjectREFR *);
 // The process tests the reset flag as a 32-bit mask.
-enum RESET_3D_FLAGS : int;
 extern bool AIProcess_Get3DUpdateFlag(const AIProcess *, RESET_3D_FLAGS);
 // Restore dismemberment on the actor after rebuilding its biped.
 extern void Actor_RestoreDismembermentData(Actor *);
@@ -136,7 +135,6 @@ template<class LockType> struct ModelLockPolicy {
   }
 };
 
-enum ENUM_LOD_MULT : int;
 namespace BSModelDB {
 struct DBTraits {
   struct ArgsType {

@@ -11990,7 +11990,7 @@ void DocView::SetSelection(void* startPos, void* endPos, bool highlightSelection
                 m28 = (HighlightDescLoc*)value10;
             }
             Object4* result5 = Scaleform_Render_Text_DocView_GetSelectionHighlighterDesc(this);
-            uint64_t length = (uint8_t*)endPos - startPos;
+            uint64_t length = (uint8_t*)endPos - (uint8_t*)startPos;
             if (result5->m0 != startPos || result5->m8 != (void*)length)
             {
                 result5->m0 = startPos;

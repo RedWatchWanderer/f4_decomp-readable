@@ -1486,7 +1486,7 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB_owner(void* base,
     void*& value = *reinterpret_cast<void**>(static_cast<char*>(apReq) + 0x38);
     void* result = value;
     const uint32_t index = static_cast<uint32_t>(
-        (static_cast<char*>(apReq) - base - 0x10000) >> 6);
+        (static_cast<char*>(apReq) - static_cast<char*>(base) - 0x10000) >> 6);
     BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB(arArgs, static_cast<char*>(base) +
         (static_cast<size_t>(index) * 3 + 0xe080) * 8);
     value = 0;

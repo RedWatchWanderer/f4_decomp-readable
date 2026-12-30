@@ -344,7 +344,7 @@ public:
     }
     SecurityModulePtr& operator=(SecurityModulePtr&& arOther) throw()
     {
-        SecurityModulePtr(arOther).Swap(*this);
+        SecurityModulePtr(static_cast<SecurityModulePtr&&>(arOther)).Swap(*this);
         return *this;
     }
     ~SecurityModulePtr() throw()

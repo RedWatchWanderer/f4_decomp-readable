@@ -433,7 +433,7 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_char_char_BSFaceGenBinaryFile(void* dst, void* src, void* end)
 {
-    size_t count = reinterpret_cast<uint8_t*>(src) - dst;
+    size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
     void* result = reinterpret_cast<uint8_t*>(end) + count;
     memmove(end, dst, count);
     return result;
@@ -445,7 +445,7 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_char_char_Scalar_ptr_iterator_tag(void* _First, void* _Last, void* _Dest)
 {
-    size_t count = reinterpret_cast<uint8_t*>(_Last) - _First;
+    size_t count = reinterpret_cast<uint8_t*>(_Last) - reinterpret_cast<uint8_t*>(_First);
     void* result = reinterpret_cast<uint8_t*>(_Dest) + count;
     memmove(_Dest, _First, count);
     return result;

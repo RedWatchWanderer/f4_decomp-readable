@@ -1371,7 +1371,7 @@ struct Actor {
 #ifdef __clang__
 void* Actor::Actor_GetCurrentPackage()
 {
-    return part ? AIProcess_GetPackageThatIsRunning_2(part) : nullptr;
+    return pCurrentProcess ? AIProcess_GetPackageThatIsRunning_2(pCurrentProcess) : nullptr;
 }
 #else
 int Actor::Actor_GetCurrentPackage()
@@ -2243,7 +2243,7 @@ struct Actor {
 #ifdef __clang__
 void* Actor::Actor_GetActorKnowledge(void* target)
 {
-    return part ? AIProcess_GetActorKnowledge(part, target) : nullptr;
+    return pCurrentProcess ? AIProcess_GetActorKnowledge(pCurrentProcess, target) : nullptr;
 }
 #else
 int Actor::Actor_GetActorKnowledge()

@@ -3240,7 +3240,7 @@ struct ElementIndex
 {
     __int64 value;
     ElementIndex(const SuspendedStackIterator& where, const SuspendedStackArray* array)
-        : value(((char*)where.pCurrent - array->pBuffer) >> 4) {}
+        : value(((char*)where.pCurrent - (char*)array->pBuffer) >> 4) {}
 };
 
 // BSTArray<BSScript::Internal::SuspendedStack,BSTArrayHeapAllocator>::Remove  // src: PDB 1.10.155

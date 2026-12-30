@@ -1432,7 +1432,7 @@ BSContainer::LocalForEachResult Lambda::BGSInstanceNamingRules_lambda_915ea2a9_o
     RuleDataArray::LocalIterator it(arRuleSet, 0);
     while (true && it != RuleDataArray::LocalIterator(arRuleSet)) {
         if (it->bRemove) {
-            unsigned int uiIndex = (unsigned int)(it.pItem - arRuleSet.data);
+            unsigned int uiIndex = (unsigned int)(it.pItem - (LocalBGSInstanceNamingRules::RuleData*)arRuleSet.data);
             arRuleSet.BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove(uiIndex, 1);
             it = RuleDataArray::LocalIterator(arRuleSet, uiIndex);
         } else {
@@ -3525,7 +3525,7 @@ public:
 // Erases the element at the iterator and returns an iterator to the following one.
 Elem** Array::BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_BSTArrayIterator(Elem** result, Elem** aWhere)
 {
-    uint32_t index = (uint32_t)(*aWhere - data);
+    uint32_t index = (uint32_t)(*aWhere - (Elem*)data);
     BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_uint(index, 1);
     if (base.size == 0)
         *result = 0;

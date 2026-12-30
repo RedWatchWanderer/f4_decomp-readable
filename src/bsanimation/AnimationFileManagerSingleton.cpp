@@ -1533,7 +1533,7 @@ void BSTArray_ConditionalRemove_lambda_669773bc(BSTArray<LoadedIdleAnimData, BST
         {
             if (abRemoveFast)
             {
-                uint32_t index = static_cast<uint32_t>(current.item - array->data);
+                uint32_t index = static_cast<uint32_t>(current.item - static_cast<Item*>(array->data));
                 uint32_t remaining = array->size - index - 1;
                 uint32_t count = remaining < 1 ? remaining : 1;
                 static_cast<Item*>(array->data)[index].~Item();
@@ -1543,7 +1543,7 @@ void BSTArray_ConditionalRemove_lambda_669773bc(BSTArray<LoadedIdleAnimData, BST
             }
             else
             {
-                uint32_t index = static_cast<uint32_t>(current.item - array->data);
+                uint32_t index = static_cast<uint32_t>(current.item - static_cast<Item*>(array->data));
                 array->Remove(index, 1);
                 current = IdleAnimIterator(array->size == 0 ? nullptr : static_cast<Item*>(array->data) + index);
             }
@@ -3099,7 +3099,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& aWhere)
 {
-	uint32_t index = (uint32_t)(aWhere.m_entry - data);
+	uint32_t index = (uint32_t)(aWhere.m_entry - (Entry28*)data);
 	BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(index, 1);
 	if (size == 0)
 		return EntryIterator(0);

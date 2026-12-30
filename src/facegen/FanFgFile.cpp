@@ -371,7 +371,7 @@ struct FanFgResidualS {
 };
 
 // src: PC_PDB_2019 0x142932370
-template FanFgResidualS* std::_Move(FanFgResidualS* _First, FanFgResidualS* _Last, FanFgResidualS* _Dest, std::_Nonscalar_ptr_iterator_tag);
+template FanFgResidualS* std::_Move(ns_std_Move_FanFgResidualS_FanFgResidualS::FanFgResidualS* _First, ns_std_Move_FanFgResidualS_FanFgResidualS::FanFgResidualS* _Last, ns_std_Move_FanFgResidualS_FanFgResidualS::FanFgResidualS* _Dest, std::_Nonscalar_ptr_iterator_tag);
 }   // namespace ns_std_Move_FanFgResidualS_FanFgResidualS
 #pragma pop_macro("_HAS_EXCEPTIONS")
 

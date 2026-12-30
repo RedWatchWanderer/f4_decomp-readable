@@ -11038,7 +11038,7 @@ public:
 
     ComponentSourceIterator RemoveAt(ComponentSourceIterator aIter)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - this->QBuffer());
+        uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - static_cast<ComponentSourceEntry*>(this->QBuffer()));
         Remove(uiIndex, 1);
         return ComponentSourceIterator(size == 0 ? 0 : static_cast<ComponentSourceEntry*>(this->QBuffer()) + uiIndex);
     }

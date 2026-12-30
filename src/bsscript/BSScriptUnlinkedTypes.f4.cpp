@@ -221,7 +221,7 @@ public:
 
     unsigned int GetBitOffset(const void* apStart) const
     {
-        return static_cast<unsigned int>(uiBitOffset + (reinterpret_cast<const char*>(pPtr) - apStart) * 8);
+        return static_cast<unsigned int>(uiBitOffset + (reinterpret_cast<const char*>(pPtr) - static_cast<const char*>(apStart)) * 8);
     }
 
     void Write(unsigned __int64 auiValue, unsigned __int64 auiBitCount)
@@ -1129,9 +1129,9 @@ namespace BSStorageDefs
     class StreamBuffer
     {
     public:
-        unsigned __int64 QAvailableSize() const { return Capacity - (pHead - Buffer.pPtr); }
+        unsigned __int64 QAvailableSize() const { return Capacity - (pHead - static_cast<unsigned char*>(Buffer.pPtr)); }
         const unsigned char* QBuffer() const { return static_cast<const unsigned char*>(Buffer.pPtr); }
-        unsigned __int64 QPosition() const { return pHead - Buffer.pPtr; }
+        unsigned __int64 QPosition() const { return pHead - static_cast<unsigned char*>(Buffer.pPtr); }
         void Reset() { pHead = static_cast<unsigned char*>(Buffer.pPtr); }
 
         unsigned __int64 Capacity;                                       // 00
