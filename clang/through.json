@@ -174,7 +174,7 @@
   ]
  },
  "src/Scaleform/gfx/GFx_MorphCharacter.f1.cpp": {
-  "ns_Scaleform_GFx_MorphCharacterDef_GetBoundsLocal": [
+  "0x142320070": [
    "GetBounds"
   ]
  },
@@ -220,11 +220,11 @@
   ]
  },
  "src/Scaleform/gfx/GFx_PlayerImpl.o2.cpp": {
+  "0x14210b8b0": [
+   "GetStateAddRef"
+  ],
   "ns_Scaleform_GFx_MovieImpl_SetMultitouchInputMode": [
    "GetInterface"
-  ],
-  "ns_Scaleform_GFx_MovieImpl_UnregisterGeolocation": [
-   "GetStateAddRef"
   ]
  },
  "src/Scaleform/gfx/GFx_PlayerImpl/Scaleform_GFx_MovieImpl_CreateImageMovieDef.cpp": {
@@ -238,6 +238,9 @@
   ]
  },
  "src/Scaleform/gfx/GFx_ShapeSwf.cpp": {
+  "0x142319a90": [
+   "unk10"
+  ],
   "ns_Scaleform_GFx_ImageShapeCharacterDef_GetBoundsLocal": [
    "unknown028"
   ],
@@ -255,9 +258,6 @@
   ],
   "ns_Scaleform_GFx_SwfShapeCharacterDef_ctor": [
    "Release"
-  ],
-  "ns_Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_GFx_ShapeSwf": [
-   "unk10"
   ]
  },
  "src/Scaleform/gfx/GFx_ShapeSwf.f1.cpp": {
@@ -388,6 +388,9 @@
   ]
  },
  "src/Scaleform/render/Render_GlyphCache.cpp": {
+  "0x142431580": [
+   "AddReference"
+  ],
   "ns_Scaleform_HashSetBase_Clear_VectorGlyphShape": [
    "unk10"
   ],
@@ -399,9 +402,6 @@
   ],
   "ns_Scaleform_HashsetCachedEntry_Free_VectorGlyphShape": [
    "unknown010"
-  ],
-  "ns_Scaleform_HashsetCachedEntry_ctor_Ptr_Render_VectorGlyphShape_PtrHashFunctor_int64": [
-   "AddReference"
   ],
   "ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCache_2": [
    "unknown008"
@@ -584,7 +584,7 @@
   ]
  },
  "src/Scaleform/render/Render_TreeCacheText.f6.cpp": {
-  "ns_Scaleform_Render_TreeCacheText_UpdateTransform": [
+  "0x142457c10": [
    "GetLayerCount"
   ]
  },
@@ -645,7 +645,7 @@
   ]
  },
  "src/bnet/AcquirableFreeLessHeap.cpp": {
-  "ns_bnet_AcquirableFreeLessHeap_Deallocate": [
+  "0x142643890": [
    "Run"
   ]
  },
@@ -688,7 +688,7 @@
   ]
  },
  "src/bnet/InternalBNet.cpp": {
-  "ns_bnet_InternalBNet_Pump": [
+  "0x1425fb030": [
    "IsDone"
   ],
   "ns_bnet_InternalBNet_State_TerminatingUserProcessors": [
@@ -734,7 +734,7 @@
   ]
  },
  "src/bsanimation/BShkbAnimationGraph.f4_3.cpp": {
-  "ns_BShkbAnimationGraph_InitImpl": [
+  "0x14161ede0": [
    "TraverseAnimationGraphNodes"
   ]
  },
@@ -755,7 +755,7 @@
   ]
  },
  "src/bshavok/bhkCharacterProxy.cpp": {
-  "ns_bhkCharacterProxy_CleanUp": [
+  "0x141e1d080": [
    "v02"
   ]
  },
@@ -765,7 +765,7 @@
   ]
  },
  "src/bspathfinding/MovementAgentPathFollowerFlight.f2.cpp": {
-  "ns_MovementAgentPathFollowerFlight_GetApproachingFaceGoal": [
+  "0x142541070": [
    "GetValue"
   ]
  },
@@ -780,15 +780,15 @@
   ]
  },
  "src/bspathfinding/MovementPathManagerAgentAvoidBox.cpp": {
-  "ns_MovementPathManagerAgentAvoidBox_Deactivate": [
+  "0x14254b440": [
    "Run"
   ],
-  "ns_MovementPathManagerAgentAvoidBox_LoadGame": [
+  "0x14254b900": [
    "v06"
   ]
  },
  "src/bspathfinding/MovementPathManagerAgentStaticAvoider.cpp": {
-  "ns_MovementPathManagerAgentStaticAvoider_Init": [
+  "0x14252e460": [
    "Run"
   ]
  },
@@ -962,11 +962,17 @@
   ]
  },
  "src/game/ai/AIProcess_MiddleHigh.f4_4.cpp": {
-  "ns_AIProcess_SetupAnimationForSitSleep": [
+  "0x140e7ac10": [
    "GetAnimationGraphManager"
   ]
  },
  "src/game/ai/Actor.cpp": {
+  "0x140d7f520": [
+   "Receive"
+  ],
+  "0x140d97ad0": [
+   "unk50"
+  ],
   "ns_Actor_AdjustItemWeight": [
    "HasKeyword"
   ],
@@ -989,9 +995,6 @@
   "ns_Actor_GetMaxCarryWeight": [
    "GetValue"
   ],
-  "ns_Actor_GetRunSpeed": [
-   "unk50"
-  ],
   "ns_Actor_GetShouldHelp": [
    "GetActorValue"
   ],
@@ -1001,15 +1004,12 @@
   "ns_Actor_IsRunning": [
    "Fill"
   ],
-  "ns_Actor_MediatorCallback": [
-   "Receive"
-  ],
   "ns_Actor_SetGhost": [
    "v40"
   ]
  },
  "src/game/ai/Actor.f2.cpp": {
-  "ns_Actor_GetActorValuePercentage": [
+  "0x140d7a100": [
    "TotalWeight",
    "WeightOf"
   ],
@@ -1202,12 +1202,12 @@
   ]
  },
  "src/game/ai/ActorStateManager.cpp": {
-  "ns_ActorStateManger_SetSitSleepState": [
+  "0x140e23a10": [
    "V35"
   ]
  },
  "src/game/ai/ActorStateManager.f4.cpp": {
-  "ns_ActorStateManager_TestInterpretedAction": [
+  "0x140e24290": [
    "GetActorValue"
   ]
  },
@@ -1250,7 +1250,7 @@
   ]
  },
  "src/game/ai/Actor_ActorValueOwner.f2.cpp": {
-  "ns_Actor_ActorValueOwner_lambda_2ce5df49_operator_call": [
+  "0x140dfa1f0": [
    "Check"
   ],
   "ns_Actor_CheckClampDamageModifier": [
@@ -1446,6 +1446,9 @@
   ]
  },
  "src/game/ai/PowerArmor.cpp": {
+  "0x1409dc560": [
+   "Matches"
+  ],
   "ns_ActorValue_ForEachActorValue_lambda_a360cf6a": [
    "RestoreActorValue"
   ],
@@ -1457,9 +1460,6 @@
   ],
   "ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd": [
    "IsValid"
-  ],
-  "ns_PowerArmor_CheckOutfitKeywordFunctor_operator_call": [
-   "Matches"
   ],
   "ns_PowerArmor_EventHandler_ProcessEvent_TESTriggerEnterEvent": [
    "Evaluate"
@@ -1497,7 +1497,7 @@
   ]
  },
  "src/game/ai/PowerArmor.f2.cpp": {
-  "ns_CalculateLimbArmorDamage": [
+  "0x1409d06a0": [
    "GetActorValue"
   ]
  },
@@ -1556,13 +1556,16 @@
   ]
  },
  "src/game/ai/ViewCaster.f5_2.cpp": {
-  "ns_ViewCaster_UpdatePickRef": [
+  "0x1409de450": [
    "GetLifeState",
    "HasKeyword"
   ]
  },
  "src/game/ai/animation/ActorAnimationChannels.cpp": {
-  "ns_ActorCopyGraphVariableChannel_Actor_float_operator_call": [
+  "0x140f632a0": [
+   "scale"
+  ],
+  "0x140f63310": [
    "Handle"
   ],
   "ns_ActorCopyGraphVariableChannel_Actor_int_operator_call": [
@@ -1584,9 +1587,6 @@
   ],
   "ns_ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta": [
    "unknown040"
-  ],
-  "ns_ActorWardHealthChannel_Actor_float_operator_call": [
-   "scale"
   ]
  },
  "src/game/ai/animation/ActorAnimationChannels.f2.cpp": {
@@ -1672,7 +1672,7 @@
   ]
  },
  "src/game/ai/combat/CombatAIFormulas_CloseMovement.cpp": {
-  "ns_CombatAIFormulas_CalcDistractChance": [
+  "0x14123c4d0": [
    "GetValue"
   ]
  },
@@ -2030,7 +2030,7 @@
   ]
  },
  "src/game/interface/PipboyPerksData.cpp": {
-  "ns_PipboyPerksData_GetPerkChainName": [
+  "0x140c338d0": [
    "GetFlag"
   ]
  },
@@ -2040,7 +2040,7 @@
   ]
  },
  "src/game/interface/PipboyQuestData.f4_2.cpp": {
-  "ns_PipboyQuestData_GenerateStandardQuest": [
+  "0x140c35e90": [
    "GetFullName"
   ]
  },
@@ -2055,7 +2055,7 @@
   ]
  },
  "src/game/interface/PipboyStatsData.f2.cpp": {
-  "ns_PipboyStatsData_UpdateEntry": [
+  "0x140c41300": [
    "GetValue"
   ]
  },
@@ -2222,7 +2222,7 @@
   ]
  },
  "src/game/interface/menus/LooksMenu.f2.cpp": {
-  "ns_LooksMenu_MoveAroundBody": [
+  "0x140b42800": [
    "GetGraphVariableFloat"
   ]
  },
@@ -2398,22 +2398,22 @@
   ]
  },
  "src/game/magic/CloakEffect.f4.cpp": {
-  "ns_CloakEffect_FindTargets": [
+  "0x140c57280": [
    "AddTarget"
   ]
  },
  "src/game/magic/DarknessEffect.f2.cpp": {
-  "ns_DarknessEffect_Start": [
+  "0x140c5a150": [
    "v01"
   ]
  },
  "src/game/magic/InvisibilityEffect.f2.cpp": {
-  "ns_InvisibilityEffect_Finish": [
+  "0x140c60210": [
    "GetActorValue"
   ]
  },
  "src/game/magic/JetpackEffect.f2.cpp": {
-  "ns_JetpackEffect_UpdateJetpack": [
+  "0x140c61110": [
    "GetActorValue",
    "GetPermanentActorValue",
    "ModActorValue"
@@ -2579,7 +2579,7 @@
   ]
  },
  "src/game/script/bindings/BGSInputEnableLayerBindings.f4.cpp": {
-  "ns_GameScript_st_InputEnableLayer_Create": [
+  "0x1413cfe20": [
    "GetHandleForObject"
   ]
  },
@@ -2649,7 +2649,7 @@
   ]
  },
  "src/game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.f4.cpp": {
-  "ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR": [
+  "0x1412ce440": [
    "GetObject"
   ]
  },
@@ -2812,7 +2812,7 @@
   ]
  },
  "src/shared/extradata/BGSObjectInstanceExtra.f2.cpp": {
-  "ns_BGSBodyPartData_ForEachPart_lambda_efe74f4e": [
+  "0x1400414d0": [
    "Unk01"
   ]
  },
@@ -3191,7 +3191,7 @@
   ]
  },
  "src/shared/nvflex/Debris.f4.cpp": {
-  "ns_std_basic_ofstream_char_std_char_traits_char_ctor": [
+  "0x140260a70": [
    "_Add_vtordisp1",
    "_Add_vtordisp2"
   ]
@@ -3240,7 +3240,7 @@
   ]
  },
  "src/shared/pathfinding/pathing/Pathfind.f2.cpp": {
-  "ns_Pathing_AddAvoidNodesForActorFunctor_operator_call": [
+  "0x14076cb60": [
    "GetRadius"
   ]
  },
@@ -3274,6 +3274,9 @@
   ]
  },
  "src/shared/tesforms/character/BGSEntryPointFunction.cpp": {
+  "0x140561820": [
+   "slot1"
+  ],
   "ns_BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd": [
    "Find"
   ],
@@ -3282,9 +3285,6 @@
   ],
   "ns_BGSEntryPointFunction_MultiplyOnePlusActorValueMultFunction": [
    "GetValue"
-  ],
-  "ns_BGSEntryPointFunction_SetToActorValueMultFunction": [
-   "slot1"
   ]
  },
  "src/shared/tesforms/character/BGSHeadPart.cpp": {
@@ -3381,6 +3381,12 @@
   "*": [
    "InitComponent"
   ],
+  "0x1402d4b20": [
+   "Visit"
+  ],
+  "0x1402d4e60": [
+   "unk08"
+  ],
   "ns_BGSInstanceNamingRules_Copy": [
    "Unk30"
   ],
@@ -3398,12 +3404,6 @@
   ],
   "ns_BGSInstanceNamingRules_lambda_ce548e73_operator_call": [
    "unknown008"
-  ],
-  "ns_BGSKeywordForm_ForEachKeyword_lambda_ce548e73": [
-   "unk08"
-  ],
-  "ns_BSTArray_ForEach_lambda_76c3c6ee": [
-   "Visit"
   ]
  },
  "src/shared/tesforms/gameplay/BGSInstanceNamingRules.f4.cpp": {
@@ -3420,7 +3420,7 @@
   ]
  },
  "src/shared/tesforms/gameplay/BGSMaterialType.cpp": {
-  "ns_BGSMaterialType_ClearData": [
+  "0x1404b3520": [
    "Run"
   ],
   "ns_BGSMaterialType_Load": [
@@ -3438,6 +3438,9 @@
   ]
  },
  "src/shared/tesforms/gameplay/TESConditionFunctions.cpp": {
+  "0x1404d6840": [
+   "unknown098"
+  ],
   "ns_Script_CurrentSpellHasKeywordConditionFunction": [
    "HasKeyword"
   ],
@@ -3452,9 +3455,6 @@
   ],
   "ns_Script_GetBaseActorValueConditionFunction": [
    "GetBaseActorValue"
-  ],
-  "ns_Script_GetGraphVariableFloatConditionFunction": [
-   "unknown098"
   ],
   "ns_Script_GetGraphVariableIntConditionFunction": [
    "GetGraphVariableInt"
@@ -3538,7 +3538,7 @@
   ]
  },
  "src/shared/tesforms/gameplay/TESScriptFunctions_Console.f4.cpp": {
-  "ns_std_basic_stringstream_char_std_char_traits_char_std_allocator_char_ctor": [
+  "0x140549340": [
    "_Add_vtordisp1",
    "_Add_vtordisp2"
   ]
@@ -3573,7 +3573,7 @@
   ]
  },
  "src/shared/tesforms/objects/BGSExplosion.cpp": {
-  "ns_BGSExplosion_QueueModelsImpl": [
+  "0x1402edbd0": [
    "QueueModelsImpl"
   ]
  },
@@ -3594,14 +3594,14 @@
   ]
  },
  "src/shared/tesforms/objects/BGSProjectile.cpp": {
+  "0x1402fb240": [
+   "unk38"
+  ],
   "ns_BGSProjectile_ClearData": [
    "target"
   ],
   "ns_BGSProjectile_Load": [
    "SetModel"
-  ],
-  "ns_BGSProjectile_QueueModelsImpl": [
-   "unk38"
   ]
  },
  "src/shared/tesforms/objects/BGSStaticCollection.f4.cpp": {
@@ -3625,6 +3625,9 @@
   ]
  },
  "src/shared/tesforms/objects/TESFurniture.cpp": {
+  "0x1403160d0": [
+   "Evaluate"
+  ],
   "ns_TESFurniture_CanUseForCombat": [
    "unknown008"
   ],
@@ -3642,9 +3645,6 @@
   ],
   "ns_TESFurniture_ShouldPlayerPathTo": [
    "unknown008"
-  ],
-  "ns_TESFurniture_ShouldPrioritizeForMultiActorUse": [
-   "Evaluate"
   ]
  },
  "src/shared/tesforms/objects/TESFurniture/TESFurniture_GetActivateText.cpp": {
@@ -3653,14 +3653,14 @@
   ]
  },
  "src/shared/tesforms/objects/TESObjectACTI.cpp": {
-  "ns_TESObjectACTI_GetFullName": [
+  "0x140328cc0": [
    "GetName"
+  ],
+  "0x1403292b0": [
+   "GetValue"
   ],
   "ns_TESObjectACTI_IsSwitch": [
    "unknown008"
-  ],
-  "ns_TESObjectACTI_SaveGame": [
-   "GetValue"
   ]
  },
  "src/shared/tesforms/objects/TESObjectARMO.cpp": {
@@ -3713,11 +3713,11 @@
   ]
  },
  "src/shared/tesforms/world/BGSLocation.cpp": {
+  "0x14037f0b0": [
+   "Matches"
+  ],
   "ns_BGSLocation_CheckLocationCleared": [
    "HasKeyword"
-  ],
-  "ns_BGSLocation_FindLocationWithKeyword": [
-   "Matches"
   ]
  },
  "src/shared/tesforms/world/TESClimate.f4.cpp": {
