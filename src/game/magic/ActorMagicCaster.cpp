@@ -1368,12 +1368,12 @@ void ActorMagicCaster_DetachCastingArt(Object* apThis, unsigned char auiArg1)
 	IAnimationGraphManagerHolder_ClearAnimationGraphManager(&apThis->k48);
 	}
 	ActorMagicCaster_DetachEnchantmentVisuals(apThis);
-	Type1_b0* pb02 = (Type1_b0*)apThis->pb0;
+	Type1_b0* pb02 = apThis->pb0;
 	if (pb02)
 	{
 	IOManager_TryCancelTask(pIOManager_2, pb02, 0);
 	}
-	Type1_b0* pb03 = (Type1_b0*)apThis->pb0;
+	Type1_b0* pb03 = apThis->pb0;
 	if (pb03)
 	{
 	apThis->pb0 = 0;
@@ -2156,9 +2156,9 @@ void* ActorMagicCaster_GetReleaseEvent(const ActorMagicCaster* pThis)
     switch (source)
     {
     case 0:
-        return (void*)FixedStrings_strLeftSpellRelease;
+        return FixedStrings_strLeftSpellRelease;
     case 1:
-        return (void*)FixedStrings_strRightSpellRelease;
+        return FixedStrings_strRightSpellRelease;
     default:
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -2166,7 +2166,7 @@ void* ActorMagicCaster_GetReleaseEvent(const ActorMagicCaster* pThis)
             BSFixedString_ctor_char((__int64)BSFixedString_QEmptyString_empty, (__int64)str_empty);
             atexit_atonexit((__int64)&atexit_BSFixedString_QEmptyString_empty);
         }
-        return (void*)BSFixedString_QEmptyString_empty;
+        return BSFixedString_QEmptyString_empty;
     }
 }
 }   // namespace ns_ActorMagicCaster_GetReleaseEvent
@@ -3158,13 +3158,13 @@ public:
 
 NiAVObject* ActorMagicCaster::GetThirdPersonMagicNode()
 {
-    if (*(PlayerCharacter**)((char*)this + 0xb8) != TESObjectREFR_pPlayerRefr)
+    if (*(PlayerCharacter**)(this + 0xb8) != TESObjectREFR_pPlayerRefr)
     {
         return ((NiAVObject* (*)(ActorMagicCaster*))(*(void***)this)[0x78 / 8])(this);
     }
 
-    const BSFixedString& name = GetMagicCastingNodeName(*(unsigned int*)((char*)this + 0xf4));
-    PlayerCharacter* owner = *(PlayerCharacter**)((char*)this + 0xb8);
+    const BSFixedString& name = GetMagicCastingNodeName(*(unsigned int*)(this + 0xf4));
+    PlayerCharacter* owner = *(PlayerCharacter**)(this + 0xb8);
     NiAVObject* parent = ((NiAVObject* (*)(PlayerCharacter*, int))(*(void***)owner)[0x458 / 8])(owner, 0);
     NiAVObject* node = BSUtilities::GetObjectByName(parent, name, true, true);
     if (node)
@@ -5054,7 +5054,7 @@ namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 
     uint32_t capacity;  // 00
     uint32_t pad04;
@@ -5092,7 +5092,7 @@ class BSTSmallArrayHeapAllocator
 {
 public:
     uint32_t GetCapacity() const { return capacity & ~0x80000000; }
-    uint32_t* GetData() throw() { return (capacity & 0x80000000) ? (uint32_t*)local : (uint32_t*)heap; }
+    uint32_t* GetData() throw() { return (capacity & 0x80000000) ? local : heap; }
 
     uint32_t capacity;          // 0x00: high bit set = stored inline
     union
@@ -5218,7 +5218,7 @@ bool AcceptTimedFirstKey(TimedInlineWordArray *object, uint32_t key) {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator_140c563c0 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -5618,7 +5618,7 @@ public:
     // The capacity without the "items are local" flag (the top bit).  src: reasoned
     uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
