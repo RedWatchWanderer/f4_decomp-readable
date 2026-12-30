@@ -4975,10 +4975,11 @@ struct hkcdRay
 	}
 };
 
+class hknpCollisionFilter;
 class hknpRayCastQuery
 {
 public:
-	void* m_filter_m_storage;
+	hknpCollisionFilter* m_filter_m_storage;
 	void* unk08;
 	void* m_filterData_m_userData_m_storage;
 	void* unk18;

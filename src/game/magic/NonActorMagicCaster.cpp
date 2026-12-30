@@ -51,13 +51,14 @@ extern "C" void ExtraMagicCaster_dtor(void* a1);
 extern char NonActorMagicCaster_vftable;
 extern void* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
+class TESObjectREFR;
 struct NonActorMagicCaster {
     virtual void update() {}
 
     char pad0[0x10];
     void* field_18;
     char pad1[0x40];
-    void* pCasterObject;
+    TESObjectREFR* pCasterObject;
 
     ~NonActorMagicCaster();
 };
