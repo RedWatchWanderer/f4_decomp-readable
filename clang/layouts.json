@@ -379,9 +379,6 @@
 "src/game/ai/Actor.f5_4.cpp": [
 "ns_NavMeshMovement_Move::TESObjectREFR"
 ],
-"src/game/ai/Actor.o2.cpp": [
-"ns_Actor_DoGetFaceTargetSource::NiAVObject"
-],
 "src/game/ai/Actor.o2_2.cpp": [
 "ns_NiNode_ForEachChild_lambda_16f6f5d8::NiAVObject"
 ],
@@ -599,9 +596,6 @@
 "src/shared/misc/BSAttachRefController.cpp": [
 "ns_BSAttachRefController_ComputeWorldTransform::NiAVObject"
 ],
-"src/shared/misc/BipedAnim.cpp": [
-"NiAVObject"
-],
 "src/shared/misc/GlobalFunc.cpp": [
 "ns_CullChildMarkersFunctor_operator_call_GlobalFunc::NiAVObject",
 "ns_RecurseAndGetObjectByIndexInSceneGraph::NiAVObject"
@@ -683,5 +677,8 @@
 ],
 "src/shared/water/TESWater.cpp": [
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_TESWater::hknpCollisionQueryCollector"
+],
+"include/types/NiOBBRoot.h": [
+"NiOBBRoot"
 ]
 }

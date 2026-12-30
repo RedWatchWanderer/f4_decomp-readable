@@ -6,7 +6,7 @@
 
 struct hkpConstraintAtom;
 
-struct __declspec(align(16)) hkp2dAngConstraintAtom : public hkpConstraintAtom
+struct __declspec(align(2)) hkp2dAngConstraintAtom : public hkpConstraintAtom
 {
 public:
     hkpConstraintAtom *next() const;

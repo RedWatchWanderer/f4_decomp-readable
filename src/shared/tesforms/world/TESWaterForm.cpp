@@ -1207,7 +1207,7 @@ int TESWaterForm_GetNoiseTextureNameLength(uint8_t* object, uint32_t index)
 const char* BSFixedString_QString(uint8_t*)
     __asm__("?BSFixedString_QString@ns_TESWaterForm_GetNoiseTextureName@@YAHPEAE@Z");
 const char* TESWaterForm_GetNoiseTextureName(uint8_t*, uint32_t)
-    __asm__("?TESWaterForm_GetNoiseTextureName@ns_TESWaterForm_GetNoiseTextureName@@YAHPEAEI@Z");
+    __asm__("?TESWaterForm_GetNoiseTextureName@@YAHPEAEI@Z");
 const char* TESWaterForm_GetNoiseTextureName(uint8_t* object, uint32_t index)
 #else
 int BSFixedString_QString(uint8_t* object);

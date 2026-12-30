@@ -11,13 +11,11 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSPackageDataList.h"
 #include "BSTSingletonImplicit.h"
-#include "types/AITargetContext.h"
-#include "types/IAITarget.h"
-#include "types/IPackageDataAIWorldLocationHandle.h"
 
 // @f4 0x1406b13b0
 namespace ns_BGSPackageDataRef_GetObjectA {
 class TESBoundObject;
+class AITargetContext;
 
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -104,7 +102,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -124,9 +122,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = rEntry.pObject;
+        arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -167,7 +165,7 @@ public:
     virtual TESBoundObject* GetObjectA(AITargetContext& arContext) const;
 
     void* unk08;
-    void* NameAndFlags;
+    void* unk10;
     PackageTarget* pTarget;
 };
 
@@ -315,6 +313,10 @@ namespace BGSAIWorldLocationUtils
     bool IsRefAtLocationRef(TESObjectREFR& arRef, TESObjectREFR& arThatRef, float afRadius);
 }
 
+// src: RTTI (IAITarget: IAIWorldLocationHandle at 0, IPackageData at 08)
+class IAITarget : public IAIWorldLocationHandle, public IPackageData
+{
+};
 
 // src: PC_PDB_2019 (BGSPackageDataRef, 0x20 bytes; its BGSPackageDataPointerTemplate base is folded in)
 // src: reasoned name (the members: the target the data points to is read at 18)
@@ -503,7 +505,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 
 
+class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {
+};
 
+class IAITarget : public IPackageDataAIWorldLocationHandle {
+};
 
 // A BSFixedString whose low two pointer bits carry flags.
 struct BSFixedStringAndFlags {

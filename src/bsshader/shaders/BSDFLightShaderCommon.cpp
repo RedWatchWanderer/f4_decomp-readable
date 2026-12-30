@@ -120,7 +120,7 @@ extern unsigned char str_Add_your_constant_to_BSDFLightShaderSamp[];
 // The result is a pointer. Visual C++ leaves all of it in rax; Clang cuts it to the declared type.
 typedef unsigned __int64 Result;
 Result BSDFLightShaderSamplers_GetString(uint64_t arg1)
-    __asm__("?BSDFLightShaderSamplers_GetString@ns_BSDFLightShaderSamplers_GetString@@YAI_K@Z");
+    __asm__("?BSDFLightShaderSamplers_GetString@@YAI_K@Z");
 #else
 typedef unsigned int Result;
 #endif

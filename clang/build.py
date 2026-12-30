@@ -415,14 +415,33 @@ def closing(t, i):
     return len(t)
 
 
+SEEN_THROUGH = re.compile(r'\b(?:extern|namespace(?:\s+f4_unnamed)?)\s*$')
+
+
+def top_level(t):
+    """The spans of t that no braces are around, but for those of extern "C" and of unnamed namespaces; t is without comments and strings."""
+    out = []
+    start = 0
+    stack = []
+    for m in re.finditer(r'[{}]', t):
+        if m.group() == '{':
+            linkage = SEEN_THROUGH.search(t[max(0, m.start() - 40):m.start()]) is not None
+            if not linkage and all(stack):
+                out.append((start, m.end()))
+            stack.append(linkage)
+        elif stack and not stack.pop() and all(stack):
+            start = m.end()
+    return out + [(start, len(t))] if all(stack) else out
+
+
 def based(text, names):
     """Puts the table pointer of these classes into a base class of their own (layouts.py says why). The base declares
     the class's first virtual function, so the order of the table stays as it is. A class that is not in the text is
-    passed over."""
+    passed over. A name without :: is a class outside all namespaces, not one of the same name in some block."""
     for name in names:
         t = HIDE.sub(lambda m: re.sub(r'[^\n]', ' ', m.group()), text)
         *outer, own = name.split('::')
-        spans = [(0, len(t))]
+        spans = [(0, len(t))] if outer else top_level(t)
         for x in outer:
             spans = [
                 (m.end(), closing(t, m.end())) for a, b in spans

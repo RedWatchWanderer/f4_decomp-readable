@@ -1233,6 +1233,7 @@
    "RestoreActorValue"
   ],
   "ns_Actor_RestoreStamina": [
+   "DoGetSprinting",
    "UnkF8"
   ],
   "ns_AttackConditionModified": [
@@ -2070,6 +2071,7 @@
    "unknown038"
   ],
   "ns_PipboyStatusData_ProcessEvent_BGSInventoryListEvent": [
+   "FillsBipedSlot",
    "Unk38"
   ],
   "ns_PipboyStatusData_lambda_95757d19_operator_call": [
@@ -2775,6 +2777,7 @@
  },
  "src/shared/ai/BGSProcedureSandbox.f4.cpp": {
   "ns_BGSProcedureSandbox_InitActorLocation": [
+   "DoGetSitSleepState",
    "Unk120"
   ]
  },
@@ -3191,6 +3194,10 @@
   ]
  },
  "src/shared/nvflex/Debris.f4.cpp": {
+  "*": [
+   "_Add_vtordisp1",
+   "_Add_vtordisp2"
+  ],
   "0x140260a70": [
    "_Add_vtordisp1",
    "_Add_vtordisp2"
@@ -3477,6 +3484,7 @@
    "TestBodyPartByIndex"
   ],
   "ns_Script_IsSprintingConditionFunction": [
+   "DoGetSprinting",
    "vf0f8"
   ],
   "ns_TESConditionFunctions_lambda_d6a1dcb5_operator_call": [
@@ -3505,6 +3513,9 @@
    "ModActorValue"
   ],
   "ns_Script_KillActorFunction": [
+   "DoGetEulerAngles",
+   "GetActorValue",
+   "ModActorValue",
    "vf008",
    "vf020",
    "vf030"
@@ -3521,6 +3532,7 @@
  },
  "src/shared/tesforms/gameplay/TESScriptFunctions.f2.cpp": {
   "ns_Script_SetActorRefractionFunction": [
+   "GetActorValue",
    "vf008"
   ],
   "ns_Script_SetActorValueFunction": [
@@ -3538,6 +3550,10 @@
   ]
  },
  "src/shared/tesforms/gameplay/TESScriptFunctions_Console.f4.cpp": {
+  "*": [
+   "_Add_vtordisp1",
+   "_Add_vtordisp2"
+  ],
   "0x140549340": [
    "_Add_vtordisp1",
    "_Add_vtordisp2"
@@ -3584,6 +3600,7 @@
  },
  "src/shared/tesforms/objects/BGSMod_Object.cpp": {
   "ns_BGSMod_Attachment_Mod_InitItemImpl": [
+   "GetFullName",
    "Unk08"
   ],
   "ns_BGSMod_Object_lambda_65fe0648_operator_call": [

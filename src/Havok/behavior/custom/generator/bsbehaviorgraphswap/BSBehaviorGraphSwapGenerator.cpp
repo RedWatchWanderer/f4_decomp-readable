@@ -206,7 +206,7 @@ struct Obj {
 #ifdef __clang__
 // GraphTraverser::Next reads the full child count in EAX.
 int BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self)
-    __asm__("?BSBehaviorGraphSwapGenerator_getMaxNumChildren@ns_BSBehaviorGraphSwapGenerator_getMaxNumChildren@@YA_NPEAUObj@1@@Z");
+    __asm__("?BSBehaviorGraphSwapGenerator_getMaxNumChildren@@YA_NPEAUObj@@@Z");
 int BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
 #else
 bool BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }

@@ -238,7 +238,7 @@ struct Holder
 const void* hkCustomAttributes_getAttribute(void*, const char*)
     __asm__("?hkCustomAttributes_getAttribute@ns_hkClassMember_getAttribute@@YAHPEAX@Z");
 const void* hkClassMember_getAttribute(Holder*, const char*)
-    __asm__("?hkClassMember_getAttribute@ns_hkClassMember_getAttribute@@YAHPEAUHolder@1@@Z");
+    __asm__("?hkClassMember_getAttribute@@YAHPEAUHolder@@@Z");
 const void* hkClassMember_getAttribute(Holder* holder, const char* name)
 {
     return holder->target ? hkCustomAttributes_getAttribute(holder->target, name) : nullptr;

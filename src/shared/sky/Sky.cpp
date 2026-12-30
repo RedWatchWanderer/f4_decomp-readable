@@ -246,7 +246,7 @@ struct Sky_GetFog_Owner
 {
 #ifdef __clang__
     void* Sky_GetFog() const
-    __asm__("?Sky_GetFog@Sky_GetFog_Owner@ns_Sky_GetFog@@QEBAIXZ");
+    __asm__("?Sky_GetFog@Sky_GetFog_Owner@@QEBAIXZ");
 #else
     uint32_t Sky_GetFog() const;
 #endif

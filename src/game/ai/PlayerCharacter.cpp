@@ -23508,7 +23508,7 @@ struct PlayerCharacter_QHoloTapeScene_Owner
 {
 #ifdef __clang__
     void* PlayerCharacter_QHoloTapeScene() const
-    __asm__("?PlayerCharacter_QHoloTapeScene@PlayerCharacter_QHoloTapeScene_Owner@ns_PlayerCharacter_QHoloTapeScene@@QEBAIXZ");
+    __asm__("?PlayerCharacter_QHoloTapeScene@PlayerCharacter_QHoloTapeScene_Owner@@QEBAIXZ");
 #else
     uint32_t PlayerCharacter_QHoloTapeScene() const;
 #endif

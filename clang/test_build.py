@@ -121,6 +121,18 @@ class Layouts(unittest.TestCase):
         self.assertEqual(build.based(fixed, ['A']), fixed)
         self.assertEqual(build.based('struct B { int r; };', ['A', 'B']), 'struct B { int r; };')
 
+    def test_the_table_pointer_goes_to_the_class_that_is_named(self):
+        inner = 'namespace ns_one { struct A { virtual void f(); V v; }; }'
+        plain = 'extern "C" { struct A { virtual void g(); V v; }; }'
+        # a plain name is the class outside all namespaces only
+        self.assertEqual(build.based(inner, ['A']), inner)
+        fixed = build.based(inner + plain, ['A'])
+        self.assertTrue(fixed.startswith(inner))
+        self.assertIn('{ virtual void g() = 0; }', fixed)
+        fixed = build.based(inner + plain, ['ns_one::A'])
+        self.assertIn('{ virtual void f() = 0; }', fixed)
+        self.assertTrue(fixed.endswith(plain))
+
     def test_room_on_the_stack(self):
         fix = lambda x: build.LOCAL.sub(build.locals_, x)
         self.assertEqual(fix('  %a = alloca [48 x i8], align 1'), '  %a = alloca { [48 x i8], [32 x i8] }, align 16')

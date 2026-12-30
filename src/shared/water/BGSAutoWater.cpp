@@ -212,7 +212,7 @@ struct Owner {
 
 #ifdef __clang__
     CloneResult BGSAutoWater_CloneWaterRipples()
-        __asm__("?BGSAutoWater_CloneWaterRipples@Owner@ns_BGSAutoWater_CloneWaterRipples@@QEAAHXZ");
+        __asm__("?BGSAutoWater_CloneWaterRipples@Owner@@QEAAHXZ");
 #else
     CloneResult BGSAutoWater_CloneWaterRipples();
 #endif
