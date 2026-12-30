@@ -69,7 +69,6 @@ class BSFixedString;
 class BShkbAnimationGraph;
 class BipedAnim;
 class DialogueResponse;
-enum ENUM_FORM_ID;
 class Explosion;
 class ExtraDataList;
 struct FORM;

@@ -23,6 +23,9 @@
 "src/Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier/hkbSenseHandleModifier_modify.cpp": [
 "hkbSenseHandleModifier"
 ],
+"src/Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.f2.cpp": [
+"ns_hkbBlendingTransitionEffect_isDone::hkbBlendingTransitionEffect"
+],
 "src/Havok/behavior/custom/modifier/bscomputeaddboneanim/BSComputeAddBoneAnimModifier/BSComputeAddBoneAnimModifier_modify.cpp": [
 "BSComputeAddBoneAnimModifier"
 ],
@@ -213,6 +216,9 @@
 "src/Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.cpp": [
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpCollisionQueryDispatcher::hknpCollisionQueryCollector"
 ],
+"src/Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp": [
+"ns_hknpCompoundShape_scalar_deleting_dtor::hknpCompoundShape"
+],
 "src/Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp": [
 "ns_hknpScaledConvexShapeBase_setScale::ScaledShape"
 ],
@@ -263,6 +269,9 @@
 ],
 "src/Scaleform/render/d3d1x/D3D1x_HAL/Scaleform_Render_ShaderHAL_drawUncachedFilter.cpp": [
 "Scaleform::Render::MatrixState"
+],
+"src/bsgraphics/BSGraphicsUtility/BSGraphics_Utility_BakeSkinningToSkinnedGeometry.cpp": [
+"BSGeometry"
 ],
 "src/bshavok/BSClothUtils.cpp": [
 "ns_BSClothUtils_BSTriShapeBuffer_notifyBeginAccess::BSClothUtils::hclBuffer"
@@ -342,9 +351,6 @@
 "src/bsshader/BSLight.f2.cpp": [
 "ns_BSLight_UpdateGoboProjection::NiSceneObject"
 ],
-"src/bsshader/DebrisInstanceGroup.f4.cpp": [
-"ns_DebrisInstanceGroup_lambda_2f6d6b02_operator_call::NiAVObject"
-],
 "src/bsshader/shaders/BSDFPrePassShader/BSDFPrePassShader_CreateCommandBuffer.cpp": [
 "BSGeometry"
 ],
@@ -363,6 +369,9 @@
 ],
 "src/game/ai/AIProcess_MiddleHigh.f4.cpp": [
 "ns_AIProcess_CalculateMountPosition::NiAVObject"
+],
+"src/game/ai/Actor.cpp": [
+"ns_Actor_RemoveFaction::Actor"
 ],
 "src/game/ai/Actor.f4_2.cpp": [
 "ns_Actor_InitHavok::bhkCharacterControllerCinfo"
@@ -400,17 +409,13 @@
 "hknpCollisionQueryCollector"
 ],
 "src/game/ai/PlayerCharacter_Combat.f2.cpp": [
-"ns_PlayerCharacter_CanEnterIronSights::PlayerCharacter",
-"ns_PlayerCharacter_UpdateGunBlocked::PlayerCharacter"
+"ns_PlayerCharacter_CanEnterIronSights::PlayerCharacter"
 ],
 "src/game/ai/ViewCaster.cpp": [
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster::hknpCollisionQueryCollector"
 ],
 "src/game/ai/ViewCaster.f5_2.cpp": [
 "ns_ViewCaster_UpdatePickRef::hknpClosestHitCollector"
-],
-"src/game/ai/camera/ThirdPersonState.f4.cpp": [
-"ns_ThirdPersonState_UpdateTranslation_NiMatrix3::NiAVObject"
 ],
 "src/game/ai/camera/ThirdPersonState.f5_2.cpp": [
 "ns_ThirdPersonState_Update::Actor"
@@ -455,11 +460,11 @@
 "src/game/ai/combat/Projectile.cpp": [
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_Projectile::hknpCollisionQueryCollector"
 ],
-"src/game/ai/combat/Projectile.f4.cpp": [
-"ns_Projectile_StartCountdownSound::NiAVObject"
-],
 "src/game/ai/combat/VATS.f2.cpp": [
 "ns_VATSCameraContext_UpdateCurrentCameraAction::TESObjectREFR"
+],
+"src/game/interface/Inventory3DManager.cpp": [
+"ns_Inventory3DManager_StoreModelPosition::NiAVObject"
 ],
 "src/game/interface/Inventory3DManager.f2.cpp": [
 "ns_Inventory3DManager_CenterOnBoundCenter::NiAVObject",
@@ -468,7 +473,7 @@
 "src/game/interface/menus/LoadingMenu.f2.cpp": [
 "ns_LoadingMenu_lambda_b09249c7_operator_call::BSGeometry"
 ],
-"src/game/interface/menus/VATSMenu.f4_2.cpp": [
+"src/game/interface/menus/VATSMenu.f4.cpp": [
 "ns_VATSMenu_lambda_4aff7326_operator_call::TESObjectREFR"
 ],
 "src/game/magic/TelekinesisEffect.f4_2.cpp": [
@@ -490,9 +495,6 @@
 "src/game/script/bindings/BGSTESObjectREFRBindings.f4.cpp": [
 "ns_GameScript_MoveObjectTo::TESObjectREFR"
 ],
-"src/gamebryo/corelibs/nicollision/NiOBBNode.cpp": [
-"ns_NiOBBNode_FindCollisions::NiAVObject"
-],
 "src/gamebryo/corelibs/nicollision/NiOBBRoot.cpp": [
 "ns_NiOBBRoot_Transform::NiOBBRoot",
 "ns_NiOBBRoot_ctor::NiOBBRoot"
@@ -503,17 +505,21 @@
 "src/gamebryo/corelibs/nimain/BSSegmentedTriShape.f4.cpp": [
 "ns_BSSegmentedTriShape_CreateClone::Ctor_NiTriShape_ctor"
 ],
-"src/gamebryo/corelibs/nimain/BSTriShape.cpp": [
-"ns_BSTriShape_ctor_uint64::NiAVObject"
-],
 "src/gamebryo/corelibs/nimain/NiBillboardNode.cpp": [
-"ns_NiBillboardNode_CreateClone::NiNode_ctor_"
+"ns_NiBillboardNode_CreateClone::NiNode_ctor_",
+"ns_NiBillboardNode_UpdateWorldData::NiAVObject"
 ],
 "src/gamebryo/corelibs/nimain/NiCamera.cpp": [
 "ns_NiCamera_UpdateWorldBound::NiAVObject"
 ],
 "src/gamebryo/corelibs/nimain/NiDirectionalLight.f4.cpp": [
 "ns_NiDirectionalLight_CreateClone::Ctor_NiLight_ctor"
+],
+"src/gamebryo/corelibs/nimain/NiGeometry.f2.cpp": [
+"ns_NiGeometry_UpdateWorldBound::NiAVObject"
+],
+"src/gamebryo/corelibs/nimain/NiLight.f2.cpp": [
+"ns_NiLight_UpdateWorldBound::NiAVObject"
 ],
 "src/gamebryo/corelibs/nimain/NiPointLight.f4.cpp": [
 "ns_NiPointLight_CreateClone::Ctor_NiLight_ctor"
@@ -601,6 +607,7 @@
 "ns_RecurseAndGetObjectByIndexInSceneGraph::NiAVObject"
 ],
 "src/shared/misc/RagDollData.cpp": [
+"ns_RagDollData_UpdateRagDollDataFromBip01Node::NiAVObject",
 "ns_RagDollData_UpdateRagDollDataFromNode::NiAVObject"
 ],
 "src/shared/misc/Workshop.cpp": [
@@ -623,6 +630,7 @@
 "ns_CalcPreferredGrabPtWS::TESObjectREFR"
 ],
 "src/shared/misc/Workshop.o2_2.cpp": [
+"ns_Workshop_hknpCheckShelterHitsCollector_addHit::hknpAllHitsCollector",
 "ns_Workshop_hknpCheckShelterHitsCollector_reset::hknpAllHitsCollector",
 "ns_Workshop_hknpClosestConnectPointCollector_SetParentConnectPoint::hknpUniqueBodyIdHitCollector",
 "ns_Workshop_hknpClosestConnectPointCollector_addHit::hknpCollisionQueryCollector",
@@ -639,6 +647,9 @@
 ],
 "src/shared/speedtree/BSTreeManager.f4.cpp": [
 "ns_BSTreeManager_UpdateTreeVisibility::NiAVObject"
+],
+"src/shared/tempeffects/BSDismemberUtils.cpp": [
+"ns_BSDismember_CalculateBoneOriginOffset_Actor::NiAVObject"
 ],
 "src/shared/tesforms/gameplay/TESConditionFunctions.f2.cpp": [
 "ns_Script_GetHeadingAngleConditionFunction::TESObjectREFR"

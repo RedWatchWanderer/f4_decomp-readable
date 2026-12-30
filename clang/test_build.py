@@ -60,6 +60,18 @@ class ArrayCounts(unittest.TestCase):
         ):
             self.assertIn(x, new)
 
+    def test_a_bool_is_a_byte_as_a_float_and_out_of_a_choice(self):
+        code = 'define dso_local float @f(ptr %a, i1 noundef zeroext %x) {\nentry:\n  br i1 %x, label %t, label %e\nt:\n  %call = call noundef zeroext i1 @g()\n  br label %cond.end\ne:\n' \
+               '  br label %cond.end\ncond.end:\n  %cond = phi i1 [ %call, %t ], [ false, %e ]\n  %cond4 = select i1 %x, i1 %cond, i1 true\n  %conv = uitofp i1 %cond4 to float\n' \
+               '  %is = icmp eq ptr %a, null\n  %conv5 = uitofp i1 %is to float\n  %0 = phi i1 [ %call, %t ], [ false, %e ]\n  ret float %conv\n}\n'
+        new = bools.fix(code)
+        for x in (
+            '%f4b.cond = phi i8 [ %f4b.call, %t ], [ 0, %e ]\n  %cond = icmp ne i8 %f4b.cond, 0',
+            '%f4b.cond4 = select i1 %x, i8 %f4b.cond, i8 1\n', '%conv = uitofp i8 %f4b.cond4 to float',
+            '%conv5 = uitofp i1 %is to float', '%0 = phi i1 [ %call, %t ], [ false, %e ]'
+        ):
+            self.assertIn(x, new)
+
 
 class Layouts(unittest.TestCase):
     def test_an_array_is_not_taken_to_be_aligned(self):

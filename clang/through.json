@@ -495,6 +495,10 @@
   ]
  },
  "src/Scaleform/render/Render_ShapeMeshProvider.f4.cpp": {
+  "ns_Scaleform_Render_ComputeBoundsSingleStroke": [
+   "AddVertex",
+   "Clear"
+  ],
   "ns_Scaleform_Render_HitTestSingleStroke_Scaleform_Render_TransformerBase": [
    "AddVertex",
    "Clear"
@@ -734,6 +738,11 @@
    "TraverseAnimationGraphNodes"
   ]
  },
+ "src/bsanimation/BShkbHkxDB.cpp": {
+  "*": [
+   "_Add_vtordisp2"
+  ]
+ },
  "src/bshavok/bhkCharRigidBodyController.cpp": {
   "ns_bhkCharRigidBodyController_SetWorldImpl": [
    "Reset"
@@ -861,6 +870,11 @@
   ],
   "ns_BSSystemMonitor_SendScreenshot": [
    "Send"
+  ]
+ },
+ "src/facegen/FanFgFile.cpp": {
+  "*": [
+   "_Add_vtordisp2"
   ]
  },
  "src/game/ai/AIProcess.cpp": {
@@ -3182,12 +3196,22 @@
    "_Add_vtordisp2"
   ]
  },
+ "src/shared/nvflex/Debris/NVFlex_ExportToObj.cpp": {
+  "*": [
+   "_Add_vtordisp2"
+  ]
+ },
  "src/shared/nvflex/Debris/std_basic_ostream_char_std_char_traits_char_Add_vtordisp2.cpp": {
   "*": [
    "_Add_vtordisp2"
   ],
   "0x140261d90": [
    "_Add_vtordisp2"
+  ]
+ },
+ "src/shared/pathfinding/builders/PathBuilderCommonRequests.f4.cpp": {
+  "ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestRotate": [
+   "BuildPath"
   ]
  },
  "src/shared/pathfinding/navmesh/NavMesh.cpp": {
@@ -3521,6 +3545,12 @@
  },
  "src/shared/tesforms/gameplay/TESScriptFunctions_Console.o2_3.cpp": {
   "ns_std_basic_ostream_char_std_char_traits_char_Add_vtordisp2_TESScriptFunctions_Console": [
+   "_Add_vtordisp1",
+   "_Add_vtordisp2"
+  ]
+ },
+ "src/shared/tesforms/gameplay/TESScriptFunctions_Console/Script_SetInputLerpGraph.cpp": {
+  "*": [
    "_Add_vtordisp1",
    "_Add_vtordisp2"
   ]

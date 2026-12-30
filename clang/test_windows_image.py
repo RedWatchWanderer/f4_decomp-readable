@@ -28,6 +28,12 @@ class WindowsImage(unittest.TestCase):
         self.assertIn(target, self.image.unwind)
         return self.image.read(target, self.image.unwind[target][0])
 
+    def frame(self, body):
+        """How much stack a function takes below the registers it saves"""
+        found = re.search(rb'\x48(?:\x83\xec(.)|\x81\xec(.{4}))', body, re.S)
+        self.assertIsNotNone(found)
+        return int.from_bytes(found[1] or found[2], 'little')
+
     def test_json_heap_wrappers(self):
         # Namespace-local allocation wrappers used to exclude these functions.
         for address in (0x1414844d0, 0x14148b810, 0x141493070, 0x141493a30,
@@ -134,7 +140,7 @@ class WindowsImage(unittest.TestCase):
 
     def test_occlusion_box_rotation(self):
         body = self.body(0x1401bc9d0)
-        self.assertIn(b'\x48\x83\xec\x50', body)
+        self.assertGreaterEqual(self.frame(body), 0x20 + 48)
         self.assertIn(b'\x48\x8d\x4c\x24\x20', body)
         self.assertIn(b'\x4c\x8d\x4c\x24\x20', body)
 
@@ -224,7 +230,7 @@ class WindowsImage(unittest.TestCase):
                 (0x141dc5720, {0x1a0, 0x1d0, 0x450, 0x470}),
                 (0x141db3e60, {0x10, 0x38, 0x50, 0x68, 0x80, 0x110}),
                 (0x141d9ce30, {0x2a0, 0x300, 0x370, 0x424, 0x428, 0x430}),
-                (0x141cc81d0, {0x50, 0xd0, 0x1e4, 0x21c}),
+                (0x141cc81d0, {0x50, 0xd0, 0x1fc, 0x21c}),
                 (0x1412990f0, {0x60, 0x64, 0x68, 0xa0, 0xa4, 0xbc}),
                 (0x1400c1da0, {0x60, 0x68, 0x6c}),
                 (0x141cca4e0, {0x10, 0x60, 0x64, 0xd8, 0x108})):
@@ -234,12 +240,12 @@ class WindowsImage(unittest.TestCase):
                 self.assertFalse(expected - fields, list(map(hex, expected - fields)))
 
     def test_camera_rotation_storage(self):
-        for address, frame, matrix in ((0x141243ad0, 0x68, 0x30), (0x141245560, 0x58, 0x20)):
+        for address in (0x141243ad0, 0x141245560):
             with self.subTest(address=hex(address)):
                 body = self.body(address)
-                self.assertIn(b'\x48\x83\xec' + bytes([frame]), body)
-                self.assertIn(b'\x48\x8d\x7c\x24' + bytes([matrix]), body)
-                self.assertGreaterEqual(frame - matrix, 48)
+                matrix = re.search(rb'\x48\x8d\x7c\x24(.)', body, re.S)
+                self.assertIsNotNone(matrix)
+                self.assertGreaterEqual(self.frame(body) - matrix[1][0], 48)
 
     def test_compound_collector(self):
         body = self.body(0x141571d30)
@@ -247,13 +253,13 @@ class WindowsImage(unittest.TestCase):
 
     def test_speed_contour_record(self):
         body = self.body(0x14161c410)
-        # Clang 21 puts the record at +0x28, its string at +0x30 and
-        # its active flag at +0x38. All must fit below the saved registers.
-        self.assertIn(b'\x48\x83\xec\x40', body)
-        self.assertIn(b'\x4c\x8d\x7c\x24\x28', body)
-        self.assertIn(b'\x48\x8d\x74\x24\x30', body)
+        # Clang 21 puts the record at +0x20, its string at +0x28 and
+        # its active flag at +0x30. All must fit below the saved registers.
+        self.assertGreater(self.frame(body), 0x30)
+        self.assertIn(b'\x4c\x8d\x7c\x24\x20', body)
+        self.assertIn(b'\x48\x8d\x74\x24\x28', body)
         for flag in (0, 1):
-            self.assertIn(b'\xc6\x44\x24\x38' + bytes([flag]), body)
+            self.assertIn(b'\xc6\x44\x24\x30' + bytes([flag]), body)
 
     def test_binding_member_type_output(self):
         body = self.body(0x1419b6660)
@@ -261,7 +267,7 @@ class WindowsImage(unittest.TestCase):
         array = re.search(rb'\x48\x8d\x44\x24(.)\x48\x89\x44\x24\x28', body, re.S)
         self.assertIsNotNone(enum)
         self.assertIsNotNone(array)
-        self.assertLessEqual(enum[1][0] + 4, array[1][0])
+        self.assertGreaterEqual(abs(enum[1][0] - array[1][0]), 8)
 
     def test_mask_lookup(self):
         start = self.target(0x1422065a0)

@@ -144,7 +144,6 @@ class BGSSoundTagComponent;
 class BSReadWriteLock;
 class BaseFormComponent;
 enum CHUNK_ID;
-enum ENUM_FORM_ID;
 struct FORM;
 struct FORM_GROUP;
 class TBO_InstanceData;

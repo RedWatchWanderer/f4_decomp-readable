@@ -60,7 +60,7 @@ PROMISE = re.compile(r' (?:nonnull|dereferenceable(?:_or_null)?\(\d+\))(?=[ ,)])
 COMPARED = re.compile(
     r'(?m)^(  )(%\S+) = call (?:noundef )?i32 @llvm\.x86\.(?:sse|sse2)\.u?comi(lt|le|eq|neq)\.s([sd])\(<\d x (?:float|double)> (%[^\s,]+), <\d x (?:float|double)> (%[^\s,)]+)\)[^\n]*$'
 )
-EMPTY = re.compile(r'(~\w+\s*\(\s*(?:void\s*)?\)[^{};()]*(?:\([^{};()]*\)\s*)?\{)\s*(?=\})')
+EMPTY = re.compile(r'(~\w+\s*\(\s*(?:void\s*)?\)(?:(?!\b(?:class|struct|union|enum|namespace)\b)[^{};()])*(?:\([^{};()]*\)\s*)?\{)\s*(?=\})')
 ARRAY = re.compile(r'\b(?:extern|static)\b[^;(){}=]*\[[^;(){}=]*\]\s*(?=;)')
 LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
 # part() did not see it: the other one is in a header, or data
@@ -482,6 +482,12 @@ def based(text, names):
     return text
 
 
+def text_of(path):
+    """A source file with plain line ends, as a checkout on Windows may not have them. Clang counts a \r that something
+    was put behind as a line of its own."""
+    return path.read_bytes().decode('latin-1').replace('\r\n', '\n')
+
+
 def before(t, i):
     """Where the expression that ends before i starts: names joined by . -> and ::, with their brackets; None when it
     does not end in a name, an index or a cast to a reference."""
@@ -560,7 +566,7 @@ def headers(root, inc, system, facts):
             q.parent.mkdir(parents=True, exist_ok=True)
             q.write_bytes(
                 adapt(
-                    based(p.read_bytes().decode('latin-1'), facts.get(p.relative_to(root).as_posix(), []))
+                    based(text_of(p), facts.get(p.relative_to(root).as_posix(), []))
                 ).encode('latin-1')
             )
 
@@ -831,6 +837,15 @@ def outside(rows, k):
     return '\n'.join(rows)
 
 
+LIFTED = re.compile(r'\} using namespace (\S+); ')
+
+
+def closed(text):
+    """The pieces that outside() took out of a namespace, without the using directive in front of them: that one holds to
+    the end of the file, for the templates of the headers too. mend() then names the namespace where Clang asks for it."""
+    return LIFTED.sub(r'} /*from \1*/ ', text)
+
+
 def mend(text, k, message, tag, native, col=0, notes=''):
     """A function's text with line k changed so that Clang takes it, or None. Only what the original compiler accepts
     anyway, with the same meaning."""
@@ -907,6 +922,17 @@ def mend(text, k, message, tag, native, col=0, notes=''):
     if m and d:
         new = re.sub(r'(?<![\w:.~])%s\b' % m.group(1), '%s::%s' % (d.group(1), m.group(1)), rows[k])
         new = re.sub(r'\b(class|struct) %s::(?=%s\b)' % (re.escape(d.group(1)), m.group(1)), r'\1 ::', new)
+        if new != rows[k]:
+            rows[k] = new
+            return '\n'.join(rows)
+    # in a piece that closed() left without its directive
+    m = re.match(r"(?:unknown type name|use of undeclared identifier|no template named|undeclared identifier) '(\w+)'", message)
+    d = list(re.finditer(r'/\*from (\S+)\*/', '\n'.join(rows[:k + 1]))) if m else None
+    if d and not re.search(r'\bnamespace\b', '\n'.join(rows[:k] + [rows[k][:max(col - 1, 0)]])[d[-1].end():]):
+        full = d[-1].group(1)
+        head, mark, rest = rows[k].rpartition('*/ ') if '/*from ' in rows[k] else ('', '', rows[k])
+        rest, tail = re.match(r'(.*?)((?: *namespace [\w:]+ *\{)*)$', rest, re.S).groups()
+        new = head + mark + re.sub(r'(?<![\w:.~>])%s\b' % m.group(1), '%s::%s' % (full, m.group(1)), rest) + tail
         if new != rows[k]:
             rows[k] = new
             return '\n'.join(rows)
@@ -1186,12 +1212,12 @@ def main():
             if p.is_file():
                 q = inc / p.relative_to(root / 'include')
                 q.parent.mkdir(parents=True, exist_ok=True)
-                q.write_bytes(fix(p.read_bytes().decode('latin-1')).encode('latin-1'))
+                q.write_bytes(fix(text_of(p)).encode('latin-1'))
 
         def one(u):
             """(functions compiled, {address: first error}) of one file"""
             src = root / u['source']
-            source = src.read_bytes().decode('latin-1')
+            source = text_of(src)
             if not native:
                 source = based(through(source, tables.get(u['source'], {})), shapes.get(u['source'], []))
             if not native and 'nianimation' in src.parts:
@@ -1355,8 +1381,10 @@ def main():
                         for p in parts:
                             n += p.count('\n')
                             ends.append(n)
+                        leak = False
                         for m in errors(r.stderr + r.stdout):
                             if Path(m.group(1)).name.lower() != src.name.lower():
+                                leak |= m.group(3).endswith('is ambiguous')
                                 continue
                             i = next((i for i, e in enumerate(ends) if int(m.group(2)) <= e), 0)
                             x = CLASH.match(m.group(3))
@@ -1370,8 +1398,13 @@ def main():
                                 if new is not None:
                                     parts[i] = new
                                     changed.add(i)
+                                else:
+                                    leak |= m.group(3).endswith('is ambiguous')
                             if i and x and not SKIP.match(x.group(1)) and (i, x.group(1)) not in renamed:
                                 again.add((i, x.group(1)))
+                        if leak and any(LIFTED.search(p) for p in parts):
+                            changed |= {i for i, p in enumerate(parts) if LIFTED.search(p)}
+                            parts[:] = [closed(p) for p in parts]
                         # the error is in a header: blame the function that made Clang look there
                         if not any(i and i not in lost for i in bad) and not again and not changed:
                             w = ''

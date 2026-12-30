@@ -436,7 +436,8 @@ def compiled(units, jobs):
 
 def plain(v, sites):
     """A value for registers.json, or None"""
-    if v is None:
+    # () is nothing in particular
+    if not v:
         return None
     # the start of a table, less its first index
     if v[0] == 'at' and not 0x1000 <= v[1] - BASE < 0x7000000:

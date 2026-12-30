@@ -10,6 +10,10 @@ VALUE = r'(?:%s|true|false|undef|poison)' % NAME
 LOAD = re.compile(r'^(\s*(%s) = load (?:atomic )?(?:volatile )?i8, .*?)(?:, !range !\d+)?(?:, !noundef !\d+)?$' % NAME)
 TRUNC = re.compile(r'^\s*(%%loadedv\d*) = trunc (?:nuw )?i8 (%s) to i1$' % NAME)
 ZEXT = re.compile(r'^(\s*%s = )zext i1 (%s) to (i\d+)(.*)$' % (NAME, NAME))
+FLOAT = re.compile(r'^(\s*%s = uitofp (?:nneg )?)i1 (%s)( to .*)$' % (NAME, NAME))
+# what ?: gives; that of && and || has no name, and is 0 or 1 to Visual C++ as well
+EITHER = re.compile(r'^\s*(%%cond(?:-lvalue)?\d*) = (?:phi i1 (\[.*\])|select i1 (%s), i1 (%s), i1 (%s))(?:, ![^\[\]]*)?$' % (VALUE, VALUE, VALUE))
+FROM = re.compile(r'\[ (%s), (%s) \]' % (VALUE, NAME))
 ARG = re.compile(r'\bi1 ((?:(?:noundef|inreg|returned) )*zeroext(?: (?:noundef|returned))*) (%s)(?=[,)])' % VALUE)
 GIVES = re.compile(r'\bzeroext i1 (?=[@%])')
 CALL = re.compile(r'^\s*(?:(%s) = )?((?:tail |notail |musttail )?)(call|invoke) ' % NAME)
@@ -45,6 +49,18 @@ def function(lines):
             byte[m.group(1)] = raw(m.group(1))
         elif gives and (m := re.match(r'\s*(%s) = load i1, ptr %%retval\b' % NAME, x)):
             byte[m.group(1)] = raw(m.group(1))
+    known = lambda v: v[0] != '%' or v in byte
+    more = [m for x in lines[1:] if (m := EITHER.match(x))]
+    while more:   # one may be a side of another
+        now = [
+            m for m in more
+            if all(map(known, [v for v, _ in FROM.findall(m.group(2))] if m.group(2) else m.group(4, 5)))
+        ]
+        if not now:
+            break
+        for m in now:
+            byte[m.group(1)] = raw(m.group(1))
+        more = [m for m in more if m not in now]
 
     def value(v, before):
         if v[0] != '%':
@@ -83,6 +99,20 @@ def function(lines):
                 '%sor i8 %s, 0' % (m.group(1), byte[m.group(2)]) if m.group(3) == 'i8'
                 else '%szext i8 %s to %s%s' % (m.group(1), byte[m.group(2)], m.group(3), m.group(4))
             )
+            continue
+        if (m := FLOAT.match(x)) and m.group(2) in byte:
+            out.append('%si8 %s%s' % (m.group(1), byte[m.group(2)], m.group(3)))
+            continue
+        if (m := EITHER.match(x)) and m.group(1) in byte:
+            v = m.group(1)
+            if m.group(2):
+                sides = ', '.join('[ %s, %s ]' % (value(a, out), b) for a, b in FROM.findall(m.group(2)))
+                out.append('  %s = phi i8 %s' % (byte[v], sides))
+            else:
+                out.append('  %s = select i1 %s, i8 %s, i8 %s' % (
+                    byte[v], m.group(3), value(m.group(4), out), value(m.group(5), out)
+                ))
+            out.append('  %s = icmp ne i8 %s, 0' % (v, byte[v]))
             continue
         if m := CALL.match(x):
             before = []

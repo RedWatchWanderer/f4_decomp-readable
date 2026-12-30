@@ -334,7 +334,7 @@ private:
 #ifdef __clang__
 // The standalone implementation allocates a new entry array before reinserting.
 void RehashVisibilityBounds(void*)
-    __asm__("?BSTScatterTableBase_Rehash_CombatMathUtilities@BSTScatterTable@ns_BSTScatterTableBase_Rehash_CombatMathUtilities@@QEAAXXZ");
+    __asm__("?BSTScatterTableBase_Rehash_CombatMathUtilities@BSTScatterTable@@QEAAXXZ");
 template<class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {

@@ -1989,9 +1989,9 @@ extern "C" int TESWorldSpace_GetCellFromKey(void* a1, int a2);
 // TESWorldSpace_GetCellFromWorldCoord: packs a world X/Z position into a signed 16.16 grid cell key
 // and hands it to the cell lookup; positions outside the key range are rejected.
 #ifdef __clang__
-void* TESWorldSpace_GetCellFromWorldCoord(void* a1, const float* pos)
+void* TESWorldSpace_GetCellFromWorldCoord(void* self, const float* pos)
     __asm__("?TESWorldSpace_GetCellFromWorldCoord@ns_TESWorldSpace_GetCellFromWorldCoord@@YAHPEAXPEBM@Z");
-void* TESWorldSpace_GetCellFromWorldCoord(void* a1, const float* pos)
+void* TESWorldSpace_GetCellFromWorldCoord(void* self, const float* pos)
 #else
 int TESWorldSpace_GetCellFromWorldCoord(void* self, const float* pos)
 #endif

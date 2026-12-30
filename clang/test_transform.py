@@ -10,9 +10,7 @@ UNIT = 'src/gamebryo/corelibs/nimain/NiPoint3.cpp'
 
 TEST = r'''
 // Storage for unrelated degree initializers in the same object (COFF).
-namespace ns_init_DEG_1_NiPoint3 { float DEG_TO_RAD_NiPoint3, DEG_1_NiPoint3; }
-namespace ns_init_DEG_90_NiPoint3 { float DEG_1_NiPoint3, DEG_90_NiPoint3; }
-namespace ns_init_DEG_360_NiPoint3 { float DEG_1_NiPoint3, DEG_360_NiPoint3; }
+float DEG_TO_RAD_NiPoint3, DEG_1_NiPoint3, DEG_90_NiPoint3, DEG_360_NiPoint3;
 int main() {
     using namespace ns_NiPoint3_TransformPoint;
     static_assert(sizeof(NiTransform) == 64, "transform layout");
