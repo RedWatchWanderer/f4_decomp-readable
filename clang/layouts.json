@@ -3,7 +3,7 @@
 "ns_hkbScriptCondition_ctor::hkbScriptCondition"
 ],
 "src/Havok/behavior/behavior/driver/docking/target/line/hkbLineDockingTarget.cpp": [
-"ns_hkbLineDockingTarget_getDockedTransform::hkbLineDockingTarget"
+"hkbLineDockingTarget"
 ],
 "src/Havok/behavior/behavior/generator/docking/hkbDockingGenerator/hkbDockingGenerator_generate.cpp": [
 "hkbDockingGenerator"
@@ -48,7 +48,7 @@
 "ns_hkbBehaviorClient_setVariableValueQuadForAll::hkbSetWordVariableCommand"
 ],
 "src/Havok/cloth/cloth/classes/reflections/hclSphereShapeReflection.cpp": [
-"ns_hclSphereShape_getClosestPointVirtual::hclSphereShape",
+"hclSphereShape",
 "ns_hclSphereShape_getClosestPoint_ushort::hclSphereShape"
 ],
 "src/Havok/cloth/cloth/operator/vertexgather/hclGatherAllVerticesOperatorCpu.cpp": [
@@ -67,7 +67,7 @@
 "ns_hkDisplayMesh_ctor::hkDisplayGeometry"
 ],
 "src/Havok/common/visualize/shape/hkDisplaySphere.f4.cpp": [
-"ns_hkDisplaySphere_getWireframeGeometry::hkDisplaySphere"
+"hkDisplaySphere"
 ],
 "src/Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.cpp": [
 "ns_hkpCogWheelConstraintData_isValid::hkpCogWheelConstraintData"
@@ -220,7 +220,7 @@
 "ns_hknpCompoundShape_scalar_deleting_dtor::hknpCompoundShape"
 ],
 "src/Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp": [
-"ns_hknpScaledConvexShapeBase_setScale::ScaledShape"
+"ScaledShape"
 ],
 "src/Havok/physics/physics/collide/shape/hknpShapeUtil.cpp": [
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil::hknpCollisionQueryCollector"
@@ -296,7 +296,7 @@
 "ns_bhkCharRigidBodyController_GetPositionImpl::bhkCharRigidBodyController"
 ],
 "src/bshavok/bhkCharRigidBodyController.f4_3.cpp": [
-"ns_bhkCharRigidBodyController_AfterWholePhysicsUpdate::bhkCharacterController"
+"bhkCharacterController"
 ],
 "src/bshavok/bhkCharacterController.cpp": [
 "ns_bhkCharacterController_MoveImmobile::bhkCharacterController",
@@ -307,7 +307,7 @@
 "ns_bhkCharacterControllerCinfo_dtor::bhkCharacterControllerCinfo"
 ],
 "src/bshavok/bhkCharacterController.f4_2.cpp": [
-"ns_bhkCharacterController_CheckInsideOfObject::hknpCollisionQueryCollector"
+"hknpCollisionQueryCollector"
 ],
 "src/bshavok/bhkCharacterController.f5_4.cpp": [
 "ns_bhkCharacterController_IsStep::bhkCharacterController"
@@ -316,13 +316,13 @@
 "ns_bhkNPCollisionObject_UpdateWorldData::NiAVObject"
 ],
 "src/bshavok/bhkQuadOrientationController.cpp": [
-"ns_hknpBSQuadOrientationCollector_addHit::hknpClosestHitCollector"
+"hknpClosestHitCollector"
 ],
 "src/bshavok/bhkQuadOrientationController.f2.cpp": [
 "ns_bhkQuadOrientationController_AddSupportHeight::bhkQuadOrientationController"
 ],
 "src/bshavok/bhkWorldM.f2.cpp": [
-"ns_bhkWorldM_CheckForMove_hkVector4f::bhkWorld"
+"bhkWorld"
 ],
 "src/bsmain/BSCullingProcess.f4.cpp": [
 "ns_BSCullingProcess_Process_NiCamera::NiAVObject"
@@ -334,7 +334,7 @@
 "ns_BSOcclusionPlane_WithinFrustum::BSOcclusionShape"
 ],
 "src/bsmain/BSTestObjects.f4.cpp": [
-"ns_BSTestObjects_CreateCappedCylinder::NiAVObject"
+"NiAVObject"
 ],
 "src/bspathfinding/BSPathManager/PathManagerImpl_ctor.cpp": [
 "BSTCommonStaticMessageQueue"
@@ -403,7 +403,7 @@
 "ns_PlayerCharacter_UpdateActor3DPosition::NiAVObject"
 ],
 "src/game/ai/PlayerCharacter.f5_3.cpp": [
-"ns_PlayerCharacter_PositionPlayer::NiAVObject"
+"NiAVObject"
 ],
 "src/game/ai/PlayerCharacter/PlayerCharacter_GetDropPoint.cpp": [
 "hknpCollisionQueryCollector"
@@ -415,7 +415,7 @@
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster::hknpCollisionQueryCollector"
 ],
 "src/game/ai/ViewCaster.f5_2.cpp": [
-"ns_ViewCaster_UpdatePickRef::hknpClosestHitCollector"
+"hknpClosestHitCollector"
 ],
 "src/game/ai/camera/ThirdPersonState.f5_2.cpp": [
 "ns_ThirdPersonState_Update::Actor"
@@ -477,7 +477,7 @@
 "ns_VATSMenu_lambda_4aff7326_operator_call::TESObjectREFR"
 ],
 "src/game/magic/TelekinesisEffect.f4_2.cpp": [
-"ns_TelekinesisEffect_CreateSpring::hknpCollisionQueryCollector"
+"hknpCollisionQueryCollector"
 ],
 "src/game/misc/DeferredDeleter.f4.cpp": [
 "ns_CleanupQueue_dtor_ReferenceQueuePolicy::ProcessQueuePolicyBase",
@@ -500,7 +500,7 @@
 "ns_NiOBBRoot_ctor::NiOBBRoot"
 ],
 "src/gamebryo/corelibs/nimain/BSLODTriShape.f4.cpp": [
-"ns_BSLODTriShape_CreateClone::Ctor_NiTriShape_ctor"
+"Ctor_NiTriShape_ctor"
 ],
 "src/gamebryo/corelibs/nimain/BSSegmentedTriShape.f4.cpp": [
 "ns_BSSegmentedTriShape_CreateClone::Ctor_NiTriShape_ctor"
@@ -522,7 +522,7 @@
 "ns_NiLight_UpdateWorldBound::NiAVObject"
 ],
 "src/gamebryo/corelibs/nimain/NiPointLight.f4.cpp": [
-"ns_NiPointLight_CreateClone::Ctor_NiLight_ctor"
+"Ctor_NiLight_ctor"
 ],
 "src/gamebryo/corelibs/nimain/NiSwitchNode.cpp": [
 "ns_NiSwitchNode_ctor::NiNode_ctor_"
@@ -537,7 +537,7 @@
 "ns_BGSAIWorldLocationPrimitive_ctor::BGSAIWorldLocationPrimitive"
 ],
 "src/shared/ai/BGSAIWorldLocationPrimitive.f2.cpp": [
-"ns_BGSAIWorldLocationPrimitive_Setup::BGSAIWorldLocationPrimitive"
+"BGSAIWorldLocationPrimitive"
 ],
 "src/shared/ai/BGSAIWorldLocationPrimitive.f5.cpp": [
 "ns_BGSAIWorldLocationPrimitive_Resolve::BGSAIWorldLocationPrimitive"
@@ -566,7 +566,7 @@
 "ns_BSFaceGenManager_HasNextPendingCustomization::BSTCommonStaticMessageQueue"
 ],
 "src/shared/facegen/BSFaceGenManager.f4_2.cpp": [
-"ns_BSFaceGenManager_ctor::BSTCommonStaticMessageQueue"
+"BSTCommonStaticMessageQueue"
 ],
 "src/shared/havok/BGSConveyorBelt.cpp": [
 "ns_BGSConveyorBelt_ConveyorBelt_OnDetach::ConveyorBelt"
@@ -600,7 +600,7 @@
 "ns_BSAttachRefController_ComputeWorldTransform::NiAVObject"
 ],
 "src/shared/misc/BipedAnim.cpp": [
-"ns_BipedAnim_FadeNodeOrParentCulled::NiAVObject"
+"NiAVObject"
 ],
 "src/shared/misc/GlobalFunc.cpp": [
 "ns_CullChildMarkersFunctor_operator_call_GlobalFunc::NiAVObject",
